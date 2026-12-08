@@ -4427,6 +4427,7 @@ html:not(.art-disabled) .item-art:has(img[src]:not(.ready))::before{content:"";p
     '.top{gap:8px}.top .wordmark{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top-controls{flex-shrink:0;gap:6px}',
     '.top-controls button{min-height:44px;min-width:44px;padding:7px 10px}',
     '#theme,.ux-hidden,#nav [data-nav="weapons"],#homeTools,#homeToolsHeading{display:none!important}',
+    '.ux-compare-table td .ability{display:block;min-width:0}.ux-compare-table td .ability .avatar{margin:0 0 5px}.ux-compare-table td .ability h3{overflow-wrap:anywhere;font-size:.9rem}.ux-compare-table td .ability p{font-size:.82rem}.ux-compare-table td .bar-label{overflow-wrap:anywhere}',
     '.ux-dialog{width:min(720px,calc(100% - 24px));max-height:88dvh;padding:0;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--fg)}',
     '.ux-dialog::backdrop{background:#0009}.ux-dialog-head{position:sticky;top:0;z-index:2;background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:10px 16px}',
     '.ux-dialog-head h2{margin:0;font-size:1.25rem}.ux-dialog-head button{width:44px;padding:0}.ux-dialog-body{padding:14px 16px}.ux-dialog-body h3{margin:14px 0 8px}',
@@ -4500,7 +4501,7 @@ html:not(.art-disabled) .item-art:has(img[src]:not(.ready))::before{content:"";p
       const obs=new MutationObserver(()=>{artStatus.textContent=byId('artStatus').textContent;status.textContent=byId('storageStatus').textContent});
       [byId('artStatus'),byId('storageStatus')].forEach(n=>obs.observe(n,{childList:true,subtree:true,characterData:true}));d.addEventListener('close',()=>obs.disconnect(),{once:true});
       body.append(el('p','muted small','Unofficial personal-use fan companion. Reference snapshot: December 7, 2026. Motion follows your system preference.'));
-      const source=el('a','','Artwork and data sources');source.href='#home';source.onclick=e=>{e.preventDefault();d.close();go('home');const a=byId('artControls');a.classList.remove('ux-hidden');a.style.setProperty('display','block','important');a.open=true;a.scrollIntoView({block:'center'})};body.append(source);
+      const sources=el('div','ux-setting-actions');for(const [name,url] of [['Valve / Steam','https://store.steampowered.com/app/1422450/Deadlock/'],['Deadlock API','https://deadlock-api.com/'],['Deadlock Open Assets','https://0xthiagoamaral.github.io/deadlock-open-assets/']]){const a=el('a','',name);a.href=url;a.target='_blank';a.rel='noopener noreferrer';sources.append(a)}body.append(sources);
       footer.append(button('Done',()=>d.close(),'primary'));
     },opener)
   }
@@ -4538,7 +4539,7 @@ html:not(.art-disabled) .item-art:has(img[src]:not(.ready))::before{content:"";p
     if(!select||select.nextElementSibling?.classList.contains('ux-segments'))return;
     const g=el('div','ux-segments');select.classList.add('ux-hidden');select.after(g);
     const sync=()=>[...g.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===select.value)));
-    for(const o of select.options){const b=button(labels?.[o.value]||o.textContent,()=>{setSelect(select,o.value);sync()});b.dataset.value=o.value;g.append(b)}
+    for(const o of select.options){const b=button(labels?.[o.value]||o.textContent,()=>{setSelect(select,o.value);sync();if(select.id==='profileStyle')queueMicrotask(()=>document.querySelector('#profileStyle + .ux-segments button[aria-pressed="true"]')?.focus({preventScroll:true}))});b.dataset.value=o.value;g.append(b)}
     select.addEventListener('change',sync);sync();
   }
   // Compact card with direct Profile and Builds; quick view is optional.
