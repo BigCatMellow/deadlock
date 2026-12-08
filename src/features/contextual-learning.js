@@ -118,7 +118,6 @@
     tip.style.left=Math.max(8,Math.min(r.left,window.innerWidth-t.width-8))+'px';
     tip.style.top=(r.bottom+t.height+8<=window.innerHeight?r.bottom+6:Math.max(8,r.top-t.height-6))+'px';
   }
-  style.textContent += '.dl-block-help{display:inline-flex!important;align-items:center;min-height:40px!important;padding:4px 8px!important;border:1px solid var(--line)!important;border-radius:6px!important;text-decoration:none!important;margin:4px 0!important;font-size:.78rem!important}';
   function entry(key){
     const box=make('div','dl-help-entry');
     box.append(make('h3','',key),make('p','',terms[key][0]),make('p','dl-help-example',terms[key][1]));

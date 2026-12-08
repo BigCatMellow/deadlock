@@ -7,6 +7,9 @@
   if(supportsPopover)tip.setAttribute('popover','manual');
   document.body.append(tip);
   // Styles are loaded once from fx/companion.css before rendering.
+  // Default item stat snapshot, checked 2026-12-08 against each item's existing Deadlock Wiki URL.
+  // Unverified items use the existing qualitative effect; never infer numbers from category or tier.
+  const itemStats={"Close Quarters":[["+20%","Melee resistance"],["+20%","Weapon damage within 15 m"]],"Extended Magazine":[["+30%","Max ammo"],["+8%","Weapon damage"]],"Extra Health":[["+210","Bonus health"]],"Extra Spirit":[["+10","Spirit power"]],"High-Velocity Rounds":[["+45%","Bullet velocity"],["+8%","Weapon damage"]],"Rapid Rounds":[["+9%","Fire rate"]]};
   let anchor=null,shownName='',timer=null,pointerKind='mouse';
   const target=e=>e instanceof Element?e.closest('button[data-item],button[data-item-tip]'):null;
   const itemFor=b=>b&&I.get(b.dataset.itemTip||b.dataset.item);
@@ -37,10 +40,13 @@
     const category=cats[colors.indexOf(item.color)],tier=item.tier===5?'Street Brawl legendary':'Tier '+item.tier+' · '+[800,1600,3200,6400][item.tier-1].toLocaleString()+' souls (standard)';
     meta.append(node('h3','',item.name),node('div','tip-meta',category+' · '+tier));
     head.append(art,meta);tip.dataset.color=item.color;tip.replaceChildren(head,node('p','',item.effect));
-    if(item.tags){tip.append(node('strong','tip-sub','Tags'),node('p','',item.tags))}
-    const users=heroes.filter(h=>preferred(h).has(item.name)).map(h=>h.name);
-    if(users.length){tip.append(node('strong','tip-sub','Hero shortlists'),node('p','',users.join(' · ')))}
-    tip.append(node('p','tip-note',(item.limited?'Exact effect or trigger not fully verified. ':'Qualitative effect summary. ')+'Verify current numbers in-game.'));
+    const stats=itemStats[item.name];
+    if(stats){
+      const list=node('dl','tip-stats');
+      for(const [value,label] of stats){list.append(node('dt','',label),node('dd','',value))}
+      tip.append(list);
+      tip.append(node('p','tip-note','Default stats · Dec 8, 2026 snapshot'));
+    }else tip.append(node('p','tip-note',item.limited?'Exact effect or trigger not verified.':'Exact numerical stats not yet verified.'));
     const ids=new Set((b.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean));ids.add(tip.id);b.setAttribute('aria-describedby',[...ids].join(' '));
     tip.hidden=false;position(b);if(supportsPopover)tip.showPopover();
     position(b);artRefresh();

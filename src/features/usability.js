@@ -188,24 +188,37 @@
   byId('filterToggle').onclick=()=>openFilters(byId('filterToggle'));
   byId('heroGrid')&&new MutationObserver(()=>ux.syncRosterMode()).observe(byId('heroGrid'),{childList:true});
   // Shop board uses the existing search/filter controls and detail modal.
-  const shopFilter=el('div','ux-shop-filter');byId('itemGrid').before(shopFilter);
-  const mobile=window.matchMedia('(max-width:700px)');
-  const colorTabs=el('div','ux-segments'),tierTabs=el('div','ux-segments');shopFilter.append(colorTabs,tierTabs);
-  for(const [v,label] of [['','All colors'],['Orange','Weapon'],['Green','Vitality'],['Purple','Spirit']]){
-    const b=button(label,()=>{setSelect(byId('itemColor'),v)});b.dataset.value=v;colorTabs.append(b)
+  const itemColor=byId('itemColor'),itemTier=byId('itemTier');
+  const itemFilter=button('Filters',()=>openItemFilters(),'ux-item-filter');
+  itemFilter.id='itemFilterToggle';itemFilter.setAttribute('aria-haspopup','dialog');
+  itemColor.classList.add('ux-hidden');itemTier.classList.add('ux-hidden');byId('clearItems').classList.add('ux-hidden');
+  byId('itemSearch').after(itemFilter);
+  const itemColorOptions=[['','All categories'],['Orange','Weapon'],['Green','Vitality'],['Purple','Spirit']];
+  const itemTierOptions=[['','All tiers'],['1','Tier 1'],['2','Tier 2'],['3','Tier 3'],['4','Tier 4'],['5','Brawl legendary']];
+  function openItemFilters(){
+    window.CompanionItemTips?.hide();
+    modal('item-filters','Item filters',(body,footer,d)=>{
+      let color=itemColor.value,tier=itemTier.value;
+      function group(label,entries,get,set){
+        body.append(el('h3','',label));
+        const g=el('div','ux-segments ux-item-filter-options');g.setAttribute('role','group');g.setAttribute('aria-label',label);
+        for(const [v,label] of entries){const b=button(label,()=>{set(v);refresh()});b.dataset.value=v;g.append(b)}
+        const refresh=()=>[...g.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===get())));
+        body.append(g);refresh();return refresh;
+      }
+      const syncColor=group('Category',itemColorOptions,()=>color,v=>color=v);
+      const syncTier=group('Tier',itemTierOptions,()=>tier,v=>tier=v);
+      footer.append(button('Reset',()=>{color='';tier='';syncColor();syncTier()}),button('Cancel',()=>d.close()),button('Apply filters',()=>{itemColor.value=color;itemTier.value=tier;renderItems();d.close()},'primary'));
+    },itemFilter)
   }
-  for(const [v,label] of [['','All tiers'],['1','Tier 1'],['2','Tier 2'],['3','Tier 3'],['4','Tier 4'],['5','Brawl']]){
-    const b=button(label,()=>setSelect(byId('itemTier'),v));b.dataset.value=v;tierTabs.append(b)
-  }
-  byId('itemColor').classList.add('ux-hidden');byId('itemTier').classList.add('ux-hidden');
   ux.renderItems=()=>{
     const q=byId('itemSearch').value.trim(),c=byId('itemColor').value,t=byId('itemTier').value;
     const grid=byId('itemGrid');grid.classList.add('ux-shop');grid.dataset.color=c||'';
     const colorsShown=c?[c]:colors;
     const visible=items.filter(i=>(!t||i.tier===Number(t))&&colorsShown.includes(i.color)&&matches(q,itemText(i)));
     byId('itemCount').textContent=visible.length+' of '+items.length;
-    [...colorTabs.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===c)));
-    [...tierTabs.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===t)));
+    const activeCount=Number(Boolean(c))+Number(Boolean(t));
+    itemFilter.textContent='Filters'+(activeCount?' ('+activeCount+')':'');
     grid.replaceChildren();
     for(const group of shopGroups(items).filter(g=>!t||g.tier===Number(t))){
       const section=el('section','ux-shop-tier');section.append(el('h2','',group.tier===5?'Street Brawl legendary':'Tier '+group.tier));const row=el('div','ux-shop-row');section.append(row);

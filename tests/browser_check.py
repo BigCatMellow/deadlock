@@ -180,13 +180,34 @@ with sync_playwright() as p:
         page.locator("#ux-quick").wait_for(state="visible")
         page.keyboard.press("Escape")
         page.evaluate("go('items')")
-        tile = page.locator(".ux-shop-tile:visible").first
+        assert page.locator(".ux-shop-filter").count() == 0
+        page.locator("#itemFilterToggle").click()
+        filters = page.locator("#ux-item-filters")
+        filters.wait_for(state="visible")
+        filters.get_by_role("button", name="Weapon", exact=True).click()
+        filters.get_by_role("button", name="Tier 1", exact=True).click()
+        filters.get_by_role("button", name="Apply filters").click()
+        assert not filters.is_visible()
+        assert page.locator("#itemColor").input_value() == "Orange"
+        assert page.locator("#itemTier").input_value() == "1"
+        assert page.locator("#itemFilterToggle").inner_text() == "FILTERS (2)" or page.locator("#itemFilterToggle").text_content() == "Filters (2)"
+        assert page.locator("#itemGrid .ux-shop-tier:visible").count() == 1
+        assert page.locator("#itemGrid .ux-shop-col:visible").count() == 1
+        page.locator("#itemFilterToggle").click()
+        filters.get_by_role("button", name="Reset", exact=True).click()
+        filters.get_by_role("button", name="Apply filters").click()
+        assert page.locator("#itemColor").input_value() == ""
+        assert page.locator("#itemTier").input_value() == ""
+        tile = page.locator('.ux-shop-tile[data-item="Extended Magazine"]:visible')
         tile.scroll_into_view_if_needed()
         page.mouse.move(1, 1)
         tile.hover()
         tip = page.locator("#companion-item-tooltip")
         tip.wait_for(state="visible")
         assert tip.locator("h3").text_content() == tile.get_attribute("data-item"), (tip.locator("h3").text_content(), tile.get_attribute("data-item"))
+        assert "+30%" in tip.locator(".tip-stats").inner_text()
+        assert "+8%" in tip.locator(".tip-stats").inner_text()
+        assert "Hero shortlists" not in tip.inner_text()
         assert not page.locator("#itemDialog").is_visible()
         assert tile.get_attribute("aria-describedby") == "companion-item-tooltip"
         bounds = tip.bounding_box()
