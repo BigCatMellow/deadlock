@@ -23,3 +23,7 @@ Connector-side verification passed all 44 hero assignments, route assignments, U
 ## Wallpaper visibility correction
 
 The initial wallpaper was nested in the animated page and heavily dimmed. Move the single fixed wallpaper directly under body, outside the route animation's stacking and containing context. Use the same selected scene key for the wallpaper and header, with full image opacity and a separate theme-specific contrast veil. Keep cards readable and match tools opaque. The existing art-off and offline fallback remain in place. Browser review must confirm visible viewport coverage, scrolling, route changes, both themes and artwork-off.
+
+## Art hierarchy redesign
+
+Supersedes the same-image wallpaper experiment. Header art and wallpaper use different existing Steam scenes. Wallpaper is softened, desaturated and darkened separately; immersive, atmospheric and functional modes control intensity. Home and character dossiers emphasize feature art, browsing pages use distinct color accents and surface treatments, and Builds / Draft use compact mastheads and quiet backgrounds. Compare emphasizes opposing portrait panels. No new asset URLs, host, network mechanism or gameplay changes. Existing portrait crops remain the foreground; true cutouts still require verification. The pure design test exercises all eight main routes and 44 × four hero tabs (184 cases). Browser appearance and real-image rendering still require review.
