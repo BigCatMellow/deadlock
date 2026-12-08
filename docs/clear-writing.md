@@ -26,7 +26,7 @@ Use **ASD-STE100-inspired plain technical English** throughout Deadlock Companio
 The shared glossary lives in `src/features/contextual-learning.js`. Each entry has a definition and a practical example. Add aliases rather than duplicate definitions. Match longer phrases before shorter ones.
 
 - Build mix: approximate item priorities, not damage percentages, a spending budget, or a fixed build.
-- Weapon labels and playstyle chips: preserve their filter action; place a separate help button beside them.
+- Weapon labels and playstyle chips: preserve their filter action; preserve existing filter buttons and give them hover descriptions. Select the existing field label for more detail.
 - Draft: keep the existing scoring function as the source of truth. Scores are heuristic estimates, not win probabilities.
 - Beginner mode adds extra guidance. Standard mode offers compact contextual help. Compact mode keeps the glossary available without extra inline controls.
 - The feature adds no network calls and changes no game data, scoring weights, routing, or existing saved records.
@@ -36,8 +36,8 @@ The shared glossary lives in `src/features/contextual-learning.js`. Each entry h
 Run `python tests/build.py` and `python tests/check.py`. In a browser, open the source and built HTML with artwork disabled and the network offline.
 
 1. Visit Home, Heroes, a hero's Overview and Builds, Items, Weapon feel, Street Brawl, Compare, Tracker and Learn. Confirm no new console errors.
-2. Open a build mix explanation. Confirm the three categories and percentages are explained without presenting them as mandatory.
-3. Hover, focus, click and tap a help control. Confirm the glossary dialog opens, Escape closes it, and focus returns to the trigger.
+2. Select the existing ratio bar or category label. Confirm the three categories and percentages are explained without presenting them as mandatory.
+3. Hover, focus, click and tap an existing underlined help label. Confirm dense hero cards have no duplicate labels or question-mark buttons. Confirm the glossary dialog opens, Escape closes it, and focus returns to the trigger.
 4. Search for “anti heal”, “RPM” and “lifesteal”. Search for an unmatched word. Verify definitions and the empty state.
 5. Change explanation level. Reload. Confirm the chosen level persists, and filtering, tabs and navigation still work.
 6. Rank several actual offers. Compare the displayed scores and reasons against the unchanged scoring function. Add an owned item and rerank.
