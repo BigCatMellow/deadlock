@@ -186,7 +186,10 @@ html.art-disabled .ux-card-stage .hero-art.ux-card-portrait{width:auto;height:au
 #heroGrid .ux-card-stage .hero-art.ux-card-portrait{inset:0;width:auto;height:auto;border-radius:14px;z-index:-1}
 #heroGrid .ux-card-portrait img{object-fit:cover;object-position:center top;mask-image:none}
 #heroGrid .ux-card-stage .ux-card-name,#heroGrid .ux-card-stage:has(.hero-art img.ready) .ux-card-name{inset:auto 0 0;text-align:left;padding:16px 14px 12px;background:none;font:800 1.35rem/1.1 system-ui,sans-serif;z-index:3}
-#heroGrid .ux-hero>.star{top:16px;right:16px;border-radius:10px;background:#0e1116cc;border:1px solid #ffffff44;box-shadow:none}
+#heroGrid .ux-hero>.star{top:16px;right:16px;border-radius:10px;background:#0e11164d;border:1px solid #ffffff26;box-shadow:none}
+#heroGrid .ux-hero>.star[aria-pressed="true"]{color:#ffc56b;border-color:#ffc56b80}
+#heroGrid .ux-hero>.star:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(hover:hover){#heroGrid .ux-hero>.star:hover{background:#0e111699;border-color:#ffffff66}}
 #heroGrid .ux-stamps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 0}
 #heroGrid .ux-stamp{--ink:#e4d9c3;display:inline-block;padding:5px 8px 4px;color:var(--ink);border:2px solid var(--ink);border-radius:3px;box-shadow:inset 0 0 0 1.5px var(--surface),inset 0 0 0 2.5px var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent);font:600 .82rem/1.05 Impact,Haettenschweiler,Arial Narrow,sans-serif;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;transform:rotate(-2.5deg)}
 #heroGrid .ux-stamp.range{transform:rotate(1.8deg)}#heroGrid .ux-stamp.single{--ink:#91a9cb}#heroGrid .ux-stamp.burst{--ink:#b6a1cc}#heroGrid .ux-stamp.auto{--ink:#c77f71}#heroGrid .ux-stamp.spread{--ink:#c9a16e}#heroGrid .ux-stamp.beam{--ink:#86b5a4}#heroGrid .ux-stamp.splash{--ink:#c28ea8}
