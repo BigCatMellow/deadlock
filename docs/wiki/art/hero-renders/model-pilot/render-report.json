@@ -1,0 +1,202 @@
+[
+  {
+    "id": "abrams",
+    "name": "Abrams",
+    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/abrams/abrams/hero_select.glb",
+    "source_sha256": "6781bce338090edc3bb96c599c847698223036b0a81a498742fc80c7c7344322",
+    "source_bytes": 2812176,
+    "status": "rendered",
+    "views": {
+      "front": {
+        "file": "abrams-front.png",
+        "clip": "ui_pose",
+        "time": 0,
+        "bounds": [
+          2.298136315203398,
+          2.8214496128945377,
+          3.301283013656072
+        ]
+      },
+      "back": {
+        "file": "abrams-back.png",
+        "clip": "ui_pose",
+        "time": 0,
+        "bounds": [
+          2.298136315203398,
+          2.8214496128945377,
+          3.301283013656072
+        ]
+      },
+      "left": {
+        "file": "abrams-left.png",
+        "clip": "ui_pose",
+        "time": 0,
+        "bounds": [
+          2.298136315203398,
+          2.8214496128945377,
+          3.301283013656072
+        ]
+      },
+      "right": {
+        "file": "abrams-right.png",
+        "clip": "ui_pose",
+        "time": 0,
+        "bounds": [
+          2.298136315203398,
+          2.8214496128945377,
+          3.301283013656072
+        ]
+      }
+    }
+  },
+  {
+    "id": "mo-krill",
+    "name": "Mo & Krill",
+    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_staging/digger/digger/hero_select.glb",
+    "source_sha256": "f41bd04e1e86d5859b108d4a213877b80a8d0f5e12d640508c623c6f7b974b60",
+    "source_bytes": 1977912,
+    "status": "rendered",
+    "views": {
+      "front": {
+        "file": "mo-krill-front.png",
+        "clip": "ui_hero_select",
+        "time": 0.3466666698455811,
+        "bounds": [
+          2.7047747575343646,
+          2.4244871348295214,
+          3.4777408315850495
+        ]
+      },
+      "back": {
+        "file": "mo-krill-back.png",
+        "clip": "ui_hero_select",
+        "time": 0.3466666698455811,
+        "bounds": [
+          2.7047747575343646,
+          2.4244871348295214,
+          3.4777408315850495
+        ]
+      },
+      "left": {
+        "file": "mo-krill-left.png",
+        "clip": "ui_hero_select",
+        "time": 0.3466666698455811,
+        "bounds": [
+          2.7047747575343646,
+          2.4244871348295214,
+          3.4777408315850495
+        ]
+      },
+      "right": {
+        "file": "mo-krill-right.png",
+        "clip": "ui_hero_select",
+        "time": 0.3466666698455811,
+        "bounds": [
+          2.7047747575343646,
+          2.4244871348295214,
+          3.4777408315850495
+        ]
+      }
+    }
+  },
+  {
+    "id": "rem",
+    "name": "Rem",
+    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/familiar/familiar_wip/hero_select.glb",
+    "source_sha256": "0076bd88dcb827dec33c3c4f6615a8ec37506e227a49a4fccd02323fe25da934",
+    "source_bytes": 2546276,
+    "status": "rendered",
+    "views": {
+      "front": {
+        "file": "rem-front.png",
+        "clip": "ui_hero_select",
+        "time": 0,
+        "bounds": [
+          1.6372400002290846,
+          2.4243914904259136,
+          1.0646788965921656
+        ]
+      },
+      "back": {
+        "file": "rem-back.png",
+        "clip": "ui_hero_select",
+        "time": 0,
+        "bounds": [
+          1.6372400002290846,
+          2.4243914904259136,
+          1.0646788965921656
+        ]
+      },
+      "left": {
+        "file": "rem-left.png",
+        "clip": "ui_hero_select",
+        "time": 0,
+        "bounds": [
+          1.6372400002290846,
+          2.4243914904259136,
+          1.0646788965921656
+        ]
+      },
+      "right": {
+        "file": "rem-right.png",
+        "clip": "ui_hero_select",
+        "time": 0,
+        "bounds": [
+          1.6372400002290846,
+          2.4243914904259136,
+          1.0646788965921656
+        ]
+      }
+    }
+  },
+  {
+    "id": "wraith",
+    "name": "Wraith",
+    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/wraith/wraith/hero_select.glb",
+    "source_sha256": "f0c26a5422e68a074874822d51f2db499921d3474c263cf8ee4cd801c4ffb568",
+    "source_bytes": 2769944,
+    "status": "rendered",
+    "views": {
+      "front": {
+        "file": "wraith-front.png",
+        "clip": "ui_hero_select",
+        "time": 0.35,
+        "bounds": [
+          1.0695015590197476,
+          2.6810291822372383,
+          1.425891524784093
+        ]
+      },
+      "back": {
+        "file": "wraith-back.png",
+        "clip": "ui_hero_select",
+        "time": 0.35,
+        "bounds": [
+          1.0695015590197476,
+          2.6810291822372383,
+          1.425891524784093
+        ]
+      },
+      "left": {
+        "file": "wraith-left.png",
+        "clip": "ui_hero_select",
+        "time": 0.35,
+        "bounds": [
+          1.0695015590197476,
+          2.6810291822372383,
+          1.425891524784093
+        ]
+      },
+      "right": {
+        "file": "wraith-right.png",
+        "clip": "ui_hero_select",
+        "time": 0.35,
+        "bounds": [
+          1.0695015590197476,
+          2.6810291822372383,
+          1.425891524784093
+        ]
+      }
+    }
+  }
+]
