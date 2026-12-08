@@ -5,6 +5,7 @@ import re
 import subprocess
 import tempfile
 from pathlib import Path
+from wiki_art import Artwork
 
 REMOTE = "https://github.com/BigCatMellow/deadlock.wiki.git"
 MARKER = "<!-- deadlock-companion: managed gameplay wiki page -->"
@@ -69,6 +70,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--push", action="store_true")
     parser.add_argument("--sidebar-only", action="store_true")
+    parser.add_argument("--art-only", action="store_true")
     args = parser.parse_args()
     pages = {p.stem: p.read_text(encoding="utf-8") for p in PAGE_DIR.glob("Gameplay-*.md")}
     assert len(pages) == 67 and "Gameplay-Guide" in pages
@@ -80,6 +82,11 @@ def main():
     assert all(p.startswith(MARKER) for p in pages.values())
     projected = {names[n]: rewrite(p, names) for n, p in pages.items()}
     source_home = rewrite((PAGE_DIR / "Home.md").read_text(encoding="utf-8"), names)
+
+    baseline = dict(projected)
+    baseline_home = source_home
+    if not args.sidebar_only:
+        projected, source_home = Artwork().project(projected, source_home)
 
     with tempfile.TemporaryDirectory(prefix="deadlock-wiki-") as tmp:
         repo = Path(tmp) / "wiki"
@@ -94,6 +101,33 @@ def main():
             print(git("diff", "--cached", "--stat", cwd=repo) or "No changes.")
             if args.push and changed:
                 push_changes(repo, "Add compact grouped Wiki navigation")
+            return
+        if args.art_only:
+            assert set(projected) <= set(before)
+            for n, text in projected.items():
+                path = before[n]
+                assert not path.is_symlink()
+                old_text = path.read_text(encoding="utf-8")
+                assert old_text in (baseline[n], text), f"Live edits require reconciliation: {n}"
+            home = before["Home"]
+            assert not home.is_symlink()
+            current = home.read_text(encoding="utf-8")
+            assert current.count(START) == current.count(END) == 1
+            prefix, rest = current.split(START, 1)
+            prior, suffix = rest.split(END, 1)
+            previous_block = START + prior + END
+            assert previous_block in (baseline_home.rstrip(), source_home.rstrip()), "Live Home edits require reconciliation"
+            for n, text in projected.items():
+                before[n].write_text(text, encoding="utf-8")
+            home.write_text(prefix + source_home.rstrip() + suffix, encoding="utf-8")
+            allowed = {n+".md" for n in projected} | {"Home.md"}
+            git("add", "--", *sorted(allowed), cwd=repo)
+            changed = set(git("diff", "--cached", "--name-only", cwd=repo).splitlines())
+            assert changed <= allowed
+            print("Artwork-only publication: verified existing page contents, preserved sidebar and unrelated pages.")
+            print(git("diff", "--cached", "--stat", cwd=repo) or "No changes.")
+            if args.push and changed:
+                push_changes(repo, "Illustrate gameplay Wiki with repository-local game images")
             return
         # Refuse collisions, mixed migration state, or unowned pages.
         old = set(pages) & set(before)
@@ -117,7 +151,7 @@ def main():
         assert not home.is_symlink()
         current_home = home.read_text(encoding="utf-8")
         if old:
-            next_home = rewrite(current_home, names)
+            next_home = Artwork().home(rewrite(current_home, names))
         elif START in current_home and END in current_home:
             assert current_home.count(START) == current_home.count(END) == 1
             prefix, rest = current_home.split(START, 1)
