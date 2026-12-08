@@ -106,10 +106,7 @@
   };
   let mode = 'standard';
   try { const saved = localStorage.getItem('deadlock-learning-mode'); if (['beginner','standard','compact'].includes(saved)) mode=saved; } catch {}
-  const style = make('style');
-  style.textContent = '.dl-help{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;flex-wrap:wrap}.dl-help-btn{font:inherit;font-size:.75rem;padding:1px 5px;margin:0 2px;border:1px solid var(--line);border-radius:5px;background:var(--surface2);color:var(--fg);cursor:help;line-height:1.5}.dl-help-btn:hover,.dl-help-btn:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}.dl-help-group{display:flex;flex-wrap:wrap;gap:3px;margin:4px 0;color:var(--muted)}.dl-help-note{font-size:.83rem;color:var(--muted);margin:5px 0}.dl-help-dialog{max-width:min(680px,94vw);max-height:85vh;overflow:auto;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:20px}.dl-help-dialog::backdrop{background:#0008}.dl-help-dialog input{width:100%;margin:8px 0}.dl-help-dialog h3{margin:12px 0 2px}.dl-help-dialog p{margin:3px 0 10px}.dl-help-tooltip{position:fixed;z-index:10000;max-width:min(320px,90vw);background:var(--surface);color:var(--fg);border:1px solid var(--accent);padding:9px 12px;border-radius:8px;box-shadow:var(--shadow);font-size:.83rem;pointer-events:none}.dl-help-tooltip[hidden]{display:none!important}.dl-help-dialog .dl-help-list{display:grid;gap:8px}.dl-help-dialog .dl-help-entry{border-top:1px solid var(--line);padding:5px 0}.dl-help-dialog .dl-help-entry p{margin:3px 0}.dl-help-dialog .dl-help-example{color:var(--muted)}.dl-help-mode{margin:8px 0}.dl-help-score{font-weight:600;color:var(--accent)}@media print{[data-fx="learning"]{display:none!important}}';
-  style.textContent += '.dl-help-btn{min-height:0!important;min-width:0!important;border:0;background:none;padding:0 2px;margin:0;color:var(--accent);text-decoration:underline dotted;text-underline-offset:3px;font-size:inherit;line-height:inherit}.dl-help-btn:hover{background:none}.dl-help-group{display:inline;gap:0;margin:0 0 0 5px}.dl-help-group .dl-help-btn{font-size:.8em}[data-learning-key]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}[data-learning-key]:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}.bar[data-learning-key]{text-decoration:none}.bar[data-learning-key]:hover{outline:1px solid var(--accent)}.dl-help-note{margin:5px 0}';
-  document.head.append(style);
+  // Styles are loaded once from fx/companion.css before rendering.
   const tip=make('div','dl-help-tooltip'); tip.hidden=true; tip.setAttribute('aria-hidden','true'); document.body.append(tip);
   const dialog=make('dialog','dl-help-dialog'); dialog.setAttribute('aria-label','Deadlock learning help'); document.body.append(dialog);
   let currentTrigger=null;
@@ -121,7 +118,6 @@
     tip.style.left=Math.max(8,Math.min(r.left,window.innerWidth-t.width-8))+'px';
     tip.style.top=(r.bottom+t.height+8<=window.innerHeight?r.bottom+6:Math.max(8,r.top-t.height-6))+'px';
   }
-  style.textContent += '.dl-block-help{display:inline-flex!important;align-items:center;min-height:40px!important;padding:4px 8px!important;border:1px solid var(--line)!important;border-radius:6px!important;text-decoration:none!important;margin:4px 0!important;font-size:.78rem!important}';
   function entry(key){
     const box=make('div','dl-help-entry');
     box.append(make('h3','',key),make('p','',terms[key][0]),make('p','dl-help-example',terms[key][1]));

@@ -17,7 +17,24 @@ with sync_playwright() as p:
         page = ctx.new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
+        page.add_init_script("""() => {
+            window.legacyFrames = [];
+            function frame() {
+                const b = document.querySelector("#home .hero-banner .primary");
+                if (b && getComputedStyle(document.body).visibility === "visible" &&
+                    Number(getComputedStyle(document.body).opacity) > 0) {
+                    const color = getComputedStyle(b).backgroundColor;
+                    if (color !== "rgb(229, 219, 196)") window.legacyFrames.push(color);
+                }
+                if (document.readyState === "loading") requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
+        }""")
         page.goto(HTML + "#home")
+        assert not page.evaluate("window.legacyFrames"), page.evaluate("window.legacyFrames")
+        assert not page.evaluate("document.documentElement.classList.contains('companion-booting')")
+        assert page.locator("#home .hero-banner .primary").evaluate("(e)=>getComputedStyle(e).backgroundColor") == "rgb(229, 219, 196)"
+        assert page.locator("head style[data-fx]").count() == 0
         page.wait_for_function("Boolean(window.CompanionUX)")
         page.evaluate("artSet(false)")
         for route in ROUTES:
@@ -105,6 +122,19 @@ with sync_playwright() as p:
         page.locator("#profile .proto-abilities button").first.click()
         page.locator("#profile .proto-ability-panel").wait_for()
         assert page.locator("#profile .proto-ability-panel .ability").count() == 4
+        # Ability icons must fit their grid track, leaving a readable gap to the text.
+        for hero in ("wraith", "haze"):
+            page.evaluate("(h)=>go('hero/'+h+'/abilities')", hero)
+            page.locator("#profile .proto-ability-panel .ability").first.wait_for()
+            assert page.locator("#profile .proto-ability-panel .ability").evaluate_all("""rows => rows.length === 4 && rows.every(row => {
+                const icon = row.querySelector(".avatar").getBoundingClientRect();
+                const copy = row.querySelector(":scope > div:last-child").getBoundingClientRect();
+                const heading = row.querySelector("h3").getBoundingClientRect();
+                const desc = row.querySelector("p").getBoundingClientRect();
+                return copy.left - icon.right >= 10 && heading.bottom <= desc.top &&
+                    Math.abs((icon.top+icon.bottom)/2 - (copy.top+copy.bottom)/2) <= 2;
+            })"""), f"{hero}: icon/text alignment at {width}px"
+        page.evaluate("go('hero/wraith/abilities')")
         page.locator("#profile .tabbar [data-tab='overview']").click()
         assert page.locator("#nav .proto-group").count() == 3
         # Register distinct official-format fixture URLs through the actual catalog path.
@@ -150,11 +180,34 @@ with sync_playwright() as p:
         page.locator("#ux-quick").wait_for(state="visible")
         page.keyboard.press("Escape")
         page.evaluate("go('items')")
-        tile = page.locator(".ux-shop-tile:visible").first
+        assert page.locator(".ux-shop-filter").count() == 0
+        page.locator("#itemFilterToggle").click()
+        filters = page.locator("#ux-item-filters")
+        filters.wait_for(state="visible")
+        filters.get_by_role("button", name="Weapon", exact=True).click()
+        filters.get_by_role("button", name="Tier 1", exact=True).click()
+        filters.get_by_role("button", name="Apply filters").click()
+        assert not filters.is_visible()
+        assert page.locator("#itemColor").input_value() == "Orange"
+        assert page.locator("#itemTier").input_value() == "1"
+        assert page.locator("#itemFilterToggle").inner_text() == "FILTERS (2)" or page.locator("#itemFilterToggle").text_content() == "Filters (2)"
+        assert page.locator("#itemGrid .ux-shop-tier:visible").count() == 1
+        assert page.locator("#itemGrid .ux-shop-col:visible").count() == 1
+        page.locator("#itemFilterToggle").click()
+        filters.get_by_role("button", name="Reset", exact=True).click()
+        filters.get_by_role("button", name="Apply filters").click()
+        assert page.locator("#itemColor").input_value() == ""
+        assert page.locator("#itemTier").input_value() == ""
+        tile = page.locator('.ux-shop-tile[data-item="Extended Magazine"]:visible')
+        tile.scroll_into_view_if_needed()
+        page.mouse.move(1, 1)
         tile.hover()
         tip = page.locator("#companion-item-tooltip")
         tip.wait_for(state="visible")
-        assert tip.locator("h3").inner_text() == tile.get_attribute("data-item")
+        assert tip.locator("h3").text_content() == tile.get_attribute("data-item"), (tip.locator("h3").text_content(), tile.get_attribute("data-item"))
+        assert "+30%" in tip.locator(".tip-stats").inner_text()
+        assert "+8%" in tip.locator(".tip-stats").inner_text()
+        assert "Hero shortlists" not in tip.inner_text()
         assert not page.locator("#itemDialog").is_visible()
         assert tile.get_attribute("aria-describedby") == "companion-item-tooltip"
         bounds = tip.bounding_box()
@@ -199,7 +252,10 @@ with sync_playwright() as p:
         assert backup["extras"]["artwork"] is False
         page.evaluate("(b)=>{CompanionUX.validateBackup(b);CompanionUX.restoreExtras(b)}", backup)
         page.locator(".ux-settings-open").click()
-        page.locator("#ux-settings").wait_for(state="visible")
+        try:
+            page.locator("#ux-settings").wait_for(state="visible", timeout=5000)
+        except Exception:
+            raise AssertionError({"viewport":width,"errors":errors,"dialogs":page.evaluate("Array.from(document.querySelectorAll('dialog')).map(d=>({id:d.id,open:d.open}))"),"tooltip":tip.is_visible()})
         switch = page.get_by_role("switch", name="Game artwork")
         assert switch.get_attribute("aria-checked") == "false"
         assert page.locator("#ux-settings .ux-escape-hint").is_visible()
