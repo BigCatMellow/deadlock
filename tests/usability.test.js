@@ -15,3 +15,14 @@ const grouped=shopGroups(data.items).flatMap(g=>g.columns.flatMap(c=>c.items));
 assert.equal(grouped.length,data.items.length);assert.equal(new Set(grouped.map(i=>i.name)).size,data.items.length);
 assert.match(html,/location\.replace\('#heroes'\);page='heroes';\}\$\$\('\.page'\)\.forEach/);
 console.log('Backup format, legacy compatibility, malformed input, route hook and all '+grouped.length+' shop items pass.');
+
+const uxSource=fs.readFileSync(path.join(__dirname,'../src/features/usability.js'),'utf8');
+const standalone=fs.readFileSync(path.join(__dirname,'../dist/Deadlock_Companion.html'),'utf8');
+assert.ok(standalone.includes(uxSource.replace(/<\/script/g,'<\\/script')),'standalone has the current roster UI');
+const roster=uxSource.slice(uxSource.indexOf('  const FILTER_IDS='),uxSource.indexOf('  // Shop board'));
+assert.match(roster,/modal\('filters','Filter heroes'/);
+assert.match(roster,/filterGroups\(body,rosterFilterIds\(\),redraw\)/);
+assert.match(roster,/byId\('filterToggle'\)\.onclick=\(\)=>openFilters/);
+assert.doesNotMatch(roster,/ux-weapon-panel|ux-modebar|ux-active|heroFilters\.(before|after)/,'no inline roster filter controls');
+assert.match(roster,/byId\('heroActive'\)\.classList\.add\('ux-hidden'\)/);
+console.log('Roster filters are modal-only in source and standalone.');
