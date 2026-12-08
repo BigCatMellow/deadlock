@@ -1,7 +1,7 @@
 name: Build UI standalone
 on:
   push:
-    branches: [ui/feedback-polish, ui/item-filter-relevance]
+    branches: [ui/feedback-polish, ui/item-filter-relevance, ui/hero-dossier]
     paths: ["src/**", "tests/**", ".github/workflows/feedback-polish-build.yml"]
 permissions:
   contents: write
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.repository == 'BigCatMellow/deadlock' && (github.ref == 'refs/heads/ui/feedback-polish' || github.ref == 'refs/heads/ui/item-filter-relevance')
+    if: github.repository == 'BigCatMellow/deadlock' && (github.ref == 'refs/heads/ui/feedback-polish' || github.ref == 'refs/heads/ui/item-filter-relevance' || github.ref == 'refs/heads/ui/hero-dossier')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
