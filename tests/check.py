@@ -55,5 +55,20 @@ if node:
 else:
     print("SKIP node not found: JS syntax not checked")
 
+# Contextual learning: source integration, data and offline safety.
+learning = SRC / "features" / "contextual-learning.js"
+check(learning.is_file() and 'features/contextual-learning.js" data-fx-src' in html, "contextual learning included")
+if learning.is_file():
+    js = learning.read_text(encoding="utf-8")
+    check(not re.search(r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(", js), "contextual learning makes no network calls")
+    check("dataset.fx = 'learning'" in js, "learning nodes are marked for offline export")
+    check(all(f"'{name}': [" in js for name in ("Build mix", "Weapon", "Vitality", "Spirit", "RPM", "Lifesteal", "Heuristic")), "core glossary definitions present")
+    check("scoreItem(" in js and "result.score" in js, "draft score uses existing ranking function")
+    if node:
+        r = subprocess.run([node, "--check", str(learning)], capture_output=True, text=True)
+        check(r.returncode == 0, "contextual learning parses " + r.stderr.strip()[:200])
+    dist = ROOT / "dist" / "Deadlock_Companion.html"
+    check(dist.is_file() and js.replace("</script", "<\\/script") in dist.read_text(encoding="utf-8"), "built HTML contains current learning feature")
+
 print(f"\n{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)
