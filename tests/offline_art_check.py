@@ -18,7 +18,7 @@ with sync_playwright() as p:
         page.evaluate("artSet(true)")
         assert page.evaluate("Object.keys(artEmbedded).length") == 400
         for route, key in [
-            ("home","banner"), ("heroes","hero:wraith"),
+            ("home","banner"), ("heroes","roster:hero:wraith"),
             ("hero/wraith","profile:wraith"), ("hero/wraith","ability:wraith:cardtrick"),
             ("items","item:extrahealth"), ("home","city:hideout"),
         ]:
