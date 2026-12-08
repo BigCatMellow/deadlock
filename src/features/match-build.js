@@ -55,6 +55,12 @@
       if(!item)return;
       saved[currentHero.id]=toggleOwned(saved[currentHero.id]||[],name);persistMatch();
       render(liveRoot,{name,group});
+      const nowOwned=(saved[currentHero.id]||[]).includes(name),stagesNow=buildStyle==='hybrid'?currentHero.stages:altBuild(currentHero,buildStyle);
+      const m=buildModel(stagesNow,saved[currentHero.id]||[],n=>I.get(n));
+      const card=[...liveRoot.querySelectorAll('[data-match-name]')].find(el=>el.dataset.matchName===name&&el.dataset.matchGroup===group)?.closest('.mb-item');
+      card?.classList.add('mb-just');
+      const styleName=document.getElementById('profileStyle')?.selectedOptions?.[0]?.textContent||'';
+      document.dispatchEvent(new CustomEvent('companion:owned',{detail:{hero:currentHero.id,heroName:currentHero.name,style:styleName,name,owned:nowOwned,done:m.complete.length,total:m.names.length,img:card?.querySelector('img')?.currentSrc||''}}));
     });
     toggle.dataset.matchName=name;toggle.dataset.matchGroup=group;if(item)toggle.dataset.itemTip=name;toggle.setAttribute('aria-pressed',String(marked));
     toggle.setAttribute('aria-label',(marked?'Remove from owned: ':'Mark as owned: ')+name);
@@ -93,7 +99,10 @@
       legend.append(key,make('span','mb-number',target[i]+'%'),make('span','mb-number',String(model.counts[i])));
     });stats.append(legend);summary.append(outer,stats);root.append(summary);
     const toolbar=make('div','mb-toolbar'),filter=make('label'),input=make('input');input.type='checkbox';input.checked=missingOnly;input.addEventListener('change',()=>{missingOnly=input.checked;render(root,{filter:true})});filter.append(input,document.createTextNode('Hide owned items'));
-    const reset=button('Reset match','',()=>{if(!marked.length)return;if(!confirm('Clear all marked items for '+h.name+'?'))return;delete saved[h.id];persistMatch();render(root,{reset:true})});reset.dataset.matchReset='';reset.disabled=!marked.length;toolbar.append(filter,reset);root.append(toolbar);
+    const reset=button('Reset match','',async()=>{if(!marked.length)return;
+      const ask='Clear all marked items for '+h.name+'?';
+      const ok=window.dcConfirm?await window.dcConfirm({title:'Reset match?',body:ask+' This cannot be undone.',ok:'Reset match',danger:true}):confirm(ask);
+      if(!ok||!root.isConnected||currentHero.id!==h.id)return;delete saved[h.id];persistMatch();render(root,{reset:true});window.dcToast?.({title:'Match reset',sub:h.name+' · all marks cleared'})});reset.dataset.matchReset='';reset.disabled=!marked.length;toolbar.append(filter,reset);root.append(toolbar);
     if(model.next.length){
       const next=make('section','mb-next');next.append(make('h3','','Suggested next'),make('p','mb-note',model.nextLabel+' · options, not a fixed order'),itemGrid(model.next,owned,'next'));root.append(next);
     }else if(!model.missing.length){root.append(make('p','mb-empty','All items in this shortlist are marked as owned.'))}

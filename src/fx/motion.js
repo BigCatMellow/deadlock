@@ -15,14 +15,41 @@
   document.body.append(progress, toasts);
 
   // ---- toasts
-  function toast(text, icon = '★') {
-    const t = document.createElement('div'); t.className = 'fx-toast';
-    const i = document.createElement('span'); i.className = 'fx-toast-icon'; i.setAttribute('aria-hidden', 'true'); i.textContent = icon;
-    const s = document.createElement('span'); s.textContent = text;
-    t.append(i, s); toasts.append(t);
-    while (toasts.children.length > 3) toasts.firstChild.remove();
-    setTimeout(() => { t.classList.add('fx-out'); setTimeout(() => t.remove(), still() ? 0 : 320); }, 2400);
+  // Structured notifications retain the legacy dcToast(text, icon) API.
+  const icons={ok:'✓',warn:'!',err:'✕'},active=new Map();
+  const el=(tag,cls,txt)=>{const n=document.createElement(tag);n.className=cls||'';n.dataset.fx='motion';if(txt!==undefined)n.textContent=txt;return n};
+  function toast(value,legacyIcon){
+    const o=typeof value==='string'?{title:value,icon:legacyIcon}:value||{},kind=Object.hasOwn(icons,o.kind)?o.kind:'ok';
+    if(o.key)for(const [n,entry] of active)if(n.dataset.key===o.key)entry.remove();
+    const t=el('div','fx-toast fx-'+kind+(o.stamp?' fx-stamped':'')+(o.variant==='telegram'?' fx-telegram':''));
+    if(o.key)t.dataset.key=o.key;
+    const icon=()=>{const i=el('span','fx-toast-icon',o.icon||icons[kind]);i.setAttribute('aria-hidden','true');return i};
+    if(o.variant==='telegram'){
+      t.append(el('span','fx-tg-head',o.head||'Telegram'),el('span','fx-tg-time',new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})),el('p','fx-tg-body',o.title||''));
+    }else{
+      if(o.img&&!document.documentElement.classList.contains('art-disabled')){const im=el('img','fx-toast-img');im.alt='';im.onerror=()=>im.replaceWith(icon());im.src=o.img;t.append(im)}else t.append(icon());
+      const txt=el('span','fx-toast-text');txt.append(el('b','',o.title||''));if(o.sub)txt.append(el('small','',o.sub));t.append(txt);
+      if(o.stamp){const g=el('span','fx-grain'),st=el('span','fx-stamp',o.stamp.text);g.setAttribute('aria-hidden','true');if(o.stamp.ink)st.style.setProperty('--ink',o.stamp.ink);g.append(st);t.append(g)}
+    }
+    let timer=null,removal=null,remaining=o.action?6000:4000,started=0,closed=false;
+    const pause=()=>{if(timer===null)return;clearTimeout(timer);timer=null;remaining=Math.max(0,remaining-(Date.now()-started))};
+    const remove=()=>{closed=true;pause();clearTimeout(removal);active.delete(t);t.remove()};
+    const close=()=>{if(closed)return;closed=true;pause();t.classList.add('fx-out');removal=setTimeout(remove,still()?0:320)};
+    const resume=()=>{if(closed||timer!==null||t.matches(':hover')||t.contains(document.activeElement))return;started=Date.now();timer=setTimeout(close,remaining)};
+    const acts=el('span','fx-toast-acts');
+    if(o.action){const b=el('button','fx-toast-act',o.action.label);b.type='button';b.onclick=()=>{if(closed)return;close();o.action.run?.()};acts.append(b)}
+    const x=el('button','fx-toast-x','✕');x.type='button';x.setAttribute('aria-label','Dismiss notification');x.onclick=close;acts.append(x);t.append(acts);
+    t.addEventListener('pointerenter',pause);t.addEventListener('pointerleave',resume);
+    t.addEventListener('focusin',pause);t.addEventListener('focusout',e=>{if(!t.contains(e.relatedTarget))queueMicrotask(resume)});
+    // Keep actionable feedback inside the active native modal, not behind its backdrop.
+    const host=[...document.querySelectorAll('dialog[open]')].at(-1)||document.body;
+    if(toasts.parentElement!==host)host.append(toasts);
+    toasts.append(t);active.set(t,{remove});
+    while(active.size>3)active.values().next().value.remove();
+    resume();return close;
   }
+  document.addEventListener('close',e=>{if(e.target===toasts.parentElement)([...document.querySelectorAll('dialog[open]')].at(-1)||document.body).append(toasts)},true);
+  new MutationObserver(()=>{if(!toasts.isConnected)document.body.append(toasts)}).observe(document.body,{childList:true,subtree:true});
   window.dcToast = toast;
 
   // ---- entrance: stagger cards inside the visible page
@@ -120,7 +147,9 @@
     if (b.dataset.star !== undefined) {
       const on = b.getAttribute('aria-pressed') === 'true';
       const name = (b.getAttribute('aria-label') || '').replace(/^(Remove|Save)\s+/, '').replace(/\s+favorite$/, '');
-      toast(on ? `${name} saved to your heroes` : `${name} removed from your heroes`, on ? '★' : '☆');
+      const art=b.closest('.tile,.profile-head,.hero-banner')?.querySelector('.hero-art img.ready');
+      if(on)toast({key:'fav',title:name,sub:'Added to favorites',img:art?.currentSrc||'',stamp:{text:'★ Favorite',ink:'var(--orange)'}});
+      else toast({key:'fav',title:name,sub:'Removed from favorites',icon:'☆'});
       if (!still()) {
         b.classList.remove('fx-pop'); void b.offsetWidth; b.classList.add('fx-pop');
         if (on) burst(e.clientX || b.getBoundingClientRect().left + 20, e.clientY || b.getBoundingClientRect().top + 20);
@@ -152,7 +181,7 @@
   // ---- other feedback
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('#saveTrial');
-    if (b) setTimeout(() => { const m = document.getElementById('saveMessage'); if (m && m.textContent.trim()) toast(m.textContent.trim(), '✓'); }, 60);
+    if (b && !window.CompanionFeedback) setTimeout(() => { const m = document.getElementById('saveMessage'); if (m && m.textContent.trim()) toast(m.textContent.trim(), '✓'); }, 60);
   });
 
   reduce.addEventListener && reduce.addEventListener('change', () => document.querySelectorAll('.fx-tilt').forEach(t => t.classList.toggle('fx-tilt', !still() && fine.matches)));
