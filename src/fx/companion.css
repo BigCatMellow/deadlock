@@ -394,12 +394,54 @@ html.art-disabled .ux-dialog-body::before{display:none}
     #learn .zip-chapter-nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:16px}
     #learn .zip-progress{font:700 .85rem/1 var(--game-head);text-transform:uppercase;color:var(--game-title)}
     #learn #openChapters,#learn #closeChapters{display:none!important}
-    #profile .proto-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-    #profile .proto-overview> *{grid-column:1/-1}
-    #profile .proto-overview .zip-gun,#profile .proto-overview .zip-build{grid-column:auto;min-width:0;padding:14px;border:1px solid var(--line);border-radius:4px;background:var(--surface2)}
-    #profile .zip-build .bar-label{display:none}
-    #profile .zip-build .zip-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:center;margin:12px 0}
-    #profile .zip-build .zip-numbers strong{display:block;font:750 2rem/1 var(--game-head)}
+    /* Hero overview dossier: group complete cards so the grid cannot strand a half row. */
+    #profile .proto-overview{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}
+    #profile .proto-overview> *{min-width:0}
+    #profile .proto-overview :is(h2,h3){margin:0 0 8px}
+    #profile .proto-overview p{margin:0}
+    #profile .zip-dossier-intro,#profile .zip-dossier-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
+    #profile .zip-dossier-intro{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+    #profile .zip-dossier-play,#profile .zip-dossier-loop,#profile .zip-gun,#profile .zip-build,#profile .zip-dossier-abilities,#profile .zip-dossier-mistake{min-width:0;padding:14px;border:1px solid var(--line);border-radius:4px;background:var(--surface2)}
+    #profile .zip-dossier-loop h3{font:750 1.15rem/1.2 var(--game-head);text-transform:uppercase;color:var(--game-title)}
+    #profile .zip-gun .feel-card{margin:0;padding:0;border:0;background:none;gap:0;min-width:0}
+    #profile .zip-gun .feel-icon{display:none}
+    #profile .zip-gun .feel-card>div{width:100%;min-width:0}
+    #profile .zip-gun .feel-plain{font-size:1rem;margin:3px 0 8px}
+    #profile .zip-gun .gun-table{margin:8px 0}
+    #profile .zip-gun .zip-weapon-snapshot{margin:10px 0 4px;padding-top:9px;border-top:1px solid var(--line);font-weight:650}
+    #profile .zip-gun .zip-weapon-note{font-size:.75rem}
+    #profile .zip-build{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+    #profile .zip-build .bar-label{font-size:0;margin:0}
+    #profile .zip-build .bar-label>span{display:none}
+    #profile .zip-build .bar-label:not(:has(button)){display:none}
+    #profile .zip-build .bar-label button{font-size:.76rem}
+    #profile .zip-build .zip-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:center;margin:6px 0;overflow-wrap:anywhere}
+    #profile .zip-build .zip-numbers strong{display:block;font:750 clamp(1.4rem,2.5vw,2rem)/1 var(--game-head)}
+    #profile .zip-build>button{align-self:start;min-height:44px}
+    #profile .zip-dossier-abilities .proto-abilities{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+    #profile .zip-ability-entry{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start;gap:12px;padding:11px 10px;min-width:0;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+    #profile .zip-ability-entry .proto-ability{width:44px;height:44px;align-self:center}
+    #profile .zip-ability-entry .proto-ability img{width:26px;height:26px}
+    #profile .zip-ability-copy{min-width:0;overflow-wrap:anywhere}
+    #profile .zip-ability-copy h3{font-size:.91rem;line-height:1.25;margin:0 0 4px}
+    #profile .zip-ability-copy p{font-size:.8rem;line-height:1.45;color:var(--muted)}
+    #profile .zip-dossier-mistake{border-color:var(--zip-brass-lo)}
+    #profile .profile-head.proto-profile.zip-dossier-header{grid-template-columns:minmax(0,1fr) minmax(96px,146px);min-height:0;padding:14px 18px;gap:18px}
+    #profile .profile-head.proto-profile.zip-dossier-header>.hero-art.large{grid-column:2;grid-row:1;max-width:146px;width:100%!important;justify-self:end;transform:rotate(2deg)}
+    #profile .profile-head.proto-profile.zip-dossier-header>.proto-copy{grid-column:1;grid-row:1}
+    #profile .profile-head.proto-profile.zip-dossier-header h1{font-size:clamp(1.9rem,4.4vw,3.6rem)!important;margin:0 0 10px}
+    #profile .zip-dossier-header .proto-stamps{gap:7px;margin:3px 0 8px}
+    #profile .zip-dossier-header .proto-stamp{font-size:.82rem;padding:5px 8px}
+    #profile .zip-dossier-header .proto-role{margin:7px 0 0}
+    @media(max-width:1100px){#profile .zip-dossier-abilities .proto-abilities{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){
+      #profile .zip-dossier-intro,#profile .zip-dossier-pair{grid-template-columns:minmax(0,1fr)}
+      #profile .profile-head.proto-profile.zip-dossier-header{grid-template-columns:minmax(0,1fr) minmax(76px,100px);gap:12px;padding:12px}
+      #profile .profile-head.proto-profile.zip-dossier-header>.hero-art.large{max-width:100px}
+      #profile .zip-dossier-header .proto-stamp{font-size:.72rem}
+      #profile .proto-overview{padding:10px;gap:10px}
+    }
+    @media(max-width:480px){#profile .zip-dossier-abilities .proto-abilities{grid-template-columns:minmax(0,1fr)}}
     #profile .mb-item.is-owned .mb-check{border:2px solid currentColor;padding:4px;border-radius:2px;font:700 .65rem/1 var(--game-head);transform:rotate(-4deg)}
     #profile .mb-item.is-owned .mb-check::after{content:" OWNED"}
     #profile .proto-counter-panel h3{color:var(--game-title);border-bottom:1px solid var(--line);padding-bottom:6px}
@@ -419,7 +461,6 @@ html.art-disabled .ux-dialog-body::before{display:none}
       .zip-trial-bars{grid-row:2;grid-column:2/-1}
       #learn .zip-learn-shell{grid-template-columns:minmax(0,1fr);gap:12px}
       #learn .zip-toc{max-height:240px;overflow:auto}
-      #profile .proto-overview{grid-template-columns:1fr}
       .ux-weapon-panel .ux-filter-block{display:block}.ux-weapon-panel .ux-filter-block h3{margin-bottom:5px}
       .top-controls{gap:3px}.top-controls button{min-width:44px;padding:5px}
     }
