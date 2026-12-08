@@ -107,7 +107,7 @@ if city_art.is_file():
     check("artAdd(" in js and "artRefresh()" in js and "art-disabled" in companion_css, "city art respects existing artwork controls")
     check("else document.body.append(next)" in js and "else page.prepend(next)" not in js, "fixed wallpaper is outside the animated route")
     check("next.append(image('wall-image',spec.wallpaper))" in js and "const key=spec.feature" in js, "wallpaper and feature art use separate scene assignments")
-    check("data-city-mode" in js and "functional" in js and "immersive" in js, "visual intensity is route dependent")
+    check("dataset.cityMode" in js and "data-city-mode" in companion_css and "functional" in js and "immersive" in js, "visual intensity is route dependent")
     check("position:absolute;top:10px;right:10px;z-index:3" in companion_css, "favorite star anchored to profile corner")
     check("prefers-reduced-motion" in companion_css and "pointer-events:none" in companion_css, "city art is noninteractive and motion safe")
     check(js.replace("</script", "<\\/script") in (ROOT / "dist" / "Deadlock_Companion.html").read_text(encoding="utf-8"), "standalone includes current city art")
