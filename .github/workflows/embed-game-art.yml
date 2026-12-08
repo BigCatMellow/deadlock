@@ -1,16 +1,16 @@
 name: Build and test offline companion artwork
 on:
   push:
-    branches: [docs/embed-game-art]
+    branches: [ui/roster-filter-modal]
     paths: [.github/workflows/embed-game-art.yml, "tests/**", "src/**"]
 permissions:
   contents: write
 concurrency:
-  group: deadlock-embed-game-art
+  group: deadlock-roster-merge-build
   cancel-in-progress: false
 jobs:
   build:
-    if: github.repository == 'BigCatMellow/deadlock' && github.ref == 'refs/heads/docs/embed-game-art'
+    if: github.repository == 'BigCatMellow/deadlock' && github.ref == 'refs/heads/ui/roster-filter-modal'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -36,5 +36,5 @@ jobs:
           git add -- dist/Deadlock_Companion.html
           git diff --cached --quiet && exit 0
           test "$(git diff --cached --name-only)" = "dist/Deadlock_Companion.html"
-          git commit -m "Build and verify embedded artwork on PR branch"
-          git push origin HEAD:refs/heads/docs/embed-game-art
+          git commit -m "Build and verify reconciled standalone"
+          git push origin HEAD:refs/heads/ui/roster-filter-modal

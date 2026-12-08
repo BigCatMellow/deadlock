@@ -26,7 +26,32 @@
   function shopGroups(list){
     return [1,2,3,4,5].map(tier=>({tier,columns:['Orange','Green','Purple'].map(color=>({color,items:list.filter(i=>i.tier===tier&&i.color===color)}))}));
   }
-  if(typeof module==='object'&&module.exports){module.exports={cleanExtras,backupEnvelope,backupCore,shopGroups};return}
+  // Match curated item tags, not inferred numerical stats or hero recommendations.
+  const shopPurposeOptions=[
+    ['','Any purpose',/.*/],
+    ['weapon','Weapon damage',/\b(?:weapon damage|bullet damage|headshot|projectile speed)\b/i],
+    ['fire','Fire rate',/\bfire rate\b(?! reduction)/i],
+    ['ammo','Ammo / reload',/\b(?:ammo|magazine|reload)\b/i],
+    ['spirit','Spirit damage / power',/\bspirit (?:damage|power)\b(?! reduction)|\barea damage\b.*\bspirit\b|\bspirit on hit\b/i],
+    ['cooldown','Cooldown / charges',/\b(?:cooldown|charges)\b/i],
+    ['range','Range / duration',/\b(?:range|duration)\b/i],
+    ['healing','Healing / regeneration',/\b(?:healing|regeneration)\b/i],
+    ['lifesteal','Lifesteal',/\blifesteal\b/i],
+    ['survival','Health / barriers',/\b(?:health(?! cost)|barrier|survival|invulnerability)\b/i],
+    ['defense','Resistances / defense',/\b(?:resistance(?! shred)|defense|parry)\b/i],
+    ['mobility','Mobility / stamina',/\b(?:mobility|stamina|escape|stealth)\b/i],
+    ['control','Crowd control',/\b(?:crowd control|slow|silence|disarm|stun|fire rate reduction|spirit power reduction)\b/i],
+    ['antiheal','Anti-heal',/\banti heal\b/i],
+    ['shred','Resistance shred',/\b(?:resistance shred|armor piercer)\b/i],
+    ['cleanse','Cleanse / debuff defense',/\b(?:cleanse|dispel|debuff resistance|crowd control immunity)\b/i],
+    ['melee','Melee',/\bmelee\b/i],
+    ['economy','Farming / scaling',/\b(?:farm|economy|scaling)\b/i]
+  ];
+  function shopMatches(item,{color='',tier='',purpose=''}={}){
+    const option=shopPurposeOptions.find(([id])=>id===purpose);
+    return (!color||item.color===color)&&(!tier||item.tier===Number(tier))&&Boolean(option?.[2].test(item.tags||''));
+  }
+  if(typeof module==='object'&&module.exports){module.exports={cleanExtras,backupEnvelope,backupCore,shopGroups,shopMatches,shopPurposeOptions};return}
   const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;n.dataset.fx='ux';return n};
   const button=(txt,fn,cls='')=>{const b=el('button',cls,txt);b.type='button';b.onclick=fn;return b};
   const byId=id=>document.getElementById(id);
@@ -148,6 +173,8 @@
     },opener)
   }
   const FILTER_IDS=['gun_fires','gun_range','tagFilter','viewFilter'];
+  // Profile links can activate additional legacy filters; expose those while active so they can be cleared.
+  const rosterFilterIds=()=>[...FILTER_IDS,...['weaponFilter','colorFilter',...GUN_IDS].filter(id=>!FILTER_IDS.includes(id)&&byId(id).value)];
   const fireFilter=byId('gun_fires');if(fireFilter){for(const o of [...fireFilter.options])if(['beam','splash'].includes(o.value.toLowerCase()))o.remove();fireFilter.add(new Option('Other','Other'))}
   const styleFilter=byId('tagFilter');if(styleFilter){const allowed=['Gunplay','Mobility','Control','Support','Assassin','Tank / brawler'];for(const o of [...styleFilter.options])if(o.value&&!allowed.includes(o.value))o.remove()}
   for(const o of [...byId('viewFilter').options])if(o.value==='shortlist')o.remove();
@@ -167,68 +194,69 @@
   function openFilters(opener){
     modal('filters','Filter heroes',(body,footer,d)=>{
       const done=button('',()=>d.close(),'primary');
-      const redraw=()=>{filterGroups(body,FILTER_IDS,redraw);done.textContent='Show '+heroes.filter(h=>filtered(h)).length+' heroes';ux.syncRosterMode()};
+      const redraw=()=>{filterGroups(body,rosterFilterIds(),redraw);done.textContent='Show '+heroes.filter(h=>filtered(h)).length+' heroes';ux.syncRosterMode()};
       footer.append(button('Reset',()=>{clearFilters();redraw()}),done);redraw()
     },opener)
   }
-  const heroFilters=byId('heroFilters'),modebar=el('div','ux-modebar'),weaponPanel=el('div','ux-weapon-panel'),active=el('div','ux-active');
-  const allMode=button('All heroes',()=>{clearFilters();go('heroes');ux.syncRosterMode()}),favMode=button('Favorites',()=>{byId('viewFilter').value='favorites';go('heroes');renderHeroes();ux.syncRosterMode()});
-  modebar.append(allMode,favMode);heroFilters.before(modebar);heroFilters.after(weaponPanel,active);
+  // The roster exposes its filters only through the existing native dialog.
   ux.syncRosterMode=()=>{
-    const fav=byId('viewFilter').value==='favorites';
-    allMode.setAttribute('aria-pressed',String(!fav));favMode.setAttribute('aria-pressed',String(fav));
-    weaponPanel.hidden=false;filterGroups(weaponPanel,FILTER_IDS,()=>ux.syncRosterMode());
-    active.replaceChildren();
-    const ids=FILTER_IDS.filter(id=>byId(id).value);
-    for(const id of ids){const s=byId(id);active.append(button(s.selectedOptions[0]?.textContent+' ×',()=>{setSelect(s,'');ux.syncRosterMode()}))}
+    const ids=rosterFilterIds().filter(id=>byId(id).value);
     byId('filterToggle').textContent='Filters'+(ids.length?' ('+ids.length+')':'');byId('filterToggle').setAttribute('aria-haspopup','dialog');byId('filterToggle').removeAttribute('aria-expanded');
     byId('heroActive').classList.add('ux-hidden');
   };
   ux.renderWeaponMode=()=>{renderHeroes();ux.syncRosterMode()};
   byId('filterToggle').onclick=()=>openFilters(byId('filterToggle'));
   byId('heroGrid')&&new MutationObserver(()=>ux.syncRosterMode()).observe(byId('heroGrid'),{childList:true});
-  // Shop board uses the existing search/filter controls and detail modal.
+  // Shop board: search and build-purpose filters share the same result set.
   const itemColor=byId('itemColor'),itemTier=byId('itemTier');
+  let itemPurpose='';
   const itemFilter=button('Filters',()=>openItemFilters(),'ux-item-filter');
   itemFilter.id='itemFilterToggle';itemFilter.setAttribute('aria-haspopup','dialog');
   itemColor.classList.add('ux-hidden');itemTier.classList.add('ux-hidden');byId('clearItems').classList.add('ux-hidden');
   byId('itemSearch').after(itemFilter);
+  const clearItems=byId('clearItems'),originalClearItems=clearItems.onclick;
+  clearItems.onclick=()=>{itemPurpose='';originalClearItems()};
+  const itemResults=(filters,q=byId('itemSearch').value.trim())=>items.filter(i=>shopMatches(i,filters)&&matches(q,itemText(i)));
   const itemColorOptions=[['','All categories'],['Orange','Weapon'],['Green','Vitality'],['Purple','Spirit']];
   const itemTierOptions=[['','All tiers'],['1','Tier 1'],['2','Tier 2'],['3','Tier 3'],['4','Tier 4'],['5','Brawl legendary']];
   function openItemFilters(){
     window.CompanionItemTips?.hide();
     modal('item-filters','Item filters',(body,footer,d)=>{
-      let color=itemColor.value,tier=itemTier.value;
+      let color=itemColor.value,tier=itemTier.value,purpose=itemPurpose;
+      const apply=button('',()=>{itemColor.value=color;itemTier.value=tier;itemPurpose=purpose;renderItems();d.close()},'primary');
+      const updateCount=()=>{apply.textContent='Show '+itemResults({color,tier,purpose}).length+' items'};
       function group(label,entries,get,set){
         body.append(el('h3','',label));
         const g=el('div','ux-segments ux-item-filter-options');g.setAttribute('role','group');g.setAttribute('aria-label',label);
-        for(const [v,label] of entries){const b=button(label,()=>{set(v);refresh()});b.dataset.value=v;g.append(b)}
+        for(const [v,label] of entries){const b=button(label,()=>{set(v);refresh();updateCount()});b.dataset.value=v;g.append(b)}
         const refresh=()=>[...g.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===get())));
         body.append(g);refresh();return refresh;
       }
       const syncColor=group('Category',itemColorOptions,()=>color,v=>color=v);
       const syncTier=group('Tier',itemTierOptions,()=>tier,v=>tier=v);
-      footer.append(button('Reset',()=>{color='';tier='';syncColor();syncTier()}),button('Cancel',()=>d.close()),button('Apply filters',()=>{itemColor.value=color;itemTier.value=tier;renderItems();d.close()},'primary'));
+      body.append(el('p','muted small','Find items by the effects in the companion’s item notes. Choose a purpose and combine it with category, tier or search.'));
+      const syncPurpose=group('Build purpose',shopPurposeOptions.map(([id,label])=>[id,label]),()=>purpose,v=>purpose=v);
+      footer.append(button('Reset',()=>{color='';tier='';purpose='';syncColor();syncTier();syncPurpose();updateCount()}),button('Cancel',()=>d.close()),apply);
+      updateCount();
     },itemFilter)
   }
   ux.renderItems=()=>{
     const q=byId('itemSearch').value.trim(),c=byId('itemColor').value,t=byId('itemTier').value;
     const grid=byId('itemGrid');grid.classList.add('ux-shop');grid.dataset.color=c||'';
-    const colorsShown=c?[c]:colors;
-    const visible=items.filter(i=>(!t||i.tier===Number(t))&&colorsShown.includes(i.color)&&matches(q,itemText(i)));
+    const visible=itemResults({color:c,tier:t,purpose:itemPurpose},q);
     byId('itemCount').textContent=visible.length+' of '+items.length;
-    const activeCount=Number(Boolean(c))+Number(Boolean(t));
+    const activeCount=Number(Boolean(c))+Number(Boolean(t))+Number(Boolean(itemPurpose));
     itemFilter.textContent='Filters'+(activeCount?' ('+activeCount+')':'');
     grid.replaceChildren();
-    for(const group of shopGroups(items).filter(g=>!t||g.tier===Number(t))){
+    for(const group of shopGroups(visible).filter(g=>g.columns.some(column=>column.items.length))){
       const section=el('section','ux-shop-tier');section.append(el('h2','',group.tier===5?'Street Brawl legendary':'Tier '+group.tier));const row=el('div','ux-shop-row');section.append(row);
       for(const column of group.columns){const i=colors.indexOf(column.color),col=el('div','ux-shop-col');col.dataset.color=column.color;col.style.setProperty('--ux-color','var(--'+column.color.toLowerCase()+')');col.append(el('h3','',cats[i]));const tiles=el('div','ux-shop-items');
-        for(const item of column.items){const hit=!q||matches(q,itemText(item)),b=el('button','ux-shop-tile'+(q?(hit?' ux-hit':' ux-dim'):''));b.type='button';b.dataset.item=item.name;b.innerHTML=itemArt(item)+'<span>'+esc(item.name)+'</span>';b.setAttribute('aria-label',item.name+' · '+cats[i]+' · '+(group.tier===5?'Brawl legendary':'Tier '+group.tier));tiles.append(b)}
+        for(const item of column.items){const b=el('button','ux-shop-tile');b.type='button';b.dataset.item=item.name;b.innerHTML=itemArt(item)+'<span>'+esc(item.name)+'</span>';b.setAttribute('aria-label',item.name+' · '+cats[i]+' · '+(group.tier===5?'Brawl legendary':'Tier '+group.tier));tiles.append(b)}
         if(!column.items.length)tiles.append(el('span','muted small','No items'));col.append(tiles);row.append(col)
       }
       grid.append(section)
     }
-    if(!visible.length)grid.prepend(el('p','notice','No items match these filters. Try another search or category.'));
+    if(!visible.length)grid.prepend(el('p','notice','No items match these filters. Try another search, purpose, category or tier.'));
     artRefresh()
   };
   // Compare aligned rows, no inferred winners.
