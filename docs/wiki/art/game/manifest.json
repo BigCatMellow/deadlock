@@ -1,6 +1,6 @@
 {
   "purpose": "Illustrations for the free unofficial Deadlock Companion guide, not a standalone asset dump.",
-  "credit": "Valve Corporation; public image delivery via Steam or Deadlock API",
+  "credit": "Valve Corporation; public image delivery via Steam, Deadlock API or credited Deadlock Open Assets contributors",
   "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
   "scope": "44 guide heroes, 176 guide abilities, 173 guide items, selected promotional/environment art. No hidden heroes, models, audio, fonts or executable assets.",
   "assets": [
@@ -276,6 +276,27 @@
       ],
       "bytes": 4703,
       "sha256": "2e2e921f29f70f8ea81f5d078bfd0495c7dee1241e1c4edab5205a8d56f64fcc"
+    },
+    {
+      "key": "abilities/bebop/2-sticky-bomb",
+      "category": "ability",
+      "name": "Sticky Bomb",
+      "hero": "Bebop",
+      "path": "docs/wiki/art/game/abilities/bebop/2-sticky-bomb.png",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bebop/bebop_sticky_bomb.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        137,
+        137
+      ],
+      "dimensions": [
+        137,
+        137
+      ],
+      "bytes": 7994,
+      "sha256": "96516a5319edfad628ad99226c575216d8c9b69f44886f60b2843facff11f04c"
     },
     {
       "key": "abilities/bebop/3-grapple-arm",
@@ -1391,6 +1412,27 @@
       "sha256": "ef3293063a1536a8fc83435c9d72909462b6e2902c8d442ba5900f420ca870b8"
     },
     {
+      "key": "abilities/kelvin/4-frozen-shelter",
+      "category": "ability",
+      "name": "Frozen Shelter",
+      "hero": "Kelvin",
+      "path": "docs/wiki/art/game/abilities/kelvin/4-frozen-shelter.png",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/kelvin/frozen_shelter.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        137,
+        137
+      ],
+      "dimensions": [
+        137,
+        137
+      ],
+      "bytes": 11500,
+      "sha256": "799e8e212c8652367238a8db3b366358de3b3933dd31379728eb2c5619af51a8"
+    },
+    {
       "key": "abilities/lady-geist/1-essence-bomb",
       "category": "ability",
       "name": "Essence Bomb",
@@ -2420,6 +2462,27 @@
       "sha256": "41d0490951c3e8fa7c018908f690d6e3d4a1fe0ce3e09b53519aaf493166d80f"
     },
     {
+      "key": "abilities/seven/2-static-charge",
+      "category": "ability",
+      "name": "Static Charge",
+      "hero": "Seven",
+      "path": "docs/wiki/art/game/abilities/seven/2-static-charge.png",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/giga_static.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        137,
+        137
+      ],
+      "dimensions": [
+        137,
+        137
+      ],
+      "bytes": 4066,
+      "sha256": "48900ac9d10369783cd1cc4de1aac1d69b1a3919009f21e316d3d131b82359a6"
+    },
+    {
       "key": "abilities/seven/3-power-surge",
       "category": "ability",
       "name": "Power Surge",
@@ -2651,6 +2714,48 @@
       "sha256": "3af4c15aee69ea10d26d0b9def44187106200169b9ebd05a7d68c8c6bcd5f248"
     },
     {
+      "key": "abilities/sinclair/2-spectral-assistant",
+      "category": "ability",
+      "name": "Spectral Assistant",
+      "hero": "Sinclair",
+      "path": "docs/wiki/art/game/abilities/sinclair/2-spectral-assistant.png",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/magician/magician_cloneturret.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        137,
+        137
+      ],
+      "dimensions": [
+        137,
+        137
+      ],
+      "bytes": 4537,
+      "sha256": "7e7e2a0f7f8b4cfd4087bfaac40c552267c9535d8a18c72b71631d21be9bef27"
+    },
+    {
+      "key": "abilities/sinclair/3-rabbit-hex",
+      "category": "ability",
+      "name": "Rabbit Hex",
+      "hero": "Sinclair",
+      "path": "docs/wiki/art/game/abilities/sinclair/3-rabbit-hex.png",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/magician/magician_animalcurse.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        137,
+        137
+      ],
+      "dimensions": [
+        137,
+        137
+      ],
+      "bytes": 3349,
+      "sha256": "bf3a0bf66ab37e58325b531ed6de6e99fbc65b66aa0fc16943157375aaa490a0"
+    },
+    {
       "key": "abilities/sinclair/4-audience-participation",
       "category": "ability",
       "name": "Audience Participation",
@@ -2672,6 +2777,27 @@
       "sha256": "d8c946d45ce3843421675a55f454efdbac3eb318f492f1374383a67b578e55a6"
     },
     {
+      "key": "abilities/solomon/1-setup-bishop",
+      "category": "ability",
+      "name": "Setup Bishop",
+      "hero": "Solomon",
+      "path": "docs/wiki/art/game/abilities/solomon/1-setup-bishop.png",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/chess/chessmaster_bishop.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        137,
+        137
+      ],
+      "dimensions": [
+        137,
+        137
+      ],
+      "bytes": 1975,
+      "sha256": "e0ed46d02f6b6a7dbb749be2c56cdbfaf44226faf8a9e868b85e15d27b80ae3e"
+    },
+    {
       "key": "abilities/solomon/2-kingside-knight",
       "category": "ability",
       "name": "Kingside Knight",
@@ -2691,6 +2817,48 @@
       ],
       "bytes": 2063,
       "sha256": "12a5dae09de6b16982c059eea9ee1cf1ed3fabd66802c7316f0e8898b87e0e8e"
+    },
+    {
+      "key": "abilities/solomon/3-rook-battery",
+      "category": "ability",
+      "name": "Rook Battery",
+      "hero": "Solomon",
+      "path": "docs/wiki/art/game/abilities/solomon/3-rook-battery.png",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/chess/chessmaster_rook.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        137,
+        137
+      ],
+      "dimensions": [
+        137,
+        137
+      ],
+      "bytes": 7862,
+      "sha256": "7f7d866bc466012c8a1dd157c7842dcbdb176582fdd7e7951b813708dcea423f"
+    },
+    {
+      "key": "abilities/solomon/4-develop-queen",
+      "category": "ability",
+      "name": "Develop Queen",
+      "hero": "Solomon",
+      "path": "docs/wiki/art/game/abilities/solomon/4-develop-queen.png",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/chess/chessmaster_queen.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        137,
+        137
+      ],
+      "dimensions": [
+        137,
+        137
+      ],
+      "bytes": 5402,
+      "sha256": "3bedcbcba3637c750675e30e6e0873a4a412ef6d04e04dab75ea22e48c96485a"
     },
     {
       "key": "abilities/the-doorman/1-call-bell",
@@ -6578,6 +6746,29 @@
       "sha256": "37c77ac1f15e4e7d063959a17f64826f8d9a83c0cbf9a72fc1df9448e12b2ec3"
     },
     {
+      "key": "items/blood-tribute",
+      "category": "item",
+      "name": "Blood Tribute",
+      "hero": null,
+      "path": "docs/wiki/art/game/items/blood-tribute.png",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/weapon/blood_tribute.png",
+      "source_page": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/weapon/blood_tribute.png",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 22015,
+      "sha256": "14886b01bb859387ff627c9a7eb9df535291a0864f7b92db1a82e4dc6d2ab0ab",
+      "delivery_credit": "Deadlock Open Assets contributors",
+      "source_terms": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/LICENSE"
+    },
+    {
       "key": "items/boundless-spirit",
       "category": "item",
       "name": "Boundless Spirit",
@@ -6746,6 +6937,29 @@
       "sha256": "9a71800604b54119060caa82097773ca588b52682d0b235271e4e1e92d4f0286"
     },
     {
+      "key": "items/cloak-of-opportunity",
+      "category": "item",
+      "name": "Cloak of Opportunity",
+      "hero": null,
+      "path": "docs/wiki/art/game/items/cloak-of-opportunity.png",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/brawl/cloak_of_opportunity.png",
+      "source_page": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/brawl/cloak_of_opportunity.png",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 61541,
+      "sha256": "6034462748f2b599f75a6be1efad4545778e28ad4e6e0a41d01ca79a332fffdc",
+      "delivery_credit": "Deadlock Open Assets contributors",
+      "source_terms": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/LICENSE"
+    },
+    {
       "key": "items/close-quarters",
       "category": "item",
       "name": "Close Quarters",
@@ -6830,6 +7044,29 @@
       "sha256": "9c65d06ed24d9992bba1ea0a59e1b156a528cd0355d81d5bc1e3cfcaa7ff567a"
     },
     {
+      "key": "items/counterspell",
+      "category": "item",
+      "name": "Counterspell",
+      "hero": null,
+      "path": "docs/wiki/art/game/items/counterspell.png",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/vitality/counterspell.png",
+      "source_page": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/vitality/counterspell.png",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 72181,
+      "sha256": "8044c2d03bf531158c898947e5eff66a0c4961e4b38c67b9ab66fc7657959cb9",
+      "delivery_credit": "Deadlock Open Assets contributors",
+      "source_terms": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/LICENSE"
+    },
+    {
       "key": "items/crippling-headshot",
       "category": "item",
       "name": "Crippling Headshot",
@@ -6870,6 +7107,29 @@
       ],
       "bytes": 2646,
       "sha256": "77bb9c1ab6211c64c43cc94266c583008f5a23e834996bca3ab057c0cf948556"
+    },
+    {
+      "key": "items/cultist-sacrifice",
+      "category": "item",
+      "name": "Cultist Sacrifice",
+      "hero": null,
+      "path": "docs/wiki/art/game/items/cultist-sacrifice.png",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/weapon/cultist_sacrifice.png",
+      "source_page": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/weapon/cultist_sacrifice.png",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 57772,
+      "sha256": "d2892fd2b8451bf0581030395f8c464b8ead888ab380c86301da10221e99fea1",
+      "delivery_credit": "Deadlock Open Assets contributors",
+      "source_terms": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/LICENSE"
     },
     {
       "key": "items/cursed-relic",
@@ -7061,6 +7321,29 @@
       "sha256": "d4e15a7a387641e4d2abc2d6e0a6b19a7b9c570873371bfd1806bbcc04941818"
     },
     {
+      "key": "items/electric-slippers",
+      "category": "item",
+      "name": "Electric Slippers",
+      "hero": null,
+      "path": "docs/wiki/art/game/items/electric-slippers.png",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/brawl/electric_slippers.png",
+      "source_page": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/brawl/electric_slippers.png",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 65298,
+      "sha256": "26bb38fec8ee63468bc61c3c0d125b68ca967b1736f4880f457b7d2abc4b2ab6",
+      "delivery_credit": "Deadlock Open Assets contributors",
+      "source_terms": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/LICENSE"
+    },
+    {
       "key": "items/enchanter-s-emblem",
       "category": "item",
       "name": "Enchanter's Emblem",
@@ -7145,6 +7428,29 @@
       "sha256": "30bff8b1ab41b660fbb7a49c14214405dd10f17e77371de1f9036ed84583dd20"
     },
     {
+      "key": "items/eternal-gift",
+      "category": "item",
+      "name": "Eternal Gift",
+      "hero": null,
+      "path": "docs/wiki/art/game/items/eternal-gift.png",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/brawl/eternal_gift.png",
+      "source_page": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/brawl/eternal_gift.png",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 84647,
+      "sha256": "8d015a5441a5e07039cb994e95c047f21f2290c30a92df085ecc76f462cefc4f",
+      "delivery_credit": "Deadlock Open Assets contributors",
+      "source_terms": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/LICENSE"
+    },
+    {
       "key": "items/ethereal-shift",
       "category": "item",
       "name": "Ethereal Shift",
@@ -7164,6 +7470,29 @@
       ],
       "bytes": 5829,
       "sha256": "7e962f2643460d4b2982f646b627317c32bae00501b519b9a03fb118a54b41c0"
+    },
+    {
+      "key": "items/express-shot",
+      "category": "item",
+      "name": "Express Shot",
+      "hero": null,
+      "path": "docs/wiki/art/game/items/express-shot.png",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/weapon/express_shot.png",
+      "source_page": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/weapon/express_shot.png",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 86224,
+      "sha256": "257f1397421999fab87046ad3d75384cd4355fe8eb84e0a7727794901ba0f5a3",
+      "delivery_credit": "Deadlock Open Assets contributors",
+      "source_terms": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/LICENSE"
     },
     {
       "key": "items/extended-magazine",
@@ -8615,6 +8944,29 @@
       "sha256": "27cefd1da0f8bccc5b0b0f30473529ed230741cc13493932b24cc53036512731"
     },
     {
+      "key": "items/rebuttal",
+      "category": "item",
+      "name": "Rebuttal",
+      "hero": null,
+      "path": "docs/wiki/art/game/items/rebuttal.png",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/vitality/rebuttal.png",
+      "source_page": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/vitality/rebuttal.png",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 58437,
+      "sha256": "8646cb4e48d35245de4a5d2fc75bcf534f99a766124cf1cc89590a6d63517e36",
+      "delivery_credit": "Deadlock Open Assets contributors",
+      "source_terms": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/LICENSE"
+    },
+    {
       "key": "items/recharging-rush",
       "category": "item",
       "name": "Recharging Rush",
@@ -8762,6 +9114,29 @@
       "sha256": "a47d83e159da78785556f1caed22eaf9e95ac505ac181e8f3d04bfebebeb182c"
     },
     {
+      "key": "items/runed-gauntlets",
+      "category": "item",
+      "name": "Runed Gauntlets",
+      "hero": null,
+      "path": "docs/wiki/art/game/items/runed-gauntlets.png",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/brawl/runed_gauntlets.png",
+      "source_page": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/brawl/runed_gauntlets.png",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 80089,
+      "sha256": "e4061937feac1c6eb4705064463d92b326fb07f9e0085ae15b0f2221251ce194",
+      "delivery_credit": "Deadlock Open Assets contributors",
+      "source_terms": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/LICENSE"
+    },
+    {
       "key": "items/rusted-barrel",
       "category": "item",
       "name": "Rusted Barrel",
@@ -8823,6 +9198,29 @@
       ],
       "bytes": 1967,
       "sha256": "990ded5d8194135d14087158960cabd05eba26d26d68caf625e600b71ebb46c6"
+    },
+    {
+      "key": "items/shadow-strike",
+      "category": "item",
+      "name": "Shadow Strike",
+      "hero": null,
+      "path": "docs/wiki/art/game/items/shadow-strike.png",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/brawl/shadow_strike.png",
+      "source_page": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/brawl/shadow_strike.png",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 80008,
+      "sha256": "f9b457f9b87f1d720f4c9a431b284b161a99ff7ff22307a1f5fdc26ca3e48934",
+      "delivery_credit": "Deadlock Open Assets contributors",
+      "source_terms": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/LICENSE"
     },
     {
       "key": "items/shadow-weave",
@@ -8909,6 +9307,27 @@
       "sha256": "b25ec5a5ebd9d7b8e896da603e8b1b593217bb188147ded9ca849780dc6bb01b"
     },
     {
+      "key": "items/silencer",
+      "category": "item",
+      "name": "Silencer",
+      "hero": null,
+      "path": "docs/wiki/art/game/items/silencer.png",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/emp_bullets.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        128,
+        128
+      ],
+      "dimensions": [
+        128,
+        128
+      ],
+      "bytes": 1929,
+      "sha256": "ca8d69e957d8ad2ecf29b0a4289c157efea8ce7b0595ccc8ae8b49612d215afc"
+    },
+    {
       "key": "items/siphon-bullets",
       "category": "item",
       "name": "Siphon Bullets",
@@ -8970,6 +9389,52 @@
       ],
       "bytes": 2325,
       "sha256": "996dc6ba13962d3751be03fee8b630c9db25c0d7bc21a3d11c588ce7cbcf148e"
+    },
+    {
+      "key": "items/spellbreaker",
+      "category": "item",
+      "name": "Spellbreaker",
+      "hero": null,
+      "path": "docs/wiki/art/game/items/spellbreaker.png",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/vitality/spellbreaker.png",
+      "source_page": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/vitality/spellbreaker.png",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 20017,
+      "sha256": "17e0b1d9e5fd1a74120d184fe5745ba7f11865735d644c1747e9aaa278d5886b",
+      "delivery_credit": "Deadlock Open Assets contributors",
+      "source_terms": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/LICENSE"
+    },
+    {
+      "key": "items/spellslinger",
+      "category": "item",
+      "name": "Spellslinger",
+      "hero": null,
+      "path": "docs/wiki/art/game/items/spellslinger.png",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/weapon/spellslinger_headshots.png",
+      "source_page": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/weapon/spellslinger_headshots.png",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 72159,
+      "sha256": "e57ea6fd1466b3cf65c2f62e9018b320a26d5170d58bc7c1f4f89a804f6fe80b",
+      "delivery_credit": "Deadlock Open Assets contributors",
+      "source_terms": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/LICENSE"
     },
     {
       "key": "items/spirit-burn",
@@ -9455,6 +9920,29 @@
       "sha256": "60c1721bea7897eb9cbe7d87d238366654c04cd59106abb5a14a37d303e9fe01"
     },
     {
+      "key": "items/transcendent-cooldown",
+      "category": "item",
+      "name": "Transcendent Cooldown",
+      "hero": null,
+      "path": "docs/wiki/art/game/items/transcendent-cooldown.png",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/spirit/transcendent_cooldown.png",
+      "source_page": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/spirit/transcendent_cooldown.png",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 75791,
+      "sha256": "877bc587e1fd34be1051e9fd5bda67f5a62bc03366acf53a7bc9779be527eadc",
+      "delivery_credit": "Deadlock Open Assets contributors",
+      "source_terms": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/LICENSE"
+    },
+    {
       "key": "items/trophy-collector",
       "category": "item",
       "name": "Trophy Collector",
@@ -9474,6 +9962,29 @@
       ],
       "bytes": 3380,
       "sha256": "49534feed3da51b8d7aec1dbfc016af2883e7fd2b8508a0d56ccb0884626165a"
+    },
+    {
+      "key": "items/unstable-concoction",
+      "category": "item",
+      "name": "Unstable Concoction",
+      "hero": null,
+      "path": "docs/wiki/art/game/items/unstable-concoction.png",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/brawl/unstable_concoction.png",
+      "source_page": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/brawl/unstable_concoction.png",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 72372,
+      "sha256": "b574d0faedb492b8b310c2c529a03974a71b93a2ba498373971fb623c98a394d",
+      "delivery_credit": "Deadlock Open Assets contributors",
+      "source_terms": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/LICENSE"
     },
     {
       "key": "items/unstoppable",
@@ -9835,126 +10346,6 @@
   ],
   "missing": [
     {
-      "key": "abilities/bebop/2-sticky-bomb",
-      "category": "ability",
-      "name": "Sticky Bomb",
-      "hero": "Bebop",
-      "missing": true,
-      "reason": "No unambiguous public image match"
-    },
-    {
-      "key": "abilities/kelvin/4-frozen-shelter",
-      "category": "ability",
-      "name": "Frozen Shelter",
-      "hero": "Kelvin",
-      "missing": true,
-      "reason": "No unambiguous public image match"
-    },
-    {
-      "key": "abilities/seven/2-static-charge",
-      "category": "ability",
-      "name": "Static Charge",
-      "hero": "Seven",
-      "missing": true,
-      "reason": "No unambiguous public image match"
-    },
-    {
-      "key": "abilities/sinclair/2-spectral-assistant",
-      "category": "ability",
-      "name": "Spectral Assistant",
-      "hero": "Sinclair",
-      "missing": true,
-      "reason": "No unambiguous public image match"
-    },
-    {
-      "key": "abilities/sinclair/3-rabbit-hex",
-      "category": "ability",
-      "name": "Rabbit Hex",
-      "hero": "Sinclair",
-      "missing": true,
-      "reason": "No unambiguous public image match"
-    },
-    {
-      "key": "abilities/solomon/1-setup-bishop",
-      "category": "ability",
-      "name": "Setup Bishop",
-      "hero": "Solomon",
-      "missing": true,
-      "reason": "No unambiguous public image match"
-    },
-    {
-      "key": "abilities/solomon/3-rook-battery",
-      "category": "ability",
-      "name": "Rook Battery",
-      "hero": "Solomon",
-      "missing": true,
-      "reason": "No unambiguous public image match"
-    },
-    {
-      "key": "abilities/solomon/4-develop-queen",
-      "category": "ability",
-      "name": "Develop Queen",
-      "hero": "Solomon",
-      "missing": true,
-      "reason": "No unambiguous public image match"
-    },
-    {
-      "key": "items/blood-tribute",
-      "category": "item",
-      "name": "Blood Tribute",
-      "hero": null,
-      "missing": true,
-      "reason": "No unambiguous public image match"
-    },
-    {
-      "key": "items/cloak-of-opportunity",
-      "category": "item",
-      "name": "Cloak of Opportunity",
-      "hero": null,
-      "missing": true,
-      "reason": "No unambiguous public image match"
-    },
-    {
-      "key": "items/counterspell",
-      "category": "item",
-      "name": "Counterspell",
-      "hero": null,
-      "missing": true,
-      "reason": "UnidentifiedImageError: cannot identify image file <_io.BytesIO object at 0x7823cb9c84a0>"
-    },
-    {
-      "key": "items/cultist-sacrifice",
-      "category": "item",
-      "name": "Cultist Sacrifice",
-      "hero": null,
-      "missing": true,
-      "reason": "No unambiguous public image match"
-    },
-    {
-      "key": "items/electric-slippers",
-      "category": "item",
-      "name": "Electric Slippers",
-      "hero": null,
-      "missing": true,
-      "reason": "No unambiguous public image match"
-    },
-    {
-      "key": "items/eternal-gift",
-      "category": "item",
-      "name": "Eternal Gift",
-      "hero": null,
-      "missing": true,
-      "reason": "No unambiguous public image match"
-    },
-    {
-      "key": "items/express-shot",
-      "category": "item",
-      "name": "Express Shot",
-      "hero": null,
-      "missing": true,
-      "reason": "No unambiguous public image match"
-    },
-    {
       "key": "items/frostbite-charm",
       "category": "item",
       "name": "Frostbite Charm",
@@ -9971,73 +10362,9 @@
       "reason": "No unambiguous public image match"
     },
     {
-      "key": "items/rebuttal",
-      "category": "item",
-      "name": "Rebuttal",
-      "hero": null,
-      "missing": true,
-      "reason": "UnidentifiedImageError: cannot identify image file <_io.BytesIO object at 0x7823cb9c9210>"
-    },
-    {
-      "key": "items/runed-gauntlets",
-      "category": "item",
-      "name": "Runed Gauntlets",
-      "hero": null,
-      "missing": true,
-      "reason": "No unambiguous public image match"
-    },
-    {
-      "key": "items/shadow-strike",
-      "category": "item",
-      "name": "Shadow Strike",
-      "hero": null,
-      "missing": true,
-      "reason": "No unambiguous public image match"
-    },
-    {
-      "key": "items/silencer",
-      "category": "item",
-      "name": "Silencer",
-      "hero": null,
-      "missing": true,
-      "reason": "No unambiguous public image match"
-    },
-    {
-      "key": "items/spellbreaker",
-      "category": "item",
-      "name": "Spellbreaker",
-      "hero": null,
-      "missing": true,
-      "reason": "No unambiguous public image match"
-    },
-    {
-      "key": "items/spellslinger",
-      "category": "item",
-      "name": "Spellslinger",
-      "hero": null,
-      "missing": true,
-      "reason": "No unambiguous public image match"
-    },
-    {
       "key": "items/stalker",
       "category": "item",
       "name": "Stalker",
-      "hero": null,
-      "missing": true,
-      "reason": "No unambiguous public image match"
-    },
-    {
-      "key": "items/transcendent-cooldown",
-      "category": "item",
-      "name": "Transcendent Cooldown",
-      "hero": null,
-      "missing": true,
-      "reason": "No unambiguous public image match"
-    },
-    {
-      "key": "items/unstable-concoction",
-      "category": "item",
-      "name": "Unstable Concoction",
       "hero": null,
       "missing": true,
       "reason": "No unambiguous public image match"
