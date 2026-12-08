@@ -125,9 +125,21 @@ with sync_playwright() as p:
         page.locator(".ux-shop-tile:visible").first.click()
         page.locator("#itemDialog").wait_for(state="visible")
         page.keyboard.press("Escape")
+        page.evaluate("go('items')")
+        assert page.evaluate("artSet(true); artCandidates('item:extendedmagazine').includes('../docs/wiki/art/game/items/extended-magazine.png')")
+        page.evaluate("artSet(false)")
+        page.evaluate("go('learn/section-4')")
+        page.locator(".zip-toc [data-chapter='section-4']").wait_for()
+        assert page.locator("#chapters .chapter:visible").count() == 1
+        assert page.locator(".zip-toc [data-chapter='section-4']").get_attribute("aria-current") == "page"
+        page.evaluate("go('compare')")
+        assert page.locator(".zip-versus").is_visible()
+        assert page.locator(".zip-compare-stamp").count() == 4
         page.evaluate("go('draft')")
         page.locator("#offer1 + .ux-selection").click()
         page.locator("#ux-picker").wait_for(state="visible")
+        assert page.locator("#ux-picker [aria-label='Item tier']").count() == 1
+        assert page.locator("#ux-picker [aria-label='Item color']").count() == 1
         page.locator("#ux-picker .ux-pick").first.click()
         assert page.locator("#offer1").input_value()
         page.evaluate("go('hero/wraith/builds')")
