@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {cleanExtras,backupEnvelope,backupCore,shopGroups}=require('../src/features/usability.js');
+const html=fs.readFileSync(path.join(__dirname,'../src/index.html'),'utf8'),data=JSON.parse(html.match(/<script[^>]*id="data"[^>]*>([\s\S]*?)<\/script>/)[1]);
+const heroes=new Set(data.heroes.map(h=>h.id)),items=new Set(data.items.map(i=>i.name)),hasHero=h=>heroes.has(h),hasItem=i=>items.has(i);
+const valid=v=>{assert.equal(v.version,2);return v},core={version:2,favorites:['wraith'],recent:[],trials:[],theme:'dark'};
+const first=data.items[0].name,extra={matchBuild:{wraith:[first,first,'removed item'],unknown:[first]},artwork:false,learning:'compact'};
+const clean=cleanExtras(extra,hasHero,hasItem);assert.deepEqual(clean,{matchBuild:{wraith:[first]},artwork:false,learning:'compact'});
+assert.deepEqual(backupCore(core,valid,hasHero,hasItem),core);
+assert.deepEqual(backupCore(backupEnvelope(core,clean),valid,hasHero,hasItem),core);
+assert.throws(()=>backupCore({version:99},valid,hasHero,hasItem));
+assert.throws(()=>cleanExtras({...extra,learning:'invalid'},hasHero,hasItem));
+assert.throws(()=>cleanExtras({...extra,matchBuild:{wraith:'bad'}},hasHero,hasItem));
+assert.throws(()=>cleanExtras({...extra,artwork:'false'},hasHero,hasItem));
+const grouped=shopGroups(data.items).flatMap(g=>g.columns.flatMap(c=>c.items));
+assert.equal(grouped.length,data.items.length);assert.equal(new Set(grouped.map(i=>i.name)).size,data.items.length);
+assert.match(html,/page='heroes';\$\$\('\.page'\)\.forEach/);
+console.log('Backup format, legacy compatibility, malformed input, route hook and all '+grouped.length+' shop items pass.');
