@@ -51,7 +51,7 @@
     '.ux-active{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.ux-active button{min-height:40px;padding:5px 10px;font-size:.8rem}',
     '#heroGrid,#homeHeroes{grid-template-columns:repeat(auto-fill,minmax(min(100%,196px),1fr));gap:14px 12px;align-items:start}',
     /* Collectible roster cards: the portrait is the focal point, not a thumbnail. */
-    '.tile.ux-hero{padding:4px 7px 6px!important;gap:7px!important;border:0;background:transparent;box-shadow:none;min-width:0;overflow:visible;isolation:isolate}.tile.ux-hero::after{display:none}',
+    '.tile.ux-hero{padding:4px 7px 6px!important;gap:7px!important;border:0;background:transparent!important;box-shadow:none;min-width:0;overflow:visible;isolation:isolate}.tile.ux-hero::after{display:none}',
     '.ux-hero .ux-hero-open{position:relative;display:block;width:100%;min-width:0;text-align:left;border:0;background:transparent;padding:0!important;overflow:visible;line-height:1.2;box-shadow:none}.ux-hero .ux-hero-open:hover{background:transparent}.ux-hero .ux-hero-open:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:10px}',
     '.ux-card-stage{position:relative;display:block;height:clamp(160px,16vw,208px);isolation:isolate}.ux-card-stage::before{content:"";position:absolute;inset:15px 4px 0;border:3px solid var(--card-ink);border-radius:13px 13px 8px 8px;background:radial-gradient(ellipse at 50% 18%,color-mix(in srgb,var(--card-ink) 35%,#17202b),#141b24 72%);box-shadow:0 5px 13px #0004;z-index:-2}',
     '.ux-card-stage::after{content:"";position:absolute;inset:15px 4px 0;border:3px solid var(--card-ink);border-radius:13px 13px 8px 8px;border-top-color:transparent;pointer-events:none;z-index:2}',
