@@ -30,6 +30,45 @@ with sync_playwright() as p:
         page.evaluate("go('heroes')")
         page.locator("#heroGrid .ux-hero").first.wait_for()
         assert page.locator("#heroGrid .ux-hero").count() == 44
+        card = page.locator('#heroGrid .ux-hero[data-hero="wraith"]')
+        assert card.locator(".ux-card-name").inner_text() == "Wraith"
+        assert card.locator(".ux-card-portrait").bounding_box()["height"] >= 130
+        assert card.locator(".weapon-strip .ux-card-tag").count() == 2
+        assert card.locator(".style-strip .ux-card-tag").count() == 2
+        assert card.locator(".ux-mix [style]").count() == 3
+        assert card.locator(".ux-card-portrait img").get_attribute("data-art") == "hero:wraith"
+        assert card.locator(".star").bounding_box()["width"] >= 44
+        assert card.locator(".ux-hero-actions button").first.bounding_box()["height"] >= 44
+        columns = page.locator("#heroGrid").evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
+        assert columns >= (4 if width == 1440 else 2), columns
+        # Wraith is a default favorite. Normalize the initial state before testing both transitions.
+        if card.locator(".star").get_attribute("aria-pressed") == "true":
+            card.locator(".star").click()
+        assert card.locator(".star").get_attribute("aria-pressed") == "false"
+        card.locator(".star").click()
+        assert card.locator(".star").get_attribute("aria-pressed") == "true"
+        page.evaluate("go('home')")
+        page.locator('#homeHeroes .ux-hero[data-hero="wraith"]').wait_for()
+        page.evaluate("go('heroes')")
+        card.locator(".ux-hero-open").click()
+        page.wait_for_function("location.hash === '#hero/wraith'")
+        page.evaluate("go('heroes')")
+        card.locator('[data-go="hero/wraith/builds"]').click()
+        page.locator(".mb-root").wait_for()
+        page.evaluate("go('heroes')")
+        card.locator(".star").click()
+        assert card.locator(".star").get_attribute("aria-pressed") == "false"
+        # Exercise the ready-image layout with a local original SVG fixture, not network artwork.
+        page.evaluate("""() => {
+            document.documentElement.classList.remove('art-disabled');
+            const img=document.querySelector('#heroGrid [data-hero="wraith"] .ux-card-portrait img');
+            img.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250"><rect x="30" y="10" width="140" height="230" rx="30" fill="#8855aa"/></svg>');
+            img.classList.add('ready');
+        }""")
+        assert card.locator(".ux-card-portrait img").is_visible()
+        assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
+        page.evaluate("artSet(false)")
+
         page.locator("#filterToggle").click()
         page.locator("#ux-filters").wait_for(state="visible")
         page.keyboard.press("Escape")
