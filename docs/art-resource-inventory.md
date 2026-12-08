@@ -1,0 +1,95 @@
+# Deadlock art resource inventory
+
+Research snapshot: 2026-12-08. Scope: references and provenance only; no image binaries, runtime requests, artwork edits or site changes. Existing AGENTS.md restrictions remain in force. Public availability is not a redistribution licence. Review permission and host terms before integrating a new source.
+
+## Environment artwork — priority shortlist
+
+| ID | Source / asset | Size | Evidence | Suggested use |
+| --- | --- | --- | --- | --- |
+| ENV-01 | [City concept art](https://deadlock.wiki/File:City_concept_art.png) · [original](https://cdn.deadlock.wiki/City_concept_art.png) | 1390 × 743 PNG | Original opened and visually matched to user's supplied reference. Wiki identifies it as map concept art from game files. | Main city environment; hero profiles, home |
+| ENV-02 | [Background gothic](https://deadlock.wiki/File:Background_gothic.png) · [original](https://cdn.deadlock.wiki/Background_gothic.png) | 3244 × 1650 PNG | Original opened; moody street scene with illuminated gothic building. Wiki identifies game asset after Old Gods update. | Occult / gothic hero environments, items |
+| ENV-03 | [City buildings BW](https://deadlock.wiki/File:City_buildings_BW.png) · [original](https://cdn.deadlock.wiki/City_buildings_BW.png) | 3833 × 2152 PNG | Original opened; grayscale city facades. Wiki identifies game-file concept art. | Low-distraction compare, builds or tracker backdrop |
+| ENV-04 | [Hideout background concept](https://deadlock.wiki/File:Hideout_bg_concept.png) · [original](https://cdn.deadlock.wiki/Hideout_bg_concept.png) | 2633 × 1481 PNG | Original opened; occult skyline and rooftops. | Home, weapon feel, playtests |
+| ENV-05 | [Times square 05](https://deadlock.wiki/File:Times_square_05.jpg) | 1920 × 1080 JPG | File page verified; uploaded Sep 30, 2026; game artwork, exact composition not yet reviewed. | Bright city district, hero/draft candidate |
+| ENV-06 | [Haunted slums 01](https://deadlock.wiki/File:Haunted_slums_01.jpg) | 1920 × 1080 JPG | File page verified; uploaded Sep 29, 2026; game artwork, exact composition not yet reviewed. | Haunted district, darker heroes |
+| ENV-07 | [Building concept art](https://deadlock.wiki/File:Building_concept_art.jpg) | 4846 × 6148 JPG | Category listing and file page located; original not visually reviewed. | Vertical architecture crop, editorial accents |
+| ENV-08 | City buildings.jpg, 4Districts.png, Learn to play menu.png | 1920 × 620; 596 × 460; 3000 × 1000 | Listed in [artwork category](https://deadlock.wiki/Category:Artwork_images); individual files not verified. | Header strips, map guide |
+| ENV-09 | [City Never Sleeps official update](https://www.playdeadlock.com/cityneversleeps/) | Collection | Official page indexed with map visual update; individual media URLs not enumerated. | Current environment screenshots and district art |
+| ENV-10 | [Steam official store](https://store.steampowered.com/app/1422450/Deadlock/) / [SteamDB asset index](https://steamdb.info/app/1422450/screenshots/) | Collection | Store and asset index located. | Existing Steam-hosted hero/library imagery and screenshots; not equivalent to pure environment art |
+
+All wiki game media above are Valve game artwork. See [wiki media policy](https://deadlock.wiki/Deadlock_Wiki:Images_and_media_policy). The wiki's text licence does not grant a licence to its game images.
+
+## Character layers — avoid reinventing cutouts
+
+### Deadlock Graphical Library (Lovely, community resource)
+
+- [Resource overview](https://forums.playdeadlock.com/resources/deadlock-graphical-library.30/) (contains current Google Drive download link and author credit).
+- [Recent render updates](https://forums.playdeadlock.com/resources/deadlock-graphical-library.30/updates).
+- [Earlier updates and 4K masking workflow](https://forums.playdeadlock.com/resources/deadlock-graphical-library.30/updates?page=2).
+- Author describes capturing the game render and a separate mask to make clean cutouts. This is a strong lead for full-body foreground layers rather than cutting out cropped portraits.
+- Reported render releases (not independently downloaded or alpha-channel tested):
+
+| Release | Heroes named |
+| --- | --- |
+| Mar 28, 2026 | Paradox, Kelvin, Drifter, Apollo |
+| Apr 11, 2026 | Billy, Calico, Ivy, Dynamo, Mo & Krill, Sinclair, Warden, Rem, Mirage |
+| May 4, 2026 | Seven |
+| May 30, 2026 | Grey Talon, Doorman, Vyper |
+| Jun 29, 2026 | Vindicta, Mina (alternate without bats) |
+| Jul 9, 2026 | Viscous |
+| Jul 16, 2026 | Lash (with and without effects) |
+| Aug 6, 2026 | Haze |
+| Oct 26, 2026 | Pocket |
+
+22 distinct names reported in these update pages. Roster coverage and current design accuracy remain to be checked; Wraith is not established by these entries. The library is not a grant of Valve rights, and its Drive is not an approved runtime asset host. Confirm author conditions and applicable game-art permissions.
+
+### Wiki artwork and character references
+
+The [artwork category](https://deadlock.wiki/Category:Artwork_images) lists 66 images at the time of research. The [concept art category](https://deadlock.wiki/Category:Concept_art) is a focused starting point.
+
+| Candidate | Listed size | Status |
+| --- | --- | --- |
+| Paradox concept art.png | 1072 × 1070 | Category listing |
+| Seven concept art.png / Seven concept art 2.png | 984 × 1126 / 512 × 512 | Category listing |
+| Haze concept art.png | 2820 × 4395 | Category listing |
+| Dynamo concept art.png | 2416 × 2550 | Category listing |
+| Lady Geist concept art.png | 571 × 1018 | Category listing |
+| Warden concept.jpg | 1128 × 1457 | Category listing |
+| Yamato concept 1.jpg / 2.jpg / 4.jpg | 8035 × 3508 / 6997 × 3871 / 5544 × 3508 | Category listing |
+| Baba, Deadman Danny, Nurse Harrow, Rat King, Solomon, Violet Render.png | 1400–1779 px wide, 1125–1440 px high | Category listing; inspect alpha and pose individually |
+| DeadlockHeroes City Never Sleeps.png | 1748 × 819 | Category listing; possible ensemble header |
+
+Use genuine concept art as references or editorial illustrations; do not label early concepts as current hero designs. PNG does not guarantee transparency.
+
+### Existing asset pipeline
+
+- [Deadlock API documentation](https://api.deadlock-api.com/docs/): hero assets, versioned asset indices and map metadata. The current app already uses API art hosts.
+- [deadlock-open-assets](https://github.com/0xThiagoAmaral/deadlock-open-assets): existing app source for hero card and item assets; icons and manifests are useful fallbacks, not verified full-body cutouts. Tooling licence does not license game art.
+- [Steam store](https://store.steampowered.com/app/1422450/Deadlock/): official shared art used by the existing runtime loader.
+
+## Map and environmental accents
+
+| Resource | What is available / reported | Use |
+| --- | --- | --- |
+| [Deadlock API map endpoint](https://api.deadlock-api.com/v1/assets/map) and [documentation](https://api.deadlock-api.com/docs/) | Documented minimap layers, marker positions and zipline paths; endpoint payload not retrieved in this research | Later map learning page, real map-based accents |
+| [Graphical Library](https://forums.playdeadlock.com/resources/deadlock-graphical-library.30/) | Author describes layered minimap PSD and embedded SVG icons | Map styling references, subject to permission and map version |
+| [Cursed Apple wiki](https://deadlock.wiki/Cursed_Apple) | District and location reference | Tie art to places without inventing lore |
+| [SteamDB](https://steamdb.info/app/1422450/) | Timeline marker asset list and store art metadata | Icons as research lead; no new asset ingestion |
+
+## Proposed site art direction (not implementation)
+
+- Home: ENV-01 city composition or ENV-04 skyline.
+- Heroes: broad city environment behind the roster; keep tiles quiet.
+- Hero profiles: independently selected environment behind character cutout on the right, with readable text and dark gradient on left. ENV-02 suits gothic moods; ENV-01 suits general city scenes. Pairings are visual choices, not lore claims.
+- Compare: ENV-03 monochrome city, two separated character layers where available.
+- Items: restrained ENV-02 or architecture crop.
+- Draft / Builds: art mainly in the header; opaque controls and item cards for in-match scanning.
+- Weapon feel / Playtests: ENV-04 or restrained skyline.
+- Learn: district images and versioned map illustrations related to the topic.
+- Fallback: existing procedural scene, then existing portraits; no empty or broken visuals.
+
+## Integration gate
+
+Before any runtime use, record: stable asset ID, source page, direct asset URL, credit, licence/permission status, dimensions, byte size, media type, actual alpha, game version where known, crop/focal point, preferred route/hero, fallback and verification date. Treat missing information as unknown. Check host availability, bandwidth, artwork-off, offline behavior, reduced motion, dark/light readability and mobile crop. Do not use new external sources or copy assets into this repo without the required explicit permission. Keep the existing loader and procedural art as fallback.
+
+This research pass is complete as a reference inventory, not a finished asset pack. Individual cutout binaries, transparency, 44-hero coverage, and licensing for public display have not been verified. No runtime or site code was changed.
