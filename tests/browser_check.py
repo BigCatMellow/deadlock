@@ -88,9 +88,10 @@ with sync_playwright() as p:
         }""")
         assert page.locator("#profile .proto-abilities button").count() == 4
         assert page.locator("#profile .proto-actions [data-draft='wraith']").is_visible()
-        # Tactile polish is applied to both primary and secondary actions without altering layout.
+        # Sidebar-style paper actions retain keyboard focus and touch target size.
         primary = page.locator("#profile .proto-actions button.primary")
         secondary = page.locator("#profile .proto-actions button[data-compare]")
+        assert primary.evaluate("""e => getComputedStyle(e, "::before").content === "none" && getComputedStyle(e).backgroundColor === getComputedStyle(document.querySelector("#nav a[aria-current=page]")).backgroundColor""")
         for action in (primary, secondary):
             assert action.evaluate("(e)=>getComputedStyle(e).boxShadow") != "none"
             assert action.evaluate("(e)=>getComputedStyle(e).transitionDuration") == "0s"
@@ -241,6 +242,7 @@ with sync_playwright() as p:
         page.wait_for_function("state.lastChapter === 'section-1'")
         page.evaluate("go('home')")
         page.locator(".ux-continue").wait_for(state="visible")
+        assert page.locator("#home .hero-banner .actions button.primary").evaluate("""e => getComputedStyle(e).backgroundColor === getComputedStyle(document.querySelector("#nav a[aria-current=page]")).backgroundColor""")
         assert not errors, errors
         print(json.dumps({"viewport": [width,height], "routes":len(ROUTES), "errors":errors, "status":"PASS"}))
         ctx.close()

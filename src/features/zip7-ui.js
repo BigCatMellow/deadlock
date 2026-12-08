@@ -142,53 +142,66 @@
     }
     :is([data-fx="scene-wallpaper"],[data-fx="scene-atmosphere"],[data-fx="scene-banner"]) {filter:saturate(.58) sepia(.12)}
     body.light .brand-art.ready{filter:var(--art-grade,saturate(.74) sepia(.10)) drop-shadow(0 0 2px #131313)}
-    /* Tactile action controls, inspired by Uiverse's subtle beveled button and hover treatments.
-       Original CSS; no imported component markup, code, assets, or runtime dependencies.
-       References: https://uiverse.io/pipic1/slimy-parrot-86 and https://uiverse.io/ui/button-hover-effects */
-    :is(:is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.top-controls,.ux-modebar,.ux-chip-row,.ux-active,.ux-segments,.tabbar,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key]),#filterToggle,button.ux-selection),button.primary:not(.ux-hero-open){
-      --button-metal:color-mix(in srgb,var(--game-frame) 28%,var(--zip-brass,#bca477));
-      --button-rim:color-mix(in srgb,var(--button-metal) 35%,transparent);
-      --button-depth:color-mix(in srgb,var(--bg) 78%,transparent);
-      transition:background-color 140ms ease,border-color 140ms ease,box-shadow 140ms ease;
-      box-shadow:inset 0 1px 0 var(--button-rim),inset 0 -2px 0 var(--button-depth),0 2px 3px #0002;
+    /* Match the sidebar's selected, slightly askew paper labels. Preserve functional controls. */
+    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]),button.primary:not(.ux-hero-open){
+      border-radius:3px;
+      font-family:var(--game-head);
+      font-weight:750;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      background-image:none;
+      box-shadow:0 4px 9px #0004;
+      transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease,box-shadow 140ms ease;
     }
-    :is(:is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.top-controls,.ux-modebar,.ux-chip-row,.ux-active,.ux-segments,.tabbar,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key]),#filterToggle,button.ux-selection):not([aria-pressed="true"]):not([aria-current="page"]){
-      border-color:color-mix(in srgb,var(--line) 55%,var(--game-frame));
-      background-image:linear-gradient(180deg,color-mix(in srgb,var(--fg) 4%,transparent),transparent 55%,color-mix(in srgb,var(--bg) 14%,transparent));
+    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]){
+      background-color:var(--surface2);
+      color:var(--fg);
+      border-color:var(--game-frame);
     }
     button.primary:not(.ux-hero-open){
-      box-shadow:inset 0 1px 0 var(--button-rim),inset 0 -2px 0 var(--button-depth),0 3px 7px #0003;
+      background-color:var(--game-active);
+      color:var(--game-active-text);
+      border-color:var(--game-active);
+      transform:rotate(-1.6deg);
+      box-shadow:0 6px 14px #0006;
     }
-    button.primary:not(.ux-hero-open)::before{background:color-mix(in srgb,var(--game-frame) 68%,var(--zip-brass,#bca477))}
-    :is(:is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.top-controls,.ux-modebar,.ux-chip-row,.ux-active,.ux-segments,.tabbar,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key]),#filterToggle,button.ux-selection)[aria-pressed="true"],:is(:is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.top-controls,.ux-modebar,.ux-chip-row,.ux-active,.ux-segments,.tabbar,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key]),#filterToggle,button.ux-selection)[aria-current="page"]{
-      background-image:none;
-      box-shadow:inset 0 1px 0 color-mix(in srgb,var(--fg) 20%,transparent),inset 0 -2px 0 color-mix(in srgb,var(--game-active-text) 28%,transparent);
+    /* Both masthead actions are printed paper labels, like the sidebar. */
+    #home .hero-banner .actions button.primary{
+      background:var(--game-active);
+      color:var(--game-active-text);
+      border-color:var(--game-active);
+    }
+    #home .hero-banner .actions button:not(.primary){
+      background:color-mix(in srgb,var(--game-active) 82%,var(--game-frame));
+      color:var(--game-active-text);
+      border-color:transparent;
+      min-height:46px;
+      padding:10px 18px;
+      transform:rotate(1deg);
     }
     @media(hover:hover) and (pointer:fine){
-      :is(:is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.top-controls,.ux-modebar,.ux-chip-row,.ux-active,.ux-segments,.tabbar,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key]),#filterToggle,button.ux-selection):not([aria-pressed="true"]):not([aria-current="page"]):not(:disabled):hover{
-        border-color:var(--button-metal);
-        background-color:var(--game-hover);
-        box-shadow:inset 0 1px 0 color-mix(in srgb,var(--button-metal) 60%,transparent),inset 0 -2px 0 var(--button-depth),0 3px 8px #0003;
+      :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]):not(:disabled):hover{
+        background-color:var(--game-active);
+        color:var(--game-active-text);
+        border-color:var(--game-active);
+        box-shadow:0 6px 14px #0006;
       }
-      button.primary:not(.ux-hero-open):not(:disabled):hover{
-        border-color:var(--button-metal);
-        box-shadow:inset 0 1px 0 var(--button-metal),0 4px 10px #0004;
+      button.primary:not(.ux-hero-open):not(:disabled):hover,#home .hero-banner .actions button:not(:disabled):hover{
+        background-color:color-mix(in srgb,var(--game-active) 90%,var(--game-frame));
+        color:var(--game-active-text);
+        border-color:var(--game-active);
       }
-      button.primary:not(.ux-hero-open):not(:disabled):hover::before{background:var(--button-metal)}
     }
-    :is(:is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.top-controls,.ux-modebar,.ux-chip-row,.ux-active,.ux-segments,.tabbar,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key]),#filterToggle,button.ux-selection):not(:disabled):active,button.primary:not(.ux-hero-open):not(:disabled):active{
-      box-shadow:inset 0 2px 4px var(--button-depth),inset 0 0 0 1px var(--button-rim);
+    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]):not(:disabled):active,button.primary:not(.ux-hero-open):not(:disabled):active{
+      box-shadow:0 1px 3px #0005;
+      transform:none;
     }
-    :is(:is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.top-controls,.ux-modebar,.ux-chip-row,.ux-active,.ux-segments,.tabbar,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key]),#filterToggle,button.ux-selection):focus-visible,button.primary:not(.ux-hero-open):focus-visible{
-      outline:2px solid var(--accent);outline-offset:3px;
-    }
-    :is(:is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.top-controls,.ux-modebar,.ux-chip-row,.ux-active,.ux-segments,.tabbar,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key]),#filterToggle,button.ux-selection):disabled,button.primary:not(.ux-hero-open):disabled{
-      cursor:not-allowed;background-image:none;box-shadow:none;
-    }
+    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]):focus-visible,button.primary:not(.ux-hero-open):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]):disabled,button.primary:not(.ux-hero-open):disabled{cursor:not-allowed;transform:none;box-shadow:none}
     @media(prefers-reduced-motion:reduce){
-      :is(:is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.top-controls,.ux-modebar,.ux-chip-row,.ux-active,.ux-segments,.tabbar,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key]),#filterToggle,button.ux-selection),button.primary:not(.ux-hero-open){transition:none!important}
+      :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]),button.primary:not(.ux-hero-open),#home .hero-banner .actions button:not(.primary){transition:none!important}
     }
-    .companion-reduce-motion :is(:is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.top-controls,.ux-modebar,.ux-chip-row,.ux-active,.ux-segments,.tabbar,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key]),#filterToggle,button.ux-selection),.companion-reduce-motion button.primary:not(.ux-hero-open){transition:none!important}
+    .companion-reduce-motion :is(:is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]),button.primary:not(.ux-hero-open),#home .hero-banner .actions button:not(.primary)){transition:none!important}
   `;
   document.head.append(css);
   const icons={home:'<path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M10 19.5v-5h4v5"/>',heroes:'<path d="M12 3c-3.6 0-6 2.6-6 6.2 0 2.4 1.1 4.3 2.6 5.4L9 21h6l.4-6.4c1.5-1.1 2.6-3 2.6-5.4C18 5.6 15.6 3 12 3zM9.2 10.2h1.6M13.2 10.2h1.6"/>',items:'<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',draft:'<rect x="3" y="7" width="7" height="12" rx="1" transform="rotate(-8 6.5 13)"/><rect x="8.5" y="5" width="7" height="12" rx="1"/><rect x="14" y="7" width="7" height="12" rx="1" transform="rotate(8 17.5 13)"/>',compare:'<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>',tracker:'<rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4V3h6v1M8.5 12.5l2.3 2.3 4.7-4.8"/>',learn:'<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5zM12 6v13.5"/>',more:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
