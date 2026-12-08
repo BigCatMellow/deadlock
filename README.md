@@ -6,6 +6,10 @@ a playtest tracker and a learn guide. On top of that it adds original art, anima
 **Weapon feel** browser: every hero's gun is described by Fires, Range, Aiming, Magazine and
 Rhythm, and you can filter heroes by gun and playstyle together.
 
+**Contextual learning:** select Help / glossary to search game terms or change explanation level.
+Use the help controls next to build mixes, weapon labels, and other mechanics. New explanations
+follow the [clear-writing standard](docs/clear-writing.md).
+
 ## Use it
 
 - **Easiest:** download `dist/Deadlock_Companion.html` and open it in a browser. It's one
@@ -29,6 +33,8 @@ python tests/build.py   # inlines src/fx and src/features into dist/Deadlock_Com
 | `src/fx/scene.*` | Original ambient art: banner scene, atmosphere, role cues, hero-page backdrop |
 | `src/fx/motion.*` | Animation: page transitions, card entrance, hover tilt, count-ups, toasts |
 | `src/features/weapon-feel.js` | Gun profiles for every hero (Fires, Range, Aiming, Magazine, Rhythm) |
+| `src/features/contextual-learning.js` | Offline glossary, contextual help, explanation levels and draft score interpretation |
+| `docs/clear-writing.md` | STE-inspired writing rules and browser acceptance checklist |
 | `dist/` | Built single-file version |
 | `.maps/` | Project records (task logs, save points) from the agents that built it |
 
