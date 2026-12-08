@@ -71,6 +71,8 @@ with sync_playwright() as p:
         # ZIP 4 profile/navigation adaptation.
         page.locator("#profile .proto-profile").wait_for()
         assert page.locator("#profile .proto-stamps .proto-stamp").count() == 2
+        assert page.locator("#profile .profile-head [data-fx='scene-roles']").count() == 0
+        assert page.locator("#profile .proto-deco").is_visible()
         assert page.locator("#profile .proto-abilities button").count() == 4
         assert page.locator("#profile .proto-actions [data-draft='wraith']").is_visible()
         assert page.locator("#profile .proto-actions [data-star='wraith']").is_visible()
