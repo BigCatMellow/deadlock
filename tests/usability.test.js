@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {cleanExtras,backupEnvelope,backupCore,shopGroups,shopMatches,shopPurposeOptions}=require('../src/features/usability.js');
+const {cleanExtras,backupEnvelope,backupCore,shopGroups,shopMatches,shopPurposeOptions,shopAvailable}=require('../src/features/usability.js');
 const html=fs.readFileSync(path.join(__dirname,'../src/index.html'),'utf8'),data=JSON.parse(html.match(/<script[^>]*id="data"[^>]*>([\s\S]*?)<\/script>/)[1]);
 const heroes=new Set(data.heroes.map(h=>h.id)),items=new Set(data.items.map(i=>i.name)),hasHero=h=>heroes.has(h),hasItem=i=>items.has(i);
 const valid=v=>{assert.equal(v.version,2);return v},core={version:2,favorites:['wraith'],recent:[],trials:[],theme:'dark'};
@@ -32,6 +32,13 @@ for(const [purpose] of shopPurposeOptions){
   assert.ok(results.length,'purpose has real matches: '+purpose);
   assert.ok(purpose===''||results.length<data.items.length);
 }
+for(const color of ['','Orange','Green','Purple'])for(const tier of ['','1','2','3','4','5'])for(const [purpose] of shopPurposeOptions){
+  assert.equal(shopAvailable(data.items,{color,tier,purpose}),data.items.filter(i=>shopMatches(i,{color,tier,purpose})).length>0);
+}
+assert.equal(shopAvailable(data.items,{color:'Purple',purpose:'weapon'}),false);
+assert.equal(shopAvailable(data.items,{color:'Purple',purpose:'fire'}),false);
+assert.equal(shopAvailable(data.items,{color:'Purple',purpose:'ammo'}),true,'cross-category reload item stays available');
+assert.equal(shopAvailable(data.items,{color:'Purple',purpose:'spirit'}),true);
 const named=name=>data.items.find(i=>i.name===name);
 assert.ok(shopMatches(named('Rapid Rounds'),{purpose:'fire',color:'Orange',tier:'1'}));
 assert.ok(!shopMatches(named('Rapid Rounds'),{purpose:'fire',color:'Green'}));

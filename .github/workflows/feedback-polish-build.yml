@@ -1,16 +1,16 @@
-name: Build feedback polish standalone
+name: Build UI standalone
 on:
   push:
-    branches: [ui/feedback-polish]
+    branches: [ui/feedback-polish, ui/item-filter-relevance]
     paths: ["src/**", "tests/**", ".github/workflows/feedback-polish-build.yml"]
 permissions:
   contents: write
 concurrency:
-  group: deadlock-feedback-polish-build
+  group: deadlock-ui-build-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   build:
-    if: github.repository == 'BigCatMellow/deadlock' && github.ref == 'refs/heads/ui/feedback-polish'
+    if: github.repository == 'BigCatMellow/deadlock' && (github.ref == 'refs/heads/ui/feedback-polish' || github.ref == 'refs/heads/ui/item-filter-relevance')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -32,8 +32,8 @@ jobs:
           git add -- dist/Deadlock_Companion.html
           if ! git diff --cached --quiet; then
             test "$(git diff --cached --name-only)" = "dist/Deadlock_Companion.html"
-            git commit -m "Regenerate verified feedback polish standalone"
-            git push origin HEAD:refs/heads/ui/feedback-polish
+            git commit -m "Regenerate verified UI standalone"
+            git push origin "HEAD:${GITHUB_REF}"
           fi
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium

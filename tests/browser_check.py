@@ -201,6 +201,21 @@ with sync_playwright() as p:
         assert page.locator("#itemColor").input_value() == ""
         assert page.locator("#itemTier").input_value() == ""
         page.locator("#itemFilterToggle").click()
+        filters.get_by_role("button", name="Weapon", exact=True).click()
+        filters.get_by_role("button", name="Fire rate", exact=True).click()
+        filters.get_by_role("button", name="Spirit", exact=True).click()
+        fire = filters.get_by_role("button", name="Fire rate", exact=True)
+        assert fire.is_disabled()
+        assert fire.get_attribute("aria-pressed") == "false"
+        assert float(fire.evaluate("e => getComputedStyle(e).opacity")) <= 0.5
+        assert filters.get_by_role("button", name="Weapon damage", exact=True).is_disabled()
+        assert filters.get_by_role("button", name="Any purpose", exact=True).get_attribute("aria-pressed") == "true"
+        assert filters.get_by_role("button", name="Ammo / reload", exact=True).is_enabled()
+        assert filters.get_by_role("button", name="Spirit damage / power", exact=True).is_enabled()
+        filters.get_by_role("button", name="Tier 1", exact=True).click()
+        assert filters.get_by_role("button", name="Ammo / reload", exact=True).is_disabled()
+        filters.get_by_role("button", name="Reset", exact=True).click()
+        assert fire.is_enabled()
         filters.get_by_role("button", name="Lifesteal", exact=True).click()
         filters.get_by_role("button", name=re.compile(r"^Show \d+ items$")).click()
         assert page.locator(".ux-shop-tile").count() == 6

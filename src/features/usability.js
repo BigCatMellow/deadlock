@@ -51,7 +51,9 @@
     const option=shopPurposeOptions.find(([id])=>id===purpose);
     return (!color||item.color===color)&&(!tier||item.tier===Number(tier))&&Boolean(option?.[2].test(item.tags||''));
   }
-  if(typeof module==='object'&&module.exports){module.exports={cleanExtras,backupEnvelope,backupCore,shopGroups,shopMatches,shopPurposeOptions};return}
+  // A lower-level choice is available only if the current item data contains a match.
+  const shopAvailable=(list,filters)=>list.some(i=>shopMatches(i,filters));
+  if(typeof module==='object'&&module.exports){module.exports={cleanExtras,backupEnvelope,backupCore,shopGroups,shopMatches,shopPurposeOptions,shopAvailable};return}
   const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;n.dataset.fx='ux';return n};
   const button=(txt,fn,cls='')=>{const b=el('button',cls,txt);b.type='button';b.onclick=fn;return b};
   const byId=id=>document.getElementById(id);
@@ -225,19 +227,30 @@
       let color=itemColor.value,tier=itemTier.value,purpose=itemPurpose;
       const apply=button('',()=>{itemColor.value=color;itemTier.value=tier;itemPurpose=purpose;renderItems();d.close()},'primary');
       const updateCount=()=>{apply.textContent='Show '+itemResults({color,tier,purpose}).length+' items'};
-      function group(label,entries,get,set){
+      const tierAvailable=v=>!v||shopAvailable(items,{color,tier:v});
+      const purposeAvailable=v=>!v||shopAvailable(items,{color,tier,purpose:v});
+      function group(label,entries,get,set,available=()=>true){
         body.append(el('h3','',label));
         const g=el('div','ux-segments ux-item-filter-options');g.setAttribute('role','group');g.setAttribute('aria-label',label);
-        for(const [v,label] of entries){const b=button(label,()=>{set(v);refresh();updateCount()});b.dataset.value=v;g.append(b)}
-        const refresh=()=>[...g.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===get())));
-        body.append(g);refresh();return refresh;
+        for(const [v,label] of entries){const b=button(label,()=>{set(v);syncFilters()});b.dataset.value=v;g.append(b)}
+        const refresh=()=>[...g.children].forEach(b=>{
+          b.disabled=!available(b.dataset.value);
+          b.setAttribute('aria-pressed',String(b.dataset.value===get()));
+          b.title=b.disabled?'No matching items for the selected filters':'';
+        });
+        body.append(g);return refresh;
       }
       const syncColor=group('Category',itemColorOptions,()=>color,v=>color=v);
-      const syncTier=group('Tier',itemTierOptions,()=>tier,v=>tier=v);
-      body.append(el('p','muted small','Find items by the effects in the companion’s item notes. Choose a purpose and combine it with category, tier or search.'));
-      const syncPurpose=group('Build purpose',shopPurposeOptions.map(([id,label])=>[id,label]),()=>purpose,v=>purpose=v);
-      footer.append(button('Reset',()=>{color='';tier='';purpose='';syncColor();syncTier();syncPurpose();updateCount()}),button('Cancel',()=>d.close()),apply);
-      updateCount();
+      const syncTier=group('Tier',itemTierOptions,()=>tier,v=>tier=v,tierAvailable);
+      body.append(el('p','muted small','Dimmed options have no matching items in the selected category and tier. Changing an upper filter clears incompatible choices below it.'));
+      const syncPurpose=group('Build purpose',shopPurposeOptions.map(([id,label])=>[id,label]),()=>purpose,v=>purpose=v,purposeAvailable);
+      function syncFilters(){
+        if(!tierAvailable(tier))tier='';
+        if(!purposeAvailable(purpose))purpose='';
+        syncColor();syncTier();syncPurpose();updateCount();
+      }
+      footer.append(button('Reset',()=>{color='';tier='';purpose='';syncFilters()}),button('Cancel',()=>d.close()),apply);
+      syncFilters();
     },itemFilter)
   }
   ux.renderItems=()=>{
