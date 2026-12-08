@@ -151,7 +151,7 @@
         const q=search.value.trim(),list=(kind==='hero'?heroes:items).filter(x=>matches(q,kind==='hero'?heroText(x):itemText(x)));
         grid.replaceChildren();
         for(const x of list.filter(x=>kind!=='item'||((!category||x.color===category)&&(!tier||x.tier===Number(tier))))){const value=kind==='hero'?x.id:x.name,b=button('',()=>{d.close();callback(value)},'ux-pick');b.setAttribute('aria-pressed',String(value===selected));
-          b.dataset.kind=kind;if(kind==='item')b.dataset.color=x.color;b.innerHTML=(kind==='hero'?heroArt(x):itemArt(x))+'<span><strong>'+esc(x.name)+'</strong><small>'+esc(kind==='hero'?x.weaponClass:cats[colors.indexOf(x.color)]+' · '+(x.tier===5?'Brawl':'Tier '+x.tier))+'</small></span>';grid.append(b)}
+          b.dataset.kind=kind;if(kind==='item'){b.dataset.color=x.color;b.dataset.itemTip=x.name;}b.innerHTML=(kind==='hero'?heroArt(x):itemArt(x))+'<span><strong>'+esc(x.name)+'</strong><small>'+esc(kind==='hero'?x.weaponClass:cats[colors.indexOf(x.color)]+' · '+(x.tier===5?'Brawl':'Tier '+x.tier))+'</small></span>';grid.append(b)}
         if(!grid.children.length)grid.append(el('p','muted','No matches.'));artRefresh()
       }
       search.oninput=draw;draw();
@@ -164,7 +164,7 @@
     select.classList.add('ux-hidden');
     const b=button('',()=>picker(kind,select.value,v=>{setSelect(select,v);sync();after?.(v)},b,select.getAttribute('aria-label')||('Choose '+kind)),'ux-selection');
     b.dataset.uxFor=select.id;
-    const sync=()=>{if(b.dataset.selected===select.value)return;b.dataset.selected=select.value;const x=kind==='hero'?H.get(select.value):I.get(select.value);b.innerHTML=x?(kind==='hero'?heroArt(x):itemArt(x))+'<span>'+esc(x.name)+'</span>':'<span>Choose '+kind+'…</span>';b.setAttribute('aria-label',(x?x.name+', change ':'Choose ')+kind);artRefresh()};
+    const sync=()=>{if(b.dataset.selected===select.value)return;b.dataset.selected=select.value;const x=kind==='hero'?H.get(select.value):I.get(select.value);if(kind==='item'){if(x)b.dataset.itemTip=x.name;else delete b.dataset.itemTip;}b.innerHTML=x?(kind==='hero'?heroArt(x):itemArt(x))+'<span>'+esc(x.name)+'</span>':'<span>Choose '+kind+'…</span>';b.setAttribute('aria-label',(x?x.name+', change ':'Choose ')+kind);artRefresh()};
     select.after(b);select.addEventListener('change',sync);sync();
     b.uxSync=sync;
   }
@@ -334,7 +334,8 @@
       const section=el('section','ux-search-group');section.append(el('h3','',name+' · '+results.length));
       const list=expanded.has(name)?results:results.slice(0,5);
       for(const r of list){
-        const b=button('',()=>{rememberSearch(q);if(r.term){searchDialog.close();window.companionLearning.openTerm(r.term,byId('globalButton'))}else if(r.item){searchDialog.close();openItem(r.item)}else go(r.go)},'ux-search-result');
+        const b=button('',()=>{rememberSearch(q);if(r.term){searchDialog.close();window.companionLearning.openTerm(r.term,byId('globalButton'))}else if(r.item){if(!window.CompanionItemTips){searchDialog.close();openItem(r.item)}}else go(r.go)},'ux-search-result');
+        if(r.item)b.dataset.item=r.item;
         b.innerHTML=(r.art||'')+'<span><strong>'+esc(r.name)+'</strong><small>'+esc(r.reason)+'</small></span>';section.append(b)
       }
       if(results.length>5){const more=button(expanded.has(name)?'Show fewer':'Show all '+results.length,()=>{if(expanded.has(name))expanded.delete(name);else expanded.add(name);ux.search();[...searchRoot.querySelectorAll('.ux-search-group')].find(g=>g.querySelector('h3').textContent.startsWith(name+' ·'))?.querySelector('.ux-search-result')?.focus()});section.append(more)}

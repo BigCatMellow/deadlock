@@ -149,8 +149,23 @@ with sync_playwright() as p:
         page.locator("#ux-quick").wait_for(state="visible")
         page.keyboard.press("Escape")
         page.evaluate("go('items')")
-        page.locator(".ux-shop-tile:visible").first.click()
-        page.locator("#itemDialog").wait_for(state="visible")
+        tile = page.locator(".ux-shop-tile:visible").first
+        tile.hover()
+        tip = page.locator("#companion-item-tooltip")
+        tip.wait_for(state="visible")
+        assert tip.locator("h3").inner_text() == tile.get_attribute("data-item")
+        assert not page.locator("#itemDialog").is_visible()
+        assert tile.get_attribute("aria-describedby") == "companion-item-tooltip"
+        bounds = tip.bounding_box()
+        assert bounds["x"] >= 0 and bounds["x"] + bounds["width"] <= width
+        assert bounds["y"] >= 0 and bounds["y"] + bounds["height"] <= height
+        page.keyboard.press("Escape")
+        assert not tip.is_visible()
+        tile.focus()
+        page.keyboard.press("Tab")
+        page.keyboard.press("Shift+Tab")
+        tip.wait_for(state="visible")
+        assert not page.locator("#itemDialog").is_visible()
         page.keyboard.press("Escape")
         page.evaluate("go('items')")
         assert page.evaluate("artSet(true); artCandidates('item:extendedmagazine').includes('../docs/wiki/art/game/items/extended-magazine.png')")
@@ -168,10 +183,16 @@ with sync_playwright() as p:
         page.locator("#ux-picker").wait_for(state="visible")
         assert page.locator("#ux-picker [aria-label='Item tier']").count() == 1
         assert page.locator("#ux-picker [aria-label='Item color']").count() == 1
+        page.locator("#ux-picker .ux-pick").first.hover()
+        tip.wait_for(state="visible")
         page.locator("#ux-picker .ux-pick").first.click()
+        assert not tip.is_visible()
         assert page.locator("#offer1").input_value()
         page.evaluate("go('hero/wraith/builds')")
+        page.locator(".mb-toggle").first.hover()
+        tip.wait_for(state="visible")
         page.locator(".mb-toggle").first.click()
+        assert not page.locator("#itemDialog").is_visible()
         backup = page.evaluate("CompanionUX.exportData()")
         assert backup["version"] == 3 and backup["extras"]["matchBuild"]["wraith"]
         assert backup["extras"]["artwork"] is False

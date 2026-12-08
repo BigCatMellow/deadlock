@@ -105,7 +105,7 @@
       saved[currentHero.id]=toggleOwned(saved[currentHero.id]||[],name);persistMatch();
       render(liveRoot,{name,group});
     });
-    toggle.dataset.matchName=name;toggle.dataset.matchGroup=group;toggle.setAttribute('aria-pressed',String(marked));
+    toggle.dataset.matchName=name;toggle.dataset.matchGroup=group;if(item)toggle.dataset.itemTip=name;toggle.setAttribute('aria-pressed',String(marked));
     toggle.setAttribute('aria-label',(marked?'Remove from owned: ':'Mark as owned: ')+name);
     const art=make('span');if(item)art.innerHTML=itemArt(item);else art.textContent='—';
     const title=make('span','mb-name',name);
@@ -114,8 +114,8 @@
     toggle.append(art,title,check);if(!item)toggle.disabled=true;
     card.append(toggle);
     if(item){
-      const details=button('ⓘ','mb-info',()=>openItem(name));
-      details.setAttribute('aria-label','Item details: '+name);details.title='Item details: '+name;
+      const details=button('ⓘ','mb-info',()=>{});details.dataset.item=name;
+      details.setAttribute('aria-label','Item details: '+name);
       card.append(details);
     }
     return card;
