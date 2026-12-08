@@ -45,25 +45,53 @@ with sync_playwright() as p:
             assert page.locator(f".page#{expected}").is_visible(), route
             overflow = page.evaluate("document.documentElement.scrollWidth - innerWidth")
             assert overflow <= 2, f"{width}px {route}: {overflow}px horizontal overflow"
-        # Search/filter rows must scroll off screen on narrow screens, while desktop keeps the sticky controls.
-        for route, selector in [("heroes", "#heroFilters"), ("items", "#items .stickyfilters")]:
+        # Search stays in normal flow, then sticks flush below the actual visible chrome.
+        # Also exercise the narrow band where the original horizontal nav is still shown.
+        def check_sticky_search(route, selector, screen_width):
             page.evaluate("(r)=>go(r)", route)
             bar = page.locator(selector)
             bar.wait_for(state="visible")
             page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
-            start = bar.evaluate("e=>({top:e.getBoundingClientRect().top,bottom:e.getBoundingClientRect().bottom})")
-            assert start["bottom"] > 0
-            page.evaluate("(y)=>window.scrollTo({top:y,behavior:'instant'})", int(start["bottom"] + 350))
-            page.wait_for_function("(y)=>window.scrollY >= y", arg=int(start["bottom"] + 300))
-            if width <= 760:
-                assert bar.evaluate("e=>getComputedStyle(e).position") == "static"
-                assert bar.evaluate("e=>e.getBoundingClientRect().bottom") < 0
-            else:
-                assert bar.evaluate("e=>getComputedStyle(e).position") == "sticky"
-                assert bar.evaluate("e=>e.getBoundingClientRect().top") >= 0
+            page.wait_for_function("window.scrollY === 0")
+            chrome_bottom = """() => {
+                const header = document.querySelector('header.top');
+                const nav = document.querySelector('#nav');
+                return innerWidth > 700 && innerWidth <= 760
+                    ? header.getBoundingClientRect().height + nav.getBoundingClientRect().height
+                    : header.getBoundingClientRect().bottom;
+            }"""
+            page.wait_for_function("(sel)=>Math.abs(parseFloat(getComputedStyle(document.querySelector(sel)).top) - (document.querySelector('header.top').getBoundingClientRect().height + (innerWidth > 700 && innerWidth <= 760 ? document.querySelector('#nav').getBoundingClientRect().height : 0))) <= 2", arg=selector)
+            start = bar.evaluate("e=>e.getBoundingClientRect().top")
+            offset = page.evaluate(chrome_bottom)
+            assert start > offset, f"{screen_width}px {route}: search must start in normal flow"
+            assert bar.evaluate("e=>getComputedStyle(e).position") == "sticky"
+            # Scroll partway toward the header, without reaching the sticky threshold.
+            early = max(1, int((start - offset) / 2))
+            page.evaluate("(y)=>window.scrollTo({top:y,behavior:'instant'})", early)
+            page.wait_for_function("(y)=>Math.abs(window.scrollY-y)<=2", arg=early)
+            assert abs(bar.evaluate("e=>e.getBoundingClientRect().top") - (start - early)) <= 2
+            for distance in (int(start + 150), int(start + 350)):
+                page.evaluate("(y)=>window.scrollTo({top:y,behavior:'instant'})", distance)
+                page.wait_for_function("(y)=>Math.abs(window.scrollY-y)<=2", arg=distance)
+                actual = bar.evaluate("e=>e.getBoundingClientRect().top")
+                assert abs(actual - page.evaluate(chrome_bottom)) <= 2, f"{screen_width}px {route}: sticky gap/overlap"
+                if screen_width <= 700:
+                    assert bar.evaluate("e=>e.getBoundingClientRect().bottom") < page.locator(".ux-mobile-nav").evaluate("e=>e.getBoundingClientRect().top")
+            # A live header height change must adjust the offset, without scrolling or reloading.
+            page.evaluate("document.querySelector('header.top').style.minHeight='95px'")
+            page.wait_for_function("(sel)=>Math.abs(document.querySelector(sel).getBoundingClientRect().top - (document.querySelector('header.top').getBoundingClientRect().height + (innerWidth > 700 && innerWidth <= 760 ? document.querySelector('#nav').getBoundingClientRect().height : 0))) <= 2", arg=selector)
+            page.evaluate("document.querySelector('header.top').style.removeProperty('min-height')")
+            page.wait_for_function("(sel)=>Math.abs(document.querySelector(sel).getBoundingClientRect().top - (document.querySelector('header.top').getBoundingClientRect().height + (innerWidth > 700 && innerWidth <= 760 ? document.querySelector('#nav').getBoundingClientRect().height : 0))) <= 2", arg=selector)
             page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
             page.wait_for_function("window.scrollY === 0")
-            assert abs(bar.evaluate("e=>e.getBoundingClientRect().top") - start["top"]) <= 2
+            assert abs(bar.evaluate("e=>e.getBoundingClientRect().top") - start) <= 2
+        for route, selector in [("heroes", "#heroFilters"), ("items", "#items .stickyfilters")]:
+            check_sticky_search(route, selector, width)
+        if width == 390:
+            page.set_viewport_size({"width": 730, "height": height})
+            for route, selector in [("heroes", "#heroFilters"), ("items", "#items .stickyfilters")]:
+                check_sticky_search(route, selector, 730)
+            page.set_viewport_size({"width": width, "height": height})
         page.evaluate("go('heroes')")
         page.locator("#heroGrid .ux-hero").first.wait_for()
         assert page.locator("#heroGrid .ux-hero").count() == 44
