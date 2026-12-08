@@ -201,13 +201,14 @@
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   function syncAnimation() {
-    const paused = document.hidden || reducedMotion.matches;
+    const paused = document.hidden || reducedMotion.matches || document.documentElement.classList.contains('companion-reduce-motion');
     atmosphere.toggleAttribute('data-scene-paused', paused);
     scene.toggleAttribute('data-scene-paused', paused || banner?.closest('[hidden]') != null);
   }
   reducedMotion.addEventListener('change', syncAnimation);
   document.addEventListener('visibilitychange', syncAnimation);
   window.addEventListener('hashchange', syncAnimation);
+  window.addEventListener('companion-motion-change', syncAnimation);
   syncAnimation();
 
   const fallbackSelector = '.hero-art .art-fallback, .item-art .art-fallback';

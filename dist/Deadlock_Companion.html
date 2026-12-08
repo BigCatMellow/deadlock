@@ -2626,7 +2626,7 @@ async function loadArt(){if(!artOn)return;if(artLoading)return artLoading;let al
 function artSet(on){artOn=on;document.documentElement.classList.toggle('art-disabled',!on);document.getElementById('artToggle').textContent=on?'Hide artwork':'Show artwork';document.getElementById('artToggle').setAttribute('aria-pressed',String(on));try{localStorage.setItem('deadlock-art-enabled',String(on))}catch{}if(on){artRefresh();loadArt()}else{++artGeneration;artRefresh();artUpdateStatus('Artwork hidden. Gameplay tools remain available offline.')}}
 function blobData(blob){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob)})}
 async function packOne(k){if(safeData(artEmbedded[k]))return artEmbedded[k];for(let url of artMap.get(k)||[]){try{let res=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});if(!res.ok)continue;let b=await res.blob();if(!/^image\/(png|jpeg|webp|gif)$/.test(b.type)||b.size>10*1024*1024)continue;let d=await blobData(b);if(safeData(d))return d}catch{}}return null}
-async function saveArtPack(){let btn=document.getElementById('artPack'),progress=document.getElementById('artProgress');btn.disabled=true;progress.hidden=false;try{if(!artOn){artSet(true)}await loadArt();let keys=allArtKeys(),available=keys.filter(k=>safeData(artEmbedded[k])||artMap.has(k));let packed={},done=0;progress.max=Math.max(available.length,1);progress.value=0;let index=0;async function worker(){while(index<available.length){let k=available[index++],d=await packOne(k);if(d)packed[k]=d;progress.value=++done;artUpdateStatus(`Saving artwork: ${done}/${available.length} processed; ${Object.keys(packed).length} embedded.`)}}await Promise.all(Array.from({length:4},worker));let n=Object.keys(packed).length;if(!n){artUpdateStatus('No image binaries could be downloaded. Browser or CDN restrictions may block offline packing.');return}let clone=document.documentElement.cloneNode(true);clone.querySelector('#art-embedded').textContent=JSON.stringify(packed);clone.querySelectorAll('img[data-art]').forEach(el=>{el.removeAttribute('src');el.removeAttribute('data-art-signature');el.classList.remove('ready')});clone.querySelector('#artPack').removeAttribute('disabled');clone.querySelector('#artProgress').setAttribute('hidden','');clone.querySelector('#artStatus').textContent=`${n} embedded images in this copy.`;clone.classList.remove('art-disabled');clone.querySelectorAll('[data-fx]').forEach(el=>el.remove());clone.querySelectorAll('[data-fx-seen],[data-fx-count]').forEach(el=>{el.removeAttribute('data-fx-seen');el.removeAttribute('data-fx-count')});let blob=new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Deadlock_Companion_Illustrated_Offline.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);artUpdateStatus(`Offline copy requested: ${n}/${keys.length} images embedded. Remaining images use fallbacks or load when online.`)}finally{btn.disabled=false;progress.hidden=true}}
+async function saveArtPack(){let btn=document.getElementById('artPack'),progress=document.getElementById('artProgress');btn.disabled=true;progress.hidden=false;try{if(!artOn){artSet(true)}await loadArt();let keys=allArtKeys(),available=keys.filter(k=>safeData(artEmbedded[k])||artMap.has(k));let packed={},done=0;progress.max=Math.max(available.length,1);progress.value=0;let index=0;async function worker(){while(index<available.length){let k=available[index++],d=await packOne(k);if(d)packed[k]=d;progress.value=++done;artUpdateStatus(`Saving artwork: ${done}/${available.length} processed; ${Object.keys(packed).length} embedded.`)}}await Promise.all(Array.from({length:4},worker));let n=Object.keys(packed).length;if(!n){artUpdateStatus('No image binaries could be downloaded. Browser or CDN restrictions may block offline packing.');return}let clone=document.documentElement.cloneNode(true);clone.querySelector('#art-embedded').textContent=JSON.stringify(packed);clone.querySelectorAll('img[data-art]').forEach(el=>{el.removeAttribute('src');el.removeAttribute('data-art-signature');el.classList.remove('ready')});clone.querySelector('#artPack').removeAttribute('disabled');clone.querySelector('#artProgress').setAttribute('hidden','');clone.querySelector('#artStatus').textContent=`${n} embedded images in this copy.`;clone.classList.remove('art-disabled');const learnShell=clone.querySelector('.zip-learn-shell');const originalChapters=learnShell?.querySelector('#chapters');if(originalChapters){learnShell.before(originalChapters);originalChapters.querySelectorAll('.chapter').forEach(c=>{c.hidden=false;c.open=false})}clone.querySelectorAll('[data-fx]').forEach(el=>el.remove());clone.querySelectorAll('[data-fx-seen],[data-fx-count]').forEach(el=>{el.removeAttribute('data-fx-seen');el.removeAttribute('data-fx-count')});let blob=new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Deadlock_Companion_Illustrated_Offline.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);artUpdateStatus(`Offline copy requested: ${n}/${keys.length} images embedded. Remaining images use fallbacks or load when online.`)}finally{btn.disabled=false;progress.hidden=true}}
 
 
 function refreshArtPreviews(){
@@ -3347,13 +3347,14 @@ html:not(.art-disabled) .item-art:has(img[src]:not(.ready))::before{content:"";p
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   function syncAnimation() {
-    const paused = document.hidden || reducedMotion.matches;
+    const paused = document.hidden || reducedMotion.matches || document.documentElement.classList.contains('companion-reduce-motion');
     atmosphere.toggleAttribute('data-scene-paused', paused);
     scene.toggleAttribute('data-scene-paused', paused || banner?.closest('[hidden]') != null);
   }
   reducedMotion.addEventListener('change', syncAnimation);
   document.addEventListener('visibilitychange', syncAnimation);
   window.addEventListener('hashchange', syncAnimation);
+  window.addEventListener('companion-motion-change', syncAnimation);
   syncAnimation();
 
   const fallbackSelector = '.hero-art .art-fallback, .item-art .art-fallback';
@@ -3549,7 +3550,7 @@ html:not(.art-disabled) .item-art:has(img[src]:not(.ready))::before{content:"";p
   if (window.__dcMotion) return; window.__dcMotion = true;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
-  const still = () => reduce.matches;
+  const still = () => reduce.matches || document.documentElement.classList.contains('companion-reduce-motion');
   const main = document.getElementById('workspace') || document.body;
 
   // ---- shared nodes
@@ -5007,6 +5008,7 @@ html:not(.art-disabled) .item-art:has(img[src]:not(.ready))::before{content:"";p
     #learn .zip-learn-shell{display:grid;grid-template-columns:minmax(180px,245px) minmax(0,1fr);gap:20px;align-items:start}
     #learn .zip-toc{display:grid;gap:5px;min-width:0}
     #learn .zip-toc button{display:grid;grid-template-columns:25px minmax(0,1fr) 18px;gap:6px;align-items:center;text-align:left;min-height:44px;font-size:.8rem;padding:8px}
+     #learn .zip-toc button[hidden]{display:none!important}
     #learn .zip-toc button[aria-current=page]{background:var(--game-active);color:var(--game-active-text);transform:rotate(-1deg)}
     #learn .zip-toc .zip-deco{margin:12px 0 3px}
     #learn .zip-reader{min-width:0}
@@ -5125,6 +5127,7 @@ html:not(.art-disabled) .item-art:has(img[src]:not(.ready))::before{content:"";p
   function syncLearn(){if(!learn.hidden){const id=location.hash.split('/')[1];showChapter(id||state.lastChapter||chapters[0]?.id,true)}}
   window.addEventListener('hashchange',syncLearn);
   if(!learn.hidden)syncLearn();else showChapter(state.lastChapter,false);
+  window.addEventListener('companion-motion-change',()=>document.querySelectorAll('.fx-tilt').forEach(n=>n.style.removeProperty('transform')));
   // Overview content is rearranged, not rewritten or assigned invented values.
   const profile=$id('profileContent');
   function profilePanels(){

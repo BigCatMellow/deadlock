@@ -131,6 +131,7 @@ with sync_playwright() as p:
         page.evaluate("go('learn/section-4')")
         page.locator(".zip-toc [data-chapter='section-4']").wait_for()
         assert page.locator("#chapters .chapter:visible").count() == 1
+        assert page.evaluate("state.readChapters.includes(\'section-4\')")
         assert page.locator(".zip-toc [data-chapter='section-4']").get_attribute("aria-current") == "page"
         page.evaluate("go('compare')")
         assert page.locator(".zip-versus").is_visible()
@@ -153,6 +154,10 @@ with sync_playwright() as p:
         switch = page.get_by_role("switch", name="Game artwork")
         assert switch.get_attribute("aria-checked") == "false"
         assert page.locator("#ux-settings .ux-escape-hint").is_visible()
+        motion = page.get_by_role("switch", name="Reduce motion")
+        motion.click()
+        assert page.evaluate("CompanionUX.exportData().core.reduceMotion === true")
+        motion.click()
         page.get_by_role("button", name="Light", exact=True).click()
         assert page.locator("body").evaluate("(e)=>e.classList.contains('light')")
         page.get_by_role("button", name="Dark", exact=True).click()

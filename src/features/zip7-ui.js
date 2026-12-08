@@ -85,6 +85,7 @@
     #learn .zip-learn-shell{display:grid;grid-template-columns:minmax(180px,245px) minmax(0,1fr);gap:20px;align-items:start}
     #learn .zip-toc{display:grid;gap:5px;min-width:0}
     #learn .zip-toc button{display:grid;grid-template-columns:25px minmax(0,1fr) 18px;gap:6px;align-items:center;text-align:left;min-height:44px;font-size:.8rem;padding:8px}
+     #learn .zip-toc button[hidden]{display:none!important}
     #learn .zip-toc button[aria-current=page]{background:var(--game-active);color:var(--game-active-text);transform:rotate(-1deg)}
     #learn .zip-toc .zip-deco{margin:12px 0 3px}
     #learn .zip-reader{min-width:0}
@@ -203,6 +204,7 @@
   function syncLearn(){if(!learn.hidden){const id=location.hash.split('/')[1];showChapter(id||state.lastChapter||chapters[0]?.id,true)}}
   window.addEventListener('hashchange',syncLearn);
   if(!learn.hidden)syncLearn();else showChapter(state.lastChapter,false);
+  window.addEventListener('companion-motion-change',()=>document.querySelectorAll('.fx-tilt').forEach(n=>n.style.removeProperty('transform')));
   // Overview content is rearranged, not rewritten or assigned invented values.
   const profile=$id('profileContent');
   function profilePanels(){
