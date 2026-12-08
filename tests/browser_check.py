@@ -61,6 +61,27 @@ with sync_playwright() as p:
         page.locator("#ux-playtest").wait_for(state="visible")
         assert page.get_by_role("button", name="Save playtest", exact=True).last.is_disabled()
         page.keyboard.press("Escape")
+        page.locator("#globalButton").click()
+        page.locator("#globalSearch").fill("heal")
+        assert page.locator(".ux-search-group").count() >= 2
+        page.locator("#globalSearch").press("ArrowDown")
+        assert page.evaluate("document.activeElement.classList.contains('ux-search-result')")
+        page.keyboard.press("Escape")
+        assert page.locator("#globalSearch").input_value() == ""
+        page.keyboard.press("Escape")
+        assert not page.locator("#globalDialog").is_visible()
+        page.evaluate("go('hero/wraith')")
+        page.locator("#profile .dl-block-help").first.wait_for()
+        assert page.locator("#profile [data-learning-key]").count() == 0
+        if width == 390:
+            assert page.locator(".ux-mobile-nav").is_visible()
+            page.locator(".ux-mobile-nav button").click()
+            page.locator("#ux-more").wait_for(state="visible")
+            page.keyboard.press("Escape")
+        page.evaluate("go('learn/section-1')")
+        page.wait_for_function("state.lastChapter === 'section-1'")
+        page.evaluate("go('home')")
+        page.locator(".ux-continue").wait_for(state="visible")
         assert not errors, errors
         print(json.dumps({"viewport": [width,height], "routes":len(ROUTES), "errors":errors, "status":"PASS"}))
         ctx.close()
