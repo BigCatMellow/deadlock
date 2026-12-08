@@ -64,6 +64,11 @@ if learning.is_file():
     check("dataset.fx = 'learning'" in js, "learning nodes are marked for offline export")
     check(all(f"'{name}': [" in js for name in ("Build mix", "Weapon", "Vitality", "Spirit", "RPM", "Lifesteal", "Heuristic")), "core glossary definitions present")
     check("scoreItem(" in js and "result.score" in js, "draft score uses existing ranking function")
+    # Category definitions must describe player-visible effects, not repeat their labels.
+    for name, color, effect in (("Weapon", "Orange", "shooting"), ("Vitality", "Green", "stay alive"), ("Spirit", "Purple", "special abilities")):
+        m = re.search(r"^\s*'" + name + r"':\s*\[\s*[\"']([^\"']+)[\"']", js, re.M)
+        definition = m.group(1) if m else ""
+        check(bool(definition) and color in definition and effect in definition and not re.search(r"\b" + name + r"\b", definition, re.I), name + " has a non-circular, concrete category definition")
     check("btn(key,\'?\')" not in js and "key+\' ?\'" not in js, "no repeated question-mark help buttons")
     check("mark(bar,\'Build mix\')" in js and "mark(span,key)" in js, "build help reuses existing labels")
     if node:
