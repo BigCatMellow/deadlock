@@ -27,3 +27,7 @@ The initial wallpaper was nested in the animated page and heavily dimmed. Move t
 ## Art hierarchy redesign
 
 Supersedes the same-image wallpaper experiment. Header art and wallpaper use different existing Steam scenes. Wallpaper is softened, desaturated and darkened separately; immersive, atmospheric and functional modes control intensity. Home and character dossiers emphasize feature art, browsing pages use distinct color accents and surface treatments, and Builds / Draft use compact mastheads and quiet backgrounds. Compare emphasizes opposing portrait panels. No new asset URLs, host, network mechanism or gameplay changes. Existing portrait crops remain the foreground; true cutouts still require verification. The pure design test exercises all eight main routes and 44 × four hero tabs (184 cases). Browser appearance and real-image rendering still require review.
+
+## Home banner restoration
+
+Home uses the original `banner` artwork from the core loader rather than a replacement city screenshot. The separate hideout wallpaper and every other page's scene remain unchanged. The route test enforces the special home feature key. No new artwork or source host added.
