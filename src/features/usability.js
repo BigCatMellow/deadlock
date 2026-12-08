@@ -353,6 +353,23 @@
     body.append(button('Glossary',()=>{d.close();window.companionLearning.open(more)},'ux-selection'),button('Settings',()=>{d.close();settings(more)},'ux-selection'));footer.append(button('Done',()=>d.close()))
   },more));
   more.prepend(el('span','','⋯'));mobileNav.append(more);document.body.append(mobileNav);
+  // Observe actual chrome dimensions, not a legacy mobile header constant.
+  // No scroll listener: native sticky positioning handles the scroll itself.
+  const stickyHeader=document.querySelector('header.top'),inlineNav=byId('nav');
+  function syncStickyOffsets(){
+    if(!stickyHeader)return;
+    const root=document.documentElement,headerHeight=stickyHeader.getBoundingClientRect().height;
+    const navHeight=inlineNav?.getBoundingClientRect().height||0;
+    root.style.setProperty('--ux-header-height',headerHeight+'px');
+    root.style.setProperty('--ux-inline-nav-height',navHeight+'px');
+  }
+  syncStickyOffsets();
+  if(typeof ResizeObserver==='function'){
+    const chromeObserver=new ResizeObserver(syncStickyOffsets);
+    if(stickyHeader)chromeObserver.observe(stickyHeader);
+    if(inlineNav)chromeObserver.observe(inlineNav);
+  }
+  window.addEventListener('resize',syncStickyOffsets,{passive:true});
   function syncMobile(){const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['compare','tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
   // Guide progress shares the existing version-2 core state, so backups include it.
   const continueReading=button('',()=>go('learn/'+state.lastChapter),'ux-continue');continueReading.hidden=true;
