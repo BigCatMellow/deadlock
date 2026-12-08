@@ -77,5 +77,17 @@ if learning.is_file():
     dist = ROOT / "dist" / "Deadlock_Companion.html"
     check(dist.is_file() and js.replace("</script", "<\\/script") in dist.read_text(encoding="utf-8"), "built HTML contains current learning feature")
 
+# Match build tracker: compile and test the real hero shortlists.
+match_build = SRC / "features" / "match-build.js"
+check(match_build.is_file() and 'features/match-build.js" data-fx-src' in html, "match tracker included")
+if match_build.is_file():
+    js = match_build.read_text(encoding="utf-8")
+    check(not re.search(r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(", js), "match tracker makes no network calls")
+    check("dataset.fx='match-build'" in js, "match tracker nodes marked for offline export")
+    check(js.replace("</script", "<\\/script") in (ROOT / "dist" / "Deadlock_Companion.html").read_text(encoding="utf-8"), "standalone includes current match tracker")
+    if node:
+        r = subprocess.run([node, str(ROOT / "tests" / "match-build.test.js")], capture_output=True, text=True)
+        check(r.returncode == 0, "match build model tests " + (r.stdout + r.stderr).strip()[:300])
+
 print(f"\n{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)
