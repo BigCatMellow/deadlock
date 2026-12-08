@@ -1,0 +1,41 @@
+name: Build feedback polish standalone
+on:
+  push:
+    branches: [ui/feedback-polish]
+    paths: ["src/**", "tests/**", ".github/workflows/feedback-polish-build.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: deadlock-feedback-polish-build
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'BigCatMellow/deadlock' && github.ref == 'refs/heads/ui/feedback-polish'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python tests/build.py
+      - run: python tests/check.py
+      - name: Save generated standalone to this PR branch only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- dist/Deadlock_Companion.html
+          if ! git diff --cached --quiet; then
+            test "$(git diff --cached --name-only)" = "dist/Deadlock_Companion.html"
+            git commit -m "Regenerate verified feedback polish standalone"
+            git push origin HEAD:refs/heads/ui/feedback-polish
+          fi
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/offline_art_check.py
+      - run: python tests/browser_check.py
