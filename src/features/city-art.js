@@ -45,7 +45,7 @@
       return {feature,wallpaper:profileBackdrop[feature],mode:isBuild?'functional':'immersive',label:isBuild?'Match equipment board':'Character dossier',ink:heroInk[feature]};
     }
     const [mode,label,ink]=identities[page]||identities.home;
-    return {feature,wallpaper:backdrops[page]||backdrops.home,mode,label,ink};
+    return {feature:page==='home'?'banner':feature,wallpaper:backdrops[page]||backdrops.home,mode,label,ink};
   }
   if(typeof module==='object'&&module.exports){module.exports={assets,routes,heroScenes,assetUrl,pick,design};return}
   if(typeof artAdd!=='function'||typeof artRefresh!=='function')return;
@@ -175,7 +175,9 @@
       host=page.querySelector('.page-title');host?.classList.add('city-weapon-header');
     }
     if(host){
-      replaceScene(host,key);
+      // Home keeps the original ensemble banner from the core artwork loader.
+      if(key==='banner')host.querySelector(':scope > [data-fx="city-scene"]')?.remove();
+      else replaceScene(host,key);
       const caption=host.querySelector('.section-art-label');
       if(caption&&caption.textContent!==spec.label)caption.textContent=spec.label;
     }
