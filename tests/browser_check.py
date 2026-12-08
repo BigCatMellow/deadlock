@@ -17,7 +17,24 @@ with sync_playwright() as p:
         page = ctx.new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
+        page.add_init_script("""() => {
+            window.legacyFrames = [];
+            function frame() {
+                const b = document.querySelector("#home .hero-banner .primary");
+                if (b && getComputedStyle(document.body).visibility === "visible" &&
+                    Number(getComputedStyle(document.body).opacity) > 0) {
+                    const color = getComputedStyle(b).backgroundColor;
+                    if (color !== "rgb(229, 219, 196)") window.legacyFrames.push(color);
+                }
+                if (document.readyState === "loading") requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
+        }""")
         page.goto(HTML + "#home")
+        assert not page.evaluate("window.legacyFrames"), page.evaluate("window.legacyFrames")
+        assert not page.evaluate("document.documentElement.classList.contains('companion-booting')")
+        assert page.locator("#home .hero-banner .primary").evaluate("(e)=>getComputedStyle(e).backgroundColor") == "rgb(229, 219, 196)"
+        assert page.locator("head style[data-fx]").count() == 0
         page.wait_for_function("Boolean(window.CompanionUX)")
         page.evaluate("artSet(false)")
         for route in ROUTES:
@@ -151,6 +168,8 @@ with sync_playwright() as p:
         page.keyboard.press("Escape")
         page.evaluate("go('items')")
         tile = page.locator(".ux-shop-tile:visible").first
+        tile.scroll_into_view_if_needed()
+        page.mouse.move(1, 1)
         tile.hover()
         tip = page.locator("#companion-item-tooltip")
         tip.wait_for(state="visible")

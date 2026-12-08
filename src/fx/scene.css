@@ -59,7 +59,7 @@ html.light [data-fx="scene-atmosphere"] { opacity: .32; }
   content: "";
   position: absolute;
   inset: 12% 0 -34% 32%;
-  background: radial-gradient(ellipse at 66% 62%, #9ed8d155, transparent 58%);
+  background: radial-gradient(ellipse at 66% 62%, color-mix(in srgb,var(--accent) 22%,transparent), transparent 58%);
   animation: scene-fog 13s ease-in-out infinite alternate;
 }
 

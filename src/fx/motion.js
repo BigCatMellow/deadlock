@@ -113,18 +113,10 @@
     if (t && !t.contains(e.relatedTarget)) { t.style.removeProperty('--rx'); t.style.removeProperty('--ry'); if (tiltEl === t) tiltEl = null; }
   });
 
-  // ---- clicks: ripple, favorite pop + burst + toast (runs after the app's own handler)
+  // ---- clicks: favorite pop + burst + toast (runs after the app's own handler)
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('button');
     if (!b || b.disabled) return;
-    if (!still() && getComputedStyle(b).position === 'static' && !b.classList.contains('star')) {
-      const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2;
-      const rp = mk('span', 'fx-ripple');
-      rp.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
-      b.style.position = 'relative'; b.style.overflow = 'hidden';
-      b.append(rp);
-      rp.addEventListener('animationend', () => { rp.remove(); b.style.removeProperty('position'); b.style.removeProperty('overflow'); }, { once: true });
-    }
     if (b.dataset.star !== undefined) {
       const on = b.getAttribute('aria-pressed') === 'true';
       const name = (b.getAttribute('aria-label') || '').replace(/^(Remove|Save)\s+/, '').replace(/\s+favorite$/, '');

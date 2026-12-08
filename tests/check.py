@@ -10,6 +10,13 @@ def check(ok, msg):
     if not ok: fails.append(msg)
 
 html = (SRC / "index.html").read_text(encoding="utf-8")
+companion_css = (SRC / "fx" / "companion.css").read_text(encoding="utf-8")
+check(html.index('fx/companion.css"') < html.index("</head>"), "final stylesheet is loaded before body render")
+check("companion-booting" in html, "first-paint initialization guard")
+check("#9ed8d1" not in html.split("</head>", 1)[0], "legacy teal removed from base CSS")
+check(companion_css.count("{") == companion_css.count("}"), "consolidated stylesheet braces balance")
+for feature in ("contextual-learning", "match-build", "city-art", "usability", "prototype-ui", "zip7-ui", "item-tooltips"):
+    check("document.head.append(" not in (SRC / "features" / (feature + ".js")).read_text(encoding="utf-8"), feature + " has no runtime stylesheet injection")
 for name in ("scene.css", "scene.js", "motion.css", "motion.js"):
     p = SRC / "fx" / name
     check(p.is_file() and p.stat().st_size > 0, f"src/fx/{name} exists")
@@ -84,8 +91,8 @@ if match_build.is_file():
     js = match_build.read_text(encoding="utf-8")
     check(not re.search(r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(", js), "match tracker makes no network calls")
     check("dataset.fx='match-build'" in js, "match tracker nodes marked for offline export")
-    check('label input[type="checkbox"]' in js and "min-height:18px;max-width:18px;margin:0;padding:0" in js, "hide owned checkbox overrides global input sizing")
-    check("inset:21px;background:var(--surface2)" in js and "inset:7px;border-radius:50%" in js, "build chart outer ring is three times the inner ring")
+    check('label input[type="checkbox"]' in companion_css and "min-height:18px;max-width:18px;margin:0;padding:0" in companion_css, "hide owned checkbox overrides global input sizing")
+    check("inset:21px;background:var(--surface2)" in companion_css and "inset:7px;border-radius:50%" in companion_css, "build chart outer ring is three times the inner ring")
     check(js.replace("</script", "<\\/script") in (ROOT / "dist" / "Deadlock_Companion.html").read_text(encoding="utf-8"), "standalone includes current match tracker")
     if node:
         r = subprocess.run([node, str(ROOT / "tests" / "match-build.test.js")], capture_output=True, text=True)
@@ -97,12 +104,12 @@ check(city_art.is_file() and 'features/city-art.js" data-fx-src' in html, "city 
 if city_art.is_file():
     js = city_art.read_text(encoding="utf-8")
     check(not re.search(r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(", js), "city art uses existing loader, no new request mechanism")
-    check("artAdd(" in js and "artRefresh()" in js and "art-disabled" in js, "city art respects existing artwork controls")
+    check("artAdd(" in js and "artRefresh()" in js and "art-disabled" in companion_css, "city art respects existing artwork controls")
     check("else document.body.append(next)" in js and "else page.prepend(next)" not in js, "fixed wallpaper is outside the animated route")
     check("next.append(image('wall-image',spec.wallpaper))" in js and "const key=spec.feature" in js, "wallpaper and feature art use separate scene assignments")
     check("data-city-mode" in js and "functional" in js and "immersive" in js, "visual intensity is route dependent")
-    check("position:absolute;top:10px;right:10px;z-index:3" in js, "favorite star anchored to profile corner")
-    check("prefers-reduced-motion" in js and "pointer-events:none" in js, "city art is noninteractive and motion safe")
+    check("position:absolute;top:10px;right:10px;z-index:3" in companion_css, "favorite star anchored to profile corner")
+    check("prefers-reduced-motion" in companion_css and "pointer-events:none" in companion_css, "city art is noninteractive and motion safe")
     check(js.replace("</script", "<\\/script") in (ROOT / "dist" / "Deadlock_Companion.html").read_text(encoding="utf-8"), "standalone includes current city art")
     if node:
         r = subprocess.run([node, str(ROOT / "tests" / "city-art.test.js")], capture_output=True, text=True)
