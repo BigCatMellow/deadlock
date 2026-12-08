@@ -1,6 +1,19 @@
 /* Item hover/focus tooltips. Clicks on selection and ownership controls keep their original actions. */
 (() => {
   'use strict';
+  const HOVER_DELAY=500;
+  // One pending target; repeated events over its children never restart the delay.
+  function createHoverDelay(show,delay=HOVER_DELAY,schedule=setTimeout,cancel=clearTimeout){
+    let pending=null,timer=null;
+    const stop=()=>{if(timer!==null)cancel(timer);pending=null;timer=null};
+    return {
+      get target(){return pending},
+      start(target){if(target===pending)return;stop();pending=target;timer=schedule(()=>{const b=pending;pending=null;timer=null;if(b)show(b)},delay)},
+      cancel:stop
+    };
+  }
+  if(typeof module==='object'&&module.exports){module.exports={createHoverDelay,HOVER_DELAY};return}
+  const hover=createHoverDelay(show);
   const tip=document.createElement('div');
   tip.id='companion-item-tooltip';tip.dataset.fx='item-tooltip';tip.setAttribute('role','tooltip');tip.hidden=true;
   const supportsPopover=typeof tip.showPopover==='function';
@@ -17,7 +30,7 @@
   function clearTimer(){if(timer!==null){clearTimeout(timer);timer=null}}
   function detachDescription(b){if(!b)return;const ids=(b.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id&&id!==tip.id);if(ids.length)b.setAttribute('aria-describedby',ids.join(' '));else b.removeAttribute('aria-describedby')}
   function hide(){
-    clearTimer();detachDescription(anchor);anchor=null;shownName='';
+    hover.cancel();clearTimer();detachDescription(anchor);anchor=null;shownName='';
     if(supportsPopover&&tip.matches(':popover-open'))tip.hidePopover();
     tip.hidden=true;
   }
@@ -32,7 +45,7 @@
   }
   function show(b){
     const item=itemFor(b);if(!item||!b.isConnected||b.closest('[hidden]')||b.disabled)return;
-    clearTimer();
+    hover.cancel();clearTimer();
     if(anchor===b&&shownName===item.name&&!tip.hidden){position(b);return}
     hide();anchor=b;shownName=item.name;
     const modal=b.closest('dialog[open]'),host=modal||document.body;if(tip.parentElement!==host)host.append(tip);
@@ -57,37 +70,43 @@
     show(b);
   }
   document.addEventListener('pointerdown',e=>{
-    pointerKind=e.pointerType||'mouse';
+    pointerKind=e.pointerType||'mouse';hover.cancel();
     if(anchor&&!anchor.contains(e.target)&&!tip.contains(e.target))hide();
   },true);
   document.addEventListener('pointerover',e=>{
     if(e.pointerType==='touch')return;
-    if(tip.contains(e.target)){clearTimer();return}
-    const b=target(e.target);if(b&&!b.contains(e.relatedTarget))show(b);
+    pointerKind=e.pointerType||'mouse';
+    if(tip.contains(e.target)){hover.cancel();clearTimer();return}
+    const b=target(e.target);
+    if(!b||b.contains(e.relatedTarget)||!itemFor(b)||b.disabled)return;
+    if(anchor===b&&!tip.hidden){clearTimer();return}
+    if(anchor)hide();
+    hover.start(b);
   });
-  document.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const b=target(e.target);if(b&&b!==anchor)show(b)});
   document.addEventListener('pointerout',e=>{
     if(e.pointerType==='touch')return;
     const b=target(e.target);
+    if(b&&b===hover.target&&!b.contains(e.relatedTarget))hover.cancel();
     if(b&&b===anchor&&!b.contains(e.relatedTarget)&&!tip.contains(e.relatedTarget))later();
     else if(tip.contains(e.target)&&!tip.contains(e.relatedTarget)&&!anchor?.contains(e.relatedTarget))later();
   });
   document.addEventListener('focusin',e=>{
     const b=target(e.target);
-    if(b&&pointerKind!=='touch')show(b);
-    else if(anchor&&!tip.contains(e.target))hide();
+    if(b){if(pointerKind==='keyboard')show(b)}
+    else if((anchor||hover.target)&&!tip.contains(e.target))hide();
   });
   document.addEventListener('focusout',e=>{if(target(e.target)===anchor&&!tip.contains(e.relatedTarget))hide()});
   document.addEventListener('keydown',e=>{
     pointerKind='keyboard';
-    if(e.key==='Escape'&&anchor){hide();e.preventDefault();e.stopImmediatePropagation()}
+    if(e.key==='Escape'){hover.cancel();if(anchor){hide();e.preventDefault();e.stopImmediatePropagation()}}
   },true);
   document.addEventListener('click',e=>{const b=target(e.target);if(b?.dataset.itemTip&&!b.dataset.item)hide()},true);
-  document.addEventListener('close',e=>{if(anchor&&e.target.contains?.(anchor))hide()},true);
+  document.addEventListener('close',e=>{if((anchor&&e.target.contains?.(anchor))||(hover.target&&e.target.contains?.(hover.target)))hide()},true);
   window.addEventListener('hashchange',hide);
   window.addEventListener('resize',hide);
-  window.addEventListener('scroll',e=>{if(!anchor||tip.contains(e.target))return;const r=anchor.getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight||r.right<=0||r.left>=innerWidth)hide();else position(anchor)},true);
+  window.addEventListener('blur',hide);
+  window.addEventListener('scroll',e=>{if(tip.contains(e.target))return;hover.cancel();if(!anchor)return;const r=anchor.getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight||r.right<=0||r.left>=innerWidth)hide();else position(anchor)},true);
   // DOM changes from filtering or tab switches must not leave a stale tooltip.
-  new MutationObserver(()=>{if(anchor&&(!anchor.isConnected||anchor.closest('[hidden]')||itemFor(anchor)?.name!==shownName))hide()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','data-item-tip']});
+  new MutationObserver(()=>{const pending=hover.target;if(pending&&(!pending.isConnected||pending.closest('[hidden]')||!itemFor(pending)||pending.disabled))hover.cancel();if(anchor&&(!anchor.isConnected||anchor.closest('[hidden]')||itemFor(anchor)?.name!==shownName))hide()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','data-item-tip']});
   window.CompanionItemTips={activate,hide};
 })();
