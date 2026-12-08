@@ -1,0 +1,56 @@
+name: Build offline companion artwork
+
+on:
+  push:
+    branches: [docs/embed-game-art]
+    paths: [.github/workflows/embed-game-art.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deadlock-embed-game-art
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ github.repository == 'BigCatMellow/deadlock' && github.ref == 'refs/heads/docs/embed-game-art' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3fbe263420c2a5cc54dd57d1fc9efce1ff0d3cfd
+          persist-credentials: false
+      - name: Build and verify exact source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "3fbe263420c2a5cc54dd57d1fc9efce1ff0d3cfd"
+          python3 tests/build.py
+          python3 tests/check.py
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+          python3 tests/offline_art_check.py
+          python3 tests/browser_check.py
+      - name: Publish verified standalone build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          export GIT_CONFIG_COUNT=3
+          export GIT_CONFIG_KEY_0='http.https://github.com/.extraheader'
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
+          export GIT_CONFIG_KEY_1='user.name'
+          export GIT_CONFIG_VALUE_1='github-actions[bot]'
+          export GIT_CONFIG_KEY_2='user.email'
+          export GIT_CONFIG_VALUE_2='41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- dist/Deadlock_Companion.html
+          test "$(git diff --cached --name-only)" = "dist/Deadlock_Companion.html"
+          git commit -m "Publish offline companion with verified local artwork"
+          git push origin HEAD:refs/heads/main
+          local_head="$(git rev-parse HEAD)"
+          remote_head="$(git ls-remote origin refs/heads/main | cut -f1)"
+          test "$local_head" = "$remote_head"
+          echo "Verified offline companion revision: $remote_head"
