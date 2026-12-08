@@ -35,9 +35,40 @@ def rewrite(text, names):
     return text
 
 
+def publish_sidebar(repo, names):
+    path = repo / "_Sidebar.md"
+    marker = "<!-- deadlock-companion: managed navigation -->"
+    source = (PAGE_DIR / "_Sidebar.md").read_text(encoding="utf-8")
+    assert source.startswith(marker)
+    content = rewrite(source, names).replace("](Home.md)", "](Home)")
+    if path.exists():
+        assert not path.is_symlink() and path.read_text(encoding="utf-8").startswith(marker), "Unmanaged sidebar: review before replacing"
+    existing = {p.stem for p in repo.glob("*.md")}
+    targets = set(re.findall(r"\]\(([A-Za-z0-9-]+)\)", content))
+    assert targets <= existing, f"Broken sidebar links: {targets - existing}"
+    hero_names = {name for old, name in names.items() if old.startswith("Gameplay-Hero-")}
+    assert len(hero_names) == 44 and hero_names <= targets
+    assert content.count("<details>") == content.count("</details>") == 7
+    assert not LINK.search(content)
+    path.write_text(content, encoding="utf-8")
+    print(f"Validated 44 hero links in four closed groups and {len(targets)} total destinations.")
+
+
+def push_changes(repo, message):
+    git("commit", "-m", message, cwd=repo)
+    branch = git("branch", "--show-current", cwd=repo)
+    assert branch
+    git("push", "origin", "HEAD", cwd=repo)
+    local = git("rev-parse", "HEAD", cwd=repo)
+    remote = git("ls-remote", "origin", "refs/heads/" + branch, cwd=repo).split()
+    assert remote and remote[0] == local
+    print(f"Verified remote Wiki revision: {local}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--push", action="store_true")
+    parser.add_argument("--sidebar-only", action="store_true")
     args = parser.parse_args()
     pages = {p.stem: p.read_text(encoding="utf-8") for p in PAGE_DIR.glob("Gameplay-*.md")}
     assert len(pages) == 67 and "Gameplay-Guide" in pages
@@ -55,6 +86,15 @@ def main():
         subprocess.run(["git", "clone", REMOTE, str(repo)], check=True)
         before = {p.stem: p for p in repo.glob("*.md")}
         assert "Home" in before
+        if args.sidebar_only:
+            publish_sidebar(repo, names)
+            git("add", "--", "_Sidebar.md", cwd=repo)
+            changed = git("diff", "--cached", "--name-only", cwd=repo)
+            assert changed in ("", "_Sidebar.md")
+            print(git("diff", "--cached", "--stat", cwd=repo) or "No changes.")
+            if args.push and changed:
+                push_changes(repo, "Add compact grouped Wiki navigation")
+            return
         # Refuse collisions, mixed migration state, or unowned pages.
         old = set(pages) & set(before)
         new = set(projected) & set(before)
@@ -106,7 +146,8 @@ def main():
                 assert target in existing, f"Broken link: {n} -> {target}"
         assert not set(pages) & existing
         assert len(targets & existing) == 67
-        paths = {n + ".md" for n in old | targets | {"Home"}}
+        publish_sidebar(repo, names)
+        paths = {n + ".md" for n in old | targets | {"Home", "_Sidebar"}}
         git("add", "-A", "--", *sorted(paths), cwd=repo)
         changed = set(git("diff", "--cached", "--no-renames", "--name-only", cwd=repo).splitlines())
         assert changed <= paths
