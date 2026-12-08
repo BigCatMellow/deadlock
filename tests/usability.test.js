@@ -26,7 +26,7 @@ assert.match(roster,/byId\('filterToggle'\)\.onclick=\(\)=>openFilters/);
 assert.doesNotMatch(roster,/ux-weapon-panel|ux-modebar|ux-active|heroFilters\.(before|after)/,'no inline roster filter controls');
 assert.match(roster,/byId\('heroActive'\)\.classList\.add\('ux-hidden'\)/);
 console.log('Roster filters are modal-only in source and standalone.');
-assert.match(roster,/const allowed=\[[^\]]*'Healing'/,'Healing is available independently in the roster modal');
+assert.doesNotMatch(roster,/const styleFilter=|const allowed=/,'No playstyle allowlist may discard database tags');
 assert.ok(data.heroes.some(h=>h.tags.includes('Healing')&&!h.tags.includes('Support')),'Healing includes non-support heroes');
 
 for(const [purpose] of shopPurposeOptions){
