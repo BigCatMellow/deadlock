@@ -141,13 +141,21 @@ with sync_playwright() as p:
         page.locator("#profile .proto-abilities button").first.click()
         page.locator("#profile .proto-ability-panel").wait_for()
         assert page.locator("#profile .proto-ability-panel .ability").count() == 4
+        pairings = page.locator("#profile .proto-ability-panel .proto-synergy")
+        assert pairings.count() == 4
+        assert page.locator("#profile .proto-synergy-item button[data-item]").count() == 8
+        assert page.locator("#profile .proto-synergy-item").evaluate_all("""rows => rows.every(row => {
+            const b = row.querySelector("button[data-item]");
+            return b && I.has(b.dataset.item) && row.querySelector(".proto-synergy-reason")?.textContent.trim();
+        })""")
+        assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
         # Ability icons must fit their grid track, leaving a readable gap to the text.
         for hero in ("wraith", "haze"):
             page.evaluate("(h)=>go('hero/'+h+'/abilities')", hero)
             page.locator("#profile .proto-ability-panel .ability").first.wait_for()
             assert page.locator("#profile .proto-ability-panel .ability").evaluate_all("""rows => rows.length === 4 && rows.every(row => {
                 const icon = row.querySelector(".avatar").getBoundingClientRect();
-                const copy = row.querySelector(":scope > div:last-child").getBoundingClientRect();
+                const copy = row.querySelector(":scope > div:nth-child(2)").getBoundingClientRect();
                 const heading = row.querySelector("h3").getBoundingClientRect();
                 const desc = row.querySelector("p").getBoundingClientRect();
                 return copy.left - icon.right >= 10 && heading.bottom <= desc.top &&
