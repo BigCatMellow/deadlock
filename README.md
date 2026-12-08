@@ -40,8 +40,11 @@ python tests/build.py   # inlines src/fx and src/features into dist/Deadlock_Com
 
 ## Notes
 
-- Not affiliated with Valve. Game artwork belongs to Valve Corporation and is not stored in
-  this repo; the page fetches it at runtime. All other art here is original (CSS, SVG and canvas).
+- Free, noncommercial fan project. Not affiliated with Valve. Game artwork belongs to
+  Valve Corporation. The [artwork policy](AGENTS.md#artwork-policy-owner-approved-2026-12-08)
+  permits suitable local copies and runtime images subject to applicable terms.
+  See the [asset inventory](docs/art-resource-inventory.md) for source credits.
+  Project illustrations remain original; game artwork is not relicensed as project code.
 - Gameplay info is a December 2026 snapshot. Range, aiming and rhythm labels are editorial
   judgements. Check live tooltips after patches.
 - Accessibility: respects the "reduce motion" setting, and has light and dark themes plus an

@@ -1,6 +1,6 @@
 # Deadlock art resource inventory
 
-Research snapshot: 2026-12-08. Scope: references and provenance only; no image binaries, runtime requests, artwork edits or site changes. Existing AGENTS.md restrictions remain in force. Public availability is not a redistribution licence. Review permission and host terms before integrating a new source.
+Research snapshot: 2026-12-08. Scope: references and provenance only; no image binaries, runtime requests, artwork edits or site changes. This paragraph describes the historical research pass. The owner subsequently replaced the original-art-only rule; see the current [artwork policy](../AGENTS.md#artwork-policy-owner-approved-2026-12-08). Public availability alone is not a redistribution licence.
 
 ## Environment artwork — priority shortlist
 
@@ -90,6 +90,6 @@ Use genuine concept art as references or editorial illustrations; do not label e
 
 ## Integration gate
 
-Before any runtime use, record: stable asset ID, source page, direct asset URL, credit, licence/permission status, dimensions, byte size, media type, actual alpha, game version where known, crop/focal point, preferred route/hero, fallback and verification date. Treat missing information as unknown. Check host availability, bandwidth, artwork-off, offline behavior, reduced motion, dark/light readability and mobile crop. Do not use new external sources or copy assets into this repo without the required explicit permission. Keep the existing loader and procedural art as fallback.
+Before any runtime use, record: stable asset ID, source page, direct asset URL, credit, licence/permission status, dimensions, byte size, media type, actual alpha, game version where known, crop/focal point, preferred route/hero, fallback and verification date. Treat missing information as unknown. Check host availability, bandwidth, artwork-off, offline behavior, reduced motion, dark/light readability and mobile crop. The owner now authorizes permitted noncommercial image use and local copies under the current artwork policy; separate per-image owner approval is not required. Record source and applicable rights, respect any third-party restrictions, and escalate material unresolved issues. Keep the existing loader and procedural art as fallback.
 
 This research pass is complete as a reference inventory, not a finished asset pack. Individual cutout binaries, transparency, 44-hero coverage, and licensing for public display have not been verified. No runtime or site code was changed.

@@ -1,5 +1,7 @@
 # City art direction — implementation, 2026-12-08
 
+The notes below record the earlier implementation. The current [owner-approved artwork policy](../AGENTS.md#artwork-policy-owner-approved-2026-12-08) now permits suitable repository-local game images for noncommercial fan use, subject to applicable terms. Source-specific restrictions still apply.
+
 The site uses four visually inspected official Steam store screenshots from Valve's existing CDN: street, hideout, amber shrine and blue shrine. Source pages: [Deadlock Steam page](https://store.steampowered.com/app/1422450/Deadlock/) and [official screenshot links indexed by HiddenKing](https://hiddenking.gg/wallpapers/). The exact image identifiers, focal points and 44 hero assignments are in `src/features/city-art.js`. All four images are 1920 × 1080 JPG; byte sizes not independently measured. No image binaries committed.
 
 The earlier inventory identifies city concept art and community cutouts. The wiki [media policy](https://deadlock.wiki/Deadlock_Wiki:Images_and_media_policy) restricts uploaded media to use on its site. Its images are therefore reference-only; no hotlinking to the wiki. Community cutout permission and actual alpha remain unverified. The current implementation layers and feather-masks existing hero portraits over environment art; it does not claim true full-body cutouts. The hero-to-scene pairings are aesthetic choices, not lore claims.

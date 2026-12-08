@@ -7,7 +7,7 @@ This file governs work in this project. Team-wide conventions:
 (`C:\Users\james\Projects\MAPSL\AGENTS.md`).
 
 ## Purpose
-A personal, unofficial companion web app for the game Deadlock (heroes, items, draft
+A free, noncommercial, unofficial fan project and companion web app for the game Deadlock (heroes, items, draft
 helper, compare, playtest tracker, learn guide). The starting point is bigboss's
 `Desktop\Deadlock_Companion_Art.html`, copied unchanged to `src\index.html`. The goal is
 to make it look and feel like a real companion app: more art, animation and polish,
@@ -19,10 +19,36 @@ without breaking any existing feature.
 - Needs bigboss: pushing or publishing, spending money, new credentials or
   accounts, deleting outside `src\`/`tests\`/`docs\`, changing this envelope,
   overwriting the original file on the Desktop.
-- Never: copy or redistribute Valve artwork, logos or fonts into this repo. All
-  new art is original (CSS, SVG, canvas) and drawn by us. The existing runtime art
-  loader, which fetches public asset hosts, stays as it is. Don't add trackers,
-  analytics or new network calls.
+- Allowed: use official Deadlock artwork, screenshots, hero portraits, icons and other
+  suitable game images in the noncommercial fan guide, application and Wiki.
+  Agents may download, optimize, store and reference selected images in the
+  repository when their intended use is permitted by the applicable terms.
+  The owner authorizes this category of work; do not request repeated approval
+  for ordinary in-scope image use. Existing push/publish approval rules still apply.
+- Keep the project free and noncommercial. Credit Valve and relevant third-party
+  creators. Clearly identify the project as unofficial. Respect asset-specific
+  terms, third-party rights and access restrictions; do not claim ownership or
+  an open-source licence over Valve images. Do not distribute standalone asset
+  dumps, restricted playtest materials or fonts without applicable permission.
+- Prefer suitable official artwork or repository-local copies for game illustrations.
+  Use original diagrams and art when they explain the game more clearly.
+  Preserve offline fallbacks and artwork controls. Do not add trackers,
+  analytics or unrelated network calls.
+
+## Artwork policy (owner-approved 2026-12-08)
+
+Valve's [Steam Subscriber Agreement, Section 2.D](https://store.steampowered.com/subscriber_agreement/#2)
+permits noncommercial fan works incorporating Valve game content, subject to
+applicable subscription terms and third-party rights. This is the basis for
+permitted fan-project use, not a blanket licence to redistribute every asset.
+Use official sources or authorized fan resources. Record the source URL,
+credit, local path and applicable permission for imported images in
+`docs/art-resource-inventory.md` or a linked asset manifest.
+Prefer repository-local images for Wiki pages when suitable and permitted.
+No need to seek separate owner approval for each image within this policy.
+Escalate only a material unresolved rights or access issue, or a change to
+the noncommercial scope. This policy supersedes the former original-art-only
+rule. Do not change existing file ownership or unrelated authorization boundaries.
 
 ## How the work is split (one owner per file)
 - `src\index.html`: owned by **duma**. Others ask duma for changes. The only planned
