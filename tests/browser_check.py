@@ -321,6 +321,41 @@ with sync_playwright() as p:
         page.evaluate("go('home')")
         page.locator(".ux-continue").wait_for(state="visible")
         assert page.locator("#home .hero-banner .actions button.primary").evaluate("""e => getComputedStyle(e).backgroundColor === getComputedStyle(document.querySelector("#nav a[aria-current=page]")).backgroundColor""")
+        # Feedback regression: save/delete/undo and modal safety.
+        page.evaluate("go('tracker')")
+        page.wait_for_function("!document.getElementById('tracker').hidden")
+        page.evaluate("state.trials=[];persist();history()")
+        page.locator("#history .pol-empty-act").wait_for(state="visible")
+        page.evaluate("document.getElementById('saveTrial').click()")
+        page.locator(".pol-mile").get_by_text("First playtest logged").wait_for()
+        page.locator(".pol-mile button").click()
+        page.locator(".fx-toast").filter(has_text="Playtest saved").get_by_role("button", name="Undo").click()
+        assert page.evaluate("state.trials.length") == 0
+        page.evaluate("document.getElementById('saveTrial').click()")
+        page.locator(".pol-mile button").click()
+        page.locator("#history [data-delete-trial]").click()
+        assert page.evaluate("state.trials.length") == 0
+        page.locator(".fx-toast").filter(has_text="Playtest deleted").get_by_role("button", name="Undo").click()
+        assert page.evaluate("state.trials.length") == 1
+        page.locator(".pol-rank").wait_for()
+        page.evaluate("go('hero/wraith/builds')")
+        page.locator("[data-match-reset]").wait_for()
+        if page.locator("[data-match-reset]").is_disabled():
+            page.locator(".mb-toggle[data-item-tip]").first.click()
+        page.locator("[data-match-reset]").click()
+        dialog = page.locator(".pol-confirm")
+        dialog.wait_for(state="visible")
+        assert dialog.locator(".pol-c-no").evaluate("e => e === document.activeElement")
+        page.keyboard.press("Escape")
+        dialog.wait_for(state="hidden")
+        assert not page.locator("[data-match-reset]").is_disabled()
+        page.locator("[data-match-reset]").click()
+        dialog.get_by_role("button", name="Reset match", exact=True).click()
+        assert page.locator("[data-match-reset]").is_disabled()
+        page.evaluate("document.getElementById('exportData').click()")
+        page.locator(".fx-telegram").wait_for(state="visible")
+        assert page.locator(".fx-telegram").count() == 1
+        assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
         assert not errors, errors
         print(json.dumps({"viewport": [width,height], "routes":len(ROUTES), "errors":errors, "status":"PASS"}))
         ctx.close()

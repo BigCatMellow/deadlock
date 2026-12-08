@@ -123,3 +123,8 @@ The hero roster retains the existing `hero:<normalized name>` card priority. Ove
 | Violet | [Paint the Town, Oct 16 2026](https://steamcommunity.com/app/1422450/announcements/) | https://clan.fastly.steamstatic.com/images/45164767/8c5131174ced00e11e346cc1c3cb4d7c69013370/english.png | Valve, same basis | Official post links image; binary, dimensions, alpha and composition not independently inspected; safe fallback |
 
 Both use remote URLs, no local copy. Only these two exact Steam news-image URLs are added to the host policy. The existing API catalog is already fetched by the application; alternate selection images are registered from that response, not an additional endpoint. Actual alternate artwork coverage is not established by a schema field alone. True early concept art remains reference-only until a permitted direct source is verified; the wiki's policy states uploaded media is for use on that site. The previously listed Paradox, Seven, Haze, Dynamo, Lady Geist, Warden and Yamato concepts remain leads, not deployed images.
+
+
+## Feedback polish UI credits
+
+The supplied feedback-polish design credits these [Uiverse.io](https://uiverse.io) components (MIT): 0xnihilism_cold-tiger-22 (empty eye), Fujitawa_slimy-vampirebat-16 (milestone), MijailVillegas_swift-fireant-79 (rank badge), NguyenHaiNam24082000_nervous-insect-23 (hazard stripes), ahmedyasserdev_wise-newt-71 (tooltip), Uncannypotato69_ugly-shrimp-58 (check mark), timlmit_stupid-mouse-79 (progress), PriyanshuGupta28_sour-rat-57 (toast), JohnnyCSilva_ugly-stingray-77 (telegram). Adapted to repository-local colors and consolidated styles; no external runtime assets added. The stamp is original to this companion. Credit and licence characterization are from the submitted design guide.
