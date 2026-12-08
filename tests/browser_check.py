@@ -41,6 +41,10 @@ with sync_playwright() as p:
         assert card.locator(".ux-hero-actions button").first.bounding_box()["height"] >= 44
         columns = page.locator("#heroGrid").evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
         assert columns >= (4 if width == 1440 else 2), columns
+        # Wraith is a default favorite. Normalize the initial state before testing both transitions.
+        if card.locator(".star").get_attribute("aria-pressed") == "true":
+            card.locator(".star").click()
+        assert card.locator(".star").get_attribute("aria-pressed") == "false"
         card.locator(".star").click()
         assert card.locator(".star").get_attribute("aria-pressed") == "true"
         page.evaluate("go('home')")
