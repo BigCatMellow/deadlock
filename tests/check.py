@@ -70,7 +70,7 @@ if learning.is_file():
         definition = m.group(1) if m else ""
         check(bool(definition) and color in definition and effect in definition and not re.search(r"\b" + name + r"\b", definition, re.I), name + " has a non-circular, concrete category definition")
     check("btn(key,\'?\')" not in js and "key+\' ?\'" not in js, "no repeated question-mark help buttons")
-    check("mark(bar,\'Build mix\')" in js and "mark(span,key)" in js, "build help reuses existing labels")
+    check("btn('Build mix','Build mix ⓘ')" in js and "btn('Gun terms','Gun terms ⓘ')" in js, "one explicit help control per build or gun block")
     if node:
         r = subprocess.run([node, "--check", str(learning)], capture_output=True, text=True)
         check(r.returncode == 0, "contextual learning parses " + r.stderr.strip()[:200])
