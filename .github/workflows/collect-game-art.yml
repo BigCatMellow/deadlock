@@ -1,0 +1,59 @@
+name: Collect guide artwork
+
+on:
+  push:
+    branches: [docs/collect-game-art]
+    paths: [.github/workflows/collect-game-art.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deadlock-game-art
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: ${{ github.repository == 'BigCatMellow/deadlock' && github.ref == 'refs/heads/docs/collect-game-art' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact authorized revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5063a527b7cd70af956c8d2d2d0e327cd6e8d5c2
+          persist-credentials: false
+
+      - name: Download and validate guide images
+        run: |
+          set -euo pipefail
+          python3 -m pip install 'Pillow==12.2.0'
+          python3 docs/collect-game-art.py
+
+      - name: Publish verified image files to main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 docs/collect-game-art.py --verify
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          export GIT_CONFIG_COUNT=3
+          export GIT_CONFIG_KEY_0='http.https://github.com/.extraheader'
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
+          export GIT_CONFIG_KEY_1='user.name'
+          export GIT_CONFIG_VALUE_1='github-actions[bot]'
+          export GIT_CONFIG_KEY_2='user.email'
+          export GIT_CONFIG_VALUE_2='41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- docs/wiki/art/game
+          python3 - <<'PY'
+          import subprocess
+          changed = subprocess.check_output(["git","diff","--cached","--name-only"],text=True).splitlines()
+          assert changed and all(x.startswith("docs/wiki/art/game/") for x in changed)
+          PY
+          git commit -m "Store verified game illustrations for noncommercial guide"
+          git push origin HEAD:refs/heads/main
+          local_head="$(git rev-parse HEAD)"
+          remote_head="$(git ls-remote origin refs/heads/main | cut -f1)"
+          test "$local_head" = "$remote_head"
+          echo "Verified asset commit: $remote_head"
