@@ -31,18 +31,21 @@ with sync_playwright() as p:
         page.locator("#heroGrid .ux-hero").first.wait_for()
         assert page.locator("#heroGrid .ux-hero").count() == 44
         card = page.locator('#heroGrid .ux-hero[data-hero="wraith"]')
-        assert card.locator(".ux-card-name").inner_text() == "Wraith"
+        assert card.locator(".ux-card-name").text_content() == "Wraith"
         assert card.locator(".ux-card-portrait").bounding_box()["height"] >= 130
-        assert card.locator(".weapon-strip .ux-card-tag").count() == 2
-        assert card.locator(".style-strip .ux-card-tag").count() == 2
-        assert card.locator(".ux-card-tag").first.evaluate("(e)=>getComputedStyle(e).backgroundColor") == "rgba(0, 0, 0, 0)"
-        assert card.locator(".ux-card-strip").first.evaluate("(e)=>getComputedStyle(e).boxShadow") == "none"
+        assert card.locator(".ux-stamps .ux-stamp").count() == 2
+        assert card.locator(".ux-stamp.auto").inner_text().lower() == "full auto"
+        assert card.locator(".ux-stamp.range").inner_text().lower() == "mid range"
+        assert card.locator(".ux-decoline > span").count() == 2
+        assert card.locator(".ux-stamp.auto").evaluate("(e)=>getComputedStyle(e).borderLeftWidth") == "2px"
+        assert card.locator(".ux-decoline").evaluate("(e)=>getComputedStyle(e).fontFamily").startswith("Georgia")
         assert card.evaluate("(e)=>getComputedStyle(e,'::before').display") == "none"
-        assert card.evaluate("(e)=>getComputedStyle(e).borderLeftWidth") == "0px"
-        assert card.locator(".ux-mix").bounding_box()["height"] == 4
-
+        assert card.evaluate("(e)=>getComputedStyle(e).borderLeftWidth") == "1px"
+        assert card.locator(".ux-mix").bounding_box()["height"] == 6
         assert card.locator(".ux-mix [style]").count() == 3
-        assert card.locator(".ux-card-portrait img").get_attribute("data-art") == "hero:wraith"
+        assert card.locator(".ux-card-portrait img").get_attribute("data-art") == "roster:hero:wraith"
+        assert card.locator(".ux-card-name").evaluate("(e)=>getComputedStyle(e).textTransform") == "uppercase"
+        assert card.locator(".ux-hero-actions button").first.evaluate("(e)=>getComputedStyle(e).textTransform") == "uppercase"
         assert card.locator(".star").bounding_box()["width"] >= 44
         assert card.locator(".ux-hero-actions button").first.bounding_box()["height"] >= 44
         columns = page.locator("#heroGrid").evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
@@ -124,10 +127,20 @@ with sync_playwright() as p:
         page.evaluate("(b)=>{CompanionUX.validateBackup(b);CompanionUX.restoreExtras(b)}", backup)
         page.locator(".ux-settings-open").click()
         page.locator("#ux-settings").wait_for(state="visible")
+        switch = page.get_by_role("switch", name="Game artwork")
+        assert switch.get_attribute("aria-checked") == "false"
+        assert page.locator("#ux-settings .ux-escape-hint").is_visible()
+        page.get_by_role("button", name="Light", exact=True).click()
+        assert page.locator("body").evaluate("(e)=>e.classList.contains('light')")
+        page.get_by_role("button", name="Dark", exact=True).click()
+        assert not page.locator("body").evaluate("(e)=>e.classList.contains('light')")
         page.keyboard.press("Escape")
         page.evaluate("go('tracker')")
         page.locator(".ux-log").click()
         page.locator("#ux-playtest").wait_for(state="visible")
+        assert page.get_by_role("button", name="Save playtest", exact=True).last.is_disabled()
+        page.locator("#ux-playtest .ux-rating-row").first.get_by_role("button", name="5", exact=True).click()
+        assert page.locator("#ux-playtest .ux-rating-row").first.get_by_role("button", name="5", exact=True).get_attribute("aria-pressed") == "true"
         assert page.get_by_role("button", name="Save playtest", exact=True).last.is_disabled()
         page.keyboard.press("Escape")
         page.locator("#globalButton").click()
