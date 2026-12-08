@@ -19,3 +19,7 @@ The earlier inventory identifies city concept art and community cutouts. The wik
 Compile JavaScript, run `python tests/build.py` and `python tests/check.py` (including `node tests/city-art.test.js`). Browser review: open all routes, switch heroes, switch Builds/Overview, compare heroes, toggle artwork, light/dark theme, narrow viewport, offline, failed image requests and export. Verify readable text, controls, focus, no stale art, no extra requests to wiki or community Drive, and no console errors.
 
 Connector-side verification passed all 44 hero assignments, route assignments, URL allowlist, JS compilation and standalone reconstruction. Actual browser verification remains outstanding.
+
+## Wallpaper visibility correction
+
+The initial wallpaper was nested in the animated page and heavily dimmed. Move the single fixed wallpaper directly under body, outside the route animation's stacking and containing context. Use the same selected scene key for the wallpaper and header, with full image opacity and a separate theme-specific contrast veil. Keep cards readable and match tools opaque. The existing art-off and offline fallback remain in place. Browser review must confirm visible viewport coverage, scrolling, route changes, both themes and artwork-off.
