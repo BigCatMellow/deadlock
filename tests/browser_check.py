@@ -45,6 +45,25 @@ with sync_playwright() as p:
             assert page.locator(f".page#{expected}").is_visible(), route
             overflow = page.evaluate("document.documentElement.scrollWidth - innerWidth")
             assert overflow <= 2, f"{width}px {route}: {overflow}px horizontal overflow"
+        # Search/filter rows must scroll off screen on narrow screens, while desktop keeps the sticky controls.
+        for route, selector in [("heroes", "#heroFilters"), ("items", "#items .stickyfilters")]:
+            page.evaluate("(r)=>go(r)", route)
+            bar = page.locator(selector)
+            bar.wait_for(state="visible")
+            page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+            start = bar.evaluate("e=>({top:e.getBoundingClientRect().top,bottom:e.getBoundingClientRect().bottom})")
+            assert start["bottom"] > 0
+            page.evaluate("(y)=>window.scrollTo({top:y,behavior:'instant'})", int(start["bottom"] + 350))
+            page.wait_for_function("(y)=>window.scrollY >= y", arg=int(start["bottom"] + 300))
+            if width <= 760:
+                assert bar.evaluate("e=>getComputedStyle(e).position") == "static"
+                assert bar.evaluate("e=>e.getBoundingClientRect().bottom") < 0
+            else:
+                assert bar.evaluate("e=>getComputedStyle(e).position") == "sticky"
+                assert bar.evaluate("e=>e.getBoundingClientRect().top") >= 0
+            page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+            page.wait_for_function("window.scrollY === 0")
+            assert abs(bar.evaluate("e=>e.getBoundingClientRect().top") - start["top"]) <= 2
         page.evaluate("go('heroes')")
         page.locator("#heroGrid .ux-hero").first.wait_for()
         assert page.locator("#heroGrid .ux-hero").count() == 44
