@@ -65,3 +65,24 @@ assert.match(tipSource,/if\(b&&b===hover.target&&!b.contains\(e.relatedTarget\)\
 assert.match(tipSource,/addEventListener\('pointermove',armHover\)/);
 assert.match(tipSource,/hover\.start\(b\)/);
 console.log('Item build-purpose combinations and 500 ms cancellable tooltip delay pass.');
+
+const {abilityItems,abilityPairings}=require('../src/features/prototype-ui.js');
+const itemLookup=new Map(data.items.map(i=>[i.name,i]));
+let abilityCount=0,pairCount=0;
+assert.deepEqual(Object.keys(abilityPairings).sort(),data.heroes.map(h=>h.id).sort());
+for(const h of data.heroes){
+  assert.deepEqual(Object.keys(abilityPairings[h.id]).sort(),h.abilities.map(a=>a.name).sort());
+  for(const a of h.abilities){
+    const picks=abilityItems(h.id,a.name,n=>itemLookup.get(n));
+    assert.ok(picks.length>=1&&picks.length<=2,h.id+' '+a.name);
+    assert.equal(picks.length,abilityPairings[h.id][a.name].length);
+    assert.equal(new Set(picks.map(p=>p.item.name)).size,picks.length);
+    for(const p of picks){assert.ok(p.reason.trim().length>=20&&!p.item.limited);pairCount++}
+    abilityCount++;
+  }
+}
+assert.deepEqual(abilityItems('unknown','unknown',()=>null),[]);
+assert.deepEqual(abilityItems('wraith','Full Auto',()=>null),[]);
+assert.deepEqual(abilityItems('wraith','Full Auto',n=>itemLookup.get(n)).map(p=>p.item.name),['Titanic Magazine','Intensifying Magazine']);
+assert.ok(standalone.includes(fs.readFileSync(path.join(__dirname,'../src/features/prototype-ui.js'),'utf8').replace(/<\/script/g,'<\\/script')));
+console.log(abilityCount+' abilities and '+pairCount+' curated item pairings pass coverage, item validity and standalone checks.');
