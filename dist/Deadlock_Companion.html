@@ -738,8 +738,11 @@ html.light #heroGrid .ux-stamp{--ink:#67502c}html.light #heroGrid .ux-stamp.sing
 #itemGrid.ux-shop{display:block}.ux-shop-tier{margin:14px 0}.ux-shop-tier h2{margin:0 0 7px;font-size:1rem}.ux-shop-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ux-shop-col{border:1px solid var(--line);border-top:3px solid var(--ux-color);border-radius:8px;padding:8px;background:var(--surface);min-width:0}.ux-shop-col h3{font-size:.8rem;margin:0 0 7px;color:var(--ux-color)}.ux-shop-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,90px),1fr));gap:6px}.ux-shop-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-height:78px;padding:6px 3px;line-height:1.18;font-size:.75rem;overflow-wrap:anywhere;white-space:normal}.ux-shop-tile .item-art{width:35px;height:35px;margin:0}.ux-shop-tile.ux-dim{opacity:.32}.ux-shop-tile.ux-dim:focus-visible,.ux-shop-tile.ux-dim:hover{opacity:1}.ux-shop-tile.ux-hit{border-color:var(--accent)}
 .ux-shop[data-color="Orange"] .ux-shop-col:not([data-color="Orange"]),.ux-shop[data-color="Green"] .ux-shop-col:not([data-color="Green"]),.ux-shop[data-color="Purple"] .ux-shop-col:not([data-color="Purple"]){display:none}.ux-shop:not([data-color=""]) .ux-shop-row{grid-template-columns:1fr}
 #items .stickyfilters .filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-/* On narrow screens, the bottom navigation replaces the old sticky nav row. Keep search in document flow to avoid covering cards. */
-@media(max-width:760px){#heroes #heroFilters,#items .stickyfilters{position:static;top:auto;z-index:auto}#heroes .roster,#items .roster{scroll-margin-top:0}}
+/* Search stays in normal flow until it reaches the measured bottom of the sticky header.
+   Only the transitional horizontal navigation row adds a second top offset. */
+#heroes #heroFilters,#items .stickyfilters{position:sticky;top:var(--ux-header-height,66px);z-index:10}
+@media(max-width:760px){#heroes #heroFilters,#items .stickyfilters{top:var(--ux-header-height,56px)}#heroes .roster,#items .roster{scroll-margin-top:0}}
+@media(min-width:701px) and (max-width:760px){#nav{top:var(--ux-header-height,56px)}#heroes #heroFilters,#items .stickyfilters{top:calc(var(--ux-header-height,56px) + var(--ux-inline-nav-height,56px))}}
 #items #itemSearch{width:100%;min-width:0;grid-column:auto}
 #itemFilterToggle{min-height:44px;white-space:nowrap;font-family:var(--game-head);font-weight:750;text-transform:uppercase}
 #ux-item-filters .ux-item-filter-options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
@@ -5293,6 +5296,23 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     body.append(button('Glossary',()=>{d.close();window.companionLearning.open(more)},'ux-selection'),button('Settings',()=>{d.close();settings(more)},'ux-selection'));footer.append(button('Done',()=>d.close()))
   },more));
   more.prepend(el('span','','⋯'));mobileNav.append(more);document.body.append(mobileNav);
+  // Observe actual chrome dimensions, not a legacy mobile header constant.
+  // No scroll listener: native sticky positioning handles the scroll itself.
+  const stickyHeader=document.querySelector('header.top'),inlineNav=byId('nav');
+  function syncStickyOffsets(){
+    if(!stickyHeader)return;
+    const root=document.documentElement,headerHeight=stickyHeader.getBoundingClientRect().height;
+    const navHeight=inlineNav?.getBoundingClientRect().height||0;
+    root.style.setProperty('--ux-header-height',headerHeight+'px');
+    root.style.setProperty('--ux-inline-nav-height',navHeight+'px');
+  }
+  syncStickyOffsets();
+  if(typeof ResizeObserver==='function'){
+    const chromeObserver=new ResizeObserver(syncStickyOffsets);
+    if(stickyHeader)chromeObserver.observe(stickyHeader);
+    if(inlineNav)chromeObserver.observe(inlineNav);
+  }
+  window.addEventListener('resize',syncStickyOffsets,{passive:true});
   function syncMobile(){const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['compare','tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
   // Guide progress shares the existing version-2 core state, so backups include it.
   const continueReading=button('',()=>go('learn/'+state.lastChapter),'ux-continue');continueReading.hidden=true;
