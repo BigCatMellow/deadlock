@@ -1,6 +1,7 @@
 """Inline src/fx/* into one shareable file: dist/Deadlock_Companion.html. Run: python tests/build.py"""
 import re
 from pathlib import Path
+from embed_game_art import embed
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC, DIST = ROOT / "src", ROOT / "dist"
@@ -16,6 +17,7 @@ def js(m):
 out = re.sub(r'<link rel="stylesheet" href="(fx/[\w.-]+\.css)" data-fx-src>', css, html)
 out = re.sub(r'<script src="((?:fx|features)/[\w.-]+\.js)" data-fx-src></script>', js, out)
 assert not re.search(r'(href|src)="(fx|features)/', out), "unresolved fx include"
+out = embed(ROOT, out)
 DIST.mkdir(exist_ok=True)
 dst = DIST / "Deadlock_Companion.html"
 dst.write_text(out, encoding="utf-8")
