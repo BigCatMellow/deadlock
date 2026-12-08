@@ -5,6 +5,7 @@ External requests are blocked so this also exercises offline fallbacks.
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import json
+import re
 
 HTML = (Path(__file__).resolve().parents[1] / "dist" / "Deadlock_Companion.html").as_uri()
 ROUTES = ["home", "heroes", "weapons", "hero/wraith", "hero/wraith/builds", "items", "draft", "compare", "tracker", "learn"]
@@ -171,6 +172,7 @@ with sync_playwright() as p:
         assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
         page.evaluate("artSet(false)")
 
+        assert page.locator(".ux-weapon-panel, .ux-modebar, .ux-active").count() == 0
         page.locator("#filterToggle").click()
         page.locator("#ux-filters").wait_for(state="visible")
         page.keyboard.press("Escape")
@@ -186,7 +188,7 @@ with sync_playwright() as p:
         filters.wait_for(state="visible")
         filters.get_by_role("button", name="Weapon", exact=True).click()
         filters.get_by_role("button", name="Tier 1", exact=True).click()
-        filters.get_by_role("button", name="Apply filters").click()
+        filters.get_by_role("button", name=re.compile(r"^Show \d+ items$")).click()
         assert not filters.is_visible()
         assert page.locator("#itemColor").input_value() == "Orange"
         assert page.locator("#itemTier").input_value() == "1"
@@ -195,14 +197,29 @@ with sync_playwright() as p:
         assert page.locator("#itemGrid .ux-shop-col:visible").count() == 1
         page.locator("#itemFilterToggle").click()
         filters.get_by_role("button", name="Reset", exact=True).click()
-        filters.get_by_role("button", name="Apply filters").click()
+        filters.get_by_role("button", name=re.compile(r"^Show \d+ items$")).click()
         assert page.locator("#itemColor").input_value() == ""
         assert page.locator("#itemTier").input_value() == ""
+        page.locator("#itemFilterToggle").click()
+        filters.get_by_role("button", name="Lifesteal", exact=True).click()
+        filters.get_by_role("button", name=re.compile(r"^Show \d+ items$")).click()
+        assert page.locator(".ux-shop-tile").count() == 6
+        assert page.locator(".ux-shop-tile").evaluate_all("tiles => tiles.every(t => I.get(t.dataset.item).tags.includes('lifesteal'))")
+        page.locator("#itemFilterToggle").click()
+        filters.get_by_role("button", name="Reset", exact=True).click()
+        filters.get_by_role("button", name=re.compile(r"^Show \d+ items$")).click()
+        assert page.locator(".ux-shop-tile").count() == 173
         tile = page.locator('.ux-shop-tile[data-item="Extended Magazine"]:visible')
         tile.scroll_into_view_if_needed()
         page.mouse.move(1, 1)
-        tile.hover()
         tip = page.locator("#companion-item-tooltip")
+        tile.hover()
+        page.wait_for_timeout(100)
+        assert not tip.is_visible(), "tooltip opened before hover delay"
+        page.mouse.move(1, 1)
+        page.wait_for_timeout(550)
+        assert not tip.is_visible(), "abandoned hover opened a tooltip"
+        tile.hover()
         tip.wait_for(state="visible")
         assert tip.locator("h3").text_content() == tile.get_attribute("data-item"), (tip.locator("h3").text_content(), tile.get_attribute("data-item"))
         assert "+30%" in tip.locator(".tip-stats").inner_text()
