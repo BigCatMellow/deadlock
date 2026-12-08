@@ -226,6 +226,20 @@ with sync_playwright() as p:
         page.keyboard.press("Escape")
         assert not page.locator("#ux-filters").is_visible()
         assert page.locator("#filterToggle").evaluate("(e)=>document.activeElement===e")
+        # Healing is a distinct playstyle, including heroes without the Support tag.
+        page.locator("#filterToggle").click()
+        hero_filters = page.locator("#ux-filters")
+        hero_filters.get_by_role("button", name="Reset", exact=True).click()
+        expected_healers = page.evaluate("heroes.filter(h=>h.tags.includes('Healing')).map(h=>h.id).sort()")
+        assert "lady-geist" in expected_healers
+        hero_filters.get_by_role("button", name=re.compile(r"^Healing · "+str(len(expected_healers))+r"$")).click()
+        assert page.locator("#tagFilter").input_value() == "Healing"
+        hero_filters.get_by_role("button", name="Show "+str(len(expected_healers))+" heroes", exact=True).click()
+        assert page.locator("#heroGrid [data-hero]").evaluate_all("nodes => nodes.map(n=>n.dataset.hero).sort()") == expected_healers
+        assert page.locator("#heroGrid [data-hero='lady-geist']").is_visible()
+        page.locator("#filterToggle").click()
+        hero_filters.get_by_role("button", name="Reset", exact=True).click()
+        hero_filters.get_by_role("button", name=re.compile(r"^Show \\d+ heroes$")).click()
         page.locator("#heroGrid [data-ux-quick]").first.click()
         page.locator("#ux-quick").wait_for(state="visible")
         page.keyboard.press("Escape")
