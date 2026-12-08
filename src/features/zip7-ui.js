@@ -86,6 +86,52 @@
   window.addEventListener('companion-motion-change',()=>document.querySelectorAll('.fx-tilt').forEach(n=>n.style.removeProperty('transform')));
   // Overview content is rearranged, not rewritten or assigned invented values.
   const profile=$id('profileContent');
+  // Dossier labels describe this hero; roster filter buttons remain unchanged.
+  const dossierIcons={
+    'Mobility':'M3 13h7l4-9 1 7h6l-9 10 1-8H3',
+    'Gunplay':'M12 3v5m0 8v5M3 12h5m8 0h5M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',
+    'Assassin':'M19 3 8 14l-2 4 4-2L21 5l-2-2zM5 13l6 6M3 21l4-4',
+    'Tank / brawler':'M12 3 4 6v6c0 4 3 7 8 9 5-2 8-5 8-9V6l-8-3zM12 7v10',
+    'Support':'M12 4v16M4 12h16M7 7l10 10M17 7 7 17',
+    'Control':'M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6m-6 0v6',
+    'Area damage':'M12 3v4m0 10v4M3 12h4m10 0h4M6 6l3 3m6 6 3 3M18 6l-3 3m-6 6-3 3M12 9l3 3-3 3-3-3z',
+    'Trick shots':'M3 18 9 7l6 9 6-11M17 5h4v4',
+    'Healing':'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',
+    'Precision':'M12 2v5m0 10v5M2 12h5m10 0h5M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM12 11v2',
+    'fires':'M3 8h9l4 4-4 4H3m14-7 4-3m-4 6h5m-5 3 4 3',
+    'range':'M3 5v14m18-14v14M3 12h18m-14-4-4 4 4 4m10-8 4 4-4 4',
+    'aim':'M12 3v4m0 10v4M3 12h4m10 0h4M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',
+    'mag':'M7 3h10v15l-3 3H7zM10 7h4m-4 4h4m-4 4h4',
+    'rhythm':'M3 12h4l3-7 4 14 3-7h4'
+  };
+  const dossierTagHelp={
+    'Mobility':'Uses movement tools to enter, reposition or escape.',
+    'Gunplay':'Relies on weapon attacks and ammunition management.',
+    'Assassin':'Looks for isolated enemies and opportunities to finish them.',
+    'Tank / brawler':'Fights near enemies and withstands pressure.',
+    'Support':'Helps allies fight or survive.',
+    'Control':'Restricts enemy movement or actions.',
+    'Area damage':'Applies damage across an area.',
+    'Trick shots':'Uses unusual shot paths or setups.',
+    'Healing':'Restores health to self or allies.',
+    'Precision':'Rewards accurate shots.'
+  };
+  function dossierIcon(key){
+    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+    svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');svg.setAttribute('class','zip-label-icon');
+    path.setAttribute('d',dossierIcons[key]||'M12 3 21 12 12 21 3 12z');path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.6');path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');svg.append(path);return svg;
+  }
+  function localizeDossierLabels(tags,feel){
+    for(const button of tags.querySelectorAll('button[data-tag]')){
+      const key=button.dataset.tag,label=make('span','zip-role-label',button.textContent);
+      label.prepend(dossierIcon(key));label.title=dossierTagHelp[key]||key;button.replaceWith(label);
+    }
+    for(const button of feel.querySelectorAll('button[data-gun]')){
+      const key=button.dataset.gun.split('|')[0],label=make('span','zip-gun-label',button.textContent);
+      label.prepend(dossierIcon(key));button.replaceWith(label);
+    }
+    const hint=feel.querySelector('p.muted.small');if(hint)hint.textContent='Range, aiming and rhythm are companion judgments from the weapon notes.';
+  }
   function profilePanels(){
     const p=profile.querySelector('.proto-overview');if(!p||p.querySelector('.zip-gun'))return;
     const feel=p.querySelector('.feel-card'),barNode=p.querySelector('.bar'),hero=currentHero;
@@ -96,7 +142,8 @@
     const see=p.querySelector('button[data-tab=builds]');
     if(!feel||!barNode||!hero||!header||!abilityGroup||!playTitle||!role||!tags?.classList.contains('tags')||loopTitle?.tagName!=='H3'||loop?.tagName!=='P'||weapon?.tagName!=='P'||weaponNote?.tagName!=='P'||!see)return;
 
-    // Reuse existing nodes, including interactive gun chips, build actions and learning help.
+    localizeDossierLabels(tags,feel);
+    // Reuse existing nodes, build actions and learning help; descriptive labels are not navigation.
     const intro=make('div','zip-dossier-intro'),play=make('section','zip-dossier-play'),combat=make('section','zip-dossier-loop');
     play.append(playTitle,tags);combat.append(loopTitle,loop);intro.append(play,combat);
     // The role is already displayed in the dossier header; keep a fallback if not.
