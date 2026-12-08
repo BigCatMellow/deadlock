@@ -18,23 +18,23 @@ with sync_playwright() as p:
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.add_init_script("""() => {
-            window.legacyVisibleFrames = [];
+            window.legacyFrames = [];
             function frame() {
-                if (document.querySelector('#workspace') && document.body &&
-                    getComputedStyle(document.body).visibility === 'visible' &&
-                    Number(getComputedStyle(document.body).opacity) > 0 &&
-                    !document.querySelector('#nav .proto-group')) {
-                    window.legacyVisibleFrames.push({state:document.readyState,classes:document.documentElement.className});
+                const b = document.querySelector("#home .hero-banner .primary");
+                if (b && getComputedStyle(document.body).visibility === "visible" &&
+                    Number(getComputedStyle(document.body).opacity) > 0) {
+                    const color = getComputedStyle(b).backgroundColor;
+                    if (color !== "rgb(229, 219, 196)") window.legacyFrames.push(color);
                 }
-                if (document.readyState === 'loading') requestAnimationFrame(frame);
+                if (document.readyState === "loading") requestAnimationFrame(frame);
             }
             requestAnimationFrame(frame);
         }""")
         page.goto(HTML + "#home")
+        assert not page.evaluate("window.legacyFrames"), page.evaluate("window.legacyFrames")
         assert not page.evaluate("document.documentElement.classList.contains('companion-booting')")
-        assert not page.evaluate("window.legacyVisibleFrames"), page.evaluate("window.legacyVisibleFrames")
-        assert page.locator("#nav .proto-group").count() == 3
-        assert page.evaluate("getComputedStyle(document.body).visibility === 'visible' && Number(getComputedStyle(document.body).opacity) > 0")
+        assert page.locator("#home .hero-banner .primary").evaluate("(e)=>getComputedStyle(e).backgroundColor") == "rgb(229, 219, 196)"
+        assert page.locator("head style[data-fx]").count() == 0
         page.wait_for_function("Boolean(window.CompanionUX)")
         page.evaluate("artSet(false)")
         for route in ROUTES:
@@ -88,12 +88,53 @@ with sync_playwright() as p:
         # ZIP 4 profile/navigation adaptation.
         page.locator("#profile .proto-profile").wait_for()
         assert page.locator("#profile .proto-stamps .proto-stamp").count() == 2
+        assert page.locator("#profile .profile-head [data-fx='scene-roles']").count() == 0
+        assert page.locator("#profile .proto-deco").is_visible()
+        assert "saturate(0.74)" in page.locator("#profile .profile-head .hero-art img").evaluate("(e)=>getComputedStyle(e).filter")
+        assert page.evaluate("getComputedStyle(document.body).getPropertyValue('--bg').trim()") == "#191918"
+        assert page.evaluate("new Set(['--orange','--green','--purple'].map(k=>getComputedStyle(document.body).getPropertyValue(k))).size") == 3
+        assert page.locator("#profile .profile-head [data-fx='city-dossier-role']").count() == 0
+        assert page.locator("#profile .proto-copy > .proto-role").count() == 1
+        assert page.locator("#profile .proto-copy > .proto-role").is_visible()
+        assert page.locator("#profile .proto-copy").evaluate("""e => {
+            const kids = [...e.children].filter(n => !n.hidden && getComputedStyle(n).display !== 'none');
+            const title = kids.findIndex(n => n.tagName === 'H1');
+            return title >= 0 && kids[title+1]?.classList.contains('proto-stamps') &&
+                kids[title+2]?.classList.contains('proto-deco') &&
+                kids[title+3]?.classList.contains('proto-role');
+        }""")
         assert page.locator("#profile .proto-abilities button").count() == 4
         assert page.locator("#profile .proto-actions [data-draft='wraith']").is_visible()
+        # Sidebar-style paper actions retain keyboard focus and touch target size.
+        primary = page.locator("#profile .proto-actions button.primary")
+        secondary = page.locator("#profile .proto-actions button[data-compare]")
+        assert primary.evaluate("""e => getComputedStyle(e, "::before").content === "none" && getComputedStyle(e).backgroundColor === getComputedStyle(document.querySelector("#nav a[aria-current=page]")).backgroundColor""")
+        for action in (primary, secondary):
+            assert action.evaluate("(e)=>getComputedStyle(e).boxShadow") != "none"
+            assert action.evaluate("(e)=>getComputedStyle(e).transitionDuration") == "0s"
+            assert action.bounding_box()["height"] >= 44
+            action.focus()
+            page.keyboard.press("Tab")
+            page.keyboard.press("Shift+Tab")
+            assert action.evaluate("(e)=>document.activeElement === e && e.matches(':focus-visible') && getComputedStyle(e).outlineStyle === 'solid'")
+        secondary.evaluate('(e)=>e.blur()')
         assert page.locator("#profile .proto-actions [data-star='wraith']").is_visible()
         page.locator("#profile .proto-abilities button").first.click()
         page.locator("#profile .proto-ability-panel").wait_for()
         assert page.locator("#profile .proto-ability-panel .ability").count() == 4
+        # Ability icons must fit their grid track, leaving a readable gap to the text.
+        for hero in ("wraith", "haze"):
+            page.evaluate("(h)=>go('hero/'+h+'/abilities')", hero)
+            page.locator("#profile .proto-ability-panel .ability").first.wait_for()
+            assert page.locator("#profile .proto-ability-panel .ability").evaluate_all("""rows => rows.length === 4 && rows.every(row => {
+                const icon = row.querySelector(".avatar").getBoundingClientRect();
+                const copy = row.querySelector(":scope > div:last-child").getBoundingClientRect();
+                const heading = row.querySelector("h3").getBoundingClientRect();
+                const desc = row.querySelector("p").getBoundingClientRect();
+                return copy.left - icon.right >= 10 && heading.bottom <= desc.top &&
+                    Math.abs((icon.top+icon.bottom)/2 - (copy.top+copy.bottom)/2) <= 2;
+            })"""), f"{hero}: icon/text alignment at {width}px"
+        page.evaluate("go('hero/wraith/abilities')")
         page.locator("#profile .tabbar [data-tab='overview']").click()
         assert page.locator("#nav .proto-group").count() == 3
         # Register distinct official-format fixture URLs through the actual catalog path.
@@ -139,8 +180,46 @@ with sync_playwright() as p:
         page.locator("#ux-quick").wait_for(state="visible")
         page.keyboard.press("Escape")
         page.evaluate("go('items')")
-        page.locator(".ux-shop-tile:visible").first.click()
-        page.locator("#itemDialog").wait_for(state="visible")
+        assert page.locator(".ux-shop-filter").count() == 0
+        page.locator("#itemFilterToggle").click()
+        filters = page.locator("#ux-item-filters")
+        filters.wait_for(state="visible")
+        filters.get_by_role("button", name="Weapon", exact=True).click()
+        filters.get_by_role("button", name="Tier 1", exact=True).click()
+        filters.get_by_role("button", name="Apply filters").click()
+        assert not filters.is_visible()
+        assert page.locator("#itemColor").input_value() == "Orange"
+        assert page.locator("#itemTier").input_value() == "1"
+        assert page.locator("#itemFilterToggle").inner_text() == "FILTERS (2)" or page.locator("#itemFilterToggle").text_content() == "Filters (2)"
+        assert page.locator("#itemGrid .ux-shop-tier:visible").count() == 1
+        assert page.locator("#itemGrid .ux-shop-col:visible").count() == 1
+        page.locator("#itemFilterToggle").click()
+        filters.get_by_role("button", name="Reset", exact=True).click()
+        filters.get_by_role("button", name="Apply filters").click()
+        assert page.locator("#itemColor").input_value() == ""
+        assert page.locator("#itemTier").input_value() == ""
+        tile = page.locator('.ux-shop-tile[data-item="Extended Magazine"]:visible')
+        tile.scroll_into_view_if_needed()
+        page.mouse.move(1, 1)
+        tile.hover()
+        tip = page.locator("#companion-item-tooltip")
+        tip.wait_for(state="visible")
+        assert tip.locator("h3").text_content() == tile.get_attribute("data-item"), (tip.locator("h3").text_content(), tile.get_attribute("data-item"))
+        assert "+30%" in tip.locator(".tip-stats").inner_text()
+        assert "+8%" in tip.locator(".tip-stats").inner_text()
+        assert "Hero shortlists" not in tip.inner_text()
+        assert not page.locator("#itemDialog").is_visible()
+        assert tile.get_attribute("aria-describedby") == "companion-item-tooltip"
+        bounds = tip.bounding_box()
+        assert bounds["x"] >= 0 and bounds["x"] + bounds["width"] <= width
+        assert bounds["y"] >= 0 and bounds["y"] + bounds["height"] <= height
+        page.keyboard.press("Escape")
+        assert not tip.is_visible()
+        tile.focus()
+        page.keyboard.press("Tab")
+        page.keyboard.press("Shift+Tab")
+        tip.wait_for(state="visible")
+        assert not page.locator("#itemDialog").is_visible()
         page.keyboard.press("Escape")
         page.evaluate("go('items')")
         assert page.evaluate("artSet(true); artCandidates('item:extendedmagazine').includes('../docs/wiki/art/game/items/extended-magazine.png')")
@@ -158,16 +237,25 @@ with sync_playwright() as p:
         page.locator("#ux-picker").wait_for(state="visible")
         assert page.locator("#ux-picker [aria-label='Item tier']").count() == 1
         assert page.locator("#ux-picker [aria-label='Item color']").count() == 1
+        page.locator("#ux-picker .ux-pick").first.hover()
+        tip.wait_for(state="visible")
         page.locator("#ux-picker .ux-pick").first.click()
+        assert not tip.is_visible()
         assert page.locator("#offer1").input_value()
         page.evaluate("go('hero/wraith/builds')")
+        page.locator(".mb-toggle").first.hover()
+        tip.wait_for(state="visible")
         page.locator(".mb-toggle").first.click()
+        assert not page.locator("#itemDialog").is_visible()
         backup = page.evaluate("CompanionUX.exportData()")
         assert backup["version"] == 3 and backup["extras"]["matchBuild"]["wraith"]
         assert backup["extras"]["artwork"] is False
         page.evaluate("(b)=>{CompanionUX.validateBackup(b);CompanionUX.restoreExtras(b)}", backup)
         page.locator(".ux-settings-open").click()
-        page.locator("#ux-settings").wait_for(state="visible")
+        try:
+            page.locator("#ux-settings").wait_for(state="visible", timeout=5000)
+        except Exception:
+            raise AssertionError({"viewport":width,"errors":errors,"dialogs":page.evaluate("Array.from(document.querySelectorAll('dialog')).map(d=>({id:d.id,open:d.open}))"),"tooltip":tip.is_visible()})
         switch = page.get_by_role("switch", name="Game artwork")
         assert switch.get_attribute("aria-checked") == "false"
         assert page.locator("#ux-settings .ux-escape-hint").is_visible()
@@ -177,6 +265,7 @@ with sync_playwright() as p:
         motion.click()
         page.get_by_role("button", name="Light", exact=True).click()
         assert page.locator("body").evaluate("(e)=>e.classList.contains('light')")
+        assert page.evaluate("getComputedStyle(document.body).getPropertyValue('--bg').trim()") == "#eae5d9"
         page.get_by_role("button", name="Dark", exact=True).click()
         assert not page.locator("body").evaluate("(e)=>e.classList.contains('light')")
         page.keyboard.press("Escape")
@@ -209,6 +298,7 @@ with sync_playwright() as p:
         page.wait_for_function("state.lastChapter === 'section-1'")
         page.evaluate("go('home')")
         page.locator(".ux-continue").wait_for(state="visible")
+        assert page.locator("#home .hero-banner .actions button.primary").evaluate("""e => getComputedStyle(e).backgroundColor === getComputedStyle(document.querySelector("#nav a[aria-current=page]")).backgroundColor""")
         assert not errors, errors
         print(json.dumps({"viewport": [width,height], "routes":len(ROUTES), "errors":errors, "status":"PASS"}))
         ctx.close()

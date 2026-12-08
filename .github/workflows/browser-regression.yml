@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: '22'
       - run: python tests/build.py
-      - run: git diff --quiet -- dist/Deadlock_Companion.html
+      - run: git diff --exit-code -- dist/Deadlock_Companion.html
       - run: python tests/check.py
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium

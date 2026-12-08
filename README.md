@@ -13,8 +13,7 @@ follow the [clear-writing standard](docs/clear-writing.md).
 ## Use it
 
 - **Easiest:** download `dist/Deadlock_Companion.html` and open it in a browser. It's one
-  self-contained file that works offline, with verified game images embedded from the repository.
-  Three unresolved item icons and distinct profile artwork can still use existing online lookups and fallbacks.
+  self-contained file with 400 manifest-verified game images embedded. Three unresolved item icons and distinct profile artwork retain the existing fallback behavior.
 - **From source:** open `src/index.html`. The art and animation layers in `src/fx/` and the gun
   data in `src/features/` load next to it.
 
@@ -30,6 +29,7 @@ python tests/build.py   # inlines src/fx and src/features into dist/Deadlock_Com
 | Path | What |
 |---|---|
 | `src/index.html` | The app (data, pages, logic) |
+| `src/fx/companion.css` | Static companion UI styles |
 | `src/fx/scene.*` | Original ambient art: banner scene, atmosphere, role cues, hero-page backdrop |
 | `src/fx/motion.*` | Animation: page transitions, card entrance, hover tilt, count-ups, toasts |
 | `src/features/weapon-feel.js` | Gun profiles for every hero (Fires, Range, Aiming, Magazine, Rhythm) |
@@ -49,5 +49,3 @@ python tests/build.py   # inlines src/fx and src/features into dist/Deadlock_Com
   judgements. Check live tooltips after patches.
 - Accessibility: respects the "reduce motion" setting, and has light and dark themes plus an
   artwork-off mode.
-
-The downloadable build embeds the manifest-verified hero cards, ability and item icons, promotional art and four city scenes. The source HTML keeps its existing runtime loader. See [artwork inventory](docs/art-resource-inventory.md) for provenance. Build with `python tests/build.py`; verify offline artwork with `python tests/offline_art_check.py` (Playwright Chromium required).

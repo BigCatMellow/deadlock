@@ -57,15 +57,10 @@ html:not(.art-disabled) .item-art:has(img[src]:not(.ready))::before{content:"";p
   @keyframes fx-shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
   .tile:hover .hero-art img.ready{transform:scale(1.06)}
 
-  /* Buttons: press + ripple; primary sheen */
+  /* General button press feedback. */
   button{transition:transform .12s ease,border-color .2s ease,background-color .2s ease,box-shadow .2s ease}
   button:active:not(:disabled){transform:scale(.96)}
-  .fx-ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.25;transform:scale(0);
-    animation:fx-ripple .55s ease-out forwards}
-  @keyframes fx-ripple{to{transform:scale(1);opacity:0}}
-  button.primary{background-image:linear-gradient(110deg,transparent 35%,#ffffff55 50%,transparent 65%);background-size:250% 100%;background-position:150% 0;background-repeat:no-repeat}
-  button.primary:hover{animation:fx-sheen .9s ease}
-  @keyframes fx-sheen{from{background-position:150% 0}to{background-position:-50% 0}}
+  /* Action buttons use the static paper-label treatment. */
 
   /* Favorite star pop */
   .star.fx-pop{animation:fx-pop .45s cubic-bezier(.3,1.6,.5,1)}

@@ -359,7 +359,7 @@
       const secondary = roles.find(role => role[0] !== primary[0]);
       const labelHost = card.querySelector('.tiletitle > div:last-child') ||
         card.querySelector('h1')?.parentElement;
-      if (labelHost) showRoles(labelHost, secondary ? [primary, secondary] : [primary]);
+      if (labelHost && !card.classList.contains('profile-head')) showRoles(labelHost, secondary ? [primary, secondary] : [primary]);
       if (card.classList.contains('profile-head')) setWallpaper(card, id);
       return;
     }
