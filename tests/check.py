@@ -64,6 +64,8 @@ if learning.is_file():
     check("dataset.fx = 'learning'" in js, "learning nodes are marked for offline export")
     check(all(f"'{name}': [" in js for name in ("Build mix", "Weapon", "Vitality", "Spirit", "RPM", "Lifesteal", "Heuristic")), "core glossary definitions present")
     check("scoreItem(" in js and "result.score" in js, "draft score uses existing ranking function")
+    check("btn(key,\'?\')" not in js and "key+\' ?\'" not in js, "no repeated question-mark help buttons")
+    check("mark(bar,\'Build mix\')" in js and "mark(span,key)" in js, "build help reuses existing labels")
     if node:
         r = subprocess.run([node, "--check", str(learning)], capture_output=True, text=True)
         check(r.returncode == 0, "contextual learning parses " + r.stderr.strip()[:200])
