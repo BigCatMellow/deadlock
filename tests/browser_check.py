@@ -105,6 +105,24 @@ with sync_playwright() as p:
                 kids[title+3]?.classList.contains('proto-role');
         }""")
         assert page.locator("#profile .proto-abilities button").count() == 4
+        dossier = page.locator("#profile .proto-overview")
+        dossier.locator(".zip-dossier-abilities").wait_for()
+        assert dossier.locator(".zip-ability-entry").count() == 4
+        assert dossier.locator(".zip-ability-entry h3").all_text_contents() == page.evaluate("currentHero.abilities.map(a=>a.name)")
+        assert dossier.locator(".zip-ability-entry p").all_text_contents() == page.evaluate("currentHero.abilities.map(a=>a.effect)")
+        assert dossier.locator(".zip-dossier-loop p").text_content() == page.evaluate("currentHero.loop")
+        assert dossier.locator(".zip-gun .gun-table").is_visible()
+        assert dossier.locator(".zip-gun .zip-weapon-note").is_visible()
+        assert dossier.locator(".zip-build [data-tab='builds']").is_visible()
+        assert dossier.locator(".zip-dossier-mistake").is_visible()
+        gun = dossier.locator(".zip-gun").bounding_box()
+        build = dossier.locator(".zip-build").bounding_box()
+        if width == 1440:
+            assert abs(gun["y"] - build["y"]) <= 2 and build["x"] >= gun["x"] + gun["width"] - 1
+            assert abs(gun["height"] - build["height"]) <= 2
+        else:
+            assert abs(gun["x"] - build["x"]) <= 2 and build["y"] >= gun["y"] + gun["height"] - 1
+        assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
         assert page.locator("#profile .proto-actions [data-draft='wraith']").is_visible()
         # Sidebar-style paper actions retain keyboard focus and touch target size.
         primary = page.locator("#profile .proto-actions button.primary")
@@ -137,6 +155,15 @@ with sync_playwright() as p:
             })"""), f"{hero}: icon/text alignment at {width}px"
         page.evaluate("go('hero/wraith/abilities')")
         page.locator("#profile .tabbar [data-tab='overview']").click()
+        for hero in ("haze", "abrams", "mo-krill", "deadman-danny", "wraith"):
+            page.evaluate("(h)=>go('hero/'+h)", hero)
+            page.wait_for_function("(h)=>currentHero?.id===h", arg=hero)
+            overview = page.locator("#profile .proto-overview")
+            overview.locator(".zip-dossier-abilities").wait_for()
+            assert overview.locator(".zip-ability-entry").count() == 4
+            assert overview.locator(".zip-ability-entry h3").all_text_contents() == page.evaluate("currentHero.abilities.map(a=>a.name)")
+            assert page.locator("#profile .proto-abilities button").count() == 4
+            assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
         assert page.locator("#nav .proto-group").count() == 3
         # Register distinct official-format fixture URLs through the actual catalog path.
         assert page.evaluate("""() => {
