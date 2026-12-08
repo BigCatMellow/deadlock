@@ -1,5 +1,24 @@
 # Deadlock art resource inventory
 
+## Local guide artwork — acquisition result, 2026-12-08
+
+The selected game images are now stored in [docs/wiki/art/game](wiki/art/game/README.md), with a [machine-readable manifest](wiki/art/game/manifest.json). This is a guide-specific collection, not a standalone game asset dump. Valve retains ownership of game artwork; the owner-approved noncommercial fan-project policy applies. The manifest records source URL, attribution, dimensions, byte count, SHA-256, and missing entries. Community-delivered files also record the contributor source and terms.
+
+| Category | Verified images |
+| --- | ---: |
+| ability | 176 |
+| environment | 5 |
+| hero-card | 44 |
+| hero-icon | 44 |
+| hero-minimap | 44 |
+| item | 170 |
+| promotional | 8 |
+| Total | 491 |
+
+Total image bytes: 10,339,925. All 44 guide heroes have a card, small icon and minimap icon; all 176 ability entries have an image. Three item entries remain unresolved: Frostbite Charm, Mystic Conduit and Stalker. The upstream community manifest has no exact image mapping for those names. Similar or legacy-named images were not substituted without a reliable mapping.
+
+Acquisition and recovery evidence: [initial collection](https://github.com/BigCatMellow/deadlock/actions/runs/48087167909), [recovery](https://github.com/BigCatMellow/deadlock/actions/runs/48094937099), [verified asset revision](https://github.com/BigCatMellow/deadlock/commit/99e5b0096c0642ca743162c21f57c43649cc851e). The downloader decoded each image and the verifier checked dimensions, file hashes and manifest coverage before publishing. This is file-integrity and name-matching verification, not a visual review of every image. The images are available for future Wiki and application integration; this collection does not change their rendering.
+
 Research snapshot: 2026-12-08. Scope: references and provenance only; no image binaries, runtime requests, artwork edits or site changes. This paragraph describes the historical research pass. The owner subsequently replaced the original-art-only rule; see the current [artwork policy](../AGENTS.md#artwork-policy-owner-approved-2026-12-08). Public availability alone is not a redistribution licence.
 
 ## Environment artwork — priority shortlist
