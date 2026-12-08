@@ -112,6 +112,19 @@ with sync_playwright() as p:
         assert dossier.locator(".zip-ability-entry p").all_text_contents() == page.evaluate("currentHero.abilities.map(a=>a.effect)")
         assert dossier.locator(".zip-dossier-loop p").text_content() == page.evaluate("currentHero.loop")
         assert dossier.locator(".zip-gun .gun-table").is_visible()
+        role_labels = dossier.locator(".zip-role-label")
+        gun_labels = dossier.locator(".zip-gun-label")
+        assert role_labels.count() == page.evaluate("currentHero.tags.length")
+        assert gun_labels.count() == 5
+        assert role_labels.locator("svg").count() == role_labels.count()
+        assert gun_labels.locator("svg").count() == gun_labels.count()
+        assert dossier.locator("[data-tag], [data-gun]").count() == 0
+        route_before = page.evaluate("location.hash")
+        for label in (role_labels.first, gun_labels.first):
+            label.click()
+            assert page.evaluate("location.hash") == route_before
+            assert page.locator("#profile").is_visible()
+        assert "Tap a label" not in dossier.locator(".zip-gun").inner_text()
         assert dossier.locator(".zip-gun .zip-weapon-note").is_visible()
         assert dossier.locator(".zip-build [data-tab='builds']").is_visible()
         assert dossier.locator(".zip-dossier-mistake").is_visible()
