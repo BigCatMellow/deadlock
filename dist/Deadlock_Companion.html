@@ -742,6 +742,7 @@ html.light #heroGrid .ux-stamp{--ink:#67502c}html.light #heroGrid .ux-stamp.sing
 #itemFilterToggle{min-height:44px;white-space:nowrap;font-family:var(--game-head);font-weight:750;text-transform:uppercase}
 #ux-item-filters .ux-item-filter-options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 #ux-item-filters .ux-item-filter-options button{min-height:44px;flex:1 1 100px}
+#ux-item-filters .ux-item-filter-options button:disabled{opacity:.32;cursor:not-allowed;border-color:var(--line);box-shadow:none;transform:none}
 #ux-item-filters .ux-dialog-footer{flex-wrap:wrap}
 .ux-compare-table{width:100%;table-layout:fixed;border-collapse:collapse}.ux-compare-table th,.ux-compare-table td{padding:10px 8px;overflow-wrap:anywhere;vertical-align:top}.ux-compare-table th{width:22%;text-align:center;color:var(--muted)}.ux-compare-table td{width:39%;background:var(--surface)}.ux-compare-table .hero-art{margin:0 auto 6px}.ux-compare-table td>h3{text-align:center;margin:0}.ux-compare-table .bar-label{font-size:.7rem}.ux-compare-table .itembtn{max-width:100%;overflow-wrap:anywhere}.ux-compare-table .tags{gap:3px}
 #home>.art-controls,#tracker .ux-backup-panel,#tracker .ux-playtest-original{display:none!important}
@@ -4932,7 +4933,9 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     const option=shopPurposeOptions.find(([id])=>id===purpose);
     return (!color||item.color===color)&&(!tier||item.tier===Number(tier))&&Boolean(option?.[2].test(item.tags||''));
   }
-  if(typeof module==='object'&&module.exports){module.exports={cleanExtras,backupEnvelope,backupCore,shopGroups,shopMatches,shopPurposeOptions};return}
+  // A lower-level choice is available only if the current item data contains a match.
+  const shopAvailable=(list,filters)=>list.some(i=>shopMatches(i,filters));
+  if(typeof module==='object'&&module.exports){module.exports={cleanExtras,backupEnvelope,backupCore,shopGroups,shopMatches,shopPurposeOptions,shopAvailable};return}
   const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;n.dataset.fx='ux';return n};
   const button=(txt,fn,cls='')=>{const b=el('button',cls,txt);b.type='button';b.onclick=fn;return b};
   const byId=id=>document.getElementById(id);
@@ -5106,19 +5109,30 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       let color=itemColor.value,tier=itemTier.value,purpose=itemPurpose;
       const apply=button('',()=>{itemColor.value=color;itemTier.value=tier;itemPurpose=purpose;renderItems();d.close()},'primary');
       const updateCount=()=>{apply.textContent='Show '+itemResults({color,tier,purpose}).length+' items'};
-      function group(label,entries,get,set){
+      const tierAvailable=v=>!v||shopAvailable(items,{color,tier:v});
+      const purposeAvailable=v=>!v||shopAvailable(items,{color,tier,purpose:v});
+      function group(label,entries,get,set,available=()=>true){
         body.append(el('h3','',label));
         const g=el('div','ux-segments ux-item-filter-options');g.setAttribute('role','group');g.setAttribute('aria-label',label);
-        for(const [v,label] of entries){const b=button(label,()=>{set(v);refresh();updateCount()});b.dataset.value=v;g.append(b)}
-        const refresh=()=>[...g.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===get())));
-        body.append(g);refresh();return refresh;
+        for(const [v,label] of entries){const b=button(label,()=>{set(v);syncFilters()});b.dataset.value=v;g.append(b)}
+        const refresh=()=>[...g.children].forEach(b=>{
+          b.disabled=!available(b.dataset.value);
+          b.setAttribute('aria-pressed',String(b.dataset.value===get()));
+          b.title=b.disabled?'No matching items for the selected filters':'';
+        });
+        body.append(g);return refresh;
       }
       const syncColor=group('Category',itemColorOptions,()=>color,v=>color=v);
-      const syncTier=group('Tier',itemTierOptions,()=>tier,v=>tier=v);
-      body.append(el('p','muted small','Find items by the effects in the companion’s item notes. Choose a purpose and combine it with category, tier or search.'));
-      const syncPurpose=group('Build purpose',shopPurposeOptions.map(([id,label])=>[id,label]),()=>purpose,v=>purpose=v);
-      footer.append(button('Reset',()=>{color='';tier='';purpose='';syncColor();syncTier();syncPurpose();updateCount()}),button('Cancel',()=>d.close()),apply);
-      updateCount();
+      const syncTier=group('Tier',itemTierOptions,()=>tier,v=>tier=v,tierAvailable);
+      body.append(el('p','muted small','Dimmed options have no matching items in the selected category and tier. Changing an upper filter clears incompatible choices below it.'));
+      const syncPurpose=group('Build purpose',shopPurposeOptions.map(([id,label])=>[id,label]),()=>purpose,v=>purpose=v,purposeAvailable);
+      function syncFilters(){
+        if(!tierAvailable(tier))tier='';
+        if(!purposeAvailable(purpose))purpose='';
+        syncColor();syncTier();syncPurpose();updateCount();
+      }
+      footer.append(button('Reset',()=>{color='';tier='';purpose='';syncFilters()}),button('Cancel',()=>d.close()),apply);
+      syncFilters();
     },itemFilter)
   }
   ux.renderItems=()=>{
