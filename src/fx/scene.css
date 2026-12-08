@@ -179,15 +179,15 @@ html.art-disabled .page h1:has(> [data-fx="scene-title"]) {
   text-decoration: none;
 }
 /* Card color, repeated geometry, and an explicit label communicate each role. */
-[data-scene-kind="control"]   { --role-ink: #c497ff; --role-motif: repeating-radial-gradient(circle at 100% 0, transparent 0 11px, #c497ff30 12px 13px, transparent 14px 22px); }
-[data-scene-kind="support"]   { --role-ink: #88e1b4; --role-motif: radial-gradient(circle, #88e1b463 0 1px, transparent 2px); }
-[data-scene-kind="mobility"]  { --role-ink: #86dff6; --role-motif: repeating-linear-gradient(132deg, transparent 0 11px, #86dff63d 12px 14px, transparent 15px 25px); }
-[data-scene-kind="assassin"]  { --role-ink: #ff92b1; --role-motif: repeating-linear-gradient(63deg, transparent 0 21px, #ff92b154 22px 23px, transparent 24px 34px); }
-[data-scene-kind="brawler"]   { --role-ink: #f1ad79; --role-motif: repeating-linear-gradient(0deg, transparent 0 8px, #f1ad7934 9px 13px, transparent 14px 20px); }
-[data-scene-kind="area"]      { --role-ink: #ffc368; --role-motif: repeating-conic-gradient(from 28deg at 100% 0, transparent 0deg 14deg, #ffc36842 15deg 19deg, transparent 20deg 30deg); }
-[data-scene-kind="precision"] { --role-ink: #a8b9fc; --role-motif: repeating-linear-gradient(90deg, transparent 0 14px, #a8b9fc43 15px 16px, transparent 17px 28px); }
-[data-scene-kind="gunplay"]   { --role-ink: #f4c285; --role-motif: repeating-linear-gradient(112deg, transparent 0 14px, #f4c28538 15px 18px, transparent 19px 25px); }
-[data-scene-kind="trick"]     { --role-ink: #e3a9f0; --role-motif: repeating-conic-gradient(#e3a9f035 0% 25%, transparent 0% 50%); }
+[data-scene-kind="control"]   { --role-ink: #b5a1ca; --role-motif: repeating-radial-gradient(circle at 100% 0, transparent 0 11px, #b5a1ca30 12px 13px, transparent 14px 22px); }
+[data-scene-kind="support"]   { --role-ink: #a3c0a6; --role-motif: radial-gradient(circle, #a3c0a663 0 1px, transparent 2px); }
+[data-scene-kind="mobility"]  { --role-ink: #9ebdc4; --role-motif: repeating-linear-gradient(132deg, transparent 0 11px, #9ebdc43d 12px 14px, transparent 15px 25px); }
+[data-scene-kind="assassin"]  { --role-ink: #cc9aa9; --role-motif: repeating-linear-gradient(63deg, transparent 0 21px, #cc9aa954 22px 23px, transparent 24px 34px); }
+[data-scene-kind="brawler"]   { --role-ink: #cca68a; --role-motif: repeating-linear-gradient(0deg, transparent 0 8px, #cca68a34 9px 13px, transparent 14px 20px); }
+[data-scene-kind="area"]      { --role-ink: #d2b17c; --role-motif: repeating-conic-gradient(from 28deg at 100% 0, transparent 0deg 14deg, #d2b17c42 15deg 19deg, transparent 20deg 30deg); }
+[data-scene-kind="precision"] { --role-ink: #a5aec9; --role-motif: repeating-linear-gradient(90deg, transparent 0 14px, #a5aec943 15px 16px, transparent 17px 28px); }
+[data-scene-kind="gunplay"]   { --role-ink: #d1b18a; --role-motif: repeating-linear-gradient(112deg, transparent 0 14px, #d1b18a38 15px 18px, transparent 19px 25px); }
+[data-scene-kind="trick"]     { --role-ink: #c4a6cc; --role-motif: repeating-conic-gradient(#c4a6cc35 0% 25%, transparent 0% 50%); }
 
 .tile[data-scene-kind] {
   position: relative;

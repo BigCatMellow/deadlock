@@ -14,7 +14,7 @@
   };
   const css=make('style');
   css.textContent=`
-    :root{--zip-brass:#cfa660;--zip-brass-lo:#7b5f31}
+    :root{--zip-brass:#bca477;--zip-brass-lo:#7e6b47}
     .companion-reduce-motion *, .companion-reduce-motion *::before,.companion-reduce-motion *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
     .companion-reduce-motion .fx-tilt{transform:none!important}
     .page:not(#home):not(#profile)>.section-art{display:none!important}
@@ -31,9 +31,9 @@
     #homeHeroes .ux-card-name{inset:auto 0 0;text-align:left;background:none;font:750 1.1rem/1.1 var(--game-head);text-transform:uppercase}
     #heroGrid .ux-card-portrait img{object-position:center top;transform:translateY(-2%) scale(1.04)}
     #homeHeroes .ux-stamps{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px}
-    #homeHeroes .ux-stamp,.zip-compare-stamp,.zip-mark{--ink:#e9dfc8;display:inline-block;padding:5px 7px 4px;border:2px solid var(--ink);border-radius:3px;color:var(--ink);font:600 .78rem/1 Impact,Haettenschweiler,"Arial Narrow",sans-serif;letter-spacing:.04em;text-transform:uppercase;box-shadow:inset 0 0 0 1px var(--surface),inset 0 0 0 2px var(--ink);transform:rotate(-2.5deg)}
+    #homeHeroes .ux-stamp,.zip-compare-stamp,.zip-mark{--ink:#e4d9c3;display:inline-block;padding:5px 7px 4px;border:2px solid var(--ink);border-radius:3px;color:var(--ink);font:600 .78rem/1 Impact,Haettenschweiler,"Arial Narrow",sans-serif;letter-spacing:.04em;text-transform:uppercase;box-shadow:inset 0 0 0 1px var(--surface),inset 0 0 0 2px var(--ink);transform:rotate(-2.5deg)}
     :is(#homeHeroes .ux-stamp,.zip-compare-stamp).range{transform:rotate(1.8deg)}
-    :is(#homeHeroes .ux-stamp,.zip-compare-stamp).single{--ink:#7aa7ee}:is(#homeHeroes .ux-stamp,.zip-compare-stamp).burst{--ink:#b994f2}:is(#homeHeroes .ux-stamp,.zip-compare-stamp).auto{--ink:#ea6b5c}:is(#homeHeroes .ux-stamp,.zip-compare-stamp).spread{--ink:#eaa748}:is(#homeHeroes .ux-stamp,.zip-compare-stamp).beam{--ink:#5fc9ae}:is(#homeHeroes .ux-stamp,.zip-compare-stamp).splash{--ink:#e683bd}
+    :is(#homeHeroes .ux-stamp,.zip-compare-stamp).single{--ink:#91a9cb}:is(#homeHeroes .ux-stamp,.zip-compare-stamp).burst{--ink:#b6a1cc}:is(#homeHeroes .ux-stamp,.zip-compare-stamp).auto{--ink:#c77f71}:is(#homeHeroes .ux-stamp,.zip-compare-stamp).spread{--ink:#c9a16e}:is(#homeHeroes .ux-stamp,.zip-compare-stamp).beam{--ink:#86b5a4}:is(#homeHeroes .ux-stamp,.zip-compare-stamp).splash{--ink:#c28ea8}
     body.light :is(#homeHeroes .ux-stamp,.zip-compare-stamp,.zip-mark){--ink:#67502c}
     #homeHeroes .ux-decoline{display:flex;align-items:center;justify-content:center;gap:5px;color:var(--zip-brass);font:700 .8rem/1.2 var(--game-head);text-transform:uppercase;flex-wrap:wrap;margin:12px 0 4px}
     #homeHeroes .ux-decoline::before,#homeHeroes .ux-decoline::after,.zip-deco::before,.zip-deco::after{content:"";height:3px;border-top:1px solid var(--zip-brass-lo);border-bottom:1px solid var(--zip-brass-lo);flex:1;min-width:6px}
@@ -133,11 +133,20 @@
       .top-controls{gap:3px}.top-controls button{min-width:44px;padding:5px}
     }
 
+
+    /* Faded print treatment: color grade imagery only, not page layout or readable text. */
+    :is(.hero-art,.item-art,.ability-art,.proto-ability,.section-art,.chapter-art-card,.tool-image,.chapter-thumb) img[data-art],
+    img:is(.banner-art,.brand-art,.section-scene)[data-art],
+    img[data-fx="city-scene"]{
+      filter:var(--art-grade,saturate(.74) sepia(.10));
+    }
+    :is([data-fx="scene-wallpaper"],[data-fx="scene-atmosphere"],[data-fx="scene-banner"]) {filter:saturate(.58) sepia(.12)}
+    body.light .brand-art.ready{filter:var(--art-grade,saturate(.74) sepia(.10)) drop-shadow(0 0 2px #131313)}
     /* Tactile action controls, inspired by Uiverse's subtle beveled button and hover treatments.
        Original CSS; no imported component markup, code, assets, or runtime dependencies.
        References: https://uiverse.io/pipic1/slimy-parrot-86 and https://uiverse.io/ui/button-hover-effects */
     :is(:is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.top-controls,.ux-modebar,.ux-chip-row,.ux-active,.ux-segments,.tabbar,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key]),#filterToggle,button.ux-selection),button.primary:not(.ux-hero-open){
-      --button-metal:color-mix(in srgb,var(--game-frame) 28%,var(--zip-brass,#cfa660));
+      --button-metal:color-mix(in srgb,var(--game-frame) 28%,var(--zip-brass,#bca477));
       --button-rim:color-mix(in srgb,var(--button-metal) 35%,transparent);
       --button-depth:color-mix(in srgb,var(--bg) 78%,transparent);
       transition:background-color 140ms ease,border-color 140ms ease,box-shadow 140ms ease;
@@ -150,7 +159,7 @@
     button.primary:not(.ux-hero-open){
       box-shadow:inset 0 1px 0 var(--button-rim),inset 0 -2px 0 var(--button-depth),0 3px 7px #0003;
     }
-    button.primary:not(.ux-hero-open)::before{background:color-mix(in srgb,var(--game-frame) 68%,var(--zip-brass,#cfa660))}
+    button.primary:not(.ux-hero-open)::before{background:color-mix(in srgb,var(--game-frame) 68%,var(--zip-brass,#bca477))}
     :is(:is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.top-controls,.ux-modebar,.ux-chip-row,.ux-active,.ux-segments,.tabbar,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key]),#filterToggle,button.ux-selection)[aria-pressed="true"],:is(:is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.top-controls,.ux-modebar,.ux-chip-row,.ux-active,.ux-segments,.tabbar,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key]),#filterToggle,button.ux-selection)[aria-current="page"]{
       background-image:none;
       box-shadow:inset 0 1px 0 color-mix(in srgb,var(--fg) 20%,transparent),inset 0 -2px 0 color-mix(in srgb,var(--game-active-text) 28%,transparent);

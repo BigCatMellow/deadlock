@@ -73,6 +73,9 @@ with sync_playwright() as p:
         assert page.locator("#profile .proto-stamps .proto-stamp").count() == 2
         assert page.locator("#profile .profile-head [data-fx='scene-roles']").count() == 0
         assert page.locator("#profile .proto-deco").is_visible()
+        assert "saturate(0.74)" in page.locator("#profile .profile-head .hero-art img").evaluate("(e)=>getComputedStyle(e).filter")
+        assert page.evaluate("getComputedStyle(document.body).getPropertyValue('--bg').trim()") == "#191918"
+        assert page.evaluate("new Set(['--orange','--green','--purple'].map(k=>getComputedStyle(document.body).getPropertyValue(k))).size") == 3
         assert page.locator("#profile .profile-head [data-fx='city-dossier-role']").count() == 0
         assert page.locator("#profile .proto-copy > .proto-role").count() == 1
         assert page.locator("#profile .proto-copy > .proto-role").is_visible()
@@ -93,7 +96,9 @@ with sync_playwright() as p:
             assert action.evaluate("(e)=>getComputedStyle(e).transitionDuration") == "0s"
             assert action.bounding_box()["height"] >= 44
             action.focus()
-            assert action.evaluate("(e)=>getComputedStyle(e).outlineStyle") == "solid"
+            page.keyboard.press("Tab")
+            page.keyboard.press("Shift+Tab")
+            assert action.evaluate("(e)=>document.activeElement === e && e.matches(':focus-visible') && getComputedStyle(e).outlineStyle === 'solid'")
         secondary.evaluate('(e)=>e.blur()')
         assert page.locator("#profile .proto-actions [data-star='wraith']").is_visible()
         page.locator("#profile .proto-abilities button").first.click()
@@ -182,6 +187,7 @@ with sync_playwright() as p:
         motion.click()
         page.get_by_role("button", name="Light", exact=True).click()
         assert page.locator("body").evaluate("(e)=>e.classList.contains('light')")
+        assert page.evaluate("getComputedStyle(document.body).getPropertyValue('--bg').trim()") == "#eae5d9"
         page.get_by_role("button", name="Dark", exact=True).click()
         assert not page.locator("body").evaluate("(e)=>e.classList.contains('light')")
         page.keyboard.press("Escape")
