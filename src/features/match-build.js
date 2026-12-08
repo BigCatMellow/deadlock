@@ -102,7 +102,7 @@
     });
     toggle.dataset.matchName=name;toggle.dataset.matchGroup=group;toggle.setAttribute('aria-pressed',String(marked));
     toggle.setAttribute('aria-label',(marked?'Remove from owned: ':'Mark as owned: ')+name);
-    const art=make('span');if(item)art.innerHTML=itemArt(item);
+    const art=make('span');if(item)art.innerHTML=itemArt(item);else art.textContent='—';
     const title=make('span','mb-name',name);
     title.append(make('small','',item?(item.tier===5?'Legendary':'Tier '+item.tier)+' · '+LABELS[COLORS.indexOf(item.color)]:'Not listed in item database'));
     const check=make('span','mb-check',marked?'✓':'○');check.setAttribute('aria-hidden','true');
@@ -127,8 +127,8 @@
     root.replaceChildren();
     const summary=make('section','mb-summary');
     const outer=make('div','mb-rings');outer.style.background=ring(target,100);
-    outer.setAttribute('role','img');outer.setAttribute('aria-label','Suggested mix: '+target.map((n,i)=>LABELS[i]+' '+n+'%').join(', ')+'; marked items: '+model.counts.map((n,i)=>LABELS[i]+' '+n).join(', '));
-    const inner=make('div','mb-inner');inner.style.background=ring(model.counts,marked.length);
+    outer.title='Outer ring: recommended balance. Inner ring: marked items. Orange = gun upgrades; green = survival; purple = special abilities.';outer.setAttribute('role','img');outer.setAttribute('aria-label','Suggested mix: '+target.map((n,i)=>LABELS[i]+' '+n+'%').join(', ')+'; marked items: '+model.counts.map((n,i)=>LABELS[i]+' '+n).join(', '));
+    const inner=make('div','mb-inner');inner.style.background=ring(model.counts,model.counts.reduce((a,b)=>a+b,0));
     const center=make('div','mb-center');center.append(make('strong','',model.complete.length+'/'+model.names.length),make('small','','owned in list'));inner.append(center);outer.append(inner);
     const stats=make('div');stats.append(make('h2','',model.missing.length+' still to buy'),make('p','','Outer ring: suggested mix. Inner ring: items you marked.'));
     const legend=make('div','mb-legend');legend.append(make('span','',''),make('span','mb-legend-head','Target'),make('span','mb-legend-head','Owned'));
