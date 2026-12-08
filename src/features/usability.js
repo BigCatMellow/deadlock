@@ -58,11 +58,11 @@
     '.ux-compare-table{width:100%;table-layout:fixed;border-collapse:collapse}.ux-compare-table th,.ux-compare-table td{padding:10px 8px;overflow-wrap:anywhere;vertical-align:top}.ux-compare-table th{width:22%;text-align:center;color:var(--muted)}.ux-compare-table td{width:39%;background:var(--surface)}.ux-compare-table .hero-art{margin:0 auto 6px}.ux-compare-table td>h3{text-align:center;margin:0}.ux-compare-table .bar-label{font-size:.7rem}.ux-compare-table .itembtn{max-width:100%;overflow-wrap:anywhere}.ux-compare-table .tags{gap:3px}',
     '#home>.art-controls,#tracker .ux-backup-panel,#tracker .ux-playtest-original{display:none!important}',
     '.ux-log{margin:12px 0}.ux-rating-row{margin:13px 0}.ux-rating-row .ux-segments{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.ux-rating-row button{padding:0;min-width:0}.ux-dialog textarea{width:100%;min-height:90px}',
-    '.page:not(#home):not(#profile)>.section-art{height:64px;min-height:0;margin-bottom:12px}.page:not(#home):not(#profile)>.section-art .mast-cards{display:none}.page:not(#home):not(#profile)>.section-art .section-art-label{bottom:10px;left:12px;font-size:.7rem;max-width:90%}',
+    '.page:not(#home):not(#profile)>.section-art:has(>[data-fx="city-scene"].ready),.page:not(#home):not(#profile)>.section-art{height:64px;min-height:0;margin-bottom:12px}.page:not(#home):not(#profile)>.section-art .mast-cards{display:none}.page:not(#home):not(#profile)>.section-art .section-art-label{bottom:10px;left:12px;font-size:.7rem;max-width:90%}',
     '.page:not(#home):not(#profile)>.eyebrow,.page:not(#home):not(#profile)>.page-title .eyebrow{display:none}.page:not(#home):not(#profile) h1{font-family:system-ui,sans-serif!important;font-size:clamp(1.65rem,4vw,2.4rem);text-decoration:none!important;letter-spacing:-.02em;margin:4px 0 8px}',
     '.page:not(#home):not(#profile)>.page-title p{margin:0 0 9px}.page h1{text-decoration:none!important}',
     '.ux-profile-style{margin-top:5px}.ux-profile-style button{flex:1 1 125px}',
-    '@media(max-width:700px){.top .wordmark span,.top-controls kbd{display:none!important}.top .wordmark{font-size:.9rem;letter-spacing:.05em}.top-controls button{padding:6px;min-width:44px}.ux-dialog{margin:auto auto 0;width:100%;max-width:100%;max-height:90dvh;border-radius:15px 15px 0 0}.ux-dialog-body{padding:12px}.ux-shop[data-color=""] .ux-shop-col:not([data-color="Orange"]){display:none}.ux-shop[data-color=""] .ux-shop-row{grid-template-columns:1fr}.ux-compare-table th,.ux-compare-table td{padding:6px 4px}.ux-compare-table .itembtn{display:flex;width:100%;white-space:normal}.ux-rating-row .ux-segments{grid-template-columns:repeat(5,minmax(0,1fr))}}',
+    '@media(max-width:700px){.top .wordmark span,.top-controls kbd{display:none!important}.top .wordmark{font-size:.9rem;letter-spacing:.05em}.top-controls button{padding:6px;min-width:44px}.ux-dialog{margin:auto auto 0;width:100%;max-width:100%;max-height:90dvh;border-radius:15px 15px 0 0}.ux-dialog-body{padding:12px}.ux-shop[data-color=""] .ux-shop-row{grid-template-columns:1fr}.ux-shop-filter button[data-value=""]{flex:1 1 auto}.ux-compare-table th,.ux-compare-table td{padding:6px 4px}.ux-compare-table .itembtn{display:flex;width:100%;white-space:normal}.ux-rating-row .ux-segments{grid-template-columns:repeat(5,minmax(0,1fr))}}',
     '@media(max-width:520px){#homeHeroes,#heroGrid{grid-template-columns:1fr}.top .brand-art{max-width:24px}.ux-shop-items{grid-template-columns:repeat(auto-fill,minmax(min(100%,100px),1fr))}.ux-modebar button{flex:1 1 auto}.ux-picker-grid{grid-template-columns:1fr}.ux-compare-table{font-size:.82rem}.ux-compare-table .bar span{font-size:0}.ux-compare-table .hero-art.small{width:44px;height:54px}}',
     '@media(prefers-reduced-motion:reduce){.ux-dialog{animation:none!important}}',
     '@media print{.ux-modebar,.ux-active,.ux-log,.ux-selection,.ux-settings-open{display:none!important}}'
@@ -138,7 +138,7 @@
     select.classList.add('ux-hidden');
     const b=button('',()=>picker(kind,select.value,v=>{setSelect(select,v);sync();after?.(v)},b,select.getAttribute('aria-label')||('Choose '+kind)),'ux-selection');
     b.dataset.uxFor=select.id;
-    const sync=()=>{const x=kind==='hero'?H.get(select.value):I.get(select.value);b.innerHTML=x?(kind==='hero'?heroArt(x):itemArt(x))+'<span>'+esc(x.name)+'</span>':'<span>Choose '+kind+'…</span>';b.setAttribute('aria-label',(x?x.name+', change ':'Choose ')+kind);artRefresh()};
+    const sync=()=>{if(b.dataset.selected===select.value)return;b.dataset.selected=select.value;const x=kind==='hero'?H.get(select.value):I.get(select.value);b.innerHTML=x?(kind==='hero'?heroArt(x):itemArt(x))+'<span>'+esc(x.name)+'</span>':'<span>Choose '+kind+'…</span>';b.setAttribute('aria-label',(x?x.name+', change ':'Choose ')+kind);artRefresh()};
     select.after(b);select.addEventListener('change',sync);sync();
     b.uxSync=sync;
   }
@@ -191,7 +191,7 @@
     active.replaceChildren();
     const ids=FILTER_IDS.filter(id=>byId(id).value);
     for(const id of ids){const s=byId(id);active.append(button(s.selectedOptions[0]?.textContent+' ×',()=>{setSelect(s,'');ux.syncRosterMode()}))}
-    byId('filterToggle').textContent='Filters'+(ids.length?' ('+ids.length+')':'');
+    byId('filterToggle').textContent='Filters'+(ids.length?' ('+ids.length+')':'');byId('filterToggle').setAttribute('aria-haspopup','dialog');byId('filterToggle').removeAttribute('aria-expanded');
     byId('heroActive').classList.add('ux-hidden');
   };
   ux.renderWeaponMode=()=>{renderHeroes();ux.syncRosterMode()};
@@ -199,10 +199,10 @@
   byId('heroGrid')&&new MutationObserver(()=>ux.syncRosterMode()).observe(byId('heroGrid'),{childList:true});
   // Shop board uses the existing search/filter controls and detail modal.
   const shopFilter=el('div','ux-shop-filter');byId('itemGrid').before(shopFilter);
-  let mobileColor='Orange';
+  const mobile=window.matchMedia('(max-width:700px)');
   const colorTabs=el('div','ux-segments'),tierTabs=el('div','ux-segments');shopFilter.append(colorTabs,tierTabs);
   for(const [v,label] of [['','All colors'],['Orange','Weapon'],['Green','Vitality'],['Purple','Spirit']]){
-    const b=button(label,()=>{mobileColor=v||'Orange';setSelect(byId('itemColor'),v)});b.dataset.value=v;colorTabs.append(b)
+    const b=button(label,()=>{setSelect(byId('itemColor'),v)});b.dataset.value=v;colorTabs.append(b)
   }
   for(const [v,label] of [['','All tiers'],['1','Tier 1'],['2','Tier 2'],['3','Tier 3'],['4','Tier 4'],['5','Brawl']]){
     const b=button(label,()=>setSelect(byId('itemTier'),v));b.dataset.value=v;tierTabs.append(b)
@@ -263,7 +263,7 @@
   const homeTools=byId('homeTools');homeTools.previousElementSibling.classList.add('ux-hidden');homeTools.classList.add('ux-hidden');
   function updateHome(){
     const recent=state.recent[0],primary=byId('home').querySelector('.hero-banner .primary');
-    if(primary&&recent&&H.has(recent)){primary.dataset.go='hero/'+recent+'/builds';primary.textContent='Continue: '+H.get(recent).name+' build'}
+    if(primary&&recent&&H.has(recent)){primary.dataset.go='hero/'+recent+'/builds';primary.textContent='Continue: '+H.get(recent).name+' build'}else if(primary){primary.dataset.go='hero/wraith/builds';primary.textContent="Open Wraith's build"}
     const r=byId('recent');r.hidden=!state.recent.length;r.previousElementSibling.hidden=r.hidden;
   }
   for(const id of ['draftHero','compareA','compareB'])bindPicker(byId(id),'hero');
@@ -271,6 +271,7 @@
   bindPicker(byId('ownedSelect'),'item',v=>{if(v)byId('addOwned').click()});
   byId('addOwned').classList.add('ux-hidden');
   for(const [id,labels] of [['draftStyle',{hybrid:'Suggested',weapon:'Weapon',spirit:'Spirit',vitality:'Vitality'}],['draftRound',null],['draftNeed',{'':'None'}]])segments(byId(id),labels);
+  if(mobile.matches&&!byId('itemColor').value)byId('itemColor').value='Orange';
   const swap=button('Swap heroes',()=>{const a=byId('compareA'),b=byId('compareB'),v=a.value;a.value=b.value;b.value=v;compare();syncPickers()});byId('compareResult').before(swap);
   const draftReset=byId('resetOffers'),oldReset=draftReset.onclick;draftReset.onclick=e=>{oldReset(e);syncPickers()};
   const draftHero=byId('draftHero'),oldHero=draftHero.onchange;draftHero.onchange=e=>{oldHero(e);syncPickers()};
