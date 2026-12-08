@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {cleanExtras,backupEnvelope,backupCore,shopGroups}=require('../src/features/usability.js');
+const {cleanExtras,backupEnvelope,backupCore,shopGroups,shopMatches,shopPurposeOptions}=require('../src/features/usability.js');
 const html=fs.readFileSync(path.join(__dirname,'../src/index.html'),'utf8'),data=JSON.parse(html.match(/<script[^>]*id="data"[^>]*>([\s\S]*?)<\/script>/)[1]);
 const heroes=new Set(data.heroes.map(h=>h.id)),items=new Set(data.items.map(i=>i.name)),hasHero=h=>heroes.has(h),hasItem=i=>items.has(i);
 const valid=v=>{assert.equal(v.version,2);return v},core={version:2,favorites:['wraith'],recent:[],trials:[],theme:'dark'};
@@ -26,3 +26,34 @@ assert.match(roster,/byId\('filterToggle'\)\.onclick=\(\)=>openFilters/);
 assert.doesNotMatch(roster,/ux-weapon-panel|ux-modebar|ux-active|heroFilters\.(before|after)/,'no inline roster filter controls');
 assert.match(roster,/byId\('heroActive'\)\.classList\.add\('ux-hidden'\)/);
 console.log('Roster filters are modal-only in source and standalone.');
+
+for(const [purpose] of shopPurposeOptions){
+  const results=data.items.filter(i=>shopMatches(i,{purpose}));
+  assert.ok(results.length,'purpose has real matches: '+purpose);
+  assert.ok(purpose===''||results.length<data.items.length);
+}
+const named=name=>data.items.find(i=>i.name===name);
+assert.ok(shopMatches(named('Rapid Rounds'),{purpose:'fire',color:'Orange',tier:'1'}));
+assert.ok(!shopMatches(named('Rapid Rounds'),{purpose:'fire',color:'Green'}));
+assert.ok(shopMatches(named('Armor Piercer'),{purpose:'shred'}));
+assert.ok(!shopMatches(named('Armor Piercer'),{purpose:'defense'}));
+assert.ok(shopMatches(named('Extra Health'),{purpose:'survival'}));
+assert.ok(!shopMatches({tags:'fire rate reduction'},{purpose:'fire'}));
+assert.ok(!shopMatches({tags:'spirit power reduction'},{purpose:'spirit'}));
+assert.ok(!shopMatches({tags:'health cost'},{purpose:'survival'}));
+assert.match(uxSource,/shopGroups\(visible\)/,'only matching item tiles are rendered');
+const {createHoverDelay,HOVER_DELAY}=require('../src/features/item-tooltips.js');
+const tipSource=fs.readFileSync(path.join(__dirname,'../src/features/item-tooltips.js'),'utf8');
+assert.ok(standalone.includes(tipSource.replace(/<\/script/g,'<\\/script')));
+let now=0,seq=0;const jobs=new Map(),shown=[];
+const schedule=(fn,delay)=>{const id=++seq;jobs.set(id,{fn,due:now+delay});return id};
+const cancel=id=>jobs.delete(id);
+const tick=ms=>{now+=ms;for(const [id,job] of [...jobs])if(job.due<=now){jobs.delete(id);job.fn()}};
+const hover=createHoverDelay(b=>shown.push(b),HOVER_DELAY,schedule,cancel);
+assert.equal(HOVER_DELAY,500);
+hover.start('a');tick(300);hover.start('a');tick(199);assert.deepEqual(shown,[]);tick(1);assert.deepEqual(shown,['a']);
+hover.start('b');tick(300);hover.start('c');tick(200);assert.deepEqual(shown,['a']);tick(300);assert.deepEqual(shown,['a','c']);
+hover.start('d');hover.cancel();tick(1000);assert.deepEqual(shown,['a','c']);assert.equal(hover.target,null);
+assert.match(tipSource,/if\(b&&b===hover.target&&!b.contains\(e.relatedTarget\)\)hover.cancel\(\)/);
+assert.doesNotMatch(tipSource,/addEventListener\('pointermove'/);
+console.log('Item build-purpose combinations and 500 ms cancellable tooltip delay pass.');
