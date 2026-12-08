@@ -178,7 +178,7 @@
   // Profile links can activate additional legacy filters; expose those while active so they can be cleared.
   const rosterFilterIds=()=>[...FILTER_IDS,...['weaponFilter','colorFilter',...GUN_IDS].filter(id=>!FILTER_IDS.includes(id)&&byId(id).value)];
   const fireFilter=byId('gun_fires');if(fireFilter){for(const o of [...fireFilter.options])if(['beam','splash'].includes(o.value.toLowerCase()))o.remove();fireFilter.add(new Option('Other','Other'))}
-  const styleFilter=byId('tagFilter');if(styleFilter){const allowed=['Gunplay','Mobility','Control','Support','Healing','Assassin','Tank / brawler'];for(const o of [...styleFilter.options])if(o.value&&!allowed.includes(o.value))o.remove()}
+  // Keep all database-derived playstyle options; no allowlist can hide a hero's tag.
   for(const o of [...byId('viewFilter').options])if(o.value==='shortlist')o.remove();
   function filtered(h,overrideId,overrideValue){
     const v=id=>id===overrideId?overrideValue:byId(id).value;
