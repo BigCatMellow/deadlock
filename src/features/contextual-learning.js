@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const terms = {
+    'Gun terms': ['Firing pattern, range, aiming, magazine size and rhythm describe how a gun handles. These are useful comparisons, not a rating of the hero’s strength.', 'For example, a burst rifle fires several shots together; a full-auto gun keeps firing while you hold the trigger.'],
     'Build mix': ["A suggested balance between stronger gun attacks, staying alive, and improving your special abilities.","For example, 30% Weapon, 55% Vitality and 15% Spirit means choose defensive upgrades more often. These are not damage percentages, a fixed budget or a required purchase order."],
     'Weapon': ["Orange items mainly help you deal damage by shooting enemies. They can make bullets hit harder, let you shoot faster, or reduce the time you spend reloading.","Choose these items when you want to rely more on your gun. Some orange items also provide other benefits."],
     'Vitality': ["Green items mainly help you stay alive. They can let you take more damage, recover lost health, or escape dangerous fights.","Choose these items when you die too quickly or need to stay in a fight longer. Some green items also provide other benefits."],
@@ -120,6 +121,7 @@
     tip.style.left=Math.max(8,Math.min(r.left,window.innerWidth-t.width-8))+'px';
     tip.style.top=(r.bottom+t.height+8<=window.innerHeight?r.bottom+6:Math.max(8,r.top-t.height-6))+'px';
   }
+  style.textContent += '.dl-block-help{display:inline-flex!important;align-items:center;min-height:40px!important;padding:4px 8px!important;border:1px solid var(--line)!important;border-radius:6px!important;text-decoration:none!important;margin:4px 0!important;font-size:.78rem!important}';
   function entry(key){
     const box=make('div','dl-help-entry');
     box.append(make('h3','',key),make('p','',terms[key][0]),make('p','dl-help-example',terms[key][1]));
@@ -130,13 +132,14 @@
     mode=value;try{localStorage.setItem('deadlock-learning-mode',mode)}catch{}
     document.querySelectorAll('[data-learning-inline]').forEach(x=>x.remove());clearLabels();scan();
   }
-  window.companionLearning={get:()=>mode,set:setLearningMode,open:trigger=>openHelp(null,trigger)};
+  window.companionLearning={get:()=>mode,set:setLearningMode,open:trigger=>openHelp(null,trigger),openTerm:(key,trigger)=>openHelp(terms[key]?key:null,trigger),search:q=>Object.keys(terms).filter(k=>String(q).toLowerCase().split(/\s+/).filter(Boolean).every(w=>[k,...terms[k]].join(' ').toLowerCase().includes(w))).map(k=>({name:k,description:terms[k][0]}))};
   function openHelp(key, trigger){
     hideTip(); currentTrigger=trigger; dialog.replaceChildren();
     const header=make('div','dialog-head'), title=make('h2','',key||'Deadlock glossary'), close=make('button','','Close'); close.type='button'; close.addEventListener('click',()=>dialog.close()); header.append(title,close); dialog.append(header);
     if(key){
       dialog.append(make('p','',terms[key][0]),make('h3','','In practice'),make('p','',terms[key][1]));
       if(key==='Build mix')for(const category of ['Weapon','Vitality','Spirit'])dialog.append(entry(category));
+      if(key==='Gun terms')for(const field of ['Fires','Range','Aiming','Magazine','Rhythm'])dialog.append(entry(field));
       if(['Fires','Range','Aiming','Magazine','Rhythm'].includes(key)){
         const fieldTerms={Fires:['Full auto','Single shots','Burst','Spread','Beam','Splash'],Range:['Close range','Mid range','Long range','Falloff'],Aiming:['Point and shoot','Lead your shots','Arcs down','Hold on target'],Magazine:[],Rhythm:['Fast, light hits','Slow, heavy hits','Steady','Constant']};
         for(const name of fieldTerms[key])dialog.append(entry(name));
@@ -220,17 +223,14 @@
         note(anchor,guidance[scope.id]);
       }
       if(mode==='compact')continue;
+      // One explicit help control per information block; native filter chips retain their actions.
       for(const row of scope.querySelectorAll('.bar-label')){
-        const bar=row.previousElementSibling;
-        if(bar?.classList.contains('bar'))mark(bar,'Build mix');
-        for(const span of row.querySelectorAll(':scope > span:not([data-fx])')){
-          const key=span.textContent.match(/^(Weapon|Vitality|Spirit)\s+\d+%/)?.[1];
-          if(key)mark(span,key);
-        }
+        if(row.closest('[data-match-original],.tile')||row.querySelector('[data-learning-block]'))continue;
+        const help=btn('Build mix','Build mix ⓘ');help.dataset.learningBlock='';help.dataset.learningInline='';help.classList.add('dl-block-help');row.append(help);
       }
-      for(const label of scope.querySelectorAll('.gun-mini dt,.gun-table dt,.compare-grid th')){
-        const key=names.get(label.textContent.trim().toLowerCase());
-        if(key)mark(label,key);
+      for(const table of scope.querySelectorAll('.gun-mini,.gun-table')){
+        if(table.closest('.tile')||table.previousElementSibling?.hasAttribute('data-learning-block'))continue;
+        const help=btn('Gun terms','Gun terms ⓘ');help.dataset.learningBlock='';help.dataset.learningInline='';help.classList.add('dl-block-help');table.before(help);
       }
       for(const chip of scope.querySelectorAll('button[data-tag],button[data-gun]')){
         const value=chip.dataset.tag||chip.dataset.gun?.split('|')[1]||chip.textContent;
