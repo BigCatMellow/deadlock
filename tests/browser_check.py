@@ -239,7 +239,7 @@ with sync_playwright() as p:
         assert page.locator("#heroGrid [data-hero='lady-geist']").is_visible()
         page.locator("#filterToggle").click()
         hero_filters.get_by_role("button", name="Reset", exact=True).click()
-        hero_filters.get_by_role("button", name=re.compile(r"^Show \\d+ heroes$")).click()
+        hero_filters.get_by_role("button", name="Show "+str(page.evaluate("heroes.length"))+" heroes", exact=True).click()
         page.locator("#heroGrid [data-ux-quick]").first.click()
         page.locator("#ux-quick").wait_for(state="visible")
         page.keyboard.press("Escape")
