@@ -1,4 +1,4 @@
-name: Publish Deadlock gameplay wiki
+name: Publish Deadlock Wiki homepage
 
 on:
   push:
@@ -18,21 +18,41 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check out exact authorized source
+      - name: Check out authorized homepage revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 2cf2abc8a54203b7c088940e21ea5c1e336e855f
+          ref: 73bf6e4f1fb922f85b0a6f14278300d30a399f4d
           persist-credentials: false
 
-      - name: Verify staged guide
+      - name: Verify artwork and homepage source
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "2cf2abc8a54203b7c088940e21ea5c1e336e855f"
-          test "$(find docs/wiki -maxdepth 1 -name 'Gameplay-*.md' | wc -l)" -eq 67
-          test "$(find docs/wiki -maxdepth 1 -name 'Gameplay-Hero-*.md' | wc -l)" -eq 44
-          python3 -m py_compile docs/publish-wiki.py
+          test "$(git rev-parse HEAD)" = "73bf6e4f1fb922f85b0a6f14278300d30a399f4d"
+          python3 - <<'PY'
+          import re
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          import urllib.request
+          home = Path("docs/wiki/Home.md").read_text()
+          links = set(re.findall(r"\]\((Gameplay-[A-Za-z0-9-]+)\)", home))
+          assert len(links) == 23, links
+          for link in links:
+              assert Path("docs/wiki", link + ".md").is_file(), link
+          art = sorted(Path("docs/wiki/art").glob("*.svg"))
+          assert len(art) == 3
+          for p in art:
+              root = ET.parse(p).getroot()
+              assert root.tag == "{http://www.w3.org/2000/svg}svg"
+              assert not any(e.tag.endswith(("script", "image", "foreignObject")) for e in root.iter())
+              url = "https://raw.githubusercontent.com/BigCatMellow/deadlock/main/" + p.as_posix()
+              assert url in home, url
+              with urllib.request.urlopen(url, timeout=20) as response:
+                  assert response.read() == p.read_bytes(), url
+              print("Verified public artwork:", p.name)
+          print("Validated 23 source links and 3 artwork files.")
+          PY
 
-      - name: Publish gameplay pages only and verify remote
+      - name: Update live Wiki Home only
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -46,4 +66,50 @@ jobs:
           export GIT_CONFIG_VALUE_1='github-actions[bot]'
           export GIT_CONFIG_KEY_2='user.email'
           export GIT_CONFIG_VALUE_2='41898282+github-actions[bot]@users.noreply.github.com'
-          python3 docs/publish-wiki.py --push
+          git clone https://github.com/BigCatMellow/deadlock.wiki.git wiki-out
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          source = Path("docs/wiki/Home.md").read_text()
+          wiki = Path("wiki-out")
+          home = wiki / "Home.md"
+          assert home.is_file() and not home.is_symlink()
+          start = "<!-- deadlock-companion: homepage start -->"
+          end = "<!-- deadlock-companion: homepage end -->"
+          assert source.count(start) == 1 and source.count(end) == 1
+          links = set(re.findall(r"\]\((Gameplay-[A-Za-z0-9-]+)\)", source))
+          for link in links:
+              assert (wiki / (link + ".md")).is_file(), link
+          old = home.read_text()
+          if start in old or end in old:
+              assert old.count(start) == old.count(end) == 1
+              before, tail = old.split(start, 1)
+              _, after = tail.split(end, 1)
+              new = before + source.rstrip() + after
+          else:
+              # Remove only the exact default welcome and the navigation block
+              # inserted by the previous publisher. Preserve other content.
+              old = re.sub(r"(?im)^#\s+deadlock\s*$", "", old)
+              old = re.sub(r"(?im)^Welcome to the deadlock wiki!\s*$", "", old)
+              old = re.sub(r"(?m)^## Gameplay reference\s*\n\s*\[Gameplay guide\]\(Gameplay-Guide\)\s*$", "", old)
+              prior = old.strip()
+              new = source.rstrip() + ("\n\n---\n\n" + prior if prior else "") + "\n"
+              print("Preserved previous non-boilerplate Home content:", bool(prior))
+          home.write_text(new, encoding="utf-8")
+          assert len(links) == 23
+          print("Validated 23 links against live Wiki checkout.")
+          PY
+          cd wiki-out
+          git add -- Home.md
+          changed="$(git diff --cached --name-only)"
+          test -z "$changed" || test "$changed" = "Home.md"
+          git diff --cached --stat
+          if ! git diff --cached --quiet; then
+            git commit -m "Illustrate Deadlock Wiki homepage"
+            git push origin HEAD
+          fi
+          local_head="$(git rev-parse HEAD)"
+          branch="$(git branch --show-current)"
+          remote_head="$(git ls-remote origin "refs/heads/$branch" | cut -f1)"
+          test "$local_head" = "$remote_head"
+          echo "Verified remote Wiki homepage revision: $remote_head"
