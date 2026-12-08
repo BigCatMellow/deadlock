@@ -97,7 +97,8 @@ if city_art.is_file():
     check(not re.search(r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(", js), "city art uses existing loader, no new request mechanism")
     check("artAdd(" in js and "artRefresh()" in js and "art-disabled" in js, "city art respects existing artwork controls")
     check("else document.body.append(next)" in js and "else page.prepend(next)" not in js, "fixed wallpaper is outside the animated route")
-    check("img.ready{opacity:1}" in js and "if(host)replaceScene(host,key)" in js and "next.append(image('wall-image',key))" in js, "wallpaper uses the same image as the page header at visible opacity")
+    check("next.append(image('wall-image',spec.wallpaper))" in js and "const key=spec.feature" in js, "wallpaper and feature art use separate scene assignments")
+    check("data-city-mode" in js and "functional" in js and "immersive" in js, "visual intensity is route dependent")
     check("prefers-reduced-motion" in js and "pointer-events:none" in js, "city art is noninteractive and motion safe")
     check(js.replace("</script", "<\\/script") in (ROOT / "dist" / "Deadlock_Companion.html").read_text(encoding="utf-8"), "standalone includes current city art")
     if node:
