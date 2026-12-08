@@ -28,6 +28,9 @@ def permitted(url):
     if not isinstance(url, str):
         return False
     u = urllib.parse.urlsplit(url)
+    if u.hostname in {"raw.githubusercontent.com", "media.githubusercontent.com"}:
+        prefix = "/"+("media/" if u.hostname=="media.githubusercontent.com" else "")+"0xThiagoAmaral/deadlock-open-assets/"+COMMUNITY_REV+"/images/deadlock/"
+        return u.scheme=="https" and u.path.startswith(prefix) and u.path.endswith(".png") and not u.username and not u.password
     return u.scheme == "https" and u.hostname in ALLOWED and not u.username and not u.password
 
 class SafeRedirect(urllib.request.HTTPRedirectHandler):
@@ -235,9 +238,89 @@ def main():
     summary += ["", f"Total: {len(assets)} images. Missing requested slots: {len(missing)}. See the manifest for exact missing names and reasons.", "", "Use these images in the Wiki and application. Do not redistribute this folder as a standalone asset pack."]
     (OUT/"README.md").write_text("\n".join(summary)+"\n",encoding="utf-8")
 
+
+# Recovery is limited to previously missing exact-name guide entries.
+COMMUNITY_REV = "26717892fd7e6b78f3e75a41f3ad5eea494b456d"
+COMMUNITY_PATHS = {
+    "items/blood-tribute": "images/deadlock/items/weapon/blood_tribute.png",
+    "items/cloak-of-opportunity": "images/deadlock/items/brawl/cloak_of_opportunity.png",
+    "items/counterspell": "images/deadlock/items/vitality/counterspell.png",
+    "items/cultist-sacrifice": "images/deadlock/items/weapon/cultist_sacrifice.png",
+    "items/electric-slippers": "images/deadlock/items/brawl/electric_slippers.png",
+    "items/eternal-gift": "images/deadlock/items/brawl/eternal_gift.png",
+    "items/express-shot": "images/deadlock/items/weapon/express_shot.png",
+    "items/rebuttal": "images/deadlock/items/vitality/rebuttal.png",
+    "items/runed-gauntlets": "images/deadlock/items/brawl/runed_gauntlets.png",
+    "items/shadow-strike": "images/deadlock/items/brawl/shadow_strike.png",
+    "items/silencer": "images/deadlock/items/weapon/silencer.png",
+    "items/spellbreaker": "images/deadlock/items/vitality/spellbreaker.png",
+    "items/spellslinger": "images/deadlock/items/weapon/spellslinger_headshots.png",
+    "items/transcendent-cooldown": "images/deadlock/items/spirit/transcendent_cooldown.png",
+    "items/unstable-concoction": "images/deadlock/items/brawl/unstable_concoction.png",
+    "abilities/bebop/2-sticky-bomb": "images/deadlock/abilities/bebop/ability_sticky_bomb.png",
+    "abilities/kelvin/4-frozen-shelter": "images/deadlock/abilities/kelvin/ability_frozen_shelter.png",
+    "abilities/seven/2-static-charge": "images/deadlock/abilities/seven/ability_static_charge.png"
+}
+
+def recover():
+    mpath = OUT / "manifest.json"
+    m = json.loads(mpath.read_text(encoding="utf-8"))
+    verify()
+    hero_rows = catalog(["https://api.deadlock-api.com/v1/assets/heroes"], "heroes")
+    item_rows = catalog(["https://api.deadlock-api.com/v1/assets/items"], "items")
+    recovered = []
+    remaining = []
+    for a in m["missing"]:
+        key, name, cat, hero = (a[k] for k in ("key","name","category","hero"))
+        rows = [x for x in item_rows if norm(label(x))==norm(name)]
+        print("Recovery candidates",key,[(x.get("class_name"),x.get("type"),x.get("heroes")) for x in rows],flush=True)
+        if cat=="ability":
+            rows = [x for x in rows if "ability" in str(x.get("type","")).lower()]
+            hs = [h for h in hero_rows if norm(label(h)) == norm(hero)]
+            ids = {str(v) for h in hs for v in (h.get("id"), h.get("class_name"),h.get("name")) if v is not None}
+            def belongs(x):
+                values=x.get("heroes") or []
+                if not isinstance(values,list):
+                    values=[values]
+                return bool(ids & {str(v) for v in values})
+            relevant = [x for x in rows if belongs(x)]
+            if relevant:
+                rows = relevant
+        else:
+            rows = [x for x in rows if str(x.get("type","")).lower() not in {"ability","weapon"}]
+        urlsets={tuple(image_urls(x)) for x in rows if image_urls(x)}
+        urls=list(next(iter(urlsets))) if len(urlsets)==1 else []
+        if key in COMMUNITY_PATHS:
+            path=COMMUNITY_PATHS[key]
+            urls += [f"https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/{COMMUNITY_REV}/{path}",
+                     f"https://raw.githubusercontent.com/0xThiagoAmaral/deadlock-open-assets/{COMMUNITY_REV}/{path}"]
+        row=download((key,(cat,name,urls,hero)))
+        if row.get("missing"):
+            remaining.append(row)
+        else:
+            if "githubusercontent.com" in row["source"]:
+                row["source_page"]="https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/"+COMMUNITY_REV+"/"+COMMUNITY_PATHS[key]
+                row["delivery_credit"]="Deadlock Open Assets contributors"
+                row["source_terms"]="https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/"+COMMUNITY_REV+"/LICENSE"
+            recovered.append(row)
+    m["assets"] = sorted(m["assets"]+recovered,key=lambda x:x["key"])
+    m["missing"] = remaining
+    m["credit"]="Valve Corporation; public image delivery via Steam, Deadlock API or credited Deadlock Open Assets contributors"
+    mpath.write_text(json.dumps(m,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    counts=verify()
+    summary = ["# Game artwork", "", "Local illustrations for the free, unofficial Deadlock Companion guide. Game art belongs to Valve Corporation. See [Valve fan-work terms]("+SSA+") and the [asset manifest](manifest.json) for provenance. Community-delivered files also identify the source contributors and terms. These images are not relicensed under the project code licence.", "", "| Category | Images |", "| --- | ---: |"]
+    summary += [f"| {key} | {value} |" for key,value in sorted(counts.items())]
+    summary += ["", f"Total: {len(m['assets'])} images. Missing requested slots: {len(remaining)}. See the manifest for exact missing names and reasons.", "", "Use these images in the Wiki and application. Do not redistribute this folder as a standalone asset pack."]
+    (OUT/"README.md").write_text("\n".join(summary)+"\n",encoding="utf-8")
+    print("RECOVERED",len(recovered),"TOTAL",len(m["assets"]),"MISSING",len(remaining),flush=True)
+    print("MISSING KEYS", [x["key"] for x in remaining],flush=True)
+
+
 if __name__ == "__main__":
     import sys
     if "--verify" in sys.argv:
         verify()
+    elif "--recover" in sys.argv:
+        recover()
     else:
         main()
