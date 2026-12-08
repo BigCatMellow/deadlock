@@ -10,7 +10,7 @@
 
 ## Start here
 
-New to MOBAs? Read these pages in order. You do not need to know every hero or item to start.
+New to MOBAs? Begin with [MOBA Fundamentals](MOBA-Fundamentals). Then read these pages in order. You do not need to know every hero or item to start.
 
 | Step | Read | What you learn |
 | --- | --- | --- |

@@ -25,3 +25,5 @@ No application code is included here. The game artwork is stored in [art/game](a
 The custom navigation sidebar groups chapters and keeps all 44 hero links in four collapsed alphabetical sections. To update navigation alone, run `python docs/publish-wiki.py --sidebar-only --push`. GitHub's built-in Pages panel remains separate.
 
 The Wiki publisher illustrates the staged guide using `docs/wiki_art.py`. Image URLs point to the verified repository revision, not the original external asset servers. Use `python docs/publish-wiki.py --art-only --push` to publish illustrations without changing the sidebar or unrelated pages.
+
+The supplemental [MOBA Fundamentals](MOBA-Fundamentals.md) guide is separate from the 67 original source-derived pages. To publish only this guide and its two navigation links, use `python docs/publish-wiki.py --fundamentals-only --push`. The publisher preserves all other live Wiki pages.

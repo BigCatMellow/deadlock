@@ -66,11 +66,54 @@ def push_changes(repo, message):
     print(f"Verified remote Wiki revision: {local}")
 
 
+def publish_fundamentals(name, content, push):
+    """Add one beginner guide and two links without replacing existing live pages."""
+    with tempfile.TemporaryDirectory(prefix="deadlock-fundamentals-") as tmp:
+        repo = Path(tmp) / "wiki"
+        subprocess.run(["git", "clone", REMOTE, str(repo)], check=True)
+        existing = {p.stem for p in repo.glob("*.md")}
+        assert {"Home", "_Sidebar", "Guide"} <= existing
+        targets = set(re.findall(r"\]\(([A-Za-z0-9-]+)(?:#[^)]*)?\)", content))
+        assert targets <= existing | {name}, f"Broken guide links: {targets - existing}"
+        page = repo / (name + ".md")
+        assert not any(n.casefold() == name.casefold() and n != name for n in existing)
+        if page.exists():
+            assert not page.is_symlink() and page.read_text(encoding="utf-8") == content, "Existing guide differs; reconcile live edits"
+        home = repo / "Home.md"
+        sidebar = repo / "_Sidebar.md"
+        assert not home.is_symlink() and not sidebar.is_symlink()
+        h = home.read_text(encoding="utf-8")
+        s = sidebar.read_text(encoding="utf-8")
+        assert h.count(START) == h.count(END) == 1
+        assert s.startswith("<!-- deadlock-companion: managed navigation -->")
+        old_home = "New to MOBAs? Read these pages in order."
+        new_home = "New to MOBAs? Begin with [MOBA Fundamentals](MOBA-Fundamentals). Then read these pages in order."
+        old_side = "- [Complete guide](Guide)"
+        new_side = "- [MOBA Fundamentals](MOBA-Fundamentals)\n" + old_side
+        for text, old, new in [(h, old_home, new_home), (s, old_side, new_side)]:
+            assert text.count(new) == 1 or (text.count(old) == 1 and "(MOBA-Fundamentals)" not in text), "Live navigation needs reconciliation"
+        page.write_text(content, encoding="utf-8")
+        if new_home not in h:
+            home.write_text(h.replace(old_home, new_home, 1), encoding="utf-8")
+        if new_side not in s:
+            sidebar.write_text(s.replace(old_side, new_side, 1), encoding="utf-8")
+        paths = {name + ".md", "Home.md", "_Sidebar.md"}
+        git("add", "--", *sorted(paths), cwd=repo)
+        changed = set(git("diff", "--cached", "--name-only", cwd=repo).splitlines())
+        assert changed <= paths
+        print(git("diff", "--cached", "--stat", cwd=repo) or "No changes.")
+        if push and changed:
+            push_changes(repo, "Publish MOBA fundamentals and navigation")
+        elif push:
+            print("Wiki already contains the exact guide and navigation.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--push", action="store_true")
     parser.add_argument("--sidebar-only", action="store_true")
     parser.add_argument("--art-only", action="store_true")
+    parser.add_argument("--fundamentals-only", action="store_true")
     args = parser.parse_args()
     pages = {p.stem: p.read_text(encoding="utf-8") for p in PAGE_DIR.glob("Gameplay-*.md")}
     assert len(pages) == 67 and "Gameplay-Guide" in pages
@@ -82,6 +125,15 @@ def main():
     assert all(p.startswith(MARKER) for p in pages.values())
     projected = {names[n]: rewrite(p, names) for n, p in pages.items()}
     source_home = rewrite((PAGE_DIR / "Home.md").read_text(encoding="utf-8"), names)
+
+    supplemental = "MOBA-Fundamentals"
+    supplement_text = rewrite((PAGE_DIR / (supplemental + ".md")).read_text(encoding="utf-8"), names)
+    assert supplement_text.startswith(MARKER)
+    projected[supplemental] = supplement_text
+    if args.fundamentals_only:
+        assert not args.sidebar_only and not args.art_only
+        publish_fundamentals(supplemental, supplement_text, args.push)
+        return
 
     baseline = dict(projected)
     baseline_home = source_home
@@ -133,7 +185,7 @@ def main():
         old = set(pages) & set(before)
         new = set(projected) & set(before)
         assert not old or old == set(pages), "Partial legacy Wiki"
-        assert not new or new == set(projected), "Partial concise Wiki or name collision"
+        assert not new or new == set(projected) or new == set(projected) - {supplemental}, "Partial concise Wiki or name collision"
         assert not (old and new), "Both naming schemes exist"
         targets = set(projected)
         for n, p in before.items():
@@ -179,13 +231,13 @@ def main():
             for target in re.findall(r"\]\(([A-Za-z0-9-]+)(?:#[^)]*)?\)", content):
                 assert target in existing, f"Broken link: {n} -> {target}"
         assert not set(pages) & existing
-        assert len(targets & existing) == 67
+        assert len(targets & existing) == 68
         publish_sidebar(repo, names)
         paths = {n + ".md" for n in old | targets | {"Home", "_Sidebar"}}
         git("add", "-A", "--", *sorted(paths), cwd=repo)
         changed = set(git("diff", "--cached", "--no-renames", "--name-only", cwd=repo).splitlines())
         assert changed <= paths
-        print(f"Verified 67 concise pages, 44 hero pages, all managed navigation links; migrated {len(old)} legacy pages.")
+        print(f"Verified 68 concise pages, 44 hero pages, all managed navigation links; migrated {len(old)} legacy pages.")
         print(git("diff", "--cached", "--stat", cwd=repo) or "No changes.")
         if not args.push or not changed:
             return
