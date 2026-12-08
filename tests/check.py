@@ -126,5 +126,19 @@ if ux.is_file():
         r = subprocess.run([node, str(ROOT / "tests" / "usability.test.js")], capture_output=True, text=True)
         check(r.returncode == 0, "usability model tests " + (r.stdout + r.stderr).strip()[:300])
 
+# Feedback polish: integration and source/standalone consistency.
+polish = SRC / "features" / "feedback-polish.js"
+check(polish.is_file() and 'features/feedback-polish.js" data-fx-src' in html, "feedback polish included")
+ptxt = polish.read_text(encoding="utf-8")
+check(html.index('features/item-tooltips.js') < html.index('features/feedback-polish.js'), "feedback loads after current item tooltips")
+check(not re.search(r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(", ptxt), "feedback adds no network requests")
+check("document.head.append(" not in ptxt and "prefers-reduced-motion:no-preference" in companion_css and "companion-reduce-motion" in companion_css, "feedback styles remain consolidated and respect reduced motion")
+check(ptxt.replace("</script", "<\\/script") in (ROOT / "dist" / "Deadlock_Companion.html").read_text(encoding="utf-8"), "standalone includes feedback")
+if node:
+    r = subprocess.run([node, "--check", str(polish)], capture_output=True, text=True)
+    check(r.returncode == 0, "feedback parses " + r.stderr.strip()[:200])
+    r = subprocess.run([node, str(ROOT / "tests" / "feedback-polish.test.js")], capture_output=True, text=True)
+    check(r.returncode == 0, "feedback undo model " + (r.stdout + r.stderr).strip()[:300])
+
 print(f"\n{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)

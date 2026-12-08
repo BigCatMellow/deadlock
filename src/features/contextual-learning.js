@@ -113,7 +113,7 @@
   function hideTip(){tip.hidden=true}
   function showTip(btn, key){
     if(dialog.open || !btn.isConnected) return;
-    tip.textContent=key+': '+terms[key][0]; tip.hidden=false;
+    tip.replaceChildren(make('strong','dl-tip-title',key),make('span','dl-tip-deco','Glossary'),make('span','dl-tip-body',terms[key][0])); tip.hidden=false;
     const r=btn.getBoundingClientRect(), t=tip.getBoundingClientRect();
     tip.style.left=Math.max(8,Math.min(r.left,window.innerWidth-t.width-8))+'px';
     tip.style.top=(r.bottom+t.height+8<=window.innerHeight?r.bottom+6:Math.max(8,r.top-t.height-6))+'px';
