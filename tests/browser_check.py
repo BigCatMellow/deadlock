@@ -119,8 +119,15 @@ with sync_playwright() as p:
         if card.locator(".star").get_attribute("aria-pressed") == "true":
             card.locator(".star").click()
         assert card.locator(".star").get_attribute("aria-pressed") == "false"
+        page.mouse.move(0, 0)
+        assert card.locator(".star").evaluate("e=>getComputedStyle(e).backgroundColor") == "rgba(14, 17, 22, 0.3)"
+        assert card.locator(".star").evaluate("e=>getComputedStyle(e).opacity") == "1"
+        assert card.locator(".star").evaluate("e=>getComputedStyle(e).borderColor") == "rgba(255, 255, 255, 0.15)"
+        assert card.locator(".star").bounding_box()["height"] >= 44
         card.locator(".star").click()
         assert card.locator(".star").get_attribute("aria-pressed") == "true"
+        page.mouse.move(0, 0)
+        assert card.locator(".star").evaluate("e=>getComputedStyle(e).color") == "rgb(255, 197, 107)"
         page.evaluate("go('home')")
         page.locator('#homeHeroes .ux-hero[data-hero="wraith"]').wait_for()
         page.evaluate("go('heroes')")
