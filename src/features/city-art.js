@@ -24,7 +24,30 @@
     return 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1422450/'+h+'/ss_'+h+'.1920x1080.jpg';
   };
   const pick=(page,hero)=>page==='profile'?(heroScenes[hero]||'street'):(routes[page]||'street');
-  if(typeof module==='object'&&module.exports){module.exports={assets,routes,heroScenes,assetUrl,pick};return}
+  // Wallpaper and feature art play different roles. Never repeat a scene on a route.
+  const backdrops={home:'hideout',heroes:'blue',items:'street',draft:'hideout',compare:'street',tracker:'blue',weapons:'amber',learn:'hideout'};
+  const profileBackdrop={street:'hideout',hideout:'street',amber:'street',blue:'street'};
+  const identities={
+    home:['immersive','City field guide','#dfb57c'],
+    heroes:['atmospheric','Character roster','#dfb57c'],
+    items:['atmospheric','Equipment catalog','#96c8a6'],
+    draft:['functional','Match decision board','#e5a879'],
+    compare:['atmospheric','Hero comparison','#8bc8d4'],
+    tracker:['atmospheric','Field journal','#c5a68b'],
+    weapons:['atmospheric','Weapons manual','#d7b48b'],
+    learn:['atmospheric','Field manual','#c9b9de']
+  };
+  const heroInk={street:'#e6ba82',hideout:'#b99bdc',amber:'#eeaf72',blue:'#9ccce1'};
+  function design(page,hero,tab){
+    const feature=pick(page,hero);
+    if(page==='profile'){
+      const isBuild=tab==='builds';
+      return {feature,wallpaper:profileBackdrop[feature],mode:isBuild?'functional':'immersive',label:isBuild?'Match equipment board':'Character dossier',ink:heroInk[feature]};
+    }
+    const [mode,label,ink]=identities[page]||identities.home;
+    return {feature,wallpaper:backdrops[page]||backdrops.home,mode,label,ink};
+  }
+  if(typeof module==='object'&&module.exports){module.exports={assets,routes,heroScenes,assetUrl,pick,design};return}
   if(typeof artAdd!=='function'||typeof artRefresh!=='function')return;
   const make=(tag,kind)=>{const el=document.createElement(tag);el.dataset.fx='city-'+kind;return el};
   for(const key of Object.keys(assets))artAdd('city:'+key,assetUrl(key));
@@ -34,9 +57,13 @@
     '[data-fx^="city-"]:not([data-fx="city-credit"]){pointer-events:none}',
     'body>[data-fx="city-wall"]{position:fixed;inset:0;z-index:-1;overflow:hidden;display:block;width:100%;height:100%;height:100dvh}',
     '[data-fx="city-wall"] img,[data-fx="city-scene"]{width:100%;height:100%;object-fit:cover;opacity:0}',
-    '[data-fx="city-wall"] img.ready{opacity:1}',
-    '[data-fx="city-wall"]:has(img.ready)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10151bd9 0%,#10151b9c 22%,#10151b66 72%,#10151b70 100%),linear-gradient(0deg,#10151b9c,transparent 72%)}',
-    'body.light [data-fx="city-wall"]:has(img.ready)::after{background:linear-gradient(90deg,#eef1f5ed 0%,#eef1f5b8 24%,#eef1f58c 75%,#eef1f599 100%)}',
+    '[data-fx="city-wall"] img.ready{opacity:.48;filter:saturate(.48) blur(2px);transform:scale(1.025)}',
+    '[data-fx="city-wall"][data-city-mode="immersive"] img.ready{opacity:.38}',
+    '[data-fx="city-wall"][data-city-mode="functional"] img.ready{opacity:.18;filter:saturate(.18) blur(3px)}',
+    '[data-fx="city-wall"]:has(img.ready)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10151bc9 0%,#10151b7d 28%,#10151b35 72%,#10151b4d 100%),linear-gradient(0deg,#10151b9c,transparent 65%)}',
+    'body.light [data-fx="city-wall"] img.ready{opacity:.26}',
+    'body.light [data-fx="city-wall"][data-city-mode="functional"] img.ready{opacity:.10}',
+    'body.light [data-fx="city-wall"]:has(img.ready)::after{background:linear-gradient(90deg,#eef1f5c9 0%,#eef1f590 30%,#eef1f550 100%)}',
     'body:has(>[data-fx="city-wall"] img.ready) [data-fx="scene-wallpaper"]{display:none}',
     'body:has(>[data-fx="city-wall"] img.ready) .nav{background:color-mix(in srgb,var(--bg) 85%,transparent)}',
     'body:has(>[data-fx="city-wall"] img.ready) .page :is(.panel,.tile){background-color:color-mix(in srgb,var(--surface) 94%,transparent)}',
@@ -69,6 +96,41 @@
     'html.art-disabled .city-weapon-header{min-height:0;padding:0;border:0;color:var(--fg);background:none}',
     'html.art-disabled .city-weapon-header :is(p,.eyebrow,.count){color:var(--muted)}',
     '@media(max-width:600px){.hero-banner:has(>[data-fx="city-scene"].ready){min-height:240px}.section-art:has(>[data-fx="city-scene"].ready){height:108px}#profile:has(.profile-head>[data-fx="city-scene"].ready) .profile-head{min-height:200px;padding:18px}#profile .profile-head:has(>[data-fx="city-scene"].ready) .hero-art.large{width:76%;mask-image:linear-gradient(90deg,transparent,#000 48%)}#profile .profile-head:has(>[data-fx="city-scene"].ready)>div:not(.hero-art){max-width:65%}}',
+    /* Distinct surface treatments: poster, field guide, tactical board. */
+    '.page[data-city-mode]{--city-line:color-mix(in srgb,var(--city-ink) 40%,var(--line))}',
+    '.page[data-city-mode="atmospheric"] :is(.section-art,.city-weapon-header){border-color:var(--city-line);box-shadow:0 5px 20px #0003}',
+    '.page[data-city-mode="atmospheric"] .page-title h1{font-family:Georgia,serif;letter-spacing:-.025em}',
+    '.page[data-city-mode="atmospheric"] .section-art-label{color:#f6e5c7;letter-spacing:.13em}',
+    '.page[data-city-mode="atmospheric"] .tile{border-top-color:var(--city-line)}',
+    '#items[data-city-mode] .tile{border-radius:6px 6px 11px 11px;box-shadow:inset 0 2px 0 color-mix(in srgb,var(--city-ink) 22%,transparent)}',
+    '#tracker[data-city-mode] .panel{border-left:3px solid var(--city-line)}',
+    '#learn[data-city-mode] .chapter-illustration{border-color:var(--city-line)}',
+    '#learn[data-city-mode] .chapter-body{line-height:1.75}',
+    '#weapons[data-city-mode] .feel-card{border-left:3px solid var(--city-line)}',
+    '#compare[data-city-mode] .compare-grid .panel{overflow:hidden;border-top:3px solid var(--city-line)}',
+    '#compare[data-city-mode] .compare-portrait{min-height:130px;position:relative;isolation:isolate;overflow:hidden;border-radius:8px;padding:12px;background:linear-gradient(115deg,#7d53333b,transparent 70%),var(--surface2)}',
+    '#compare[data-city-mode] .compare-grid .panel:nth-child(2) .compare-portrait{background:linear-gradient(245deg,#396b863d,transparent 70%),var(--surface2)}',
+    '#compare[data-city-mode] .compare-portrait .hero-art{width:clamp(68px,10vw,112px);height:118px;border:0;background:transparent}',
+    '#compare[data-city-mode] .compare-portrait .hero-art img{object-fit:contain;object-position:center bottom}',
+    '#compare[data-city-mode] .compare-portrait h2{margin:0 0 4px}',
+    '#compare[data-city-mode] .compare-portrait p{margin:0;font-size:.8rem}',
+    '[data-fx="city-dossier-label"]{color:#f2d8b1;letter-spacing:.16em;font-size:.68rem;font-weight:750;text-transform:uppercase;margin:0 0 9px}',
+    '[data-fx="city-dossier-role"]{color:#f2e6d4;font-size:.92rem;line-height:1.45;max-width:38ch;margin:8px 0 0;text-shadow:0 1px 8px #000c}',
+    '#profile[data-city-mode="immersive"] .profile-head:has(>[data-fx="city-scene"].ready){min-height:clamp(260px,30vw,360px);border:1px solid var(--city-ink);box-shadow:inset 0 0 0 5px #151a2090,0 10px 32px #0005}',
+    '#profile[data-city-mode="immersive"] .profile-head:has(>[data-fx="city-scene"].ready) .hero-art.large{width:min(68%,700px)}',
+    '#profile[data-city-mode="immersive"] .profile-head:has(>[data-fx="city-scene"].ready)::before{background:linear-gradient(90deg,#10151bf5,#10151bd9 30%,#10151b66 56%,#10151b08 100%),linear-gradient(0deg,#10151bc0,transparent 52%)}',
+    '#profile[data-city-mode="functional"] .profile-head:has(>[data-fx="city-scene"].ready){min-height:112px;padding:13px 20px;border-color:var(--city-line);box-shadow:none}',
+    '#profile[data-city-mode="functional"] .profile-head:has(>[data-fx="city-scene"].ready) h1{font-size:clamp(1.8rem,3.6vw,2.65rem)}',
+    '#profile[data-city-mode="functional"] .profile-head:has(>[data-fx="city-scene"].ready) .hero-art.large{width:44%;opacity:.76}',
+    '#profile[data-city-mode="functional"] .profile-head>[data-fx="city-scene"].ready{opacity:.42}',
+    '#profile[data-city-mode="functional"] [data-fx="city-dossier-role"]{display:none}',
+    '#profile[data-city-mode="functional"] .tabbar{margin:10px 0}',
+    '#draft[data-city-mode="functional"] .section-art:has(>[data-fx="city-scene"].ready){height:72px;margin-bottom:12px}',
+    '#draft[data-city-mode="functional"] .section-art>[data-fx="city-scene"].ready{opacity:.58}',
+    '#draft[data-city-mode="functional"] .section-art .mast-card{max-height:60px}',
+    '.page[data-city-mode="functional"] :is(.panel,.rank,.mb-next){background:var(--surface)}',
+    '@media(max-width:600px){#profile[data-city-mode="immersive"] .profile-head:has(>[data-fx="city-scene"].ready){min-height:210px}#profile[data-city-mode="immersive"] .profile-head:has(>[data-fx="city-scene"].ready) .hero-art.large{width:76%}#profile[data-city-mode="functional"] .profile-head:has(>[data-fx="city-scene"].ready){min-height:100px;padding:12px}#compare[data-city-mode] .compare-portrait{min-height:92px;padding:7px;flex-wrap:wrap}#compare[data-city-mode] .compare-portrait .hero-art{height:76px;width:60px}}',
+    'html.art-disabled :is([data-fx="city-dossier-label"],[data-fx="city-dossier-role"]){display:none!important}',
     '@media(prefers-reduced-motion:reduce){[data-fx^="city-"]{animation:none!important;transition:none!important}}',
     '@media print{[data-fx^="city-"]{display:none!important}}'
   ].join('\n');
@@ -88,19 +150,36 @@
     const page=document.querySelector('.page:not([hidden])');if(!page)return;
     const id=page.id;
     const hero=id==='profile'?page.querySelector('.profile-head [data-star]')?.dataset.star:null;
-    const key=pick(id,hero);
+    const tab=id==='profile'?(page.querySelector('[data-tab][aria-pressed="true"]')?.dataset.tab||'overview'):null;
+    const spec=design(id,hero,tab);
+    const key=spec.feature;
+    page.dataset.cityMode=spec.mode;page.style.setProperty('--city-ink',spec.ink);
     // A fixed viewport wallpaper must not sit inside the animated page. The route
     // entrance transform otherwise becomes its containing block and stacking context.
     let wall=document.body.querySelector(':scope > [data-fx="city-wall"]');
-    if(wall?.dataset.cityKey!==key){
-      const next=make('div','wall');next.dataset.cityKey=key;next.setAttribute('aria-hidden','true');next.append(image('wall-image',key));
+    if(wall?.dataset.cityKey!==spec.wallpaper){
+      const next=make('div','wall');next.dataset.cityKey=spec.wallpaper;next.setAttribute('aria-hidden','true');next.append(image('wall-image',spec.wallpaper));
       if(wall)wall.replaceWith(next);else document.body.append(next);
+      wall=next;
     }
+    wall.dataset.cityMode=spec.mode;
     let host=page.querySelector(id==='profile'?'.profile-head':id==='home'?'.hero-banner':'.section-art');
     if(id==='weapons'){
       host=page.querySelector('.page-title');host?.classList.add('city-weapon-header');
     }
     if(host)replaceScene(host,key);
+    if(id==='profile'&&host){
+      const heading=host.querySelector('h1'),info=heading?.parentElement;
+      if(info){
+        let label=info.querySelector('[data-fx="city-dossier-label"]');
+        if(!label){label=make('div','dossier-label');info.prepend(label)}
+        if(label.textContent!==spec.label)label.textContent=spec.label;
+        const heroData=typeof H!=='undefined'?H.get(hero):null;
+        if(heroData?.role&&spec.mode==='immersive'&&!info.querySelector('[data-fx="city-dossier-role"]')){
+          const description=make('p','dossier-role');description.textContent=heroData.role;info.append(description);
+        }
+      }
+    }
     let credit=page.querySelector(':scope > [data-fx="city-credit"]');
     if(!credit){
       credit=make('p','credit');const link=document.createElement('a');
