@@ -510,3 +510,63 @@ html.art-disabled .ux-dialog-body::before{display:none}
     #companion-item-tooltip[data-color="Purple"]{--tip-ink:var(--purple)}
     button[data-item]{cursor:help}
     @media print{#companion-item-tooltip{display:none!important}}
+
+/* Feedback polish: see art-resource-inventory.md for the supplied design credits. */
+:root{--pol-brass:var(--zip-brass,#bca477);--pol-brass-lo:var(--zip-brass-lo,#7e6b47);--pol-frame:var(--game-frame,var(--line))}
+.pol-deco,.dl-tip-deco{display:flex;align-items:center;gap:8px;color:var(--pol-brass);font:750 .7rem/1 var(--game-head,system-ui);letter-spacing:.16em;text-transform:uppercase}
+.pol-deco::before,.pol-deco::after,.dl-tip-deco::before,.dl-tip-deco::after{content:"";flex:1;min-width:10px;height:5px;border-top:1px solid var(--pol-brass-lo);border-bottom:1px solid var(--pol-brass-lo)}
+.empty{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:28px 20px 24px;border:1px dashed var(--line);border-radius:6px;color:var(--muted);font-size:.95rem}
+.empty::before{content:"";width:86px;height:75px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 104'%3E%3Cpath d='M60 4L116 100H4z' fill='none' stroke='%23bca477' stroke-width='3'/%3E%3Cpath d='M28 66c10-14 20-20 32-20s22 6 32 20c-10 14-20 20-32 20S38 80 28 66z' fill='%23e9dfcb'/%3E%3Ccircle cx='60' cy='66' r='11' fill='%23191918'/%3E%3Ccircle cx='56' cy='62' r='3' fill='%23e9dfcb'/%3E%3Cpath d='M60 16v10M40 50l-6-6M80 50l6-6' stroke='%23bca477' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.92}
+.empty .pol-empty-act{min-height:40px;padding:0 14px;font:750 .9rem/1 var(--game-head,system-ui);letter-spacing:.05em;text-transform:uppercase;border-color:var(--pol-frame)}
+.pol-confirm{width:min(420px,calc(100vw - 24px));padding:0;border:1px solid var(--pol-frame);border-radius:4px;background:var(--surface);color:var(--fg);box-shadow:0 20px 50px #000a}
+.pol-confirm::backdrop{background:#0009}
+.pol-confirm .pol-c-body{padding:18px 20px 16px;display:grid;gap:10px}
+.pol-confirm h2{margin:0;font:750 1.35rem/1.1 var(--game-head,system-ui);text-transform:uppercase;letter-spacing:.03em;color:var(--fg)}
+.pol-confirm p{margin:0;color:var(--muted)}
+.pol-confirm .pol-c-acts{display:flex;justify-content:flex-end;gap:10px;padding:12px 16px 16px}
+.pol-confirm button{min-height:42px;padding:0 16px;border-radius:3px;font:750 .95rem/1 var(--game-head,system-ui);letter-spacing:.05em;text-transform:uppercase}
+.pol-confirm .pol-c-ok{background:var(--game-active,var(--fg));color:var(--game-active-text,var(--bg));border-color:var(--game-active,var(--fg))}
+:is([data-match-reset],.pol-confirm.danger .pol-c-ok):not(:disabled){border:5px solid transparent!important;border-radius:3px!important;color:#f1e4c8!important;background:linear-gradient(#2a1311,#2a1311) padding-box,repeating-linear-gradient(-45deg,#c9a23c 0 7px,#191918 0 14px) border-box!important;box-shadow:inset 0 0 0 1px #b8392f!important;transform:none!important}
+:is([data-match-reset],.pol-confirm.danger .pol-c-ok):not(:disabled):hover{background:linear-gradient(#b8392f,#b8392f) padding-box,repeating-linear-gradient(-45deg,#c9a23c 0 7px,#191918 0 14px) border-box!important}
+.pol-mile{position:fixed;left:50%;top:calc(var(--top,66px) + 14px);z-index:1002;display:flex;align-items:stretch;width:min(460px,calc(100vw - 20px));transform:translateX(-50%);border:1px solid var(--pol-brass-lo);background:var(--surface);color:var(--fg);box-shadow:0 14px 34px #000d,inset 0 0 0 3px var(--surface),inset 0 0 0 4px color-mix(in srgb,var(--pol-brass) 30%,transparent)}
+.pol-mile .pol-m-count{flex:none;width:78px;display:grid;place-items:center;align-content:center;gap:4px;background:var(--pol-brass);color:#1b1a17}
+.pol-mile .pol-m-count b{font:800 1.9rem/1 var(--game-head,system-ui)}
+.pol-mile .pol-m-count b.long{font-size:1.35rem}
+.pol-mile .pol-m-count small{font:750 .62rem/1 var(--game-head,system-ui);letter-spacing:.16em;text-transform:uppercase}
+.pol-mile .pol-m-body{flex:1;min-width:0;padding:12px 16px;display:flex;flex-direction:column;gap:7px}
+.pol-mile .pol-m-title{font:800 1.6rem/1 var(--game-head,system-ui);text-transform:uppercase;letter-spacing:.02em}
+.pol-mile p{margin:0;font-size:.85rem;color:var(--muted)}
+.pol-mile .pol-m-acts{display:flex;flex-direction:column;border-left:1px solid color-mix(in srgb,var(--pol-brass) 30%,transparent)}
+.pol-mile .pol-m-acts button{flex:1;min-width:88px;padding:0 12px;border:0;border-radius:0;background:none;color:var(--fg);font:750 .85rem/1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:700px){.pol-mile{top:14px}.pol-mile .pol-m-count{width:60px}.pol-mile .pol-m-title{font-size:1.15rem}.pol-mile p{font-size:.8rem}.pol-mile .pol-m-acts button{min-width:64px}.pol-mile .pol-m-count small{letter-spacing:.04em;font-size:.56rem}}
+.mb-item .mb-name{position:relative}
+.mb-item.mb-just.is-owned .mb-name{text-decoration:none}
+.mb-item.mb-just.is-owned .mb-name::after{content:"";position:absolute;left:0;top:.62em;height:2px;width:100%;background:var(--muted);transform-origin:left}
+.zip-read-check:not(:empty){font-size:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cpath d='M6 20l8 9L34 4' fill='none' stroke='%23c77f71' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;min-width:18px;min-height:18px}
+.dl-help-tooltip{border:1px solid var(--pol-frame)!important;border-radius:3px!important;background:var(--surface)!important;padding:11px 13px 12px!important;box-shadow:0 12px 28px #000c!important}
+.dl-help-tooltip .dl-tip-title{display:block;font:750 1.05rem/1.1 var(--game-head,system-ui);text-transform:uppercase;letter-spacing:.04em;color:var(--fg)}
+.dl-help-tooltip .dl-tip-deco{margin:7px 0 8px;font-size:.66rem}
+.dl-help-tooltip .dl-tip-body{display:block;color:var(--muted);line-height:1.45}
+#companion-item-tooltip{border-radius:3px;background:var(--surface);box-shadow:0 12px 28px #000c}
+#companion-item-tooltip .tip-head{padding-bottom:9px;border-bottom:4px double var(--pol-brass-lo)}
+[data-learning-key],.dl-help-btn{text-decoration-color:var(--pol-brass)}
+.pol-ranks{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:4px 0 14px;flex-wrap:wrap}
+.pol-rank{display:flex;flex-direction:column;align-items:center;gap:3px;flex:0 1 110px;min-width:78px;padding:11px 7px 24px;background:#e9dfcb;color:#1b1a17;clip-path:polygon(0 0,100% 0,100% 84%,50% 100%,0 84%);transform:rotate(-3deg)}
+.pol-rank small{font:750 .62rem/1 var(--game-head,system-ui);letter-spacing:.22em}
+.pol-rank b{font:800 2.6rem/.95 var(--game-head,system-ui)}
+.pol-rank span{font:750 .82rem/1.1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase;text-align:center;overflow-wrap:anywhere}
+.pol-rank em{font:600 .7rem/1.1 system-ui,sans-serif;font-style:normal;text-align:center}
+.pol-rank.r2{background:#c9cec9;transform:rotate(2deg) scale(.9)}.pol-rank.r3{background:#c99b6b;transform:rotate(-1deg) scale(.82)}
+#artProgress{appearance:none;-webkit-appearance:none;width:min(320px,100%);height:12px;border:1px solid var(--line);background:var(--surface2);border-radius:2px}
+#artProgress::-webkit-progress-bar{background:var(--surface2)}
+#artProgress::-webkit-progress-value{background:repeating-linear-gradient(-45deg,var(--pol-brass) 0 7px,var(--pol-brass-lo) 7px 14px)}
+#artProgress::-moz-progress-bar{background:repeating-linear-gradient(-45deg,var(--pol-brass) 0 7px,var(--pol-brass-lo) 7px 14px)}
+.tile:has(.ux-hero-open:focus-visible){outline:2px solid var(--pol-brass);outline-offset:3px}
+.tile:has(.ux-hero-open:focus-visible)::before{content:"";position:absolute;inset:4px;pointer-events:none;background:linear-gradient(var(--pol-brass),var(--pol-brass)) top left/14px 2px,linear-gradient(var(--pol-brass),var(--pol-brass)) top left/2px 14px,linear-gradient(var(--pol-brass),var(--pol-brass)) bottom right/14px 2px,linear-gradient(var(--pol-brass),var(--pol-brass)) bottom right/2px 14px;background-repeat:no-repeat;z-index:5}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.companion-reduce-motion) .pol-mile.pol-in{animation:pol-mile-in .3s ease-out both}
+  html:not(.companion-reduce-motion) .mb-item.mb-just.is-owned .mb-name::after{animation:pol-strike .28s ease-out both}
+  @keyframes pol-mile-in{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translateX(-50%)}}
+  @keyframes pol-strike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+@media print{.fx-toasts,.pol-mile,.pol-confirm{display:none!important}}
