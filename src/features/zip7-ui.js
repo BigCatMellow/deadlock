@@ -88,16 +88,45 @@
   const profile=$id('profileContent');
   function profilePanels(){
     const p=profile.querySelector('.proto-overview');if(!p||p.querySelector('.zip-gun'))return;
-    const feel=p.querySelector('.feel-card'),barNode=p.querySelector('.bar'),hero=currentHero;if(!feel||!barNode||!hero)return;
-    const gunPanel=make('div','zip-gun'),buildPanel=make('div','zip-build');
-    gunPanel.append(make('h2','','The gun'));const gunHeading=feel.previousElementSibling;if(gunHeading?.tagName==='H3')gunHeading.hidden=true;
-    feel.before(gunPanel);gunPanel.append(feel);
-    const barHeading=barNode.previousElementSibling;if(barHeading?.tagName==='H3')barHeading.hidden=true;
-    const labels=barNode.nextElementSibling;barNode.before(buildPanel);buildPanel.append(make('h2','','Build mix'),barNode);
+    const feel=p.querySelector('.feel-card'),barNode=p.querySelector('.bar'),hero=currentHero;
+    const header=profile.querySelector('.proto-profile'),abilityGroup=header?.querySelector('.proto-abilities');
+    const playTitle=p.querySelector(':scope > h2'),role=playTitle?.nextElementSibling,tags=role?.nextElementSibling;
+    const loopTitle=tags?.nextElementSibling,loop=loopTitle?.nextElementSibling;
+    const weapon=feel?.nextElementSibling,weaponNote=weapon?.nextElementSibling,labels=barNode?.nextElementSibling;
+    const see=p.querySelector('button[data-tab=builds]');
+    if(!feel||!barNode||!hero||!header||!abilityGroup||!playTitle||!role||!tags?.classList.contains('tags')||loopTitle?.tagName!=='H3'||loop?.tagName!=='P'||weapon?.tagName!=='P'||weaponNote?.tagName!=='P'||!see)return;
+
+    // Reuse existing nodes, including interactive gun chips, build actions and learning help.
+    const intro=make('div','zip-dossier-intro'),play=make('section','zip-dossier-play'),combat=make('section','zip-dossier-loop');
+    play.append(playTitle,tags);combat.append(loopTitle,loop);intro.append(play,combat);
+    // The role is already displayed in the dossier header; keep a fallback if not.
+    if(!header.querySelector('.proto-role'))playTitle.after(role);
+
+    const pair=make('div','zip-dossier-pair'),gunPanel=make('section','zip-gun'),buildPanel=make('section','zip-build');
+    gunPanel.append(make('h2','','The gun'),feel,weapon,weaponNote);
+    weapon.classList.add('zip-weapon-snapshot');weaponNote.classList.add('zip-weapon-note');
+    buildPanel.append(make('h2','','Build mix'),barNode);
     if(labels?.classList.contains('bar-label'))buildPanel.append(labels);
-    const numbers=make('div','zip-numbers');hero.ratio.forEach((v,i)=>{const n=make('span','color-'+colors[i].toLowerCase(),cats[i]);n.prepend(make('strong','',v+'%'));numbers.append(n)});buildPanel.append(numbers);
-    const see=p.querySelector('button[data-tab=builds]');if(see)buildPanel.append(see);
-    p.append(make('h3','zip-deco','Common mistake'),make('p','',hero.tags.includes('Support')?'Do not spend every defensive ability before the enemy commits.':hero.tags.includes('Mobility')?'Do not exhaust movement tools just to enter a fight; keep an exit available.':hero.tags.includes('Tank / brawler')?'Do not mistake durability for invulnerability. Retreat before being surrounded.':'Avoid forcing fights while your key abilities are unavailable.'));
+    const numbers=make('div','zip-numbers');
+    hero.ratio.forEach((v,i)=>{const n=make('span','color-'+colors[i].toLowerCase(),cats[i]);n.prepend(make('strong','',v+'%'));numbers.append(n)});
+    buildPanel.append(numbers,see);pair.append(gunPanel,buildPanel);
+
+    const quick=make('section','zip-dossier-abilities');
+    quick.append(make('h2','','Ability quick reference'));
+    // Move the existing four ability controls rather than duplicate them.
+    const abilityButtons=[...abilityGroup.querySelectorAll('button')];
+    hero.abilities.forEach((a,i)=>{
+      const control=abilityButtons[i];if(!control)return;
+      const entry=make('div','zip-ability-entry'),copy=make('div','zip-ability-copy');
+      copy.append(make('h3','',a.name),make('p','',a.effect));entry.append(control,copy);abilityGroup.append(entry);
+    });
+    quick.append(abilityGroup);
+
+    const mistake=make('section','zip-dossier-mistake');
+    mistake.append(make('h3','zip-deco','Common mistake'),make('p','',hero.tags.includes('Support')?'Do not spend every defensive ability before the enemy commits.':hero.tags.includes('Mobility')?'Do not exhaust movement tools just to enter a fight; keep an exit available.':hero.tags.includes('Tank / brawler')?'Do not mistake durability for invulnerability. Retreat before being surrounded.':'Avoid forcing fights while your key abilities are unavailable.'));
+    header.classList.add('zip-dossier-header');
+    p.replaceChildren(intro,pair,quick,mistake);
+    artRefresh();
   }
   new MutationObserver(()=>queueMicrotask(profilePanels)).observe(profile,{childList:true});profilePanels();
   artRefresh();
