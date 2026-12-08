@@ -133,6 +133,11 @@
     '@media(max-width:600px){#profile[data-city-mode="immersive"] .profile-head:has(>[data-fx="city-scene"].ready){min-height:210px}#profile[data-city-mode="immersive"] .profile-head:has(>[data-fx="city-scene"].ready) .hero-art.large{width:76%}#profile[data-city-mode="functional"] .profile-head:has(>[data-fx="city-scene"].ready){min-height:100px;padding:12px}#compare[data-city-mode] .compare-portrait{min-height:92px;padding:7px;flex-wrap:wrap}#compare[data-city-mode] .compare-portrait .hero-art{height:76px;width:60px}}',
     'html.art-disabled :is([data-fx="city-dossier-label"],[data-fx="city-dossier-role"]){display:none!important}',
     'html.art-disabled [data-city-mode="functional"] .profile-head{min-height:0}',
+    /* Reserve a predictable top-right corner for the favorite control, independent of text width. */
+    '#profile .profile-head{position:relative}',
+    '#profile .profile-head>.star,#profile .profile-head[data-scene-kind]>.star{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;background:var(--surface2);border-radius:8px}',
+    '#profile .profile-head>.star:focus-visible{outline-offset:2px}',
+    '#profile .profile-head:not([data-scene-kind]){padding-inline-end:62px}',
     '@media(prefers-reduced-motion:reduce){[data-fx^="city-"]{animation:none!important;transition:none!important}}',
     '@media print{[data-fx^="city-"]{display:none!important}}'
   ].join('\n');
