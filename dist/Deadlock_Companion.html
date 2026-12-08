@@ -3810,6 +3810,7 @@ html:not(.art-disabled) .item-art:has(img[src]:not(.ready))::before{content:"";p
   try { const saved = localStorage.getItem('deadlock-learning-mode'); if (['beginner','standard','compact'].includes(saved)) mode=saved; } catch {}
   const style = make('style');
   style.textContent = '.dl-help{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;flex-wrap:wrap}.dl-help-btn{font:inherit;font-size:.75rem;padding:1px 5px;margin:0 2px;border:1px solid var(--line);border-radius:5px;background:var(--surface2);color:var(--fg);cursor:help;line-height:1.5}.dl-help-btn:hover,.dl-help-btn:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}.dl-help-group{display:flex;flex-wrap:wrap;gap:3px;margin:4px 0;color:var(--muted)}.dl-help-note{font-size:.83rem;color:var(--muted);margin:5px 0}.dl-help-dialog{max-width:min(680px,94vw);max-height:85vh;overflow:auto;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:20px}.dl-help-dialog::backdrop{background:#0008}.dl-help-dialog input{width:100%;margin:8px 0}.dl-help-dialog h3{margin:12px 0 2px}.dl-help-dialog p{margin:3px 0 10px}.dl-help-tooltip{position:fixed;z-index:10000;max-width:min(320px,90vw);background:var(--surface);color:var(--fg);border:1px solid var(--accent);padding:9px 12px;border-radius:8px;box-shadow:var(--shadow);font-size:.83rem;pointer-events:none}.dl-help-tooltip[hidden]{display:none!important}.dl-help-dialog .dl-help-list{display:grid;gap:8px}.dl-help-dialog .dl-help-entry{border-top:1px solid var(--line);padding:5px 0}.dl-help-dialog .dl-help-entry p{margin:3px 0}.dl-help-dialog .dl-help-example{color:var(--muted)}.dl-help-mode{margin:8px 0}.dl-help-score{font-weight:600;color:var(--accent)}@media print{[data-fx="learning"]{display:none!important}}';
+  style.textContent += '.dl-help-btn{min-height:0!important;min-width:0!important;border:0;background:none;padding:0 2px;margin:0;color:var(--accent);text-decoration:underline dotted;text-underline-offset:3px;font-size:inherit;line-height:inherit}.dl-help-btn:hover{background:none}.dl-help-group{display:inline;gap:0;margin:0 0 0 5px}.dl-help-group .dl-help-btn{font-size:.8em}[data-learning-key]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}[data-learning-key]:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}.bar[data-learning-key]{text-decoration:none}.bar[data-learning-key]:hover{outline:1px solid var(--accent)}.dl-help-note{margin:5px 0}';
   document.head.append(style);
   const tip=make('div','dl-help-tooltip'); tip.hidden=true; tip.setAttribute('aria-hidden','true'); document.body.append(tip);
   const dialog=make('dialog','dl-help-dialog'); dialog.setAttribute('aria-label','Deadlock learning help'); document.body.append(dialog);
@@ -3832,12 +3833,17 @@ html:not(.art-disabled) .item-art:has(img[src]:not(.ready))::before{content:"";p
     const header=make('div','dialog-head'), title=make('h2','',key||'Deadlock glossary'), close=make('button','','Close'); close.type='button'; close.addEventListener('click',()=>dialog.close()); header.append(title,close); dialog.append(header);
     if(key){
       dialog.append(make('p','',terms[key][0]),make('h3','','In practice'),make('p','',terms[key][1]));
+      if(key==='Build mix')for(const category of ['Weapon','Vitality','Spirit'])dialog.append(entry(category));
+      if(['Fires','Range','Aiming','Magazine','Rhythm'].includes(key)){
+        const fieldTerms={Fires:['Full auto','Single shots','Burst','Spread','Beam','Splash'],Range:['Close range','Mid range','Long range','Falloff'],Aiming:['Point and shoot','Lead your shots','Arcs down','Hold on target'],Magazine:[],Rhythm:['Fast, light hits','Slow, heavy hits','Steady','Constant']};
+        for(const name of fieldTerms[key])dialog.append(entry(name));
+      }
       const all=make('button','','Open full glossary'); all.type='button'; all.onclick=()=>openHelp(null,trigger); dialog.append(all);
     }else{
       dialog.append(make('p','','Search for a game term. The definitions explain general mechanics; check current game tooltips for exact values.'));
       const label=make('label','dl-help-mode','Explanation level: '), select=make('select'); select.setAttribute('aria-label','Explanation level');
       for(const [v,t] of [['beginner','Beginner — extra guidance'],['standard','Standard — help on demand'],['compact','Compact — glossary only']]){const o=make('option','',t);o.value=v;select.append(o)} select.value=mode;
-      select.onchange=()=>{mode=select.value;try{localStorage.setItem('deadlock-learning-mode',mode)}catch{}; document.querySelectorAll('[data-learning-inline]').forEach(x=>x.remove()); scan()}; label.append(select);dialog.append(label);
+      select.onchange=()=>{mode=select.value;try{localStorage.setItem('deadlock-learning-mode',mode)}catch{}; document.querySelectorAll('[data-learning-inline]').forEach(x=>x.remove()); clearLabels(); scan()}; label.append(select);dialog.append(label);
       const search=make('input');search.type='search';search.placeholder='Search terms or definitions';search.setAttribute('aria-label','Search glossary');const list=make('div','dl-help-list');dialog.append(search,list);
       const render=()=>{let q=search.value.trim().toLowerCase();let keys=Object.keys(terms).sort().filter(k=>[k,...terms[k],...[...names].filter(x=>x[1]===k).map(x=>x[0])].join(' ').toLowerCase().includes(q));list.replaceChildren(...(keys.length?keys.map(entry):[make('p','','No matching terms.')]))};search.oninput=render;render();
     }
@@ -3845,16 +3851,46 @@ html:not(.art-disabled) .item-art:has(img[src]:not(.ready))::before{content:"";p
   }
   dialog.addEventListener('close',()=>{if(currentTrigger?.isConnected)currentTrigger.focus();currentTrigger=null});
   function btn(key,label){
-    const b=make('button','dl-help-btn',label||key+' ?');b.type='button'; b.title=key+': '+terms[key][0];
+    const b=make('button','dl-help-btn',label||key);b.type='button';
     b.setAttribute('aria-label',key+': '+terms[key][0]+' Open explanation.');
     b.addEventListener('pointerenter',()=>showTip(b,key));b.addEventListener('pointerleave',hideTip);
     b.addEventListener('focus',()=>showTip(b,key));b.addEventListener('blur',hideTip);
     b.addEventListener('click',()=>openHelp(key,b));return b;
   }
-  function inline(el, keys, cls='dl-help-group'){
-    if(!keys.length||el.querySelector(':scope > [data-learning-inline]'))return;
-    const group=make('span',cls);group.dataset.learningInline='';keys.forEach(k=>group.append(btn(k)));el.append(group);
+  // The existing label is the help target. Never add a duplicate label or '?'.
+  // Preserve native filter actions; only enhance their hover descriptions.
+  function mark(el,key){
+    if(!terms[key])return;
+    if(!el.hasAttribute('data-learning-key')){
+      el.dataset.learningRole=el.getAttribute('role')||'';
+      el.dataset.learningTab=el.getAttribute('tabindex')||'';
+      el.dataset.learningAria=el.getAttribute('aria-label')||'';
+    }
+    el.dataset.learningKey=key;
+    el.setAttribute('role','button');el.tabIndex=0;
+    el.setAttribute('aria-label',(el.dataset.learningAria||el.textContent.trim())+'. '+terms[key][0]+' Open explanation.');
   }
+  function clearLabels(){
+    for(const el of document.querySelectorAll('[data-learning-key]')){
+      for(const [attr,value] of [['role',el.dataset.learningRole],['tabindex',el.dataset.learningTab],['aria-label',el.dataset.learningAria]]){if(value)el.setAttribute(attr,value);else el.removeAttribute(attr)}
+      for(const name of ['learningKey','learningRole','learningTab','learningAria'])delete el.dataset[name];
+    }
+    for(const el of document.querySelectorAll('[data-learning-original-title]')){
+      if(el.dataset.learningOriginalTitle)el.title=el.dataset.learningOriginalTitle;else el.removeAttribute('title');
+      delete el.dataset.learningOriginalTitle;
+    }
+  }
+  function describe(el,description){
+    if(!el.hasAttribute('data-learning-original-title'))el.dataset.learningOriginalTitle=el.getAttribute('title')||'';
+    el.title=description+(el.dataset.learningOriginalTitle?' · '+el.dataset.learningOriginalTitle:'');
+  }
+  function helpTarget(e){return e.target.closest?.('[data-learning-key]')}
+  document.addEventListener('pointerover',e=>{const el=helpTarget(e);if(el&&!el.contains(e.relatedTarget))showTip(el,el.dataset.learningKey)});
+  document.addEventListener('pointerout',e=>{const el=helpTarget(e);if(el&&!el.contains(e.relatedTarget))hideTip()});
+  document.addEventListener('focusin',e=>{const el=helpTarget(e);if(el)showTip(el,el.dataset.learningKey)});
+  document.addEventListener('focusout',e=>{if(helpTarget(e))hideTip()});
+  document.addEventListener('click',e=>{const el=helpTarget(e);if(el){e.preventDefault();openHelp(el.dataset.learningKey,el)}});
+  document.addEventListener('keydown',e=>{const el=helpTarget(e);if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openHelp(el.dataset.learningKey,el)}});
   function note(el,text){
     if(el.querySelector(':scope > [data-learning-note]'))return;
     const p=make('p','dl-help-note',text);p.dataset.learningNote='';p.dataset.learningInline='';el.append(p);
@@ -3882,27 +3918,29 @@ html:not(.art-disabled) .item-art:has(img[src]:not(.ready))::before{content:"";p
       }
       if(mode==='compact')continue;
       for(const row of scope.querySelectorAll('.bar-label')){
+        const bar=row.previousElementSibling;
+        if(bar?.classList.contains('bar'))mark(bar,'Build mix');
         for(const span of row.querySelectorAll(':scope > span:not([data-fx])')){
           const key=span.textContent.match(/^(Weapon|Vitality|Spirit)\s+\d+%/)?.[1];
-          if(key&&!span.querySelector('[data-learning-inline]')){const group=make('span','dl-help');group.dataset.learningInline='';group.append(btn(key,'?'));span.append(group)}
-        }
-        if(!row.querySelector(':scope > [data-learning-inline]')){
-          const group=make('span','dl-help');group.dataset.learningInline='';group.append(btn('Build mix','What do % mean?'));row.append(group);
+          if(key)mark(span,key);
         }
       }
-      const selector=scope.id==='learn'?'.chapter-body p,.chapter-body li,.chapter-body td':'.panel p,.panel li,.tile p,.tile .small,.gun-mini dt,.gun-table dt,.compare-grid th,.offer-preview span,#itemDialogBody p';
-      for(const el of scope.querySelectorAll(selector)){
-        if(el.closest('[data-fx]')||el.closest('button,a,select,summary')||el.querySelector('button,a,input,select,textarea,[data-learning-inline]'))continue;
-        if(el.closest('details:not([open])'))continue;
-        const keys=match(el.textContent).filter(k=>mode==='beginner'||!['Health','Healing','Build','Range','Weapon','Spirit','Vitality','Control','Support','Draft'].includes(k));
-        if(keys.length)inline(el,keys.slice(0,mode==='beginner'?5:2));
+      for(const label of scope.querySelectorAll('.gun-mini dt,.gun-table dt,.compare-grid th')){
+        const key=names.get(label.textContent.trim().toLowerCase());
+        if(key)mark(label,key);
       }
       for(const chip of scope.querySelectorAll('button[data-tag],button[data-gun]')){
-        if(chip.closest('[data-fx]')||chip.nextElementSibling?.dataset.learningChip!==undefined)continue;
-        const text=chip.dataset.tag||chip.dataset.gun?.split('|')[1]||chip.textContent;
-        const key=names.get(text.toLowerCase())||names.get(chip.textContent.trim().toLowerCase())||match(text)[0];
-        if(!key)continue;
-        const wrapper=make('span','dl-help');wrapper.dataset.learningInline='';wrapper.dataset.learningChip='';wrapper.append(btn(key,'?'));chip.after(wrapper);
+        const value=chip.dataset.tag||chip.dataset.gun?.split('|')[1]||chip.textContent;
+        const key=names.get(value.toLowerCase())||names.get(chip.textContent.trim().toLowerCase())||match(value)[0];
+        if(key)describe(chip,terms[key][0]);
+      }
+      // Do not add help buttons to every sentence, especially on dense hero cards.
+      // Full explanations remain in the glossary and existing interactive labels.
+      const selector=scope.id==='learn'?'.chapter-body p,.chapter-body li,.chapter-body td':'.panel p,.panel li,.offer-preview span,#itemDialogBody p';
+      for(const el of scope.querySelectorAll(selector)){
+        if(el.closest('[data-fx],.tile,details:not([open]),button,a,select,summary')||el.querySelector('button,a,input,select,textarea'))continue;
+        const keys=match(el.textContent).filter(k=>!['Health','Healing','Build','Range','Weapon','Spirit','Vitality','Control','Support','Draft'].includes(k));
+        if(keys.length)describe(el,keys.slice(0,mode==='beginner'?5:2).map(k=>k+': '+terms[k][0]).join(' · '));
       }
       if(scope.id==='draft'){
         const root=scope.querySelector('#draftResults');
@@ -3928,6 +3966,7 @@ html:not(.art-disabled) .item-art:has(img[src]:not(.ready))::before{content:"";p
   document.addEventListener('toggle',schedule,true);
   document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
   window.addEventListener('scroll',hideTip,true);window.addEventListener('resize',hideTip);window.addEventListener('hashchange',()=>{hideTip();schedule()});
+  if(mode==='compact')clearLabels();
   scan();
 })();
 
