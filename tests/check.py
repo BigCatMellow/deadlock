@@ -84,6 +84,8 @@ if match_build.is_file():
     js = match_build.read_text(encoding="utf-8")
     check(not re.search(r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(", js), "match tracker makes no network calls")
     check("dataset.fx='match-build'" in js, "match tracker nodes marked for offline export")
+    check('label input[type="checkbox"]' in js and "min-height:18px;max-width:18px;margin:0;padding:0" in js, "hide owned checkbox overrides global input sizing")
+    check("inset:21px;background:var(--surface2)" in js and "inset:7px;border-radius:50%" in js, "build chart outer ring is three times the inner ring")
     check(js.replace("</script", "<\\/script") in (ROOT / "dist" / "Deadlock_Companion.html").read_text(encoding="utf-8"), "standalone includes current match tracker")
     if node:
         r = subprocess.run([node, str(ROOT / "tests" / "match-build.test.js")], capture_output=True, text=True)
@@ -99,6 +101,7 @@ if city_art.is_file():
     check("else document.body.append(next)" in js and "else page.prepend(next)" not in js, "fixed wallpaper is outside the animated route")
     check("next.append(image('wall-image',spec.wallpaper))" in js and "const key=spec.feature" in js, "wallpaper and feature art use separate scene assignments")
     check("data-city-mode" in js and "functional" in js and "immersive" in js, "visual intensity is route dependent")
+    check("position:absolute;top:10px;right:10px;z-index:3" in js, "favorite star anchored to profile corner")
     check("prefers-reduced-motion" in js and "pointer-events:none" in js, "city art is noninteractive and motion safe")
     check(js.replace("</script", "<\\/script") in (ROOT / "dist" / "Deadlock_Companion.html").read_text(encoding="utf-8"), "standalone includes current city art")
     if node:
