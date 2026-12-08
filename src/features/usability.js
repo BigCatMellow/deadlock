@@ -125,6 +125,7 @@
       row('Theme',seg([['dark','Dark'],['light','Light']],state.theme,v=>{state.theme=v;applyTheme();persist()}));
       row('Explanations',seg(MODES.map(v=>[v,v[0].toUpperCase()+v.slice(1)]),window.companionLearning.get(),v=>window.companionLearning.set(v)));
       const artworkSwitch=button('',()=>{artSet(!artOn);artworkSwitch.setAttribute('aria-checked',String(artOn))},'ux-switch');artworkSwitch.setAttribute('role','switch');artworkSwitch.setAttribute('aria-label','Game artwork');artworkSwitch.setAttribute('aria-checked',String(artOn));row('Artwork',artworkSwitch);
+      const motionSwitch=button('',()=>{state.reduceMotion=!state.reduceMotion;applyTheme();persist();motionSwitch.setAttribute('aria-checked',String(!!state.reduceMotion));window.dispatchEvent(new Event('companion-motion-change'))},'ux-switch');motionSwitch.setAttribute('role','switch');motionSwitch.setAttribute('aria-label','Reduce motion');motionSwitch.setAttribute('aria-checked',String(!!state.reduceMotion));row('Reduce motion',motionSwitch);
       body.append(el('h3','','Artwork and offline use'));
       const art=el('div','ux-setting-actions');art.append(button('Reload artwork',()=>byId('artRetry').click()),button('Save offline copy',()=>byId('artPack').click()));body.append(art);
       const artStatus=el('p','muted small',byId('artStatus').textContent);body.append(artStatus);
@@ -145,13 +146,13 @@
   function picker(kind,selected,callback,opener,title){
     modal('picker',title||('Choose '+kind),(body,footer,d)=>{
       const search=el('input');search.type='search';search.placeholder=kind==='hero'?'Search heroes':'Search items or effects';search.setAttribute('aria-label',search.placeholder);
-      const grid=el('div','ux-picker-grid');body.append(search,grid);
+      const grid=el('div','ux-picker-grid');let category='',tier='';body.append(search);if(kind==='item'){grid.classList.add('zip-item-picker');const group=(name,entries,change)=>{const row=el('div','ux-segments');row.setAttribute('role','group');row.setAttribute('aria-label',name);for(const [value,label] of entries){const b=button(label,()=>{change(value);for(const x of row.children)x.setAttribute('aria-pressed',String(x===b));draw()});b.setAttribute('aria-pressed',String(value===''));row.append(b)}body.append(row)};group('Item color',[['','All'],['Orange','Weapon'],['Green','Vitality'],['Purple','Spirit']],v=>category=v);group('Item tier',[['','All'],['1','T1'],['2','T2'],['3','T3'],['4','T4'],['5','Brawl']],v=>tier=v)}body.append(grid);
       function draw(){
         const q=search.value.trim(),list=(kind==='hero'?heroes:items).filter(x=>matches(q,kind==='hero'?heroText(x):itemText(x)));
         grid.replaceChildren();
-        for(const x of list){const value=kind==='hero'?x.id:x.name,b=button('',()=>{d.close();callback(value)},'ux-pick');b.setAttribute('aria-pressed',String(value===selected));
-          b.innerHTML=(kind==='hero'?heroArt(x):itemArt(x))+'<span><strong>'+esc(x.name)+'</strong><small>'+esc(kind==='hero'?x.weaponClass:cats[colors.indexOf(x.color)]+' · '+(x.tier===5?'Brawl':'Tier '+x.tier))+'</small></span>';grid.append(b)}
-        if(!list.length)grid.append(el('p','muted','No matches.'));artRefresh()
+        for(const x of list.filter(x=>kind!=='item'||((!category||x.color===category)&&(!tier||x.tier===Number(tier))))){const value=kind==='hero'?x.id:x.name,b=button('',()=>{d.close();callback(value)},'ux-pick');b.setAttribute('aria-pressed',String(value===selected));
+          b.dataset.kind=kind;if(kind==='item')b.dataset.color=x.color;b.innerHTML=(kind==='hero'?heroArt(x):itemArt(x))+'<span><strong>'+esc(x.name)+'</strong><small>'+esc(kind==='hero'?x.weaponClass:cats[colors.indexOf(x.color)]+' · '+(x.tier===5?'Brawl':'Tier '+x.tier))+'</small></span>';grid.append(b)}
+        if(!grid.children.length)grid.append(el('p','muted','No matches.'));artRefresh()
       }
       search.oninput=draw;draw();
       if(kind==='item')footer.append(button('Clear selection',()=>{d.close();callback('')}));
@@ -192,7 +193,7 @@
     const handling=[gun?.fires||h.weaponClass,gun?.range?gun.range+' range':''].filter(Boolean);
     const playstyle=h.tags.slice(0,2);
     const fire=handling[0]||'',range=handling[1]||'';
-    const roster=location.hash.split('/')[0]==='#heroes'||location.hash.split('/')[0]==='#weapons';
+    const roster=true;
     const strip=(kind,values)=>'<span class="ux-card-strip '+kind+'">'+values.map(v=>'<span class="ux-card-tag">'+esc(v)+'</span>').join('')+'</span>';
     const metadata=roster?'<span class="ux-stamps"><span class="ux-stamp '+(rosterInk[fire.toLowerCase()]||'')+'">'+esc(fire)+'</span>'+(range?'<span class="ux-stamp range">'+esc(range)+'</span>':'')+'</span><span class="ux-decoline">'+playstyle.map(v=>'<span>'+esc(v)+'</span>').join('<i aria-hidden="true">◆</i>')+'</span>':'<span class="ux-card-strips">'+strip('weapon-strip',handling)+strip('style-strip',playstyle)+'</span>';
     // Use the original image key and fallback; existing art loader handles all candidates.
@@ -207,11 +208,14 @@
       const actions=el('div','ux-quick-actions');actions.innerHTML='<button data-draft="'+esc(h.id)+'">Draft</button><button data-compare="'+esc(h.id)+'">Compare</button><button data-track="'+esc(h.id)+'">Log playtest</button>';body.append(actions);
     },opener)
   }
-  const FILTER_IDS=['weaponFilter','tagFilter','colorFilter','viewFilter',...GUN_IDS];
+  const FILTER_IDS=['gun_fires','gun_range','tagFilter','viewFilter'];
+  const fireFilter=byId('gun_fires');if(fireFilter){for(const o of [...fireFilter.options])if(['beam','splash'].includes(o.value.toLowerCase()))o.remove();fireFilter.add(new Option('Other','Other'))}
+  const styleFilter=byId('tagFilter');if(styleFilter){const allowed=['Gunplay','Mobility','Control','Support','Assassin','Tank / brawler'];for(const o of [...styleFilter.options])if(o.value&&!allowed.includes(o.value))o.remove()}
+  for(const o of [...byId('viewFilter').options])if(o.value==='shortlist')o.remove();
   function filtered(h,overrideId,overrideValue){
     const v=id=>id===overrideId?overrideValue:byId(id).value;
     const q=byId('heroSearch').value,g=WF.profile(h),c=v('colorFilter'),view=v('viewFilter');
-    return matches(q,heroText(h))&&(!v('weaponFilter')||h.weaponClass===v('weaponFilter'))&&(!v('tagFilter')||h.tags.includes(v('tagFilter')))&&(!c||h.ratio[cats.indexOf(c)]===Math.max(...h.ratio))&&(!view||view==='favorites'&&state.favorites.includes(h.id)||view==='shortlist'&&h.shortlist)&&WF.fields.every(f=>!v('gun_'+f.key)||g?.[f.key]===v('gun_'+f.key));
+    return matches(q,heroText(h))&&(!v('weaponFilter')||h.weaponClass===v('weaponFilter'))&&(!v('tagFilter')||h.tags.includes(v('tagFilter')))&&(!c||h.ratio[cats.indexOf(c)]===Math.max(...h.ratio))&&(!view||view==='favorites'&&state.favorites.includes(h.id)||view==='shortlist'&&h.shortlist)&&WF.fields.every(f=>!v('gun_'+f.key)||(f.key==='fires'&&v('gun_fires')==='Other'?['beam','splash'].includes(String(g?.fires).toLowerCase()):g?.[f.key]===v('gun_'+f.key)));
   }
   function filterGroups(parent,ids,redraw){
     parent.replaceChildren();
@@ -230,11 +234,11 @@
   }
   const heroFilters=byId('heroFilters'),modebar=el('div','ux-modebar'),weaponPanel=el('div','ux-weapon-panel'),active=el('div','ux-active');
   const allMode=button('All heroes',()=>{clearFilters();go('heroes');ux.syncRosterMode()}),weaponMode=button('Weapon Feel',()=>{go('weapons');ux.syncRosterMode()}),favMode=button('Favorites',()=>{byId('viewFilter').value='favorites';go('heroes');renderHeroes();ux.syncRosterMode()});
-  modebar.append(allMode,weaponMode,favMode);heroFilters.before(modebar);heroFilters.after(weaponPanel,active);
+  modebar.append(allMode,favMode);heroFilters.before(modebar);heroFilters.after(weaponPanel,active);
   ux.syncRosterMode=()=>{
     const weapon=location.hash.split('/')[0]==='#weapons',fav=byId('viewFilter').value==='favorites';
     allMode.setAttribute('aria-pressed',String(!weapon&&!fav));weaponMode.setAttribute('aria-pressed',String(weapon));favMode.setAttribute('aria-pressed',String(!weapon&&fav));
-    weaponPanel.hidden=!weapon;if(weapon)filterGroups(weaponPanel,GUN_IDS,()=>ux.syncRosterMode());
+    weaponPanel.hidden=false;filterGroups(weaponPanel,FILTER_IDS,()=>ux.syncRosterMode());
     active.replaceChildren();
     const ids=FILTER_IDS.filter(id=>byId(id).value);
     for(const id of ids){const s=byId(id);active.append(button(s.selectedOptions[0]?.textContent+' ×',()=>{setSelect(s,'');ux.syncRosterMode()}))}
@@ -279,10 +283,11 @@
   ux.compare=()=>{
     const a=H.get(byId('compareA').value),b=H.get(byId('compareB').value);if(!a||!b)return;
     const row=(name,left,right)=>'<tr><td>'+left+'</td><th scope="row">'+name+'</th><td>'+right+'</td></tr>';
-    const title=h=>heroArt(h)+'<h3>'+esc(h.name)+'</h3>';
+    const title=h=>heroArt(h,true)+'<h3>'+esc(h.name)+'</h3>';
+    const stamp=(h,k)=>{const v=WF.profile(h)?.[k];return v?'<span class="zip-compare-stamp '+(k==='fires'?(rosterInk[v.toLowerCase()]||''):'range')+'">'+esc(v)+(k==='range'?' range':'')+'</span>':'—'};
     const val=(h,k)=>esc(h[k]??'—');
-    const body=row('Hero',title(a),title(b))+[['Weapon','weapon'],['Class','weaponClass'],['Magazine','mag'],['Burst','burst'],['RPM','rpm'],['Playstyle','role']].map(([label,k])=>row(label,val(a,k),val(b,k))).join('')+
-      row('Build mix',bar(a.ratio),bar(b.ratio))+row('Abilities',abilities(a),abilities(b))+row('Build starters',a.stages[0].items.map(itemButton).join(''),b.stages[0].items.map(itemButton).join(''))+row('Profile','<button data-go="hero/'+esc(a.id)+'">Full profile</button>','<button data-go="hero/'+esc(b.id)+'">Full profile</button>');
+    const body=row('Hero',title(a),title(b))+row('Fires',stamp(a,'fires'),stamp(b,'fires'))+row('Range',stamp(a,'range'),stamp(b,'range'))+[['Gun','weapon'],['Class','weaponClass'],['Magazine','mag'],['Burst','burst'],['RPM','rpm']].map(([label,k])=>row(label,val(a,k),val(b,k))).join('')+row('Rhythm',esc(WF.profile(a)?.rhythm||'—'),esc(WF.profile(b)?.rhythm||'—'))+row('Style',esc(a.tags.join(' ◆ ')),esc(b.tags.join(' ◆ ')))+
+      row('Build mix',bar(a.ratio),bar(b.ratio))+row('Abilities',abilities(a),abilities(b))+row('Build starters',a.stages[0].items.map(itemButton).join(''),b.stages[0].items.map(itemButton).join(''))+row('Profile','<button data-go="hero/'+esc(a.id)+'">Full profile</button><button data-draft="'+esc(a.id)+'">Draft as '+esc(a.name)+'</button>','<button data-go="hero/'+esc(b.id)+'">Full profile</button><button data-draft="'+esc(b.id)+'">Draft as '+esc(b.name)+'</button>');
     byId('compareResult').innerHTML='<div class="panel"><table class="ux-compare-table"><tbody>'+body+'</tbody></table><p class="notice">Historical weapon values are retained. A larger value is not automatically better; missing values are shown as —.</p></div>';artRefresh()
   };
   // Playtest input stays in its original form for compatibility and offline export.
@@ -377,7 +382,7 @@
   bindPicker(byId('ownedSelect'),'item',v=>{if(v)byId('addOwned').click()});
   byId('addOwned').classList.add('ux-hidden');
   for(const [id,labels] of [['draftStyle',{hybrid:'Suggested',weapon:'Weapon',spirit:'Spirit',vitality:'Vitality'}],['draftRound',null],['draftNeed',{'':'None'}]])segments(byId(id),labels);
-  if(mobile.matches&&!byId('itemColor').value)byId('itemColor').value='Orange';
+  
   const swap=button('Swap heroes',()=>{const a=byId('compareA'),b=byId('compareB'),v=a.value;a.value=b.value;b.value=v;compare();syncPickers()});byId('compareResult').before(swap);
   const draftReset=byId('resetOffers'),oldReset=draftReset.onclick;draftReset.onclick=e=>{oldReset(e);syncPickers()};
   const draftHero=byId('draftHero'),oldHero=draftHero.onchange;draftHero.onchange=e=>{oldHero(e);syncPickers()};
