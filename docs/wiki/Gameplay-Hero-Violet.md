@@ -1,0 +1,33 @@
+<!-- deadlock-companion: managed gameplay wiki page -->
+# Violet — Build and abilities
+
+[All hero builds](Gameplay-19-Individual-hero-builds.md) · [Guide contents](Gameplay-Guide.md) · [Items](Gameplay-20-Item-reference.md)
+
+Weapon: Precision projectile. Magazine: 15 rounds (historical).
+
+Build target: 15% orange, 30% green, 55% purple.
+
+| Ability | Function |
+|---|---|
+| 1 — Living Ink | Refresh Flow State by casting other abilities. See tooltip for active details. |
+| 2 — Flow State | Paint a trail that aids allies and damages enemies. |
+| 3 — Still Life | Sketch enemies to stun and earn permanent stats. |
+| 4 — Abstract Landscape | Create an obscuring zone that punishes exiting enemies. |
+
+**Combat:** Play deliberate precision shots alongside ability pressure.
+
+**Counterplay:** If rushdown denies your range, add stamina and defensive utility.
+
+| Item group | Items to consider |
+|---|---|
+| Early | Headshot Booster, Extra Spirit, Mystic Burst |
+| Core | Long Range, Improved Spirit, Compress Cooldown |
+| Late | Boundless Spirit, Mystic Reverb, Sharpshooter |
+
+[Hero reference](https://deadlock.wiki/Violet).
+
+---
+
+Reference revision: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
+
+[All hero builds](Gameplay-19-Individual-hero-builds.md) · [Guide contents](Gameplay-Guide.md) · [Items](Gameplay-20-Item-reference.md)

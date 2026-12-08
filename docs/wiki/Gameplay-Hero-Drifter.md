@@ -1,0 +1,33 @@
+<!-- deadlock-companion: managed gameplay wiki page -->
+# Drifter — Build and abilities
+
+[All hero builds](Gameplay-19-Individual-hero-builds.md) · [Guide contents](Gameplay-Guide.md) · [Items](Gameplay-20-Item-reference.md)
+
+Weapon: Spreadshot. Magazine: 12 rounds (historical).
+
+Build target: 55% orange, 30% green, 15% purple.
+
+| Ability | Function |
+|---|---|
+| 1 — Rend | Slash nearby enemies. |
+| 2 — Stalker's Mark | Mark a target and teleport behind them. |
+| 3 — Bloodscent | Track nearby heroes. |
+| 4 — Eternal Night | Darken opponents' vision and isolate them. |
+
+**Combat:** Use close-range spread fire and pick engagements you can finish.
+
+**Counterplay:** If enemies stay out of range, select stamina items and Slowing Bullets.
+
+| Item group | Items to consider |
+|---|---|
+| Early | Close Quarters, Rapid Rounds, Extra Health |
+| Core | Point Blank, Bullet Lifesteal, Swift Striker |
+| Late | Frenzy, Lucky Shot, Leech |
+
+[Hero reference](https://deadlock.wiki/Drifter).
+
+---
+
+Reference revision: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
+
+[All hero builds](Gameplay-19-Individual-hero-builds.md) · [Guide contents](Gameplay-Guide.md) · [Items](Gameplay-20-Item-reference.md)
