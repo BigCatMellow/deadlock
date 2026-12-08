@@ -4908,6 +4908,8 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     },opener)
   }
   const FILTER_IDS=['gun_fires','gun_range','tagFilter','viewFilter'];
+  // Profile links can activate additional legacy filters; expose those while active so they can be cleared.
+  const rosterFilterIds=()=>[...FILTER_IDS,...['weaponFilter','colorFilter',...GUN_IDS].filter(id=>!FILTER_IDS.includes(id)&&byId(id).value)];
   const fireFilter=byId('gun_fires');if(fireFilter){for(const o of [...fireFilter.options])if(['beam','splash'].includes(o.value.toLowerCase()))o.remove();fireFilter.add(new Option('Other','Other'))}
   const styleFilter=byId('tagFilter');if(styleFilter){const allowed=['Gunplay','Mobility','Control','Support','Assassin','Tank / brawler'];for(const o of [...styleFilter.options])if(o.value&&!allowed.includes(o.value))o.remove()}
   for(const o of [...byId('viewFilter').options])if(o.value==='shortlist')o.remove();
@@ -4927,20 +4929,13 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   function openFilters(opener){
     modal('filters','Filter heroes',(body,footer,d)=>{
       const done=button('',()=>d.close(),'primary');
-      const redraw=()=>{filterGroups(body,FILTER_IDS,redraw);done.textContent='Show '+heroes.filter(h=>filtered(h)).length+' heroes';ux.syncRosterMode()};
+      const redraw=()=>{filterGroups(body,rosterFilterIds(),redraw);done.textContent='Show '+heroes.filter(h=>filtered(h)).length+' heroes';ux.syncRosterMode()};
       footer.append(button('Reset',()=>{clearFilters();redraw()}),done);redraw()
     },opener)
   }
-  const heroFilters=byId('heroFilters'),modebar=el('div','ux-modebar'),weaponPanel=el('div','ux-weapon-panel'),active=el('div','ux-active');
-  const allMode=button('All heroes',()=>{clearFilters();go('heroes');ux.syncRosterMode()}),favMode=button('Favorites',()=>{byId('viewFilter').value='favorites';go('heroes');renderHeroes();ux.syncRosterMode()});
-  modebar.append(allMode,favMode);heroFilters.before(modebar);heroFilters.after(weaponPanel,active);
+  // The roster exposes its filters only through the existing native dialog.
   ux.syncRosterMode=()=>{
-    const fav=byId('viewFilter').value==='favorites';
-    allMode.setAttribute('aria-pressed',String(!fav));favMode.setAttribute('aria-pressed',String(fav));
-    weaponPanel.hidden=false;filterGroups(weaponPanel,FILTER_IDS,()=>ux.syncRosterMode());
-    active.replaceChildren();
-    const ids=FILTER_IDS.filter(id=>byId(id).value);
-    for(const id of ids){const s=byId(id);active.append(button(s.selectedOptions[0]?.textContent+' ×',()=>{setSelect(s,'');ux.syncRosterMode()}))}
+    const ids=rosterFilterIds().filter(id=>byId(id).value);
     byId('filterToggle').textContent='Filters'+(ids.length?' ('+ids.length+')':'');byId('filterToggle').setAttribute('aria-haspopup','dialog');byId('filterToggle').removeAttribute('aria-expanded');
     byId('heroActive').classList.add('ux-hidden');
   };
