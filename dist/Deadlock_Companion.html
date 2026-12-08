@@ -4195,15 +4195,19 @@ html:not(.art-disabled) .item-art:has(img[src]:not(.ready))::before{content:"";p
   for(const key of Object.keys(assets))artAdd('city:'+key,assetUrl(key));
   const style=make('style','styles');
   style.textContent=[
-    'body:has([data-fx="city-wall"]){isolation:isolate}',
+    'body:has(>[data-fx="city-wall"]){isolation:isolate}',
     '[data-fx^="city-"]:not([data-fx="city-credit"]){pointer-events:none}',
-    '[data-fx="city-wall"]{position:fixed;inset:0;z-index:-1;overflow:hidden;display:block}',
+    'body>[data-fx="city-wall"]{position:fixed;inset:0;z-index:-1;overflow:hidden;display:block;width:100%;height:100%;height:100dvh}',
     '[data-fx="city-wall"] img,[data-fx="city-scene"]{width:100%;height:100%;object-fit:cover;opacity:0}',
-    '[data-fx="city-wall"] img.ready{opacity:.28}',
-    '[data-fx="city-wall"]:has(img.ready)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,transparent 55%),linear-gradient(0deg,var(--bg) 0%,transparent 74%);opacity:.7}',
-    'body.light [data-fx="city-wall"] img.ready{opacity:.13}',
-    'body:has(#profile:not([hidden]) [data-fx="city-wall"] img.ready) [data-fx="scene-wallpaper"]{display:none}',
-    'body:has(#profile:not([hidden]) #profileStyle) [data-fx="city-wall"] img.ready,body:has(#draft:not([hidden])) [data-fx="city-wall"] img.ready{opacity:.13}',
+    '[data-fx="city-wall"] img.ready{opacity:1}',
+    '[data-fx="city-wall"]:has(img.ready)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10151bd9 0%,#10151b9c 22%,#10151b66 72%,#10151b70 100%),linear-gradient(0deg,#10151b9c,transparent 72%)}',
+    'body.light [data-fx="city-wall"]:has(img.ready)::after{background:linear-gradient(90deg,#eef1f5ed 0%,#eef1f5b8 24%,#eef1f58c 75%,#eef1f599 100%)}',
+    'body:has(>[data-fx="city-wall"] img.ready) [data-fx="scene-wallpaper"]{display:none}',
+    'body:has(>[data-fx="city-wall"] img.ready) .nav{background:color-mix(in srgb,var(--bg) 85%,transparent)}',
+    'body:has(>[data-fx="city-wall"] img.ready) .page :is(.panel,.tile){background-color:color-mix(in srgb,var(--surface) 94%,transparent)}',
+    'body:has(>[data-fx="city-wall"] img.ready) :is(#profile:has(#profileStyle),#draft) :is(.panel,.rank){background:var(--surface)}',
+    'body:not(.light):has(>[data-fx="city-wall"] img.ready) .page>h2,body:not(.light):has(>[data-fx="city-wall"] img.ready) .page-title h1{ text-shadow:0 2px 9px #000c}',
+    '@media(max-width:600px){[data-fx="city-wall"]:has(img.ready)::after{background:#10151b91}body.light [data-fx="city-wall"]:has(img.ready)::after{background:#eef1f5b8}}',
     '.hero-banner>[data-fx="city-scene"],.section-art>[data-fx="city-scene"],.profile-head>[data-fx="city-scene"],.city-weapon-header>[data-fx="city-scene"]{position:absolute;inset:0;z-index:-3;border-radius:inherit}',
     '.hero-banner>[data-fx="city-scene"],.section-art>[data-fx="city-scene"]{z-index:-2}',
     ':is(.hero-banner,.section-art,.profile-head,.city-weapon-header)>[data-fx="city-scene"].ready{opacity:1}',
@@ -4250,10 +4254,12 @@ html:not(.art-disabled) .item-art:has(img[src]:not(.ready))::before{content:"";p
     const id=page.id;
     const hero=id==='profile'?page.querySelector('.profile-head [data-star]')?.dataset.star:null;
     const key=pick(id,hero);
-    let wall=page.querySelector(':scope > [data-fx="city-wall"]');
+    // A fixed viewport wallpaper must not sit inside the animated page. The route
+    // entrance transform otherwise becomes its containing block and stacking context.
+    let wall=document.body.querySelector(':scope > [data-fx="city-wall"]');
     if(wall?.dataset.cityKey!==key){
       const next=make('div','wall');next.dataset.cityKey=key;next.setAttribute('aria-hidden','true');next.append(image('wall-image',key));
-      if(wall)wall.replaceWith(next);else page.prepend(next);
+      if(wall)wall.replaceWith(next);else document.body.append(next);
     }
     let host=page.querySelector(id==='profile'?'.profile-head':id==='home'?'.hero-banner':'.section-art');
     if(id==='weapons'){
