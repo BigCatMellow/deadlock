@@ -18,6 +18,6 @@ Publish after reviewing the preview:
 python docs/publish-wiki.py --push
 ```
 
-The publisher preserves existing pages, refuses unmanaged filename collisions, appends an index link to Home only if it is missing, and never force-pushes. It checks that the source blob is unchanged and verifies the remote commit after publishing. If the Wiki has not been initialized, create its first Home page through GitHub before running the script.
+The publisher projects the numbered source files to concise public Wiki names (for example, `Lane-movement-and-map-control` and `Wraith`). It preserves unrelated pages, refuses unmanaged filename collisions, checks legacy pages for live edits before migration, and never force-pushes. It checks that the source blob is unchanged and verifies the remote commit after publishing. If the Wiki has not been initialized, create its first Home page through GitHub before running the script.
 
 No app code or game artwork is included here. Exact game data can change; check current tooltips.

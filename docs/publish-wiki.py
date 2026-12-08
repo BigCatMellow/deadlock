@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Preview or publish the staged gameplay pages to the existing GitHub Wiki."""
+"""Publish staged reference pages with concise public Wiki names."""
 import argparse
 import re
 import subprocess
@@ -10,70 +10,118 @@ REMOTE = "https://github.com/BigCatMellow/deadlock.wiki.git"
 MARKER = "<!-- deadlock-companion: managed gameplay wiki page -->"
 ROOT = Path(__file__).resolve().parent
 PAGE_DIR = ROOT / "wiki"
-INDEX = "Gameplay-Guide"
-HOME_LINK = "[Gameplay guide](Gameplay-Guide)"
+LINK = re.compile(r"\]\((Gameplay-[A-Za-z0-9-]+)(?:\.md)?(#[^)]*)?\)")
+START = "<!-- deadlock-companion: homepage start -->"
+END = "<!-- deadlock-companion: homepage end -->"
 
 
 def git(*args, cwd):
     return subprocess.check_output(["git", *args], cwd=cwd, text=True).strip()
 
 
+def name_for(stem):
+    if stem == "Gameplay-Guide":
+        return "Guide"
+    return re.sub(r"^Gameplay-(?:\d{2}-|Hero-)", "", stem)
+
+
+def rewrite(text, names):
+    def replace(m):
+        assert m[1] in names, f"Unknown old link: {m[1]}"
+        return "](" + names[m[1]] + (m[2] or "") + ")"
+    text = LINK.sub(replace, text)
+    text = re.sub(r"(?m)^# \d+\. ", "# ", text)
+    text = re.sub(r"(?m)^- \[\d+\. ", "- [", text)
+    return text
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--push", action="store_true", help="Commit and push after validation. Without this flag, preview only.")
+    parser.add_argument("--push", action="store_true")
     args = parser.parse_args()
-    pages = {p.name: p.read_text(encoding="utf-8") for p in PAGE_DIR.glob("Gameplay-*.md")}
-    if not pages or INDEX + ".md" not in pages:
-        raise SystemExit("Missing staged wiki pages.")
-    source = ROOT / "Deadlock_STE_Guide.md"
-    source_blob = git("hash-object", str(source), cwd=ROOT)
-    if f"Source blob: `{source_blob}`." not in pages[INDEX + ".md"]:
-        raise SystemExit("The source guide changed. Regenerate the staged pages before publishing.")
-    for name, content in pages.items():
-        if not content.startswith(MARKER):
-            raise SystemExit(f"Missing ownership marker: {name}")
-        for target in re.findall(r"\]\((Gameplay-[A-Za-z0-9-]+\.md)\)", content):
-            if target not in pages:
-                raise SystemExit(f"Broken link: {name} -> {target}")
+    pages = {p.stem: p.read_text(encoding="utf-8") for p in PAGE_DIR.glob("Gameplay-*.md")}
+    assert len(pages) == 67 and "Gameplay-Guide" in pages
+    assert sum(n.startswith("Gameplay-Hero-") for n in pages) == 44
+    source_blob = git("hash-object", str(ROOT / "Deadlock_STE_Guide.md"), cwd=ROOT)
+    assert f"Source blob: `{source_blob}`." in pages["Gameplay-Guide"]
+    names = {n: name_for(n) for n in pages}
+    assert len({n.casefold() for n in names.values()}) == len(pages)
+    assert all(p.startswith(MARKER) for p in pages.values())
+    projected = {names[n]: rewrite(p, names) for n, p in pages.items()}
+    source_home = rewrite((PAGE_DIR / "Home.md").read_text(encoding="utf-8"), names)
 
     with tempfile.TemporaryDirectory(prefix="deadlock-wiki-") as tmp:
         repo = Path(tmp) / "wiki"
         subprocess.run(["git", "clone", REMOTE, str(repo)], check=True)
-        # Do not overwrite an existing page that was not created by this publisher.
-        for name in pages:
-            target = repo / name
-            if target.is_symlink() or (target.exists() and not target.read_text(encoding="utf-8").startswith(MARKER)):
-                raise SystemExit(f"Existing unmanaged page: {name}. Resolve manually before publishing.")
-        home = repo / "Home.md"
-        if home.is_symlink() or not home.is_file():
-            raise SystemExit("The Wiki must have an existing Home.md page.")
-        old_home = home.read_bytes()
-        old_text = old_home.decode("utf-8")
-        for name, content in pages.items():
-            # GitHub Wiki page links omit the .md suffix. Repo copies retain it.
-            converted = re.sub(r"\]\((Gameplay-[A-Za-z0-9-]+)\.md\)", r"](\1)", content)
-            (repo / name).write_text(converted, encoding="utf-8")
-        if not re.search(r"\]\((?:\./)?Gameplay-Guide(?:\.md)?\)|\[\[Gameplay-Guide(?:\|[^\]]+)?\]\]", old_text):
-            home.write_bytes(old_home + b"\n\n## Gameplay reference\n\n" + HOME_LINK.encode("utf-8") + b"\n")
-        git("add", "--", *sorted(pages), "Home.md", cwd=repo)
-        changed = git("diff", "--cached", "--name-only", cwd=repo).splitlines()
-        if not set(changed) <= (set(pages) | {"Home.md"}):
-            raise SystemExit("Unexpected staged changes.")
+        before = {p.stem: p for p in repo.glob("*.md")}
+        assert "Home" in before
+        # Refuse collisions, mixed migration state, or unowned pages.
+        old = set(pages) & set(before)
+        new = set(projected) & set(before)
+        assert not old or old == set(pages), "Partial legacy Wiki"
+        assert not new or new == set(projected), "Partial concise Wiki or name collision"
+        assert not (old and new), "Both naming schemes exist"
+        targets = set(projected)
+        for n, p in before.items():
+            if n.casefold() in {x.casefold() for x in targets}:
+                assert n in targets and not p.is_symlink()
+                assert p.read_text(encoding="utf-8").startswith(MARKER), f"Unmanaged collision: {n}"
+        # A rename must not discard live edits. Compare all legacy pages to
+        # their staged source after the previous publisher's link conversion.
+        for n in old:
+            p = before[n]
+            assert not p.is_symlink()
+            expected = re.sub(r"\]\((Gameplay-[A-Za-z0-9-]+)\.md\)", r"](\1)", pages[n])
+            assert p.read_text(encoding="utf-8") == expected, f"Live edits require reconciliation: {n}"
+        home = before["Home"]
+        assert not home.is_symlink()
+        current_home = home.read_text(encoding="utf-8")
+        if old:
+            next_home = rewrite(current_home, names)
+        elif START in current_home and END in current_home:
+            assert current_home.count(START) == current_home.count(END) == 1
+            prefix, rest = current_home.split(START, 1)
+            _, suffix = rest.split(END, 1)
+            next_home = prefix + source_home.rstrip() + suffix
+        else:
+            next_home = rewrite(current_home, names)
+            if "](Guide)" not in next_home:
+                next_home += "\n\n[Gameplay guide](Guide)\n"
+        # Existing unrelated pages may not reference a removed name.
+        for n, p in before.items():
+            if n not in old and n not in new and n != "Home":
+                txt = p.read_text(encoding="utf-8")
+                assert not LINK.search(txt) and not any("[[" + key in txt for key in old), f"External Wiki reference needs review: {n}"
+        for n in old:
+            before[n].unlink()
+        for n, content in projected.items():
+            (repo / (n + ".md")).write_text(content, encoding="utf-8")
+        home.write_text(next_home, encoding="utf-8")
+        # Validate every managed local link against the actual Wiki checkout.
+        existing = {p.stem for p in repo.glob("*.md")}
+        for n in targets | {"Home"}:
+            content = (repo / (n + ".md")).read_text(encoding="utf-8")
+            assert not LINK.search(content), f"Old link remains: {n}"
+            for target in re.findall(r"\]\(([A-Za-z0-9-]+)(?:#[^)]*)?\)", content):
+                assert target in existing, f"Broken link: {n} -> {target}"
+        assert not set(pages) & existing
+        assert len(targets & existing) == 67
+        paths = {n + ".md" for n in old | targets | {"Home"}}
+        git("add", "-A", "--", *sorted(paths), cwd=repo)
+        changed = set(git("diff", "--cached", "--no-renames", "--name-only", cwd=repo).splitlines())
+        assert changed <= paths
+        print(f"Verified 67 concise pages, 44 hero pages, all managed navigation links; migrated {len(old)} legacy pages.")
         print(git("diff", "--cached", "--stat", cwd=repo) or "No changes.")
-        if not changed or not args.push:
-            if not args.push:
-                print("Preview only. Run again with --push to publish.")
+        if not args.push or not changed:
             return
-        git("commit", "-m", "Publish STE gameplay and hero reference", cwd=repo)
+        git("commit", "-m", "Publish concise gameplay Wiki page names", cwd=repo)
         branch = git("branch", "--show-current", cwd=repo)
-        if not branch:
-            raise SystemExit("Wiki checkout has no branch.")
+        assert branch
         git("push", "origin", "HEAD", cwd=repo)
         local = git("rev-parse", "HEAD", cwd=repo)
         remote = git("ls-remote", "origin", "refs/heads/" + branch, cwd=repo).split()
-        if not remote or remote[0] != local:
-            raise SystemExit("Could not verify the remote Wiki revision.")
-        print(f"Published Wiki commit: {local}")
+        assert remote and remote[0] == local
+        print(f"Verified remote Wiki revision: {local}")
 
 
 if __name__ == "__main__":
