@@ -1,0 +1,345 @@
+{
+  "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library",
+  "source_page": "https://forums.playdeadlock.com/resources/deadlock-graphical-library.30/",
+  "source_folder": "https://drive.google.com/drive/folders/1m-vTnqd4oC1Vu9WIn0X03bIZWH1cLnfX",
+  "source_readme": "https://docs.google.com/document/d/1GlJF35nvhPRPUsr6J27vsJfyJo1glhJQwnBkadd0-NM/edit",
+  "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+  "scope": "Only current guide heroes; creator explicitly provides the assets for public community use and asks for credit or link. Full-body framing and current appearance require visual review.",
+  "heroes": [
+    {
+      "name": "Abrams",
+      "id": "abrams",
+      "source": null
+    },
+    {
+      "name": "Apollo",
+      "id": "apollo",
+      "source": {
+        "id": "13SU3RgIG9Pfx7YDXSN4CfFCpFfcewmbA",
+        "url": "https://drive.google.com/file/d/13SU3RgIG9Pfx7YDXSN4CfFCpFfcewmbA/view?usp=drivesdk",
+        "bytes": 2758540,
+        "filename": "Apollo.png"
+      }
+    },
+    {
+      "name": "Baba",
+      "id": "baba",
+      "source": null
+    },
+    {
+      "name": "Bebop",
+      "id": "bebop",
+      "source": null
+    },
+    {
+      "name": "Billy",
+      "id": "billy",
+      "source": {
+        "id": "14nN6P4Wnx47ysLNJ4dyynYs4xrR-zjl9",
+        "url": "https://drive.google.com/file/d/14nN6P4Wnx47ysLNJ4dyynYs4xrR-zjl9/view?usp=drivesdk",
+        "bytes": 3758056,
+        "filename": "Billy.png"
+      }
+    },
+    {
+      "name": "Calico",
+      "id": "calico",
+      "source": {
+        "id": "1Fe6Pum2RvVRJX_cdPaiMOwuLMA1PHDfA",
+        "url": "https://drive.google.com/file/d/1Fe6Pum2RvVRJX_cdPaiMOwuLMA1PHDfA/view?usp=drivesdk",
+        "bytes": 2576887,
+        "filename": "Calico.png"
+      }
+    },
+    {
+      "name": "Celeste",
+      "id": "celeste",
+      "source": null
+    },
+    {
+      "name": "Deadman Danny",
+      "id": "deadman-danny",
+      "source": null
+    },
+    {
+      "name": "Drifter",
+      "id": "drifter",
+      "source": {
+        "id": "1V8CxJ516j5aayQ_yyWgkfNoJlAAPwHJt",
+        "url": "https://drive.google.com/file/d/1V8CxJ516j5aayQ_yyWgkfNoJlAAPwHJt/view?usp=drivesdk",
+        "bytes": 4009625,
+        "filename": "Drifter.png"
+      }
+    },
+    {
+      "name": "Dynamo",
+      "id": "dynamo",
+      "source": {
+        "id": "1Sb-shWUjiUFo8FOKKeVUo4_DdhnEdZOD",
+        "url": "https://drive.google.com/file/d/1Sb-shWUjiUFo8FOKKeVUo4_DdhnEdZOD/view?usp=drivesdk",
+        "bytes": 5754375,
+        "filename": "Dynamo.png"
+      }
+    },
+    {
+      "name": "Graves",
+      "id": "graves",
+      "source": null
+    },
+    {
+      "name": "Grey Talon",
+      "id": "grey-talon",
+      "source": {
+        "id": "1W6yobDjhfAFTIr1oUj4ecQCT5ieJhE3V",
+        "url": "https://drive.google.com/file/d/1W6yobDjhfAFTIr1oUj4ecQCT5ieJhE3V/view?usp=drivesdk",
+        "bytes": 1774161,
+        "filename": "GreyTalon.png"
+      }
+    },
+    {
+      "name": "Haze",
+      "id": "haze",
+      "source": {
+        "id": "1DdLSrgA7iJlmtKRGtCDFWd3HzRPKpthp",
+        "url": "https://drive.google.com/file/d/1DdLSrgA7iJlmtKRGtCDFWd3HzRPKpthp/view?usp=drivesdk",
+        "bytes": 1133427,
+        "filename": "Haze.png"
+      }
+    },
+    {
+      "name": "Holliday",
+      "id": "holliday",
+      "source": null
+    },
+    {
+      "name": "Infernus",
+      "id": "infernus",
+      "source": null
+    },
+    {
+      "name": "Ivy",
+      "id": "ivy",
+      "source": {
+        "id": "1RERknQa-9sA7pGY3webtuVkSGIuFRw5g",
+        "url": "https://drive.google.com/file/d/1RERknQa-9sA7pGY3webtuVkSGIuFRw5g/view?usp=drivesdk",
+        "bytes": 3287494,
+        "filename": "Ivy.png"
+      }
+    },
+    {
+      "name": "Kelvin",
+      "id": "kelvin",
+      "source": {
+        "id": "1FNA8WWPb7V7QIhTeEPuKFBqyrL8BQPR6",
+        "url": "https://drive.google.com/file/d/1FNA8WWPb7V7QIhTeEPuKFBqyrL8BQPR6/view?usp=drivesdk",
+        "bytes": 4825882,
+        "filename": "Kelvin.png"
+      }
+    },
+    {
+      "name": "Lady Geist",
+      "id": "lady-geist",
+      "source": null
+    },
+    {
+      "name": "Lash",
+      "id": "lash",
+      "source": {
+        "id": "1-4TX7q3QyJyKfBflBno6g741aM77XygP",
+        "url": "https://drive.google.com/file/d/1-4TX7q3QyJyKfBflBno6g741aM77XygP/view?usp=drivesdk",
+        "bytes": 2340019,
+        "filename": "Lash.png"
+      }
+    },
+    {
+      "name": "McGinnis",
+      "id": "mcginnis",
+      "source": null
+    },
+    {
+      "name": "Mina",
+      "id": "mina",
+      "source": {
+        "id": "1r94IYEhPNXpiWqmSUIRmYFpPbUpjqFuV",
+        "url": "https://drive.google.com/file/d/1r94IYEhPNXpiWqmSUIRmYFpPbUpjqFuV/view?usp=drivesdk",
+        "bytes": 1689259,
+        "filename": "Mina.png"
+      }
+    },
+    {
+      "name": "Mirage",
+      "id": "mirage",
+      "source": {
+        "id": "1HdZHo9KT8X_GX-cN67q9A1NJ2hJlKyf3",
+        "url": "https://drive.google.com/file/d/1HdZHo9KT8X_GX-cN67q9A1NJ2hJlKyf3/view?usp=drivesdk",
+        "bytes": 3217655,
+        "filename": "Mirage.png"
+      }
+    },
+    {
+      "name": "Mo & Krill",
+      "id": "mo-krill",
+      "source": {
+        "id": "1HtQA7ZaaNuV0WYfTnwRqn0QMgQfhvnRN",
+        "url": "https://drive.google.com/file/d/1HtQA7ZaaNuV0WYfTnwRqn0QMgQfhvnRN/view?usp=drivesdk",
+        "bytes": 5605385,
+        "filename": "Mo & Krill.png"
+      }
+    },
+    {
+      "name": "Nurse Harrow",
+      "id": "nurse-harrow",
+      "source": null
+    },
+    {
+      "name": "Paige",
+      "id": "paige",
+      "source": null
+    },
+    {
+      "name": "Paradox",
+      "id": "paradox",
+      "source": {
+        "id": "1HgE5SBS1dU8oJNxq-xTGHw36zQr-XM_g",
+        "url": "https://drive.google.com/file/d/1HgE5SBS1dU8oJNxq-xTGHw36zQr-XM_g/view?usp=drivesdk",
+        "bytes": 2310090,
+        "filename": "Paradox.png"
+      }
+    },
+    {
+      "name": "Pocket",
+      "id": "pocket",
+      "source": {
+        "id": "1WGfWiVTHkFUPmcYBFXnAZynqnw8IZO7F",
+        "url": "https://drive.google.com/file/d/1WGfWiVTHkFUPmcYBFXnAZynqnw8IZO7F/view?usp=drivesdk",
+        "bytes": 3740135,
+        "filename": "Pocket.png"
+      }
+    },
+    {
+      "name": "Rat King",
+      "id": "rat-king",
+      "source": null
+    },
+    {
+      "name": "Rem",
+      "id": "rem",
+      "source": {
+        "id": "1q0GukhNps4t9fyTSbnCfbL01USjN0-ph",
+        "url": "https://drive.google.com/file/d/1q0GukhNps4t9fyTSbnCfbL01USjN0-ph/view?usp=drivesdk",
+        "bytes": 1691478,
+        "filename": "Rem.png"
+      }
+    },
+    {
+      "name": "Seven",
+      "id": "seven",
+      "source": {
+        "id": "1ZljYW6_13UtLlLFk9AlS4pXHymNBQsDe",
+        "url": "https://drive.google.com/file/d/1ZljYW6_13UtLlLFk9AlS4pXHymNBQsDe/view?usp=drivesdk",
+        "bytes": 3159919,
+        "filename": "Seven.png"
+      }
+    },
+    {
+      "name": "Shiv",
+      "id": "shiv",
+      "source": null
+    },
+    {
+      "name": "Silver",
+      "id": "silver",
+      "source": null
+    },
+    {
+      "name": "Sinclair",
+      "id": "sinclair",
+      "source": {
+        "id": "15sz8siGhrltst4P6FE4Ejc7pDHBsIQmT",
+        "url": "https://drive.google.com/file/d/15sz8siGhrltst4P6FE4Ejc7pDHBsIQmT/view?usp=drivesdk",
+        "bytes": 1488666,
+        "filename": "Sinclair.png"
+      }
+    },
+    {
+      "name": "Solomon",
+      "id": "solomon",
+      "source": null
+    },
+    {
+      "name": "The Doorman",
+      "id": "the-doorman",
+      "source": {
+        "id": "1qhBnJzItglWjp7oSO-MCmfYFqEU-ci7F",
+        "url": "https://drive.google.com/file/d/1qhBnJzItglWjp7oSO-MCmfYFqEU-ci7F/view?usp=drivesdk",
+        "bytes": 2197684,
+        "filename": "Doorman.png"
+      }
+    },
+    {
+      "name": "Venator",
+      "id": "venator",
+      "source": null
+    },
+    {
+      "name": "Victor",
+      "id": "victor",
+      "source": null
+    },
+    {
+      "name": "Vindicta",
+      "id": "vindicta",
+      "source": {
+        "id": "19qLni6YXVte2ucr_3SvP0wQeglmIlqiB",
+        "url": "https://drive.google.com/file/d/19qLni6YXVte2ucr_3SvP0wQeglmIlqiB/view?usp=drivesdk",
+        "bytes": 1778766,
+        "filename": "Vindicta.png"
+      }
+    },
+    {
+      "name": "Violet",
+      "id": "violet",
+      "source": null
+    },
+    {
+      "name": "Viscous",
+      "id": "viscous",
+      "source": {
+        "id": "15G4KoD0odS4LdBRDq8UHEBx1zNeHoJC7",
+        "url": "https://drive.google.com/file/d/15G4KoD0odS4LdBRDq8UHEBx1zNeHoJC7/view?usp=drivesdk",
+        "bytes": 2085056,
+        "filename": "Viscous.png"
+      }
+    },
+    {
+      "name": "Vyper",
+      "id": "vyper",
+      "source": {
+        "id": "12AxlrnZo0kfySeB8uYrDa00nX8EdIUyX",
+        "url": "https://drive.google.com/file/d/12AxlrnZo0kfySeB8uYrDa00nX8EdIUyX/view?usp=drivesdk",
+        "bytes": 1496723,
+        "filename": "Vyper.png"
+      }
+    },
+    {
+      "name": "Warden",
+      "id": "warden",
+      "source": {
+        "id": "1NljchhSgn3-BHiW9iOWiYhHSis6fsQTQ",
+        "url": "https://drive.google.com/file/d/1NljchhSgn3-BHiW9iOWiYhHSis6fsQTQ/view?usp=drivesdk",
+        "bytes": 3960571,
+        "filename": "Warden.png"
+      }
+    },
+    {
+      "name": "Wraith",
+      "id": "wraith",
+      "source": null
+    },
+    {
+      "name": "Yamato",
+      "id": "yamato",
+      "source": null
+    }
+  ]
+}
