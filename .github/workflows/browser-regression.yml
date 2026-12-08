@@ -1,0 +1,29 @@
+name: Companion browser regression
+on:
+  push:
+    branches:
+      - feature/usability-overhaul
+      - main
+  pull_request:
+    branches:
+      - main
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python tests/build.py
+      - run: git diff --exit-code -- dist/Deadlock_Companion.html
+      - run: python tests/check.py
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/browser_check.py

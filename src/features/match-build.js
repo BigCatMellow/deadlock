@@ -35,6 +35,10 @@
   }catch{}
   let missingOnly=false, liveRoot=null, livePanel=null, liveKey='';
   function persistMatch(){try{localStorage.setItem(STORAGE,JSON.stringify(saved))}catch{}}
+  window.companionMatchData={
+    get:()=>JSON.parse(JSON.stringify(saved)),
+    set:value=>{const next={};for(const h of heroes)if(Array.isArray(value?.[h.id]))next[h.id]=unique(value[h.id].filter(n=>typeof n==='string'&&I.has(n)));saved=next;persistMatch();if(liveRoot?.isConnected)render(liveRoot)}
+  };
   function make(tag,cls,text){
     const node=document.createElement(tag);node.className=cls||'';node.dataset.fx='match-build';
     if(text!==undefined)node.textContent=text;return node;

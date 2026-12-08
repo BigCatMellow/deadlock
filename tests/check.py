@@ -70,7 +70,7 @@ if learning.is_file():
         definition = m.group(1) if m else ""
         check(bool(definition) and color in definition and effect in definition and not re.search(r"\b" + name + r"\b", definition, re.I), name + " has a non-circular, concrete category definition")
     check("btn(key,\'?\')" not in js and "key+\' ?\'" not in js, "no repeated question-mark help buttons")
-    check("mark(bar,\'Build mix\')" in js and "mark(span,key)" in js, "build help reuses existing labels")
+    check("btn('Build mix','Build mix ⓘ')" in js and "btn('Gun terms','Gun terms ⓘ')" in js, "one explicit help control per build or gun block")
     if node:
         r = subprocess.run([node, "--check", str(learning)], capture_output=True, text=True)
         check(r.returncode == 0, "contextual learning parses " + r.stderr.strip()[:200])
@@ -107,6 +107,17 @@ if city_art.is_file():
     if node:
         r = subprocess.run([node, str(ROOT / "tests" / "city-art.test.js")], capture_output=True, text=True)
         check(r.returncode == 0, "city art route tests " + (r.stdout + r.stderr).strip()[:300])
+
+# Usability layer: data portability, item grouping, and routing.
+ux = SRC / "features" / "usability.js"
+check(ux.is_file() and 'features/usability.js" data-fx-src' in html, "usability layer included")
+if ux.is_file():
+    js = ux.read_text(encoding="utf-8")
+    check(not re.search(r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(", js), "usability layer uses no new network requests")
+    check(js.replace("</script", "<\\/script") in (ROOT / "dist" / "Deadlock_Companion.html").read_text(encoding="utf-8"), "standalone includes current usability layer")
+    if node:
+        r = subprocess.run([node, str(ROOT / "tests" / "usability.test.js")], capture_output=True, text=True)
+        check(r.returncode == 0, "usability model tests " + (r.stdout + r.stderr).strip()[:300])
 
 print(f"\n{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)
