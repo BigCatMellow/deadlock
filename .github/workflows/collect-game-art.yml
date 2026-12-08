@@ -21,14 +21,14 @@ jobs:
       - name: Check out exact authorized revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 5063a527b7cd70af956c8d2d2d0e327cd6e8d5c2
+          ref: f4af3faee1a6a75a4f019a0e20a9bc8bd9f0134a
           persist-credentials: false
 
       - name: Download and validate guide images
         run: |
           set -euo pipefail
           python3 -m pip install 'Pillow==12.2.0'
-          python3 docs/collect-game-art.py
+          python3 docs/collect-game-art.py --recover
 
       - name: Publish verified image files to main
         env:
@@ -51,7 +51,7 @@ jobs:
           changed = subprocess.check_output(["git","diff","--cached","--name-only"],text=True).splitlines()
           assert changed and all(x.startswith("docs/wiki/art/game/") for x in changed)
           PY
-          git commit -m "Store verified game illustrations for noncommercial guide"
+          git commit -m "Recover missing verified guide icons"
           git push origin HEAD:refs/heads/main
           local_head="$(git rev-parse HEAD)"
           remote_head="$(git ls-remote origin refs/heads/main | cut -f1)"
