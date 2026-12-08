@@ -35,6 +35,12 @@ with sync_playwright() as p:
         assert card.locator(".ux-card-portrait").bounding_box()["height"] >= 130
         assert card.locator(".weapon-strip .ux-card-tag").count() == 2
         assert card.locator(".style-strip .ux-card-tag").count() == 2
+        assert card.locator(".ux-card-tag").first.evaluate("(e)=>getComputedStyle(e).backgroundColor") == "rgba(0, 0, 0, 0)"
+        assert card.locator(".ux-card-strip").first.evaluate("(e)=>getComputedStyle(e).boxShadow") == "none"
+        assert card.evaluate("(e)=>getComputedStyle(e,'::before').display") == "none"
+        assert card.evaluate("(e)=>getComputedStyle(e).borderLeftWidth") == "0px"
+        assert card.locator(".ux-mix").bounding_box()["height"] == 4
+
         assert card.locator(".ux-mix [style]").count() == 3
         assert card.locator(".ux-card-portrait img").get_attribute("data-art") == "hero:wraith"
         assert card.locator(".star").bounding_box()["width"] >= 44
