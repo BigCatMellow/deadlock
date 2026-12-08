@@ -15,7 +15,7 @@ for(const h of data.heroes)assert.ok(assets[pick('profile',h.id)]);
 assert.equal(pick('profile','unknown'),'street');
 for(const page of Object.keys(routes)){
   const d=design(page);
-  assert.ok(assets[d.feature]&&assets[d.wallpaper]);
+  assert.ok((page==='home'?d.feature==='banner':assets[d.feature])&&assets[d.wallpaper]);
   assert.notEqual(d.feature,d.wallpaper);
   assert.equal(d.mode,page==='home'?'immersive':page==='draft'?'functional':'atmospheric');
 }
