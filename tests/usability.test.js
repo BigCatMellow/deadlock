@@ -13,5 +13,5 @@ assert.throws(()=>cleanExtras({...extra,matchBuild:{wraith:'bad'}},hasHero,hasIt
 assert.throws(()=>cleanExtras({...extra,artwork:'false'},hasHero,hasItem));
 const grouped=shopGroups(data.items).flatMap(g=>g.columns.flatMap(c=>c.items));
 assert.equal(grouped.length,data.items.length);assert.equal(new Set(grouped.map(i=>i.name)).size,data.items.length);
-assert.match(html,/page='heroes';\$\$\('\.page'\)\.forEach/);
+assert.match(html,/location\.replace\('#heroes'\);page='heroes';\}\$\$\('\.page'\)\.forEach/);
 console.log('Backup format, legacy compatibility, malformed input, route hook and all '+grouped.length+' shop items pass.');

@@ -5,7 +5,7 @@
   if (window.__dcMotion) return; window.__dcMotion = true;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
-  const still = () => reduce.matches;
+  const still = () => reduce.matches || document.documentElement.classList.contains('companion-reduce-motion');
   const main = document.getElementById('workspace') || document.body;
 
   // ---- shared nodes

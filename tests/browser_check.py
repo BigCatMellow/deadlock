@@ -17,7 +17,18 @@ with sync_playwright() as p:
         page = ctx.new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
+        page.add_init_script("""() => {
+            window.legacyVisibleFrames = 0;
+            function frame() {
+                if (document.body && getComputedStyle(document.body).visibility === 'visible' &&
+                    !document.querySelector('#nav .proto-group')) window.legacyVisibleFrames++;
+                if (document.readyState === 'loading') requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
+        }""")
         page.goto(HTML + "#home")
+        assert not page.evaluate("document.documentElement.classList.contains('companion-booting')")
+        assert page.evaluate("window.legacyVisibleFrames") == 0
         page.wait_for_function("Boolean(window.CompanionUX)")
         page.evaluate("artSet(false)")
         for route in ROUTES:
@@ -68,6 +79,17 @@ with sync_playwright() as p:
         page.evaluate("go('hero/wraith')")
         page.locator("#profile .profile-illustration").wait_for(state="attached")
         assert page.locator("#profile .profile-illustration img").get_attribute("data-art") == "profile:wraith"
+        # ZIP 4 profile/navigation adaptation.
+        page.locator("#profile .proto-profile").wait_for()
+        assert page.locator("#profile .proto-stamps .proto-stamp").count() == 2
+        assert page.locator("#profile .proto-abilities button").count() == 4
+        assert page.locator("#profile .proto-actions [data-draft='wraith']").is_visible()
+        assert page.locator("#profile .proto-actions [data-star='wraith']").is_visible()
+        page.locator("#profile .proto-abilities button").first.click()
+        page.locator("#profile .proto-ability-panel").wait_for()
+        assert page.locator("#profile .proto-ability-panel .ability").count() == 4
+        page.locator("#profile .tabbar [data-tab='overview']").click()
+        assert page.locator("#nav .proto-group").count() == 3
         # Register distinct official-format fixture URLs through the actual catalog path.
         assert page.evaluate("""() => {
             const card='https://assets.deadlock-api.com/test/card.png';
@@ -114,9 +136,22 @@ with sync_playwright() as p:
         page.locator(".ux-shop-tile:visible").first.click()
         page.locator("#itemDialog").wait_for(state="visible")
         page.keyboard.press("Escape")
+        page.evaluate("go('items')")
+        assert page.evaluate("artSet(true); artCandidates('item:extendedmagazine').includes('../docs/wiki/art/game/items/extended-magazine.png')")
+        page.evaluate("artSet(false)")
+        page.evaluate("go('learn/section-4')")
+        page.locator(".zip-toc [data-chapter='section-4']").wait_for()
+        assert page.locator("#chapters .chapter:visible").count() == 1
+        assert page.evaluate("state.readChapters.includes(\'section-4\')")
+        assert page.locator(".zip-toc [data-chapter='section-4']").get_attribute("aria-current") == "page"
+        page.evaluate("go('compare')")
+        assert page.locator(".zip-versus").is_visible()
+        assert page.locator(".zip-compare-stamp").count() == 4
         page.evaluate("go('draft')")
         page.locator("#offer1 + .ux-selection").click()
         page.locator("#ux-picker").wait_for(state="visible")
+        assert page.locator("#ux-picker [aria-label='Item tier']").count() == 1
+        assert page.locator("#ux-picker [aria-label='Item color']").count() == 1
         page.locator("#ux-picker .ux-pick").first.click()
         assert page.locator("#offer1").input_value()
         page.evaluate("go('hero/wraith/builds')")
@@ -130,6 +165,10 @@ with sync_playwright() as p:
         switch = page.get_by_role("switch", name="Game artwork")
         assert switch.get_attribute("aria-checked") == "false"
         assert page.locator("#ux-settings .ux-escape-hint").is_visible()
+        motion = page.get_by_role("switch", name="Reduce motion")
+        motion.click()
+        assert page.evaluate("CompanionUX.exportData().core.reduceMotion === true")
+        motion.click()
         page.get_by_role("button", name="Light", exact=True).click()
         assert page.locator("body").evaluate("(e)=>e.classList.contains('light')")
         page.get_by_role("button", name="Dark", exact=True).click()

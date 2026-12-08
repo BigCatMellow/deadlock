@@ -2,7 +2,7 @@ name: Build and test offline companion artwork
 on:
   push:
     branches: [docs/embed-game-art]
-    paths: [.github/workflows/embed-game-art.yml, tests/embed_game_art.py, tests/offline_art_check.py, tests/build.py]
+    paths: [.github/workflows/embed-game-art.yml, "tests/**", "src/**"]
 permissions:
   contents: write
 concurrency:

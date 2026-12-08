@@ -23,6 +23,9 @@ with sync_playwright() as p:
             ("items","item:extrahealth"), ("home","city:hideout"),
         ]:
             page.evaluate("(r)=>go(r)", route)
+            print(f"Checking {width}px: {route} / {key}", flush=True)
+            # Await the requested route rather than accidentally inspecting the preceding one.
+            page.wait_for_function("(r)=>!document.getElementById(r.startsWith('hero/')?'profile':r).hidden", arg=route)
             page.wait_for_function("""key => Array.from(document.querySelectorAll('img[data-art]')).some(
                 img => img.dataset.art===key && img.complete && img.naturalWidth>0 &&
                 img.src.startsWith('data:image/') && img.classList.contains('ready') &&

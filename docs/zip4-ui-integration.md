@@ -1,0 +1,3 @@
+# ZIP 4 UI integration
+
+Reference: owner-supplied Deadlock_Game_UI (4).zip, December 8, 2026. Four standalone prototypes, not the full app. Roster ink stamps, deco labels and game-style controls already existed on main; preserve them. Adds grouped navigation, cream selected tile, dynamic hero profile header with existing artwork, ability shortcuts and shared action row. Retains existing build tracker, counter data, filters, glossary, themes, artwork-off and offline behavior. No new image imports. Full-body artwork remains gated by PR #7; embedded artwork remains gated by PR #6. Panel layouts are adaptations, not pixel-exact replicas. Browser regression and independent visual review required before merge.
