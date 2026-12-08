@@ -201,10 +201,40 @@
     },opener)
   }
   // The roster exposes its filters only through the existing native dialog.
+  // Preserve the entire playstyle line. Decorative rules yield first; only
+  // shrink the type when the labels alone exceed the actual available width.
+  const rosterGrid=byId('heroGrid');
+  function fitRosterDeco(){
+    if(!rosterGrid?.clientWidth)return;
+    const rows=[...rosterGrid.querySelectorAll('.ux-decoline')];
+    for(const row of rows){row.style.removeProperty('font-size');row.removeAttribute('data-deco-compact')}
+    const measurements=rows.map(row=>{
+      const width=row.clientWidth,style=getComputedStyle(row);
+      const textWidth=[...row.querySelectorAll(':scope > span')].reduce((sum,n)=>sum+n.getBoundingClientRect().width,0);
+      const separator=row.querySelector(':scope > i'),sepStyle=separator&&getComputedStyle(separator);
+      const separatorWidth=separator?separator.getBoundingClientRect().width+parseFloat(sepStyle.marginLeft)+parseFloat(sepStyle.marginRight):0;
+      return {row,width,textWidth,separatorWidth,fontSize:parseFloat(style.fontSize)};
+    });
+    for(const {row,width,textWidth,separatorWidth,fontSize} of measurements){
+      const available=width-separatorWidth;
+      if(available-textWidth<16)row.setAttribute('data-deco-compact','');
+      if(textWidth>available&&available>1)row.style.fontSize=(fontSize*(available-1)/textWidth)+'px';
+    }
+  }
+  let lastRosterWidth=-1;
+  if(rosterGrid&&typeof ResizeObserver==='function'){
+    const decoObserver=new ResizeObserver(()=>{
+      const width=rosterGrid.clientWidth;
+      if(width!==lastRosterWidth){lastRosterWidth=width;fitRosterDeco()}
+    });
+    decoObserver.observe(rosterGrid);
+  }
+  window.addEventListener('resize',fitRosterDeco,{passive:true});
   ux.syncRosterMode=()=>{
     const ids=rosterFilterIds().filter(id=>byId(id).value);
     byId('filterToggle').textContent='Filters'+(ids.length?' ('+ids.length+')':'');byId('filterToggle').setAttribute('aria-haspopup','dialog');byId('filterToggle').removeAttribute('aria-expanded');
     byId('heroActive').classList.add('ux-hidden');
+    fitRosterDeco();
   };
   ux.renderWeaponMode=()=>{renderHeroes();ux.syncRosterMode()};
   byId('filterToggle').onclick=()=>openFilters(byId('filterToggle'));
