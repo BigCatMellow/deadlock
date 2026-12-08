@@ -89,5 +89,18 @@ if match_build.is_file():
         r = subprocess.run([node, str(ROOT / "tests" / "match-build.test.js")], capture_output=True, text=True)
         check(r.returncode == 0, "match build model tests " + (r.stdout + r.stderr).strip()[:300])
 
+# City art direction: source, host allowlist and standalone checks.
+city_art = SRC / "features" / "city-art.js"
+check(city_art.is_file() and 'features/city-art.js" data-fx-src' in html, "city art layer included")
+if city_art.is_file():
+    js = city_art.read_text(encoding="utf-8")
+    check(not re.search(r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(", js), "city art uses existing loader, no new request mechanism")
+    check("artAdd(" in js and "artRefresh()" in js and "art-disabled" in js, "city art respects existing artwork controls")
+    check("prefers-reduced-motion" in js and "pointer-events:none" in js, "city art is noninteractive and motion safe")
+    check(js.replace("</script", "<\\/script") in (ROOT / "dist" / "Deadlock_Companion.html").read_text(encoding="utf-8"), "standalone includes current city art")
+    if node:
+        r = subprocess.run([node, str(ROOT / "tests" / "city-art.test.js")], capture_output=True, text=True)
+        check(r.returncode == 0, "city art route tests " + (r.stdout + r.stderr).strip()[:300])
+
 print(f"\n{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)
