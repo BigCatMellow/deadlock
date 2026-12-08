@@ -173,7 +173,7 @@ with sync_playwright() as p:
         tile.hover()
         tip = page.locator("#companion-item-tooltip")
         tip.wait_for(state="visible")
-        assert tip.locator("h3").inner_text() == tile.get_attribute("data-item")
+        assert tip.locator("h3").text_content() == tile.get_attribute("data-item"), (tip.locator("h3").text_content(), tile.get_attribute("data-item"))
         assert not page.locator("#itemDialog").is_visible()
         assert tile.get_attribute("aria-describedby") == "companion-item-tooltip"
         bounds = tip.bounding_box()
