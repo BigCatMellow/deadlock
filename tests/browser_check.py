@@ -122,6 +122,19 @@ with sync_playwright() as p:
         page.locator("#profile .proto-abilities button").first.click()
         page.locator("#profile .proto-ability-panel").wait_for()
         assert page.locator("#profile .proto-ability-panel .ability").count() == 4
+        # Ability icons must fit their grid track, leaving a readable gap to the text.
+        for hero in ("wraith", "haze"):
+            page.evaluate("(h)=>go('hero/'+h+'/abilities')", hero)
+            page.locator("#profile .proto-ability-panel .ability").first.wait_for()
+            assert page.locator("#profile .proto-ability-panel .ability").evaluate_all("""rows => rows.length === 4 && rows.every(row => {
+                const icon = row.querySelector(".avatar").getBoundingClientRect();
+                const copy = row.querySelector(":scope > div:last-child").getBoundingClientRect();
+                const heading = row.querySelector("h3").getBoundingClientRect();
+                const desc = row.querySelector("p").getBoundingClientRect();
+                return copy.left - icon.right >= 10 && heading.bottom <= desc.top &&
+                    Math.abs((icon.top+icon.bottom)/2 - (copy.top+copy.bottom)/2) <= 2;
+            })"""), f"{hero}: icon/text alignment at {width}px"
+        page.evaluate("go('hero/wraith/abilities')")
         page.locator("#profile .tabbar [data-tab='overview']").click()
         assert page.locator("#nav .proto-group").count() == 3
         # Register distinct official-format fixture URLs through the actual catalog path.
@@ -218,7 +231,10 @@ with sync_playwright() as p:
         assert backup["extras"]["artwork"] is False
         page.evaluate("(b)=>{CompanionUX.validateBackup(b);CompanionUX.restoreExtras(b)}", backup)
         page.locator(".ux-settings-open").click()
-        page.locator("#ux-settings").wait_for(state="visible")
+        try:
+            page.locator("#ux-settings").wait_for(state="visible", timeout=5000)
+        except Exception:
+            raise AssertionError({"viewport":width,"errors":errors,"dialogs":page.evaluate("Array.from(document.querySelectorAll('dialog')).map(d=>({id:d.id,open:d.open}))"),"tooltip":tip.is_visible()})
         switch = page.get_by_role("switch", name="Game artwork")
         assert switch.get_attribute("aria-checked") == "false"
         assert page.locator("#ux-settings .ux-escape-hint").is_visible()

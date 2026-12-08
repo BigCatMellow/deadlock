@@ -792,8 +792,12 @@ html.art-disabled .ux-dialog-body::before{display:none}
     #profile .proto-actions .star{position:static!important;width:auto!important;height:auto!important;padding:8px 13px!important;min-width:44px;line-height:1.3}
     #profile .proto-actions .star::after{content:" Favorite";font:700 .85rem/1 var(--game-head);color:var(--fg)}
     #profile .tabbar{gap:2px;margin-bottom:14px}#profile .tabbar button{min-height:44px;flex:1 1 100px;font-family:var(--game-head);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-    #profile .proto-ability-panel .ability{border:1px solid var(--line);border-radius:4px;padding:15px;margin:0 0 10px;background:var(--surface2)}
-    #profile .proto-ability-panel .ability .avatar{border-radius:50%;width:52px;height:52px}
+    #profile .proto-ability-panel .ability{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin:0 0 10px;background:var(--surface2)}
+    #profile .proto-ability-panel .ability .avatar{border-radius:50%;width:52px;height:52px;flex:none;align-self:center}
+    #profile .proto-ability-panel .ability>div:last-child{min-width:0;overflow-wrap:anywhere}
+    #profile .proto-ability-panel .ability h3{margin:0 0 5px;line-height:1.3}
+    #profile .proto-ability-panel .ability p{margin:0;line-height:1.5}
+    @media(max-width:480px){#profile .proto-ability-panel .ability{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px}#profile .proto-ability-panel .ability .avatar{width:44px;height:44px}}
     #profile .mb-summary,#profile .mb-item{border-radius:4px}#profile .mb-stage h3{color:var(--game-title);font-family:var(--game-head);letter-spacing:.06em;text-transform:uppercase}
     #profile .proto-counter-panel .itembtn{min-height:44px;border-radius:3px}
     #profile .proto-copy>p[hidden],#profile .proto-overview button[hidden]{display:none!important}
