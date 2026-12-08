@@ -61,6 +61,30 @@ with sync_playwright() as p:
         page.evaluate("go('heroes')")
         card.locator('[data-go="hero/wraith/builds"]').click()
         page.locator(".mb-root").wait_for()
+        assert page.locator("#profile .profile-head .hero-art img").get_attribute("data-art") == "hero:wraith"
+        page.evaluate("go('hero/wraith')")
+        page.locator("#profile .profile-illustration").wait_for(state="attached")
+        assert page.locator("#profile .profile-illustration img").get_attribute("data-art") == "profile:wraith"
+        # Register distinct official-format fixture URLs through the actual catalog path.
+        assert page.evaluate("""() => {
+            const card='https://assets.deadlock-api.com/test/card.png';
+            const alt='https://assets.deadlock-api.com/test/selection.png';
+            applyHeroAssets([{display_name:'Wraith',images:{icon_hero_card:card,selection_image:alt}}]);
+            const roster=artMap.get('hero:wraith'), profile=artMap.get('profile:wraith');
+            return roster.indexOf(card)<roster.indexOf(alt) && profile[0]===alt &&
+                allArtKeys().includes('profile:wraith') &&
+                !safeArtUrl('https://clan.fastly.steamstatic.com/unrelated.png') &&
+                !!safeArtUrl(profileReleaseArt.violet);
+        }""")
+        # Offline fallback preserves an older packed roster image even without a profile asset.
+        assert page.evaluate("""() => {
+            const key='hero:wraith', old=artEmbedded[key];
+            artEmbedded[key]='data:image/png;base64,iVBORw0KGgo=';
+            const result=artCandidates('profile:wraith').includes(artEmbedded[key]);
+            if(old===undefined)delete artEmbedded[key];else artEmbedded[key]=old;
+            return result;
+        }""")
+
         page.evaluate("go('heroes')")
         card.locator(".star").click()
         assert card.locator(".star").get_attribute("aria-pressed") == "false"
