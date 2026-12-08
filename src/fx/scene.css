@@ -1,0 +1,400 @@
+/* Decorative layers share the app's theme colors and never intercept input. */
+[data-fx^="scene-"] { pointer-events: none; }
+
+body:has(> [data-fx="scene-atmosphere"]) { isolation: isolate; }
+
+[data-fx="scene-atmosphere"] {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  opacity: .46;
+}
+
+[data-fx="scene-atmosphere"]::before {
+  content: "";
+  position: absolute;
+  inset: 25% -12% -12%;
+  background:
+    radial-gradient(ellipse at 21% 80%, #56897a18, transparent 43%),
+    radial-gradient(ellipse at 84% 65%, #aa7b4923, transparent 38%);
+  animation: scene-fog 22s ease-in-out infinite alternate;
+}
+
+[data-fx="scene-orb"] {
+  position: absolute;
+  inset-inline-start: var(--orb-x);
+  bottom: var(--orb-y);
+  width: var(--orb-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--orb-color);
+  box-shadow: 0 0 9px 2px color-mix(in srgb, var(--orb-color) 60%, transparent);
+  animation: scene-orbit var(--orb-time) ease-in-out var(--orb-delay) infinite alternate;
+}
+
+body.light [data-fx="scene-atmosphere"],
+html.light [data-fx="scene-atmosphere"] { opacity: .32; }
+
+[data-fx="scene-banner"] {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+[data-fx="scene-banner"] canvas {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(73%, 760px);
+  height: 100%;
+  object-fit: cover;
+  object-position: 75% center;
+  mask-image: linear-gradient(90deg, transparent, #000 44%);
+}
+
+.hero-banner:has(.banner-art.ready) [data-fx="scene-banner"] canvas { opacity: .5; }
+
+[data-fx="scene-banner"]::after {
+  content: "";
+  position: absolute;
+  inset: 12% 0 -34% 32%;
+  background: radial-gradient(ellipse at 66% 62%, #9ed8d155, transparent 58%);
+  animation: scene-fog 13s ease-in-out infinite alternate;
+}
+
+[data-fx="scene-banner"] [data-fx="scene-orb"] { z-index: 1; }
+
+[data-fx="scene-title"] {
+  display: inline-block;
+  vertical-align: .06em;
+  margin-inline-end: .32em;
+  width: .74em;
+  height: .74em;
+  opacity: .9;
+}
+
+[data-fx="scene-brand"] {
+  display: block;
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  translate: 0 -50%;
+  width: 28px;
+  height: 28px;
+}
+
+.wordmark:has(> [data-fx="scene-brand"]):not(:has(.brand-art.ready)) {
+  position: relative;
+  padding-inline-start: 36px;
+}
+
+.wordmark:has(.brand-art.ready) > [data-fx="scene-brand"] { display: none; }
+
+.art-fallback:has([data-fx="scene-sigil"]) {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0;
+}
+
+[data-fx="scene-sigil"] {
+  width: 83%;
+  height: 83%;
+  object-fit: contain;
+}
+
+.hero-art:has(img.ready) [data-fx="scene-sigil"],
+.item-art:has(img.ready) [data-fx="scene-sigil"] { visibility: hidden; }
+
+html.art-disabled :is([data-fx="scene-atmosphere"], [data-fx="scene-banner"], [data-fx="scene-title"]) {
+  display: none;
+}
+
+html.art-disabled .item-art:has([data-fx="scene-sigil"]) { display: inline-grid; }
+html.art-disabled [data-fx="scene-sigil"] { visibility: visible !important; }
+
+@keyframes scene-fog {
+  from { transform: translate3d(-2%, 1%, 0); opacity: .44; }
+  to { transform: translate3d(3%, -4%, 0); opacity: .88; }
+}
+
+@keyframes scene-orbit {
+  from { transform: translate3d(-10px, 13px, 0); opacity: .18; }
+  to { transform: translate3d(17px, -22px, 0); opacity: .69; }
+}
+
+[data-fx="scene-atmosphere"][data-scene-paused]::before,
+[data-fx="scene-banner"][data-scene-paused]::after,
+[data-scene-paused] [data-fx="scene-orb"] { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-fx="scene-atmosphere"]::before,
+  [data-fx="scene-banner"]::after,
+  [data-fx="scene-orb"] { animation: none; }
+  [data-fx="scene-orb"] { opacity: .4; }
+}
+
+@media (max-width: 650px) {
+  [data-fx="scene-banner"] canvas { opacity: .63; }
+}
+
+@media print {
+  [data-fx="scene-atmosphere"], [data-fx="scene-banner"] { display: none; }
+}
+/* Give each section its own accent while keeping the shared parchment/gold palette. */
+#heroes { --scene-accent: #e7ad62; }
+#profile { --scene-accent: #c3a3ef; }
+#items { --scene-accent: #96dca1; }
+#draft { --scene-accent: #f1a184; }
+#compare { --scene-accent: #89ddce; }
+#tracker { --scene-accent: #ea97bf; }
+#learn { --scene-accent: #e0c486; }
+
+.page:has([data-fx="scene-title"]) h1:has(> [data-fx="scene-title"]) {
+  text-decoration: underline 1px color-mix(in srgb, var(--scene-accent) 66%, transparent);
+  text-underline-offset: .16em;
+  text-decoration-skip-ink: auto;
+}
+
+[data-fx="scene-title"] {
+  filter: drop-shadow(0 1px 6px color-mix(in srgb, var(--scene-accent) 36%, transparent));
+}
+
+.hero-banner:has([data-fx="scene-banner"]) {
+  border-color: #b18b59;
+  box-shadow: inset 0 0 0 3px #ddb27113, 0 12px 32px #14101954;
+}
+
+.hero-banner:has([data-fx="scene-banner"]) .eyebrow {
+  color: #ffd994;
+}
+
+.wordmark:has(> [data-fx="scene-brand"]) {
+  text-shadow: 0 0 14px #e3a86548;
+}
+
+html.art-disabled .page h1:has(> [data-fx="scene-title"]) {
+  text-decoration: none;
+}
+/* Card color, repeated geometry, and an explicit label communicate each role. */
+[data-scene-kind="control"]   { --role-ink: #c497ff; --role-motif: repeating-radial-gradient(circle at 100% 0, transparent 0 11px, #c497ff30 12px 13px, transparent 14px 22px); }
+[data-scene-kind="support"]   { --role-ink: #88e1b4; --role-motif: radial-gradient(circle, #88e1b463 0 1px, transparent 2px); }
+[data-scene-kind="mobility"]  { --role-ink: #86dff6; --role-motif: repeating-linear-gradient(132deg, transparent 0 11px, #86dff63d 12px 14px, transparent 15px 25px); }
+[data-scene-kind="assassin"]  { --role-ink: #ff92b1; --role-motif: repeating-linear-gradient(63deg, transparent 0 21px, #ff92b154 22px 23px, transparent 24px 34px); }
+[data-scene-kind="brawler"]   { --role-ink: #f1ad79; --role-motif: repeating-linear-gradient(0deg, transparent 0 8px, #f1ad7934 9px 13px, transparent 14px 20px); }
+[data-scene-kind="area"]      { --role-ink: #ffc368; --role-motif: repeating-conic-gradient(from 28deg at 100% 0, transparent 0deg 14deg, #ffc36842 15deg 19deg, transparent 20deg 30deg); }
+[data-scene-kind="precision"] { --role-ink: #a8b9fc; --role-motif: repeating-linear-gradient(90deg, transparent 0 14px, #a8b9fc43 15px 16px, transparent 17px 28px); }
+[data-scene-kind="gunplay"]   { --role-ink: #f4c285; --role-motif: repeating-linear-gradient(112deg, transparent 0 14px, #f4c28538 15px 18px, transparent 19px 25px); }
+[data-scene-kind="trick"]     { --role-ink: #e3a9f0; --role-motif: repeating-conic-gradient(#e3a9f035 0% 25%, transparent 0% 50%); }
+
+.tile[data-scene-kind] {
+  position: relative;
+  isolation: isolate;
+  border-inline-start: 3px solid color-mix(in srgb, var(--role-ink) 78%, var(--line));
+  background-image: radial-gradient(ellipse at 85% 3%, color-mix(in srgb, var(--role-ink) 19%, transparent), transparent 65%);
+}
+
+.tile[data-scene-kind]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 48%;
+  height: 78px;
+  border-start-end-radius: inherit;
+  background-image: var(--role-motif);
+  background-size: 16px 16px;
+  mask-image: linear-gradient(220deg, #000, transparent 80%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.tile[data-scene-kind]:not([data-scene-kind="support"], [data-scene-kind="trick"])::before {
+  background-size: auto;
+}
+
+.tile[data-scene-tier="4"],
+.tile[data-scene-tier="5"] {
+  border-block-start-color: color-mix(in srgb, var(--role-ink) 66%, var(--line));
+}
+
+[data-fx="scene-roles"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+[data-fx="scene-role"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 6px;
+  border: 1px solid color-mix(in srgb, var(--role-ink) 62%, var(--line));
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--role-ink) 13%, var(--surface));
+  color: color-mix(in srgb, var(--role-ink) 68%, var(--fg));
+  font-size: .72rem;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+[data-fx="scene-role"]::before {
+  content: "";
+  width: .72em;
+  height: .72em;
+  flex: 0 0 auto;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+[data-fx="scene-role"][data-scene-kind="control"]::before {
+  background: transparent;
+  transform: none;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--surface), inset 0 0 0 2px currentColor;
+}
+
+[data-fx="scene-role"][data-scene-kind="support"]::before {
+  transform: none;
+  clip-path: polygon(34% 0,66% 0,66% 34%,100% 34%,100% 66%,66% 66%,66% 100%,34% 100%,34% 66%,0 66%,0 34%,34% 34%);
+}
+
+[data-fx="scene-role"][data-scene-kind="mobility"]::before,
+[data-fx="scene-role"][data-scene-kind="assassin"]::before {
+  transform: none;
+  clip-path: polygon(0 0,53% 0,100% 50%,53% 100%,0 100%,47% 50%);
+}
+
+[data-fx="scene-role"][data-scene-kind="brawler"]::before {
+  transform: none;
+  clip-path: polygon(0 0,100% 0,93% 69%,50% 100%,7% 69%);
+}
+
+[data-fx="scene-role"][data-scene-kind="area"]::before {
+  transform: none;
+  clip-path: polygon(50% 0,61% 32%,93% 12%,73% 42%,100% 50%,73% 60%,91% 92%,60% 72%,50% 100%,40% 72%,9% 92%,28% 60%,0 50%,27% 42%,7% 12%,39% 32%);
+}
+
+:is(body,html).light .tile [data-fx="scene-role"] {
+  color: color-mix(in srgb, var(--role-ink) 28%, #192031);
+}
+
+/* Move the existing profile portrait into a full-width hero masthead. */
+.profile-head[data-scene-kind]:has(.hero-art.large) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(172px, 24vw, 300px);
+  padding: clamp(20px, 4vw, 46px);
+  border-color: color-mix(in srgb, var(--role-ink) 63%, #293446);
+  background: linear-gradient(115deg, #171922, color-mix(in srgb, var(--role-ink) 26%, #162032));
+  color: #fff0d8;
+}
+
+.profile-head[data-scene-kind] .hero-art.large {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 auto;
+  width: min(74%, 690px);
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(ellipse at 70% center, color-mix(in srgb, var(--role-ink) 40%, #172135), transparent 75%);
+  mask-image: linear-gradient(90deg, transparent, #000 47%);
+}
+
+.profile-head[data-scene-kind] .hero-art img {
+  object-fit: contain;
+  object-position: right center;
+}
+
+.profile-head[data-scene-kind] [data-fx="scene-sigil"] {
+  width: 72%;
+  height: 110%;
+  opacity: .77;
+  justify-self: end;
+}
+
+.profile-head[data-scene-kind]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #121722 0%, #121722e8 27%, #12172260 67%, #12172226 100%),
+    linear-gradient(0deg, #121722c7, transparent 62%);
+  pointer-events: none;
+}
+
+.profile-head[data-scene-kind] h1 {
+  color: #fff0d8;
+  text-shadow: 0 2px 10px #000c;
+}
+
+.profile-head[data-scene-kind] h1 [data-fx="scene-title"] { display: none; }
+.profile-head[data-scene-kind] p.muted { color: #dedde8; }
+.profile-head[data-scene-kind] [data-fx="scene-role"] { background: #202532; color: var(--role-ink); }
+.profile-head[data-scene-kind] > .star { position: relative; top: auto; right: auto; align-self: start; }
+
+@media (max-width: 560px) {
+  .profile-head[data-scene-kind] .hero-art.large { width: 87%; }
+  .profile-head[data-scene-kind]::before {
+    background: linear-gradient(90deg, #121722f6 0%, #121722bc 43%, #12172235 100%),
+      linear-gradient(0deg, #121722c7, transparent 62%);
+  }
+}
+/* The character backdrop sits behind the entire profile workspace. */
+[data-fx="scene-wallpaper"] {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 76% center;
+}
+
+body:has(#profile:not([hidden])) [data-fx="scene-wallpaper"] { display: block; }
+
+body:has(#profile:not([hidden])) .nav {
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+}
+
+#profile .panel {
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+}
+
+#profile:has(.profile-head[data-scene-kind]) .profile-head {
+  background: linear-gradient(115deg, #201d3ae0, color-mix(in srgb, var(--role-ink) 28%, #19243b60));
+}
+
+#profile:has(.profile-head[data-scene-kind]) .profile-head::before {
+  background: linear-gradient(90deg, #20223ae0 0%, #20223a6c 55%, transparent 100%);
+}
+
+body.light #profile .panel,
+html.light #profile .panel { background: color-mix(in srgb, var(--surface) 92%, transparent); }
+
+@media (max-width: 650px) {
+  [data-fx="scene-wallpaper"] { object-position: 78% center; }
+}
+
+@media print {
+  body:has(#profile:not([hidden])) [data-fx="scene-wallpaper"] { display: none; }
+  #profile .panel { background: var(--surface); }
+}
+#weapons { --scene-accent: #f1b475; }
+
+button[data-fx="scene-role"] {
+  min-height: 24px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+button[data-fx="scene-role"]:hover {
+  border-color: var(--role-ink);
+  background: color-mix(in srgb, var(--role-ink) 29%, var(--surface));
+}

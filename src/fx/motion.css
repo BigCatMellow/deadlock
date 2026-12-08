@@ -1,0 +1,97 @@
+/* Motion layer (duma). Additive only: never changes layout, state or routing.
+   All movement sits inside prefers-reduced-motion: no-preference. */
+
+/* Route progress bar and toast container are created by motion.js (data-fx). */
+.fx-progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:1000;pointer-events:none;
+  background:linear-gradient(90deg,var(--accent),var(--purple),var(--orange));transform-origin:0 50%;transform:scaleX(0);opacity:0}
+.fx-toasts{position:fixed;right:20px;bottom:20px;z-index:1001;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.fx-toast{pointer-events:auto;display:flex;align-items:center;gap:12px;min-width:240px;max-width:min(420px,90vw);
+  padding:14px 18px;border-radius:12px;background:var(--surface2);color:var(--fg);border:1px solid var(--line);
+  box-shadow:0 12px 34px #0006;font-size:1rem;font-weight:650}
+.fx-toast .fx-toast-icon{font-size:1.4rem;color:var(--orange)}
+.fx-burst{position:fixed;width:0;height:0;pointer-events:none;z-index:1002}
+.fx-burst i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--orange);
+  box-shadow:0 0 10px var(--orange)}
+
+/* Scrolled header gets depth. */
+.top{transition:box-shadow .25s ease,background-color .25s ease}
+body.fx-scrolled .top{box-shadow:0 8px 24px #0005}
+
+/* Tiles: hover glow follows the pointer (vars set by motion.js). */
+.tile,.panel,.hero{--mx:50%;--my:0%}
+.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+  background:radial-gradient(420px circle at var(--mx) var(--my),color-mix(in srgb,var(--accent) 16%,transparent),transparent 45%);
+  transition:opacity .25s ease}
+.tile:hover::after{opacity:1}
+.tile:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+
+/* Image loading shimmer: only while an <img> is fetching (has src, not ready). */
+html:not(.art-disabled) .hero-art:has(img[src]:not(.ready))::before,
+html:not(.art-disabled) .item-art:has(img[src]:not(.ready))::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(100deg,transparent 30%,#ffffff1c 50%,transparent 70%) 0 0/250% 100%}
+.hero-art img,.item-art img{transition:opacity .45s ease,transform .6s ease}
+
+@media (prefers-reduced-motion: no-preference){
+  /* Page enter */
+  .page.fx-page-in{animation:fx-page .38s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes fx-page{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  /* Staggered card entrance; --fx-i set per element by motion.js */
+  .fx-in{animation:fx-rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(min(var(--fx-i,0),14) * 45ms)}
+  @keyframes fx-rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+
+  /* Tilt (fine pointers only; vars set by motion.js) */
+  .tile.fx-tilt{transition:transform .18s ease,border-color .2s ease,box-shadow .2s ease;will-change:transform;
+    transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px))}
+  .tile.fx-tilt:hover{--lift:-3px;box-shadow:0 16px 34px #0005}
+
+  /* Ratio bars sweep in */
+  .bar.fx-bar{animation:fx-sweep .9s cubic-bezier(.3,.8,.2,1) both}
+  @keyframes fx-sweep{from{clip-path:inset(0 100% 0 0 round 4px)}to{clip-path:inset(0 0 0 0 round 4px)}}
+
+  /* Art reveal */
+  .hero-art img.ready,.item-art img.ready{animation:fx-art .6s ease both}
+  @keyframes fx-art{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
+  html:not(.art-disabled) .hero-art:has(img[src]:not(.ready))::before,
+  html:not(.art-disabled) .item-art:has(img[src]:not(.ready))::before{animation:fx-shimmer 1.3s linear infinite}
+  @keyframes fx-shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+  .tile:hover .hero-art img.ready{transform:scale(1.06)}
+
+  /* Buttons: press + ripple; primary sheen */
+  button{transition:transform .12s ease,border-color .2s ease,background-color .2s ease,box-shadow .2s ease}
+  button:active:not(:disabled){transform:scale(.96)}
+  .fx-ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.25;transform:scale(0);
+    animation:fx-ripple .55s ease-out forwards}
+  @keyframes fx-ripple{to{transform:scale(1);opacity:0}}
+  button.primary{background-image:linear-gradient(110deg,transparent 35%,#ffffff55 50%,transparent 65%);background-size:250% 100%;background-position:150% 0;background-repeat:no-repeat}
+  button.primary:hover{animation:fx-sheen .9s ease}
+  @keyframes fx-sheen{from{background-position:150% 0}to{background-position:-50% 0}}
+
+  /* Favorite star pop */
+  .star.fx-pop{animation:fx-pop .45s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes fx-pop{0%{transform:scale(1)}40%{transform:scale(1.5) rotate(-12deg)}100%{transform:scale(1)}}
+  .star[aria-pressed=true]{color:var(--orange);text-shadow:0 0 12px color-mix(in srgb,var(--orange) 60%,transparent)}
+
+  /* Nav */
+  .nav a{transition:background-color .2s ease,color .2s ease,box-shadow .25s ease,padding-left .2s ease}
+  .nav a:hover{padding-left:16px}
+  .nav a span[aria-hidden]{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+  .nav a:hover span[aria-hidden],.nav a[aria-current=page] span[aria-hidden]{transform:scale(1.25)}
+
+  /* Dialogs and disclosure */
+  dialog[open]{animation:fx-dialog .28s cubic-bezier(.2,.7,.2,1)}
+  dialog[open]::backdrop{animation:fx-fade .28s ease}
+  @keyframes fx-dialog{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+  @keyframes fx-fade{from{opacity:0}to{opacity:1}}
+  details[open]>summary~*{animation:fx-fade .3s ease}
+
+  /* Toasts and route bar */
+  .fx-toast{animation:fx-toast-in .35s cubic-bezier(.2,.9,.3,1.2) both}
+  .fx-toast.fx-out{animation:fx-toast-out .3s ease forwards}
+  @keyframes fx-toast-in{from{opacity:0;transform:translateY(16px) scale(.95)}to{opacity:1;transform:none}}
+  @keyframes fx-toast-out{to{opacity:0;transform:translateX(30px)}}
+  .fx-progress.fx-run{animation:fx-progress .6s cubic-bezier(.3,.7,.2,1) forwards}
+  @keyframes fx-progress{0%{opacity:1;transform:scaleX(0)}70%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+  .fx-burst i{animation:fx-burst .7s cubic-bezier(.2,.8,.3,1) forwards}
+  @keyframes fx-burst{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+}
