@@ -68,6 +68,17 @@ with sync_playwright() as p:
         page.evaluate("go('hero/wraith')")
         page.locator("#profile .profile-illustration").wait_for(state="attached")
         assert page.locator("#profile .profile-illustration img").get_attribute("data-art") == "profile:wraith"
+        # ZIP 4 profile/navigation adaptation.
+        page.locator("#profile .proto-profile").wait_for()
+        assert page.locator("#profile .proto-stamps .proto-stamp").count() == 2
+        assert page.locator("#profile .proto-abilities button").count() == 4
+        assert page.locator("#profile .proto-actions [data-draft='wraith']").is_visible()
+        assert page.locator("#profile .proto-actions [data-star='wraith']").is_visible()
+        page.locator("#profile .proto-abilities button").first.click()
+        page.locator("#profile .proto-ability-panel").wait_for()
+        assert page.locator("#profile .proto-ability-panel .ability").count() == 4
+        page.locator("#profile .tabbar [data-tab='overview']").click()
+        assert page.locator("#nav .proto-group").count() == 3
         # Register distinct official-format fixture URLs through the actual catalog path.
         assert page.evaluate("""() => {
             const card='https://assets.deadlock-api.com/test/card.png';
