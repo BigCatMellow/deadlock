@@ -1,4 +1,4 @@
-name: Publish concise Deadlock Wiki pages
+name: Publish grouped Deadlock Wiki navigation
 
 on:
   push:
@@ -21,15 +21,15 @@ jobs:
       - name: Check out authorized revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 8f2172e758e7298f83366cd0624d018b229ef0ab
+          ref: 6ad1dc3cb3877b534f33c2f891903d599ddc2101
           persist-credentials: false
 
       - name: Verify publisher
         run: |
-          test "$(git rev-parse HEAD)" = "8f2172e758e7298f83366cd0624d018b229ef0ab"
+          test "$(git rev-parse HEAD)" = "6ad1dc3cb3877b534f33c2f891903d599ddc2101"
           python3 -m py_compile docs/publish-wiki.py
 
-      - name: Rename pages, verify links and publish
+      - name: Publish sidebar only and verify remote
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -43,4 +43,4 @@ jobs:
           export GIT_CONFIG_VALUE_1='github-actions[bot]'
           export GIT_CONFIG_KEY_2='user.email'
           export GIT_CONFIG_VALUE_2='41898282+github-actions[bot]@users.noreply.github.com'
-          python3 docs/publish-wiki.py --push
+          python3 docs/publish-wiki.py --sidebar-only --push
