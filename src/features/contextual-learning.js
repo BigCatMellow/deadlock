@@ -125,6 +125,12 @@
     box.append(make('h3','',key),make('p','',terms[key][0]),make('p','dl-help-example',terms[key][1]));
     return box;
   }
+  function setLearningMode(value){
+    if(!['beginner','standard','compact'].includes(value))return;
+    mode=value;try{localStorage.setItem('deadlock-learning-mode',mode)}catch{}
+    document.querySelectorAll('[data-learning-inline]').forEach(x=>x.remove());clearLabels();scan();
+  }
+  window.companionLearning={get:()=>mode,set:setLearningMode,open:trigger=>openHelp(null,trigger)};
   function openHelp(key, trigger){
     hideTip(); currentTrigger=trigger; dialog.replaceChildren();
     const header=make('div','dialog-head'), title=make('h2','',key||'Deadlock glossary'), close=make('button','','Close'); close.type='button'; close.addEventListener('click',()=>dialog.close()); header.append(title,close); dialog.append(header);
@@ -140,7 +146,7 @@
       dialog.append(make('p','','Search for a game term. The definitions explain general mechanics; check current game tooltips for exact values.'));
       const label=make('label','dl-help-mode','Explanation level: '), select=make('select'); select.setAttribute('aria-label','Explanation level');
       for(const [v,t] of [['beginner','Beginner — extra guidance'],['standard','Standard — help on demand'],['compact','Compact — glossary only']]){const o=make('option','',t);o.value=v;select.append(o)} select.value=mode;
-      select.onchange=()=>{mode=select.value;try{localStorage.setItem('deadlock-learning-mode',mode)}catch{}; document.querySelectorAll('[data-learning-inline]').forEach(x=>x.remove()); clearLabels(); scan()}; label.append(select);dialog.append(label);
+      select.onchange=()=>setLearningMode(select.value); label.append(select);dialog.append(label);
       const search=make('input');search.type='search';search.placeholder='Search terms or definitions';search.setAttribute('aria-label','Search glossary');const list=make('div','dl-help-list');dialog.append(search,list);
       const render=()=>{let q=search.value.trim().toLowerCase();let keys=Object.keys(terms).sort().filter(k=>[k,...terms[k],...[...names].filter(x=>x[1]===k).map(x=>x[0])].join(' ').toLowerCase().includes(q));list.replaceChildren(...(keys.length?keys.map(entry):[make('p','','No matching terms.')]))};search.oninput=render;render();
     }
