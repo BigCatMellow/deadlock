@@ -18,17 +18,23 @@ with sync_playwright() as p:
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.add_init_script("""() => {
-            window.legacyVisibleFrames = 0;
+            window.legacyVisibleFrames = [];
             function frame() {
-                if (document.body && getComputedStyle(document.body).visibility === 'visible' &&
-                    !document.querySelector('#nav .proto-group')) window.legacyVisibleFrames++;
+                if (document.querySelector('#workspace') && document.body &&
+                    getComputedStyle(document.body).visibility === 'visible' &&
+                    Number(getComputedStyle(document.body).opacity) > 0 &&
+                    !document.querySelector('#nav .proto-group')) {
+                    window.legacyVisibleFrames.push({state:document.readyState,classes:document.documentElement.className});
+                }
                 if (document.readyState === 'loading') requestAnimationFrame(frame);
             }
             requestAnimationFrame(frame);
         }""")
         page.goto(HTML + "#home")
         assert not page.evaluate("document.documentElement.classList.contains('companion-booting')")
-        assert page.evaluate("window.legacyVisibleFrames") == 0
+        assert not page.evaluate("window.legacyVisibleFrames"), page.evaluate("window.legacyVisibleFrames")
+        assert page.locator("#nav .proto-group").count() == 3
+        assert page.evaluate("getComputedStyle(document.body).visibility === 'visible' && Number(getComputedStyle(document.body).opacity) > 0")
         page.wait_for_function("Boolean(window.CompanionUX)")
         page.evaluate("artSet(false)")
         for route in ROUTES:
