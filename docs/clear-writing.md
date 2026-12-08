@@ -7,6 +7,7 @@ Use **ASD-STE100-inspired plain technical English** throughout Deadlock Companio
 - Prefer short, active sentences. Aim for 15–20 words or fewer where practical.
 - Explain one idea in each sentence. Give instructions in the order the player performs them.
 - Use the same term for the same mechanic. Keep official game names so players can find them in the game.
+- Do not define a term using the same term or a variation of it. Explain an observable effect with familiar words first. For example, say “purple items improve special abilities” rather than “Spirit items improve Spirit-related effects.” Explain related terms separately.
 - Define unfamiliar terms when they first matter. Add their common aliases to the glossary.
 - Explain what a feature does, why it matters, and how to use it. Give a concrete example when useful.
 - Use direct verbs: choose, shoot, move, heal, buy, wait, check. Avoid unnecessary figurative language.
