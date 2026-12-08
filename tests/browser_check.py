@@ -73,6 +73,16 @@ with sync_playwright() as p:
         assert page.locator("#profile .proto-stamps .proto-stamp").count() == 2
         assert page.locator("#profile .profile-head [data-fx='scene-roles']").count() == 0
         assert page.locator("#profile .proto-deco").is_visible()
+        assert page.locator("#profile .profile-head [data-fx='city-dossier-role']").count() == 0
+        assert page.locator("#profile .proto-copy > .proto-role").count() == 1
+        assert page.locator("#profile .proto-copy > .proto-role").is_visible()
+        assert page.locator("#profile .proto-copy").evaluate("""e => {
+            const kids = [...e.children].filter(n => !n.hidden && getComputedStyle(n).display !== 'none');
+            const title = kids.findIndex(n => n.tagName === 'H1');
+            return title >= 0 && kids[title+1]?.classList.contains('proto-stamps') &&
+                kids[title+2]?.classList.contains('proto-deco') &&
+                kids[title+3]?.classList.contains('proto-role');
+        }""")
         assert page.locator("#profile .proto-abilities button").count() == 4
         assert page.locator("#profile .proto-actions [data-draft='wraith']").is_visible()
         assert page.locator("#profile .proto-actions [data-star='wraith']").is_visible()

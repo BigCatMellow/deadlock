@@ -194,10 +194,8 @@
         let label=info.querySelector('[data-fx="city-dossier-label"]');
         if(!label){label=make('div','dossier-label');info.prepend(label)}
         if(label.textContent!==spec.label)label.textContent=spec.label;
-        const heroData=typeof H!=='undefined'?H.get(hero):null;
-        if(heroData?.role&&spec.mode==='immersive'&&!info.querySelector('[data-fx="city-dossier-role"]')){
-          const description=make('p','dossier-role');description.textContent=heroData.role;info.append(description);
-        }
+        // The redesigned profile renders the role once, below the ink stamps and deco line.
+        info.querySelectorAll('[data-fx="city-dossier-role"]').forEach(node=>node.remove());
       }
     }
     let credit=page.querySelector(':scope > [data-fx="city-credit"]');
