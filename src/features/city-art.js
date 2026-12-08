@@ -136,6 +136,13 @@
     /* Reserve a predictable top-right corner for the favorite control, independent of text width. */
     '#profile .profile-head{position:relative}',
     '#profile .profile-head>.star,#profile .profile-head[data-scene-kind]>.star{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;background:var(--surface2);border-radius:8px}',
+    /* Profile-only illustration: show the full composition rather than a face crop. */
+    '#profile[data-city-mode="immersive"] .profile-head .profile-illustration{position:absolute;right:0;top:0;bottom:0;height:100%;width:64%;border:0;border-radius:0;background:transparent;z-index:-2;mask-image:linear-gradient(90deg,transparent 0%,#000 26%,#000 100%)}',
+    '#profile[data-city-mode="immersive"] .profile-head .profile-illustration img{object-fit:contain;object-position:right bottom;mask-image:none;filter:drop-shadow(0 5px 10px #0005)}',
+    '#profile[data-city-mode="immersive"] .profile-head:has(.profile-illustration img.ready){min-height:clamp(260px,30vw,360px)}',
+    '#profile[data-city-mode="immersive"] .profile-head .profile-illustration:has(img.ready) .art-fallback{visibility:hidden}',
+    'html.art-disabled #profile[data-city-mode="immersive"] .profile-head .profile-illustration{display:none}',
+    '@media(max-width:600px){#profile[data-city-mode="immersive"] .profile-head .profile-illustration{width:74%;mask-image:linear-gradient(90deg,transparent,#000 40%)}#profile[data-city-mode="immersive"] .profile-head:has(.profile-illustration img.ready){min-height:210px}}',
     '#profile .profile-head>.star:focus-visible{outline-offset:2px}',
     '#profile .profile-head:not([data-scene-kind]){padding-inline-end:62px}',
     '@media(prefers-reduced-motion:reduce){[data-fx^="city-"]{animation:none!important;transition:none!important}}',
