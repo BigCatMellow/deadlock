@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script></head><body><script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(1024,1024);renderer.setPixelRatio(1);renderer.setClearColor(0,0);renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.body.append(renderer.domElement);
+const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+window.drawHero=async (id,view)=>{
+ const gltf=await loader.loadAsync('/models/'+id+'.glb');
+ const scene=new THREE.Scene();scene.add(gltf.scene);
+ const clip=gltf.animations.find(a=>/hero.select/i.test(a.name))||gltf.animations[0];
+ if(!clip)throw Error('No pose animation');
+ const mixer=new THREE.AnimationMixer(gltf.scene);mixer.clipAction(clip).play();mixer.setTime(Math.min(.35,clip.duration*.4));
+ gltf.scene.updateMatrixWorld(true);
+ gltf.scene.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.update();o.computeBoundingBox()}});
+ const box=new THREE.Box3().setFromObject(gltf.scene,true);
+ const size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3()),span=Math.max(size.x,size.y,size.z);
+ if(!Number.isFinite(span)||span<=0)throw Error('Invalid model bounds');
+ const dirs={front:[.18,.08,1],back:[-.18,.08,-1],left:[1,.08,.18],right:[-1,.08,-.18]};
+ const dir=new THREE.Vector3(...dirs[view]).normalize();
+ const cam=new THREE.OrthographicCamera(-span,span,span,-span,.01,span*10);
+ cam.position.copy(center).addScaledVector(dir,span*3);cam.lookAt(center);cam.updateMatrixWorld();
+ let x=0,y=0;
+ for(const a of [box.min.x,box.max.x])for(const b of [box.min.y,box.max.y])for(const c of [box.min.z,box.max.z]){
+ const q=new THREE.Vector3(a,b,c).applyMatrix4(cam.matrixWorldInverse);x=Math.max(x,Math.abs(q.x));y=Math.max(y,Math.abs(q.y))}
+ const half=Math.max(x,y)*1.08;cam.left=-half;cam.right=half;cam.top=half;cam.bottom=-half;cam.updateProjectionMatrix();
+ scene.add(new THREE.HemisphereLight(0xf1eee5,0x555966,2));
+ const light=(color,intensity,offset)=>{const l=new THREE.DirectionalLight(color,intensity);l.position.copy(center).add(new THREE.Vector3(...offset).multiplyScalar(span));scene.add(l);scene.add(l.target);l.target.position.copy(center)};
+ light(0xffe9d5,3,[.8,1.5,1.2]);light(0xcbdff7,1.5,[-1,.6,.4]);light(0xe3ddcb,1.2,[0,1,-1.4]);
+ renderer.render(scene,cam);
+ const png=renderer.domElement.toDataURL('image/png').split(',')[1];
+ gltf.scene.traverse(o=>{if(o.isMesh){o.geometry?.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material]){for(const v of Object.values(m||{}))if(v?.isTexture)v.dispose();m?.dispose()}}});
+ return {png,clip:clip.name,time:Math.min(.35,clip.duration*.4),bounds:size.toArray()};
+};
+</script></body></html>
