@@ -1,0 +1,49 @@
+name: Publish Deadlock gameplay wiki
+
+on:
+  push:
+    branches: [docs/wiki-publish]
+    paths: [.github/workflows/publish-gameplay-wiki.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deadlock-gameplay-wiki
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ github.repository == 'BigCatMellow/deadlock' && github.ref == 'refs/heads/docs/wiki-publish' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out exact authorized source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 2cf2abc8a54203b7c088940e21ea5c1e336e855f
+          persist-credentials: false
+
+      - name: Verify staged guide
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "2cf2abc8a54203b7c088940e21ea5c1e336e855f"
+          test "$(find docs/wiki -maxdepth 1 -name 'Gameplay-*.md' | wc -l)" -eq 67
+          test "$(find docs/wiki -maxdepth 1 -name 'Gameplay-Hero-*.md' | wc -l)" -eq 44
+          python3 -m py_compile docs/publish-wiki.py
+
+      - name: Publish gameplay pages only and verify remote
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          export GIT_CONFIG_COUNT=3
+          export GIT_CONFIG_KEY_0='http.https://github.com/.extraheader'
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
+          export GIT_CONFIG_KEY_1='user.name'
+          export GIT_CONFIG_VALUE_1='github-actions[bot]'
+          export GIT_CONFIG_KEY_2='user.email'
+          export GIT_CONFIG_VALUE_2='41898282+github-actions[bot]@users.noreply.github.com'
+          python3 docs/publish-wiki.py --push
