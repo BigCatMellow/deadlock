@@ -3,7 +3,7 @@ Run: pip install playwright; python -m playwright install chromium; python tests
 External requests are blocked so this also exercises offline fallbacks.
 """
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 import json
 import re
 
@@ -342,16 +342,23 @@ with sync_playwright() as p:
         page.locator("[data-match-reset]").wait_for()
         if page.locator("[data-match-reset]").is_disabled():
             page.locator(".mb-toggle[data-item-tip]").first.click()
+        marks_before_reset = page.evaluate("companionMatchData.get().wraith || []")
+        assert marks_before_reset
         page.locator("[data-match-reset]").click()
         dialog = page.locator(".pol-confirm")
         dialog.wait_for(state="visible")
         assert dialog.locator(".pol-c-no").evaluate("e => e === document.activeElement")
         page.keyboard.press("Escape")
-        dialog.wait_for(state="hidden")
+        # A native dialog becomes hidden before its queued close event settles.
+        dialog.wait_for(state="detached")
         assert not page.locator("[data-match-reset]").is_disabled()
+        assert page.evaluate("companionMatchData.get().wraith || []") == marks_before_reset
         page.locator("[data-match-reset]").click()
         dialog.get_by_role("button", name="Reset match", exact=True).click()
-        assert page.locator("[data-match-reset]").is_disabled()
+        # Wait for the asynchronous confirmation and resulting rerender, not just the click.
+        dialog.wait_for(state="detached")
+        expect(page.locator("[data-match-reset]")).to_be_disabled()
+        assert page.evaluate("companionMatchData.get().wraith || []") == []
         page.evaluate("document.getElementById('exportData').click()")
         page.locator(".fx-telegram").wait_for(state="visible")
         assert page.locator(".fx-telegram").count() == 1
