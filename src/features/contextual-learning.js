@@ -13,7 +13,7 @@
     'Spirit resistance': ['Reduces incoming Spirit damage.','Choose it when Spirit damage is the main threat.'],
     'Resistance shred': ['An effect that reduces a target’s resistance.','Your team can deal more damage of the relevant type.'],
     'Resistance': ['Reduces incoming damage of a specified type.','Check whether an item protects against bullet or Spirit damage.'],
-    'Health': ['The amount of damage you can take before you die.','More maximum health gives you a larger health pool.'],
+    'Health': ['Your current ability to withstand damage before you die.','More maximum health gives you a larger health pool.'],
     'Regeneration': ['Restores health over time.','Recover between fights without relying on an immediate heal.'],
     'Lifesteal': ['Restores health when you deal eligible damage.','Check which damage type and targets the effect applies to.'],
     'Sustain': ['Your ability to remain in combat or recover between fights.','Healing, regeneration and lifesteal can help.'],
@@ -57,6 +57,7 @@
     'Parry': ['A defensive action used against eligible melee attacks.','Time it to meet an incoming melee attack.'],
     'Ultimate': ['A hero’s fourth core ability.','Plan important fights around its availability.'],
     'DPS': ['Damage per second.','This is a rate, not the total damage from one attack.'],
+    'Fire rate': ['How often a weapon fires.','A higher rate can increase damage over time if the shots hit.'],
     'RPM': ['Rounds per minute.','A higher number means more rounds fired per minute, not necessarily more damage.'],
     'Magazine': ['The number of rounds available before reloading.','A large magazine lets you shoot for longer before a reload.'],
     'Burst': ['Several rounds fired in a short group.','Keep your aim on the target until the burst ends.'],
@@ -91,7 +92,7 @@
     'Matchup': ['How your hero or team interacts with particular opponents.','Change your items if the enemy has strong healing or control.'],
     'Utility': ['An effect that helps without relying only on damage.','Movement, protection and control can help your team.']
   };
-  const aliases = {'anti heal':'Anti-heal','antiheal':'Anti-heal','on hit':'On-hit','lifesteal':'Lifesteal','burst fire':'Burst','bursts':'Burst','mag':'Magazine','aoe':'Area damage','area of effect':'Area damage','shred':'Resistance shred','brawler':'Tank / brawler','tank':'Tank / brawler','peel':'Peeling','rotate':'Rotate','rotations':'Rotate','farming':'Farm','firing rate':'RPM','fire rate':'RPM','rounds per minute':'RPM','crowd control cleanse debuff':'Cleanse','build distribution':'Build mix','best heuristic fit':'Heuristic'};
+  const aliases = {'anti heal':'Anti-heal','antiheal':'Anti-heal','on hit':'On-hit','lifesteal':'Lifesteal','burst fire':'Burst','bursts':'Burst','mag':'Magazine','aoe':'Area damage','area of effect':'Area damage','shred':'Resistance shred','brawler':'Tank / brawler','tank':'Tank / brawler','peel':'Peeling','rotate':'Rotate','rotations':'Rotate','farming':'Farm','firing rate':'Fire rate','rounds per minute':'RPM','crowd control cleanse debuff':'Cleanse','build distribution':'Build mix','best heuristic fit':'Heuristic'};
   const names = new Map(Object.keys(terms).map(k => [k.toLowerCase(), k]));
   Object.entries(aliases).forEach(([k,v]) => names.set(k,v));
   const regex = new RegExp('\\b(?:'+[...names.keys()].sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&')).join('|')+')\\b','gi');
@@ -141,7 +142,7 @@
   }
   dialog.addEventListener('close',()=>{if(currentTrigger?.isConnected)currentTrigger.focus();currentTrigger=null});
   function btn(key,label){
-    const b=make('button','dl-help-btn',label||key+' ?');b.type='button';
+    const b=make('button','dl-help-btn',label||key+' ?');b.type='button'; b.title=key+': '+terms[key][0];
     b.setAttribute('aria-label',key+': '+terms[key][0]+' Open explanation.');
     b.addEventListener('pointerenter',()=>showTip(b,key));b.addEventListener('pointerleave',hideTip);
     b.addEventListener('focus',()=>showTip(b,key));b.addEventListener('blur',hideTip);
@@ -180,7 +181,7 @@
       for(const row of scope.querySelectorAll('.bar-label')){
         for(const span of row.querySelectorAll(':scope > span:not([data-fx])')){
           const key=span.textContent.match(/^(Weapon|Vitality|Spirit)\s+\d+%/)?.[1];
-          if(key)inline(span,[key],'dl-help');
+          if(key&&!span.querySelector('[data-learning-inline]')){const group=make('span','dl-help');group.dataset.learningInline='';group.append(btn(key,'?'));span.append(group)}
         }
         if(!row.querySelector(':scope > [data-learning-inline]')){
           const group=make('span','dl-help');group.dataset.learningInline='';group.append(btn('Build mix','What do % mean?'));row.append(group);
