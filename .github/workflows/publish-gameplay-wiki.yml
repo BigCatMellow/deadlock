@@ -1,4 +1,4 @@
-name: Publish illustrated Deadlock Wiki
+name: Publish Deadlock MOBA fundamentals Wiki
 
 on:
   push:
@@ -21,15 +21,15 @@ jobs:
       - name: Check out authorized revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: dc4349b1654e2b77382440881b916e7561e6e204
+          ref: 07e4e2bf5c1cff087d08b4e6d6b59efebfe1cfaa
           persist-credentials: false
 
       - name: Verify publisher
         run: |
-          test "$(git rev-parse HEAD)" = "dc4349b1654e2b77382440881b916e7561e6e204"
+          test "$(git rev-parse HEAD)" = "07e4e2bf5c1cff087d08b4e6d6b59efebfe1cfaa"
           python3 -m py_compile docs/publish-wiki.py
 
-      - name: Publish artwork only and verify remote
+      - name: Publish fundamentals only and verify remote
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -43,4 +43,4 @@ jobs:
           export GIT_CONFIG_VALUE_1='github-actions[bot]'
           export GIT_CONFIG_KEY_2='user.email'
           export GIT_CONFIG_VALUE_2='41898282+github-actions[bot]@users.noreply.github.com'
-          python3 docs/publish-wiki.py --art-only --push
+          python3 docs/publish-wiki.py --fundamentals-only --push
