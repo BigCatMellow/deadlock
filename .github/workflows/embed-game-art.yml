@@ -33,8 +33,8 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git show accac16b67cbbdd4d6f87d2b0d8ec824bb4219b9:.github/workflows/embed-game-art.yml > .github/workflows/embed-game-art.yml
-          git add -- dist/Deadlock_Companion.html .github/workflows/embed-game-art.yml
-          test "$(git diff --cached --name-only)" = "$(printf '%s\n' .github/workflows/embed-game-art.yml dist/Deadlock_Companion.html)"
-          git commit -m "Build and verify reconciled standalone and restore branch workflow"
+          git add -- dist/Deadlock_Companion.html
+          git diff --cached --quiet && exit 0
+          test "$(git diff --cached --name-only)" = "dist/Deadlock_Companion.html"
+          git commit -m "Build and verify reconciled standalone"
           git push origin HEAD:refs/heads/ui/roster-filter-modal
