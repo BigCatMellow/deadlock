@@ -1,0 +1,692 @@
+{
+  "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library",
+  "source_page": "https://forums.playdeadlock.com/resources/deadlock-graphical-library.30/",
+  "source_folder": "https://drive.google.com/drive/folders/1m-vTnqd4oC1Vu9WIn0X03bIZWH1cLnfX",
+  "source_readme": "https://docs.google.com/document/d/1GlJF35nvhPRPUsr6J27vsJfyJo1glhJQwnBkadd0-NM/edit",
+  "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+  "scope": "Only current guide heroes; creator explicitly provides the assets for public community use and asks for credit or link. Full-body framing and current appearance require visual review.",
+  "expected": 44,
+  "downloaded": 23,
+  "approved": 0,
+  "profile_activation": false,
+  "heroes": [
+    {
+      "name": "Abrams",
+      "id": "abrams",
+      "source": null,
+      "status": "missing-source"
+    },
+    {
+      "name": "Apollo",
+      "id": "apollo",
+      "source": {
+        "id": "13SU3RgIG9Pfx7YDXSN4CfFCpFfcewmbA",
+        "url": "https://drive.google.com/file/d/13SU3RgIG9Pfx7YDXSN4CfFCpFfcewmbA/view?usp=drivesdk",
+        "bytes": 2758540,
+        "filename": "Apollo.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/apollo/render.webp",
+      "source_dimensions": [
+        2305,
+        2105
+      ],
+      "dimensions": [
+        1200,
+        1096
+      ],
+      "bytes": 116262,
+      "sha256": "bc5fec713bb5b838977f05b8e2fabea3ea5a77cfcb771ff466a168afc7427951",
+      "source_sha256": "24944ab73f6f6c10ce0e84f91a7e05a9aa43e6219298102fd09a4270b01ff449",
+      "visual_review": "pending"
+    },
+    {
+      "name": "Baba",
+      "id": "baba",
+      "source": null,
+      "status": "missing-source"
+    },
+    {
+      "name": "Bebop",
+      "id": "bebop",
+      "source": null,
+      "status": "missing-source"
+    },
+    {
+      "name": "Billy",
+      "id": "billy",
+      "source": {
+        "id": "14nN6P4Wnx47ysLNJ4dyynYs4xrR-zjl9",
+        "url": "https://drive.google.com/file/d/14nN6P4Wnx47ysLNJ4dyynYs4xrR-zjl9/view?usp=drivesdk",
+        "bytes": 3758056,
+        "filename": "Billy.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/billy/render.webp",
+      "source_dimensions": [
+        2614,
+        2153
+      ],
+      "dimensions": [
+        1200,
+        988
+      ],
+      "bytes": 130494,
+      "sha256": "f9060e1078332d434c770908d2335947fec4ac276d776cc13e3718b97000cdf6",
+      "source_sha256": "7917c6be0b3ab7708d0efc8447b018225e6946d03c0e9d83b2841883a93c5cd1",
+      "visual_review": "pending"
+    },
+    {
+      "name": "Calico",
+      "id": "calico",
+      "source": {
+        "id": "1Fe6Pum2RvVRJX_cdPaiMOwuLMA1PHDfA",
+        "url": "https://drive.google.com/file/d/1Fe6Pum2RvVRJX_cdPaiMOwuLMA1PHDfA/view?usp=drivesdk",
+        "bytes": 2576887,
+        "filename": "Calico.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/calico/render.webp",
+      "source_dimensions": [
+        1932,
+        2160
+      ],
+      "dimensions": [
+        1073,
+        1200
+      ],
+      "bytes": 101218,
+      "sha256": "93ce8330cd01408afd9bdb42c14c4d9892312df52376d5d4e1aab7e9a18e3e70",
+      "source_sha256": "5618256fa694b469bc7df230c3f277444ba7c7f926b9a2fb7446d95607a9219d",
+      "visual_review": "pending"
+    },
+    {
+      "name": "Celeste",
+      "id": "celeste",
+      "source": null,
+      "status": "missing-source"
+    },
+    {
+      "name": "Deadman Danny",
+      "id": "deadman-danny",
+      "source": null,
+      "status": "missing-source"
+    },
+    {
+      "name": "Drifter",
+      "id": "drifter",
+      "source": {
+        "id": "1V8CxJ516j5aayQ_yyWgkfNoJlAAPwHJt",
+        "url": "https://drive.google.com/file/d/1V8CxJ516j5aayQ_yyWgkfNoJlAAPwHJt/view?usp=drivesdk",
+        "bytes": 4009625,
+        "filename": "Drifter.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/drifter/render.webp",
+      "source_dimensions": [
+        2702,
+        2160
+      ],
+      "dimensions": [
+        1200,
+        959
+      ],
+      "bytes": 82620,
+      "sha256": "97aee4f292575e45c61faf1a5fce42788d28e992e4bfaedf9d308cd59ae3a8f9",
+      "source_sha256": "c327f4c11dc28cd8f04a3d8f758fc0f9639684a6f828fb4971f00f783950da96",
+      "visual_review": "pending"
+    },
+    {
+      "name": "Dynamo",
+      "id": "dynamo",
+      "source": {
+        "id": "1Sb-shWUjiUFo8FOKKeVUo4_DdhnEdZOD",
+        "url": "https://drive.google.com/file/d/1Sb-shWUjiUFo8FOKKeVUo4_DdhnEdZOD/view?usp=drivesdk",
+        "bytes": 5754375,
+        "filename": "Dynamo.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/dynamo/render.webp",
+      "source_dimensions": [
+        2053,
+        2154
+      ],
+      "dimensions": [
+        1144,
+        1200
+      ],
+      "bytes": 174688,
+      "sha256": "d51377e30c3d71edcd913c329c1dd2d5ecf5e240272cb210245dba3c1b96c6dd",
+      "source_sha256": "b4d379ace6607132130bf35d600be05563d82679cefe79efc309d29953b3df15",
+      "visual_review": "pending"
+    },
+    {
+      "name": "Graves",
+      "id": "graves",
+      "source": null,
+      "status": "missing-source"
+    },
+    {
+      "name": "Grey Talon",
+      "id": "grey-talon",
+      "source": {
+        "id": "1W6yobDjhfAFTIr1oUj4ecQCT5ieJhE3V",
+        "url": "https://drive.google.com/file/d/1W6yobDjhfAFTIr1oUj4ecQCT5ieJhE3V/view?usp=drivesdk",
+        "bytes": 1774161,
+        "filename": "GreyTalon.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/grey-talon/render.webp",
+      "source_dimensions": [
+        1791,
+        2118
+      ],
+      "dimensions": [
+        1015,
+        1200
+      ],
+      "bytes": 100910,
+      "sha256": "6d1cd94dbfda6e8babf2b1c6afeb0034dc5040ecd001756d782700dcc7e57233",
+      "source_sha256": "e91f4206e7b6e465d5fab5ec1ebdb0f73ab5ca9d41ee3c7d6f103093084aded8",
+      "visual_review": "pending"
+    },
+    {
+      "name": "Haze",
+      "id": "haze",
+      "source": {
+        "id": "1DdLSrgA7iJlmtKRGtCDFWd3HzRPKpthp",
+        "url": "https://drive.google.com/file/d/1DdLSrgA7iJlmtKRGtCDFWd3HzRPKpthp/view?usp=drivesdk",
+        "bytes": 1133427,
+        "filename": "Haze.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/haze/render.webp",
+      "source_dimensions": [
+        1446,
+        2143
+      ],
+      "dimensions": [
+        810,
+        1200
+      ],
+      "bytes": 86208,
+      "sha256": "ca9e3f1dcc908b601d2609ad9e682e43efa56304d13e4c50ef0bd17744791a75",
+      "source_sha256": "742fb593f4a7faa075bafad5f6f4ae654f5eec621012c289ebdabd09bf660d2d",
+      "visual_review": "pending"
+    },
+    {
+      "name": "Holliday",
+      "id": "holliday",
+      "source": null,
+      "status": "missing-source"
+    },
+    {
+      "name": "Infernus",
+      "id": "infernus",
+      "source": null,
+      "status": "missing-source"
+    },
+    {
+      "name": "Ivy",
+      "id": "ivy",
+      "source": {
+        "id": "1RERknQa-9sA7pGY3webtuVkSGIuFRw5g",
+        "url": "https://drive.google.com/file/d/1RERknQa-9sA7pGY3webtuVkSGIuFRw5g/view?usp=drivesdk",
+        "bytes": 3287494,
+        "filename": "Ivy.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/ivy/render.webp",
+      "source_dimensions": [
+        1998,
+        1959
+      ],
+      "dimensions": [
+        1200,
+        1177
+      ],
+      "bytes": 156076,
+      "sha256": "bd6f950a0d6674650895e9dd26aa707feedc91a22b58d06ca19522a789aecbb5",
+      "source_sha256": "4d2974af2cce5304ca03acc667f37c6e03632bbf755e69f3fd6679d47e640600",
+      "visual_review": "pending"
+    },
+    {
+      "name": "Kelvin",
+      "id": "kelvin",
+      "source": {
+        "id": "1FNA8WWPb7V7QIhTeEPuKFBqyrL8BQPR6",
+        "url": "https://drive.google.com/file/d/1FNA8WWPb7V7QIhTeEPuKFBqyrL8BQPR6/view?usp=drivesdk",
+        "bytes": 4825882,
+        "filename": "Kelvin.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/kelvin/render.webp",
+      "source_dimensions": [
+        2249,
+        2153
+      ],
+      "dimensions": [
+        1200,
+        1149
+      ],
+      "bytes": 170520,
+      "sha256": "228d754144e1fcf345bdccc61d4ac2dacf98a4b85a9f1206a02746d4d7f70078",
+      "source_sha256": "bdf54351e7c5be3c8d1e5ed744942ce281a3714c2574768ecaf3eba1349aa4a1",
+      "visual_review": "pending"
+    },
+    {
+      "name": "Lady Geist",
+      "id": "lady-geist",
+      "source": null,
+      "status": "missing-source"
+    },
+    {
+      "name": "Lash",
+      "id": "lash",
+      "source": {
+        "id": "1-4TX7q3QyJyKfBflBno6g741aM77XygP",
+        "url": "https://drive.google.com/file/d/1-4TX7q3QyJyKfBflBno6g741aM77XygP/view?usp=drivesdk",
+        "bytes": 2340019,
+        "filename": "Lash.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/lash/render.webp",
+      "source_dimensions": [
+        2210,
+        2091
+      ],
+      "dimensions": [
+        1200,
+        1135
+      ],
+      "bytes": 115360,
+      "sha256": "3bf6903265e05c648ff1187cb2af54aabb3c2915cc83cf8b34b9e583cd9f8343",
+      "source_sha256": "5b28bc5665ec9d0828292308d3fc377092c99d75e107276ae4b1b141cf5715aa",
+      "visual_review": "pending"
+    },
+    {
+      "name": "McGinnis",
+      "id": "mcginnis",
+      "source": null,
+      "status": "missing-source"
+    },
+    {
+      "name": "Mina",
+      "id": "mina",
+      "source": {
+        "id": "1r94IYEhPNXpiWqmSUIRmYFpPbUpjqFuV",
+        "url": "https://drive.google.com/file/d/1r94IYEhPNXpiWqmSUIRmYFpPbUpjqFuV/view?usp=drivesdk",
+        "bytes": 1689259,
+        "filename": "Mina.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/mina/render.webp",
+      "source_dimensions": [
+        1713,
+        2143
+      ],
+      "dimensions": [
+        961,
+        1200
+      ],
+      "bytes": 108518,
+      "sha256": "3a003c3013b0ba1cbb56f86cc9dabd0b76cd7161ac9ccb4d8b3a9c484e33d11f",
+      "source_sha256": "e005cc02bb2a12b00a63d6012824e560c3b952e7d0233ed325872517873829be",
+      "visual_review": "pending"
+    },
+    {
+      "name": "Mirage",
+      "id": "mirage",
+      "source": {
+        "id": "1HdZHo9KT8X_GX-cN67q9A1NJ2hJlKyf3",
+        "url": "https://drive.google.com/file/d/1HdZHo9KT8X_GX-cN67q9A1NJ2hJlKyf3/view?usp=drivesdk",
+        "bytes": 3217655,
+        "filename": "Mirage.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/mirage/render.webp",
+      "source_dimensions": [
+        1966,
+        2156
+      ],
+      "dimensions": [
+        1094,
+        1200
+      ],
+      "bytes": 134198,
+      "sha256": "90be32b98b99d51daf729d70b9087e66618431b8ab1bf7a6c6d77d8b66f9b250",
+      "source_sha256": "d9eb6e2e8764b15707e98cdb44725ff06f660e4f1ec4cc2b00ea5782c0ca30ec",
+      "visual_review": "pending"
+    },
+    {
+      "name": "Mo & Krill",
+      "id": "mo-krill",
+      "source": {
+        "id": "1HtQA7ZaaNuV0WYfTnwRqn0QMgQfhvnRN",
+        "url": "https://drive.google.com/file/d/1HtQA7ZaaNuV0WYfTnwRqn0QMgQfhvnRN/view?usp=drivesdk",
+        "bytes": 5605385,
+        "filename": "Mo & Krill.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/mo-krill/render.webp",
+      "source_dimensions": [
+        2673,
+        2158
+      ],
+      "dimensions": [
+        1200,
+        969
+      ],
+      "bytes": 125900,
+      "sha256": "c26d11824e8d063918edf747ec9d9b4c367bf5d3af46d683ddc4a58b344578d8",
+      "source_sha256": "f619d1655d40559316c853b50c09f1943d7508eef00cf2a297101e074f2c807d",
+      "visual_review": "pending"
+    },
+    {
+      "name": "Nurse Harrow",
+      "id": "nurse-harrow",
+      "source": null,
+      "status": "missing-source"
+    },
+    {
+      "name": "Paige",
+      "id": "paige",
+      "source": null,
+      "status": "missing-source"
+    },
+    {
+      "name": "Paradox",
+      "id": "paradox",
+      "source": {
+        "id": "1HgE5SBS1dU8oJNxq-xTGHw36zQr-XM_g",
+        "url": "https://drive.google.com/file/d/1HgE5SBS1dU8oJNxq-xTGHw36zQr-XM_g/view?usp=drivesdk",
+        "bytes": 2310090,
+        "filename": "Paradox.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/paradox/render.webp",
+      "source_dimensions": [
+        2376,
+        2047
+      ],
+      "dimensions": [
+        1200,
+        1034
+      ],
+      "bytes": 103012,
+      "sha256": "ab912892f51dc7b95bd36b2a4e3a6758f50efc8e852c6bc3b5d06bdb453e79dc",
+      "source_sha256": "4b8895b4f3632598902330569fb87c3e85690920d5c6ec00a25a18c65eac03fb",
+      "visual_review": "pending"
+    },
+    {
+      "name": "Pocket",
+      "id": "pocket",
+      "source": {
+        "id": "1WGfWiVTHkFUPmcYBFXnAZynqnw8IZO7F",
+        "url": "https://drive.google.com/file/d/1WGfWiVTHkFUPmcYBFXnAZynqnw8IZO7F/view?usp=drivesdk",
+        "bytes": 3740135,
+        "filename": "Pocket.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/pocket/render.webp",
+      "source_dimensions": [
+        2623,
+        2144
+      ],
+      "dimensions": [
+        1200,
+        981
+      ],
+      "bytes": 129138,
+      "sha256": "c36d0f8b95628e41bdcc55e00b856f7ed3ec6b3be658ade13d576d8d26079e37",
+      "source_sha256": "211f6867c4d80888cd265e0046039ae9f9c62c95a1f49c74ac1acad5fd5fb124",
+      "visual_review": "pending"
+    },
+    {
+      "name": "Rat King",
+      "id": "rat-king",
+      "source": null,
+      "status": "missing-source"
+    },
+    {
+      "name": "Rem",
+      "id": "rem",
+      "source": {
+        "id": "1q0GukhNps4t9fyTSbnCfbL01USjN0-ph",
+        "url": "https://drive.google.com/file/d/1q0GukhNps4t9fyTSbnCfbL01USjN0-ph/view?usp=drivesdk",
+        "bytes": 1691478,
+        "filename": "Rem.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/rem/render.webp",
+      "source_dimensions": [
+        1414,
+        1908
+      ],
+      "dimensions": [
+        862,
+        1200
+      ],
+      "bytes": 113392,
+      "sha256": "f9c5d9a540ae6a479fd638e5e64a32803239f29024c2f661cf148b8edace72a0",
+      "source_sha256": "28c6705a862f1a6cf57deb5b242eb409b7a0bbf469c9aa59c11a2def479f3396",
+      "visual_review": "pending"
+    },
+    {
+      "name": "Seven",
+      "id": "seven",
+      "source": {
+        "id": "1ZljYW6_13UtLlLFk9AlS4pXHymNBQsDe",
+        "url": "https://drive.google.com/file/d/1ZljYW6_13UtLlLFk9AlS4pXHymNBQsDe/view?usp=drivesdk",
+        "bytes": 3159919,
+        "filename": "Seven.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/seven/render.webp",
+      "source_dimensions": [
+        2112,
+        2081
+      ],
+      "dimensions": [
+        1200,
+        1182
+      ],
+      "bytes": 179476,
+      "sha256": "d750fac54d2eb2102acd25d0aad2c133e7904c804c0e29e8803b609d4b710a3f",
+      "source_sha256": "b9b81dc32be206d21abbfd787f26de7cb02e11d726b0da8647c974eb87ab6c53",
+      "visual_review": "pending"
+    },
+    {
+      "name": "Shiv",
+      "id": "shiv",
+      "source": null,
+      "status": "missing-source"
+    },
+    {
+      "name": "Silver",
+      "id": "silver",
+      "source": null,
+      "status": "missing-source"
+    },
+    {
+      "name": "Sinclair",
+      "id": "sinclair",
+      "source": {
+        "id": "15sz8siGhrltst4P6FE4Ejc7pDHBsIQmT",
+        "url": "https://drive.google.com/file/d/15sz8siGhrltst4P6FE4Ejc7pDHBsIQmT/view?usp=drivesdk",
+        "bytes": 1488666,
+        "filename": "Sinclair.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/sinclair/render.webp",
+      "source_dimensions": [
+        1437,
+        2061
+      ],
+      "dimensions": [
+        837,
+        1200
+      ],
+      "bytes": 61002,
+      "sha256": "0f9db3dd04faf7c9f59b3e735d0762fa2decc8e5ce2107163aec8eb333c13b85",
+      "source_sha256": "4b8f9cabfb17b8ca524edf46554331f05f22f5fc41643a3dfa92f3a1b0f8dfc6",
+      "visual_review": "pending"
+    },
+    {
+      "name": "Solomon",
+      "id": "solomon",
+      "source": null,
+      "status": "missing-source"
+    },
+    {
+      "name": "The Doorman",
+      "id": "the-doorman",
+      "source": {
+        "id": "1qhBnJzItglWjp7oSO-MCmfYFqEU-ci7F",
+        "url": "https://drive.google.com/file/d/1qhBnJzItglWjp7oSO-MCmfYFqEU-ci7F/view?usp=drivesdk",
+        "bytes": 2197684,
+        "filename": "Doorman.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/the-doorman/render.webp",
+      "source_dimensions": [
+        2216,
+        2030
+      ],
+      "dimensions": [
+        1200,
+        1099
+      ],
+      "bytes": 135142,
+      "sha256": "a97671f62b3c5556702d87b27fc40dd1187d8590a18b0c185650fce5fa1695b0",
+      "source_sha256": "d1ca17fa4005220838b6994983105f10520a7b19c0d8a17c2ca0263221f8f6ac",
+      "visual_review": "pending"
+    },
+    {
+      "name": "Venator",
+      "id": "venator",
+      "source": null,
+      "status": "missing-source"
+    },
+    {
+      "name": "Victor",
+      "id": "victor",
+      "source": null,
+      "status": "missing-source"
+    },
+    {
+      "name": "Vindicta",
+      "id": "vindicta",
+      "source": {
+        "id": "19qLni6YXVte2ucr_3SvP0wQeglmIlqiB",
+        "url": "https://drive.google.com/file/d/19qLni6YXVte2ucr_3SvP0wQeglmIlqiB/view?usp=drivesdk",
+        "bytes": 1778766,
+        "filename": "Vindicta.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/vindicta/render.webp",
+      "source_dimensions": [
+        2286,
+        2103
+      ],
+      "dimensions": [
+        1200,
+        1104
+      ],
+      "bytes": 101254,
+      "sha256": "e006374e0f2fce15c956fd76e884a2e917b3689afa2e9458963572e880db369c",
+      "source_sha256": "da7ef1a5d3a33b81d6148db1bddcd4f428440e72ef763be72545fe4a5ebfa77d",
+      "visual_review": "pending"
+    },
+    {
+      "name": "Violet",
+      "id": "violet",
+      "source": null,
+      "status": "missing-source"
+    },
+    {
+      "name": "Viscous",
+      "id": "viscous",
+      "source": {
+        "id": "15G4KoD0odS4LdBRDq8UHEBx1zNeHoJC7",
+        "url": "https://drive.google.com/file/d/15G4KoD0odS4LdBRDq8UHEBx1zNeHoJC7/view?usp=drivesdk",
+        "bytes": 2085056,
+        "filename": "Viscous.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/viscous/render.webp",
+      "source_dimensions": [
+        1320,
+        2034
+      ],
+      "dimensions": [
+        779,
+        1200
+      ],
+      "bytes": 102334,
+      "sha256": "a249876af1650725f852aed29de5e8bc33f5d548eaf87ae36c7dff2dcf8e9dca",
+      "source_sha256": "fdec462ee718745794b44cd30b3cbe1d774846d1a7b47c9f54036d9c42f5a6f3",
+      "visual_review": "pending"
+    },
+    {
+      "name": "Vyper",
+      "id": "vyper",
+      "source": {
+        "id": "12AxlrnZo0kfySeB8uYrDa00nX8EdIUyX",
+        "url": "https://drive.google.com/file/d/12AxlrnZo0kfySeB8uYrDa00nX8EdIUyX/view?usp=drivesdk",
+        "bytes": 1496723,
+        "filename": "Vyper.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/vyper/render.webp",
+      "source_dimensions": [
+        2708,
+        1749
+      ],
+      "dimensions": [
+        1200,
+        775
+      ],
+      "bytes": 70776,
+      "sha256": "8bb2b328964decd30db5d3c5eeff7bf92c87b4114fdc351970eeb2427d85fdbd",
+      "source_sha256": "0e82553f32afa01a1111b1bc24ae14d869fd79c4ea4f71c5719a4cddd965d148",
+      "visual_review": "pending"
+    },
+    {
+      "name": "Warden",
+      "id": "warden",
+      "source": {
+        "id": "1NljchhSgn3-BHiW9iOWiYhHSis6fsQTQ",
+        "url": "https://drive.google.com/file/d/1NljchhSgn3-BHiW9iOWiYhHSis6fsQTQ/view?usp=drivesdk",
+        "bytes": 3960571,
+        "filename": "Warden.png"
+      },
+      "status": "candidate",
+      "path": "docs/wiki/art/hero-renders/warden/render.webp",
+      "source_dimensions": [
+        2306,
+        2107
+      ],
+      "dimensions": [
+        1200,
+        1096
+      ],
+      "bytes": 115476,
+      "sha256": "ed71b3f83b2f188cd1dda80c2e6e3c3aab40987e2484c50a70a503ecbe3a9e8d",
+      "source_sha256": "15051e11f231c4445498b33193a5fef80ff5b5f101927c32854500e00e524d49",
+      "visual_review": "pending"
+    },
+    {
+      "name": "Wraith",
+      "id": "wraith",
+      "source": null,
+      "status": "missing-source"
+    },
+    {
+      "name": "Yamato",
+      "id": "yamato",
+      "source": null,
+      "status": "missing-source"
+    }
+  ]
+}
