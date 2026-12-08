@@ -85,6 +85,16 @@ with sync_playwright() as p:
         }""")
         assert page.locator("#profile .proto-abilities button").count() == 4
         assert page.locator("#profile .proto-actions [data-draft='wraith']").is_visible()
+        # Tactile polish is applied to both primary and secondary actions without altering layout.
+        primary = page.locator("#profile .proto-actions button.primary")
+        secondary = page.locator("#profile .proto-actions button[data-compare]")
+        for action in (primary, secondary):
+            assert action.evaluate("(e)=>getComputedStyle(e).boxShadow") != "none"
+            assert action.evaluate("(e)=>getComputedStyle(e).transitionDuration") == "0s"
+            assert action.bounding_box()["height"] >= 44
+            action.focus()
+            assert action.evaluate("(e)=>getComputedStyle(e).outlineStyle") == "solid"
+        secondary.evaluate('(e)=>e.blur()')
         assert page.locator("#profile .proto-actions [data-star='wraith']").is_visible()
         page.locator("#profile .proto-abilities button").first.click()
         page.locator("#profile .proto-ability-panel").wait_for()
