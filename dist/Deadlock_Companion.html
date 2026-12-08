@@ -4786,7 +4786,32 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   function shopGroups(list){
     return [1,2,3,4,5].map(tier=>({tier,columns:['Orange','Green','Purple'].map(color=>({color,items:list.filter(i=>i.tier===tier&&i.color===color)}))}));
   }
-  if(typeof module==='object'&&module.exports){module.exports={cleanExtras,backupEnvelope,backupCore,shopGroups};return}
+  // Match curated item tags, not inferred numerical stats or hero recommendations.
+  const shopPurposeOptions=[
+    ['','Any purpose',/.*/],
+    ['weapon','Weapon damage',/\b(?:weapon damage|bullet damage|headshot|projectile speed)\b/i],
+    ['fire','Fire rate',/\bfire rate\b(?! reduction)/i],
+    ['ammo','Ammo / reload',/\b(?:ammo|magazine|reload)\b/i],
+    ['spirit','Spirit damage / power',/\bspirit (?:damage|power)\b(?! reduction)|\barea damage\b.*\bspirit\b|\bspirit on hit\b/i],
+    ['cooldown','Cooldown / charges',/\b(?:cooldown|charges)\b/i],
+    ['range','Range / duration',/\b(?:range|duration)\b/i],
+    ['healing','Healing / regeneration',/\b(?:healing|regeneration)\b/i],
+    ['lifesteal','Lifesteal',/\blifesteal\b/i],
+    ['survival','Health / barriers',/\b(?:health(?! cost)|barrier|survival|invulnerability)\b/i],
+    ['defense','Resistances / defense',/\b(?:resistance(?! shred)|defense|parry)\b/i],
+    ['mobility','Mobility / stamina',/\b(?:mobility|stamina|escape|stealth)\b/i],
+    ['control','Crowd control',/\b(?:crowd control|slow|silence|disarm|stun|fire rate reduction|spirit power reduction)\b/i],
+    ['antiheal','Anti-heal',/\banti heal\b/i],
+    ['shred','Resistance shred',/\b(?:resistance shred|armor piercer)\b/i],
+    ['cleanse','Cleanse / debuff defense',/\b(?:cleanse|dispel|debuff resistance|crowd control immunity)\b/i],
+    ['melee','Melee',/\bmelee\b/i],
+    ['economy','Farming / scaling',/\b(?:farm|economy|scaling)\b/i]
+  ];
+  function shopMatches(item,{color='',tier='',purpose=''}={}){
+    const option=shopPurposeOptions.find(([id])=>id===purpose);
+    return (!color||item.color===color)&&(!tier||item.tier===Number(tier))&&Boolean(option?.[2].test(item.tags||''));
+  }
+  if(typeof module==='object'&&module.exports){module.exports={cleanExtras,backupEnvelope,backupCore,shopGroups,shopMatches,shopPurposeOptions};return}
   const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;n.dataset.fx='ux';return n};
   const button=(txt,fn,cls='')=>{const b=el('button',cls,txt);b.type='button';b.onclick=fn;return b};
   const byId=id=>document.getElementById(id);
@@ -4942,48 +4967,56 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   ux.renderWeaponMode=()=>{renderHeroes();ux.syncRosterMode()};
   byId('filterToggle').onclick=()=>openFilters(byId('filterToggle'));
   byId('heroGrid')&&new MutationObserver(()=>ux.syncRosterMode()).observe(byId('heroGrid'),{childList:true});
-  // Shop board uses the existing search/filter controls and detail modal.
+  // Shop board: search and build-purpose filters share the same result set.
   const itemColor=byId('itemColor'),itemTier=byId('itemTier');
+  let itemPurpose='';
   const itemFilter=button('Filters',()=>openItemFilters(),'ux-item-filter');
   itemFilter.id='itemFilterToggle';itemFilter.setAttribute('aria-haspopup','dialog');
   itemColor.classList.add('ux-hidden');itemTier.classList.add('ux-hidden');byId('clearItems').classList.add('ux-hidden');
   byId('itemSearch').after(itemFilter);
+  const clearItems=byId('clearItems'),originalClearItems=clearItems.onclick;
+  clearItems.onclick=()=>{itemPurpose='';originalClearItems()};
+  const itemResults=(filters,q=byId('itemSearch').value.trim())=>items.filter(i=>shopMatches(i,filters)&&matches(q,itemText(i)));
   const itemColorOptions=[['','All categories'],['Orange','Weapon'],['Green','Vitality'],['Purple','Spirit']];
   const itemTierOptions=[['','All tiers'],['1','Tier 1'],['2','Tier 2'],['3','Tier 3'],['4','Tier 4'],['5','Brawl legendary']];
   function openItemFilters(){
     window.CompanionItemTips?.hide();
     modal('item-filters','Item filters',(body,footer,d)=>{
-      let color=itemColor.value,tier=itemTier.value;
+      let color=itemColor.value,tier=itemTier.value,purpose=itemPurpose;
+      const apply=button('',()=>{itemColor.value=color;itemTier.value=tier;itemPurpose=purpose;renderItems();d.close()},'primary');
+      const updateCount=()=>{apply.textContent='Show '+itemResults({color,tier,purpose}).length+' items'};
       function group(label,entries,get,set){
         body.append(el('h3','',label));
         const g=el('div','ux-segments ux-item-filter-options');g.setAttribute('role','group');g.setAttribute('aria-label',label);
-        for(const [v,label] of entries){const b=button(label,()=>{set(v);refresh()});b.dataset.value=v;g.append(b)}
+        for(const [v,label] of entries){const b=button(label,()=>{set(v);refresh();updateCount()});b.dataset.value=v;g.append(b)}
         const refresh=()=>[...g.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===get())));
         body.append(g);refresh();return refresh;
       }
       const syncColor=group('Category',itemColorOptions,()=>color,v=>color=v);
       const syncTier=group('Tier',itemTierOptions,()=>tier,v=>tier=v);
-      footer.append(button('Reset',()=>{color='';tier='';syncColor();syncTier()}),button('Cancel',()=>d.close()),button('Apply filters',()=>{itemColor.value=color;itemTier.value=tier;renderItems();d.close()},'primary'));
+      body.append(el('p','muted small','Find items by the effects in the companion’s item notes. Choose a purpose and combine it with category, tier or search.'));
+      const syncPurpose=group('Build purpose',shopPurposeOptions.map(([id,label])=>[id,label]),()=>purpose,v=>purpose=v);
+      footer.append(button('Reset',()=>{color='';tier='';purpose='';syncColor();syncTier();syncPurpose();updateCount()}),button('Cancel',()=>d.close()),apply);
+      updateCount();
     },itemFilter)
   }
   ux.renderItems=()=>{
     const q=byId('itemSearch').value.trim(),c=byId('itemColor').value,t=byId('itemTier').value;
     const grid=byId('itemGrid');grid.classList.add('ux-shop');grid.dataset.color=c||'';
-    const colorsShown=c?[c]:colors;
-    const visible=items.filter(i=>(!t||i.tier===Number(t))&&colorsShown.includes(i.color)&&matches(q,itemText(i)));
+    const visible=itemResults({color:c,tier:t,purpose:itemPurpose},q);
     byId('itemCount').textContent=visible.length+' of '+items.length;
-    const activeCount=Number(Boolean(c))+Number(Boolean(t));
+    const activeCount=Number(Boolean(c))+Number(Boolean(t))+Number(Boolean(itemPurpose));
     itemFilter.textContent='Filters'+(activeCount?' ('+activeCount+')':'');
     grid.replaceChildren();
-    for(const group of shopGroups(items).filter(g=>!t||g.tier===Number(t))){
+    for(const group of shopGroups(visible).filter(g=>g.columns.some(column=>column.items.length))){
       const section=el('section','ux-shop-tier');section.append(el('h2','',group.tier===5?'Street Brawl legendary':'Tier '+group.tier));const row=el('div','ux-shop-row');section.append(row);
       for(const column of group.columns){const i=colors.indexOf(column.color),col=el('div','ux-shop-col');col.dataset.color=column.color;col.style.setProperty('--ux-color','var(--'+column.color.toLowerCase()+')');col.append(el('h3','',cats[i]));const tiles=el('div','ux-shop-items');
-        for(const item of column.items){const hit=!q||matches(q,itemText(item)),b=el('button','ux-shop-tile'+(q?(hit?' ux-hit':' ux-dim'):''));b.type='button';b.dataset.item=item.name;b.innerHTML=itemArt(item)+'<span>'+esc(item.name)+'</span>';b.setAttribute('aria-label',item.name+' · '+cats[i]+' · '+(group.tier===5?'Brawl legendary':'Tier '+group.tier));tiles.append(b)}
+        for(const item of column.items){const b=el('button','ux-shop-tile');b.type='button';b.dataset.item=item.name;b.innerHTML=itemArt(item)+'<span>'+esc(item.name)+'</span>';b.setAttribute('aria-label',item.name+' · '+cats[i]+' · '+(group.tier===5?'Brawl legendary':'Tier '+group.tier));tiles.append(b)}
         if(!column.items.length)tiles.append(el('span','muted small','No items'));col.append(tiles);row.append(col)
       }
       grid.append(section)
     }
-    if(!visible.length)grid.prepend(el('p','notice','No items match these filters. Try another search or category.'));
+    if(!visible.length)grid.prepend(el('p','notice','No items match these filters. Try another search, purpose, category or tier.'));
     artRefresh()
   };
   // Compare aligned rows, no inferred winners.
@@ -5282,6 +5315,19 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
 /* Item hover/focus tooltips. Clicks on selection and ownership controls keep their original actions. */
 (() => {
   'use strict';
+  const HOVER_DELAY=500;
+  // One pending target; repeated events over its children never restart the delay.
+  function createHoverDelay(show,delay=HOVER_DELAY,schedule=setTimeout,cancel=clearTimeout){
+    let pending=null,timer=null;
+    const stop=()=>{if(timer!==null)cancel(timer);pending=null;timer=null};
+    return {
+      get target(){return pending},
+      start(target){if(target===pending)return;stop();pending=target;timer=schedule(()=>{const b=pending;pending=null;timer=null;if(b)show(b)},delay)},
+      cancel:stop
+    };
+  }
+  if(typeof module==='object'&&module.exports){module.exports={createHoverDelay,HOVER_DELAY};return}
+  const hover=createHoverDelay(show);
   const tip=document.createElement('div');
   tip.id='companion-item-tooltip';tip.dataset.fx='item-tooltip';tip.setAttribute('role','tooltip');tip.hidden=true;
   const supportsPopover=typeof tip.showPopover==='function';
@@ -5298,7 +5344,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   function clearTimer(){if(timer!==null){clearTimeout(timer);timer=null}}
   function detachDescription(b){if(!b)return;const ids=(b.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id&&id!==tip.id);if(ids.length)b.setAttribute('aria-describedby',ids.join(' '));else b.removeAttribute('aria-describedby')}
   function hide(){
-    clearTimer();detachDescription(anchor);anchor=null;shownName='';
+    hover.cancel();clearTimer();detachDescription(anchor);anchor=null;shownName='';
     if(supportsPopover&&tip.matches(':popover-open'))tip.hidePopover();
     tip.hidden=true;
   }
@@ -5313,7 +5359,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   }
   function show(b){
     const item=itemFor(b);if(!item||!b.isConnected||b.closest('[hidden]')||b.disabled)return;
-    clearTimer();
+    hover.cancel();clearTimer();
     if(anchor===b&&shownName===item.name&&!tip.hidden){position(b);return}
     hide();anchor=b;shownName=item.name;
     const modal=b.closest('dialog[open]'),host=modal||document.body;if(tip.parentElement!==host)host.append(tip);
@@ -5338,38 +5384,44 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     show(b);
   }
   document.addEventListener('pointerdown',e=>{
-    pointerKind=e.pointerType||'mouse';
+    pointerKind=e.pointerType||'mouse';hover.cancel();
     if(anchor&&!anchor.contains(e.target)&&!tip.contains(e.target))hide();
   },true);
   document.addEventListener('pointerover',e=>{
     if(e.pointerType==='touch')return;
-    if(tip.contains(e.target)){clearTimer();return}
-    const b=target(e.target);if(b&&!b.contains(e.relatedTarget))show(b);
+    pointerKind=e.pointerType||'mouse';
+    if(tip.contains(e.target)){hover.cancel();clearTimer();return}
+    const b=target(e.target);
+    if(!b||b.contains(e.relatedTarget)||!itemFor(b)||b.disabled)return;
+    if(anchor===b&&!tip.hidden){clearTimer();return}
+    if(anchor)hide();
+    hover.start(b);
   });
-  document.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const b=target(e.target);if(b&&b!==anchor)show(b)});
   document.addEventListener('pointerout',e=>{
     if(e.pointerType==='touch')return;
     const b=target(e.target);
+    if(b&&b===hover.target&&!b.contains(e.relatedTarget))hover.cancel();
     if(b&&b===anchor&&!b.contains(e.relatedTarget)&&!tip.contains(e.relatedTarget))later();
     else if(tip.contains(e.target)&&!tip.contains(e.relatedTarget)&&!anchor?.contains(e.relatedTarget))later();
   });
   document.addEventListener('focusin',e=>{
     const b=target(e.target);
-    if(b&&pointerKind!=='touch')show(b);
-    else if(anchor&&!tip.contains(e.target))hide();
+    if(b){if(pointerKind==='keyboard')show(b)}
+    else if((anchor||hover.target)&&!tip.contains(e.target))hide();
   });
   document.addEventListener('focusout',e=>{if(target(e.target)===anchor&&!tip.contains(e.relatedTarget))hide()});
   document.addEventListener('keydown',e=>{
     pointerKind='keyboard';
-    if(e.key==='Escape'&&anchor){hide();e.preventDefault();e.stopImmediatePropagation()}
+    if(e.key==='Escape'){hover.cancel();if(anchor){hide();e.preventDefault();e.stopImmediatePropagation()}}
   },true);
   document.addEventListener('click',e=>{const b=target(e.target);if(b?.dataset.itemTip&&!b.dataset.item)hide()},true);
-  document.addEventListener('close',e=>{if(anchor&&e.target.contains?.(anchor))hide()},true);
+  document.addEventListener('close',e=>{if((anchor&&e.target.contains?.(anchor))||(hover.target&&e.target.contains?.(hover.target)))hide()},true);
   window.addEventListener('hashchange',hide);
   window.addEventListener('resize',hide);
-  window.addEventListener('scroll',e=>{if(!anchor||tip.contains(e.target))return;const r=anchor.getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight||r.right<=0||r.left>=innerWidth)hide();else position(anchor)},true);
+  window.addEventListener('blur',hide);
+  window.addEventListener('scroll',e=>{if(tip.contains(e.target))return;hover.cancel();if(!anchor)return;const r=anchor.getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight||r.right<=0||r.left>=innerWidth)hide();else position(anchor)},true);
   // DOM changes from filtering or tab switches must not leave a stale tooltip.
-  new MutationObserver(()=>{if(anchor&&(!anchor.isConnected||anchor.closest('[hidden]')||itemFor(anchor)?.name!==shownName))hide()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','data-item-tip']});
+  new MutationObserver(()=>{const pending=hover.target;if(pending&&(!pending.isConnected||pending.closest('[hidden]')||!itemFor(pending)||pending.disabled))hover.cancel();if(anchor&&(!anchor.isConnected||anchor.closest('[hidden]')||itemFor(anchor)?.name!==shownName))hide()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','data-item-tip']});
   window.CompanionItemTips={activate,hide};
 })();
 
