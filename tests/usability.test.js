@@ -55,5 +55,6 @@ hover.start('a');tick(300);hover.start('a');tick(199);assert.deepEqual(shown,[])
 hover.start('b');tick(300);hover.start('c');tick(200);assert.deepEqual(shown,['a']);tick(300);assert.deepEqual(shown,['a','c']);
 hover.start('d');hover.cancel();tick(1000);assert.deepEqual(shown,['a','c']);assert.equal(hover.target,null);
 assert.match(tipSource,/if\(b&&b===hover.target&&!b.contains\(e.relatedTarget\)\)hover.cancel\(\)/);
-assert.doesNotMatch(tipSource,/addEventListener\('pointermove'/);
+assert.match(tipSource,/addEventListener\('pointermove',armHover\)/);
+assert.match(tipSource,/hover\.start\(b\)/);
 console.log('Item build-purpose combinations and 500 ms cancellable tooltip delay pass.');

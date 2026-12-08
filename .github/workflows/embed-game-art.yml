@@ -1,0 +1,40 @@
+name: Build and test offline companion artwork
+on:
+  push:
+    branches: [ui/roster-filter-modal]
+    paths: [.github/workflows/embed-game-art.yml, "tests/**", "src/**"]
+permissions:
+  contents: write
+concurrency:
+  group: deadlock-roster-merge-build
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'BigCatMellow/deadlock' && github.ref == 'refs/heads/ui/roster-filter-modal'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python tests/build.py
+      - run: python tests/check.py
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/offline_art_check.py
+      - run: python tests/browser_check.py
+      - name: Save verified build to PR branch only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git show accac16b67cbbdd4d6f87d2b0d8ec824bb4219b9:.github/workflows/embed-game-art.yml > .github/workflows/embed-game-art.yml
+          git add -- dist/Deadlock_Companion.html .github/workflows/embed-game-art.yml
+          test "$(git diff --cached --name-only)" = "$(printf '%s\n' .github/workflows/embed-game-art.yml dist/Deadlock_Companion.html)"
+          git commit -m "Build and verify reconciled standalone and restore branch workflow"
+          git push origin HEAD:refs/heads/ui/roster-filter-modal

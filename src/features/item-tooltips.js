@@ -73,16 +73,20 @@
     pointerKind=e.pointerType||'mouse';hover.cancel();
     if(anchor&&!anchor.contains(e.target)&&!tip.contains(e.target))hide();
   },true);
-  document.addEventListener('pointerover',e=>{
+  function armHover(e){
     if(e.pointerType==='touch')return;
     pointerKind=e.pointerType||'mouse';
     if(tip.contains(e.target)){hover.cancel();clearTimer();return}
     const b=target(e.target);
-    if(!b||b.contains(e.relatedTarget)||!itemFor(b)||b.disabled)return;
+    if(!b||!itemFor(b)||b.disabled)return;
     if(anchor===b&&!tip.hidden){clearTimer();return}
     if(anchor)hide();
     hover.start(b);
-  });
+  }
+  document.addEventListener('pointerover',armHover);
+  // A route change or scroll can replace a tile under a stationary cursor.
+  // Pointer movement can re-arm the delay, but never bypass or restart it.
+  document.addEventListener('pointermove',armHover);
   document.addEventListener('pointerout',e=>{
     if(e.pointerType==='touch')return;
     const b=target(e.target);
@@ -105,7 +109,7 @@
   window.addEventListener('hashchange',hide);
   window.addEventListener('resize',hide);
   window.addEventListener('blur',hide);
-  window.addEventListener('scroll',e=>{if(tip.contains(e.target))return;hover.cancel();if(!anchor)return;const r=anchor.getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight||r.right<=0||r.left>=innerWidth)hide();else position(anchor)},true);
+  window.addEventListener('scroll',e=>{if(tip.contains(e.target))return;const pending=hover.target;hover.cancel();if(pending?.matches(':hover')&&pending.isConnected&&!pending.closest('[hidden]'))hover.start(pending);if(!anchor)return;const r=anchor.getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight||r.right<=0||r.left>=innerWidth)hide();else position(anchor)},true);
   // DOM changes from filtering or tab switches must not leave a stale tooltip.
   new MutationObserver(()=>{const pending=hover.target;if(pending&&(!pending.isConnected||pending.closest('[hidden]')||!itemFor(pending)||pending.disabled))hover.cancel();if(anchor&&(!anchor.isConnected||anchor.closest('[hidden]')||itemFor(anchor)?.name!==shownName))hide()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','data-item-tip']});
   window.CompanionItemTips={activate,hide};

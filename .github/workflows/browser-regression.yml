@@ -27,3 +27,4 @@ jobs:
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser_check.py
+      - run: python tests/offline_art_check.py

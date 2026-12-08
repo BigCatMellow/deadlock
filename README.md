@@ -13,8 +13,7 @@ follow the [clear-writing standard](docs/clear-writing.md).
 ## Use it
 
 - **Easiest:** download `dist/Deadlock_Companion.html` and open it in a browser. It's one
-  self-contained file that works offline. Game artwork loads from public asset hosts when
-  you're online.
+  self-contained file with 400 manifest-verified game images embedded. Three unresolved item icons and distinct profile artwork retain the existing fallback behavior.
 - **From source:** open `src/index.html`. The art and animation layers in `src/fx/` and the gun
   data in `src/features/` load next to it.
 
@@ -30,6 +29,7 @@ python tests/build.py   # inlines src/fx and src/features into dist/Deadlock_Com
 | Path | What |
 |---|---|
 | `src/index.html` | The app (data, pages, logic) |
+| `src/fx/companion.css` | Static companion UI styles |
 | `src/fx/scene.*` | Original ambient art: banner scene, atmosphere, role cues, hero-page backdrop |
 | `src/fx/motion.*` | Animation: page transitions, card entrance, hover tilt, count-ups, toasts |
 | `src/features/weapon-feel.js` | Gun profiles for every hero (Fires, Range, Aiming, Magazine, Rhythm) |
