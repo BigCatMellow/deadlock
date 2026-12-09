@@ -222,15 +222,30 @@ with sync_playwright() as p:
         assert page.evaluate("getComputedStyle(document.body).getPropertyValue('--bg').trim()") == "#191918"
         assert page.evaluate("new Set(['--orange','--green','--purple'].map(k=>getComputedStyle(document.body).getPropertyValue(k))).size") == 3
         assert page.locator("#profile .profile-head [data-fx='city-dossier-role']").count() == 0
-        assert page.locator("#profile .proto-copy > .proto-role").count() == 1
-        assert page.locator("#profile .proto-copy > .proto-role").is_visible()
+        # Banner keeps the name logo and deco line; the role line moved to Overview > Playstyle.
+        assert page.locator("#profile .profile-head .proto-role").count() == 0
         assert page.locator("#profile .proto-copy").evaluate("""e => {
             const kids = [...e.children].filter(n => !n.hidden && getComputedStyle(n).display !== 'none');
             const title = kids.findIndex(n => n.tagName === 'H1');
-            return title >= 0 && kids[title+1]?.classList.contains('proto-stamps') &&
-                kids[title+2]?.classList.contains('proto-deco') &&
-                kids[title+3]?.classList.contains('proto-role');
+            return title >= 0 && kids[title+1]?.classList.contains('proto-deco');
         }""")
+        role = page.locator("#profile .zip-dossier-play > .zip-play-role")
+        assert role.count() == 1 and role.is_visible()
+        assert role.text_content() == page.evaluate("currentHero.role")
+        # Ink stamps straddle the portrait's base line (their middle within 4px of its bottom edge).
+        page.evaluate("artSet(true)")
+        page.locator("#profile .profile-head > .hero-art.large").wait_for(state="visible")
+        assert page.evaluate("""() => {
+            const art = document.querySelector('#profile .profile-head > .hero-art.large');
+            const box = document.querySelector('#profile .profile-head > .proto-stamp-base');
+            const stamps = box?.querySelector('.proto-stamps');
+            if (!art || !stamps) return false;
+            if (getComputedStyle(art).display === 'none') return true; // artwork off: no portrait to sit on
+            const a = art.getBoundingClientRect(), b = box.getBoundingClientRect(), s = stamps.getBoundingClientRect();
+            return Math.abs(b.bottom - (a.top + a.height/2 + art.offsetHeight/2)) <= 4 &&
+                Math.abs((s.top + s.bottom)/2 - b.bottom) <= 4;
+        }""")
+        page.evaluate("artSet(false)")
         assert page.locator("#profile .profile-head .proto-abilities button:visible").count() == 0
         dossier = page.locator("#profile .proto-overview")
         dossier.locator(".zip-dossier-abilities").wait_for()
@@ -269,22 +284,19 @@ with sync_playwright() as p:
         else:
             assert abs(gun["x"] - build["x"]) <= 2 and build["y"] >= gun["y"] + gun["height"] - 1
         assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
-        assert page.locator("#profile .proto-actions [data-tab='builds']").is_visible()
+        # No action row under the banner; the favourite star sits in the banner's top-right corner.
+        assert page.locator("#profile .proto-actions").count() == 0
         assert page.locator("#profile [data-draft]:visible").count() == 0
-        # Sidebar-style paper actions retain keyboard focus and touch target size.
-        primary = page.locator("#profile .proto-actions button.primary")
-        secondary = page.locator("#profile .proto-actions button[data-compare]")
-        assert primary.evaluate("""e => getComputedStyle(e, "::before").content === "none" && getComputedStyle(e).backgroundColor === getComputedStyle(document.querySelector("#nav a[aria-current=page]")).backgroundColor""")
-        for action in (primary, secondary):
-            assert action.evaluate("(e)=>getComputedStyle(e).boxShadow") != "none"
-            assert action.evaluate("(e)=>getComputedStyle(e).transitionDuration") == "0s"
-            assert action.bounding_box()["height"] >= 44
-            action.focus()
-            page.keyboard.press("Tab")
-            page.keyboard.press("Shift+Tab")
-            assert action.evaluate("(e)=>document.activeElement === e && e.matches(':focus-visible') && getComputedStyle(e).outlineStyle === 'solid'")
-        secondary.evaluate('(e)=>e.blur()')
-        assert page.locator("#profile .proto-actions [data-star='wraith']").is_visible()
+        star = page.locator("#profile .profile-head > .star[data-star='wraith']")
+        assert star.is_visible()
+        box, head = star.bounding_box(), page.locator("#profile .profile-head").bounding_box()
+        assert box["height"] >= 44 and box["width"] >= 44
+        assert head["x"] + head["width"] - (box["x"] + box["width"]) <= 24 and box["y"] - head["y"] <= 24
+        star.focus()
+        page.keyboard.press("Tab")
+        page.keyboard.press("Shift+Tab")
+        assert star.evaluate("(e)=>document.activeElement === e && e.matches(':focus-visible')")
+        star.evaluate('(e)=>e.blur()')
         page.locator("#profile .tabbar [data-tab='abilities']").click()
         page.locator("#profile .proto-ability-panel").wait_for()
         assert page.locator("#profile .proto-ability-panel .ability").count() == 4

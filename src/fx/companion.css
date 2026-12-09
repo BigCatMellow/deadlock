@@ -889,8 +889,10 @@ html:not(.art-disabled) .hero-name:has(.hero-name-img.ready) .hero-name-text{pos
    modest on phones and filling the space on large screens. Width sets the size and a
    height cap stops tall logos from dominating; taller logos get a slightly higher cap. */
 #profile .profile-head .proto-copy{container-type:inline-size}
-#profile .profile-head h1 .hero-name-img.ready{width:66cqi;height:auto;max-width:100%;max-height:clamp(56px,18cqi,190px);object-fit:contain;object-position:left center}
-#profile .profile-head h1 .hero-name-img.ready.tall{max-height:clamp(70px,19cqi,175px)}
+/* Equal visual weight across heroes: every logo gets about the same area, so height
+   scales with 1/sqrt(aspect ratio) (--name-isr, set when the logo loads). Wide logos
+   like Wraith come out shorter, compact ones like Deadman Danny taller. */
+#profile .profile-head h1 .hero-name-img.ready,#profile .profile-head h1 .hero-name-img.ready.tall{width:auto;height:calc(clamp(140px,44cqi,330px) * var(--name-isr,.6));max-width:100%;max-height:none;object-fit:contain;object-position:center;margin-inline:auto}
 
 /* Overview boxes borrow the ability-card frame idea so each reads as its own card.
    Combat loop is left out: it already stands apart as the cream tactical note.
@@ -918,3 +920,39 @@ html:not(.art-disabled) .hero-name:has(.hero-name-img.ready) .hero-name-text{pos
 #profile .proto-overview :is(.zip-dossier-play,.zip-gun,.zip-build,.zip-dossier-abilities,.zip-dossier-mistake){container-type:inline-size}
 #profile .proto-overview :is(.zip-dossier-play,.zip-gun,.zip-build)>h2:first-child{font-size:min(1.65rem,13cqi)}
 #profile .proto-overview .zip-dossier-abilities>h2:first-child{font-size:min(1.65rem,7.4cqi)}
+
+/* Hero banner favourite: the hero-card star, in the banner's top-right corner. */
+#profile .profile-head>.star{font-size:1.4rem;border-radius:10px;background:#0e11164d;color:#f3ead9;border:1px solid #ffffff26;box-shadow:none}
+#profile .profile-head>.star[aria-pressed="true"]{color:#ffc56b;border-color:#ffc56b80}
+@media(hover:hover){#profile .profile-head>.star:hover{background:#0e111699;border-color:#ffffff66}}
+
+/* Hero banner layout: the name logo owns the header. The portrait column narrows on
+   mid-size screens, the deco line drops to the bottom of the text column, and the ink
+   stamps straddle the portrait's base line. Portrait, stamps and deco share one base
+   line because the portrait and its stamp box both sit at the bottom of the row. */
+#profile .profile-head.proto-profile{grid-template-columns:minmax(0,1fr) clamp(170px,26%,236px)}
+#profile .profile-head.proto-profile>.hero-art.large{align-self:end}
+#profile .profile-head.proto-profile>.proto-copy{display:flex;flex-direction:column;align-self:stretch}
+/* The name is centred in the space above the deco line. */
+#profile .profile-head.proto-profile>.proto-copy>h1{margin:auto 0;padding-bottom:14px;text-align:center}
+#profile .profile-head.proto-profile>.proto-copy>.proto-deco{margin-top:0;transform:translateY(50%)}
+/* Same cell, width and shape as the portrait, so its bottom edge is the picture's base line. */
+#profile .profile-head.proto-profile>.proto-stamp-base{grid-column:2;grid-row:1;justify-self:end;align-self:end;width:100%;max-width:236px!important;aspect-ratio:280/360;
+  display:flex;align-items:flex-end;justify-content:center;z-index:2;pointer-events:none;container-type:inline-size}
+#profile .proto-stamp-base>.proto-stamps{flex-wrap:nowrap;gap:8px;margin:0;transform:translateY(50%);pointer-events:auto}
+/* Size the stamps so both fit across the portrait: about 0.62em per character in the
+   stamp face, less a fixed allowance for padding, borders and the gap. */
+#profile .proto-stamp-base .proto-stamp{font-size:clamp(.62rem,calc((100cqi - 44px) / (var(--stamp-chars,18) * .62)),1rem);white-space:nowrap;padding:6px 9px 5px}
+/* No portrait (artwork off): the stamp box shrinks to the stamps themselves. */
+html.art-disabled #profile .profile-head.proto-profile>.proto-stamp-base{aspect-ratio:auto;width:auto}
+@media(max-width:700px){
+  html.art-disabled #profile .profile-head.proto-profile>.proto-stamp-base{justify-self:start}
+  html.art-disabled #profile .proto-stamp-base>.proto-stamps{transform:none}
+  #profile .profile-head.proto-profile{grid-template-columns:minmax(0,1fr);row-gap:26px}
+  #profile .profile-head.proto-profile>.proto-stamp-base{grid-column:1;grid-row:1;width:min(58%,190px);justify-self:center}
+  /* Phones have room either side of the portrait, so the stamps may run a little wider. */
+  #profile .proto-stamp-base .proto-stamp{font-size:clamp(.7rem,calc((100cqi + 16px) / (var(--stamp-chars,18) * .62)),1rem)}
+  #profile .profile-head.proto-profile>.proto-copy>.proto-deco{transform:none}
+}
+/* The hero's one-line role, moved out of the banner, leads the Playstyle box. */
+#profile .zip-dossier-play>.zip-play-role{margin:0 0 14px;color:var(--fg);font-size:1.05rem;font-weight:600;line-height:1.4}

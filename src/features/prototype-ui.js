@@ -80,7 +80,7 @@
     stamps.append(make('span','proto-stamp '+(ink[String(fire).toLowerCase()]||''),fire));
     if(gun?.range)stamps.append(make('span','proto-stamp range',gun.range+' range'));
     const deco=make('div','proto-deco',h.tags.slice(0,2).join(' ◆ '));
-    const role=make('p','proto-role',h.role);
+    // The role line lives in the Overview Playstyle box (zip7-ui adds it there when the banner has none).
     const existing=copy.querySelector('p.muted');if(existing)existing.hidden=true;
     const abilities=make('div','proto-abilities');abilities.setAttribute('role','group');abilities.setAttribute('aria-label','Hero abilities');
     h.abilities.forEach((a,i)=>{
@@ -90,15 +90,15 @@
       const key=make('small','',String(i+1));key.setAttribute('aria-hidden','true');
       btn.append(initial,image,key);btn.onclick=()=>tabs.querySelector('[data-tab="abilities"]')?.click();abilities.append(btn);
     });
-    copy.append(stamps,deco,role,abilities);
-    const actions=make('div','proto-actions');
-    for(const [key,label] of [['builds','Builds'],['track','Log playtest'],['compare','Compare']]){
-      if(key==='builds'&&profileTab==='builds')continue;
-      const btn=make('button',key==='builds'?'primary':'',label);btn.type='button';
-      if(key==='builds')btn.dataset.tab='builds';else btn.dataset[key]=h.id;actions.append(btn);
-    }
-    if(favorite){actions.append(favorite)}
-    tabs.before(actions);
+    copy.append(deco,abilities);
+    // Ink stamps sit on the portrait's base line. The base box mirrors the portrait's grid cell
+    // and size, so the stamps' middle runs through the picture's bottom edge.
+    // Character count lets CSS size the stamps to fit the portrait's width.
+    stamps.style.setProperty('--stamp-chars',String(stamps.textContent.length));
+    const base=make('div','proto-stamp-base');base.append(stamps);copy.after(base);
+    // No action row: Builds is a tab, Compare and Playtests live in the navigation.
+    // The favorite star stays in the banner's top-right corner (.profile-head>.star).
+    if(favorite&&favorite.parentElement!==header)header.append(favorite);
     const panel=tabs.nextElementSibling;
     if(panel?.classList.contains('panel')){
       if(profileTab==='abilities'){
