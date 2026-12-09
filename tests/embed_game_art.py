@@ -54,10 +54,31 @@ def pack(root, html):
     assert packed.keys() - expected == set(PROMOTIONAL.values()) | {"city:" + k for k in SCENES}
     return packed
 
+def pack_intro(root, html):
+    """Hero introduction art: intro:<name> keys from their own manifest, hash-verified."""
+    directory = root / "docs/wiki/art/hero-renders"
+    manifest = json.loads((directory / "intro-manifest.json").read_text(encoding="utf-8"))
+    data = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', html, re.S)[1])
+    names = {norm(h["name"]) for h in data["heroes"]}
+    packed = {}
+    for asset in manifest["assets"]:
+        key = asset["key"]
+        assert key.startswith("intro:") and key[6:] in names and key == "intro:" + norm(asset["hero"]), key
+        path = (root / asset["path"]).resolve()
+        assert path.is_relative_to(directory.resolve()) and path.is_file()
+        raw = path.read_bytes()
+        assert len(raw) == asset["bytes"] and hashlib.sha256(raw).hexdigest() == asset["sha256"], asset["path"]
+        mime = {".png": "png", ".jpg": "jpeg", ".webp": "webp"}[path.suffix]
+        packed[key] = "data:image/" + mime + ";base64," + base64.b64encode(raw).decode("ascii")
+    return packed
+
 def embed(root, html):
     packed = pack(root, html)
+    intro = pack_intro(root, html)
+    assert not intro.keys() & packed.keys()
+    packed.update(intro)
     pattern = r'(<script id="art-embedded" type="application/json">).*?(</script>)'
     result, n = re.subn(pattern, lambda m: m[1] + json.dumps(packed, sort_keys=True, separators=(",", ":")) + m[2], html, flags=re.S)
     assert n == 1
-    print(f"Embedded {len(packed)} verified game images; three item icons retain existing fallbacks.")
+    print(f"Embedded {len(packed) - len(intro)} verified game images and {len(intro)} introduction images; three item icons retain existing fallbacks.")
     return result

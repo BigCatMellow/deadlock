@@ -10,15 +10,17 @@
   TIMING.total = TIMING.enter + TIMING.reveal + TIMING.exit;
   const STORE = 'deadlock-hero-intro-enabled';
 
-  // Prototype set. Keys are normalized hero names. `aspect` is the art window's
-  // width/height; artwork keeps its own proportions (object-fit: cover, never stretched).
-  // `x`/`y` is the focal point, `tone` adjusts the backdrop for darker artwork.
-  // Dedicated `intro:<name>` artwork wins when registered; until then the embedded
-  // illustrated hero card is reused because it passes the visual requirements.
+  // Prototype set. Keys are normalized hero names. Artwork is the dedicated
+  // full / half-body cutout registered as `intro:<name>` (embedded in the standalone,
+  // read from the repository copy when running from src/). Roster and profile art are
+  // never used: a hero without intro art simply opens without an introduction.
+  // `x`/`y`: anchor of the figure in its box; `h`: figure height as a share of the
+  // viewport; `tone` lifts the backdrop for dark artwork. Artwork keeps its proportions.
+  const ART = '../docs/wiki/art/hero-renders/';
   const HEROES = {
-    wraith: { x: '56%', y: '20%', aspect: 0.74, tone: 'standard' },
-    mokrill: { x: '46%', y: '34%', aspect: 0.92, tone: 'standard', wide: true },
-    haze: { x: '50%', y: '24%', aspect: 0.74, tone: 'dark' }
+    warden: { src: ART + 'warden/render.webp', x: '50%', y: '100%', h: 0.98, tone: 'standard' },
+    mokrill: { src: ART + 'mo-krill/render.webp', x: '56%', y: '70%', h: 0.9, tone: 'standard', wide: true },
+    haze: { src: ART + 'haze/render.webp', x: '50%', y: '100%', h: 0.98, tone: 'dark' }
   };
 
   const norm = x => String(x ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -50,10 +52,7 @@
   const app = {
     H: () => typeof H !== 'undefined' ? H : undefined,
     artOn: () => typeof artOn !== 'undefined' ? artOn : true,
-    artEmbedded: () => typeof artEmbedded !== 'undefined' ? artEmbedded : {},
-    safeData: () => typeof safeData === 'function' ? safeData : () => false,
-    artCandidates: () => typeof artCandidates === 'function' ? artCandidates : () => [],
-    loadedArt: () => typeof loadedArt !== 'undefined' ? loadedArt : undefined
+    artCandidates: () => typeof artCandidates === 'function' ? artCandidates : () => []
   };
   const g = name => app[name]();
   const heroById = id => g('H')?.get?.(id);
@@ -70,13 +69,8 @@
   // ---- artwork: reuse the existing registry and candidates; no new loader or hosts
   const art = new Map(); // normalized name -> {state:'loading'|'ready'|'failed', url, promise}
   function sources(n) {
-    const embedded = g('artEmbedded') || {}, safe = g('safeData') || (() => false);
-    const candidates = g('artCandidates') || (() => []), loaded = g('loadedArt');
-    const out = [...candidates('intro:' + n)];
-    if (safe(embedded['hero:' + n])) out.push(embedded['hero:' + n]);
-    if (loaded?.get?.('hero:' + n)) out.push(loaded.get('hero:' + n));
-    out.push(...candidates('hero:' + n));
-    return [...new Set(out.filter(u => typeof u === 'string' && u))];
+    const candidates = g('artCandidates') || (() => []);
+    return [...new Set([...candidates('intro:' + n), HEROES[n]?.src].filter(u => typeof u === 'string' && u))];
   }
   function preload(n) {
     if (!HEROES[n]) return null;
@@ -138,22 +132,22 @@
     rootEl.dataset.tone = cfg.tone || 'standard';
     if (cfg.wide) rootEl.dataset.wide = '';
     rootEl.setAttribute('aria-hidden', 'true');
-    rootEl.style.setProperty('--intro-aspect', String(cfg.aspect || 0.74));
-    rootEl.style.setProperty('--intro-focus', (cfg.x || '50%') + ' ' + (cfg.y || '25%'));
+    rootEl.style.setProperty('--intro-focus', (cfg.x || '50%') + ' ' + (cfg.y || '100%'));
+    rootEl.style.setProperty('--intro-h', String(cfg.h || 0.92));
     const scrim = el('div', 'dc-intro-scrim'), panel = el('div', 'dc-intro-panel');
     const burst = el('div', 'dc-intro-burst'), frame = el('div', 'dc-intro-frame');
     for (let i = 0; i < 4; i++) frame.append(el('i'));
     const fig = el('div', 'dc-intro-art'), arch = el('div', 'dc-intro-arch'), img = el('img');
     img.alt = ''; img.decoding = 'sync'; img.referrerPolicy = 'no-referrer'; img.src = url;
-    arch.append(img); fig.append(arch);
+    fig.append(img);
     const copy = el('div', 'dc-intro-copy');
     const rule1 = el('span', 'dc-intro-rule'), name = el('div', 'dc-intro-name', h.name);
     const rule2 = el('span', 'dc-intro-rule dc-intro-rule-2'); rule2.append(el('b', '', '◆'));
     const sub = el('div', 'dc-intro-sub', cfg.subtitle || h.role || '');
     copy.append(rule1, name, rule2, sub);
-    panel.append(burst, frame, fig, copy, el('div', 'dc-intro-grain'));
+    panel.append(burst, arch, frame, fig, copy, el('div', 'dc-intro-grain'));
     rootEl.append(scrim, panel);
-    return { rootEl, scrim, panel, burst, fig, name, sub, rules: [rule1, rule2], copy };
+    return { rootEl, scrim, panel, burst, arch, fig, name, sub, rules: [rule1, rule2], copy };
   }
   // Shrink long names (e.g. "Mo & Krill" on a phone) instead of clipping or wrapping.
   function fitName(name) {
@@ -191,6 +185,11 @@
       { offset: 0, transform: 'rotate(-7deg) scale(1.08)', opacity: 0, easing: soft },
       { offset: X, transform: 'rotate(0deg) scale(1)', opacity: 1 },
       { offset: 1, transform: 'rotate(0deg) scale(1)', opacity: 1 }]);
+    run(parts.arch, [
+      { offset: 0, transform: 'translate3d(-4vw,0,0) scale(.94)', opacity: 0, easing: out },
+      { offset: k(TIMING.enter + 40), transform: 'translate3d(0,0,0) scale(1)', opacity: 1 },
+      { offset: X, transform: 'translate3d(0,0,0) scale(1)', opacity: 1, easing: inn },
+      { offset: 1, transform: 'translate3d(2vw,0,0) scale(1)', opacity: 1 }]);
     // B: name, ornament and descriptor arrive while the movement settles.
     run(parts.name, [
       { offset: 0, clipPath: 'inset(-10% 100% -10% 0)', transform: 'translate3d(-28px,0,0)' },

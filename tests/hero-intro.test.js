@@ -8,10 +8,16 @@ const data=JSON.parse(html.match(/<script[^>]*id="data"[^>]*>([\s\S]*?)<\/script
 assert.equal(TIMING.total,1050);
 assert.ok(TIMING.cap<1500&&TIMING.cap>=TIMING.total);
 
-// Prototype heroes exist in the roster and keep their original proportions.
-assert.deepEqual(Object.keys(HEROES).sort(),['haze','mokrill','wraith']);
+// Prototype heroes exist in the roster and use the dedicated intro cutouts, never card or profile art.
+assert.deepEqual(Object.keys(HEROES).sort(),['haze','mokrill','warden']);
 const names=new Set(data.heroes.map(h=>norm(h.name)));
-for(const [n,c] of Object.entries(HEROES)){assert.ok(names.has(n),n);assert.ok(c.aspect>0.5&&c.aspect<1.2,n)}
+const intro=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/wiki/art/hero-renders/intro-manifest.json'),'utf8'));
+for(const [n,c] of Object.entries(HEROES)){
+  assert.ok(names.has(n),n);assert.ok(c.h>0.5&&c.h<=1,n);
+  const a=intro.assets.find(x=>x.key==='intro:'+n);assert.ok(a,n);
+  assert.equal(path.posix.normalize('src/'+c.src),a.path);assert.ok(fs.existsSync(path.join(__dirname,'..',a.path)),a.path);
+  assert.doesNotMatch(c.src,/heroes\/|card|profile/);
+}
 
 // Navigation targets: hero pages and their subpages, nothing else.
 assert.equal(targetOf('hero/wraith'),'wraith');

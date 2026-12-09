@@ -127,7 +127,15 @@ Both use remote URLs, no local copy. Only these two exact Steam news-image URLs 
 
 ## Hero introduction artwork (2026-12-09)
 
-The hero introduction prototype ([docs/hero-intro.md](hero-intro.md)) reads a separate `intro:<normalized name>` key through the existing registry. No `intro:` images are registered yet. For the three prototype heroes (Wraith, Mo & Krill, Haze) it reuses the already-embedded, manifest-verified illustrated hero card (`hero:<name>`, 280 × 380 PNG, Valve Corporation, same permission basis as above). No new images, URLs or hosts were added. Dedicated introduction art (illustrated, ≥ ~900 px tall, provenance recorded here) remains a dependency before roster-wide use.
+The hero introduction prototype ([docs/hero-intro.md](hero-intro.md)) uses a separate `intro:<normalized name>` key, never roster or profile art. Three full / half-body cutouts are registered, copied byte-for-byte from the PR #7 candidates (same SHA-256), and embedded in the standalone by `pack_intro()`:
+
+| Key | Local path | Size | Source |
+| --- | --- | --- | --- |
+| `intro:warden` | `docs/wiki/art/hero-renders/warden/render.webp` | 1200 × 1096 | Warden.png |
+| `intro:mokrill` | `docs/wiki/art/hero-renders/mo-krill/render.webp` | 1200 × 969 | Mo & Krill.png |
+| `intro:haze` | `docs/wiki/art/hero-renders/haze/render.webp` | 810 × 1200 | Haze.png |
+
+Credit: Valve Corporation; game render capture and masking by Lovely, [Deadlock Graphical Library](https://forums.playdeadlock.com/resources/deadlock-graphical-library.30/). The creator provides the assets for public community use and asks for credit or a link. Permission basis for the game content: [SSA 2.D](https://store.steampowered.com/subscriber_agreement/#2). Per-file source URL, dimensions and hashes: `docs/wiki/art/hero-renders/intro-manifest.json`.
 
 ## Feedback polish UI credits
 

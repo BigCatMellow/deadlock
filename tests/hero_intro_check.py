@@ -29,7 +29,7 @@ def run(width, height, browser):
     def boot(hash_="heroes"):
         page.goto(HTML + "#" + hash_)
         page.wait_for_function("Boolean(window.CompanionUX && window.CompanionHeroIntro)")
-        page.wait_for_function("['wraith','mo-krill','haze'].every(id => CompanionHeroIntro.ready(id))", timeout=8000)
+        page.wait_for_function("['warden','mo-krill','haze'].every(id => CompanionHeroIntro.ready(id))", timeout=8000)
         # Attach the monitor once the document exists (an init script runs before <html>).
         page.evaluate(MONITOR)
 
@@ -60,13 +60,14 @@ def run(width, height, browser):
     assert not page.evaluate("CompanionHeroIntro.active"), "no intro on initial load"
 
     # 1. Deliberate selection plays: enters, shows name and art, completes, reveals the page.
-    roster_click("wraith")
-    page.locator(".dc-intro[data-hero='wraith']").wait_for(state="attached", timeout=500)
-    assert page.locator(".dc-intro .dc-intro-name").inner_text().strip().lower() == "wraith"
-    assert page.evaluate("document.querySelector('.dc-intro img').naturalWidth") > 0, "artwork decoded, never broken"
-    assert page.evaluate("location.hash") == "#hero/wraith"
+    roster_click("warden")
+    page.locator(".dc-intro[data-hero='warden']").wait_for(state="attached", timeout=500)
+    assert page.locator(".dc-intro .dc-intro-name").inner_text().strip().lower() == "warden"
+    assert page.evaluate("document.querySelector('.dc-intro img').naturalWidth") == 1200, "dedicated cutout decoded, never broken"
+    assert page.evaluate("document.querySelector('.dc-intro img').src.startsWith('data:image/webp')"), "embedded intro art"
+    assert page.evaluate("location.hash") == "#hero/warden"
     page.wait_for_function("!document.getElementById('profile').hidden && document.querySelector('.dc-intro')", timeout=300)
-    assert page.locator("#profile h1").first.inner_text().strip().lower() == "wraith", "destination page renders underneath"
+    assert page.locator("#profile h1").first.inner_text().strip().lower() == "warden", "destination page renders underneath"
     page.wait_for_timeout(560)
     nm = page.locator(".dc-intro .dc-intro-name").bounding_box()
     assert nm and nm["x"] >= 0 and nm["x"] + nm["width"] <= width + 1, f"name inside viewport {nm}"
@@ -81,7 +82,7 @@ def run(width, height, browser):
     for tab in ("abilities", "builds", "counters", "overview"):
         page.locator(f'[data-tab="{tab}"]').first.click()
         page.wait_for_timeout(60)
-    page.evaluate("""() => { const b = document.querySelector('#profile [data-go^="hero/wraith"]');
+    page.evaluate("""() => { const b = document.querySelector('#profile [data-go^="hero/warden"]');
         if (b) b.click(); }""")
     page.wait_for_timeout(100)
     assert starts() == n and overlays() == 0, "subpage or same-hero selection played the intro"
@@ -106,7 +107,7 @@ def run(width, height, browser):
     page.evaluate("go('heroes')")
     page.locator(".page#heroes").wait_for(state="visible")
     page.evaluate("window.__intro.max = 0")
-    page.evaluate("""() => { for (const id of ['wraith','haze','mo-krill'])
+    page.evaluate("""() => { for (const id of ['warden','haze','mo-krill'])
         document.querySelector('#heroes [data-go="hero/' + id + '"]').click(); }""")
     page.wait_for_timeout(50)
     assert page.evaluate("location.hash") == "#hero/mo-krill"
@@ -114,14 +115,16 @@ def run(width, height, browser):
     wait_clear()
     assert page.evaluate("window.__intro.max") == 1, "overlapping introductions"
 
-    # 6. Missing intro artwork: navigate at once, no introduction, no broken image.
-    n = starts()
-    roster_click("abrams")
-    page.wait_for_timeout(80)
-    assert starts() == n and overlays() == 0 and page.evaluate("location.hash") == "#hero/abrams"
+    # 6. Missing intro artwork (no card/profile fallback): navigate at once, no introduction.
+    for hero in ("abrams", "wraith"):
+        n = starts()
+        roster_click(hero)
+        page.wait_for_timeout(80)
+        assert starts() == n and overlays() == 0 and page.evaluate("location.hash") == "#hero/" + hero
+        assert page.evaluate("CompanionHeroIntro.last.verdict") == "no-intro-art"
 
     # 7. Back / forward, refresh and direct links never play it.
-    roster_click("wraith"); wait_clear()
+    roster_click("warden"); wait_clear()
     n = starts()
     page.go_back(); page.wait_for_timeout(150)
     page.go_forward(); page.wait_for_timeout(150)
@@ -147,7 +150,7 @@ def run(width, height, browser):
     page.keyboard.press("Escape")
     page.reload(); page.wait_for_function("Boolean(window.CompanionHeroIntro)"); page.evaluate(MONITOR)
     assert page.evaluate("CompanionHeroIntro.enabled()") is False, "setting not persisted"
-    roster_click("wraith"); page.wait_for_timeout(80)
+    roster_click("warden"); page.wait_for_timeout(80)
     assert overlays() == 0 and page.evaluate("CompanionHeroIntro.last.verdict") == "setting-off"
     page.evaluate("CompanionHeroIntro.set(true)")
 
@@ -156,9 +159,9 @@ def run(width, height, browser):
     roster_click("haze"); page.wait_for_timeout(80)
     assert overlays() == 0 and page.evaluate("location.hash") == "#hero/haze"
     page.evaluate("artSet(true)")
-    page.wait_for_function("['wraith','mo-krill','haze'].every(id => CompanionHeroIntro.ready(id))")
+    page.wait_for_function("['warden','mo-krill','haze'].every(id => CompanionHeroIntro.ready(id))")
     page.evaluate("state.reduceMotion=true; applyTheme()")
-    roster_click("wraith"); page.wait_for_timeout(80)
+    roster_click("warden"); page.wait_for_timeout(80)
     assert overlays() == 0
     page.evaluate("state.reduceMotion=false; applyTheme(); persist()")
 
@@ -180,7 +183,7 @@ def reduced(browser):
     page.goto(HTML + "#heroes")
     page.wait_for_function("Boolean(window.CompanionUX && window.CompanionHeroIntro)")
     page.wait_for_timeout(600)
-    page.locator('#heroes [data-go="hero/wraith"]').first.click()
+    page.locator('#heroes [data-go="hero/warden"]').first.click()
     page.wait_for_timeout(100)
     assert page.locator(".dc-intro").count() == 0, "prefers-reduced-motion ignored"
     assert page.evaluate("CompanionHeroIntro.last.verdict") == "reduced-motion"

@@ -5,8 +5,12 @@ It is a temporary layer over the page: it sweeps in from the left, shows the ill
 name, then leaves toward the right and reveals the hero page, which has already rendered
 underneath. Nothing on the hero page changes.
 
-Status: **prototype for visual evaluation**. Wraith, Mo & Krill and Haze only. Do not expand to
+Status: **prototype for visual evaluation**. Warden, Mo & Krill and Haze only. Do not expand to
 the roster until the feel is approved.
+
+Artwork: the full / half-body cutouts found for PR #7 (Deadlock Graphical Library), **not** the
+roster card or profile art. Wraith has no cutout in that set, so Warden stands in as the
+conventional upright composition; Wraith (and every hero without a cutout) opens without an intro.
 
 ## Files
 
@@ -17,6 +21,9 @@ the roster until the feel is approved.
 | `src/features/usability.js` | One hook line: adds the *Introduction animations* switch to Settings |
 | `src/index.html` | Include block only (stylesheet in head, script after feedback polish) |
 | `tests/build.py` | Inlines `features/*.css` as well as `fx/*.css` |
+| `tests/embed_game_art.py` | `pack_intro()`: embeds hash-verified `intro:` art from its own manifest |
+| `docs/wiki/art/hero-renders/` | The three cutouts (same bytes as PR #7) and `intro-manifest.json` |
+| `tests/offline_art_check.py` | Counts the 400 game images separately from `intro:` images |
 | `tests/hero-intro.test.js` | Timing, prototype roster, navigation parsing, decision matrix, source hygiene |
 | `tests/hero_intro_check.py` | Offline browser check of the standalone at 1440 px and 390 px, plus reduced motion |
 | `docs/hero-intro/` | Visual evidence: stage contact sheet, mobile and light theme, two GIFs |
@@ -25,7 +32,7 @@ the roster until the feel is approved.
 
 | Stage | Time | What moves |
 |---|---|---|
-| A — Entrance | 0–250 ms | Card sweeps in from the left; illustration slides into its arch; page is dimmed |
+| A — Entrance | 0–250 ms | Card sweeps in from the left; the figure and its deco arch slide into place; page is dimmed |
 | B — Reveal | 250–750 ms | Name wipes in, ornament rules draw, descriptor fades up; sunburst settles |
 | C — Exit | 750–1050 ms | Card leaves to the right; the page is revealed behind its trailing edge |
 | D — Completion | 1050 ms | Layer removed; a hard cap removes it at 1450 ms whatever happens |
@@ -58,18 +65,20 @@ If the requested hash change does not arrive within 600 ms (navigation cancelled
 - **No second router.** The module listens for the same `data-go` clicks the app already
   handles, in the capture phase, and starts the card in the same event. The app's own handler
   then calls `go()`, and the destination renders as usual underneath.
-- **No second artwork loader.** Sources come from the existing registry: `intro:<normalized
-  name>` through `artCandidates()` first, then the embedded `hero:<name>` image, then the
-  app's already-loaded or candidate `hero:` URLs. Images are decoded with `Image.decode()` at
-  idle time after load, so the intro never waits for the network. No new hosts or requests.
-- **Separate key.** `intro:<name>` takes priority as soon as dedicated artwork is registered;
-  roster (`hero:`) and profile (`profile:`) art are untouched.
-- **Interim artwork.** The embedded official illustrated hero card (280 × 380, transparent PNG)
-  passes the visual bar for the prototype, so it is reused. It is shown in an arched window at
-  its native proportions with `object-fit: cover`; it is never stretched.
-- **Per-hero composition** in `HEROES` (`hero-intro.js`): focal point, window aspect, and a
-  `tone` for dark artwork. Mo & Krill uses a wider window (0.92) and a lower focus; Haze gets
-  a warmer, stronger backlight and slight lift so the silhouette reads.
+- **No second artwork loader.** Sources come from the existing registry first: `intro:<normalized
+  name>` through `artCandidates()` (the standalone embeds these as data URIs). When running from
+  `src/`, the repository copy is read by relative path. Images are decoded with `Image.decode()` at
+  idle time after load, so the intro never waits. No new hosts or network requests.
+- **Separate key, no fallback.** Only `intro:` art is used. Roster (`hero:`) and profile
+  (`profile:`) art are untouched and never shown in the intro; a hero without a cutout skips it.
+- **Artwork.** Full / half-body cutouts (transparent WebP, 810–1200 px) from the Deadlock
+  Graphical Library candidates already verified in PR #7; same files and SHA-256. Each figure
+  stands in front of an Art Deco arch, rises from the bottom edge, and keeps its proportions
+  (`object-fit: contain`, never stretched). Provenance: `docs/wiki/art/hero-renders/intro-manifest.json`
+  and `docs/art-resource-inventory.md`.
+- **Per-hero composition** in `HEROES` (`hero-intro.js`): anchor point, figure height and `tone`.
+  Mo & Krill (wide, airborne pose) is anchored higher and allowed past the arch on mobile; Haze
+  gets a stronger backlight so the dark figure reads.
 - **Typography** follows the dossier header: Georgia, uppercase, large. The descriptor is the
   hero's existing role line, in the companion's condensed face. Long names are shrunk to fit,
   never wrapped or clipped (checked at 390 px).
@@ -82,9 +91,10 @@ If the requested hash change does not arrive within 600 ms (navigation cancelled
 - `python tests/check.py` — 0 failures, including 11 new hero-intro checks.
 - `node tests/hero-intro.test.js` — timing, roster, parsing and 11 decision cases.
 - `python tests/hero_intro_check.py` — offline standalone, 1440 × 900 and 390 × 844: plays on
-  deliberate selection, page renders underneath, completes under 1.5 s, interface unblocked
+  deliberate selection with the embedded 1200 px cutout, page renders underneath, completes under 1.5 s, interface unblocked
   afterwards; no replay on subpages or same hero; Escape and click dismissal; three rapid
-  selections never overlap and the last wins; hero without intro art navigates immediately;
+  selections never overlap and the last wins; heroes without intro art (Abrams, Wraith) navigate
+  immediately;
   back/forward, reload and direct links do not play; Settings switch persists across reload and
   leaves the artwork switch alone; artwork-off and in-app reduce motion skip; all main routes
   still work; no console errors. Separate context with `prefers-reduced-motion: reduce`.
@@ -94,18 +104,17 @@ If the requested hash change does not arrive within 600 ms (navigation cancelled
 
 ## Remaining artwork dependencies
 
-1. **Dedicated introduction illustrations.** Interim cards are 280 × 380; the desktop arch shows
-   them at up to ~1.5× (560 px tall), so they are slightly soft. Target: illustrated (not 3D render),
-   at least ~900 px tall, transparent or cleanly croppable to the arch, consistent style across
-   the roster. Register as `intro:<normalized name>` (embedded via the existing
-   `tests/embed_game_art.py` manifest flow, with provenance in `docs/art-resource-inventory.md`).
-2. **Source.** Same open question as PR #7: no permitted, complete illustrated set is in the
-   repository yet. Candidate families noted there (`hero_card_gloat` / `hero_card_critical`
-   in the public image index; official release art) are unverified for style, size and
-   permission. The network in this environment could not reach them, so none were added.
-3. **Per-hero composition** for the other 41 heroes (focus, aspect, tone), set after review.
-4. Wraith's and Mo & Krill's interim cards are cropped by the card frame (shoulder at the right
-   edge; Mo cut on the left). Dedicated art would remove this.
+1. **Cutouts for the rest of the roster.** The Graphical Library set has 23 of 44 heroes
+   (see PR #7 manifest). Missing include Wraith, Abrams, Baba, Bebop, Celeste, Deadman Danny,
+   Graves, Holliday, Infernus, Lady Geist, McGinnis, Nurse Harrow, Paige, Rat King, Shiv, Silver,
+   Solomon, Venator, Victor, Violet and Yamato.
+2. **Visual review** of the other 20 available cutouts (current appearance, pose, crop) before
+   they are registered as `intro:` keys.
+3. **Per-hero composition** values (anchor, height, tone) for each added hero.
+4. **Offline export copies.** The in-app *Save offline artwork copy* re-packs only the keys the
+   app lists (`allArtKeys()` in `index.html`, owned by duma), so `intro:` art is not carried into
+   copies made that way; those copies simply skip the intro. Adding `intro:` keys there is a
+   one-line change for duma if wanted. The built `dist/` standalone does include them.
 
 ## Failures and limitations
 
@@ -114,5 +123,7 @@ If the requested hash change does not arrive within 600 ms (navigation cancelled
   routing, which this task forbids.
 - Headless video capture is used for the GIFs; it can drop frames, so the real animation is
   smoother than the recording.
-- Shell network access was blocked (proxy), so higher-resolution artwork could not be fetched or
-  evaluated. Everything uses images already embedded in the repository.
+- The cutouts are stylized game-render captures rather than painted illustrations; they were
+  chosen by the owner for this layer. Their colors are muted slightly with the app's existing
+  `--art-grade` filter so they sit in the palette.
+- The standalone grows by about 440 KB for the three embedded cutouts.

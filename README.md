@@ -13,7 +13,7 @@ follow the [clear-writing standard](docs/clear-writing.md).
 ## Use it
 
 - **Easiest:** download `dist/Deadlock_Companion.html` and open it in a browser. It's one
-  self-contained file with 400 manifest-verified game images embedded. Three unresolved item icons and distinct profile artwork retain the existing fallback behavior.
+  self-contained file with 400 manifest-verified game images embedded, plus 3 hero-introduction cutouts. Three unresolved item icons and distinct profile artwork retain the existing fallback behavior.
 - **From source:** open `src/index.html`. The art and animation layers in `src/fx/` and the gun
   data in `src/features/` load next to it.
 
@@ -35,7 +35,7 @@ python tests/hero_intro_check.py   # offline browser check of the hero introduct
 | `src/fx/motion.*` | Animation: page transitions, card entrance, hover tilt, count-ups, toasts |
 | `src/features/weapon-feel.js` | Gun profiles for every hero (Fires, Range, Aiming, Magazine, Rhythm) |
 | `src/features/contextual-learning.js` | Offline glossary, contextual help, explanation levels and draft score interpretation |
-| `src/features/hero-intro.*` | Prototype title-card introduction when selecting a different hero (Wraith, Mo & Krill, Haze); see [docs/hero-intro.md](docs/hero-intro.md) |
+| `src/features/hero-intro.*` | Prototype title-card introduction when selecting a different hero (Warden, Mo & Krill, Haze); see [docs/hero-intro.md](docs/hero-intro.md) |
 | `docs/clear-writing.md` | STE-inspired writing rules and browser acceptance checklist |
 | `dist/` | Built single-file version |
 | `.maps/` | Project records (task logs, save points) from the agents that built it |
