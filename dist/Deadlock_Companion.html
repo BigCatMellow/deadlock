@@ -1428,8 +1428,10 @@ html:not(.art-disabled) .hero-name:has(.hero-name-img.ready) .hero-name-text{pos
    modest on phones and filling the space on large screens. Width sets the size and a
    height cap stops tall logos from dominating; taller logos get a slightly higher cap. */
 #profile .profile-head .proto-copy{container-type:inline-size}
-#profile .profile-head h1 .hero-name-img.ready{width:100cqi;height:auto;max-width:100%;max-height:clamp(64px,30cqi,240px);object-fit:contain;object-position:left center}
-#profile .profile-head h1 .hero-name-img.ready.tall{max-height:clamp(80px,30cqi,230px)}
+/* Equal visual weight across heroes: every logo gets about the same area, so height
+   scales with 1/sqrt(aspect ratio) (--name-isr, set when the logo loads). Wide logos
+   like Wraith come out shorter, compact ones like Deadman Danny taller. */
+#profile .profile-head h1 .hero-name-img.ready,#profile .profile-head h1 .hero-name-img.ready.tall{width:auto;height:calc(clamp(140px,44cqi,330px) * var(--name-isr,.6));max-width:100%;max-height:none;object-fit:contain;object-position:center;margin-inline:auto}
 
 /* Overview boxes borrow the ability-card frame idea so each reads as its own card.
    Combat loop is left out: it already stands apart as the cream tactical note.
@@ -1470,8 +1472,9 @@ html:not(.art-disabled) .hero-name:has(.hero-name-img.ready) .hero-name-text{pos
 #profile .profile-head.proto-profile{grid-template-columns:minmax(0,1fr) clamp(170px,26%,236px)}
 #profile .profile-head.proto-profile>.hero-art.large{align-self:end}
 #profile .profile-head.proto-profile>.proto-copy{display:flex;flex-direction:column;align-self:stretch}
-#profile .profile-head.proto-profile>.proto-copy>h1{margin:0 0 14px}
-#profile .profile-head.proto-profile>.proto-copy>.proto-deco{margin-top:auto;transform:translateY(50%)}
+/* The name is centred in the space above the deco line. */
+#profile .profile-head.proto-profile>.proto-copy>h1{margin:auto 0;padding-bottom:14px;text-align:center}
+#profile .profile-head.proto-profile>.proto-copy>.proto-deco{margin-top:0;transform:translateY(50%)}
 /* Same cell, width and shape as the portrait, so its bottom edge is the picture's base line. */
 #profile .profile-head.proto-profile>.proto-stamp-base{grid-column:2;grid-row:1;justify-self:end;align-self:end;width:100%;max-width:236px!important;aspect-ratio:280/360;
   display:flex;align-items:flex-end;justify-content:center;z-index:2;pointer-events:none;container-type:inline-size}
@@ -4137,7 +4140,7 @@ const allArtKeys=()=>[...new Set(['banner',...Object.keys({"logo": "https://shar
 function safeArtUrl(x){try{let u=new URL(x);return u.protocol==='https:'&&(['assets.deadlock-api.com','assets-bucket.deadlock-api.com','media.githubusercontent.com','raw.githubusercontent.com','shared.fastly.steamstatic.com','shared.akamai.steamstatic.com'].includes(u.hostname)||u.hostname.endsWith('.deadlock-api.com')||Object.values(profileReleaseArt).includes(u.href))?u.href:null}catch{return null}}
 function artAdd(key,...values){let arr=artMap.get(key)||[];for(let v of values.flat()){let u=safeArtUrl(v);if(u&&!arr.includes(u))arr.push(u)}if(arr.length)artMap.set(key,arr)}
 // Official name logo (embedded SVG, or the repository copy from src/); the typed name stays as hidden text.
-function heroName(h){const e=artEmbedded['intro-name:'+artNorm(h.name)],src=typeof e==='string'&&/^data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+$/.test(e)?e:'../docs/wiki/art/hero-wordmarks/'+h.id+'/name.svg';return `<span class="hero-name"><img class="hero-name-img" src="${esc(src)}" alt="" aria-hidden="true" onload="this.classList.add('ready');this.classList.toggle('tall',this.naturalWidth/this.naturalHeight<2.6)" onerror="this.remove()"><span class="hero-name-text">${esc(h.name)}</span></span>`}
+function heroName(h){const e=artEmbedded['intro-name:'+artNorm(h.name)],src=typeof e==='string'&&/^data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+$/.test(e)?e:'../docs/wiki/art/hero-wordmarks/'+h.id+'/name.svg';return `<span class="hero-name"><img class="hero-name-img" src="${esc(src)}" alt="" aria-hidden="true" onload="const r=this.naturalWidth/this.naturalHeight||3;this.style.setProperty('--name-isr',(1/Math.sqrt(r)).toFixed(3));this.classList.add('ready');this.classList.toggle('tall',r<2.6)" onerror="this.remove()"><span class="hero-name-text">${esc(h.name)}</span></span>`}
 function heroArt(h,large=false,profile=false){return `<div class="hero-art ${large?'large':'small'}${profile?' profile-illustration':''}"><span class="art-fallback">${esc(h.name[0])}</span><img data-art="${artKey(profile?'profile':'hero',h.name)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>`}
 function itemArt(i){return `<span class="item-art ${i.color.toLowerCase()}"><span class="art-fallback" aria-hidden="true">${i.tier===5?'L':i.tier}</span><img data-art="${artKey('item',i.name)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>`}
 let artOn=true;try{artOn=localStorage.getItem('deadlock-art-enabled')!=='false'}catch(e){}
