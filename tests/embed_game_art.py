@@ -69,7 +69,15 @@ def pack_intro(root, html):
         assert path.is_relative_to(directory.resolve()) and path.is_file()
         raw = path.read_bytes()
         assert len(raw) == asset["bytes"] and hashlib.sha256(raw).hexdigest() == asset["sha256"], asset["path"]
-        mime = {".png": "png", ".jpg": "jpeg", ".webp": "webp"}[path.suffix]
+        if path.suffix == ".svg":
+            # Name logos only: plain vector artwork. Shown through <img>, which never runs
+            # scripts, but reject anything active or external anyway.
+            text = raw.decode("utf-8")
+            assert layer == "intro-name", key
+            assert not re.search(r"<script|<foreignObject|\son\w+\s*=|javascript:|(?:xlink:)?href\s*=\s*[\"'](?!#)|@import|url\(\s*['\"]?(?!#)", text, re.I), key
+            mime = "svg+xml"
+        else:
+            mime = {".png": "png", ".jpg": "jpeg", ".webp": "webp"}[path.suffix]
         packed[key] = "data:image/" + mime + ";base64," + base64.b64encode(raw).decode("ascii")
     return packed
 

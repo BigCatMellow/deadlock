@@ -1,14 +1,370 @@
 {
- "purpose": "Hero introduction layers: intro:<name> character cutout, intro-scene:<name> game background art, intro-name:<name> official name logo. Separate from roster and profile art.",
+ "purpose": "Hero introduction layers: intro:<name> character cutout, intro-scene:<name> game background art, intro-name:<name> official name logo (SVG). Separate from roster and profile art.",
  "credit": "Valve Corporation; cutouts captured and masked by Lovely, Deadlock Graphical Library",
  "source_page": "https://forums.playdeadlock.com/resources/deadlock-graphical-library.30/",
  "source_readme": "https://docs.google.com/document/d/1GlJF35nvhPRPUsr6J27vsJfyJo1glhJQwnBkadd0-NM/edit",
  "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
- "scope": "Three-hero prototype. Cutouts: Deadlock Graphical Library (same files and hashes as PR #7). Background art and name logos: the game's own hero assets via the Deadlock asset API, copied byte-for-byte from art/full-body-renders. Credit for the cutouts: Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library.",
+ "scope": "All 23 guide heroes with a Deadlock Graphical Library cutout. Cutouts and SVG name logos are byte-for-byte copies from art/full-body-renders (same SHA-256). Background art is a recorded 2048 px derivative of the art-branch original. The cutout creator provides the assets for public community use and asks for credit or a link.",
+ "heroes": [
+  "Apollo",
+  "Billy",
+  "Calico",
+  "Drifter",
+  "Dynamo",
+  "Grey Talon",
+  "Haze",
+  "Ivy",
+  "Kelvin",
+  "Lash",
+  "Mina",
+  "Mirage",
+  "Mo & Krill",
+  "Paradox",
+  "Pocket",
+  "Rem",
+  "Seven",
+  "Sinclair",
+  "The Doorman",
+  "Vindicta",
+  "Viscous",
+  "Vyper",
+  "Warden"
+ ],
  "assets": [
+  {
+   "key": "intro:apollo",
+   "hero": "Apollo",
+   "layer": "character cutout",
+   "path": "docs/wiki/art/hero-renders/apollo/render.webp",
+   "source": "https://drive.google.com/file/d/13SU3RgIG9Pfx7YDXSN4CfFCpFfcewmbA/view?usp=drivesdk",
+   "source_filename": "Apollo.png",
+   "source_dimensions": [
+    2305,
+    2105
+   ],
+   "dimensions": [
+    1200,
+    1096
+   ],
+   "bytes": 116262,
+   "sha256": "bc5fec713bb5b838977f05b8e2fabea3ea5a77cfcb771ff466a168afc7427951",
+   "source_sha256": "24944ab73f6f6c10ce0e84f91a7e05a9aa43e6219298102fd09a4270b01ff449",
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
+  },
+  {
+   "key": "intro-scene:apollo",
+   "hero": "Apollo",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/apollo/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/fencer_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/apollo/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 526742,
+    "sha256": "61196dffa647033b57471c524f0691a75efb072d69ef4aa51b065a2f35c18f8c",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 95912,
+   "sha256": "13499fb5f3748e22033926dcf1f71297370552fcb083930fb30eea5088a5db52",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:apollo",
+   "hero": "Apollo",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/apollo/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/fencer.svg",
+   "source_field": "name_image",
+   "bytes": 4134,
+   "sha256": "946bfda4dcadf42628654baab7603229d3ad21e9107f264ad81b1d9ed052f2bb",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:billy",
+   "hero": "Billy",
+   "layer": "character cutout",
+   "path": "docs/wiki/art/hero-renders/billy/render.webp",
+   "source": "https://drive.google.com/file/d/14nN6P4Wnx47ysLNJ4dyynYs4xrR-zjl9/view?usp=drivesdk",
+   "source_filename": "Billy.png",
+   "source_dimensions": [
+    2614,
+    2153
+   ],
+   "dimensions": [
+    1200,
+    988
+   ],
+   "bytes": 130494,
+   "sha256": "f9060e1078332d434c770908d2335947fec4ac276d776cc13e3718b97000cdf6",
+   "source_sha256": "7917c6be0b3ab7708d0efc8447b018225e6946d03c0e9d83b2841883a93c5cd1",
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
+  },
+  {
+   "key": "intro-scene:billy",
+   "hero": "Billy",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/billy/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/billy_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/billy/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 438714,
+    "sha256": "350f7bcffdc9440755f1933125e08fcca538e06d6833a70cc73399365575e330",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 91904,
+   "sha256": "91cb9be3011188338fc59e561be2efa83e96aaa3c95556bf738f28e6dafb12da",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:billy",
+   "hero": "Billy",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/billy/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/billy.svg",
+   "source_field": "name_image",
+   "bytes": 64952,
+   "sha256": "cddf7450222fb2202c121ffadbb38171a8a76419822794e22888859905e0c74e",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:calico",
+   "hero": "Calico",
+   "layer": "character cutout",
+   "path": "docs/wiki/art/hero-renders/calico/render.webp",
+   "source": "https://drive.google.com/file/d/1Fe6Pum2RvVRJX_cdPaiMOwuLMA1PHDfA/view?usp=drivesdk",
+   "source_filename": "Calico.png",
+   "source_dimensions": [
+    1932,
+    2160
+   ],
+   "dimensions": [
+    1073,
+    1200
+   ],
+   "bytes": 101218,
+   "sha256": "93ce8330cd01408afd9bdb42c14c4d9892312df52376d5d4e1aab7e9a18e3e70",
+   "source_sha256": "5618256fa694b469bc7df230c3f277444ba7c7f926b9a2fb7446d95607a9219d",
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
+  },
+  {
+   "key": "intro-scene:calico",
+   "hero": "Calico",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/calico/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/calico_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/calico/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 225374,
+    "sha256": "5dbfc881aeeba27f58cbf79664c51deb7375de322015ff6b455f2ffce505b602",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 50414,
+   "sha256": "f7fdb4146522e2d482fc61950af9172bffdbda3945d9cb771b3c8dbbf483b937",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:calico",
+   "hero": "Calico",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/calico/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/calico.svg",
+   "source_field": "name_image",
+   "bytes": 2115,
+   "sha256": "ee38e97e143712f131647f45d9c99aed8cbf6fcb5f70252db6395e19a1cc6b46",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:drifter",
+   "hero": "Drifter",
+   "layer": "character cutout",
+   "path": "docs/wiki/art/hero-renders/drifter/render.webp",
+   "source": "https://drive.google.com/file/d/1V8CxJ516j5aayQ_yyWgkfNoJlAAPwHJt/view?usp=drivesdk",
+   "source_filename": "Drifter.png",
+   "source_dimensions": [
+    2702,
+    2160
+   ],
+   "dimensions": [
+    1200,
+    959
+   ],
+   "bytes": 82620,
+   "sha256": "97aee4f292575e45c61faf1a5fce42788d28e992e4bfaedf9d308cd59ae3a8f9",
+   "source_sha256": "c327f4c11dc28cd8f04a3d8f758fc0f9639684a6f828fb4971f00f783950da96",
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
+  },
+  {
+   "key": "intro-scene:drifter",
+   "hero": "Drifter",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/drifter/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/drifter_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/drifter/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 368642,
+    "sha256": "0224937422d63700fabd1aa35c36573e33944e2465afcc0b9bd00c9ed81d8a9a",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 94366,
+   "sha256": "154cfc0dcf4feeac89a9fa3978df29f180b24a08dc0dacea823d5cfe0804b5d0",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:drifter",
+   "hero": "Drifter",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/drifter/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/drifter.svg",
+   "source_field": "name_image",
+   "bytes": 73422,
+   "sha256": "f0f9d9a4184564da652316f59bbd6fe6443dbb190e8ca85ec1bb3de61a3ede46",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:dynamo",
+   "hero": "Dynamo",
+   "layer": "character cutout",
+   "path": "docs/wiki/art/hero-renders/dynamo/render.webp",
+   "source": "https://drive.google.com/file/d/1Sb-shWUjiUFo8FOKKeVUo4_DdhnEdZOD/view?usp=drivesdk",
+   "source_filename": "Dynamo.png",
+   "source_dimensions": [
+    2053,
+    2154
+   ],
+   "dimensions": [
+    1144,
+    1200
+   ],
+   "bytes": 174688,
+   "sha256": "d51377e30c3d71edcd913c329c1dd2d5ecf5e240272cb210245dba3c1b96c6dd",
+   "source_sha256": "b4d379ace6607132130bf35d600be05563d82679cefe79efc309d29953b3df15",
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
+  },
+  {
+   "key": "intro-scene:dynamo",
+   "hero": "Dynamo",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/dynamo/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/dynamo_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/dynamo/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 484352,
+    "sha256": "7d5bafec91ea1eee14a6d0d4ab0d324743bcf37904c60033501f4b15d34ac43b",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 100520,
+   "sha256": "91fd88e743a541482cb9b3799d80370ac41f11f13c452efdc143f2eda15865df",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:dynamo",
+   "hero": "Dynamo",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/dynamo/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/dynamo.svg",
+   "source_field": "name_image",
+   "bytes": 127663,
+   "sha256": "91f7db4b56bde49dfdf9421912fe6fde978f2957035afd237df21249f8d6377f",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:greytalon",
+   "hero": "Grey Talon",
+   "layer": "character cutout",
+   "path": "docs/wiki/art/hero-renders/grey-talon/render.webp",
+   "source": "https://drive.google.com/file/d/1W6yobDjhfAFTIr1oUj4ecQCT5ieJhE3V/view?usp=drivesdk",
+   "source_filename": "GreyTalon.png",
+   "source_dimensions": [
+    1791,
+    2118
+   ],
+   "dimensions": [
+    1015,
+    1200
+   ],
+   "bytes": 100910,
+   "sha256": "6d1cd94dbfda6e8babf2b1c6afeb0034dc5040ecd001756d782700dcc7e57233",
+   "source_sha256": "e91f4206e7b6e465d5fab5ec1ebdb0f73ab5ca9d41ee3c7d6f103093084aded8",
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
+  },
+  {
+   "key": "intro-scene:greytalon",
+   "hero": "Grey Talon",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/grey-talon/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/grey_talon_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/grey-talon/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 281344,
+    "sha256": "afe5d3b003f44f34d25d43130d4959012d88272bb9c84f25dc0ec516a0be98fd",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 54106,
+   "sha256": "a88fcc86fec382f302ac3e1d4added3925e59c75832d6b58068cc50a82c07fff",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:greytalon",
+   "hero": "Grey Talon",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/grey-talon/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/grey_talon.svg",
+   "source_field": "name_image",
+   "bytes": 17388,
+   "sha256": "536350c3cff990bcf34105e76ee35bddf4e8b55a7d517d9e5e16bc72d24135ee",
+   "credit": "Valve Corporation"
+  },
   {
    "key": "intro:haze",
    "hero": "Haze",
+   "layer": "character cutout",
    "path": "docs/wiki/art/hero-renders/haze/render.webp",
    "source": "https://drive.google.com/file/d/1DdLSrgA7iJlmtKRGtCDFWd3HzRPKpthp/view?usp=drivesdk",
    "source_filename": "Haze.png",
@@ -23,12 +379,322 @@
    "bytes": 86208,
    "sha256": "ca9e3f1dcc908b601d2609ad9e682e43efa56304d13e4c50ef0bd17744791a75",
    "source_sha256": "742fb593f4a7faa075bafad5f6f4ae654f5eec621012c289ebdabd09bf660d2d",
-   "visual_review": "prototype: owner-selected for the hero introduction, 2026-12-09",
-   "layer": "character cutout"
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
+  },
+  {
+   "key": "intro-scene:haze",
+   "hero": "Haze",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/haze/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/haze_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/haze/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 270082,
+    "sha256": "a0176412fd77e42cf0663aeeb3145247fb8682cac7348fc2452a19b564e7644c",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 62672,
+   "sha256": "9f98486eb5617fd217a829dd6edc0f5e4c48b20611185dea1c4ad408bafc143a",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:haze",
+   "hero": "Haze",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/haze/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/haze.svg",
+   "source_field": "name_image",
+   "bytes": 41821,
+   "sha256": "f6f916f3d8de972c21e47249d8d142456c2633caab7fdfab44a3ce9b9841d4a1",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:ivy",
+   "hero": "Ivy",
+   "layer": "character cutout",
+   "path": "docs/wiki/art/hero-renders/ivy/render.webp",
+   "source": "https://drive.google.com/file/d/1RERknQa-9sA7pGY3webtuVkSGIuFRw5g/view?usp=drivesdk",
+   "source_filename": "Ivy.png",
+   "source_dimensions": [
+    1998,
+    1959
+   ],
+   "dimensions": [
+    1200,
+    1177
+   ],
+   "bytes": 156076,
+   "sha256": "bd6f950a0d6674650895e9dd26aa707feedc91a22b58d06ca19522a789aecbb5",
+   "source_sha256": "4d2974af2cce5304ca03acc667f37c6e03632bbf755e69f3fd6679d47e640600",
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
+  },
+  {
+   "key": "intro-scene:ivy",
+   "hero": "Ivy",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/ivy/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/ivy_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/ivy/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 151878,
+    "sha256": "417c93bc5ed1b2db02396efe8dbed32296f57e0f31aa1269a480bc23aebfdb41",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 37956,
+   "sha256": "7f84df889e3156fd8d4ea3be0868c9ca2d4bad0127d617827506d03ccae7907b",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:ivy",
+   "hero": "Ivy",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/ivy/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/ivy.svg",
+   "source_field": "name_image",
+   "bytes": 11509,
+   "sha256": "117f5e03113cc9626a8290cddaea823a209e65aa87cf426774bb95162c8fed85",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:kelvin",
+   "hero": "Kelvin",
+   "layer": "character cutout",
+   "path": "docs/wiki/art/hero-renders/kelvin/render.webp",
+   "source": "https://drive.google.com/file/d/1FNA8WWPb7V7QIhTeEPuKFBqyrL8BQPR6/view?usp=drivesdk",
+   "source_filename": "Kelvin.png",
+   "source_dimensions": [
+    2249,
+    2153
+   ],
+   "dimensions": [
+    1200,
+    1149
+   ],
+   "bytes": 170520,
+   "sha256": "228d754144e1fcf345bdccc61d4ac2dacf98a4b85a9f1206a02746d4d7f70078",
+   "source_sha256": "bdf54351e7c5be3c8d1e5ed744942ce281a3714c2574768ecaf3eba1349aa4a1",
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
+  },
+  {
+   "key": "intro-scene:kelvin",
+   "hero": "Kelvin",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/kelvin/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/kelvin_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/kelvin/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 351428,
+    "sha256": "54f299640b500ad268a3ba265aef6f11d9c2366cfc90d5bc1d8ef04df3649d68",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 78910,
+   "sha256": "ee45a5a1bfbe48386754856864d17eb4e2a2b22ef85088637a3fbffbd89f2302",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:kelvin",
+   "hero": "Kelvin",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/kelvin/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/kelvin.svg",
+   "source_field": "name_image",
+   "bytes": 2039,
+   "sha256": "8ca8c45b8dccba0f34f578877d72646d17a5bf2df933a01b35bdb405df0cd801",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:lash",
+   "hero": "Lash",
+   "layer": "character cutout",
+   "path": "docs/wiki/art/hero-renders/lash/render.webp",
+   "source": "https://drive.google.com/file/d/1-4TX7q3QyJyKfBflBno6g741aM77XygP/view?usp=drivesdk",
+   "source_filename": "Lash.png",
+   "source_dimensions": [
+    2210,
+    2091
+   ],
+   "dimensions": [
+    1200,
+    1135
+   ],
+   "bytes": 115360,
+   "sha256": "3bf6903265e05c648ff1187cb2af54aabb3c2915cc83cf8b34b9e583cd9f8343",
+   "source_sha256": "5b28bc5665ec9d0828292308d3fc377092c99d75e107276ae4b1b141cf5715aa",
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
+  },
+  {
+   "key": "intro-scene:lash",
+   "hero": "Lash",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/lash/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/lash_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/lash/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 187520,
+    "sha256": "e540b96cb5f5cde657cb401c76611bb5d56867502a20eabbda4f8d15924fe4fe",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 40024,
+   "sha256": "3284d1bef090972b60d7800506aa6299c59a557490624992448a7e0df827ba21",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:lash",
+   "hero": "Lash",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/lash/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/lash.svg",
+   "source_field": "name_image",
+   "bytes": 26047,
+   "sha256": "686ce4e996b218ec915f74e438cd6432cd2054fcf80ade6361b8d2797e8b7ffc",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:mina",
+   "hero": "Mina",
+   "layer": "character cutout",
+   "path": "docs/wiki/art/hero-renders/mina/render.webp",
+   "source": "https://drive.google.com/file/d/1r94IYEhPNXpiWqmSUIRmYFpPbUpjqFuV/view?usp=drivesdk",
+   "source_filename": "Mina.png",
+   "source_dimensions": [
+    1713,
+    2143
+   ],
+   "dimensions": [
+    961,
+    1200
+   ],
+   "bytes": 108518,
+   "sha256": "3a003c3013b0ba1cbb56f86cc9dabd0b76cd7161ac9ccb4d8b3a9c484e33d11f",
+   "source_sha256": "e005cc02bb2a12b00a63d6012824e560c3b952e7d0233ed325872517873829be",
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
+  },
+  {
+   "key": "intro-scene:mina",
+   "hero": "Mina",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/mina/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/mina_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/mina/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 361736,
+    "sha256": "36903953f138c8f4ff76e7d6a48035896917573b3080267e93226aa377353c26",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 66076,
+   "sha256": "443fe636cdb681ba9a51fb0d7d98e37282b04fcf8cc51f51b8416e887c9fdb74",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:mina",
+   "hero": "Mina",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/mina/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/mina.svg",
+   "source_field": "name_image",
+   "bytes": 1076,
+   "sha256": "5008bf28938b32c99eb16acb9d95e1fa1f01c565ee02236f71829c4862de7939",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:mirage",
+   "hero": "Mirage",
+   "layer": "character cutout",
+   "path": "docs/wiki/art/hero-renders/mirage/render.webp",
+   "source": "https://drive.google.com/file/d/1HdZHo9KT8X_GX-cN67q9A1NJ2hJlKyf3/view?usp=drivesdk",
+   "source_filename": "Mirage.png",
+   "source_dimensions": [
+    1966,
+    2156
+   ],
+   "dimensions": [
+    1094,
+    1200
+   ],
+   "bytes": 134198,
+   "sha256": "90be32b98b99d51daf729d70b9087e66618431b8ab1bf7a6c6d77d8b66f9b250",
+   "source_sha256": "d9eb6e2e8764b15707e98cdb44725ff06f660e4f1ec4cc2b00ea5782c0ca30ec",
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
+  },
+  {
+   "key": "intro-scene:mirage",
+   "hero": "Mirage",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/mirage/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/mirage_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/mirage/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 332170,
+    "sha256": "245b59f0ba59110b3257baf12d28a49c6adc939db6c4402937921ef4a171193e",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 60622,
+   "sha256": "fcdac97b86d8647a052f95d97e5476fe93da97737f217b6c9d94752826fb2d77",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:mirage",
+   "hero": "Mirage",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/mirage/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/mirage.svg",
+   "source_field": "name_image",
+   "bytes": 9287,
+   "sha256": "50a659cc796992a4ea8523019da2060e7545c4c9b47b2d46224087d1b9990fdb",
+   "credit": "Valve Corporation"
   },
   {
    "key": "intro:mokrill",
    "hero": "Mo & Krill",
+   "layer": "character cutout",
    "path": "docs/wiki/art/hero-renders/mo-krill/render.webp",
    "source": "https://drive.google.com/file/d/1HtQA7ZaaNuV0WYfTnwRqn0QMgQfhvnRN/view?usp=drivesdk",
    "source_filename": "Mo & Krill.png",
@@ -43,12 +709,542 @@
    "bytes": 125900,
    "sha256": "c26d11824e8d063918edf747ec9d9b4c367bf5d3af46d683ddc4a58b344578d8",
    "source_sha256": "f619d1655d40559316c853b50c09f1943d7508eef00cf2a297101e074f2c807d",
-   "visual_review": "prototype: owner-selected for the hero introduction, 2026-12-09",
-   "layer": "character cutout"
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
+  },
+  {
+   "key": "intro-scene:mokrill",
+   "hero": "Mo & Krill",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/mo-krill/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/krill_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/mo-krill/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 305728,
+    "sha256": "c3f0292317c21d001f0768b1f92b043d8334e69c7591a48413e39b9af552bcf1",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 67264,
+   "sha256": "ee65f8e9f67f8140536e44269b5765bb4b3c36cdee12cf88c2bbc6a99a7046f4",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:mokrill",
+   "hero": "Mo & Krill",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/mo-krill/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/mo_krill.svg",
+   "source_field": "name_image",
+   "bytes": 1821,
+   "sha256": "108ad158dfc5f0d37156aa9b3b0f0ef3587aabcbc667b6e5f757ba2ad5989548",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:paradox",
+   "hero": "Paradox",
+   "layer": "character cutout",
+   "path": "docs/wiki/art/hero-renders/paradox/render.webp",
+   "source": "https://drive.google.com/file/d/1HgE5SBS1dU8oJNxq-xTGHw36zQr-XM_g/view?usp=drivesdk",
+   "source_filename": "Paradox.png",
+   "source_dimensions": [
+    2376,
+    2047
+   ],
+   "dimensions": [
+    1200,
+    1034
+   ],
+   "bytes": 103012,
+   "sha256": "ab912892f51dc7b95bd36b2a4e3a6758f50efc8e852c6bc3b5d06bdb453e79dc",
+   "source_sha256": "4b8895b4f3632598902330569fb87c3e85690920d5c6ec00a25a18c65eac03fb",
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
+  },
+  {
+   "key": "intro-scene:paradox",
+   "hero": "Paradox",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/paradox/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/paradox_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/paradox/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 383668,
+    "sha256": "4e9ee073417a83ea2ae3b2a9f4507a2d8f5b0f52ae7b842203410f7e726a8d22",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 68032,
+   "sha256": "4ff84ce0f5bee77002ab316e18c384a056a5ccde5c46612af5bc123af5cf6544",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:paradox",
+   "hero": "Paradox",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/paradox/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/paradox.svg",
+   "source_field": "name_image",
+   "bytes": 2837,
+   "sha256": "af015f4a0311c82c0805f58a10e033074e9ca651036b819cc851175a5a245295",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:pocket",
+   "hero": "Pocket",
+   "layer": "character cutout",
+   "path": "docs/wiki/art/hero-renders/pocket/render.webp",
+   "source": "https://drive.google.com/file/d/1WGfWiVTHkFUPmcYBFXnAZynqnw8IZO7F/view?usp=drivesdk",
+   "source_filename": "Pocket.png",
+   "source_dimensions": [
+    2623,
+    2144
+   ],
+   "dimensions": [
+    1200,
+    981
+   ],
+   "bytes": 129138,
+   "sha256": "c36d0f8b95628e41bdcc55e00b856f7ed3ec6b3be658ade13d576d8d26079e37",
+   "source_sha256": "211f6867c4d80888cd265e0046039ae9f9c62c95a1f49c74ac1acad5fd5fb124",
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
+  },
+  {
+   "key": "intro-scene:pocket",
+   "hero": "Pocket",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/pocket/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/pocket_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/pocket/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 734666,
+    "sha256": "5cc5778f6171c63b7b41735d54e63731da327e78c346f63ed65d04338dfb83be",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 124878,
+   "sha256": "71c24f2c77fb4e2d46ef7550b41e6f970a070cf70c19a08e6be66858501c07fa",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:pocket",
+   "hero": "Pocket",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/pocket/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/pocket.svg",
+   "source_field": "name_image",
+   "bytes": 2323,
+   "sha256": "848646d9ef056712209a1acfd57ba438ed6290ca978182a79b9958d43a895656",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:rem",
+   "hero": "Rem",
+   "layer": "character cutout",
+   "path": "docs/wiki/art/hero-renders/rem/render.webp",
+   "source": "https://drive.google.com/file/d/1q0GukhNps4t9fyTSbnCfbL01USjN0-ph/view?usp=drivesdk",
+   "source_filename": "Rem.png",
+   "source_dimensions": [
+    1414,
+    1908
+   ],
+   "dimensions": [
+    862,
+    1200
+   ],
+   "bytes": 113392,
+   "sha256": "f9c5d9a540ae6a479fd638e5e64a32803239f29024c2f661cf148b8edace72a0",
+   "source_sha256": "28c6705a862f1a6cf57deb5b242eb409b7a0bbf469c9aa59c11a2def479f3396",
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
+  },
+  {
+   "key": "intro-scene:rem",
+   "hero": "Rem",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/rem/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/familiar_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/rem/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 480104,
+    "sha256": "9d5ebb0742e8c973879aa30b4e0de59511bf513b7043e24dc005e55f71d0acf0",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 81186,
+   "sha256": "59da01dddf0785a46ed8295751d7d5df8bc3a16bfb3e29d6b1d3a0d014601e25",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:rem",
+   "hero": "Rem",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/rem/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/familiar.svg",
+   "source_field": "name_image",
+   "bytes": 24582,
+   "sha256": "9896e32b694363e512a1a98a1d1aa880cae30fe032043eebca090ec8b3f2e197",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:seven",
+   "hero": "Seven",
+   "layer": "character cutout",
+   "path": "docs/wiki/art/hero-renders/seven/render.webp",
+   "source": "https://drive.google.com/file/d/1ZljYW6_13UtLlLFk9AlS4pXHymNBQsDe/view?usp=drivesdk",
+   "source_filename": "Seven.png",
+   "source_dimensions": [
+    2112,
+    2081
+   ],
+   "dimensions": [
+    1200,
+    1182
+   ],
+   "bytes": 179476,
+   "sha256": "d750fac54d2eb2102acd25d0aad2c133e7904c804c0e29e8803b609d4b710a3f",
+   "source_sha256": "b9b81dc32be206d21abbfd787f26de7cb02e11d726b0da8647c974eb87ab6c53",
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
+  },
+  {
+   "key": "intro-scene:seven",
+   "hero": "Seven",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/seven/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/seven_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/seven/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 385184,
+    "sha256": "2c1636dc58577bbea5a302d97f9c83f1b0e066404ef904f1672c65f9792c2154",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 77046,
+   "sha256": "99fc96db5ee5782e13a7d0ea9cb25482d738446cbd0bd7782a9b6982d93372c1",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:seven",
+   "hero": "Seven",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/seven/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/seven.svg",
+   "source_field": "name_image",
+   "bytes": 78194,
+   "sha256": "4f2d40c888184b3bbfda4609333e7c6e4ff40df3effa740ff7984136c6d3519e",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:sinclair",
+   "hero": "Sinclair",
+   "layer": "character cutout",
+   "path": "docs/wiki/art/hero-renders/sinclair/render.webp",
+   "source": "https://drive.google.com/file/d/15sz8siGhrltst4P6FE4Ejc7pDHBsIQmT/view?usp=drivesdk",
+   "source_filename": "Sinclair.png",
+   "source_dimensions": [
+    1437,
+    2061
+   ],
+   "dimensions": [
+    837,
+    1200
+   ],
+   "bytes": 61002,
+   "sha256": "0f9db3dd04faf7c9f59b3e735d0762fa2decc8e5ce2107163aec8eb333c13b85",
+   "source_sha256": "4b8f9cabfb17b8ca524edf46554331f05f22f5fc41643a3dfa92f3a1b0f8dfc6",
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
+  },
+  {
+   "key": "intro-scene:sinclair",
+   "hero": "Sinclair",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/sinclair/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/magician_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/sinclair/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 164380,
+    "sha256": "08423866c038074930734dd13e14664815803937ea50cdec16a647843aacd4cd",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 38910,
+   "sha256": "babc5e525c4f522894dab279863c41e3544b047301d9e9b2db15fb5c1577d65e",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:sinclair",
+   "hero": "Sinclair",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/sinclair/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/sinclair.svg",
+   "source_field": "name_image",
+   "bytes": 6468,
+   "sha256": "7f7aa66c7c05558fc7faf425deef62d1332630970f584b8030815f8b4bbc0993",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:thedoorman",
+   "hero": "The Doorman",
+   "layer": "character cutout",
+   "path": "docs/wiki/art/hero-renders/the-doorman/render.webp",
+   "source": "https://drive.google.com/file/d/1qhBnJzItglWjp7oSO-MCmfYFqEU-ci7F/view?usp=drivesdk",
+   "source_filename": "Doorman.png",
+   "source_dimensions": [
+    2216,
+    2030
+   ],
+   "dimensions": [
+    1200,
+    1099
+   ],
+   "bytes": 135142,
+   "sha256": "a97671f62b3c5556702d87b27fc40dd1187d8590a18b0c185650fce5fa1695b0",
+   "source_sha256": "d1ca17fa4005220838b6994983105f10520a7b19c0d8a17c2ca0263221f8f6ac",
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
+  },
+  {
+   "key": "intro-scene:thedoorman",
+   "hero": "The Doorman",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/the-doorman/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/doorman_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/the-doorman/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 467218,
+    "sha256": "23f3f77f60e7404c4ec08d1f60ebe80da79616eb86fb643039bd0475a529403b",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 104724,
+   "sha256": "7f06eb549d818af364d08cec6c4378a3c806b036c6ec3001233e8d593423a991",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:thedoorman",
+   "hero": "The Doorman",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/the-doorman/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/doorman.svg",
+   "source_field": "name_image",
+   "bytes": 7980,
+   "sha256": "878325e4517179116cb2556311e8c0356e88c8850c8867d2b947673ad8a7ba54",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:vindicta",
+   "hero": "Vindicta",
+   "layer": "character cutout",
+   "path": "docs/wiki/art/hero-renders/vindicta/render.webp",
+   "source": "https://drive.google.com/file/d/19qLni6YXVte2ucr_3SvP0wQeglmIlqiB/view?usp=drivesdk",
+   "source_filename": "Vindicta.png",
+   "source_dimensions": [
+    2286,
+    2103
+   ],
+   "dimensions": [
+    1200,
+    1104
+   ],
+   "bytes": 101254,
+   "sha256": "e006374e0f2fce15c956fd76e884a2e917b3689afa2e9458963572e880db369c",
+   "source_sha256": "da7ef1a5d3a33b81d6148db1bddcd4f428440e72ef763be72545fe4a5ebfa77d",
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
+  },
+  {
+   "key": "intro-scene:vindicta",
+   "hero": "Vindicta",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/vindicta/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/vindicta_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/vindicta/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 335950,
+    "sha256": "8e28578552626399364616a6adad86e523243fecf76e125cb247fda77b585902",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 64680,
+   "sha256": "0333c3a6bb81b5dbd67ee10f92871054499d8022abed1507c25e1e0b73415482",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:vindicta",
+   "hero": "Vindicta",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/vindicta/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/vindicta.svg",
+   "source_field": "name_image",
+   "bytes": 16850,
+   "sha256": "d7cc0ae8c27ddf1f40bcd3beeea6ce46da81507cf7a41b6f38153e89cedcd68c",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:viscous",
+   "hero": "Viscous",
+   "layer": "character cutout",
+   "path": "docs/wiki/art/hero-renders/viscous/render.webp",
+   "source": "https://drive.google.com/file/d/15G4KoD0odS4LdBRDq8UHEBx1zNeHoJC7/view?usp=drivesdk",
+   "source_filename": "Viscous.png",
+   "source_dimensions": [
+    1320,
+    2034
+   ],
+   "dimensions": [
+    779,
+    1200
+   ],
+   "bytes": 102334,
+   "sha256": "a249876af1650725f852aed29de5e8bc33f5d548eaf87ae36c7dff2dcf8e9dca",
+   "source_sha256": "fdec462ee718745794b44cd30b3cbe1d774846d1a7b47c9f54036d9c42f5a6f3",
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
+  },
+  {
+   "key": "intro-scene:viscous",
+   "hero": "Viscous",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/viscous/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/viscous_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/viscous/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 261258,
+    "sha256": "6ac682437e5db33e2457e52c138aac04b675c836e15797626e59203ad0fa528e",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 54308,
+   "sha256": "04d9ff30179c55cd98bb2215b987904aafb434f1a457dac885e0201585dbdb6e",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:viscous",
+   "hero": "Viscous",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/viscous/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/viscous.svg",
+   "source_field": "name_image",
+   "bytes": 8401,
+   "sha256": "87ab2ca964bd0648760e67a6898a2529e32435ada8fc11228d085a3c77902ad3",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:vyper",
+   "hero": "Vyper",
+   "layer": "character cutout",
+   "path": "docs/wiki/art/hero-renders/vyper/render.webp",
+   "source": "https://drive.google.com/file/d/12AxlrnZo0kfySeB8uYrDa00nX8EdIUyX/view?usp=drivesdk",
+   "source_filename": "Vyper.png",
+   "source_dimensions": [
+    2708,
+    1749
+   ],
+   "dimensions": [
+    1200,
+    775
+   ],
+   "bytes": 70776,
+   "sha256": "8bb2b328964decd30db5d3c5eeff7bf92c87b4114fdc351970eeb2427d85fdbd",
+   "source_sha256": "0e82553f32afa01a1111b1bc24ae14d869fd79c4ea4f71c5719a4cddd965d148",
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
+  },
+  {
+   "key": "intro-scene:vyper",
+   "hero": "Vyper",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/vyper/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/vyper_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/vyper/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 484920,
+    "sha256": "7d74cf44790e398bfd37fbab617ea20ff2710a589e5f04b1498e8858b4cc548c",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 75780,
+   "sha256": "bab8079bd55df36096edcc563235a37b7a24b54c8e2627226786ab71d1ecbc36",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:vyper",
+   "hero": "Vyper",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/vyper/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/vyper.svg",
+   "source_field": "name_image",
+   "bytes": 17521,
+   "sha256": "4627765a074556b64880dd7b4915c15d8569cb063c40a7c56d0fb97656362d67",
+   "credit": "Valve Corporation"
   },
   {
    "key": "intro:warden",
    "hero": "Warden",
+   "layer": "character cutout",
    "path": "docs/wiki/art/hero-renders/warden/render.webp",
    "source": "https://drive.google.com/file/d/1NljchhSgn3-BHiW9iOWiYhHSis6fsQTQ/view?usp=drivesdk",
    "source_filename": "Warden.png",
@@ -63,107 +1259,42 @@
    "bytes": 115476,
    "sha256": "ed71b3f83b2f188cd1dda80c2e6e3c3aab40987e2484c50a70a503ecbe3a9e8d",
    "source_sha256": "15051e11f231c4445498b33193a5fef80ff5b5f101927c32854500e00e524d49",
-   "visual_review": "prototype: owner-selected for the hero introduction, 2026-12-09",
-   "layer": "character cutout"
+   "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library"
   },
   {
    "key": "intro-scene:warden",
    "hero": "Warden",
-   "layer": "background",
-   "path": "docs/wiki/art/hero-intros/warden/background.webp",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/warden/intro-background.webp",
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/warden_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/warden/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 477928,
+    "sha256": "b0bd5b0a26d742525cf6a535e1dab219d028f5d46529fb7472a8cb52afee6115",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
    "dimensions": [
-    4096,
-    2312
+    2048,
+    1156
    ],
-   "bytes": 477928,
-   "sha256": "b0bd5b0a26d742525cf6a535e1dab219d028f5d46529fb7472a8cb52afee6115",
-   "credit": "Valve Corporation",
-   "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "note": "Game hero background art via the Deadlock asset API; copied byte-for-byte from art/full-body-renders."
+   "bytes": 93474,
+   "sha256": "c758ef3e96bb8de5c2376d997bf67050093cb9c566acb2693c2c0460fc9dadbf",
+   "credit": "Valve Corporation"
   },
   {
    "key": "intro-name:warden",
    "hero": "Warden",
    "layer": "name logo",
-   "path": "docs/wiki/art/hero-wordmarks/warden/name.webp",
+   "path": "docs/wiki/art/hero-wordmarks/warden/name.svg",
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/warden.svg",
    "source_field": "name_image",
-   "dimensions": [
-    2400,
-    494
-   ],
-   "bytes": 30726,
-   "sha256": "9d1613431fbefafc1a7c4541ec06e5c9d6b5406fb0d3f4968fd12e3a537e53d1",
-   "credit": "Valve Corporation",
-   "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "note": "Official hero name_image (SVG) rasterised to transparent WebP on art/full-body-renders; copied byte-for-byte."
-  },
-  {
-   "key": "intro-scene:mokrill",
-   "hero": "Mo & Krill",
-   "layer": "background",
-   "path": "docs/wiki/art/hero-intros/mo-krill/background.webp",
-   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/krill_bg.png",
-   "dimensions": [
-    4096,
-    2312
-   ],
-   "bytes": 305728,
-   "sha256": "c3f0292317c21d001f0768b1f92b043d8334e69c7591a48413e39b9af552bcf1",
-   "credit": "Valve Corporation",
-   "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "note": "Game hero background art via the Deadlock asset API; copied byte-for-byte from art/full-body-renders."
-  },
-  {
-   "key": "intro-name:mokrill",
-   "hero": "Mo & Krill",
-   "layer": "name logo",
-   "path": "docs/wiki/art/hero-wordmarks/mo-krill/name.webp",
-   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/mo_krill.svg",
-   "source_field": "name_image",
-   "dimensions": [
-    2400,
-    845
-   ],
-   "bytes": 18134,
-   "sha256": "4d9e58ae27337652485c50432559abf1987f4297b182beffaf85b8d4a32428b6",
-   "credit": "Valve Corporation",
-   "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "note": "Official hero name_image (SVG) rasterised to transparent WebP on art/full-body-renders; copied byte-for-byte."
-  },
-  {
-   "key": "intro-scene:haze",
-   "hero": "Haze",
-   "layer": "background",
-   "path": "docs/wiki/art/hero-intros/haze/background.webp",
-   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/haze_bg.png",
-   "dimensions": [
-    4096,
-    2312
-   ],
-   "bytes": 270082,
-   "sha256": "a0176412fd77e42cf0663aeeb3145247fb8682cac7348fc2452a19b564e7644c",
-   "credit": "Valve Corporation",
-   "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "note": "Game hero background art via the Deadlock asset API; copied byte-for-byte from art/full-body-renders."
-  },
-  {
-   "key": "intro-name:haze",
-   "hero": "Haze",
-   "layer": "name logo",
-   "path": "docs/wiki/art/hero-wordmarks/haze/name.webp",
-   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/haze.svg",
-   "source_field": "name_image",
-   "dimensions": [
-    2399,
-    403
-   ],
-   "bytes": 39300,
-   "sha256": "51c62f8f317263385262d53e61fbb770ebadcd8206863ea3f63859c3b7ae4331",
-   "credit": "Valve Corporation",
-   "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "note": "Official hero name_image (SVG) rasterised to transparent WebP on art/full-body-renders; copied byte-for-byte."
+   "bytes": 6723,
+   "sha256": "b141380280b7ec6b077e2b32184f73a02a0410bd1c4305f22929a9b636859da6",
+   "credit": "Valve Corporation"
   }
  ]
 }

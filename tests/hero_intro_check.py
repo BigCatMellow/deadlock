@@ -66,8 +66,9 @@ def run(width, height, browser):
     page.locator(".dc-intro[data-hero='warden']").wait_for(state="attached", timeout=500)
     layers = page.evaluate("""() => Object.fromEntries(['scene','art','copy'].map(k => {
         const i = document.querySelector('.dc-intro-' + k + ' img');
-        return [k, i ? [i.naturalWidth, i.src.slice(0, 15)] : null]; }))""")
-    assert layers == {"scene": [4096, "data:image/webp"], "art": [1200, "data:image/webp"], "copy": [2400, "data:image/webp"]}, layers
+        return [k, i ? [i.naturalWidth > 0 ? i.naturalWidth : 0, i.src.slice(0, 18)] : null]; }))""")
+    assert layers["scene"] == [2048, "data:image/webp;ba"] and layers["art"] == [1200, "data:image/webp;ba"], layers
+    assert layers["copy"][0] > 0 and layers["copy"][1] == "data:image/svg+xml", layers
     assert page.evaluate("location.hash") == "#hero/warden"
     page.wait_for_function("!document.getElementById('profile').hidden && document.querySelector('.dc-intro')", timeout=300)
     assert page.locator("#profile h1").first.inner_text().strip().lower() == "warden", "destination page renders underneath"
