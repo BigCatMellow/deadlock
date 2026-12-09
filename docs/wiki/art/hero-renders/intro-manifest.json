@@ -1,0 +1,67 @@
+{
+ "purpose": "Hero introduction artwork (intro:<normalized name>), separate from roster and profile art.",
+ "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library",
+ "source_page": "https://forums.playdeadlock.com/resources/deadlock-graphical-library.30/",
+ "source_readme": "https://docs.google.com/document/d/1GlJF35nvhPRPUsr6J27vsJfyJo1glhJQwnBkadd0-NM/edit",
+ "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+ "scope": "Three-hero prototype. Same files and hashes as the candidates recorded in PR #7 (art/full-body-renders). The creator provides the assets for public community use and asks for credit or a link.",
+ "assets": [
+  {
+   "key": "intro:haze",
+   "hero": "Haze",
+   "path": "docs/wiki/art/hero-renders/haze/render.webp",
+   "source": "https://drive.google.com/file/d/1DdLSrgA7iJlmtKRGtCDFWd3HzRPKpthp/view?usp=drivesdk",
+   "source_filename": "Haze.png",
+   "source_dimensions": [
+    1446,
+    2143
+   ],
+   "dimensions": [
+    810,
+    1200
+   ],
+   "bytes": 86208,
+   "sha256": "ca9e3f1dcc908b601d2609ad9e682e43efa56304d13e4c50ef0bd17744791a75",
+   "source_sha256": "742fb593f4a7faa075bafad5f6f4ae654f5eec621012c289ebdabd09bf660d2d",
+   "visual_review": "prototype: owner-selected for the hero introduction, 2026-12-09"
+  },
+  {
+   "key": "intro:mokrill",
+   "hero": "Mo & Krill",
+   "path": "docs/wiki/art/hero-renders/mo-krill/render.webp",
+   "source": "https://drive.google.com/file/d/1HtQA7ZaaNuV0WYfTnwRqn0QMgQfhvnRN/view?usp=drivesdk",
+   "source_filename": "Mo & Krill.png",
+   "source_dimensions": [
+    2673,
+    2158
+   ],
+   "dimensions": [
+    1200,
+    969
+   ],
+   "bytes": 125900,
+   "sha256": "c26d11824e8d063918edf747ec9d9b4c367bf5d3af46d683ddc4a58b344578d8",
+   "source_sha256": "f619d1655d40559316c853b50c09f1943d7508eef00cf2a297101e074f2c807d",
+   "visual_review": "prototype: owner-selected for the hero introduction, 2026-12-09"
+  },
+  {
+   "key": "intro:warden",
+   "hero": "Warden",
+   "path": "docs/wiki/art/hero-renders/warden/render.webp",
+   "source": "https://drive.google.com/file/d/1NljchhSgn3-BHiW9iOWiYhHSis6fsQTQ/view?usp=drivesdk",
+   "source_filename": "Warden.png",
+   "source_dimensions": [
+    2306,
+    2107
+   ],
+   "dimensions": [
+    1200,
+    1096
+   ],
+   "bytes": 115476,
+   "sha256": "ed71b3f83b2f188cd1dda80c2e6e3c3aab40987e2484c50a70a503ecbe3a9e8d",
+   "source_sha256": "15051e11f231c4445498b33193a5fef80ff5b5f101927c32854500e00e524d49",
+   "visual_review": "prototype: owner-selected for the hero introduction, 2026-12-09"
+  }
+ ]
+}

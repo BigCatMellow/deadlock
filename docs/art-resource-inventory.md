@@ -125,6 +125,18 @@ The hero roster retains the existing `hero:<normalized name>` card priority. Ove
 Both use remote URLs, no local copy. Only these two exact Steam news-image URLs are added to the host policy. The existing API catalog is already fetched by the application; alternate selection images are registered from that response, not an additional endpoint. Actual alternate artwork coverage is not established by a schema field alone. True early concept art remains reference-only until a permitted direct source is verified; the wiki's policy states uploaded media is for use on that site. The previously listed Paradox, Seven, Haze, Dynamo, Lady Geist, Warden and Yamato concepts remain leads, not deployed images.
 
 
+## Hero introduction artwork (2026-12-09)
+
+The hero introduction prototype ([docs/hero-intro.md](hero-intro.md)) uses a separate `intro:<normalized name>` key, never roster or profile art. Three full / half-body cutouts are registered, copied byte-for-byte from the PR #7 candidates (same SHA-256), and embedded in the standalone by `pack_intro()`:
+
+| Key | Local path | Size | Source |
+| --- | --- | --- | --- |
+| `intro:warden` | `docs/wiki/art/hero-renders/warden/render.webp` | 1200 × 1096 | Warden.png |
+| `intro:mokrill` | `docs/wiki/art/hero-renders/mo-krill/render.webp` | 1200 × 969 | Mo & Krill.png |
+| `intro:haze` | `docs/wiki/art/hero-renders/haze/render.webp` | 810 × 1200 | Haze.png |
+
+Credit: Valve Corporation; game render capture and masking by Lovely, [Deadlock Graphical Library](https://forums.playdeadlock.com/resources/deadlock-graphical-library.30/). The creator provides the assets for public community use and asks for credit or a link. Permission basis for the game content: [SSA 2.D](https://store.steampowered.com/subscriber_agreement/#2). Per-file source URL, dimensions and hashes: `docs/wiki/art/hero-renders/intro-manifest.json`.
+
 ## Feedback polish UI credits
 
 The supplied feedback-polish design credits these [Uiverse.io](https://uiverse.io) components (MIT): 0xnihilism_cold-tiger-22 (empty eye), Fujitawa_slimy-vampirebat-16 (milestone), MijailVillegas_swift-fireant-79 (rank badge), NguyenHaiNam24082000_nervous-insect-23 (hazard stripes), ahmedyasserdev_wise-newt-71 (tooltip), Uncannypotato69_ugly-shrimp-58 (check mark), timlmit_stupid-mouse-79 (progress), PriyanshuGupta28_sour-rat-57 (toast), JohnnyCSilva_ugly-stingray-77 (telegram). Adapted to repository-local colors and consolidated styles; no external runtime assets added. The stamp is original to this companion. Credit and licence characterization are from the submitted design guide.
