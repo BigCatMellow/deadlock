@@ -17,7 +17,7 @@ with sync_playwright() as p:
         page.goto(HTML + "#home")
         page.wait_for_function("Boolean(window.CompanionUX)")
         page.evaluate("artSet(true)")
-        assert page.evaluate("Object.keys(artEmbedded).filter(k=>!k.startsWith('intro')).length") == 400
+        assert page.evaluate("Object.keys(artEmbedded).filter(k=>!k.startsWith('intro')&&!k.startsWith('nameplate:')).length") == 400
         if width>760:
             logo=page.locator("#nav .ux-sidebar-brand img[data-art='logo']")
             page.wait_for_function("""() => {

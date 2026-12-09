@@ -140,3 +140,7 @@ Credit: Valve Corporation. Cutouts: game render capture and masking by Lovely, [
 ## Feedback polish UI credits
 
 The supplied feedback-polish design credits these [Uiverse.io](https://uiverse.io) components (MIT): 0xnihilism_cold-tiger-22 (empty eye), Fujitawa_slimy-vampirebat-16 (milestone), MijailVillegas_swift-fireant-79 (rank badge), NguyenHaiNam24082000_nervous-insect-23 (hazard stripes), ahmedyasserdev_wise-newt-71 (tooltip), Uncannypotato69_ugly-shrimp-58 (check mark), timlmit_stupid-mouse-79 (progress), PriyanshuGupta28_sour-rat-57 (toast), JohnnyCSilva_ugly-stingray-77 (telegram). Adapted to repository-local colors and consolidated styles; no external runtime assets added. The stamp is original to this companion. Credit and licence characterization are from the submitted design guide.
+
+## Hero nameplates
+
+The [standalone name collection](wiki/art/hero-wordmarks/README.md) contains all 44 original Valve wordmarks, with [provenance and hashes](wiki/art/hero-wordmarks/manifest.json). Roster cards and hero headings use its cropped lossless WebPs through the existing artwork registry. The standalone build embeds all 44; text remains accessible and returns when artwork is disabled or unavailable. Original SVG and PNG files are retained for reuse.
