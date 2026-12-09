@@ -221,8 +221,19 @@ html.ux-sidebar-layout{--top:0px;scroll-padding-top:64px}
 @media(max-width:760px){.ux-sidebar-layout #nav{display:none!important}.ux-sidebar-layout .layout{display:block}.ux-sidebar-layout #heroes .roster,.ux-sidebar-layout #items .roster{scroll-margin-top:0}}
 #items #itemSearch{width:100%;min-width:0;grid-column:auto}
 #itemFilterToggle{min-height:44px;white-space:nowrap;font-family:var(--game-head);font-weight:750;text-transform:uppercase}
-#ux-item-filters .ux-item-filter-options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-#ux-item-filters .ux-item-filter-options button{min-height:44px;flex:1 1 100px}
+/* Equal tracks keep long filter names from creating staggered rows. */
+#ux-item-filters .ux-item-filter-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;align-items:stretch;gap:8px;margin-bottom:20px}
+#ux-item-filters .ux-item-filter-options[aria-label="Category"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+#ux-item-filters .ux-item-filter-options button{display:flex;align-items:center;justify-content:center;min-width:0;min-height:48px;margin:0;padding:10px 12px;font:600 .82rem/1.35 system-ui,sans-serif;font-stretch:normal;text-transform:none;letter-spacing:0;white-space:normal;overflow-wrap:break-word;text-wrap:balance}
+#ux-item-filters .ux-dialog-body h3{margin:16px 0 10px;font-size:.95rem}
+#ux-item-filters .ux-dialog-body h3:first-child{margin-top:4px}
+#ux-item-filters .ux-dialog-body>p{margin:0 0 20px;line-height:1.5;max-width:65ch}
+@media(max-width:520px){
+  #ux-item-filters .ux-item-filter-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  #ux-item-filters .ux-item-filter-options[aria-label="Category"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #ux-item-filters .ux-item-filter-options[aria-label="Tier"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #ux-item-filters .ux-item-filter-options button{padding:9px 8px}
+}
 #ux-item-filters .ux-item-filter-options button:disabled{opacity:.32;cursor:not-allowed;border-color:var(--line);box-shadow:none;transform:none}
 #ux-item-filters .ux-dialog-footer{flex-wrap:wrap}
 .ux-compare-table{width:100%;table-layout:fixed;border-collapse:collapse}.ux-compare-table th,.ux-compare-table td{padding:10px 8px;overflow-wrap:anywhere;vertical-align:top}.ux-compare-table th{width:22%;text-align:center;color:var(--muted)}.ux-compare-table td{width:39%;background:var(--surface)}.ux-compare-table .hero-art{margin:0 auto 6px}.ux-compare-table td>h3{text-align:center;margin:0}.ux-compare-table .bar-label{font-size:.7rem}.ux-compare-table .itembtn{max-width:100%;overflow-wrap:anywhere}.ux-compare-table .tags{gap:3px}
