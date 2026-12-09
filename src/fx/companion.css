@@ -792,3 +792,12 @@ body.light #learn .hb-visual,html.light #learn .hb-visual{--hb-ally:#336a79;--hb
 html.art-disabled #learn .hb-scene-art,html.art-disabled #learn .hb-portrait-art{display:none!important}
 html.art-disabled #learn .hb-portrait-fallback{visibility:visible}
 @media(max-width:480px){#learn .hb-scene-content{padding:2px}#learn .hb-hero-chip strong{font-size:.78rem}#learn .hb-hero-chip>span:last-child{font-size:.65rem}#learn .hb-rotation-lanes{gap:3px}}
+
+/* Official hero name logos in place of typed names (cards and hero page title). */
+.hero-name-img{display:none}
+html:not(.art-disabled) .hero-name-img.ready{display:block;width:auto;max-width:90%;object-fit:contain;filter:drop-shadow(0 2px 6px #000b)}
+html:not(.art-disabled) .hero-name:has(.hero-name-img.ready) .hero-name-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ux-card-name .hero-name-img.ready{height:clamp(26px,2.2em,38px)}
+.ux-card-name .hero-name-img.ready.tall{height:clamp(34px,2.9em,50px)}
+#profile .profile-head h1 .hero-name-img.ready{height:clamp(44px,5.6vw,88px);max-width:min(100%,560px)}
+#profile .profile-head h1 .hero-name-img.ready.tall{height:clamp(60px,7.4vw,118px)}
