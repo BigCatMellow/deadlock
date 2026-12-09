@@ -221,8 +221,19 @@ html.ux-sidebar-layout{--top:0px;scroll-padding-top:64px}
 @media(max-width:760px){.ux-sidebar-layout #nav{display:none!important}.ux-sidebar-layout .layout{display:block}.ux-sidebar-layout #heroes .roster,.ux-sidebar-layout #items .roster{scroll-margin-top:0}}
 #items #itemSearch{width:100%;min-width:0;grid-column:auto}
 #itemFilterToggle{min-height:44px;white-space:nowrap;font-family:var(--game-head);font-weight:750;text-transform:uppercase}
-#ux-item-filters .ux-item-filter-options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-#ux-item-filters .ux-item-filter-options button{min-height:44px;flex:1 1 100px}
+/* Equal tracks keep long filter names from creating staggered rows. */
+#ux-item-filters .ux-item-filter-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;align-items:stretch;gap:8px;margin-bottom:20px}
+#ux-item-filters .ux-item-filter-options[aria-label="Category"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+#ux-item-filters .ux-item-filter-options button{display:flex;align-items:center;justify-content:center;min-width:0;min-height:48px;margin:0;padding:10px 12px;font:600 .82rem/1.35 system-ui,sans-serif;font-stretch:normal;text-transform:none;letter-spacing:0;white-space:normal;overflow-wrap:break-word;text-wrap:balance}
+#ux-item-filters .ux-dialog-body h3{margin:16px 0 10px;font-size:.95rem}
+#ux-item-filters .ux-dialog-body h3:first-child{margin-top:4px}
+#ux-item-filters .ux-dialog-body>p{margin:0 0 20px;line-height:1.5;max-width:65ch}
+@media(max-width:520px){
+  #ux-item-filters .ux-item-filter-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  #ux-item-filters .ux-item-filter-options[aria-label="Category"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #ux-item-filters .ux-item-filter-options[aria-label="Tier"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #ux-item-filters .ux-item-filter-options button{padding:9px 8px}
+}
 #ux-item-filters .ux-item-filter-options button:disabled{opacity:.32;cursor:not-allowed;border-color:var(--line);box-shadow:none;transform:none}
 #ux-item-filters .ux-dialog-footer{flex-wrap:wrap}
 .ux-compare-table{width:100%;table-layout:fixed;border-collapse:collapse}.ux-compare-table th,.ux-compare-table td{padding:10px 8px;overflow-wrap:anywhere;vertical-align:top}.ux-compare-table th{width:22%;text-align:center;color:var(--muted)}.ux-compare-table td{width:39%;background:var(--surface)}.ux-compare-table .hero-art{margin:0 auto 6px}.ux-compare-table td>h3{text-align:center;margin:0}.ux-compare-table .bar-label{font-size:.7rem}.ux-compare-table .itembtn{max-width:100%;overflow-wrap:anywhere}.ux-compare-table .tags{gap:3px}
@@ -785,16 +796,11 @@ html.art-disabled #learn .hb-scene-art,html.art-disabled #learn .hb-portrait-art
 html.art-disabled #learn .hb-portrait-fallback{visibility:visible}
 @media(max-width:480px){#learn .hb-scene-content{padding:2px}#learn .hb-hero-chip strong{font-size:.78rem}#learn .hb-hero-chip>span:last-child{font-size:.65rem}#learn .hb-rotation-lanes{gap:3px}}
 
-/* Original character lettering: keep text available to assistive technology. */
-#profile .dc-nameplate{position:relative}
-:is(#heroGrid,#homeHeroes) .ux-card-name.dc-nameplate{position:relative;inset:auto;padding:8px 8px 4px;z-index:1;background:none;text-transform:uppercase}
-.dc-nameplate .dc-name-image{display:none;object-fit:contain;object-position:left center;max-width:100%;filter:none;pointer-events:none}
-.dc-nameplate .dc-name-image.ready.dc-name-decoded{display:block}
-.dc-nameplate:has(.dc-name-image.ready.dc-name-decoded) .dc-name-text{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-:is(#heroGrid,#homeHeroes) .ux-card-name .dc-name-image{width:100%;height:clamp(32px,3.5vw,48px);object-position:left center;filter:none}
-#profile .profile-head h1 .dc-name-image{width:min(100%,420px);height:clamp(64px,8vw,110px)}
-html.art-disabled .dc-nameplate .dc-name-image{display:none}
-html.art-disabled .dc-nameplate .dc-name-text{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal}
-@media(max-width:700px){:is(#heroGrid,#homeHeroes) .ux-card-name .dc-name-image{height:36px}#profile .profile-head h1 .dc-name-image{height:64px}}
-
-body.light :is(#heroGrid,#homeHeroes) .ux-card-name.dc-nameplate{background:#1b2021;color:#f1e4c8;border-radius:4px}
+/* Original character names in the existing text positions. */
+.hero-name{display:block;position:relative}
+.hero-name-image{display:none;max-width:100%;object-fit:contain;object-position:left center}
+.hero-name-image.ready{display:block}
+html:not(.art-disabled) .hero-name:has(.hero-name-image.ready) .hero-name-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ux-card-name .hero-name-image{width:100%;height:40px}
+.profile-head h1 .hero-name-image{width:min(100%,400px);height:clamp(50px,7vw,100px)}
+html.art-disabled .hero-name-image{display:none}

@@ -69,28 +69,16 @@ def pack_intro(root, html):
         assert path.is_relative_to(directory.resolve()) and path.is_file()
         raw = path.read_bytes()
         assert len(raw) == asset["bytes"] and hashlib.sha256(raw).hexdigest() == asset["sha256"], asset["path"]
-        mime = {".png": "png", ".jpg": "jpeg", ".webp": "webp"}[path.suffix]
+        if path.suffix == ".svg":
+            # Name logos only: plain vector artwork. Shown through <img>, which never runs
+            # scripts, but reject anything active or external anyway.
+            text = raw.decode("utf-8")
+            assert layer == "intro-name", key
+            assert not re.search(r"<script|<foreignObject|\son\w+\s*=|javascript:|(?:xlink:)?href\s*=\s*[\"'](?!#)|@import|url\(\s*['\"]?(?!#)", text, re.I), key
+            mime = "svg+xml"
+        else:
+            mime = {".png": "png", ".jpg": "jpeg", ".webp": "webp"}[path.suffix]
         packed[key] = "data:image/" + mime + ";base64," + base64.b64encode(raw).decode("ascii")
-    return packed
-
-def pack_nameplates(root, html):
-    """Embed the complete, hash-verified collection of cropped hero names."""
-    directory = root / "docs/wiki/art/hero-wordmarks"
-    manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
-    data = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', html, re.S)[1])
-    expected = {h["id"]: h["name"] for h in data["heroes"]}
-    assert len(manifest["heroes"]) == len(expected) == 44
-    assert {h["id"]: h["name"] for h in manifest["heroes"]} == expected
-    packed = {}
-    for hero in manifest["heroes"]:
-        asset = hero["files"]["webp"]
-        path = (root / asset["path"]).resolve()
-        assert path.is_relative_to(directory.resolve()) and path.suffix == ".webp"
-        raw = path.read_bytes()
-        assert len(raw) == asset["bytes"] and hashlib.sha256(raw).hexdigest() == asset["sha256"], path
-        key = "nameplate:" + norm(hero["name"])
-        assert key not in packed
-        packed[key] = "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
     return packed
 
 def embed(root, html):
@@ -98,11 +86,8 @@ def embed(root, html):
     intro = pack_intro(root, html)
     assert not intro.keys() & packed.keys()
     packed.update(intro)
-    names = pack_nameplates(root, html)
-    assert not names.keys() & packed.keys()
-    packed.update(names)
     pattern = r'(<script id="art-embedded" type="application/json">).*?(</script>)'
     result, n = re.subn(pattern, lambda m: m[1] + json.dumps(packed, sort_keys=True, separators=(",", ":")) + m[2], html, flags=re.S)
     assert n == 1
-    print(f"Embedded {len(packed) - len(intro) - len(names)} game images, {len(intro)} introduction layers and {len(names)} hero names; three item icons retain existing fallbacks.")
+    print(f"Embedded {len(packed) - len(intro)} verified game images and {len(intro)} introduction layers; three item icons retain existing fallbacks.")
     return result
