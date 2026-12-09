@@ -17,6 +17,16 @@ with sync_playwright() as p:
         page.wait_for_function("Boolean(window.CompanionUX)")
         page.evaluate("artSet(true)")
         assert page.evaluate("Object.keys(artEmbedded).length") == 400
+        if width>760:
+            logo=page.locator("#nav .ux-sidebar-brand img[data-art='logo']")
+            page.wait_for_function("""() => {
+                const img=document.querySelector("#nav .ux-sidebar-brand img[data-art='logo']");
+                return img?.complete && img.naturalWidth===640 && img.naturalHeight===144 &&
+                    img.src.startsWith('data:image/') && img.classList.contains('ready');
+            }""")
+            bounds=logo.bounding_box()
+            assert bounds["width"] >= 150 and abs(bounds["width"]/bounds["height"] - 640/144)<.1
+            assert logo.is_visible()
         for route, key in [
             ("home","banner"), ("heroes","roster:hero:wraith"),
             ("hero/wraith","profile:wraith"), ("hero/wraith","ability:wraith:cardtrick"),
@@ -34,6 +44,10 @@ with sync_playwright() as p:
         page.evaluate("artSet(false)")
         assert page.evaluate("document.documentElement.classList.contains('art-disabled')")
         assert page.evaluate("Array.from(document.querySelectorAll('img[data-art]')).every(img=>!img.hasAttribute('src'))")
+        if width>760:
+            brand=page.locator("#nav .ux-sidebar-brand")
+            assert brand.is_visible() and "DEADLOCK" in brand.inner_text()
+            assert brand.evaluate("e=>parseFloat(getComputedStyle(e).fontSize)>0")
         assert not errors, errors
         print(f"PASS {width}px: offline banner, hero, profile fallback, ability, item, city art and toggle")
         ctx.close()
