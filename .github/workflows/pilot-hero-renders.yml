@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   pilot:
-    if: github.ref == 'refs/heads/art/full-body-renders'
+    if: ${{ false }} # Archived: owner prefers illustrations, not 3D renders
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
