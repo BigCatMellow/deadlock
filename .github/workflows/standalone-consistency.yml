@@ -1,0 +1,52 @@
+name: Standalone consistency
+on:
+  push:
+    branches: [fix/sync-merged-standalone]
+    paths: [".github/workflows/standalone-consistency.yml", "src/**", "tests/**"]
+  pull_request:
+    branches: [main]
+    paths: ["src/**", "dist/**", "tests/**", "docs/wiki/art/**", ".github/workflows/standalone-consistency.yml"]
+permissions:
+  contents: read
+jobs:
+  rebuild-repair:
+    if: github.event_name == 'push' && github.repository == 'BigCatMellow/deadlock'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python tests/build.py
+      - run: python tests/check.py
+      - name: Commit rebuilt standalone
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- dist/Deadlock_Companion.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Rebuild standalone from merged source"
+            git push origin "HEAD:${GITHUB_REF}"
+          fi
+  check-merge-candidate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/build.py
+      - name: Reject stale standalone HTML
+        run: |
+          if ! git diff --quiet -- dist/Deadlock_Companion.html; then
+            echo "::error::Standalone HTML is stale against the merged source. Rebuild after integrating main before merging."
+            exit 1
+          fi
