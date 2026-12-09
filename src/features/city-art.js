@@ -41,8 +41,7 @@
   function design(page,hero,tab){
     const feature=pick(page,hero);
     if(page==='profile'){
-      const isBuild=tab==='builds';
-      return {feature,wallpaper:profileBackdrop[feature],mode:isBuild?'functional':'immersive',label:isBuild?'Match equipment board':'Character dossier',ink:heroInk[feature]};
+      return {feature,wallpaper:profileBackdrop[feature],mode:'immersive',label:'Character dossier',ink:heroInk[feature]};
     }
     const [mode,label,ink]=identities[page]||identities.home;
     return {feature:page==='home'?'banner':feature,wallpaper:backdrops[page]||backdrops.home,mode,label,ink};
