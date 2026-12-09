@@ -41,8 +41,7 @@
   function design(page,hero,tab){
     const feature=pick(page,hero);
     if(page==='profile'){
-      const isBuild=tab==='builds';
-      return {feature,wallpaper:profileBackdrop[feature],mode:isBuild?'functional':'immersive',label:isBuild?'Match equipment board':'Character dossier',ink:heroInk[feature]};
+      return {feature,wallpaper:profileBackdrop[feature],mode:'immersive',label:'Character dossier',ink:heroInk[feature]};
     }
     const [mode,label,ink]=identities[page]||identities.home;
     return {feature:page==='home'?'banner':feature,wallpaper:backdrops[page]||backdrops.home,mode,label,ink};
@@ -90,14 +89,6 @@
       else replaceScene(host,key);
       const caption=host.querySelector('.section-art-label');
       if(caption&&caption.textContent!==spec.label)caption.textContent=spec.label;
-    }
-    if(id==='profile'&&host){
-      const heading=host.querySelector('h1'),info=heading?.parentElement;
-      if(info){
-        let label=info.querySelector('[data-fx="city-dossier-label"]');
-        if(!label){label=make('div','dossier-label');info.prepend(label)}
-        if(label.textContent!==spec.label)label.textContent=spec.label;
-      }
     }
     let credit=page.querySelector(':scope > [data-fx="city-credit"]');
     if(!credit){

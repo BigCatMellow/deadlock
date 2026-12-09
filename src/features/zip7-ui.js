@@ -124,7 +124,6 @@
 
     const mistake=make('section','zip-dossier-mistake');
     mistake.append(make('h3','zip-deco','Common mistake'),make('p','',hero.tags.includes('Support')?'Do not spend every defensive ability before the enemy commits.':hero.tags.includes('Mobility')?'Do not exhaust movement tools just to enter a fight; keep an exit available.':hero.tags.includes('Tank / brawler')?'Do not mistake durability for invulnerability. Retreat before being surrounded.':'Avoid forcing fights while your key abilities are unavailable.'));
-    header.classList.add('zip-dossier-header');
     p.replaceChildren(intro,pair,quick,mistake);
     artRefresh();
   }
