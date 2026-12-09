@@ -42,10 +42,10 @@ def run(browser, width, height):
             page.screenshot(path=str(folder / f"{name}-{width}.png"))
 
     fits("#heroGrid .dc-name-image")
-    print(page.locator('#heroGrid .dc-name-image').first.evaluate("""i=>{
-      const n=i.parentElement,s=n.closest('.ux-card-stage');
-      return {image:i.getBoundingClientRect().toJSON(),name:n.getBoundingClientRect().toJSON(),stage:s.getBoundingClientRect().toJSON(),position:getComputedStyle(n).position,opacity:getComputedStyle(i).opacity,ancestors:[i,n,s,s.parentElement].map(e=>({tag:e.tagName,cls:e.className,style:e.getAttribute('style'),visibility:getComputedStyle(e).visibility,opacity:getComputedStyle(e).opacity,display:getComputedStyle(e).display,clip:getComputedStyle(e).clipPath,z:getComputedStyle(e).zIndex,filter:getComputedStyle(e).filter}))};
-    }"""), flush=True)
+    assert page.evaluate("""()=>[...document.querySelectorAll('#heroGrid .ux-card-name')].every(n=>{
+      const stage=n.parentElement.querySelector('.ux-card-stage');
+      return !n.closest('.ux-card-stage') && n.getBoundingClientRect().top >= stage.getBoundingClientRect().bottom-1;
+    })""")
     card = page.locator('#heroGrid .ux-hero').first
     page.wait_for_function(READY, arg='#heroGrid .ux-hero:first-child .ux-card-portrait img')
     before = card.screenshot()
@@ -131,4 +131,3 @@ with sync_playwright() as p:
     for width, height in ((1440, 900), (390, 844)):
         run(browser, width, height)
     browser.close()
-

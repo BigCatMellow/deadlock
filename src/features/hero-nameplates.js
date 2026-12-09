@@ -29,7 +29,11 @@
 
   function refresh() {
     for (const card of document.querySelectorAll('#heroGrid .ux-hero, #homeHeroes .ux-hero')) {
-      decorate(card.querySelector('.ux-card-name'), H.get(card.dataset.hero));
+      const name = card.querySelector('.ux-card-name');
+      const stage = card.querySelector('.ux-card-stage');
+      // Give the lettering its own plate below the portrait's clipping layer.
+      if (name && stage && name.parentElement === stage) stage.after(name);
+      decorate(name, H.get(card.dataset.hero));
     }
     decorate(document.querySelector('#profileContent .profile-head h1'), currentHero);
     artRefresh();
