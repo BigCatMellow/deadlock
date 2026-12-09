@@ -303,6 +303,7 @@ html.art-disabled .ux-dialog-body::before{display:none}
     #profile .proto-deco{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#d9c299;font:700 1rem/1.3 var(--game-head);text-transform:uppercase;letter-spacing:.06em}
     #profile .proto-deco::before,#profile .proto-deco::after{content:"";height:3px;border-top:1px solid #bca477;border-bottom:1px solid #bca477}#profile .proto-deco::before{width:12px}#profile .proto-deco::after{flex:1}
     #profile .proto-abilities{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 0}
+    #profile .profile-head .proto-copy>.proto-abilities{display:none}
     #profile .proto-ability{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:50%!important;border:1px solid #bca477;background:#24272a;color:#f1e4c8;padding:8px;box-shadow:0 0 0 2px #121314,0 0 0 3px #7e6b47}
     #profile .proto-ability img{position:absolute;width:30px;height:30px;object-fit:contain;opacity:0}#profile .proto-ability img.ready{opacity:1}#profile .proto-ability:has(img.ready) .proto-ability-initial{visibility:hidden}
     #profile .proto-ability small{position:absolute;right:-5px;bottom:-4px;background:#aab4ad;color:#141618;border-radius:2px;font:700 11px/1 var(--game-head);padding:3px 5px}
