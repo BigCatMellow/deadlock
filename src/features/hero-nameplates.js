@@ -22,7 +22,7 @@
     image.setAttribute('aria-hidden', 'true');
     image.dataset.art = artKey('nameplate', hero.name);
     image.dataset.fx = 'hero-nameplates';
-    image.decoding = 'async';
+    image.decoding = 'sync';
     // Load these small labels eagerly; hidden routes are deferred by artRefresh.
     node.append(image);
   }

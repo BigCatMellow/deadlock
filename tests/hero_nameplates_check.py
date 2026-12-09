@@ -48,6 +48,11 @@ def run(browser, width, height):
     })""")
     card = page.locator('#heroGrid .ux-hero').first
     page.wait_for_function(READY, arg='#heroGrid .ux-hero:first-child .ux-card-portrait img')
+    # Await decoded pixels and a paint frame, rather than only the load event.
+    page.evaluate("""async()=>{
+      await Promise.all([...document.querySelectorAll('#heroGrid .dc-name-image')].map(i=>i.decode()));
+      await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    }""")
     before = card.screenshot()
     card.locator('.dc-name-image').evaluate("e=>e.style.visibility='hidden'")
     without = card.screenshot()
