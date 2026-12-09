@@ -796,3 +796,5 @@ html.art-disabled #learn .hb-portrait-fallback{visibility:visible}
 html.art-disabled .dc-nameplate .dc-name-image{display:none}
 html.art-disabled .dc-nameplate .dc-name-text{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal}
 @media(max-width:700px){:is(#heroGrid,#homeHeroes) .ux-card-name .dc-name-image{height:36px}#profile .profile-head h1 .dc-name-image{height:64px}}
+
+body.light :is(#heroGrid,#homeHeroes) .ux-card-name.dc-nameplate{background:#1b2021;color:#f1e4c8;border-radius:4px}
