@@ -261,12 +261,14 @@ with sync_playwright() as p:
             assert rows.locator(".proto-ability-copy p").all_text_contents()==page.evaluate("currentHero.abilities.map(a=>a.effect)")
             # Assert the sketch's hierarchy and frame geometry, including inherited CSS.
             geometry=rows.evaluate_all("""rows=>rows.map(row=>{
-                const icon=row.querySelector('.proto-ability-detail'),desc=row.querySelector('.proto-ability-copy'),footer=row.querySelector('.proto-synergy'),frame=row.querySelector('.proto-ability-frame'),caption=row.querySelector('.proto-ability-caption'),name=row.querySelector('.proto-ability-name');
+                const icon=row.querySelector('.proto-ability-detail'),desc=row.querySelector('.proto-ability-copy'),footer=row.querySelector('.proto-synergy'),frame=row.querySelector('.proto-ability-frame'),art=row.querySelector('.proto-ability-art-field'),caption=row.querySelector('.proto-ability-caption'),name=row.querySelector('.proto-ability-name');
                 const i=icon.getBoundingClientRect(),d=desc.getBoundingClientRect(),f=footer.getBoundingClientRect(),r=row.getBoundingClientRect(),m=frame.getBoundingClientRect(),c=caption.getBoundingClientRect(),n=name.getBoundingClientRect();
+                const a=art.getBoundingClientRect(),rule=getComputedStyle(footer,'::before'),body=getComputedStyle(art),effect=getComputedStyle(desc);
                 const check=i.width>=110&&i.height>=110&&Math.abs(i.left+i.width/2-r.left-r.width/2)<=2&&
-                    c.bottom<=m.top+1&&i.top>=m.top-1&&i.bottom<=m.bottom+1&&d.top>=m.bottom-1&&f.top>=d.bottom-1&&
-                    Math.abs(m.width-r.width)<=2&&Math.abs(f.width-r.width)<=2&&n.right>=r.right-35&&
-                    getComputedStyle(frame).borderLeftWidth==='2px'&&getComputedStyle(frame).borderRightWidth==='2px'&&
+                    c.bottom<=m.top+1&&i.top>=a.top-1&&i.bottom<=a.bottom+1&&Math.abs(d.top-a.bottom)<=1&&Math.abs(f.top-d.bottom)<=1&&Math.abs(f.bottom-m.bottom)<=1&&
+                    Math.abs(m.width-r.width)<=2&&Math.abs(f.width-r.width)<=2&&n.right>=r.right-35&&frame.contains(footer)&&
+                    body.borderLeftWidth==='2px'&&body.borderRightWidth==='2px'&&effect.borderLeftWidth==='2px'&&effect.borderRightWidth==='2px'&&
+                    body.backgroundColor===effect.backgroundColor&&body.backgroundColor===rule.backgroundColor&&rule.borderLeftWidth==='2px'&&rule.borderRightWidth==='2px'&&rule.borderBottomWidth==='2px'&&
                     parseFloat(getComputedStyle(desc.querySelector('p')).fontSize)>parseFloat(getComputedStyle(name).fontSize)&&!footer.querySelector('h4');
                 return {check,icon:i.toJSON(),effect:d.toJSON(),items:f.toJSON(),row:r.toJSON(),frame:m.toJSON(),caption:c.toJSON(),name:n.toJSON()};
             })""")

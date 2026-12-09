@@ -302,26 +302,29 @@ html.art-disabled .ux-dialog-body::before{display:none}
     #profile .proto-actions .star{position:static!important;width:auto!important;height:auto!important;padding:8px 13px!important;min-width:44px;line-height:1.3}
     #profile .proto-actions .star::after{content:" Favorite";font:700 .85rem/1 var(--game-head);color:var(--fg)}
     #profile .tabbar{gap:2px;margin-bottom:14px}#profile .tabbar button{min-height:44px;flex:1 1 100px;font-family:var(--game-head);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-    /* Collectible ability cards: name interrupts the upper rule, effect interrupts
-       the lower rule. Keep the item strip outside the frame. No nested card chrome. */
+    /* Collectible ability cards: continuous body ends at the center of the item strip.
+       The item controls sit above the lower frame rule. */
     #profile .proto-ability-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:22px 18px;margin:18px 0}
     #profile .proto-ability-panel .ability{display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;border:0;border-radius:0;padding:0;margin:0;background:none;overflow-wrap:anywhere}
     #profile .proto-ability-header{display:flex;flex:1;flex-direction:column;align-items:stretch;min-width:0;gap:0;text-align:center}
     #profile .proto-ability-caption{display:flex;align-items:center;gap:7px;min-height:32px;padding:0 0 0 0;position:relative}
-    #profile .proto-ability-caption::before,#profile .proto-ability-caption::after,#profile .proto-ability-copy::before,#profile .proto-ability-copy::after{content:"";height:2px;background:var(--zip-brass-lo);flex:1;min-width:6px}
+    #profile .proto-ability-caption::before,#profile .proto-ability-caption::after{content:"";height:2px;background:var(--zip-brass-lo);flex:1;min-width:6px}
     #profile .proto-ability-caption::after{flex:0 0 13px}
     #profile .proto-ability-panel .proto-ability-name{position:static;width:auto;height:auto;max-width:83%;padding:0;margin:0;overflow:visible;clip-path:none;white-space:normal;text-align:right;color:var(--game-title);font:700 .82rem/1.25 var(--game-head);letter-spacing:.045em;text-transform:uppercase}
-    #profile .proto-ability-frame{display:grid;place-items:center;flex:1;min-height:174px;padding:10px 12px;border-inline:2px solid var(--zip-brass-lo);background:var(--surface2)}
+    #profile .proto-ability-frame{display:flex;flex:1;flex-direction:column;align-items:stretch;min-width:0}
+    #profile .proto-ability-art-field{display:grid;place-items:center;flex:1;min-height:174px;padding:10px 12px;border-inline:2px solid var(--zip-brass-lo);background:var(--surface2)}
+    #profile .proto-ability-frame:not(:has(.proto-synergy)) .proto-ability-copy{border-bottom:2px solid var(--zip-brass-lo)}
     #profile .proto-ability-detail{display:grid;place-items:center;padding:0;width:min(148px,100%);height:148px;border:0;border-radius:3px!important;background:transparent;color:var(--fg)}
     #profile .proto-ability-detail .avatar{width:min(138px,100%);height:138px;border-radius:0;border:0;font-size:2.5rem}
     #profile .proto-ability-detail:focus-visible,#profile .proto-synergy-item button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-    #profile .proto-ability-copy{display:flex;align-items:center;justify-content:center;gap:7px;min-height:3.3em;min-width:0}
+    #profile .proto-ability-copy{display:flex;align-items:center;justify-content:center;min-height:3.3em;min-width:0;padding:0 8px;border-inline:2px solid var(--zip-brass-lo);background:var(--surface2)}
     #profile .proto-ability-panel .proto-ability-copy p{font-size:1.1rem;font-weight:700;line-height:1.3;color:var(--fg);margin:0;max-width:90%;text-align:center}
     #profile .proto-synergy-note{font-size:.8rem;color:var(--muted);margin:0 0 12px}
-    #profile .proto-synergy{padding:5px 0 0;min-width:0;text-align:center}
-    #profile .proto-synergy-grid{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+    #profile .proto-synergy{position:relative;isolation:isolate;padding:5px 8px 0;min-width:0;text-align:center}
+    #profile .proto-synergy::before{content:"";position:absolute;box-sizing:border-box;inset:0 0 calc(50% - 2.5px);background:var(--surface2);border-inline:2px solid var(--zip-brass-lo);border-bottom:2px solid var(--zip-brass-lo);pointer-events:none;z-index:-1}
+    #profile .proto-synergy-grid{position:relative;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
     #profile .proto-synergy-item{min-width:0;max-width:100%;display:flex}
-    #profile .proto-synergy-item .itembtn{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-width:48px;min-height:48px;padding:5px;margin:0;border-radius:3px;white-space:normal;overflow-wrap:anywhere}
+    #profile .proto-synergy-item .itembtn{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-width:48px;min-height:48px;padding:5px;margin:0;border-radius:3px;white-space:normal;overflow-wrap:anywhere;background:color-mix(in srgb,var(--surface) 88%,currentColor)}
     #profile .proto-synergy-item .item-art{width:36px;height:36px;flex:none;margin:0}
     #profile .proto-pair-name{display:none}
     /* Missing or disabled art must not turn distinct items into indistinguishable tier numbers. */
@@ -331,7 +334,7 @@ html.art-disabled .ux-dialog-body::before{display:none}
     html.art-disabled #profile .proto-pair-name{display:block;font-size:.8rem}
     #companion-item-tooltip .tip-pairing{margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}
     #companion-item-tooltip .tip-pairing strong{font-size:.8rem;color:var(--game-title)}
-    @media(max-width:760px){#profile .proto-ability-cards{grid-template-columns:minmax(0,1fr);gap:20px}#profile .proto-ability-frame{min-height:146px}#profile .proto-ability-detail{width:124px;height:124px}#profile .proto-ability-detail .avatar{width:116px;height:116px}}
+    @media(max-width:760px){#profile .proto-ability-cards{grid-template-columns:minmax(0,1fr);gap:20px}#profile .proto-ability-art-field{min-height:146px}#profile .proto-ability-detail{width:124px;height:124px}#profile .proto-ability-detail .avatar{width:116px;height:116px}}
     #profile .mb-summary,#profile .mb-item{border-radius:4px}#profile .mb-stage h3{color:var(--game-title);font-family:var(--game-head);letter-spacing:.06em;text-transform:uppercase}
     #profile .proto-counter-panel .itembtn{min-height:44px;border-radius:3px}
     #profile .proto-copy>p[hidden],#profile .proto-overview button[hidden]{display:none!important}
