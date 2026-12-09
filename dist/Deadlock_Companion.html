@@ -841,53 +841,30 @@ html.art-disabled .ux-dialog-body::before{display:none}
     #profile .proto-actions .star{position:static!important;width:auto!important;height:auto!important;padding:8px 13px!important;min-width:44px;line-height:1.3}
     #profile .proto-actions .star::after{content:" Favorite";font:700 .85rem/1 var(--game-head);color:var(--fg)}
     #profile .tabbar{gap:2px;margin-bottom:14px}#profile .tabbar button{min-height:44px;flex:1 1 100px;font-family:var(--game-head);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-    /* Owner-supplied framed reference-card composition, adapted to existing data and tooltips. */
-    #profile .proto-ability-cards{--ab-line:#e9dfcb;--ab-mat:#171512;--ab-label:#d9c299;--ab-w:8px;--ab-name:clamp(1rem,1.8vw,1.45rem);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 30px;margin:14px 12px 20px}
-    #profile .proto-ability-panel .ability{display:block;position:relative;min-width:0;border:0;border-radius:0;padding:0;margin:0;background:none;overflow-wrap:anywhere;perspective:1400px}
-    #profile .ab-inner{display:grid;grid-template-columns:minmax(0,1fr);height:100%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
-    #profile .ability.is-flipped .ab-inner{transform:rotateY(180deg)}
-    #profile .ab-face{grid-area:1/1;display:flex;flex-direction:column;min-width:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-    #profile .ab-face[aria-hidden="true"]{pointer-events:none;visibility:hidden;transition:visibility 0s .25s}
-    #profile .ab-face[aria-hidden="false"]{visibility:visible}
-    #profile .ab-back{transform:rotateY(180deg)}
-    @media(prefers-reduced-motion:reduce){#profile .ab-inner,#profile .ab-face{transition:none!important}}
-    .companion-reduce-motion #profile .ab-inner,.companion-reduce-motion #profile .ab-face{transition:none!important}
-    #profile .proto-ability-header{display:flex;flex:1;flex-direction:column;min-width:0;text-align:center}
-    #profile .proto-ability-caption{display:flex;align-items:center;gap:10px;min-height:32px;margin-inline:10px}
-    #profile .proto-ability-caption::before{content:"";height:var(--ab-w);background:var(--ab-line);flex:1;min-width:6px}
-    #profile .proto-ability-panel .proto-ability-name{position:static;min-width:0;max-width:88%;padding:0;margin:0;overflow-wrap:anywhere;text-align:right;color:var(--ab-line);font:800 var(--ab-name)/1.15 var(--game-head);letter-spacing:.02em;text-transform:uppercase}
-    #profile .proto-ability-frame{display:flex;flex:1;flex-direction:column;min-width:0}
-    #profile .proto-ability-art-field{display:grid;place-items:center;flex:1;min-height:180px;padding:14px 12px 36px;margin-inline:10px;border-inline:var(--ab-w) solid var(--ab-line);background:radial-gradient(ellipse at 50% 38%,#3e3629,var(--ab-mat) 78%);position:relative}
-    #profile .proto-ability-detail{display:grid;place-items:center;padding:0;width:min(178px,100%);height:172px;border:0;border-radius:3px!important;background:transparent;color:var(--ab-line)}
-    #profile .proto-ability-detail .avatar{width:min(168px,100%);height:168px;border-radius:0;border:0;font-size:3.5rem;background:transparent;color:var(--ab-line);overflow:visible}
-    #profile .proto-ability-detail .ability-art img{background:transparent;transform:translate(var(--ab-dx,0%),var(--ab-dy,0%));filter:drop-shadow(0 6px 12px #0008)}
+    /* Static front faces follow the supplied ability-cards.css reference:
+       connected top/left frame, interrupted top-right corner, overlapping cream band. */
+    #profile .proto-ability-cards{--ab-line:#e9dfcb;--ab-mat:#171512;--ab-w:8px;--ab-gap:10px;--ab-name:clamp(1.15rem,2.1vw,1.65rem);--ab-band:clamp(48px,6vw,60px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 34px;margin:10px 14px 14px}
+    #profile .proto-ability-panel .ability{display:flex;flex-direction:column;position:relative;min-width:0;border:0;border-radius:0;padding:0;margin:0;background:none;overflow-wrap:anywhere}
+    #profile .proto-ability-cards .ab-long{--ab-name:clamp(1rem,1.75vw,1.4rem)}
+    #profile .proto-ability-cards .ab-xlong{--ab-name:clamp(.9rem,1.5vw,1.22rem)}
+    #profile .proto-ability-header{display:flex;flex:1;flex-direction:column;min-width:0;text-align:center;padding-top:calc(var(--ab-name)*.55)}
+    #profile .proto-ability-art-field{position:relative;flex:1 0 auto;aspect-ratio:4/3;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;min-width:0;min-height:0;padding:calc(var(--ab-name)*.45) 0 var(--ab-band);margin-right:var(--ab-w);border-left:var(--ab-w) solid var(--ab-line);background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--zip-brass,#bca477) 26%,#2a2620),#171512 72%)}
+    #profile .proto-ability-art-field::after{content:"";position:absolute;right:calc(var(--ab-w)*-1);top:calc(var(--ab-w)/2 + var(--ab-name)*.36 + var(--ab-gap));bottom:0;width:var(--ab-w);background:var(--ab-line);pointer-events:none}
+    #profile .proto-ability-caption{position:absolute;left:calc(var(--ab-w)*-1);right:calc(var(--ab-w)*-1);top:0;height:var(--ab-w);display:flex;align-items:center;gap:var(--ab-gap)}
+    #profile .proto-ability-caption::before{content:"";flex:1;min-width:6px;align-self:stretch;background:var(--ab-line)}
+    #profile .proto-ability-panel .proto-ability-name{position:static;min-width:0;max-width:88%;padding:0;margin:0;font:800 var(--ab-name)/1 var(--game-head,"Bahnschrift SemiCondensed","Arial Narrow",system-ui,sans-serif);text-transform:uppercase;letter-spacing:.02em;color:var(--ab-line);text-align:right;overflow-wrap:anywhere;transform:translateY(-6%)}
+    #profile .proto-ability-detail{grid-area:1/1;display:grid;place-items:center;padding:0;width:min(56%,190px);aspect-ratio:1;height:auto;min-height:44px;border:0;border-radius:3px!important;background:transparent;color:var(--ab-line)}
+    #profile .proto-ability-detail .avatar{width:100%;height:100%;aspect-ratio:1;border-radius:0;border:0;font-size:clamp(3.4rem,8vw,6rem);background:transparent;color:#e9dfcb55;overflow:visible}
+    #profile .proto-ability-detail .ability-art img{background:transparent;transform:translate(var(--ab-dx,0%),calc(var(--ab-dy,0%) - 4%));filter:drop-shadow(0 6px 16px #000a)}
     #profile .proto-ability-detail:has(img.ready) .avatar>span{visibility:hidden}
-    #profile .ab-num{position:absolute;left:8px;bottom:7px;font:800 2rem/1 var(--game-head);color:#e9dfcb66}
-    #profile .ab-toggle{position:absolute;right:8px;bottom:4px;min-height:44px;padding:5px 9px;background:#1a1917;color:var(--ab-line);border:1px solid #e9dfcb70;font:700 .7rem/1.1 var(--game-head);letter-spacing:.05em;text-transform:uppercase}
-    #profile .proto-ability-copy,#profile .ab-back-btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:60px;min-width:0;padding:10px 12px;background:var(--ab-line);color:#292622;border:0;border-radius:3px;box-shadow:0 8px 18px #0005}
-    #profile .proto-ability-panel .proto-ability-copy p,#profile .ab-back-btn{font:800 clamp(.91rem,1.4vw,1.08rem)/1.25 var(--game-head);letter-spacing:.025em;text-transform:uppercase;color:#292622;margin:0}
-    #profile .proto-synergy-note{font-size:.8rem;color:var(--muted);margin:0 12px 12px}
-    #profile .proto-synergy{padding:9px 0 0;min-width:0}
-    #profile .proto-synergy-grid{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
-    #profile .proto-synergy-item{min-width:0;max-width:100%;display:flex}
-    #profile .proto-synergy-item .itembtn{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-width:48px;min-height:48px;padding:5px;margin:0;border-radius:3px;white-space:normal;overflow-wrap:anywhere;background:var(--surface);border-color:color-mix(in srgb,currentColor 55%,var(--line))}
-    #profile .proto-synergy-item .item-art{width:36px;height:36px;flex:none;margin:0}
-    #profile .proto-pair-name{display:none}
-    #profile .proto-synergy-item .itembtn:not(:has(img.ready)) .proto-pair-name{display:block;font-size:.74rem;line-height:1.3;text-align:left}
-    #profile .proto-synergy-item .itembtn:not(:has(img.ready)){gap:6px}
-    html.art-disabled #profile .proto-synergy-item .item-art{display:none}
-    html.art-disabled #profile .proto-pair-name{display:block;font-size:.8rem}
-    #profile .ab-back-caption .proto-ability-name{color:var(--ab-label)}
-    #profile .ab-back-frame{flex:1;margin-inline:10px;min-width:0;padding:15px 12px;border-inline:var(--ab-w) solid var(--ab-line);background:linear-gradient(#211f1b,var(--ab-mat))}
-    #profile .ab-pair-list{list-style:none;display:grid;gap:15px;padding:0;margin:0}
-    #profile .ab-pair{display:flex;flex-wrap:wrap;gap:7px;align-items:center;min-width:0}
-    #profile .ab-pair .itembtn{display:inline-flex;max-width:100%;min-height:44px;margin:0;white-space:normal;overflow-wrap:anywhere}
-    #profile .ab-why{flex:1 1 110px;color:var(--ab-label);font-size:.8rem;line-height:1.4;margin:0}
-    #profile .ab-back-btn{margin-bottom:57px;width:100%;cursor:pointer}
-    #profile .proto-ability-detail:focus-visible,#profile .proto-synergy-item button:focus-visible,#profile .ab-toggle:focus-visible,#profile .ab-back-btn:focus-visible,#profile .ab-pair button:focus-visible{outline:2px solid var(--ab-label);outline-offset:3px}
+    #profile .ab-num{position:absolute;left:10px;bottom:calc(var(--ab-band) + 6px);font:800 clamp(1.6rem,3vw,2.4rem)/1 var(--game-head);color:#e9dfcb40}
+    #profile .proto-ability-copy{position:relative;z-index:1;margin:calc(-1*var(--ab-band)) -12px 0;padding:10px 14px;min-height:var(--ab-band);display:flex;align-items:center;justify-content:center;text-align:center;background:var(--ab-line);color:#292622;border-radius:3px;box-shadow:0 8px 22px #0007}
+    #profile .proto-ability-panel .proto-ability-copy p{font:800 clamp(.92rem,1.5vw,1.12rem)/1.15 var(--game-head,"Bahnschrift SemiCondensed","Arial Narrow",system-ui,sans-serif);text-transform:uppercase;letter-spacing:.03em;color:#292622;margin:0}
+    #profile .proto-ability-detail:focus-visible{outline:3px solid var(--zip-brass,#bca477);outline-offset:4px}
     #companion-item-tooltip .tip-pairing{margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}
     #companion-item-tooltip .tip-pairing strong{font-size:.8rem;color:var(--game-title)}
-    @media(max-width:760px){#profile .proto-ability-cards{grid-template-columns:minmax(0,1fr);gap:24px;margin-inline:6px;--ab-w:6px;--ab-name:clamp(1rem,4.5vw,1.4rem)}#profile .proto-ability-art-field{min-height:150px}#profile .proto-ability-detail{width:146px;height:146px}#profile .proto-ability-detail .avatar{width:136px;height:136px}}
+    @media(max-width:760px){#profile .proto-ability-cards{grid-template-columns:minmax(0,1fr);gap:28px;margin-inline:10px;--ab-name:clamp(1.15rem,5.4vw,1.6rem)}#profile .proto-ability-cards .ab-long{--ab-name:clamp(1rem,4.6vw,1.4rem)}#profile .proto-ability-cards .ab-xlong{--ab-name:clamp(.8rem,3.8vw,1.25rem)}#profile .proto-ability-art-field{aspect-ratio:16/10}}
+    @media(max-width:480px){#profile .proto-ability-cards{--ab-w:6px}#profile .proto-ability-copy{margin-inline:-8px}}
     #profile .mb-summary,#profile .mb-item{border-radius:4px}#profile .mb-stage h3{color:var(--game-title);font-family:var(--game-head);letter-spacing:.06em;text-transform:uppercase}
     #profile .proto-counter-panel .itembtn{min-height:44px;border-radius:3px}
     #profile .proto-copy>p[hidden],#profile .proto-overview button[hidden]{display:none!important}
@@ -5696,15 +5673,12 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
         panel.classList.add('proto-ability-panel');
         const cards=make('div','proto-ability-cards');cards.setAttribute('role','list');cards.setAttribute('aria-label',h.name+' abilities');
         panel.querySelector('h2')?.after(cards);
-        const note=make('p','proto-synergy-note','Item icons show optional pairings. Select Items to turn a card over for the pairing reasons. Check live scaling, eligibility and triggers; these are not a purchase order.');
-        cards.after(note);
         [...panel.querySelectorAll('.ability')].forEach((row,i)=>{
           const ability=h.abilities[i];if(!ability)return;
           const [icon,copy]=row.children;
-          const suggestions=abilityItems(h.id,ability.name,n=>I.get(n));
-          const inner=make('div','ab-inner'),front=make('div','ab-face ab-front'),back=make('div','ab-face ab-back');
           const header=make('div','proto-ability-header');
           row.setAttribute('role','listitem');
+          if(ability.name.length>14)row.classList.add(ability.name.length>18?'ab-xlong':'ab-long');
           const slot='Ability '+String(i+1).padStart(2,'0');
           const trigger=make('button','proto-ability-detail');trigger.type='button';
           trigger.dataset.abilityTip=ability.name;trigger.dataset.abilityEffect=ability.effect;trigger.dataset.abilitySlot=slot;
@@ -5736,48 +5710,8 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
           const caption=make('div','proto-ability-caption');caption.append(name);
           const artField=make('div','proto-ability-art-field');artField.append(trigger);
           const number=make('span','ab-num',String(i+1));number.setAttribute('aria-hidden','true');artField.append(number);
-          const toggle=make('button','ab-toggle','Items ↻');toggle.type='button';
-          toggle.setAttribute('aria-label','Show item pairings for '+ability.name);toggle.setAttribute('aria-controls','ab-back-'+i);toggle.setAttribute('aria-expanded','false');
-          artField.append(toggle);
-          const frame=make('div','proto-ability-frame');frame.append(artField,copy);
-          header.append(caption,frame);front.append(header);
-          const itemControl=(item,reason,compact)=>{
-            const button=make('button','itembtn '+item.color.toLowerCase());button.type='button';
-            button.dataset.item=item.name;button.dataset.pairingAbility=ability.name;button.dataset.pairingReason=reason;
-            button.setAttribute('aria-label',item.name+' — pairing with '+ability.name);
-            button.innerHTML=itemArt(item);button.append(make('span',compact?'proto-pair-name':'ab-pair-name',item.name));
-            return button;
-          };
-          const section=make('section','proto-synergy');section.setAttribute('aria-label','Item pairings for '+ability.name);
-          const grid=make('div','proto-synergy-grid');
-          for(const {item,reason} of suggestions){
-            const entry=make('div','proto-synergy-item');entry.append(itemControl(item,reason,true));grid.append(entry);
-          }
-          section.append(grid);front.append(section);
-          back.id='ab-back-'+i;back.setAttribute('role','group');back.setAttribute('aria-label','Item pairings for '+ability.name);
-          const backHeader=make('div','proto-ability-caption ab-back-caption');backHeader.append(make('h3','proto-ability-name','Pairs with'));
-          const backFrame=make('div','ab-back-frame'),list=make('ul','ab-pair-list');
-          for(const {item,reason} of suggestions){
-            const entry=make('li','ab-pair');
-            entry.append(itemControl(item,reason,false),make('p','ab-why',reason));list.append(entry);
-          }
-          if(!suggestions.length)list.append(make('li','ab-why','No suggestions available.'));
-          backFrame.append(list);
-          const returnButton=make('button','ab-back-btn','↺ '+ability.name);returnButton.type='button';returnButton.setAttribute('aria-label','Back to '+ability.name);
-          back.append(backHeader,backFrame,returnButton);
-          const flip=(on,focus)=>{
-            window.CompanionItemTips?.hide();
-            row.classList.toggle('is-flipped',on);toggle.setAttribute('aria-expanded',String(on));
-            // Move focus before hiding the old face from assistive technology.
-            const next=on?back:front,previous=on?front:back;
-            next.inert=false;next.setAttribute('aria-hidden','false');
-            if(focus)(on?returnButton:toggle).focus();
-            previous.inert=true;previous.setAttribute('aria-hidden','true');
-            if(on)artRefresh();
-          };
-          toggle.onclick=()=>flip(true,true);returnButton.onclick=()=>flip(false,true);
-          back.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();flip(false,true)}});
-          inner.append(front,back);row.replaceChildren(inner);cards.append(row);flip(false,false);
+          artField.prepend(caption);
+          header.append(artField,copy);row.replaceChildren(header);cards.append(row);
         });
       }
       if(profileTab==='counters')panel.classList.add('proto-counter-panel');
