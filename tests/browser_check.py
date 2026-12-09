@@ -189,10 +189,30 @@ with sync_playwright() as p:
         page.evaluate("go('heroes')")
         card.locator('[data-go="hero/wraith/builds"]').click()
         page.locator(".mb-root").wait_for()
-        assert page.locator("#profile .profile-head .hero-art img").get_attribute("data-art") == "hero:wraith"
+        assert page.locator("#profile .profile-head .hero-art img").get_attribute("data-art") == "profile:wraith"
         page.evaluate("go('hero/wraith')")
         page.locator("#profile .profile-illustration").wait_for(state="attached")
         assert page.locator("#profile .profile-illustration img").get_attribute("data-art") == "profile:wraith"
+        # Shared banner contract: use the abilities layout on every hero tab.
+        for artwork in (False, True):
+            page.evaluate("enabled=>artSet(enabled)", artwork)
+            sizes = []
+            for tab in ("abilities", "overview", "builds", "counters"):
+                page.evaluate("tab=>go('hero/wraith/'+tab)", tab)
+                page.wait_for_function("tab=>currentHero?.id==='wraith' && profileTab===tab", arg=tab)
+                header = page.locator("#profile .profile-head.proto-profile")
+                header.wait_for(state="visible")
+                assert header.locator(".profile-illustration img").get_attribute("data-art") == "profile:wraith"
+                assert header.locator(".proto-abilities button:visible").count() == 0
+                assert header.locator("[data-fx='city-dossier-label']").count() == 0
+                assert "Character dossier" not in header.inner_text()
+                assert not header.evaluate("e=>e.classList.contains('zip-dossier-header')")
+                assert page.locator("#profile").get_attribute("data-city-mode") == "immersive"
+                bounds = header.bounding_box()
+                sizes.append((bounds["width"], bounds["height"]))
+            assert all(abs(w-sizes[0][0]) <= 2 and abs(h-sizes[0][1]) <= 2 for w,h in sizes), (width, artwork, sizes)
+        page.evaluate("artSet(false)")
+        page.evaluate("go('hero/wraith')")
         # ZIP 4 profile/navigation adaptation.
         page.locator("#profile .proto-profile").wait_for()
         assert page.locator("#profile .proto-stamps .proto-stamp").count() == 2
@@ -211,7 +231,7 @@ with sync_playwright() as p:
                 kids[title+2]?.classList.contains('proto-deco') &&
                 kids[title+3]?.classList.contains('proto-role');
         }""")
-        assert page.locator("#profile .proto-abilities button").count() == 4
+        assert page.locator("#profile .profile-head .proto-abilities button:visible").count() == 0
         dossier = page.locator("#profile .proto-overview")
         dossier.locator(".zip-dossier-abilities").wait_for()
         assert dossier.locator(".zip-ability-entry").count() == 4
@@ -265,7 +285,7 @@ with sync_playwright() as p:
             assert action.evaluate("(e)=>document.activeElement === e && e.matches(':focus-visible') && getComputedStyle(e).outlineStyle === 'solid'")
         secondary.evaluate('(e)=>e.blur()')
         assert page.locator("#profile .proto-actions [data-star='wraith']").is_visible()
-        page.locator("#profile .proto-abilities button").first.click()
+        page.locator("#profile .tabbar [data-tab='abilities']").click()
         page.locator("#profile .proto-ability-panel").wait_for()
         assert page.locator("#profile .proto-ability-panel .ability").count() == 4
         assert page.locator("#profile .proto-ability-cards :is(.itembtn,.ab-back,.ab-toggle,.ab-inner)").count()==0
@@ -345,7 +365,7 @@ with sync_playwright() as p:
                 page.evaluate('artSet(false)')
             assert overview.locator(".zip-ability-entry").count() == 4
             assert overview.locator(".zip-ability-entry h3").all_text_contents() == page.evaluate("currentHero.abilities.map(a=>a.name)")
-            assert page.locator("#profile .proto-abilities button").count() == 4
+            assert page.locator("#profile .profile-head .proto-abilities button:visible").count() == 0
             assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
         assert page.locator("#nav .proto-group").count() == 3
         # Register distinct official-format fixture URLs through the actual catalog path.
