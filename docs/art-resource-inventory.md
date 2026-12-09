@@ -123,3 +123,7 @@ The hero roster retains the existing `hero:<normalized name>` card priority. Ove
 | Violet | [Paint the Town, Oct 16 2026](https://steamcommunity.com/app/1422450/announcements/) | https://clan.fastly.steamstatic.com/images/45164767/8c5131174ced00e11e346cc1c3cb4d7c69013370/english.png | Valve, same basis | Official post links image; binary, dimensions, alpha and composition not independently inspected; safe fallback |
 
 Both use remote URLs, no local copy. Only these two exact Steam news-image URLs are added to the host policy. The existing API catalog is already fetched by the application; alternate selection images are registered from that response, not an additional endpoint. Actual alternate artwork coverage is not established by a schema field alone. True early concept art remains reference-only until a permitted direct source is verified; the wiki's policy states uploaded media is for use on that site. The previously listed Paradox, Seven, Haze, Dynamo, Lady Geist, Warden and Yamato concepts remain leads, not deployed images.
+
+## Standalone hero names
+
+The [44-hero wordmark collection](wiki/art/hero-wordmarks/README.md) preserves original Valve name artwork and supplies tightly cropped transparent PNG and lossless WebP derivatives. Its [manifest](wiki/art/hero-wordmarks/manifest.json) records source attribution, hashes, dimensions and crop coordinates. No application activation is included.

@@ -1,0 +1,33 @@
+name: Collect standalone hero names
+on:
+  push:
+    branches: [art/full-body-renders]
+    paths: ["docs/collect-hero-wordmarks.py", ".github/workflows/collect-hero-wordmarks.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: deadlock-hero-wordmarks
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.repository == 'BigCatMellow/deadlock' && github.ref == 'refs/heads/art/full-body-renders'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow CairoSVG defusedxml
+      - run: python docs/collect-hero-wordmarks.py
+      - run: python docs/collect-hero-wordmarks.py --verify
+      - name: Save standalone name artwork to PR branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- docs/wiki/art/hero-wordmarks/
+          git diff --cached --quiet && exit 0
+          git commit -m "Save all 44 standalone hero wordmarks and transparent derivatives"
+          git push origin HEAD:refs/heads/art/full-body-renders
