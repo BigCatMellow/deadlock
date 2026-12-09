@@ -273,11 +273,12 @@ with sync_playwright() as p:
                 return {check,icon:i.toJSON(),effect:d.toJSON(),items:f.toJSON(),row:r.toJSON(),frame:m.toJSON(),caption:c.toJSON(),name:n.toJSON()};
             })""")
             assert all(g["check"] for g in geometry), (width,hero,geometry)
-            # Match the existing hero-card vocabulary without changing geometry.
+            # Match the dossier's cream photo framing and serif effect text.
             assert rows.evaluate_all("""rows=>rows.every(row=>{
                 const caption=row.querySelector('.proto-ability-caption'),frame=row.querySelector('.proto-ability-art-field'),art=row.querySelector('.proto-ability-detail .avatar'),rule=getComputedStyle(caption,'::before');
                 return rule.borderTopWidth==='1px'&&rule.borderBottomWidth==='1px'&&
-                    getComputedStyle(frame).backgroundImage.includes('radial-gradient')&&
+                    getComputedStyle(frame).backgroundImage.includes('radial-gradient')&&getComputedStyle(frame).borderLeftColor==='rgb(214, 200, 172)'&&
+                    getComputedStyle(row.querySelector('.proto-ability-copy p')).fontFamily.includes('Georgia')&&
                     getComputedStyle(art).backgroundColor==='rgba(0, 0, 0, 0)'&&
                     [...row.querySelectorAll('.proto-synergy-item button')].every(b=>getComputedStyle(b).boxShadow.includes('inset'));
             })""")

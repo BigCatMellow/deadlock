@@ -304,32 +304,36 @@ html.art-disabled .ux-dialog-body::before{display:none}
     #profile .tabbar{gap:2px;margin-bottom:14px}#profile .tabbar button{min-height:44px;flex:1 1 100px;font-family:var(--game-head);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
     /* Collectible ability cards: continuous body ends at the center of the item strip.
        The item controls sit above the lower frame rule. */
-    #profile .proto-ability-cards{--ability-ink:color-mix(in srgb,var(--zip-brass) 70%,var(--fg));--ability-rule:var(--zip-brass-lo);--ability-inset:color-mix(in srgb,var(--zip-brass) 30%,transparent);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:22px 18px;margin:18px 0}
-    html.light #profile .proto-ability-cards,body.light #profile .proto-ability-cards{--ability-ink:#67502c;--ability-rule:#927a50;--ability-inset:color-mix(in srgb,#927a50 32%,transparent)}
+    #profile .proto-ability-cards{--ability-ink:#f1e4c8;--ability-rule:#d6c8ac;--ability-mat:rgba(17,22,29,.82);--ability-label:#d9c299;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:22px 18px;margin:18px 0;position:relative;isolation:isolate;padding:12px 14px 18px;background:#191e23;border:1px solid color-mix(in srgb,var(--zip-brass) 45%,var(--line));border-radius:5px}
+    /* One authentic dossier scene under the entire grid. Use the same dark photographic
+       treatment as the profile head, not a decorative texture or four repeated scenes. */
+    #profile .proto-ability-cards>[data-fx="city-ability-scene"]{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:-2;pointer-events:none;border-radius:inherit;filter:var(--art-grade,saturate(.74) sepia(.10))}
+    #profile .proto-ability-cards>[data-fx="city-ability-scene"].ready{opacity:.65}
+    #profile .proto-ability-cards::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:linear-gradient(90deg,#11161dbb,#11161d44 60%,#11161d66),linear-gradient(0deg,#11161dbb,transparent 60%)}
+    html.art-disabled #profile .proto-ability-cards>[data-fx="city-ability-scene"]{display:none!important}
+    @media(max-width:760px){#profile .proto-ability-cards{padding:8px 8px 14px}}
     #profile .proto-ability-panel .ability{display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;border:0;border-radius:0;padding:0;margin:0;background:none;overflow-wrap:anywhere}
     #profile .proto-ability-header{display:flex;flex:1;flex-direction:column;align-items:stretch;min-width:0;gap:0;text-align:center}
     #profile .proto-ability-caption{display:flex;align-items:center;gap:7px;min-height:32px;padding:0 0 0 0;position:relative}
-    #profile .proto-ability-caption::before,#profile .proto-ability-caption::after{content:"";height:5px;box-sizing:border-box;border-block:1px solid var(--ability-rule);flex:1;min-width:6px}
+    #profile .proto-ability-caption::before,#profile .proto-ability-caption::after{content:"";height:5px;box-sizing:border-box;border-block:1px solid var(--zip-brass);flex:1;min-width:6px}
     #profile .proto-ability-caption::after{flex:0 0 13px}
-    #profile .proto-ability-panel .proto-ability-name{position:static;width:auto;height:auto;max-width:83%;padding:0;margin:0;overflow:visible;clip-path:none;white-space:normal;text-align:right;color:var(--ability-ink);font:750 .85rem/1.25 var(--game-head);letter-spacing:.075em;text-transform:uppercase}
+    #profile .proto-ability-panel .proto-ability-name{position:static;width:auto;height:auto;max-width:83%;padding:0;margin:0;overflow:visible;clip-path:none;white-space:normal;text-align:right;color:var(--ability-label);font:700 .85rem/1.25 var(--game-head);letter-spacing:.06em;text-transform:uppercase}
     #profile .proto-ability-frame{display:flex;flex:1;flex-direction:column;align-items:stretch;min-width:0}
-    #profile .proto-ability-art-field{display:grid;place-items:center;flex:1;min-height:174px;padding:10px 12px;border-inline:2px solid var(--ability-rule);background-color:var(--surface2);background-image:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--ability-ink) 12%,transparent),transparent 70%);position:relative}
-    #profile .proto-ability-art-field::before{content:"";position:absolute;inset:6px 6px auto;height:15px;pointer-events:none;background:linear-gradient(var(--ability-inset),var(--ability-inset)) top left/15px 1px,linear-gradient(var(--ability-inset),var(--ability-inset)) top left/1px 15px,linear-gradient(var(--ability-inset),var(--ability-inset)) top right/15px 1px,linear-gradient(var(--ability-inset),var(--ability-inset)) top right/1px 15px;background-repeat:no-repeat}
+    #profile .proto-ability-art-field{display:grid;place-items:center;flex:1;min-height:174px;padding:10px 12px;border-inline:2px solid var(--ability-rule);background-color:var(--ability-mat);background-image:radial-gradient(ellipse at 50% 38%,rgba(214,197,162,.10),transparent 72%);position:relative}
     #profile .proto-ability-frame:not(:has(.proto-synergy)) .proto-ability-copy{border-bottom:2px solid var(--ability-rule)}
     #profile .proto-ability-detail{display:grid;place-items:center;padding:0;width:min(148px,100%);height:148px;border:0;border-radius:3px!important;background:transparent;color:var(--fg)}
     #profile .proto-ability-detail .avatar{width:min(138px,100%);height:138px;border-radius:0;border:0;font-size:2.5rem;background:transparent;color:var(--ability-ink)}
-    #profile .proto-ability-detail .ability-art img{background:transparent}
+    #profile .proto-ability-detail .ability-art img{background:transparent;filter:var(--art-grade,saturate(.74) sepia(.10)) drop-shadow(0 4px 4px #0008)}
     #profile .proto-ability-detail:has(img.ready) .avatar>span{visibility:hidden}
     #profile .proto-ability-detail:focus-visible,#profile .proto-synergy-item button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-    #profile .proto-ability-copy{display:flex;align-items:center;justify-content:center;min-height:3.3em;min-width:0;padding:0 8px;border-inline:2px solid var(--ability-rule);background:var(--surface2)}
-    #profile .proto-ability-panel .proto-ability-copy p{font:750 1.12rem/1.3 var(--game-head);letter-spacing:.015em;color:var(--fg);margin:0;max-width:90%;text-align:center}
+    #profile .proto-ability-copy{display:flex;align-items:center;justify-content:center;min-height:3.3em;min-width:0;padding:0 8px;border-inline:2px solid var(--ability-rule);background:var(--ability-mat)}
+    #profile .proto-ability-panel .proto-ability-copy p{font:700 1.17rem/1.3 Georgia,"Times New Roman",serif;letter-spacing:0;color:var(--ability-ink);margin:0;max-width:90%;text-align:center;text-shadow:0 1px 5px #0009}
     #profile .proto-synergy-note{font-size:.8rem;color:var(--muted);margin:0 0 12px}
     #profile .proto-synergy{position:relative;isolation:isolate;padding:5px 8px 0;min-width:0;text-align:center}
-    #profile .proto-synergy::before{content:"";position:absolute;box-sizing:border-box;inset:0 0 calc(50% - 2.5px);background:var(--surface2);border-inline:2px solid var(--ability-rule);border-bottom:2px solid var(--ability-rule);pointer-events:none;z-index:-1}
-    #profile .proto-ability-art-field,#profile .proto-ability-copy,#profile .proto-synergy::before{box-shadow:inset 4px 0 0 -3px var(--ability-inset),inset -4px 0 0 -3px var(--ability-inset)}
+    #profile .proto-synergy::before{content:"";position:absolute;box-sizing:border-box;inset:0 0 calc(50% - 2.5px);background:var(--ability-mat);border-inline:2px solid var(--ability-rule);border-bottom:2px solid var(--ability-rule);pointer-events:none;z-index:-1}
     #profile .proto-synergy-grid{position:relative;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
     #profile .proto-synergy-item{min-width:0;max-width:100%;display:flex}
-    #profile .proto-synergy-item .itembtn{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-width:48px;min-height:48px;padding:5px;margin:0;border-radius:3px;white-space:normal;overflow-wrap:anywhere;background:color-mix(in srgb,var(--surface) 88%,currentColor);border-color:color-mix(in srgb,currentColor 55%,var(--line));box-shadow:inset 0 0 0 1px var(--surface),inset 0 0 0 2px color-mix(in srgb,currentColor 34%,transparent)}
+    #profile .proto-synergy-item .itembtn{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-width:48px;min-height:48px;padding:5px;margin:0;border-radius:3px;white-space:normal;overflow-wrap:anywhere;background:var(--surface);border-color:color-mix(in srgb,currentColor 55%,var(--line));box-shadow:inset 0 0 0 1px var(--surface),inset 0 0 0 2px color-mix(in srgb,currentColor 34%,transparent)}
     #profile .proto-synergy-item .item-art{width:36px;height:36px;flex:none;margin:0}
     #profile .proto-pair-name{display:none}
     /* Missing or disabled art must not turn distinct items into indistinguishable tier numbers. */

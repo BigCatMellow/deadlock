@@ -1,5 +1,6 @@
 """Exercise the built offline image registry with all HTTP requests blocked."""
 from pathlib import Path
+import os
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,6 +64,20 @@ with sync_playwright() as p:
         assert pairs.count()==8
         page.wait_for_function("""()=>[...document.querySelectorAll('.proto-synergy-item img')].every(img=>img.classList.contains('ready')&&img.naturalWidth>0&&img.src.startsWith('data:image/'))""")
         assert pairs.evaluate_all("""buttons=>buttons.every(b=>b.querySelector('.item-art').getBoundingClientRect().width>=36&&getComputedStyle(b.querySelector('.proto-pair-name')).display==='none')""")
+        # One shared feature backdrop, using the same embedded image key as the dossier.
+        page.wait_for_function("""()=> {
+            const scene=document.querySelector('.proto-ability-cards > [data-fx="city-ability-scene"]');
+            const dossier=document.querySelector('#profile .profile-head > [data-fx="city-scene"]');
+            return scene && dossier && scene.dataset.art===dossier.dataset.art &&
+                scene.classList.contains('ready') && scene.naturalWidth>0 && scene.src.startsWith('data:image/');
+        }""")
+        assert page.locator('.proto-ability-cards > [data-fx="city-ability-scene"]').count()==1
+        # Save actual output for visual acceptance, not a generated mockup.
+        if os.environ.get("DEADLOCK_CAPTURE_ABILITY_STYLE")=="1":
+            capture=ROOT / "test-artifacts" / "ability-dossier"
+            capture.mkdir(parents=True, exist_ok=True)
+            page.locator("#profile .profile-head").screenshot(path=str(capture / f"dossier-{width}.png"), animations="disabled")
+            page.locator(".proto-ability-cards").screenshot(path=str(capture / f"abilities-{width}.png"), animations="disabled")
         # Preserve the authentic icon silhouette against the new shared card background.
         assert page.locator(".proto-ability-detail img").evaluate_all("""images=>images.every(img=>getComputedStyle(img).backgroundColor==='rgba(0, 0, 0, 0)'&&getComputedStyle(img.parentElement.querySelector('span')).visibility==='hidden')""")
         # Actual loaded item icons must straddle the lower frame rule.
@@ -73,6 +88,7 @@ with sync_playwright() as p:
                 footer.closest('.proto-ability-frame') && getComputedStyle(b).backgroundColor!=='rgba(0, 0, 0, 0)';
         })""")
         page.evaluate("artSet(false)")
+        assert not page.locator('.proto-ability-cards > [data-fx="city-ability-scene"]').is_visible()
         assert pairs.evaluate_all("""buttons=>buttons.every(b=>b.querySelector('.proto-pair-name').getBoundingClientRect().width>0)""")
         page.evaluate("go('learn/fundamentals-5')")
         assert page.locator("[data-diagram='rotation'] .hb-portrait-fallback").first.is_visible()
