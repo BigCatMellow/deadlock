@@ -8,36 +8,50 @@ underneath. Nothing on the hero page changes.
 Status: **prototype for visual evaluation**. Warden, Mo & Krill and Haze only. Do not expand to
 the roster until the feel is approved.
 
-Artwork: the full / half-body cutouts found for PR #7 (Deadlock Graphical Library), **not** the
-roster card or profile art. Wraith has no cutout in that set, so Warden stands in as the
-conventional upright composition; Wraith (and every hero without a cutout) opens without an intro.
+Look: a splash title card built from the game's own layers, like the official hero
+release cards: the official **name logo** on the left, the hero's **background art** behind the
+character on the right, on a near-black ground. Each layer animates on its own.
+
+| Layer | Key | Source |
+|---|---|---|
+| Character cutout | `intro:<name>` | Deadlock Graphical Library cutouts (same files as PR #7) |
+| Background art | `intro-scene:<name>` | Game hero background (`heroes/backgrounds/<hero>_bg.png`, Deadlock asset API) |
+| Name logo | `intro-name:<name>` | Official hero `name_image` (SVG), transparent WebP |
+
+Background and logo files are copied byte-for-byte from `art/full-body-renders`
+(`hero-intros/` and `hero-wordmarks/`). The flat composed splash images there are not used:
+their cutouts come from the Deadlock Wiki's image server, which earlier project notes treat as
+reference-only. Roster and profile art are never used. Wraith has no Graphical Library cutout, so
+Warden stands in; any hero without a cutout opens without an intro.
 
 ## Files
 
 | Path | Role |
 |---|---|
 | `src/features/hero-intro.js` | Trigger, decision, artwork preload, animation, cleanup, setting |
-| `src/features/hero-intro.css` | Title-card composition, desktop and mobile, light and dark |
+| `src/features/hero-intro.css` | Splash composition, desktop and mobile |
 | `src/features/usability.js` | One hook line: adds the *Introduction animations* switch to Settings |
 | `src/index.html` | Include block only (stylesheet in head, script after feedback polish) |
 | `tests/build.py` | Inlines `features/*.css` as well as `fx/*.css` |
-| `tests/embed_game_art.py` | `pack_intro()`: embeds hash-verified `intro:` art from its own manifest |
-| `docs/wiki/art/hero-renders/` | The three cutouts (same bytes as PR #7) and `intro-manifest.json` |
+| `tests/embed_game_art.py` | `pack_intro()`: embeds the hash-verified `intro:`, `intro-scene:` and `intro-name:` layers |
+| `docs/wiki/art/hero-renders/` | The three cutouts (same bytes as PR #7) and `intro-manifest.json` (all 9 layers) |
+| `docs/wiki/art/hero-intros/<hero>/background.webp` | Game background art for the three heroes |
+| `docs/wiki/art/hero-wordmarks/<hero>/name.webp` | Official name logos for the three heroes |
 | `tests/offline_art_check.py` | Counts the 400 game images separately from `intro:` images |
 | `tests/hero-intro.test.js` | Timing, prototype roster, navigation parsing, decision matrix, source hygiene |
 | `tests/hero_intro_check.py` | Offline browser check of the standalone at 1440 px and 390 px, plus reduced motion |
-| `docs/hero-intro/` | Visual evidence: stage stills (current sequence); mobile and light stills of the settled card |
+| `docs/hero-intro/` | Visual evidence: stage stills and the settled card on mobile |
 
 ## Sequence
 
 | Stage | Time | What happens |
 |---|---|---|
-| A — Entrance | 0–550 ms | The character arrives **alone**, left to right, over the dimmed page |
-| B — Build | 450–1250 ms | The backdrop grows out from behind the figure (circle reveal from the arch centre), then the arch rises, the sunburst settles and the frame fades in |
-| B — Name | 950–1500 ms | Name wipes in, ornament rules draw, descriptor fades up |
-| B — Hold | to 2100 ms | Settled title card |
-| C — Exit | 2100–3350 ms | Reverse of the build: descriptor, rules and name wipe out, frame fades, sunburst and arch recede, the backdrop shrinks back into the figure. Then the character **bounces out**: a small wind-up to the left, then off to the right |
-| D — Completion | 3350 ms | Layer removed; a cap removes it 300 ms after the sequence should end (timed from the first animation frame), with an absolute backstop 1.5 s after that |
+| A — Entrance | 0–600 ms | The character arrives **alone**, sweeping left to right across the dimmed page to its place on the right |
+| B — Build | 450–1150 ms | The dark ground grows out from behind the character (circle reveal), then the game's background art slides and settles in behind them |
+| B — Name | 1000–1400 ms | The official name logo wipes in, left to right |
+| B — Hold | to 2100 ms | Settled splash card |
+| C — Exit | 2100–3310 ms | Reverse of the build: the logo wipes out, the background art recedes, the ground shrinks back into the character. Then the character **bounces out**: a small wind-up to the left, then off to the right |
+| D — Completion | 3310 ms | Layer removed; a cap removes it 300 ms after the sequence should end (timed from the first animation frame), with an absolute backstop 1.5 s after that |
 
 Stage B timings live in the `STEPS` table and stage C timings in the `EXIT` table in `hero-intro.js`, for tuning. The owner lifted the
 earlier 1.5 s limit; the hold gives the name time to read.
@@ -74,20 +88,15 @@ If the requested hash change does not arrive within 600 ms (navigation cancelled
   name>` through `artCandidates()` (the standalone embeds these as data URIs). When running from
   `src/`, the repository copy is read by relative path. Images are decoded with `Image.decode()` at
   idle time after load, so the intro never waits. No new hosts or network requests.
-- **Separate key, no fallback.** Only `intro:` art is used. Roster (`hero:`) and profile
-  (`profile:`) art are untouched and never shown in the intro; a hero without a cutout skips it.
-- **Artwork.** Full / half-body cutouts (transparent WebP, 810–1200 px) from the Deadlock
-  Graphical Library candidates already verified in PR #7; same files and SHA-256. Each figure
-  stands in front of an Art Deco arch, rises from the bottom edge, and keeps its proportions
-  (`object-fit: contain`, never stretched). Provenance: `docs/wiki/art/hero-renders/intro-manifest.json`
-  and `docs/art-resource-inventory.md`.
-- **Per-hero composition** in `HEROES` (`hero-intro.js`): anchor point, figure height and `tone`.
-  Mo & Krill (wide, airborne pose) is anchored higher and allowed past the arch on mobile; Haze
-  gets a stronger backlight so the dark figure reads.
-- **Typography** follows the dossier header: Georgia, uppercase, large. The descriptor is the
-  hero's existing role line, in the companion's condensed face. Long names are shrunk to fit,
-  never wrapped or clipped (checked at 390 px).
-- **Theme.** Dark and light use the existing palette (`--art-gold`, `--art-grade`, paper tones).
+- **Separate keys, no fallback.** Only `intro:` / `intro-scene:` / `intro-name:` layers are used.
+  The cutout is required; without it the hero skips the intro. A missing background leaves the
+  plain ground; a missing logo falls back to the hero name in type.
+- **Composition.** Desktop: logo left (34% width, vertically centred), background art full-bleed
+  anchored right, character on the right rising from the bottom edge. Mobile: background art and
+  character on top, logo below. Artwork keeps its proportions (`object-fit`, never stretched).
+- **Per-hero values** in `HEROES` (`hero-intro.js`): figure anchor (`x`, `y`), height `h` and box
+  width `w`. Mo & Krill uses a narrower box so the logo clears Mo's fist.
+- **Theme.** The card keeps the game's dark splash look in both app themes.
 - **Accessibility.** The layer is `aria-hidden` and not focusable; focus and the page's
   accessibility tree are unchanged. It is marked `data-fx` so the offline export strips it.
 
@@ -109,24 +118,22 @@ If the requested hash change does not arrive within 600 ms (navigation cancelled
 
 ## Remaining artwork dependencies
 
-1. **Cutouts for the rest of the roster.** The Graphical Library set has 23 of 44 heroes
-   (see PR #7 manifest). Missing include Wraith, Abrams, Baba, Bebop, Celeste, Deadman Danny,
-   Graves, Holliday, Infernus, Lady Geist, McGinnis, Nurse Harrow, Paige, Rat King, Shiv, Silver,
-   Solomon, Venator, Victor, Violet and Yamato.
-2. **Visual review** of the other 20 available cutouts (current appearance, pose, crop) before
-   they are registered as `intro:` keys.
-3. **Per-hero composition** values (anchor, height, tone) for each added hero.
-4. **Offline export copies.** The in-app *Save offline artwork copy* re-packs only the keys the
-   app lists (`allArtKeys()` in `index.html`, owned by duma), so `intro:` art is not carried into
-   copies made that way; those copies simply skip the intro. Adding `intro:` keys there is a
-   one-line change for duma if wanted. The built `dist/` standalone does include them.
+1. **Background art and name logos** exist for all 44 heroes on `art/full-body-renders`; each only
+   needs copying and a manifest entry.
+2. **Cutouts.** 23 of 44 heroes have a Graphical Library cutout. The other 21 (Abrams, Baba,
+   Bebop, Celeste, Deadman Danny, Graves, Holliday, Infernus, Lady Geist, McGinnis, Nurse Harrow,
+   Paige, Rat King, Shiv, Silver, Solomon, Venator, Victor, Violet, Wraith, Yamato) need a
+   permitted source. The art branch's composed splashes use Deadlock Wiki renders, which need an
+   owner decision first.
+3. **Visual review** of the remaining cutouts, logos and backgrounds before registering them.
+4. **Per-hero values** (anchor, height, width) for each added hero.
+5. **Offline export copies.** The in-app *Save offline artwork copy* re-packs only `allArtKeys()`
+   in `index.html` (duma), so copies made that way skip the intro. The built `dist/` includes it.
 
 ## Failures and limitations
 
 - The hero page renders in the same moment as the click, so while the figure enters alone the new
   page is visible, dimmed, behind it until the backdrop covers it. Holding the old page would mean
   touching routing, which this task forbids.
-- The cutouts are stylized game-render captures rather than painted illustrations; they were
-  chosen by the owner for this layer. Their colors are muted slightly with the app's existing
-  `--art-grade` filter so they sit in the palette.
-- The standalone grows by about 440 KB for the three embedded cutouts.
+- The standalone grows by about 2 MB for the nine embedded layers; the 4096 px background art is
+  the bulk. A smaller derivative would cut that if size matters.

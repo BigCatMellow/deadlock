@@ -1,80 +1,59 @@
-/* Hero introduction title card. Temporary layer only; nothing here touches the hero page.
-   Motion is driven by hero-intro.js (Web Animations, transforms and opacity only).
-   The static rules below describe the settled frame of Stage B. */
-.dc-intro{--intro-bg:#171614;--intro-bg2:#24211d;--intro-ink:#f2e8d5;--intro-muted:#b9b09f;--intro-gold:var(--art-gold,#c9a66c);--intro-line:rgba(201,166,108,.55);--intro-glow:rgba(201,166,108,.20);--intro-art-filter:var(--art-grade,saturate(.74) sepia(.1));
+/* Hero introduction: a splash title card assembled from the game's own layers.
+   Temporary layer only; nothing here touches the hero page. Motion is driven by
+   hero-intro.js (Web Animations: transforms, opacity and clip-path only).
+   The static rules below describe the settled card. The card keeps the game's dark
+   splash look in both the dark and light themes. */
+.dc-intro{--intro-base:#121211;--intro-ink:#f2ede2;
   position:fixed;inset:0;z-index:2147483000;overflow:hidden;cursor:pointer;contain:strict;
   -webkit-tap-highlight-color:transparent;user-select:none}
-body.light .dc-intro{--intro-bg:#e7e0cf;--intro-bg2:#f3ecdd;--intro-ink:#2d2a22;--intro-muted:#5e594c;--intro-gold:#8c6b37;--intro-line:rgba(140,107,55,.55);--intro-glow:rgba(140,107,55,.16)}
-.dc-intro[data-tone="dark"]{--intro-glow:rgba(214,186,132,.40);--intro-art-filter:var(--art-grade,saturate(.74) sepia(.1)) brightness(1.12) contrast(1.04)}
-body.light .dc-intro[data-tone="dark"]{--intro-glow:rgba(140,107,55,.12)}
 
-.dc-intro-scrim{position:absolute;inset:0;background:color-mix(in srgb,var(--intro-bg) 78%,transparent)}
-.dc-intro-panel{position:absolute;inset:0;will-change:transform;
-  display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);align-items:center;
-  padding:clamp(28px,6vh,72px) clamp(28px,6vw,96px);gap:clamp(20px,4vw,64px)}
-/* The backdrop is its own layer so it can build up behind the figure after it arrives. */
+.dc-intro-scrim{position:absolute;inset:0;background:rgba(10,10,9,.78)}
+.dc-intro-panel{position:absolute;inset:0}
+
+/* Base: the splash card's near-black ground with faint concentric rings. It grows out
+   from behind the character (clip-path set by the script). */
 .dc-intro-bg{position:absolute;inset:0;will-change:clip-path;
   background:
-    radial-gradient(ellipse 46% 70% at 26% 60%,var(--intro-bg2) 0%,transparent 70%),
-    radial-gradient(ellipse 120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.38) 100%),
-    var(--intro-bg)}
-body.light .dc-intro-bg{background:radial-gradient(ellipse 46% 70% at 26% 60%,var(--intro-bg2) 0%,transparent 70%),radial-gradient(ellipse 120% 90% at 50% 50%,transparent 60%,rgba(80,60,30,.14) 100%),var(--intro-bg)}
-/* Trailing gold edge: leads the card as it leaves to the right. */
-.dc-intro-bg::before{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--intro-gold);box-shadow:0 0 0 5px var(--intro-bg),0 0 0 6px var(--intro-line)}
+    repeating-radial-gradient(circle at 22% 52%,transparent 0 118px,rgba(255,255,255,.035) 119px 120px),
+    radial-gradient(ellipse 120% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.45) 100%),
+    var(--intro-base)}
 
-/* Restrained Art Deco ornament: a slow sunburst behind the figure and a double frame. */
-.dc-intro-burst{position:absolute;left:26.5vw;top:56%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;pointer-events:none;
-  background:repeating-conic-gradient(from 0deg,var(--intro-glow) 0deg 1.1deg,transparent 1.1deg 7.5deg);
-  -webkit-mask:radial-gradient(circle,#000 8%,transparent 46%);mask:radial-gradient(circle,#000 8%,transparent 46%);opacity:.42}
-.dc-intro-frame{position:absolute;inset:clamp(12px,2.2vmin,26px);will-change:opacity;border:1px solid var(--intro-line);pointer-events:none}
-.dc-intro-frame::after{content:"";position:absolute;inset:5px;border:1px solid var(--intro-line);opacity:.5}
-.dc-intro-frame i{position:absolute;width:14px;height:14px;border:1px solid var(--intro-gold);background:var(--intro-bg);transform:rotate(45deg)}
-.dc-intro-frame i:nth-child(1){left:-7px;top:-7px}.dc-intro-frame i:nth-child(2){right:-7px;top:-7px}
-.dc-intro-frame i:nth-child(3){left:-7px;bottom:-7px}.dc-intro-frame i:nth-child(4){right:-7px;bottom:-7px}
+/* The game's hero background art: a 16:9 frame whose artwork sits on the right. */
+.dc-intro-scene{position:absolute;inset:0;will-change:transform,opacity;pointer-events:none}
+.dc-intro-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
 
-/* The figure: a full / half-body cutout standing in front of an Art Deco arch.
-   It keeps its own proportions (object-fit: contain) and rises from the bottom edge. */
-.dc-intro-arch{position:absolute;left:11vw;bottom:0;width:31vw;height:min(82vh,780px);pointer-events:none;will-change:transform,opacity;
-  border-radius:50% 50% 0 0 / 28% 28% 0 0;
-  background:radial-gradient(ellipse 70% 55% at 50% 42%,var(--intro-glow),transparent 74%),linear-gradient(180deg,var(--intro-bg2),transparent 92%);
-  box-shadow:inset 0 0 0 1px var(--intro-gold),inset 0 0 0 9px var(--intro-bg),inset 0 0 0 10px var(--intro-line)}
-.dc-intro-art{position:absolute;left:0;bottom:0;margin:0;width:53vw;height:calc(var(--intro-h,.92) * 100vh);will-change:transform,opacity}
-.dc-intro-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:var(--intro-focus,50% 100%);filter:var(--intro-art-filter) drop-shadow(0 18px 36px rgba(0,0,0,.45));
-  -webkit-mask:linear-gradient(180deg,#000 86%,transparent 100%);mask:linear-gradient(180deg,#000 86%,transparent 100%)}
-body.light .dc-intro-art img{filter:var(--intro-art-filter) drop-shadow(0 16px 28px rgba(60,45,20,.28))}
+/* The character cutout: right side, rising from the bottom edge, original proportions. */
+.dc-intro-art{position:absolute;right:0;bottom:0;margin:0;width:calc(var(--intro-w,.62) * 100vw);height:calc(var(--intro-h,1) * 100vh);will-change:transform}
+.dc-intro-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:var(--intro-focus,60% 100%);
+  filter:drop-shadow(0 18px 40px rgba(0,0,0,.5));
+  -webkit-mask:linear-gradient(180deg,#000 90%,transparent 100%);mask:linear-gradient(180deg,#000 90%,transparent 100%)}
 
-/* The name: large, confident and readable; descriptor beneath. */
-.dc-intro-copy{position:relative;grid-column:2;min-width:0;width:100%;max-width:44rem;justify-self:start}
-.dc-intro-name{font-family:Georgia,'Times New Roman',serif;font-weight:700;text-transform:uppercase;letter-spacing:.035em;line-height:.92;
-  font-size:clamp(48px,7.4vw,124px);color:var(--intro-ink);white-space:nowrap;will-change:transform,clip-path;
-  text-shadow:0 2px 0 rgba(0,0,0,.22)}
-body.light .dc-intro-name{text-shadow:none}
-.dc-intro-rule{display:block;height:1px;width:min(100%,26rem);background:linear-gradient(90deg,var(--intro-gold),var(--intro-line) 70%,transparent);transform-origin:left center;margin:0 0 clamp(14px,2.4vh,24px)}
-.dc-intro-rule-2{position:relative;margin:clamp(16px,2.6vh,26px) 0 clamp(12px,2vh,18px);width:min(100%,18rem)}
-.dc-intro-rule-2 b{position:absolute;left:0;top:50%;transform:translate(-2px,-52%);font-size:11px;line-height:1;color:var(--intro-gold);font-weight:400}
-.dc-intro-sub{font-family:var(--game-head,system-ui,sans-serif);text-transform:uppercase;letter-spacing:.16em;font-size:clamp(13px,1.15vw,17px);color:var(--intro-muted);will-change:transform,opacity}
+/* The official name logo, left side, vertically centred. Text name only if the logo is missing. */
+.dc-intro-copy{position:absolute;left:6vw;top:50%;width:34vw;transform:translateY(-50%)}
+.dc-intro-mark{display:block;width:100%;height:auto;max-height:28vh;object-fit:contain;object-position:0 50%;will-change:transform,clip-path;
+  filter:drop-shadow(0 4px 18px rgba(0,0,0,.55))}
+.dc-intro-name{font-family:Georgia,'Times New Roman',serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;line-height:.92;
+  font-size:clamp(44px,6.6vw,120px);color:var(--intro-ink);white-space:nowrap;will-change:transform,clip-path}
 
 /* Subtle film grain: a static SVG noise tile, no animation loop. */
-.dc-intro-grain{position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+.dc-intro-grain{position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.2 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-body.light .dc-intro-grain{opacity:.22;mix-blend-mode:multiply}
 
-/* Mobile: illustration above, name below; nothing clipped and no horizontal scroll. */
+/* Mobile: background art and character on top, logo below; nothing clipped, no scroll. */
 @media (max-width:760px){
-  .dc-intro-panel{grid-template-columns:minmax(0,1fr);align-content:end;justify-items:center;padding:24px 22px calc(9vh + 12px);text-align:center}
-  .dc-intro-burst{left:50%;top:34%}
-  .dc-intro-arch{left:50%;margin-left:-35vw;width:70vw;top:9vh;bottom:auto;height:52vh;border-radius:50% 50% 0 0 / 30% 30% 0 0;
-    -webkit-mask:linear-gradient(180deg,#000 80%,transparent);mask:linear-gradient(180deg,#000 80%,transparent)}
-  .dc-intro-art{left:0;right:0;width:100%;top:5vh;bottom:auto;height:calc(var(--intro-h,.92) * 60vh)}
-  .dc-intro[data-wide] .dc-intro-art{left:-6vw;width:112vw;top:12vh}
-  .dc-intro-copy{grid-column:1;justify-self:center;max-width:100%;width:100%}
-  .dc-intro-name{font-size:clamp(34px,12.5vw,64px)}
-  .dc-intro-rule{margin-left:auto;margin-right:auto;transform-origin:center;width:min(70%,16rem);background:linear-gradient(90deg,transparent,var(--intro-gold),transparent)}
-  .dc-intro-rule-2{width:min(56%,12rem)}
-  .dc-intro-rule-2 b{left:50%;transform:translate(-50%,-52%)}
-  .dc-intro-sub{font-size:12px;letter-spacing:.14em}
+  .dc-intro-bg{background:
+    repeating-radial-gradient(circle at 50% 80%,transparent 0 86px,rgba(255,255,255,.035) 87px 88px),
+    radial-gradient(ellipse 120% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.45) 100%),
+    var(--intro-base)}
+  .dc-intro-scene{bottom:auto;height:72vh;
+    -webkit-mask:linear-gradient(180deg,#000 72%,transparent 100%);mask:linear-gradient(180deg,#000 72%,transparent 100%)}
+  .dc-intro-scene img{object-position:72% 50%}
+  .dc-intro-art{left:0;right:0;top:3vh;bottom:auto;width:100%;height:calc(var(--intro-h,1) * 64vh)}
+  .dc-intro-art img{object-position:50% 100%}
+  .dc-intro-copy{left:8vw;right:8vw;width:auto;top:auto;bottom:10vh;transform:none}
+  .dc-intro-mark{max-height:16vh;margin:0 auto;object-position:50% 50%}
+  .dc-intro-name{text-align:center;font-size:clamp(34px,12.5vw,64px)}
 }
-@media (max-height:520px) and (min-width:761px){.dc-intro-arch{height:86vh}}
 
 /* The script already skips the introduction under reduced motion; this is a safety net. */
 @media (prefers-reduced-motion: reduce){.dc-intro{display:none!important}}

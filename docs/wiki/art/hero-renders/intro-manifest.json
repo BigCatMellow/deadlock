@@ -1,10 +1,10 @@
 {
- "purpose": "Hero introduction artwork (intro:<normalized name>), separate from roster and profile art.",
- "credit": "Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library",
+ "purpose": "Hero introduction layers: intro:<name> character cutout, intro-scene:<name> game background art, intro-name:<name> official name logo. Separate from roster and profile art.",
+ "credit": "Valve Corporation; cutouts captured and masked by Lovely, Deadlock Graphical Library",
  "source_page": "https://forums.playdeadlock.com/resources/deadlock-graphical-library.30/",
  "source_readme": "https://docs.google.com/document/d/1GlJF35nvhPRPUsr6J27vsJfyJo1glhJQwnBkadd0-NM/edit",
  "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
- "scope": "Three-hero prototype. Same files and hashes as the candidates recorded in PR #7 (art/full-body-renders). The creator provides the assets for public community use and asks for credit or a link.",
+ "scope": "Three-hero prototype. Cutouts: Deadlock Graphical Library (same files and hashes as PR #7). Background art and name logos: the game's own hero assets via the Deadlock asset API, copied byte-for-byte from art/full-body-renders. Credit for the cutouts: Valve Corporation; game render capture and masking by Lovely, Deadlock Graphical Library.",
  "assets": [
   {
    "key": "intro:haze",
@@ -23,7 +23,8 @@
    "bytes": 86208,
    "sha256": "ca9e3f1dcc908b601d2609ad9e682e43efa56304d13e4c50ef0bd17744791a75",
    "source_sha256": "742fb593f4a7faa075bafad5f6f4ae654f5eec621012c289ebdabd09bf660d2d",
-   "visual_review": "prototype: owner-selected for the hero introduction, 2026-12-09"
+   "visual_review": "prototype: owner-selected for the hero introduction, 2026-12-09",
+   "layer": "character cutout"
   },
   {
    "key": "intro:mokrill",
@@ -42,7 +43,8 @@
    "bytes": 125900,
    "sha256": "c26d11824e8d063918edf747ec9d9b4c367bf5d3af46d683ddc4a58b344578d8",
    "source_sha256": "f619d1655d40559316c853b50c09f1943d7508eef00cf2a297101e074f2c807d",
-   "visual_review": "prototype: owner-selected for the hero introduction, 2026-12-09"
+   "visual_review": "prototype: owner-selected for the hero introduction, 2026-12-09",
+   "layer": "character cutout"
   },
   {
    "key": "intro:warden",
@@ -61,7 +63,107 @@
    "bytes": 115476,
    "sha256": "ed71b3f83b2f188cd1dda80c2e6e3c3aab40987e2484c50a70a503ecbe3a9e8d",
    "source_sha256": "15051e11f231c4445498b33193a5fef80ff5b5f101927c32854500e00e524d49",
-   "visual_review": "prototype: owner-selected for the hero introduction, 2026-12-09"
+   "visual_review": "prototype: owner-selected for the hero introduction, 2026-12-09",
+   "layer": "character cutout"
+  },
+  {
+   "key": "intro-scene:warden",
+   "hero": "Warden",
+   "layer": "background",
+   "path": "docs/wiki/art/hero-intros/warden/background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/warden_bg.png",
+   "dimensions": [
+    4096,
+    2312
+   ],
+   "bytes": 477928,
+   "sha256": "b0bd5b0a26d742525cf6a535e1dab219d028f5d46529fb7472a8cb52afee6115",
+   "credit": "Valve Corporation",
+   "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+   "note": "Game hero background art via the Deadlock asset API; copied byte-for-byte from art/full-body-renders."
+  },
+  {
+   "key": "intro-name:warden",
+   "hero": "Warden",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/warden/name.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/warden.svg",
+   "source_field": "name_image",
+   "dimensions": [
+    2400,
+    494
+   ],
+   "bytes": 30726,
+   "sha256": "9d1613431fbefafc1a7c4541ec06e5c9d6b5406fb0d3f4968fd12e3a537e53d1",
+   "credit": "Valve Corporation",
+   "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+   "note": "Official hero name_image (SVG) rasterised to transparent WebP on art/full-body-renders; copied byte-for-byte."
+  },
+  {
+   "key": "intro-scene:mokrill",
+   "hero": "Mo & Krill",
+   "layer": "background",
+   "path": "docs/wiki/art/hero-intros/mo-krill/background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/krill_bg.png",
+   "dimensions": [
+    4096,
+    2312
+   ],
+   "bytes": 305728,
+   "sha256": "c3f0292317c21d001f0768b1f92b043d8334e69c7591a48413e39b9af552bcf1",
+   "credit": "Valve Corporation",
+   "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+   "note": "Game hero background art via the Deadlock asset API; copied byte-for-byte from art/full-body-renders."
+  },
+  {
+   "key": "intro-name:mokrill",
+   "hero": "Mo & Krill",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/mo-krill/name.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/mo_krill.svg",
+   "source_field": "name_image",
+   "dimensions": [
+    2400,
+    845
+   ],
+   "bytes": 18134,
+   "sha256": "4d9e58ae27337652485c50432559abf1987f4297b182beffaf85b8d4a32428b6",
+   "credit": "Valve Corporation",
+   "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+   "note": "Official hero name_image (SVG) rasterised to transparent WebP on art/full-body-renders; copied byte-for-byte."
+  },
+  {
+   "key": "intro-scene:haze",
+   "hero": "Haze",
+   "layer": "background",
+   "path": "docs/wiki/art/hero-intros/haze/background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/haze_bg.png",
+   "dimensions": [
+    4096,
+    2312
+   ],
+   "bytes": 270082,
+   "sha256": "a0176412fd77e42cf0663aeeb3145247fb8682cac7348fc2452a19b564e7644c",
+   "credit": "Valve Corporation",
+   "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+   "note": "Game hero background art via the Deadlock asset API; copied byte-for-byte from art/full-body-renders."
+  },
+  {
+   "key": "intro-name:haze",
+   "hero": "Haze",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/haze/name.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/haze.svg",
+   "source_field": "name_image",
+   "dimensions": [
+    2399,
+    403
+   ],
+   "bytes": 39300,
+   "sha256": "51c62f8f317263385262d53e61fbb770ebadcd8206863ea3f63859c3b7ae4331",
+   "credit": "Valve Corporation",
+   "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+   "note": "Official hero name_image (SVG) rasterised to transparent WebP on art/full-body-renders; copied byte-for-byte."
   }
  ]
 }
