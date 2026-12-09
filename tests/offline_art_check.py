@@ -1,6 +1,7 @@
 """Exercise the built offline image registry with all HTTP requests blocked."""
 from pathlib import Path
 import os
+import json
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +18,7 @@ with sync_playwright() as p:
         page.goto(HTML + "#home")
         page.wait_for_function("Boolean(window.CompanionUX)")
         page.evaluate("artSet(true)")
-        assert page.evaluate("Object.keys(artEmbedded).filter(k=>!k.startsWith('intro')).length") == 400
+        assert page.evaluate("Object.keys(artEmbedded).filter(k=>!k.startsWith('intro')&&!k.startsWith('weapon:')).length") == 400
         if width>760:
             logo=page.locator("#nav .ux-sidebar-brand img[data-art='logo']")
             page.wait_for_function("""() => {
@@ -42,6 +43,12 @@ with sync_playwright() as p:
                 img.src.startsWith('data:image/') && img.classList.contains('ready') &&
                 !img.closest('[hidden]'))""", arg=key, timeout=15000)
             assert page.evaluate("document.documentElement.scrollWidth-innerWidth") <= 2, (width, route)
+        weapons = json.loads((ROOT / 'docs/wiki/art/weapons/manifest.json').read_text())['assets']
+        assert page.evaluate("Object.keys(artEmbedded).filter(k=>k.startsWith('weapon:')).length") == len(weapons)
+        for weapon in weapons:
+            page.evaluate("id => go('hero/'+id)", weapon['id'])
+            page.wait_for_function("key => {const img=document.querySelector('.zip-weapon-render');return img?.dataset.art===key && img.complete && img.naturalWidth>0 && img.classList.contains('ready') && img.src.startsWith('data:image/');}", arg=weapon['key'])
+        assert page.evaluate("allArtKeys().filter(k=>k.startsWith('weapon:')).every(k=>safeData(artEmbedded[k]))")
         # Tactical examples use the same embedded, provenance-checked game artwork.
         page.evaluate("go('learn/advanced-7')")
         page.locator("[data-diagram='peel']").wait_for(state="visible")

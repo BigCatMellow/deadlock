@@ -81,13 +81,31 @@ def pack_intro(root, html):
         packed[key] = "data:image/" + mime + ";base64," + base64.b64encode(raw).decode("ascii")
     return packed
 
+def pack_weapons(root):
+    directory = root / "docs/wiki/art/weapons"
+    manifest = json.loads((directory / "manifest.json").read_text())
+    packed = {}
+    for asset in manifest["assets"]:
+        path = (root / asset["path"]).resolve()
+        assert path.is_relative_to(directory.resolve()) and path.suffix == ".webp"
+        raw = path.read_bytes()
+        assert len(raw) == asset["bytes"] and hashlib.sha256(raw).hexdigest() == asset["sha256"]
+        assert asset["key"] == "weapon:" + norm(asset["hero"])
+        assert asset["key"] not in packed
+        packed[asset["key"]] = "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
+    return packed
+
 def embed(root, html):
     packed = pack(root, html)
     intro = pack_intro(root, html)
     assert not intro.keys() & packed.keys()
     packed.update(intro)
+    weapons = pack_weapons(root)
+    assert not weapons.keys() & packed.keys()
+    packed.update(weapons)
     pattern = r'(<script id="art-embedded" type="application/json">).*?(</script>)'
     result, n = re.subn(pattern, lambda m: m[1] + json.dumps(packed, sort_keys=True, separators=(",", ":")) + m[2], html, flags=re.S)
     assert n == 1
-    print(f"Embedded {len(packed) - len(intro)} verified game images and {len(intro)} introduction layers; three item icons retain existing fallbacks.")
+    print(f"Embedded {len(packed) - len(intro) - len(weapons)} verified game images and {len(intro)} introduction layers; three item icons retain existing fallbacks.")
+    print(f"Embedded {len(weapons)} verified weapon illustrations.")
     return result
