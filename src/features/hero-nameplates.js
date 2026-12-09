@@ -23,6 +23,16 @@
     image.dataset.art = artKey('nameplate', hero.name);
     image.dataset.fx = 'hero-nameplates';
     image.decoding = 'sync';
+    // Keep the text fallback until the actual bitmap is decoded.
+    image.addEventListener('load', async () => {
+      image.classList.remove('dc-name-decoded');
+      const source = image.currentSrc;
+      try {
+        await image.decode();
+        if (image.currentSrc === source && image.complete && image.naturalWidth > 0) image.classList.add('dc-name-decoded');
+      } catch { /* Existing loader or text fallback handles unavailable images. */ }
+    });
+    image.addEventListener('error', () => image.classList.remove('dc-name-decoded'));
     // Load these small labels eagerly; hidden routes are deferred by artRefresh.
     node.append(image);
   }

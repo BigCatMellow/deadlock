@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BUILT = ROOT / "dist/Deadlock_Companion.html"
 CAPTURE = os.environ.get("DEADLOCK_CAPTURE_NAMEPLATES") == "1"
 READY = """selector => [...document.querySelectorAll(selector)].length > 0 &&
-  [...document.querySelectorAll(selector)].every(i => i.complete && i.naturalWidth > 0 && i.classList.contains('ready'))"""
+  [...document.querySelectorAll(selector)].every(i => i.complete && i.naturalWidth > 0 && i.classList.contains('ready') && (!i.classList.contains('dc-name-image') || i.classList.contains('dc-name-decoded')))"""
 
 
 def run(browser, width, height):
@@ -122,7 +122,7 @@ def run(browser, width, height):
 
     # Repository source also works without a metadata service or built registry.
     page.goto((ROOT / "src/index.html").as_uri() + "#heroes")
-    page.wait_for_function("document.querySelectorAll('#heroGrid .dc-name-image.ready').length===44")
+    page.wait_for_function("document.querySelectorAll('#heroGrid .dc-name-image.ready.dc-name-decoded').length===44")
     fits("#heroGrid .dc-name-image")
     page.evaluate("go('hero/the-doorman')")
     page.wait_for_function(READY, arg="#profile h1 .dc-name-image")
