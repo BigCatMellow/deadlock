@@ -1,0 +1,37 @@
+name: Stage official game-art introduction assets
+on:
+  push:
+    branches: [art/full-body-renders]
+    paths: ["docs/collect-hero-intros.py", ".github/workflows/collect-hero-intros.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: deadlock-hero-intro-assets
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.repository == 'BigCatMellow/deadlock' && github.ref == 'refs/heads/art/full-body-renders'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: python docs/collect-hero-intros.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero-intro-review
+          path: docs/wiki/art/hero-intros/
+      - name: Preserve candidate artwork and manifest on PR branch only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- docs/wiki/art/hero-intros/
+          git diff --cached --quiet && exit 0
+          git commit -m "Stage official hero introduction art components and review evidence"
+          git push origin HEAD:refs/heads/art/full-body-renders
