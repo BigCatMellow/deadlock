@@ -51,7 +51,15 @@ with sync_playwright() as p:
             bar = page.locator(selector)
             bar.wait_for(state="visible")
             assert page.locator("header.top").count() == 0
-            assert page.locator("#nav .ux-sidebar-brand").count() == 1
+            brand=page.locator("#nav .ux-sidebar-brand")
+            assert brand.count() == 1
+            assert brand.evaluate("e=>e.tagName==='DIV' && !e.closest('a,button') && !e.hasAttribute('tabindex') && e.parentElement.firstElementChild===e")
+            assert brand.get_attribute("aria-label") == "Deadlock Companion"
+            assert page.locator("#nav a[data-nav='home']").count() == 1
+            if screen_width>760:
+                route_before=page.evaluate("location.hash")
+                brand.click()
+                assert page.evaluate("location.hash")==route_before
             assert page.locator("#nav .ux-sidebar-tools").count() == 1
             assert page.locator("#nav .ux-sidebar-tools button:visible").count() == (3 if screen_width>760 else 0)
             assert page.locator(".ux-mobile-nav").is_visible() == (screen_width<=760)

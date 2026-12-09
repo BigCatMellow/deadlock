@@ -406,8 +406,13 @@
   const glossaryButton=top.querySelector('.dl-glossary-open');if(glossaryButton){glossaryButton.textContent='?';glossaryButton.setAttribute('aria-label','Glossary');glossaryButton.title='Glossary'}
   // Rehome the original live controls, preserving listeners and keyboard shortcuts.
   const oldHeader=document.querySelector('header.top'),sidebar=byId('nav');
-  const brand=oldHeader.querySelector('.wordmark');
-  brand.classList.add('ux-sidebar-brand');sidebar.prepend(brand);
+  const originalBrand=oldHeader.querySelector('.wordmark');
+  // Keep the existing offline-capable logo and fallback, but make it branding, not a second Home link.
+  const brand=el('div','wordmark ux-sidebar-brand');
+  brand.setAttribute('role','img');brand.setAttribute('aria-label','Deadlock Companion');
+  brand.append(...originalBrand.childNodes);sidebar.prepend(brand);
+  // The logo starts display:none until loaded; lazy loading would never make it ready.
+  brand.querySelector('img[data-art="logo"]').loading='eager';
   top.classList.add('ux-sidebar-tools');top.setAttribute('role','group');top.setAttribute('aria-label','Companion utilities');sidebar.append(top);
   oldHeader.remove();
   document.documentElement.classList.add('ux-sidebar-layout');

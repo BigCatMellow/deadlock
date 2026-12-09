@@ -210,9 +210,11 @@ html.light #heroGrid .ux-stamp{--ink:#67502c}html.light #heroGrid .ux-stamp.sing
 html.ux-sidebar-layout{--top:0px;scroll-padding-top:64px}
 .ux-sidebar-layout #nav{top:0;height:100dvh;align-self:start}
 .ux-sidebar-layout #heroes #heroFilters,.ux-sidebar-layout #items .stickyfilters{position:sticky;top:0;z-index:10}
-.ux-sidebar-layout #nav .ux-sidebar-brand{display:flex;align-items:center;flex-wrap:wrap;min-height:44px;margin:0 0 10px;padding:10px 4px 14px;border-radius:0;border-bottom:1px solid var(--line);font-family:var(--game-head);color:var(--fg);gap:5px 8px;line-height:1.2}
+.ux-sidebar-layout #nav .ux-sidebar-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;flex-wrap:nowrap;flex-shrink:0;min-height:58px;margin:0 0 10px;padding:12px 6px 16px;border-bottom:1px solid var(--line);font-family:var(--game-head);color:var(--fg);gap:5px;line-height:1.2;text-align:center;cursor:default}
+.ux-sidebar-layout #nav .ux-sidebar-brand .brand-art{width:100%;max-width:164px;height:auto;object-fit:contain}
+.ux-sidebar-layout #nav .ux-sidebar-brand:has(.brand-art.ready){font-size:0}
 .ux-sidebar-layout #nav .ux-sidebar-brand:has(>[data-fx="scene-brand"]):not(:has(.brand-art.ready)){padding-inline-start:36px}
-.ux-sidebar-layout #nav .ux-sidebar-brand span{display:block;font-size:.65rem}
+.ux-sidebar-layout #nav .ux-sidebar-brand span{display:block;font-size:.65rem;letter-spacing:.16em;color:var(--muted)}
 .ux-sidebar-layout #nav .ux-sidebar-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);flex-shrink:0}
 .ux-sidebar-layout #nav .ux-sidebar-tools button{width:100%;min-width:44px;min-height:44px;padding:5px}
 .ux-sidebar-layout #nav .ux-sidebar-tools button#theme{display:none!important}
