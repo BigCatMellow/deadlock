@@ -24,8 +24,7 @@
     return 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1422450/'+h+'/ss_'+h+'.1920x1080.jpg';
   };
   const pick=(page,hero)=>page==='profile'?(heroScenes[hero]||'street'):(routes[page]||'street');
-  // Wallpaper and feature art use distinct scenes. The abilities may continue the
-  // dossier's feature scene as one shared, subdued backdrop, never one image per card.
+  // Wallpaper and feature art play different roles. Never repeat a scene on a route.
   const backdrops={home:'hideout',heroes:'blue',items:'street',draft:'hideout',compare:'street',tracker:'blue',weapons:'amber',learn:'hideout'};
   const profileBackdrop={street:'hideout',hideout:'street',amber:'street',blue:'street'};
   const identities={
@@ -93,14 +92,6 @@
       if(caption&&caption.textContent!==spec.label)caption.textContent=spec.label;
     }
     if(id==='profile'&&host){
-      const cards=tab==='abilities'?page.querySelector('.proto-ability-cards'):null;
-      if(cards){
-        const old=cards.querySelector(':scope > [data-fx="city-ability-scene"]');
-        if(old?.dataset.art!=='city:'+key){
-          const scene=image('ability-scene',key);
-          if(old)old.replaceWith(scene);else cards.prepend(scene);
-        }
-      }
       const heading=host.querySelector('h1'),info=heading?.parentElement;
       if(info){
         let label=info.querySelector('[data-fx="city-dossier-label"]');

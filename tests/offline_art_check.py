@@ -64,31 +64,25 @@ with sync_playwright() as p:
         assert pairs.count()==8
         page.wait_for_function("""()=>[...document.querySelectorAll('.proto-synergy-item img')].every(img=>img.classList.contains('ready')&&img.naturalWidth>0&&img.src.startsWith('data:image/'))""")
         assert pairs.evaluate_all("""buttons=>buttons.every(b=>b.querySelector('.item-art').getBoundingClientRect().width>=36&&getComputedStyle(b.querySelector('.proto-pair-name')).display==='none')""")
-        # One shared feature backdrop, using the same embedded image key as the dossier.
-        page.wait_for_function("""()=> {
-            const scene=document.querySelector('.proto-ability-cards > [data-fx="city-ability-scene"]');
-            const dossier=document.querySelector('#profile .profile-head > [data-fx="city-scene"]');
-            return scene && dossier && scene.dataset.art===dossier.dataset.art &&
-                scene.classList.contains('ready') && scene.naturalWidth>0 && scene.src.startsWith('data:image/');
-        }""")
-        assert page.locator('.proto-ability-cards > [data-fx="city-ability-scene"]').count()==1
-        # Save actual output for visual acceptance, not a generated mockup.
+        # Capture real rendered reference cards, including one reversed card.
         if os.environ.get("DEADLOCK_CAPTURE_ABILITY_STYLE")=="1":
             capture=ROOT / "test-artifacts" / "ability-dossier"
             capture.mkdir(parents=True, exist_ok=True)
             page.locator("#profile .profile-head").screenshot(path=str(capture / f"dossier-{width}.png"), animations="disabled")
             page.locator(".proto-ability-cards").screenshot(path=str(capture / f"abilities-{width}.png"), animations="disabled")
+            card=page.locator(".proto-ability-cards .ability").first
+            card.locator(".ab-toggle").click()
+            card.locator(".ab-back-btn").wait_for(state="visible")
+            page.locator(".proto-ability-cards").screenshot(path=str(capture / f"abilities-reverse-{width}.png"), animations="disabled")
+            card.locator(".ab-back-btn").click()
         # Preserve the authentic icon silhouette against the new shared card background.
         assert page.locator(".proto-ability-detail img").evaluate_all("""images=>images.every(img=>getComputedStyle(img).backgroundColor==='rgba(0, 0, 0, 0)'&&getComputedStyle(img.parentElement.querySelector('span')).visibility==='hidden')""")
-        # Actual loaded item icons must straddle the lower frame rule.
+        # The actual item art remains visible on the front, beneath the effect banner.
         assert pairs.evaluate_all("""buttons=>buttons.every(b=>{
-            const footer=b.closest('.proto-synergy'),f=footer.getBoundingClientRect(),r=b.getBoundingClientRect(),rule=getComputedStyle(footer,'::before');
-            const line=f.top+parseFloat(rule.height)-parseFloat(rule.borderBottomWidth)/2;
-            return Math.abs(line-(r.top+r.height/2))<=2 && rule.borderBottomWidth==='2px' &&
-                footer.closest('.proto-ability-frame') && getComputedStyle(b).backgroundColor!=='rgba(0, 0, 0, 0)';
+            const r=b.getBoundingClientRect(),band=b.closest('.ab-front').querySelector('.proto-ability-copy').getBoundingClientRect();
+            return r.top>=band.bottom-1&&r.width>=44&&r.height>=44;
         })""")
         page.evaluate("artSet(false)")
-        assert not page.locator('.proto-ability-cards > [data-fx="city-ability-scene"]').is_visible()
         assert pairs.evaluate_all("""buttons=>buttons.every(b=>b.querySelector('.proto-pair-name').getBoundingClientRect().width>0)""")
         page.evaluate("go('learn/fundamentals-5')")
         assert page.locator("[data-diagram='rotation'] .hb-portrait-fallback").first.is_visible()
