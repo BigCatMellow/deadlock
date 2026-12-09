@@ -1243,6 +1243,77 @@ html.art-disabled .ux-dialog-body::before{display:none}
 #learn .hb-answer[hidden]{display:none!important}
 @media(max-width:760px){#learn .hb-body{font-size:.92rem}#learn .hb-table-wrap table{font-size:.8rem}#learn .hb-table-wrap :is(th,td){padding:6px}#learn .hb-groups{gap:4px}#learn .hb-group{font-size:.76rem;flex-basis:0;min-width:0;padding:7px 3px}#learn .hb-toc{max-height:185px}}
 
+/* Handbook tactical diagrams: paper, brass, ink; shape as well as color identifies sides. */
+#learn .hb-visual{--hb-ally:#8cb9c3;--hb-enemy:#d29783;--hb-ink:var(--fg);--hb-road:var(--surface);--hb-rule:var(--line);padding:clamp(8px,2vw,16px);min-width:0}
+body.light #learn .hb-visual,html.light #learn .hb-visual{--hb-ally:#336a79;--hb-enemy:#9d4c38}
+#learn .hb-map{display:block;width:100%;height:auto;max-width:480px;margin-inline:auto;overflow:visible}
+#learn .hb-map text{font:700 11px/1 var(--game-head);fill:var(--hb-ink);letter-spacing:.015em}
+#learn .hb-map .hb-map-small{font-size:9px;font-weight:500}
+#learn .hb-ally{color:var(--hb-ally)}
+#learn .hb-enemy{color:var(--hb-enemy)}
+#learn .hb-symbol{fill:currentColor;stroke:var(--surface);stroke-width:1}
+#learn .hb-symbol-line{fill:none;stroke:var(--surface);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+#learn .hb-route{fill:none;stroke:var(--game-frame);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+#learn .hb-motion{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#learn .hb-lane-road{fill:var(--hb-road);stroke:var(--hb-rule);stroke-width:1}
+#learn .hb-lane-center{fill:none;stroke:var(--game-frame);stroke-width:1;stroke-dasharray:4 4}
+#learn .hb-ally-zone{fill:color-mix(in srgb,var(--hb-ally) 12%,var(--surface));stroke:var(--hb-ally);stroke-width:1}
+#learn .hb-enemy-zone{fill:color-mix(in srgb,var(--hb-enemy) 12%,var(--surface));stroke:var(--hb-enemy);stroke-width:1}
+#learn .hb-shield{fill:none;stroke:var(--hb-ally);stroke-width:2}
+#learn .hb-lane-ends{display:flex;justify-content:space-between;gap:8px;font:700 .72rem/1.4 var(--game-head);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+#learn .hb-lane-ends span:first-child{color:var(--hb-ally)}
+#learn .hb-lane-ends span:last-child{color:var(--hb-enemy)}
+#learn .hb-wave-rows{display:grid;gap:8px}
+#learn .hb-wave-row,#learn .hb-objective-row{padding:8px 6px;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+#learn .hb-wave-row strong,#learn .hb-objective-row strong,#learn .hb-rotation-stage>strong{display:block;font-family:var(--game-head);font-size:.82rem;letter-spacing:.05em;text-transform:uppercase;color:var(--fg)}
+#learn .hb-wave-row .hb-map{max-width:none}
+#learn .hb-diagram-note{display:block;font-size:.77rem;line-height:1.45;color:var(--muted);margin:3px 0 0}
+#learn .hb-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:.77rem;color:var(--fg)}
+#learn .hb-legend span{display:inline-flex;align-items:center;gap:6px}
+#learn .hb-key{display:inline-block;width:10px;height:10px;background:var(--hb-ally);clip-path:polygon(0 0,100% 50%,0 100%)}
+#learn .hb-key-enemy{background:var(--hb-enemy);transform:rotate(180deg)}
+#learn .hb-rotation-lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:center}
+#learn .hb-rotation-lanes>div{padding:5px 3px;border:1px solid var(--line);background:var(--surface);border-radius:3px;min-width:0}
+#learn .hb-rotation-lanes b,#learn .hb-rotation-lanes span{display:block;font-size:.8rem}
+#learn .hb-between{text-align:center;color:var(--game-title);font-size:.8rem;margin:10px 0}
+#learn .hb-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#learn .hb-two>div{border:1px solid var(--line);border-radius:3px;background:var(--surface);padding:8px;min-width:0}
+#learn .hb-two p,#learn .hb-objective-row p{font-size:.8rem;line-height:1.4;margin:6px 0 0}
+#learn .hb-swing{margin-top:20px}
+#learn .hb-swing>div{font-size:.8rem;text-align:center;font-weight:700}
+#learn .hb-swing>.hb-ally-zone{border-color:var(--hb-ally)}
+#learn .hb-swing>.hb-enemy-zone{border-color:var(--hb-enemy)}
+#learn .hb-objective-row+.hb-objective-row{margin-top:8px}
+#learn .hb-timing>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:.8rem}
+#learn .hb-timing-track{height:15px;border:1px solid var(--game-frame);border-radius:3px;background:var(--surface);margin:8px 0}
+#learn .hb-timing-track span{display:block;margin:3px;height:7px;background:var(--zip-brass)}
+#learn .hb-timing p{font-size:.8rem;text-align:center;color:var(--muted);margin:6px 0 0}
+
+/* Tactical handbook: use authentic game portraits, not generated illustrations. */
+#learn .hb-example{font-size:.85rem;color:var(--muted);margin:0 0 10px}
+#learn .hb-scene{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+#learn .hb-scene-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;pointer-events:none;z-index:-1}
+#learn .hb-scene-art.ready{opacity:.14}
+#learn .hb-scene-content{position:relative;padding:5px}
+#learn .hb-scene .hb-lane-road{fill:color-mix(in srgb,var(--surface) 66%,transparent)}
+#learn .hb-scene .hb-rotation-lanes>div{background:color-mix(in srgb,var(--surface) 82%,transparent)}
+#learn .hb-portrait{box-sizing:border-box;position:relative;display:inline-grid;place-items:center;width:52px;height:52px;overflow:hidden;border-radius:50%;border:2px solid currentColor;background:var(--surface);flex-shrink:0}
+#learn .hb-portrait-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;opacity:0}
+#learn .hb-portrait-art.ready{opacity:1}
+#learn .hb-portrait-fallback{font:700 1rem/1 var(--game-head);color:currentColor}
+#learn .hb-portrait:has(.hb-portrait-art.ready) .hb-portrait-fallback{visibility:hidden}
+#learn .hb-map-portrait{width:100%;height:100%;display:grid;place-items:center}
+#learn .hb-map-portrait .hb-portrait{width:100%;height:100%;border-width:1.5px}
+#learn .hb-map-portrait .hb-portrait-fallback{font-size:10px}
+#learn .hb-hero-line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:center}
+#learn .hb-hero-chip{min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px}
+#learn .hb-hero-chip strong{font:700 .85rem/1.3 var(--game-head);color:var(--fg);overflow-wrap:anywhere}
+#learn .hb-hero-chip>span:last-child{font-size:.72rem;line-height:1.3;color:var(--muted);overflow-wrap:anywhere}
+#learn .hb-hero-line .hb-portrait{width:clamp(38px,8vw,64px);height:clamp(38px,8vw,64px)}
+html.art-disabled #learn .hb-scene-art,html.art-disabled #learn .hb-portrait-art{display:none!important}
+html.art-disabled #learn .hb-portrait-fallback{visibility:visible}
+@media(max-width:480px){#learn .hb-scene-content{padding:2px}#learn .hb-hero-chip strong{font-size:.78rem}#learn .hb-hero-chip>span:last-child{font-size:.65rem}#learn .hb-rotation-lanes{gap:3px}}
+
 </style></head><body>
 <a class="skip" href="#workspace">Skip to content</a><header class="top"><a aria-label="Deadlock Companion — home" class="wordmark" href="#home"><img alt="" class="brand-art" data-art="logo" decoding="async" loading="lazy" referrerpolicy="no-referrer"/>DEADLOCK <span>COMPANION</span></a><div class="top-controls"><button id="globalButton" title="Search (Ctrl+K)">Search <kbd>Ctrl K</kbd></button><button aria-label="Toggle color theme" id="theme">Theme</button></div></header>
 <div class="layout"><nav aria-label="Main navigation" class="nav" id="nav"></nav><main id="workspace" tabindex="-1">
@@ -5653,17 +5724,82 @@ window.DeadlockHandbookSources={
   }
   const cells=line=>line.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(x=>x.trim());
   const divider=line=>/^\s*\|?[\s:|-]+\|?\s*$/.test(line)&&line.includes('-');
+  // The handbook's ASCII examples are conceptual diagrams, not coordinates.
+  // Use existing manifest-backed game artwork and hand-authored tactical overlays.
+  // Images use the same artwork controls and offline registry as the rest of the app.
+  const figure=(kind,title,body)=>'<figure class="hb-diagram hb-visual" data-diagram="'+kind+'"><figcaption>'+safe(title)+'</figcaption>'+body+'</figure>';
+  const svg=(w,h,label,body)=>'<svg class="hb-map" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+safe(label)+'" xmlns="http://www.w3.org/2000/svg">'+body+'</svg>';
+  const artwork=(key,cls)=>'<img class="'+cls+'" data-art="'+key+'" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" aria-hidden="true">';
+  const scene=(body,key='street')=>'<div class="hb-scene">'+artwork('city:'+key,'hb-scene-art')+'<div class="hb-scene-content">'+body+'</div></div>';
+  const portrait=(name,side)=>'<span class="hb-portrait hb-'+side+'" data-hb-hero="'+safe(name.toLowerCase())+'"><span class="hb-portrait-fallback" aria-hidden="true">'+safe(name[0])+'</span>'+artwork('hero:'+name.toLowerCase(),'hb-portrait-art')+'</span>';
+  const marker=(x,y,name,side,size=24)=>'<foreignObject x="'+(x-size/2)+'" y="'+(y-size/2)+'" width="'+size+'" height="'+size+'"><div xmlns="http://www.w3.org/1999/xhtml" class="hb-map-portrait">'+portrait(name,side)+'</div></foreignObject>';
+  const example=(text)=>'<p class="hb-example">'+safe(text)+'</p>';
+  const chip=(name,role,side)=>'<div class="hb-hero-chip hb-'+side+'">'+portrait(name,side)+'<strong>'+safe(name)+'</strong><span>'+safe(role)+'</span></div>';
+  const line=(x1,y1,x2,y2,cls='hb-route')=>'<path class="'+cls+'" d="M'+x1+' '+y1+'L'+x2+' '+y2+'" />';
+  const label=(x,y,t,cls='hb-map-label')=>'<text x="'+x+'" y="'+y+'" class="'+cls+'" text-anchor="middle">'+safe(t)+'</text>';
+  const tower=(x,y,side)=>'<g class="hb-'+side+'" transform="translate('+x+' '+y+')"><path class="hb-symbol" d="M-9 10V-5L-5-5V-11H5V-5H9V10Z"/><path class="hb-symbol-line" d="M-4 10V3H4V10M0-10V-16"/></g>';
+  const unit=(x,y,side,hero=false)=>'<g class="hb-'+side+'" transform="translate('+x+' '+y+')">'+(hero?'<circle class="hb-symbol" r="8"/><path class="hb-symbol-line" d="M-3 2L0-3L3 2"/>':'<path class="hb-symbol" d="'+(side==='ally'?'M-5-5L5 0L-5 5Z':'M5-5L-5 0L5 5Z')+'"/>')+'</g>';
+  const arrow=(x1,y1,x2,y2,cls='hb-motion')=>{
+    const angle=Math.atan2(y2-y1,x2-x1),head=7;
+    return '<path class="'+cls+'" d="M'+x1+' '+y1+'L'+x2+' '+y2+'M'+(x2-head*Math.cos(angle-.55))+' '+(y2-head*Math.sin(angle-.55))+'L'+x2+' '+y2+'L'+(x2-head*Math.cos(angle+.55))+' '+(y2-head*Math.sin(angle+.55))+'"/>';
+  };
+  const legend='<div class="hb-legend"><span><i class="hb-key hb-key-ally"></i>Ally</span><span><i class="hb-key hb-key-enemy"></i>Enemy</span></div>';
+  const flow=steps=>'<ol class="hb-flow">'+steps.map(x=>'<li>'+safe(x)+'</li>').join('')+'</ol>';
+  function lane(x,caption){
+    return scene(svg(320,46,caption+', ally defense on left and enemy defense on right',
+      '<rect class="hb-lane-road" x="17" y="10" width="286" height="26" rx="5"/>'+
+      line(23,23,297,23,'hb-lane-center')+tower(20,23,'ally')+tower(300,23,'enemy')+
+      [31,19,7].map(d=>unit(x-d,23,'ally')).join('')+[7,19,31].map(d=>unit(x+d,23,'enemy')).join('')));
+  }
   function diagram(lines){
     const plain=lines.join('\n'),steps=lines.map(l=>l.trim()).filter(l=>l&&!/^[|v↓↑^+\-→]+$/.test(l));
-    if(plain.includes('Collect resources')&&plain.includes('Destroy the enemy base')){
-      return '<figure class="hb-diagram"><figcaption>Primary game cycle</figcaption><ol class="hb-flow">'+steps.map(x=>'<li>'+safe(x)+'</li>').join('')+'</ol></figure>';
+    if(plain.includes('Collect resources')&&plain.includes('Destroy the enemy base'))
+      return figure('game-cycle','Primary game cycle',flow(steps));
+    if(plain.includes('ENEMY BASE')&&plain.includes('ALLY BASE')){
+      const roads=[65,160,255].map(x=>line(160,25,x,52)+line(x,52,x,175)+line(x,175,160,202)).join('');
+      return figure('battlefield','Conceptual battlefield',svg(320,230,'Three lanes connect enemy and ally bases, with defenses and jungle areas between the lanes.',
+        roads+'<rect class="hb-enemy-zone" x="110" y="8" width="100" height="26" rx="3"/>'+label(160,25,'ENEMY BASE')+
+        '<rect class="hb-ally-zone" x="110" y="193" width="100" height="26" rx="3"/>'+label(160,210,'ALLY BASE')+
+        [65,160,255].map((x,i)=>tower(x,63,'enemy')+tower(x,165,'ally')+label(x,116,['LEFT','MID','RIGHT'][i])).join('')+
+        label(112,140,'Jungle','hb-map-small')+label(208,140,'Jungle','hb-map-small'))+legend+'<p class="hb-diagram-note">Conceptual map, not actual building positions.</p>');
+    }
+    if(plain.includes('Ally defense')&&plain.includes('A A A A'))
+      return figure('trooper-wave','Trooper waves meet', '<div class="hb-lane-ends"><span>Ally defense</span><span>Enemy defense</span></div>'+lane(160,'Friendly and enemy troopers meet in the lane')+legend);
+    if(plain.includes('| Neutral')&&plain.includes('Near ally defense')){
+      const rows=[['Neutral',160,'Waves meet near the center.'],['Pushing',242,'Your wave advances toward the enemy defense.'],['Incoming',91,'The enemy wave advances toward your defense.'],['Near ally defense',67,'Waves meet close to your defense.']];
+      return figure('wave-management','Wave positions',example('Four snapshots of the same lane. The triangles are troopers, not heroes.')+'<div class="hb-lane-ends"><span>Ally defense</span><span>Enemy defense</span></div><div class="hb-wave-rows">'+rows.map(([name,x,note])=>'<div class="hb-wave-row" data-wave="'+safe(name)+'"><strong>'+safe(name)+'</strong>'+lane(x,name)+'<span class="hb-diagram-note">'+safe(note)+'</span></div>').join('')+'</div>'+legend);
     }
     if(plain.includes('Before')&&plain.includes('After')&&plain.includes('2:2')){
-      return '<figure class="hb-diagram"><figcaption>Rotation example · allies : enemies</figcaption><div class="hb-rotation"><span></span><strong>Left</strong><strong>Mid</strong><strong>Right</strong><strong>Before</strong><span>2:2</span><span>2:2</span><span>2:2</span><strong>After</strong><span>1:2</span><span>3:2</span><span>2:2</span></div><p>One ally moves from left to mid.</p></figure>';
+      const board=(after)=>'<div class="hb-rotation-stage"><strong>'+(after?'After':'Before')+'</strong><div class="hb-rotation-lanes">'+['Left','Mid','Right'].map((n,i)=>{const allies=after?[1,3,2][i]:2,kelvin=after?i===1:i===0;return '<div><b>'+n+'</b>'+svg(80,56,allies+' allies versus 2 enemies'+(kelvin?', including Kelvin':''),Array.from({length:allies},(_,j)=>kelvin&&j===0?marker(15+j*23,42,'Kelvin','ally',23):unit(15+j*23,42,'ally',true)).join('')+[29,51].map(x=>unit(x,13,'enemy',true)).join(''))+'<span>'+allies+' : 2</span></div>'}).join('')+'</div></div>';
+      return figure('rotation','Rotation example',example('Kelvin leaves left lane to help mid. Left becomes 1 : 2; mid becomes 3 : 2.')+scene(board(false)+'<div class="hb-between">↓ Kelvin moves from left to mid</div>'+board(true),'blue')+legend);
     }
-    if(plain.includes('Eliminate an enemy')&&plain.includes('Enemy returns too late')){
-      return '<figure class="hb-diagram"><figcaption>Gain tempo</figcaption><ol class="hb-flow">'+steps.map(x=>'<li>'+safe(x)+'</li>').join('')+'</ol></figure>';
-    }
+    if(plain.includes('Enemy backline')&&plain.includes('Ally flank'))
+      return figure('team-positioning','Team-fight positions',example('Example heroes, not fixed roles. Wraith attacks from behind Dynamo. Lash approaches from the side.')+scene(svg(320,232,'Enemy backline: Paradox. Enemy frontline: Abrams. Ally frontline: Dynamo. Ally backline: Wraith. Lash moves around the flank.',
+        '<rect class="hb-enemy-zone" x="35" y="5" width="250" height="95" rx="4"/><rect class="hb-ally-zone" x="35" y="125" width="250" height="100" rx="4"/>'+
+        label(160,20,'Enemy backline')+marker(160,38,'Paradox','enemy',28)+label(160,59,'Paradox','hb-map-small')+
+        label(82,82,'Enemy frontline','hb-map-small')+marker(160,83,'Abrams','enemy',26)+line(28,112,292,112,'hb-lane-center')+
+        marker(160,143,'Dynamo','ally',28)+label(89,146,'Ally frontline','hb-map-small')+label(160,164,'Dynamo','hb-map-small')+
+        marker(160,189,'Wraith','ally',28)+label(160,209,'Wraith · ally backline','hb-map-small')+
+        marker(272,166,'Lash','ally',26)+label(272,189,'Lash · flank','hb-map-small')+arrow(272,149,272,74,'hb-motion hb-ally')),'blue')+legend);
+    if(plain.includes('Observe -> Evaluate'))
+      return figure('decision-cycle','Decision cycle',flow(['Observe','Evaluate','Decide','Act','Reassess'])+'<p class="hb-between">↻ Return to Observe when conditions change.</p>');
+    if(plain.includes('Floating Soul Orb appears'))
+      return figure('soul-denial','Soul denial',flow(steps.slice(0,3))+'<div class="hb-two hb-swing"><div class="hb-ally-zone">Your income increases</div><div class="hb-enemy-zone">Enemy expected income decreases</div></div>');
+    if(plain.includes('Eliminate an enemy')&&plain.includes('Enemy returns too late'))
+      return figure('tempo','Gain tempo',flow(steps));
+    if(plain.includes('4 enemies pursue 1 ally'))
+      return figure('space','Creating space','<div class="hb-two"><div><strong>Left side</strong>'+svg(140,76,'Four enemies pursue one ally',[18,40,62,84].map(x=>unit(x,20,'enemy',true)).join('')+unit(112,57,'ally',true)+arrow(75,30,102,51,'hb-motion hb-enemy'))+'<p>4 enemies pursue 1 ally.</p></div><div><strong>Right side</strong>'+svg(140,76,'Five allies can act elsewhere; two enemies remain available',[18,44,70,96,122].map(x=>unit(x,57,'ally',true)).join('')+[55,85].map(x=>unit(x,20,'enemy',true)).join(''))+'<p>5 allies can act elsewhere. 2 enemies remain available.</p></div></div>'+legend);
+    if(plain.includes('NORTH: Enemy group attacks'))
+      return figure('cross-map','Cross-map play',example('The enemy group is occupied in the north. Your team can attack in the south.')+'<div class="hb-objective-row"><strong>North</strong>'+scene(svg(320,58,'Enemy group including Paradox attacks your structure',tower(24,29,'ally')+marker(244,29,'Paradox','enemy',28)+[267,290].map(x=>unit(x,29,'enemy',true)).join('')+arrow(220,29,55,29,'hb-motion hb-enemy')),'street')+'<p>Enemy group attacks your structure.</p></div><div class="hb-objective-row"><strong>South</strong>'+scene(svg(320,58,'Friendly group including Wraith attacks their structure',marker(30,29,'Wraith','ally',28)+[53,76].map(x=>unit(x,29,'ally',true)).join('')+tower(296,29,'enemy')+arrow(100,29,265,29,'hb-motion hb-ally')),'blue')+'<p>Friendly group attacks their structure.</p></div>'+legend);
+    if(plain.includes('MAIN AREA:')&&plain.includes('SIDE LANE:'))
+      return figure('split-push','Split pushing',example('Wraith and Dynamo fight with their team. Kelvin threatens a structure in a different lane.')+'<div class="hb-objective-row"><strong>Main area</strong>'+scene(svg(320,58,'Wraith, Dynamo and an ally engage an enemy group',marker(90,29,'Wraith','ally',28)+marker(120,29,'Dynamo','ally',28)+unit(145,29,'ally',true)+marker(180,29,'Paradox','enemy',28)+[205,230].map(x=>unit(x,29,'enemy',true)).join('')),'blue')+'<p>Friendly group engages enemy group.</p></div><div class="hb-objective-row"><strong>Side lane</strong>'+scene(svg(320,58,'Kelvin threatens an enemy structure',marker(85,29,'Kelvin','ally',32)+tower(280,29,'enemy')+arrow(105,29,250,29,'hb-motion hb-ally')),'street')+'<p>A separate friendly player threatens a structure. An enemy may leave the main group to defend.</p></div>'+legend);
+    if(plain.includes('Friendly carry')&&plain.includes('Stops the attacker'))
+      return figure('peel','Peeling',example('Kelvin protects Wraith from an attacking Paradox.')+scene('<div class="hb-hero-line">'+chip('Wraith','Carry · Ally','ally')+chip('Kelvin','Protector · Ally','ally')+chip('Paradox','Attacker · Enemy','enemy')+'</div>'+
+        svg(320,45,'Paradox attacks toward Wraith. Kelvin intercepts the attack.',arrow(267,22,183,22,'hb-motion hb-enemy')+'<path class="hb-shield" d="M160 4L173 10V24Q173 34 160 41Q147 34 147 24V10Z"/>'+line(53,22,134,22,'hb-lane-center')+line(139,12,139,32,'hb-motion hb-ally')))+
+        '<p class="hb-diagram-note">Kelvin stops Paradox from reaching Wraith. Wraith can continue attacking from a safer position.</p>');
+    if(plain.includes('Ultimate used')&&plain.includes('Cooldown window'))
+      return figure('cooldown','Cooldown window','<div class="hb-timing"><div><strong>Ultimate used</strong><strong>Ultimate ready</strong></div><div class="hb-timing-track"><span></span></div><p>Cooldown window · Opportunity to act</p></div>');
+    // Preserve an accessible text fallback for future, unrecognized source diagrams.
     return '<figure class="hb-diagram"><pre tabindex="0">'+safe(plain)+'</pre></figure>';
   }
   function markdown(source){
@@ -5769,6 +5905,7 @@ window.DeadlockHandbookSources={
       if(i>0)pager.append(btn('← '+lessons[i-1].title,()=>selectLesson(lessons[i-1].id)));
       if(i+1<lessons.length)pager.append(btn('Next: '+lessons[i+1].title,()=>selectLesson(lessons[i+1].id),'primary'));
     }
+    artRefresh();
   }
   function sync(){
     if(learn.hidden)return;

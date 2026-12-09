@@ -410,6 +410,44 @@ with sync_playwright() as p:
         page.wait_for_function("location.hash==='#learn/fundamentals-8'")
         page.locator("#fundamentals-8:visible").wait_for()
         assert page.locator("#chapters .chapter").count() == 28
+        # Every supplied diagram has a purpose-built, offline-capable representation.
+        assert page.locator("#chapters .hb-visual").count() == 14
+        assert page.locator("#chapters .hb-diagram pre").count() == 0
+        assert page.locator("#chapters .hb-map").evaluate_all("nodes=>nodes.every(n=>n.getAttribute('role')==='img' && n.getAttribute('aria-label') && n.getAttribute('viewBox'))")
+        diagram_routes = ["fundamentals-1","fundamentals-2","fundamentals-4","fundamentals-5","fundamentals-11","fundamentals-13","advanced-2","advanced-4","advanced-5","advanced-6","advanced-7"]
+        for lesson in diagram_routes:
+            page.evaluate("(id)=>go('learn/'+id)", lesson)
+            page.locator("#"+lesson+":visible").wait_for()
+            assert page.locator("#"+lesson+" .hb-visual:visible").count() >= 1
+            assert page.evaluate("document.documentElement.scrollWidth-innerWidth") <= 2
+            assert page.locator("#"+lesson+" .hb-map:visible").evaluate_all("nodes=>nodes.every(n=>{const b=n.getBoundingClientRect();return b.width>0&&b.height>0&&b.left>=-1&&b.right<=innerWidth+1})")
+        page.evaluate("go('learn/fundamentals-4')")
+        wave=page.locator("[data-diagram='wave-management']")
+        wave.wait_for(state="visible")
+        assert wave.locator(".hb-wave-row").count() == 4
+        assert wave.locator(".hb-wave-row strong").all_text_contents() == ["Neutral","Pushing","Incoming","Near ally defense"]
+        assert wave.locator(".hb-wave-row").evaluate_all("""rows=>{
+            const positions=rows.map(row=>Array.from(row.querySelectorAll('svg g.hb-ally')).slice(1).map(g=>Number(g.getAttribute('transform').match(/translate\\((\\d+)/)[1])).reduce((a,b)=>a+b,0)/3);
+            return positions[1]>positions[0]&&positions[0]>positions[2]&&positions[2]>positions[3];
+        }""")
+        page.evaluate("go('learn/fundamentals-5')")
+        rotation=page.locator("[data-diagram='rotation']")
+        rotation.wait_for(state="visible")
+        stages=rotation.locator(".hb-rotation-stage")
+        assert stages.count() == 2
+        assert stages.nth(0).locator(".hb-rotation-lanes>div").nth(0).locator("[data-hb-hero='kelvin']").count() == 1
+        assert stages.nth(1).locator(".hb-rotation-lanes>div").nth(1).locator("[data-hb-hero='kelvin']").count() == 1
+        assert rotation.locator(".hb-rotation-lanes>div>span").all_text_contents() == ["2 : 2","2 : 2","2 : 2","1 : 2","3 : 2","2 : 2"]
+        page.evaluate("go('learn/advanced-7')")
+        peel=page.locator("[data-diagram='peel']")
+        peel.wait_for(state="visible")
+        assert peel.locator(".hb-hero-chip strong").all_text_contents() == ["Wraith","Kelvin","Paradox"]
+        assert peel.locator(".hb-hero-chip>span:last-child").all_text_contents() == ["Carry · Ally","Protector · Ally","Attacker · Enemy"]
+        assert peel.locator(".hb-portrait").count() == 3
+        assert peel.locator(".hb-hero-chip").evaluate_all("nodes=>nodes.every(e=>e.scrollWidth<=e.clientWidth+2)")
+        assert page.locator("#chapters .hb-visual img[data-art]").evaluate_all("nodes=>nodes.every(n=>/^(hero:|city:)/.test(n.dataset.art))")
+        page.evaluate("go('learn/fundamentals-8')")
+        page.locator("#fundamentals-8:visible").wait_for()
         assert page.locator("#chapters .chapter:visible").count() == 1
         assert page.locator("#chapters .chapter details").count() == 0
         assert page.locator(".zip-toc [data-chapter='fundamentals-8']").get_attribute("aria-current") == "page"
