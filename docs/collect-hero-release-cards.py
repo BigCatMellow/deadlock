@@ -10,7 +10,7 @@ SOURCES=ROOT/"docs/hero-intro-release-sources.json"
 SSA="https://store.steampowered.com/subscriber_agreement/#2"
 Image.MAX_IMAGE_PIXELS=40_000_000
 def permitted(url):
-    return bool(re.fullmatch(r"https://clan\.(?:fastly|akamai)\.steamstatic\.com/images/45164767/[a-f0-9]{40}\.png",url))
+    return bool(re.fullmatch(r"https://clan\.(?:fastly|akamai)\.steamstatic\.com/images/45164767/[a-f0-9]{40}(?:/english)?\.png",url))
 class Redirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):
         assert permitted(newurl)
@@ -47,7 +47,7 @@ def main():
                     assert check.size==(w,height)
                 row.update(status="acquired",path=p.relative_to(ROOT).as_posix(),dimensions=[w,height],
                            bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),
-                           source_sha256=hashlib.sha256(raw).hexdigest(),visual_review="reference-match" if h["reference_match"] else "pending")
+                           source_sha256=hashlib.sha256(raw).hexdigest(),visual_review="reference-match" if h["reference_match"] else "source-visually-matched" if h.get("source_visual_match") else "pending")
         except Exception as e:
             row["reason"]=str(e)[:240]
         records[h["id"]]=row

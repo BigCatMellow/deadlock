@@ -54,5 +54,85 @@
     "announcement": "Six New Heroes",
     "reference_match": true,
     "source_page": "https://steamcommunity.com/app/1422450/announcements/"
+  },
+  {
+    "id": "drifter",
+    "name": "Drifter",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/effac101dabe092cef4b6eacc2fe486de845816f.png",
+    "announcement": "Drifter Emerges from the Shadows",
+    "reference_match": false,
+    "source_visual_match": true,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+    "discovery_evidence": "https://gamevigil.com/games/deadlock/"
+  },
+  {
+    "id": "victor",
+    "name": "Victor",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/5f17579aa198931ee073ad9540e2b044b80ea333.png",
+    "announcement": "You Can't Kill Victor",
+    "reference_match": false,
+    "source_visual_match": true,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+    "discovery_evidence": "https://gamevigil.com/games/deadlock/"
+  },
+  {
+    "id": "the-doorman",
+    "name": "The Doorman",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/c92f11d8ea510f5eea50f229f2ad06a0e56ba708.png",
+    "announcement": "The Doorman, at your Service",
+    "reference_match": false,
+    "source_visual_match": true,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+    "discovery_evidence": "https://gamevigil.com/games/deadlock/"
+  },
+  {
+    "id": "silver",
+    "name": "Silver",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/0841efa2500ec2bf46ca991f4df8150748d8defa.png",
+    "announcement": "The Curse Beckons for Silver",
+    "reference_match": false,
+    "source_visual_match": true,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+    "discovery_evidence": "https://gamevigil.com/games/deadlock/"
+  },
+  {
+    "id": "nurse-harrow",
+    "name": "Nurse Harrow",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/11ea258a7732d9a48d1f0b679d4aaf7f51292230/english.png",
+    "announcement": "Shh... This Won't Hurt a Bit.",
+    "reference_match": false,
+    "source_visual_match": false,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+    "discovery_evidence": "https://gamevigil.com/games/deadlock/"
+  },
+  {
+    "id": "violet",
+    "name": "Violet",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/8c5131174ced00e11e346cc1c3cb4d7c69013370/english.png",
+    "announcement": "Paint the Town",
+    "reference_match": false,
+    "source_visual_match": false,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+    "discovery_evidence": "https://gamevigil.com/games/deadlock/"
+  },
+  {
+    "id": "deadman-danny",
+    "name": "Deadman Danny",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/02829fc9750a193799ea05d6e0ab0ef78b0cffa0/english.png",
+    "announcement": "Fairfax Industries Employee Spotlight",
+    "reference_match": false,
+    "source_visual_match": false,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+    "discovery_evidence": "https://gamevigil.com/games/deadlock/"
+  },
+  {
+    "id": "solomon",
+    "name": "Solomon",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/23db53380c461b7f978c620d5607f9b23271e10c/english.png",
+    "announcement": "Make Your Move.",
+    "reference_match": false,
+    "source_visual_match": false,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+    "discovery_evidence": "https://gamevigil.com/games/deadlock/"
   }
 ]
