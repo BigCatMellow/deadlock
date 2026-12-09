@@ -103,43 +103,90 @@
     if(panel?.classList.contains('panel')){
       if(profileTab==='abilities'){
         panel.classList.add('proto-ability-panel');
-        const note=make('p','proto-synergy-note','Item icons below each ability are optional pairings. Select an icon for details. Check live scaling, eligibility and triggers; these are not a purchase order.');
-        panel.querySelector('h2')?.after(note);
-        const cards=make('div','proto-ability-cards');
-        note.after(cards);
+        const cards=make('div','proto-ability-cards');cards.setAttribute('role','list');cards.setAttribute('aria-label',h.name+' abilities');
+        panel.querySelector('h2')?.after(cards);
+        const note=make('p','proto-synergy-note','Item icons show optional pairings. Select Items to turn a card over for the pairing reasons. Check live scaling, eligibility and triggers; these are not a purchase order.');
+        cards.after(note);
         [...panel.querySelectorAll('.ability')].forEach((row,i)=>{
           const ability=h.abilities[i];if(!ability)return;
           const [icon,copy]=row.children;
+          const suggestions=abilityItems(h.id,ability.name,n=>I.get(n));
+          const inner=make('div','ab-inner'),front=make('div','ab-face ab-front'),back=make('div','ab-face ab-back');
           const header=make('div','proto-ability-header');
+          row.setAttribute('role','listitem');
           const slot='Ability '+String(i+1).padStart(2,'0');
           const trigger=make('button','proto-ability-detail');trigger.type='button';
           trigger.dataset.abilityTip=ability.name;trigger.dataset.abilityEffect=ability.effect;trigger.dataset.abilitySlot=slot;
           trigger.setAttribute('aria-label',slot+': '+ability.name+' — details');
-          // Use the existing official ability art and numbered fallback, not new imagery.
           const art=make('span',icon.className);art.append(...icon.childNodes);
+          const image=art.querySelector('img');
+          if(image){
+            image.loading='eager';
+            // Optical centering, adapted from the supplied prototype. Cache only
+            // the current image's computed offset; unreadable images stay centered.
+            const center=()=>{
+              if(!image.naturalWidth)return;
+              try{
+                const n=64,c=document.createElement('canvas');c.width=c.height=n;
+                const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(image,0,0,n,n);
+                const data=x.getImageData(0,0,n,n).data;
+                let sx=0,sy=0,sw=0,x0=n,y0=n,x1=0,y1=0;
+                for(let j=0;j<n*n;j++){const w=data[j*4+3];if(w>8){const px=j%n,py=Math.floor(j/n);sx+=(px+.5)*w;sy+=(py+.5)*w;sw+=w;x0=Math.min(x0,px);y0=Math.min(y0,py);x1=Math.max(x1,px+1);y1=Math.max(y1,py+1)}}
+                if(sw){const dx=.5-((x0+x1)/2+sx/sw)/2/n,dy=.5-((y0+y1)/2+sy/sw)/2/n;
+                  const offset=v=>Math.max(-.14,Math.min(.14,v))*100+'%';
+                  image.style.setProperty('--ab-dx',offset(dx));image.style.setProperty('--ab-dy',offset(dy))}
+              }catch(_){image.style.removeProperty('--ab-dx');image.style.removeProperty('--ab-dy')}
+            };
+            image.addEventListener('load',center);if(image.complete)center();
+          }
           trigger.append(art);trigger.onclick=()=>window.CompanionItemTips?.activate(trigger);
           copy.classList.add('proto-ability-copy');
           const name=copy.querySelector('h3');name.classList.add('proto-ability-name');
           const caption=make('div','proto-ability-caption');caption.append(name);
           const artField=make('div','proto-ability-art-field');artField.append(trigger);
+          const number=make('span','ab-num',String(i+1));number.setAttribute('aria-hidden','true');artField.append(number);
+          const toggle=make('button','ab-toggle','Items ↻');toggle.type='button';
+          toggle.setAttribute('aria-label','Show item pairings for '+ability.name);toggle.setAttribute('aria-controls','ab-back-'+i);toggle.setAttribute('aria-expanded','false');
+          artField.append(toggle);
           const frame=make('div','proto-ability-frame');frame.append(artField,copy);
-          header.append(caption,frame);row.replaceChildren(header);
-          const suggestions=abilityItems(h.id,ability.name,n=>I.get(n));
-          if(suggestions.length){
-            const section=make('section','proto-synergy');section.setAttribute('aria-label','Item pairings for '+ability.name);
-            const grid=make('div','proto-synergy-grid');
-            for(const {item,reason} of suggestions){
-              const entry=make('div','proto-synergy-item');
-              const button=make('button','itembtn '+item.color.toLowerCase());button.type='button';
-              button.dataset.item=item.name;button.dataset.pairingAbility=ability.name;button.dataset.pairingReason=reason;
-              button.setAttribute('aria-label',item.name+' — pairing with '+ability.name);
-              button.innerHTML=itemArt(item);
-              button.append(make('span','proto-pair-name',item.name));
-              entry.append(button);grid.append(entry);
-            }
-            section.append(grid);frame.append(section);
+          header.append(caption,frame);front.append(header);
+          const itemControl=(item,reason,compact)=>{
+            const button=make('button','itembtn '+item.color.toLowerCase());button.type='button';
+            button.dataset.item=item.name;button.dataset.pairingAbility=ability.name;button.dataset.pairingReason=reason;
+            button.setAttribute('aria-label',item.name+' — pairing with '+ability.name);
+            button.innerHTML=itemArt(item);button.append(make('span',compact?'proto-pair-name':'ab-pair-name',item.name));
+            return button;
+          };
+          const section=make('section','proto-synergy');section.setAttribute('aria-label','Item pairings for '+ability.name);
+          const grid=make('div','proto-synergy-grid');
+          for(const {item,reason} of suggestions){
+            const entry=make('div','proto-synergy-item');entry.append(itemControl(item,reason,true));grid.append(entry);
           }
-          cards.append(row);
+          section.append(grid);front.append(section);
+          back.id='ab-back-'+i;back.setAttribute('role','group');back.setAttribute('aria-label','Item pairings for '+ability.name);
+          const backHeader=make('div','proto-ability-caption ab-back-caption');backHeader.append(make('h3','proto-ability-name','Pairs with'));
+          const backFrame=make('div','ab-back-frame'),list=make('ul','ab-pair-list');
+          for(const {item,reason} of suggestions){
+            const entry=make('li','ab-pair');
+            entry.append(itemControl(item,reason,false),make('p','ab-why',reason));list.append(entry);
+          }
+          if(!suggestions.length)list.append(make('li','ab-why','No suggestions available.'));
+          backFrame.append(list);
+          const returnButton=make('button','ab-back-btn','↺ '+ability.name);returnButton.type='button';returnButton.setAttribute('aria-label','Back to '+ability.name);
+          back.append(backHeader,backFrame,returnButton);
+          const flip=(on,focus)=>{
+            window.CompanionItemTips?.hide();
+            row.classList.toggle('is-flipped',on);toggle.setAttribute('aria-expanded',String(on));
+            // Move focus before hiding the old face from assistive technology.
+            const next=on?back:front,previous=on?front:back;
+            next.inert=false;next.setAttribute('aria-hidden','false');
+            if(focus)(on?returnButton:toggle).focus();
+            previous.inert=true;previous.setAttribute('aria-hidden','true');
+            if(on)artRefresh();
+          };
+          toggle.onclick=()=>flip(true,true);returnButton.onclick=()=>flip(false,true);
+          back.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();flip(false,true)}});
+          inner.append(front,back);row.replaceChildren(inner);cards.append(row);flip(false,false);
         });
       }
       if(profileTab==='counters')panel.classList.add('proto-counter-panel');
