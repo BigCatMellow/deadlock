@@ -28,15 +28,60 @@
   // Roster and profile art are never used. `x`/`y`: anchor of the figure in its box,
   // `h`: figure height as a share of the viewport, `w`: box width (desktop) as a share of it.
   const ART = '../docs/wiki/art/';
-  const layers = id => ({
+  const hero = (id, look = {}) => ({
     src: ART + 'hero-renders/' + id + '/render.webp',
-    scene: ART + 'hero-intros/' + id + '/background.webp',
-    mark: ART + 'hero-wordmarks/' + id + '/name.webp'
+    scene: ART + 'hero-intros/' + id + '/intro-background.webp',
+    mark: ART + 'hero-wordmarks/' + id + '/name.svg',
+    x: '62%', y: '100%', h: 1, w: 0.56, ...look
   });
+  // All 44 guide heroes. Character layer: Graphical Library cutouts (23) or Deadlock Wiki
+  // renders (21; these carry the hero's backdrop shards). Defaults keep the name logo clear
+  // of the figure; wide or airborne poses sit higher, and a few use a narrower box (`w`).
   const HEROES = {
-    warden: { ...layers('warden'), x: '62%', y: '100%', h: 1 },
-    mokrill: { ...layers('mo-krill'), x: '70%', y: '60%', h: 0.94, w: 0.55 },
-    haze: { ...layers('haze'), x: '66%', y: '100%', h: 1.02 }
+    abrams: hero('abrams', { w: 0.5 }),
+    apollo: hero('apollo'),
+    baba: hero('baba'),
+    bebop: hero('bebop'),
+    billy: hero('billy', { x: '70%', y: '80%', h: 0.94 }),
+    calico: hero('calico'),
+    celeste: hero('celeste'),
+    deadmandanny: hero('deadman-danny', { w: 0.5 }),
+    drifter: hero('drifter', { x: '70%', y: '80%', h: 0.94 }),
+    dynamo: hero('dynamo'),
+    graves: hero('graves'),
+    greytalon: hero('grey-talon'),
+    haze: hero('haze', { x: '66%', h: 1.02 }),
+    holliday: hero('holliday'),
+    infernus: hero('infernus'),
+    ivy: hero('ivy'),
+    kelvin: hero('kelvin', { w: 0.53 }),
+    ladygeist: hero('lady-geist'),
+    lash: hero('lash'),
+    mcginnis: hero('mcginnis', { w: 0.52 }),
+    mina: hero('mina'),
+    mirage: hero('mirage'),
+    mokrill: hero('mo-krill', { x: '70%', y: '60%', h: 0.94, w: 0.55 }),
+    nurseharrow: hero('nurse-harrow'),
+    paige: hero('paige'),
+    paradox: hero('paradox', { x: '68%', y: '90%' }),
+    pocket: hero('pocket', { x: '70%', y: '70%', h: 0.94 }),
+    ratking: hero('rat-king'),
+    rem: hero('rem'),
+    seven: hero('seven'),
+    shiv: hero('shiv'),
+    silver: hero('silver'),
+    sinclair: hero('sinclair'),
+    solomon: hero('solomon'),
+    thedoorman: hero('the-doorman', { w: 0.54 }),
+    venator: hero('venator'),
+    victor: hero('victor'),
+    vindicta: hero('vindicta'),
+    violet: hero('violet'),
+    viscous: hero('viscous'),
+    vyper: hero('vyper', { x: '72%', y: '75%', h: 0.86 }),
+    warden: hero('warden'),
+    wraith: hero('wraith'),
+    yamato: hero('yamato')
   };
 
   const norm = x => String(x ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -64,11 +109,13 @@
   const doc = root.document, html = doc.documentElement;
   if (root.CompanionHeroIntro) return;
   const reduce = root.matchMedia('(prefers-reduced-motion: reduce)');
+  const idle = fn => (root.requestIdleCallback ? root.requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200));
   // The app's top-level bindings (classic-script globals), read live, never written.
   const app = {
     H: () => typeof H !== 'undefined' ? H : undefined,
     artOn: () => typeof artOn !== 'undefined' ? artOn : true,
-    artCandidates: () => typeof artCandidates === 'function' ? artCandidates : () => []
+    artCandidates: () => typeof artCandidates === 'function' ? artCandidates : () => [],
+    artEmbedded: () => typeof artEmbedded !== 'undefined' ? artEmbedded : {}
   };
   const g = name => app[name]();
   const heroById = id => g('H')?.get?.(id);
@@ -88,7 +135,14 @@
     const candidates = g('artCandidates') || (() => []);
     return [...new Set([...candidates(key), fallback].filter(u => typeof u === 'string' && u))];
   }
+  // Name logos are embedded as SVG, which the app's general image check does not admit;
+  // accept only a plain base64 SVG data URI here (shown through <img>, so it cannot run code).
+  function svgData(key) {
+    const v = g('artEmbedded')?.[key];
+    return typeof v === 'string' && /^data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+$/.test(v) ? v : null;
+  }
   async function first(urls) {
+    urls = urls.filter(Boolean);
     for (const url of urls) {
       const img = new Image();
       img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
@@ -104,14 +158,26 @@
     const entry = { state: 'loading', url: null, scene: null, mark: null };
     entry.promise = (async () => {
       const [url, scene, mark] = await Promise.all([
-        first(sources('intro:' + n, cfg.src)), first(sources('intro-scene:' + n, cfg.scene)), first(sources('intro-name:' + n, cfg.mark))]);
+        first(sources('intro:' + n, cfg.src)), first(sources('intro-scene:' + n, cfg.scene)), first([svgData('intro-name:' + n), ...sources('intro-name:' + n, cfg.mark)])]);
       Object.assign(entry, { url, scene, mark, state: url ? 'ready' : 'failed' });
       return !!url;
     })();
     art.set(n, entry);
     return entry.promise;
   }
-  function preloadAll() { if (enabled() && artIsOn()) for (const n of Object.keys(HEROES)) preload(n); }
+  // Decode one hero's layers at a time, in idle moments, so start-up never stalls.
+  let queue = null;
+  function preloadAll() {
+    if (queue || !enabled() || !artIsOn()) return;
+    const ids = Object.keys(HEROES).filter(n => art.get(n)?.state !== 'ready');
+    queue = (async () => {
+      for (const n of ids) {
+        if (!enabled() || !artIsOn()) break;
+        await new Promise(r => idle(r));
+        await preload(n);
+      }
+    })().finally(() => { queue = null; });
+  }
   const ready = n => art.get(n)?.state === 'ready';
 
   // ---- one active introduction at most; the latest request wins
@@ -268,6 +334,13 @@
     if (target) request(target);
     else if (active) finish('navigated-away');
   }, true);
+  // Warm up a hero as soon as their card is hovered, touched or focused.
+  const warm = e => {
+    const t = e.target instanceof Element ? e.target.closest('[data-go^="hero/"]') : null;
+    const id = t && targetOf(t.dataset.go);
+    if (id && enabled() && artIsOn()) preload(norm(heroById(id)?.name));
+  };
+  for (const type of ['pointerover', 'pointerdown', 'focusin']) doc.addEventListener(type, warm, { passive: true });
   root.addEventListener('hashchange', () => { if (active && currentHeroId(root.location.hash) !== active.id) finish('navigated-away'); });
   doc.addEventListener('keydown', e => { if (active && e.key === 'Escape') dismiss('escape'); }, true);
   doc.addEventListener('visibilitychange', () => { if (doc.hidden) finish('hidden'); });
@@ -276,7 +349,6 @@
   reduce.addEventListener?.('change', () => { if (reduce.matches) finish('reduced-motion'); });
   new MutationObserver(() => { if (!artIsOn()) finish('artwork-off'); else preloadAll(); }).observe(html, { attributes: true, attributeFilter: ['class'] });
 
-  const idle = root.requestIdleCallback || (fn => setTimeout(fn, 400));
   if (doc.readyState === 'complete') idle(preloadAll); else root.addEventListener('load', () => idle(preloadAll), { once: true });
 
   // Settings row hook, called by the existing settings dialog.

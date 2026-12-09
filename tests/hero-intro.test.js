@@ -24,11 +24,17 @@ assert.ok(STEPS.backdrop[0]<TIMING.enter&&STEPS.backdrop[0]>0,'backdrop starts a
 assert.ok(STEPS.name[0]>=STEPS.backdrop[0]&&STEPS.name[1]<holdEnd-400,'name settles with time to read');
 
 // Prototype heroes exist in the roster and use the dedicated intro cutouts, never card or profile art.
-assert.deepEqual(Object.keys(HEROES).sort(),['haze','mokrill','warden']);
+// Every hero with a recorded cutout gets an intro, and only those.
+const introManifest=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/wiki/art/hero-renders/intro-manifest.json'),'utf8'));
+const withCutout=introManifest.assets.filter(a=>a.key.startsWith('intro:')).map(a=>a.key.slice(6)).sort();
+assert.equal(withCutout.length,44);
+assert.deepEqual(withCutout,data.heroes.map(h=>norm(h.name)).sort(),'every guide hero has a character layer');
+assert.deepEqual(Object.keys(HEROES).sort(),withCutout);
 const names=new Set(data.heroes.map(h=>norm(h.name)));
 const intro=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/wiki/art/hero-renders/intro-manifest.json'),'utf8'));
 for(const [n,c] of Object.entries(HEROES)){
-  assert.ok(names.has(n),n);assert.ok(c.h>0.5&&c.h<=1.1,n);
+  assert.ok(names.has(n),n);assert.ok(c.h>0.5&&c.h<=1.1,n);assert.ok(c.w>=0.5&&c.w<=0.62,n);
+  assert.match(c.mark,/\.svg$/,'name logos are SVG');
   const a=intro.assets.find(x=>x.key==='intro:'+n);assert.ok(a,n);
   assert.equal(path.posix.normalize('src/'+c.src),a.path);assert.ok(fs.existsSync(path.join(__dirname,'..',a.path)),a.path);
   assert.doesNotMatch(c.src,/heroes\/|card|profile/);
