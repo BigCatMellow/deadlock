@@ -1,6 +1,6 @@
 {
   "expected": 44,
-  "acquired": 11,
+  "acquired": 18,
   "heroes": [
     {
       "id": "venator",
@@ -233,66 +233,159 @@
     {
       "id": "nurse-harrow",
       "name": "Nurse Harrow",
-      "source": "https://clan.fastly.steamstatic.com/images/45164767/11ea258a7732d9a48d1f0b679d4aaf7f51292230/english.png",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/11ea258a7732d9a48d1f0b679d4aaf7f51292230.png",
       "announcement": "Shh... This Won't Hurt a Bit.",
       "reference_match": false,
       "source_visual_match": false,
       "source_page": "https://steamcommunity.com/app/1422450/announcements/",
-      "discovery_evidence": "https://gamevigil.com/games/deadlock/",
+      "discovery_evidence": "https://deadlock-update.com/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "status": "missing",
-      "reason": "HTTP Error 404: Not Found"
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/nurse-harrow/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 264766,
+      "sha256": "7f71719a1af2ef876ee8d162ae9960ed66c26bf763d07f4fbd9be331890daf01",
+      "source_sha256": "231ba7ab9416cc9812f014176ac3a8aaa49cdc1819cee865f22919b940f6e448",
+      "visual_review": "pending"
     },
     {
       "id": "violet",
       "name": "Violet",
-      "source": "https://clan.fastly.steamstatic.com/images/45164767/8c5131174ced00e11e346cc1c3cb4d7c69013370/english.png",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/8c5131174ced00e11e346cc1c3cb4d7c69013370.png",
       "announcement": "Paint the Town",
       "reference_match": false,
       "source_visual_match": false,
       "source_page": "https://steamcommunity.com/app/1422450/announcements/",
-      "discovery_evidence": "https://gamevigil.com/games/deadlock/",
+      "discovery_evidence": "https://deadlock-update.com/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "status": "missing",
-      "reason": "HTTP Error 404: Not Found"
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/violet/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 283502,
+      "sha256": "750a6046b83df89401c1267727acb041ee36f075f0edec40060f2a829e4eaad8",
+      "source_sha256": "10595f17ea8e6b6f60494ff6a48ed0e5e1dbd9de8e61b3c49165bc7ba31d8858",
+      "visual_review": "pending"
     },
     {
       "id": "deadman-danny",
       "name": "Deadman Danny",
-      "source": "https://clan.fastly.steamstatic.com/images/45164767/02829fc9750a193799ea05d6e0ab0ef78b0cffa0/english.png",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/02829fc9750a193799ea05d6e0ab0ef78b0cffa0.png",
       "announcement": "Fairfax Industries Employee Spotlight",
       "reference_match": false,
       "source_visual_match": false,
       "source_page": "https://steamcommunity.com/app/1422450/announcements/",
-      "discovery_evidence": "https://gamevigil.com/games/deadlock/",
+      "discovery_evidence": "https://deadlock-update.com/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "status": "missing",
-      "reason": "HTTP Error 404: Not Found"
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/deadman-danny/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 270668,
+      "sha256": "ec11d64cdbc78d10ef9a8d53e86d8dfbf5ae2bf7fa1707eb4c21fedaee01a858",
+      "source_sha256": "06a890b05b5f63c7db73e0a0d9037746ae437abea0321d55bc1b028a5b4bec05",
+      "visual_review": "pending"
     },
     {
       "id": "solomon",
       "name": "Solomon",
-      "source": "https://clan.fastly.steamstatic.com/images/45164767/23db53380c461b7f978c620d5607f9b23271e10c/english.png",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/23db53380c461b7f978c620d5607f9b23271e10c.png",
       "announcement": "Make Your Move.",
       "reference_match": false,
       "source_visual_match": false,
       "source_page": "https://steamcommunity.com/app/1422450/announcements/",
-      "discovery_evidence": "https://gamevigil.com/games/deadlock/",
+      "discovery_evidence": "https://deadlock-update.com/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "status": "missing",
-      "reason": "HTTP Error 404: Not Found"
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/solomon/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 236562,
+      "sha256": "532b025f635e1b63e8dfbebcac86773630d5c6a100ab12cb2b4411e8a5de94ba",
+      "source_sha256": "423b08d5c4ba5833a5d4ce5b704f45afa0db98a7a8e7f79f4d53e3c6247db738",
+      "visual_review": "pending"
+    },
+    {
+      "id": "rem",
+      "name": "Rem",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/6c73693f5bc1ae125ff877ba896f5d87997a45e8.png",
+      "announcement": "Rem Enters The City That Never Sleeps",
+      "reference_match": false,
+      "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+      "discovery_evidence": "https://steamdb.info/patchnotes/21655833/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/rem/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 229210,
+      "sha256": "9ef55133c1e3eb3263db7a8e154ec1bd4769512b101cd8e710ca2834532367fc",
+      "source_sha256": "f07c9850d17a10e1d587d7ede08b567ccb944ba9db490abfd1482aaf7dd85ce2",
+      "visual_review": "pending"
+    },
+    {
+      "id": "baba",
+      "name": "Baba",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/720ba4e0f1b1ed105708f7b15cdfc7ad95bfdb30.png",
+      "announcement": "Mind the Birds!",
+      "reference_match": false,
+      "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+      "discovery_evidence": "https://deadlock-update.com/post/1845383656397580",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/baba/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 254574,
+      "sha256": "f51247906dfdb9f9c58986d555992905bd84c5636374b56a3ac98b264d6c5179",
+      "source_sha256": "cac1c6c8ee63eb4f21e5874c3ac11ff4cdb4630add124444180c1d0c1a4c970e",
+      "visual_review": "pending"
+    },
+    {
+      "id": "rat-king",
+      "name": "Rat King",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/40a0a47432b4e8c857d40152295f1551702c1012.png",
+      "announcement": "Listen up, Crumbums! Your King is here.",
+      "reference_match": false,
+      "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+      "discovery_evidence": "https://changelog.frogtech.dev/listen-up-crumbums-your-king-is-here",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/rat-king/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 228658,
+      "sha256": "bf2414b73596f160ad3dd65dfda7805714c6456dd8de1fafd486a4d389ed53bb",
+      "source_sha256": "5d422be2d23c232e585b4b41a244a2cac504d4a5b89585f0eb7bfe28eda52156",
+      "visual_review": "pending"
     }
   ],
   "missing_heroes": [
     "Abrams",
-    "Baba",
     "Bebop",
     "Calico",
-    "Deadman Danny",
     "Dynamo",
     "Grey Talon",
     "Haze",
@@ -305,17 +398,12 @@
     "McGinnis",
     "Mirage",
     "Mo & Krill",
-    "Nurse Harrow",
     "Paradox",
     "Pocket",
-    "Rat King",
-    "Rem",
     "Seven",
     "Shiv",
     "Sinclair",
-    "Solomon",
     "Vindicta",
-    "Violet",
     "Viscous",
     "Vyper",
     "Warden",
