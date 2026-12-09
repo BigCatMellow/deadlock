@@ -104,7 +104,8 @@
     else if(g.fires==='Full auto')marks=Array.from({length:12},(_,i)=>'<circle cx="'+(48+i*18)+'" cy="48" r="3.5"/>').join('');
     else marks='<path d="M30 48H260m-12-8 12 8-12 8"/>';
     if(g.fires==='Splash')marks+='<circle cx="260" cy="68" r="17" stroke-dasharray="3 4"/>';
-    svg.innerHTML='<circle class="shot-source" cx="25" cy="48" r="8"/>'+marks;
+    const sourceY=g.aim==='Arcs down'||g.fires==='Splash'?68:48;
+    svg.innerHTML='<circle class="shot-source" cx="25" cy="'+sourceY+'" r="8"/>'+marks;
     schematic.append(svg);figure.append(image,schematic,make('figcaption','',g.fires+' · '+g.aim),make('small','','Firing schematic · not to scale'));
     return figure;
   }

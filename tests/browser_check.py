@@ -341,7 +341,7 @@ with sync_playwright() as p:
                 page.evaluate('artSet(true)')
                 page.wait_for_function("[...document.querySelectorAll('#profile img')].every(i=>!i.getAttribute('src')||i.complete)")
                 target=Path('docs/reviews/visual-overview'); target.mkdir(parents=True,exist_ok=True)
-                page.locator('#profile').screenshot(path=str(target/f'{hero}-{width}.png'))
+                page.locator('#profile').screenshot(path=str(target/f'{hero}-{width}.png'), style='.ux-mobile-nav{visibility:hidden!important}')
                 page.evaluate('artSet(false)')
             assert overview.locator(".zip-ability-entry").count() == 4
             assert overview.locator(".zip-ability-entry h3").all_text_contents() == page.evaluate("currentHero.abilities.map(a=>a.name)")
