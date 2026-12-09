@@ -394,7 +394,7 @@
   },more));
   more.prepend(el('span','','⋯'));mobileNav.append(more);document.body.append(mobileNav);
   // Observe actual chrome dimensions, not a legacy mobile header constant.
-  // No scroll listener: native sticky positioning handles the scroll itself.
+  // Native sticky layout uses a shared measured offset for the scroll-direction header.
   const stickyHeader=document.querySelector('header.top'),inlineNav=byId('nav');
   function syncStickyOffsets(){
     if(!stickyHeader)return;
@@ -410,6 +410,28 @@
     if(inlineNav)chromeObserver.observe(inlineNav);
   }
   window.addEventListener('resize',syncStickyOffsets,{passive:true});
+  // Ignore tiny scroll reversals; a short intentional upward scroll reveals the header.
+  // Keep the DOM height unchanged and coalesce scroll events into a single frame.
+  const chromeRoot=document.documentElement;
+  let lastScrollY=Math.max(0,window.scrollY),travel=0,scrollFrame=0;
+  function setHeaderHidden(hidden){chromeRoot.toggleAttribute('data-ux-header-hidden',hidden)}
+  function revealHeader(){setHeaderHidden(false);travel=0;lastScrollY=Math.max(0,window.scrollY)}
+  function updateHeaderDirection(){
+    scrollFrame=0;
+    const y=Math.max(0,Math.min(window.scrollY,chromeRoot.scrollHeight-innerHeight));
+    const delta=y-lastScrollY;lastScrollY=y;
+    if(y<=8||stickyHeader?.querySelector(':focus-visible')){setHeaderHidden(false);travel=0;return}
+    if(!delta)return;
+    if(Math.sign(delta)!==Math.sign(travel))travel=0;
+    travel+=delta;
+    if(travel>=12&&y>=(stickyHeader?.offsetHeight||66)){setHeaderHidden(true);travel=0}
+    else if(travel<=-8){setHeaderHidden(false);travel=0}
+  }
+  window.addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(updateHeaderDirection)},{passive:true});
+  stickyHeader?.addEventListener('focusin',revealHeader);
+  window.addEventListener('hashchange',revealHeader);
+  window.addEventListener('pageshow',revealHeader);
+
   function syncMobile(){const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['compare','tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
   // Guide progress shares the existing version-2 core state, so backups include it.
   const continueReading=button('',()=>go('learn/'+state.lastChapter),'ux-continue');continueReading.hidden=true;
