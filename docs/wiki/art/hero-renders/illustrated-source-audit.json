@@ -1,0 +1,1187 @@
+{
+  "source": "https://api.deadlock-api.com/v1/assets/images",
+  "scope": "44 named released guide heroes; reference URLs only",
+  "approved": 0,
+  "heroes": [
+    {
+      "hero": "Abrams",
+      "status": "unreviewed",
+      "codenames": [
+        "abrams",
+        "atlas",
+        "bull"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Apollo",
+      "status": "unreviewed",
+      "codenames": [
+        "apollo",
+        "fencer"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Baba",
+      "status": "unreviewed",
+      "codenames": [
+        "baba"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp",
+        "vote_sticker",
+        "vote_sticker_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Bebop",
+      "status": "unreviewed",
+      "codenames": [
+        "bebop"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Billy",
+      "status": "unreviewed",
+      "codenames": [
+        "billy",
+        "punkgoat"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Calico",
+      "status": "unreviewed",
+      "codenames": [
+        "calico",
+        "nano"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Celeste",
+      "status": "unreviewed",
+      "codenames": [
+        "celeste",
+        "unicorn"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Deadman Danny",
+      "status": "unreviewed",
+      "codenames": [
+        "deadman danny",
+        "deadman_danny",
+        "deadmandanny",
+        "deadpack"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp",
+        "vote_sticker",
+        "vote_sticker_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Drifter",
+      "status": "unreviewed",
+      "codenames": [
+        "drifter"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Dynamo",
+      "status": "unreviewed",
+      "codenames": [
+        "dynamo",
+        "sumo"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Graves",
+      "status": "unreviewed",
+      "codenames": [
+        "graves",
+        "necro"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Grey Talon",
+      "status": "unreviewed",
+      "codenames": [
+        "archer",
+        "grey talon",
+        "grey_talon",
+        "greytalon",
+        "orion"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Haze",
+      "status": "unreviewed",
+      "codenames": [
+        "haze"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Holliday",
+      "status": "unreviewed",
+      "codenames": [
+        "astro",
+        "holliday"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Infernus",
+      "status": "unreviewed",
+      "codenames": [
+        "inferno",
+        "infernus"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Ivy",
+      "status": "unreviewed",
+      "codenames": [
+        "ivy",
+        "tengu"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Kelvin",
+      "status": "unreviewed",
+      "codenames": [
+        "kelvin"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Lady Geist",
+      "status": "unreviewed",
+      "codenames": [
+        "ghost",
+        "lady geist",
+        "lady_geist",
+        "ladygeist",
+        "spectre"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Lash",
+      "status": "unreviewed",
+      "codenames": [
+        "lash"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "McGinnis",
+      "status": "unreviewed",
+      "codenames": [
+        "engineer",
+        "forge",
+        "mcginnis"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Mina",
+      "status": "unreviewed",
+      "codenames": [
+        "mina",
+        "vampirebat"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Mirage",
+      "status": "unreviewed",
+      "codenames": [
+        "mirage"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Mo & Krill",
+      "status": "unreviewed",
+      "codenames": [
+        "digger",
+        "krill",
+        "mo & krill",
+        "mo_krill",
+        "mokrill"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Nurse Harrow",
+      "status": "unreviewed",
+      "codenames": [
+        "nurse",
+        "nurse harrow",
+        "nurse_harrow",
+        "nurseharrow"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp",
+        "vote_sticker",
+        "vote_sticker_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Paige",
+      "status": "unreviewed",
+      "codenames": [
+        "bookworm",
+        "paige"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Paradox",
+      "status": "unreviewed",
+      "codenames": [
+        "chrono",
+        "paradox"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Pocket",
+      "status": "unreviewed",
+      "codenames": [
+        "pocket",
+        "synth"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Rat King",
+      "status": "unreviewed",
+      "codenames": [
+        "rat king",
+        "rat_king",
+        "ratking"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp",
+        "vote_sticker",
+        "vote_sticker_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Rem",
+      "status": "unreviewed",
+      "codenames": [
+        "familiar",
+        "rem"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Seven",
+      "status": "unreviewed",
+      "codenames": [
+        "gigawatt",
+        "seven"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Shiv",
+      "status": "unreviewed",
+      "codenames": [
+        "shiv"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Silver",
+      "status": "unreviewed",
+      "codenames": [
+        "silver",
+        "werewolf"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Sinclair",
+      "status": "unreviewed",
+      "codenames": [
+        "magician",
+        "sinclair"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Solomon",
+      "status": "unreviewed",
+      "codenames": [
+        "chessmaster",
+        "solomon"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp",
+        "vote_sticker",
+        "vote_sticker_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "The Doorman",
+      "status": "unreviewed",
+      "codenames": [
+        "doorman",
+        "the doorman",
+        "the_doorman",
+        "thedoorman"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Venator",
+      "status": "unreviewed",
+      "codenames": [
+        "priest",
+        "venator"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Victor",
+      "status": "unreviewed",
+      "codenames": [
+        "frank",
+        "victor"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Vindicta",
+      "status": "unreviewed",
+      "codenames": [
+        "hornet",
+        "vindicta"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Violet",
+      "status": "unreviewed",
+      "codenames": [
+        "artist",
+        "violet"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp",
+        "vote_sticker",
+        "vote_sticker_webp"
+      ],
+      "candidates": [
+        {
+          "index_path": "main_menu/hero_release_vote/hero_artist_name.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_artist_name.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_artist_name.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_artist_name.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_artist.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_artist.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_artist.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_artist.webp"
+        }
+      ]
+    },
+    {
+      "hero": "Viscous",
+      "status": "unreviewed",
+      "codenames": [
+        "viscous"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Vyper",
+      "status": "unreviewed",
+      "codenames": [
+        "kali",
+        "viper",
+        "vyper"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Warden",
+      "status": "unreviewed",
+      "codenames": [
+        "warden"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Wraith",
+      "status": "unreviewed",
+      "codenames": [
+        "wraith"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    },
+    {
+      "hero": "Yamato",
+      "status": "unreviewed",
+      "codenames": [
+        "yamato"
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ],
+      "candidates": []
+    }
+  ]
+}
