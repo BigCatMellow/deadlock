@@ -367,7 +367,7 @@
       const section=el('section','ux-search-group');section.append(el('h3','',name+' · '+results.length));
       const list=expanded.has(name)?results:results.slice(0,5);
       for(const r of list){
-        const b=button('',()=>{rememberSearch(q);if(r.term){searchDialog.close();window.companionLearning.openTerm(r.term,byId('globalButton'))}else if(r.item){if(!window.CompanionItemTips){searchDialog.close();openItem(r.item)}}else go(r.go)},'ux-search-result');
+        const b=button('',()=>{rememberSearch(q);if(r.term){searchDialog.close();window.companionLearning.openTerm(r.term,matchMedia('(max-width:760px)').matches?more:byId('globalButton'))}else if(r.item){if(!window.CompanionItemTips){searchDialog.close();openItem(r.item)}}else go(r.go)},'ux-search-result');
         if(r.item)b.dataset.item=r.item;
         b.innerHTML=(r.art||'')+'<span><strong>'+esc(r.name)+'</strong><small>'+esc(r.reason)+'</small></span>';section.append(b)
       }
@@ -390,48 +390,9 @@
   }
   const more=button('More',()=>modal('more','More tools',(body,footer,d)=>{
     for(const [id,label] of [['compare','Compare heroes'],['tracker','Playtests'],['learn','Learn Deadlock']])body.append(button(label,()=>{d.close();go(id)},'ux-selection'));
-    body.append(button('Glossary',()=>{d.close();window.companionLearning.open(more)},'ux-selection'),button('Settings',()=>{d.close();settings(more)},'ux-selection'));footer.append(button('Done',()=>d.close()))
+    body.append(button('Search',()=>{d.close();byId('globalButton').click()},'ux-selection'),button('Glossary',()=>{d.close();window.companionLearning.open(more)},'ux-selection'),button('Settings',()=>{d.close();settings(more)},'ux-selection'));footer.append(button('Done',()=>d.close()))
   },more));
   more.prepend(el('span','','⋯'));mobileNav.append(more);document.body.append(mobileNav);
-  // Observe actual chrome dimensions, not a legacy mobile header constant.
-  // Native sticky layout uses a shared measured offset for the scroll-direction header.
-  const stickyHeader=document.querySelector('header.top'),inlineNav=byId('nav');
-  function syncStickyOffsets(){
-    if(!stickyHeader)return;
-    const root=document.documentElement,headerHeight=stickyHeader.getBoundingClientRect().height;
-    const navHeight=inlineNav?.getBoundingClientRect().height||0;
-    root.style.setProperty('--ux-header-height',headerHeight+'px');
-    root.style.setProperty('--ux-inline-nav-height',navHeight+'px');
-  }
-  syncStickyOffsets();
-  if(typeof ResizeObserver==='function'){
-    const chromeObserver=new ResizeObserver(syncStickyOffsets);
-    if(stickyHeader)chromeObserver.observe(stickyHeader);
-    if(inlineNav)chromeObserver.observe(inlineNav);
-  }
-  window.addEventListener('resize',syncStickyOffsets,{passive:true});
-  // Ignore tiny scroll reversals; a short intentional upward scroll reveals the header.
-  // Keep the DOM height unchanged and coalesce scroll events into a single frame.
-  const chromeRoot=document.documentElement;
-  let lastScrollY=Math.max(0,window.scrollY),travel=0,scrollFrame=0;
-  function setHeaderHidden(hidden){chromeRoot.toggleAttribute('data-ux-header-hidden',hidden)}
-  function revealHeader(){setHeaderHidden(false);travel=0;lastScrollY=Math.max(0,window.scrollY)}
-  function updateHeaderDirection(){
-    scrollFrame=0;
-    const y=Math.max(0,Math.min(window.scrollY,chromeRoot.scrollHeight-innerHeight));
-    const delta=y-lastScrollY;lastScrollY=y;
-    if(y<=8||stickyHeader?.querySelector(':focus-visible')){setHeaderHidden(false);travel=0;return}
-    if(!delta)return;
-    if(Math.sign(delta)!==Math.sign(travel))travel=0;
-    travel+=delta;
-    if(travel>=12&&y>=(stickyHeader?.offsetHeight||66)){setHeaderHidden(true);travel=0}
-    else if(travel<=-8){setHeaderHidden(false);travel=0}
-  }
-  window.addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(updateHeaderDirection)},{passive:true});
-  stickyHeader?.addEventListener('focusin',revealHeader);
-  window.addEventListener('hashchange',revealHeader);
-  window.addEventListener('pageshow',revealHeader);
-
   function syncMobile(){const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['compare','tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
   // Guide progress shares the existing version-2 core state, so backups include it.
   const continueReading=button('',()=>go('learn/'+state.lastChapter),'ux-continue');continueReading.hidden=true;
@@ -443,6 +404,14 @@
   const top=document.querySelector('.top-controls');top.append(settingsButton);
   const searchButton=byId('globalButton');searchButton.textContent='Search';searchButton.setAttribute('aria-label','Search');searchButton.title='Search (Ctrl+K)';
   const glossaryButton=top.querySelector('.dl-glossary-open');if(glossaryButton){glossaryButton.textContent='?';glossaryButton.setAttribute('aria-label','Glossary');glossaryButton.title='Glossary'}
+  // Rehome the original live controls, preserving listeners and keyboard shortcuts.
+  const oldHeader=document.querySelector('header.top'),sidebar=byId('nav');
+  const brand=oldHeader.querySelector('.wordmark');
+  brand.classList.add('ux-sidebar-brand');sidebar.prepend(brand);
+  top.classList.add('ux-sidebar-tools');top.setAttribute('role','group');top.setAttribute('aria-label','Companion utilities');sidebar.append(top);
+  oldHeader.remove();
+  document.documentElement.classList.add('ux-sidebar-layout');
+  searchDialog.addEventListener('close',()=>{if(matchMedia('(max-width:760px)').matches&&!document.querySelector('dialog[open]'))more.focus({preventScroll:true})});
   byId('exportData').closest('.panel').classList.add('ux-backup-panel');
   const homeTools=byId('homeTools');homeTools.previousElementSibling.classList.add('ux-hidden');homeTools.classList.add('ux-hidden');
   function updateHome(){

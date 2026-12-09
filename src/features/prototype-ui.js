@@ -62,6 +62,7 @@
       const g=make('div','proto-group',label);g.setAttribute('aria-hidden','true');nav.append(g);
       for(const id of ids){const a=nav.querySelector('[data-nav="'+id+'"]');if(a)nav.append(a)}
     }
+    const utilities=nav.querySelector('.ux-sidebar-tools');if(utilities)nav.append(utilities);
   }
   const ink={'single shots':'single','bursts':'burst','full auto':'auto','spread':'spread','beam':'beam','splash':'splash'};
   const profile=document.getElementById('profileContent');
