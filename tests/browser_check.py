@@ -250,17 +250,36 @@ with sync_playwright() as p:
         })""")
         assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
         # Ability icons must fit their grid track, leaving a readable gap to the text.
-        for hero in ("wraith", "haze"):
+        for hero in ("wraith", "haze", "victor", "deadman-danny"):
             page.evaluate("(h)=>go('hero/'+h+'/abilities')", hero)
+            page.wait_for_function("(h)=>currentHero?.id===h && profileTab==='abilities'", arg=hero)
             page.locator("#profile .proto-ability-panel .ability").first.wait_for()
             assert page.locator("#profile .proto-ability-panel .ability").evaluate_all("""rows => rows.length === 4 && rows.every(row => {
                 const icon = row.querySelector(".avatar").getBoundingClientRect();
-                const copy = row.querySelector(":scope > div:nth-child(2)").getBoundingClientRect();
+                const copy = row.querySelector(".proto-ability-copy").getBoundingClientRect();
                 const heading = row.querySelector("h3").getBoundingClientRect();
                 const desc = row.querySelector("p").getBoundingClientRect();
                 return copy.left - icon.right >= 10 && heading.bottom <= desc.top &&
                     Math.abs((icon.top+icon.bottom)/2 - (copy.top+copy.bottom)/2) <= 2;
             })"""), f"{hero}: icon/text alignment at {width}px"
+            rows=page.locator("#profile .proto-ability-panel .ability")
+            assert rows.locator(".proto-ability-slot").all_text_contents() == ["Ability 01","Ability 02","Ability 03","Ability 04"]
+            assert rows.locator(".proto-ability-header h3").all_text_contents() == page.evaluate("currentHero.abilities.map(a=>a.name)")
+            assert rows.locator(".proto-ability-copy p").all_text_contents() == page.evaluate("currentHero.abilities.map(a=>a.effect)")
+            assert rows.evaluate_all("""rows=>rows.every((row,i)=>{
+                const head=row.querySelector('.proto-ability-header'), section=row.querySelector('.proto-synergy');
+                const h=head.getBoundingClientRect(), b=section.getBoundingClientRect(), r=row.getBoundingClientRect();
+                return getComputedStyle(head).backgroundColor!==getComputedStyle(row).backgroundColor &&
+                    b.top>=h.bottom-1 && b.width>=r.width-3 &&
+                    (!i || r.top-rows[i-1].getBoundingClientRect().bottom>=15);
+            })""")
+            assert rows.locator(".proto-synergy-item").evaluate_all("""entries=>entries.every(e=>{
+                const button=e.querySelector('button[data-item]'), b=button.getBoundingClientRect(), r=e.getBoundingClientRect();
+                const style=getComputedStyle(e);
+                return b.height>=44 && b.left>=r.left-1 && b.right<=r.right+1 &&
+                    style.borderTopWidth==='0px' && style.borderBottomWidth==='0px';
+            })""")
+            assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
         page.evaluate("go('hero/wraith/abilities')")
         page.locator("#profile .tabbar [data-tab='overview']").click()
         for hero in ("haze", "abrams", "mo-krill", "deadman-danny", "wraith"):
