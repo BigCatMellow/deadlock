@@ -1,0 +1,1110 @@
+{
+  "expected": 44,
+  "acquired": 44,
+  "official": 18,
+  "composed": 26,
+  "missing": [],
+  "heroes": [
+    {
+      "id": "venator",
+      "name": "Venator",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/a8fcf6c0e81b0fc764cb294caeba6cfd583e69a3.png",
+      "announcement": "Some Are Merciful, The Venator Is Not",
+      "reference_match": true,
+      "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/venator/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 224760,
+      "sha256": "a782ce90febe0f3cfd66162ecba71d08efb14be7ad7bb3efd110a26e5f4a466b",
+      "source_sha256": "d05c27e86630410dbeb2cd16fa28ac7907eee0263d9a3bc1fd11fb808b721d63",
+      "visual_review": "reference-match",
+      "kind": "official-release-card"
+    },
+    {
+      "id": "apollo",
+      "name": "Apollo",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/0aab19877fe18e934963918a7cb4f80364adc22d.png",
+      "announcement": "Apollo - A Cut Above",
+      "reference_match": true,
+      "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/apollo/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 270356,
+      "sha256": "862f9bb13a79cbaaf3165e62ca3fbda6e9bafdd199f91da2eb5ee841d7775630",
+      "source_sha256": "8ff1542dbc117767f68732017390e8d8820f9de2ef075f25b37c4bbc1ea8bbf9",
+      "visual_review": "reference-match",
+      "kind": "official-release-card"
+    },
+    {
+      "id": "celeste",
+      "name": "Celeste",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/a8b1361481f9292802bb6592cf79733971efa76f.png",
+      "announcement": "Introducing The Dazzling Celeste",
+      "reference_match": true,
+      "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/celeste/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 276334,
+      "sha256": "1b35b508b38bf35f2d439beab7d5ef7252fce1ac54ed9884e56801f4982a44e1",
+      "source_sha256": "e21e4d43556066bf7e7143b7c4567cbed18c14635f6d00dcd57af13c136bc0fc",
+      "visual_review": "reference-match",
+      "kind": "official-release-card"
+    },
+    {
+      "id": "billy",
+      "name": "Billy",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/6155ec51cb83504f4649748ee9be6cce27920329.png",
+      "announcement": "Billy Comes in Swinging",
+      "reference_match": true,
+      "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/billy/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 268274,
+      "sha256": "129f8c7ec5fdae7d3e07d1bd584f57c1dc1bdb0323fe4cc7c8794176da2d28f3",
+      "source_sha256": "c8968e86348a0c9a61a5facdd2cb1644d7115bd18d0d2b833c9161de2749b4e7",
+      "visual_review": "reference-match",
+      "kind": "official-release-card"
+    },
+    {
+      "id": "paige",
+      "name": "Paige",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/32461f95d508f369b02dd703d0a9c254c037bb34.png",
+      "announcement": "Paige Writes Her Own Story",
+      "reference_match": true,
+      "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/paige/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 259162,
+      "sha256": "37921f105738d3a388d1742fa7090b2231d88d040dc5d7a984d9f8d3048cda35",
+      "source_sha256": "a68f73276337ba2b3ee684c92346d56ddd14229e670fab6fe6e93d9280609d19",
+      "visual_review": "reference-match",
+      "kind": "official-release-card"
+    },
+    {
+      "id": "graves",
+      "name": "Graves",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/c167b4a0c1c8e9df56e26fa7989e1b8d8c2e58e2.png",
+      "announcement": "Graves Prefers The Dead",
+      "reference_match": false,
+      "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/graves/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 275032,
+      "sha256": "f89cacfaf2b6bc6623c8d641bc9356637b96b3de65dcb92d2d07a7e03f2bb30e",
+      "source_sha256": "0e11093626a8037aa12aaeb4423a8b439a764d4aab64951a4540caa82b0b889c",
+      "visual_review": "pending",
+      "kind": "official-release-card"
+    },
+    {
+      "id": "mina",
+      "name": "Mina",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/13d1ac53868b9396831235f78b9317d4d417a695.png",
+      "announcement": "Six New Heroes",
+      "reference_match": true,
+      "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/mina/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 262562,
+      "sha256": "bdcbaecc1fb38306afef284eb90812efa90d839740751877eedca6990d0f3cf9",
+      "source_sha256": "06a07ba530ce4c48095327d77fa918478d600bb60b43f7ed3cfe8d84da4314ef",
+      "visual_review": "reference-match",
+      "kind": "official-release-card"
+    },
+    {
+      "id": "drifter",
+      "name": "Drifter",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/effac101dabe092cef4b6eacc2fe486de845816f.png",
+      "announcement": "Drifter Emerges from the Shadows",
+      "reference_match": false,
+      "source_visual_match": true,
+      "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+      "discovery_evidence": "https://gamevigil.com/games/deadlock/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/drifter/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 225260,
+      "sha256": "fba76500ae4e2f4d5fed9611cb68e386e51f13a0fd420d9343b1bfec6b664d6f",
+      "source_sha256": "281c7e6972d178461a039047285cd3c175c4c7fc9ce96d49b534953ea8f8766f",
+      "visual_review": "source-visually-matched",
+      "kind": "official-release-card"
+    },
+    {
+      "id": "victor",
+      "name": "Victor",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/5f17579aa198931ee073ad9540e2b044b80ea333.png",
+      "announcement": "You Can't Kill Victor",
+      "reference_match": false,
+      "source_visual_match": true,
+      "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+      "discovery_evidence": "https://gamevigil.com/games/deadlock/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/victor/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 192912,
+      "sha256": "6a6941fa1f69408d19f8d77afc2f90cc4f10f0dd6bc93fd34de3b5f05bcd24b3",
+      "source_sha256": "bab1864c81e3c34b9e8c67e20d3acd4caa5d7e7434ee806ae9bb9f215ca2386f",
+      "visual_review": "source-visually-matched",
+      "kind": "official-release-card"
+    },
+    {
+      "id": "the-doorman",
+      "name": "The Doorman",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/c92f11d8ea510f5eea50f229f2ad06a0e56ba708.png",
+      "announcement": "The Doorman, at your Service",
+      "reference_match": false,
+      "source_visual_match": true,
+      "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+      "discovery_evidence": "https://gamevigil.com/games/deadlock/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/the-doorman/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 240674,
+      "sha256": "9f86ac37e0e15ad3ced23a7b258db0dab3b0b7e619dd9a7c1354604cef2318c1",
+      "source_sha256": "af86e8019aebe05dc267cd8ecc78454a7210261e29ce2da70482175729883d32",
+      "visual_review": "source-visually-matched",
+      "kind": "official-release-card"
+    },
+    {
+      "id": "silver",
+      "name": "Silver",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/0841efa2500ec2bf46ca991f4df8150748d8defa.png",
+      "announcement": "The Curse Beckons for Silver",
+      "reference_match": false,
+      "source_visual_match": true,
+      "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+      "discovery_evidence": "https://gamevigil.com/games/deadlock/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/silver/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 254094,
+      "sha256": "5d1b17bdbeac9f9a13c6b19b959b8307022b224fd301ebceda869d3ec1657a4d",
+      "source_sha256": "46c099633e6ab71d6b8b948f12bcfb25817338d1c81e525dd3ca171fdfd272c6",
+      "visual_review": "source-visually-matched",
+      "kind": "official-release-card"
+    },
+    {
+      "id": "nurse-harrow",
+      "name": "Nurse Harrow",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/11ea258a7732d9a48d1f0b679d4aaf7f51292230.png",
+      "announcement": "Shh... This Won't Hurt a Bit.",
+      "reference_match": false,
+      "source_visual_match": false,
+      "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+      "discovery_evidence": "https://deadlock-update.com/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/nurse-harrow/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 264766,
+      "sha256": "7f71719a1af2ef876ee8d162ae9960ed66c26bf763d07f4fbd9be331890daf01",
+      "source_sha256": "231ba7ab9416cc9812f014176ac3a8aaa49cdc1819cee865f22919b940f6e448",
+      "visual_review": "pending",
+      "kind": "official-release-card"
+    },
+    {
+      "id": "violet",
+      "name": "Violet",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/8c5131174ced00e11e346cc1c3cb4d7c69013370.png",
+      "announcement": "Paint the Town",
+      "reference_match": false,
+      "source_visual_match": false,
+      "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+      "discovery_evidence": "https://deadlock-update.com/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/violet/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 283502,
+      "sha256": "750a6046b83df89401c1267727acb041ee36f075f0edec40060f2a829e4eaad8",
+      "source_sha256": "10595f17ea8e6b6f60494ff6a48ed0e5e1dbd9de8e61b3c49165bc7ba31d8858",
+      "visual_review": "pending",
+      "kind": "official-release-card"
+    },
+    {
+      "id": "deadman-danny",
+      "name": "Deadman Danny",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/02829fc9750a193799ea05d6e0ab0ef78b0cffa0.png",
+      "announcement": "Fairfax Industries Employee Spotlight",
+      "reference_match": false,
+      "source_visual_match": false,
+      "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+      "discovery_evidence": "https://deadlock-update.com/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/deadman-danny/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 270668,
+      "sha256": "ec11d64cdbc78d10ef9a8d53e86d8dfbf5ae2bf7fa1707eb4c21fedaee01a858",
+      "source_sha256": "06a890b05b5f63c7db73e0a0d9037746ae437abea0321d55bc1b028a5b4bec05",
+      "visual_review": "pending",
+      "kind": "official-release-card"
+    },
+    {
+      "id": "solomon",
+      "name": "Solomon",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/23db53380c461b7f978c620d5607f9b23271e10c.png",
+      "announcement": "Make Your Move.",
+      "reference_match": false,
+      "source_visual_match": false,
+      "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+      "discovery_evidence": "https://deadlock-update.com/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/solomon/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 236562,
+      "sha256": "532b025f635e1b63e8dfbebcac86773630d5c6a100ab12cb2b4411e8a5de94ba",
+      "source_sha256": "423b08d5c4ba5833a5d4ce5b704f45afa0db98a7a8e7f79f4d53e3c6247db738",
+      "visual_review": "pending",
+      "kind": "official-release-card"
+    },
+    {
+      "id": "rem",
+      "name": "Rem",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/6c73693f5bc1ae125ff877ba896f5d87997a45e8.png",
+      "announcement": "Rem Enters The City That Never Sleeps",
+      "reference_match": false,
+      "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+      "discovery_evidence": "https://steamdb.info/patchnotes/21655833/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/rem/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 229210,
+      "sha256": "9ef55133c1e3eb3263db7a8e154ec1bd4769512b101cd8e710ca2834532367fc",
+      "source_sha256": "f07c9850d17a10e1d587d7ede08b567ccb944ba9db490abfd1482aaf7dd85ce2",
+      "visual_review": "pending",
+      "kind": "official-release-card"
+    },
+    {
+      "id": "baba",
+      "name": "Baba",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/720ba4e0f1b1ed105708f7b15cdfc7ad95bfdb30.png",
+      "announcement": "Mind the Birds!",
+      "reference_match": false,
+      "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+      "discovery_evidence": "https://deadlock-update.com/post/1845383656397580",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/baba/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 254574,
+      "sha256": "f51247906dfdb9f9c58986d555992905bd84c5636374b56a3ac98b264d6c5179",
+      "source_sha256": "cac1c6c8ee63eb4f21e5874c3ac11ff4cdb4630add124444180c1d0c1a4c970e",
+      "visual_review": "pending",
+      "kind": "official-release-card"
+    },
+    {
+      "id": "rat-king",
+      "name": "Rat King",
+      "source": "https://clan.fastly.steamstatic.com/images/45164767/40a0a47432b4e8c857d40152295f1551702c1012.png",
+      "announcement": "Listen up, Crumbums! Your King is here.",
+      "reference_match": false,
+      "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+      "discovery_evidence": "https://changelog.frogtech.dev/listen-up-crumbums-your-king-is-here",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "status": "acquired",
+      "path": "docs/wiki/art/hero-intros/rat-king/release.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 228658,
+      "sha256": "bf2414b73596f160ad3dd65dfda7805714c6456dd8de1fafd486a4d389ed53bb",
+      "source_sha256": "5d422be2d23c232e585b4b41a244a2cac504d4a5b89585f0eb7bfe28eda52156",
+      "visual_review": "pending",
+      "kind": "official-release-card"
+    },
+    {
+      "name": "Abrams",
+      "id": "abrams",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/abrams/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 274914,
+      "sha256": "ac51e6b6ea6e3deaae9e46613bb3c342e3f6619f6e15a103c78238130e6dfd1a",
+      "source": "https://cdn.deadlock.wiki/Abrams_Render.png",
+      "source_page": "https://deadlock.wiki/File:Abrams_Render.png",
+      "source_dimensions": [
+        1639,
+        1440
+      ],
+      "source_sha256": "8a052ae82829e9f388335c60d3c1c8b6d8da41c80cee12262d1c33dd1c88fb06",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/abrams_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/abrams.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Bebop",
+      "id": "bebop",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/bebop/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 254870,
+      "sha256": "526948d3cb7b494753e149dbed904597879e633a173f68cdd7e81e659ad1009e",
+      "source": "https://cdn.deadlock.wiki/Bebop_Render.png",
+      "source_page": "https://deadlock.wiki/File:Bebop_Render.png",
+      "source_dimensions": [
+        1632,
+        1440
+      ],
+      "source_sha256": "c33877c07a2a5f1241737396c980cca80942538bae4eb5665158491e1d445b23",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/bebop_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/bebop.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Calico",
+      "id": "calico",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/calico/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 197594,
+      "sha256": "6ac8aeea9243f9e1bc86563daec04301c954bd510fbba1668f0f43898a9f9330",
+      "source": "https://cdn.deadlock.wiki/Calico_Render.png",
+      "source_page": "https://deadlock.wiki/File:Calico_Render.png",
+      "source_dimensions": [
+        1760,
+        1440
+      ],
+      "source_sha256": "1f9731ba0144b01321cbbf6ab90ebcce76869302eb1f9bdbac9e426e1ef6d401",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/calico_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/calico.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Dynamo",
+      "id": "dynamo",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/dynamo/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 302972,
+      "sha256": "fa19a1e674864a014a06e7eee0580d43dcb3ba60d899b953cafda7beb3d83954",
+      "source": "https://cdn.deadlock.wiki/Dynamo_Render.png",
+      "source_page": "https://deadlock.wiki/File:Dynamo_Render.png",
+      "source_dimensions": [
+        1479,
+        1440
+      ],
+      "source_sha256": "6192f59f8ad6c1460030116afa3e7cb1fff8f8921f004d496f1b1e18ccb7bc3d",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/dynamo_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/dynamo.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Grey Talon",
+      "id": "grey-talon",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/grey-talon/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 240658,
+      "sha256": "4be179be15ac937ebf399d653414e58e75417e690b5a989048f2bb2fb98b8058",
+      "source": "https://cdn.deadlock.wiki/Grey_Talon_Render.png",
+      "source_page": "https://deadlock.wiki/File:Grey_Talon_Render.png",
+      "source_dimensions": [
+        1698,
+        1440
+      ],
+      "source_sha256": "8726474d36cf16252a82bf7f3108080b4e7f72b0ec994f5edd906d08c623053b",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/grey_talon_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/grey_talon.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Haze",
+      "id": "haze",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/haze/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 211868,
+      "sha256": "f84d7130181caaaac0af2fc5fdbccb234223a6cfd159437405aa2bd0326ab51e",
+      "source": "https://cdn.deadlock.wiki/Haze_Render.png",
+      "source_page": "https://deadlock.wiki/File:Haze_Render.png",
+      "source_dimensions": [
+        1508,
+        1440
+      ],
+      "source_sha256": "3056dea015121c1d92c5458db138afa6733e094e1270c82d8007b11f74da84b8",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/haze_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/haze.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Holliday",
+      "id": "holliday",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/holliday/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 241244,
+      "sha256": "ea2453e42b3c6ed34ab9a28cf9392fa790a87c00010634293aa735e78d01938a",
+      "source": "https://cdn.deadlock.wiki/Holliday_Render.png",
+      "source_page": "https://deadlock.wiki/File:Holliday_Render.png",
+      "source_dimensions": [
+        1112,
+        1024
+      ],
+      "source_sha256": "0f2c0f7db3c2305c099e6c1f2516ad691aa43cca8d11bf287a8f4b3be38e93e8",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/astro_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/holliday.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Infernus",
+      "id": "infernus",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/infernus/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 232080,
+      "sha256": "87f4f9267f56317994658c4795a1f40e05ffb02eb6adeec21fb45d02dfe9bc90",
+      "source": "https://cdn.deadlock.wiki/Infernus_Render.png",
+      "source_page": "https://deadlock.wiki/File:Infernus_Render.png",
+      "source_dimensions": [
+        1754,
+        1440
+      ],
+      "source_sha256": "1750119fe3de70bbf0ac798544a1a21090f6fa7fd1711f9d32497ac2f48bd7d2",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/infernus_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/infernus.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Ivy",
+      "id": "ivy",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/ivy/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 195716,
+      "sha256": "562387020ed08b329bb0552d8009106798c661312eddd46c312525d3bc3a7f01",
+      "source": "https://cdn.deadlock.wiki/Ivy_Render.png",
+      "source_page": "https://deadlock.wiki/File:Ivy_Render.png",
+      "source_dimensions": [
+        1713,
+        1440
+      ],
+      "source_sha256": "f8716da39b754d4d0f25b620b88252b4b261ffd4bd19798ba50b0db094fdae5a",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/ivy_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/ivy.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Kelvin",
+      "id": "kelvin",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/kelvin/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 290158,
+      "sha256": "30c8dc7f77dbdad5bf35169e7818573a2e8eafa57635ff49f76157a24d8346de",
+      "source": "https://cdn.deadlock.wiki/Kelvin_Render.png",
+      "source_page": "https://deadlock.wiki/File:Kelvin_Render.png",
+      "source_dimensions": [
+        1781,
+        1440
+      ],
+      "source_sha256": "4cf0be18bd38f892845bfcac00a56974e8d0872d216bf6f9012628cce880b45d",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/kelvin_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/kelvin.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Lady Geist",
+      "id": "lady-geist",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/lady-geist/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 251718,
+      "sha256": "a50bc89b6673ee1081ce618241723ccfe725a905fe61282090c746bcea798443",
+      "source": "https://cdn.deadlock.wiki/Lady_Geist_Render.png",
+      "source_page": "https://deadlock.wiki/File:Lady_Geist_Render.png",
+      "source_dimensions": [
+        1834,
+        1440
+      ],
+      "source_sha256": "9a36e996267a7380e01168b0f900af2720dd339513da2ea73de149f067ba901d",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/geist_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/lady_geist.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Lash",
+      "id": "lash",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/lash/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 231926,
+      "sha256": "5f90341ebd1426fad862c2f2080546c5f3495a81bcc0325bb66fdf78d22b7a1f",
+      "source": "https://cdn.deadlock.wiki/Lash_Render.png",
+      "source_page": "https://deadlock.wiki/File:Lash_Render.png",
+      "source_dimensions": [
+        1783,
+        1440
+      ],
+      "source_sha256": "5ce8e0c393d4d5c8a8cb81db3db51632bf45287fd0ad7e27fd5d965a5e26e4ac",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/lash_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/lash.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "McGinnis",
+      "id": "mcginnis",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/mcginnis/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 304626,
+      "sha256": "99bcb78ff7039bc8dc9398b1805369c2dbfe149ba54d1f4303a6b17362c8faa4",
+      "source": "https://cdn.deadlock.wiki/McGinnis_Render.png",
+      "source_page": "https://deadlock.wiki/File:McGinnis_Render.png",
+      "source_dimensions": [
+        1642,
+        1440
+      ],
+      "source_sha256": "ca10e2ee5256b33907ec2b5e7bdafc1ef5fda2a16f500cd025e672c1e98b44c3",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/mcginnis_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/mcginnis.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Mirage",
+      "id": "mirage",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/mirage/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 211954,
+      "sha256": "6858cdebf61048537c878187a486f401462e38a4ca4f1e9ec0dc9ef509eefbc0",
+      "source": "https://cdn.deadlock.wiki/Mirage_Render.png",
+      "source_page": "https://deadlock.wiki/File:Mirage_Render.png",
+      "source_dimensions": [
+        1555,
+        1440
+      ],
+      "source_sha256": "69bdb4527e881d557ce7fcb705e839fa18fc1f46b0b2914988b713c385cc68d4",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/mirage_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/mirage.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Mo & Krill",
+      "id": "mo-krill",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/mo-krill/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 238394,
+      "sha256": "1e10e957f48ffe7dd4e8015703bf9a82d7c4dfccc989ae9c1432eef8efb485a3",
+      "source": "https://cdn.deadlock.wiki/Mo_%26_Krill_Render.png",
+      "source_page": "https://deadlock.wiki/File:Mo_%26_Krill_Render.png",
+      "source_dimensions": [
+        1687,
+        1440
+      ],
+      "source_sha256": "0b0862b0c24a2a392616937e8b6e3756d9b87586505534e2aa080584c1970cc6",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/krill_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/mo_krill.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Paradox",
+      "id": "paradox",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/paradox/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 224334,
+      "sha256": "03887affde72425584c1207d80e5605b9fa5175bdcf611d5c1fdcc7d7bb94d93",
+      "source": "https://cdn.deadlock.wiki/Paradox_Render.png",
+      "source_page": "https://deadlock.wiki/File:Paradox_Render.png",
+      "source_dimensions": [
+        1704,
+        1440
+      ],
+      "source_sha256": "5f0ddc2fbcf936ce5976e884dea9e3556ee91cea59b449dc550e61dad9fc6875",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/paradox_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/paradox.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Pocket",
+      "id": "pocket",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/pocket/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 236268,
+      "sha256": "3dcbc9e6a5c236da6aaf7badce9165fa1dba91326be1849814908dfffe2c68c5",
+      "source": "https://cdn.deadlock.wiki/Pocket_Render.png",
+      "source_page": "https://deadlock.wiki/File:Pocket_Render.png",
+      "source_dimensions": [
+        1794,
+        1440
+      ],
+      "source_sha256": "f7bc9f4ea26531e09c411f7249b338b32e3cef4007a23dfa120d94b8554e4d15",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/pocket_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/pocket.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Seven",
+      "id": "seven",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/seven/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 271554,
+      "sha256": "b2a1ec15533b4c509212828f1cd70344e9bd9b98b48cb1705cf2224ca4381830",
+      "source": "https://cdn.deadlock.wiki/Seven_Render.png",
+      "source_page": "https://deadlock.wiki/File:Seven_Render.png",
+      "source_dimensions": [
+        1680,
+        1440
+      ],
+      "source_sha256": "9f493010c6d294fe10466c72dd051b2d6ff006e684d4209b289e662bb7164bbb",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/seven_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/seven.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Shiv",
+      "id": "shiv",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/shiv/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 230498,
+      "sha256": "5cdf2febfd7d44ef92a79299a0482fe1126db5bd3ab4f3ce483354c486233ace",
+      "source": "https://cdn.deadlock.wiki/Shiv_Render.png",
+      "source_page": "https://deadlock.wiki/File:Shiv_Render.png",
+      "source_dimensions": [
+        1808,
+        1440
+      ],
+      "source_sha256": "807543a7de23765f521c4f4d3dd10d6507f10ae1280b62a6c5f076e699bb7991",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/shiv_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/shiv.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Sinclair",
+      "id": "sinclair",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/sinclair/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 120606,
+      "sha256": "aba516ee90f52fe3f6f4edba5140c92ad642e352859b533e69d2f7821a264f55",
+      "source": "https://cdn.deadlock.wiki/Sinclair_Render.png",
+      "source_page": "https://deadlock.wiki/File:Sinclair_Render.png",
+      "source_dimensions": [
+        1562,
+        1440
+      ],
+      "source_sha256": "8a4217e3fd3dabe14e2cd51c6d6a9a88afaa614fb219877cf348423f67058bd0",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/magician_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/sinclair.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Vindicta",
+      "id": "vindicta",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/vindicta/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 276870,
+      "sha256": "124fa544b9e66d93e984bca20920277530c20eca9ecc9a524606b598adf62b85",
+      "source": "https://cdn.deadlock.wiki/Vindicta_Render.png",
+      "source_page": "https://deadlock.wiki/File:Vindicta_Render.png",
+      "source_dimensions": [
+        1613,
+        1440
+      ],
+      "source_sha256": "9991c4f3bb62da349eb367d35fdc34bc6fd7059b5c4c7e4d7df8a2ab9a09b40f",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/vindicta_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/vindicta.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Viscous",
+      "id": "viscous",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/viscous/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 244554,
+      "sha256": "43bcca62cec82af4aad2f3c871de482d844d6dd26402420ef45f34c4bcd28af3",
+      "source": "https://cdn.deadlock.wiki/Viscous_Render.png",
+      "source_page": "https://deadlock.wiki/File:Viscous_Render.png",
+      "source_dimensions": [
+        1750,
+        1440
+      ],
+      "source_sha256": "d337364070cca2aafd39cac2d3df839f6a4b48e11484d2dc40bfb6a7defd8aa1",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/viscous_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/viscous.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Vyper",
+      "id": "vyper",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/vyper/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 235234,
+      "sha256": "f5244af75c0d8187ba4ef117c40a6524225e82d8982fe01de463ebd102bcd710",
+      "source": "https://cdn.deadlock.wiki/Vyper_Render.png",
+      "source_page": "https://deadlock.wiki/File:Vyper_Render.png",
+      "source_dimensions": [
+        2080,
+        1440
+      ],
+      "source_sha256": "96717d307661cd63a6b658bcd6076a2af3631b2192942825b2f3f05f68bace16",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/vyper_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/vyper.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Warden",
+      "id": "warden",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/warden/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 204692,
+      "sha256": "fcfe71663a55e5ea3687cc48e0102d302ba1da79033af98a1f8ca31c0b7c008d",
+      "source": "https://cdn.deadlock.wiki/Warden_Render.png",
+      "source_page": "https://deadlock.wiki/File:Warden_Render.png",
+      "source_dimensions": [
+        1513,
+        1440
+      ],
+      "source_sha256": "19dcfd39ef9eb6566bcc25f8590635aaf6d6fea6ecc146b91f1ea69913ec9625",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/warden_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/warden.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Wraith",
+      "id": "wraith",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/wraith/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 209998,
+      "sha256": "0cb7a3b7209560b220ad01219d78a9da90dacb5d1c2510b98218711f629837c7",
+      "source": "https://cdn.deadlock.wiki/Wraith_Render.png",
+      "source_page": "https://deadlock.wiki/File:Wraith_Render.png",
+      "source_dimensions": [
+        1683,
+        1440
+      ],
+      "source_sha256": "1f3510ac705fcfa8da7baaa772ae5b3027ab88e0f82c636d77ccdf33b3476fd4",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/wraith_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/wraith.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    },
+    {
+      "name": "Yamato",
+      "id": "yamato",
+      "kind": "companion-composition",
+      "status": "acquired",
+      "visual_review": "deferred",
+      "path": "docs/wiki/art/hero-intros/yamato/composed-intro.webp",
+      "dimensions": [
+        2000,
+        1125
+      ],
+      "bytes": 210438,
+      "sha256": "c14b3b1d61b9474c111f3f61f7f10bf05353f263fcfeeb3b10dd761d600d67ab",
+      "source": "https://cdn.deadlock.wiki/Yamato_Render.png",
+      "source_page": "https://deadlock.wiki/File:Yamato_Render.png",
+      "source_dimensions": [
+        1543,
+        1440
+      ],
+      "source_sha256": "61a024557fb5de243a9a6725262ec47532a6172bca1a04d76ed6571e30a69bff",
+      "source_credit": "Valve Corporation; published game-pose image via Deadlock Wiki",
+      "background_source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/yamato_bg.png",
+      "wordmark_source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/yamato.svg",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_note": "Game pose cropped by community; composed into companion-specific title card; not an original Valve release card",
+      "attempts": []
+    }
+  ],
+  "visual_review": "deferred at owner request",
+  "activation": false
+}
