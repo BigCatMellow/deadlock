@@ -371,6 +371,12 @@ with sync_playwright() as p:
         page.locator("#itemFilterToggle").click()
         filters = page.locator("#ux-item-filters")
         filters.wait_for(state="visible")
+        # Keep every option on one line, including the longest purpose labels.
+        assert filters.locator('.ux-item-filter-options button').evaluate_all("""buttons => buttons.every(b => {
+            const range = document.createRange(); range.selectNodeContents(b);
+            return range.getClientRects().length === 1 && b.scrollWidth <= b.clientWidth;
+        })"""), f"{width}px: item filter label wrapped or overflowed"
+        assert filters.evaluate("e => e.scrollWidth <= e.clientWidth"), "item filters overflow horizontally"
         filters.get_by_role("button", name="Weapon", exact=True).click()
         filters.get_by_role("button", name="Tier 1", exact=True).click()
         filters.get_by_role("button", name=re.compile(r"^Show \d+ items$")).click()
