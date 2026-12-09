@@ -90,14 +90,6 @@
       const caption=host.querySelector('.section-art-label');
       if(caption&&caption.textContent!==spec.label)caption.textContent=spec.label;
     }
-    if(id==='profile'&&host){
-      const heading=host.querySelector('h1'),info=heading?.parentElement;
-      if(info){
-        let label=info.querySelector('[data-fx="city-dossier-label"]');
-        if(!label){label=make('div','dossier-label');info.prepend(label)}
-        if(label.textContent!==spec.label)label.textContent=spec.label;
-      }
-    }
     let credit=page.querySelector(':scope > [data-fx="city-credit"]');
     if(!credit){
       credit=make('p','credit');const link=document.createElement('a');
