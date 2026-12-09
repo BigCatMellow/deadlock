@@ -407,10 +407,33 @@ with sync_playwright() as p:
         assert page.evaluate("artSet(true); artCandidates('item:extendedmagazine').includes('../docs/wiki/art/game/items/extended-magazine.png')")
         page.evaluate("artSet(false)")
         page.evaluate("go('learn/section-4')")
-        page.locator(".zip-toc [data-chapter='section-4']").wait_for()
+        page.wait_for_function("location.hash==='#learn/fundamentals-8'")
+        page.locator("#fundamentals-8:visible").wait_for()
+        assert page.locator("#chapters .chapter").count() == 28
         assert page.locator("#chapters .chapter:visible").count() == 1
-        assert page.evaluate("state.readChapters.includes(\'section-4\')")
-        assert page.locator(".zip-toc [data-chapter='section-4']").get_attribute("aria-current") == "page"
+        assert page.locator("#chapters .chapter details").count() == 0
+        assert page.locator(".zip-toc [data-chapter='fundamentals-8']").get_attribute("aria-current") == "page"
+        assert page.evaluate("CompanionHandbook.completed().length === 0")
+        page.locator(".hb-complete button").click()
+        assert page.evaluate("CompanionHandbook.completed().includes('fundamentals-8')")
+        page.locator(".hb-complete button").click()
+        assert page.evaluate("CompanionHandbook.completed().length === 0")
+        page.locator(".hb-group[data-group='Advanced']").click()
+        page.locator("#advanced-1:visible").wait_for()
+        assert "farm priority" in page.locator("#advanced-1").inner_text().lower()
+        page.locator("#learnSearch").fill("Haunted Souls")
+        assert page.locator(".zip-toc button:visible").count() >= 2
+        page.locator("#learnSearch").fill("not-a-real-lesson-98765")
+        assert page.locator("#chapters .chapter:visible").count() == 0
+        assert page.get_by_text("No lessons match. Try another search.").is_visible()
+        page.locator("#learnSearch").fill("")
+        page.evaluate("go('learn/reference-quiz')")
+        page.locator("#reference-quiz:visible").wait_for()
+        assert not page.locator(".hb-answer").is_visible()
+        page.get_by_role("button",name="Show answer key").click()
+        assert page.locator(".hb-answer").is_visible()
+        assert page.evaluate("companionLearning.search('M1 carry').some(t=>t.name==='M1 carry')")
+        assert page.evaluate("document.documentElement.scrollWidth-innerWidth") <= 2
         page.evaluate("go('compare')")
         assert page.locator(".zip-versus").is_visible()
         assert page.locator(".zip-compare-stamp").count() == 4
@@ -508,8 +531,8 @@ with sync_playwright() as p:
             page.locator(".ux-mobile-nav button").click()
             page.locator("#ux-more").wait_for(state="visible")
             page.keyboard.press("Escape")
-        page.evaluate("go('learn/section-1')")
-        page.wait_for_function("state.lastChapter === 'section-1'")
+        page.evaluate("go('learn/fundamentals-1')")
+        page.wait_for_function("CompanionHandbook.current() === 'fundamentals-1'")
         page.evaluate("go('home')")
         page.locator(".ux-continue").wait_for(state="visible")
         assert page.locator("#home .hero-banner .actions button.primary").evaluate("""e => getComputedStyle(e).backgroundColor === getComputedStyle(document.querySelector("#nav a[aria-current=page]")).backgroundColor""")
