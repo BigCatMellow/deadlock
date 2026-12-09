@@ -5166,7 +5166,17 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     for(const {row,width,textWidth,separatorWidth,fontSize} of measurements){
       const available=width-separatorWidth;
       if(available-textWidth<16)row.setAttribute('data-deco-compact','');
-      if(textWidth>available&&available>1)row.style.fontSize=(fontSize*(available-1)/textWidth)+'px';
+      if(textWidth>available&&available>2){
+        row.style.fontSize=(fontSize*(available-2)/textWidth)+'px';
+        // Small-caps glyph metrics are not perfectly proportional to font size.
+        // Re-measure after scaling and correct rounding/hinting overflow.
+        for(let pass=0;pass<8;pass++){
+          const actual=[...row.querySelectorAll(':scope > span')].reduce((sum,n)=>sum+n.getBoundingClientRect().width,0);
+          if(actual<=available-1)break;
+          const size=parseFloat(getComputedStyle(row).fontSize);
+          row.style.fontSize=Math.max(1,Math.min(size-.5,size*(available-2)/actual))+'px';
+        }
+      }
     }
   }
   let lastRosterWidth=-1;
