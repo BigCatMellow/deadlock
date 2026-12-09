@@ -803,4 +803,7 @@ html.art-disabled #learn .hb-portrait-fallback{visibility:visible}
 html:not(.art-disabled) .hero-name:has(.hero-name-image.ready) .hero-name-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ux-card-name .hero-name-image{width:100%;height:40px}
 .profile-head h1 .hero-name-image{width:min(100%,400px);height:clamp(50px,7vw,100px)}
+/* Compact or two-line logos (e.g. Nurse Harrow, Deadman Danny, Rem) read small in the same box. */
+.ux-card-name .hero-name-image.tall{height:54px}
+.profile-head h1 .hero-name-image.tall{height:clamp(66px,9vw,130px)}
 html.art-disabled .hero-name-image{display:none}

@@ -2534,7 +2534,7 @@ function artAdd(key,...values){let arr=artMap.get(key)||[];for(let v of values.f
 function heroName(h){
  const embedded=artEmbedded['intro-name:'+artNorm(h.name)];
  const src=typeof embedded==='string'&&/^data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+$/.test(embedded)?embedded:'../docs/wiki/art/hero-wordmarks/'+h.id+'/name.svg';
- return `<span class="hero-name"><span class="hero-name-text">${esc(h.name)}</span><img class="hero-name-image" src="${esc(src)}" alt="" aria-hidden="true" decoding="sync" onload="this.classList.add('ready')" onerror="this.classList.remove('ready')"></span>`;
+ return `<span class="hero-name"><span class="hero-name-text">${esc(h.name)}</span><img class="hero-name-image" src="${esc(src)}" alt="" aria-hidden="true" decoding="sync" onload="this.classList.add('ready');this.classList.toggle('tall',this.naturalWidth/this.naturalHeight<2.6)" onerror="this.classList.remove('ready')"></span>`;
 }
 function heroArt(h,large=false,profile=false){return `<div class="hero-art ${large?'large':'small'}${profile?' profile-illustration':''}"><span class="art-fallback">${esc(h.name[0])}</span><img data-art="${artKey(profile?'profile':'hero',h.name)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>`}
 function itemArt(i){return `<span class="item-art ${i.color.toLowerCase()}"><span class="art-fallback" aria-hidden="true">${i.tier===5?'L':i.tier}</span><img data-art="${artKey('item',i.name)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>`}
