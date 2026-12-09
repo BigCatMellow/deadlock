@@ -749,3 +749,28 @@ body.light #learn .hb-visual,html.light #learn .hb-visual{--hb-ally:#336a79;--hb
 #learn .hb-timing-track{height:15px;border:1px solid var(--game-frame);border-radius:3px;background:var(--surface);margin:8px 0}
 #learn .hb-timing-track span{display:block;margin:3px;height:7px;background:var(--zip-brass)}
 #learn .hb-timing p{font-size:.8rem;text-align:center;color:var(--muted);margin:6px 0 0}
+
+/* Tactical handbook: use authentic game portraits, not generated illustrations. */
+#learn .hb-example{font-size:.85rem;color:var(--muted);margin:0 0 10px}
+#learn .hb-scene{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+#learn .hb-scene-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;pointer-events:none;z-index:-1}
+#learn .hb-scene-art.ready{opacity:.14}
+#learn .hb-scene-content{position:relative;padding:5px}
+#learn .hb-scene .hb-lane-road{fill:color-mix(in srgb,var(--surface) 66%,transparent)}
+#learn .hb-scene .hb-rotation-lanes>div{background:color-mix(in srgb,var(--surface) 82%,transparent)}
+#learn .hb-portrait{box-sizing:border-box;position:relative;display:inline-grid;place-items:center;width:52px;height:52px;overflow:hidden;border-radius:50%;border:2px solid currentColor;background:var(--surface);flex-shrink:0}
+#learn .hb-portrait-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;opacity:0}
+#learn .hb-portrait-art.ready{opacity:1}
+#learn .hb-portrait-fallback{font:700 1rem/1 var(--game-head);color:currentColor}
+#learn .hb-portrait:has(.hb-portrait-art.ready) .hb-portrait-fallback{visibility:hidden}
+#learn .hb-map-portrait{width:100%;height:100%;display:grid;place-items:center}
+#learn .hb-map-portrait .hb-portrait{width:100%;height:100%;border-width:1.5px}
+#learn .hb-map-portrait .hb-portrait-fallback{font-size:10px}
+#learn .hb-hero-line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:center}
+#learn .hb-hero-chip{min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px}
+#learn .hb-hero-chip strong{font:700 .85rem/1.3 var(--game-head);color:var(--fg);overflow-wrap:anywhere}
+#learn .hb-hero-chip>span:last-child{font-size:.72rem;line-height:1.3;color:var(--muted);overflow-wrap:anywhere}
+#learn .hb-hero-line .hb-portrait{width:clamp(38px,8vw,64px);height:clamp(38px,8vw,64px)}
+html.art-disabled #learn .hb-scene-art,html.art-disabled #learn .hb-portrait-art{display:none!important}
+html.art-disabled #learn .hb-portrait-fallback{visibility:visible}
+@media(max-width:480px){#learn .hb-scene-content{padding:2px}#learn .hb-hero-chip strong{font-size:.78rem}#learn .hb-hero-chip>span:last-child{font-size:.65rem}#learn .hb-rotation-lanes{gap:3px}}
