@@ -414,6 +414,21 @@ with sync_playwright() as p:
         page.evaluate("go('compare')")
         assert page.locator(".zip-versus").is_visible()
         assert page.locator(".zip-compare-stamp").count() == 4
+        assert page.locator(".ux-compare-table tr").evaluate_all("""rows => rows.every(row => {
+            const [left,label,right]=row.children;
+            return getComputedStyle(left).textAlign==='right' &&
+                getComputedStyle(label).textAlign==='center' &&
+                getComputedStyle(right).textAlign==='left';
+        })""")
+        for side,edge in [("first-child","right"),("last-child","left")]:
+            cells=page.locator(".ux-compare-table td:"+side)
+            assert cells.locator("h3").evaluate_all("(nodes)=>nodes.every(e=>getComputedStyle(e).textAlign==='"+edge+"')")
+            assert cells.locator(".ability .avatar, .hero-art.large").evaluate_all("""(nodes,edge)=>nodes.every(e=>{
+                const parent=e.parentElement, p=parent.getBoundingClientRect(), b=e.getBoundingClientRect();
+                const pad=parseFloat(getComputedStyle(parent)[edge==='right'?'paddingRight':'paddingLeft']);
+                return Math.abs(b[edge]-(p[edge]+(edge==='right'?-pad:pad)))<=2;
+            })""",edge)
+        assert page.evaluate("document.documentElement.scrollWidth-innerWidth") <= 2
         assert page.locator("[data-nav='draft']").count() == 0
         assert page.locator("[data-go='draft']:visible,[data-draft]:visible").count() == 0
         page.evaluate("go('draft')")
