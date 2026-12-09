@@ -58,7 +58,7 @@
   // Styles are loaded once from fx/companion.css before rendering.
   const nav=document.getElementById('nav');
   if(nav){
-    for(const [label,ids] of [['Browse',['home','heroes','items']],['Tools',['draft','compare','tracker']],['Guide',['learn']]]){
+    for(const [label,ids] of [['Browse',['home','heroes','items']],['Tools',['compare','tracker']],['Guide',['learn']]]){
       const g=make('div','proto-group',label);g.setAttribute('aria-hidden','true');nav.append(g);
       for(const id of ids){const a=nav.querySelector('[data-nav="'+id+'"]');if(a)nav.append(a)}
     }
@@ -92,8 +92,10 @@
     });
     copy.append(stamps,deco,role,abilities);
     const actions=make('div','proto-actions');
-    for(const [key,label] of [['draft','Draft as '+h.name],['track','Log playtest'],['compare','Compare']]){
-      const btn=make('button',key==='draft'?'primary':'',label);btn.type='button';btn.dataset[key]=h.id;actions.append(btn);
+    for(const [key,label] of [['builds','Builds'],['track','Log playtest'],['compare','Compare']]){
+      if(key==='builds'&&profileTab==='builds')continue;
+      const btn=make('button',key==='builds'?'primary':'',label);btn.type='button';
+      if(key==='builds')btn.dataset.tab='builds';else btn.dataset[key]=h.id;actions.append(btn);
     }
     if(favorite){actions.append(favorite)}
     tabs.before(actions);

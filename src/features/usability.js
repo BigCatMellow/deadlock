@@ -171,7 +171,7 @@
       const info=el('div','ux-quick-head');info.innerHTML=heroArt(h,true)+'<div><h3>'+esc(h.role)+'</h3><p class="muted">'+esc(h.weapon)+' · '+h.mag+' rounds</p></div>';body.append(info);
       const rest=el('div');rest.innerHTML=feelCard(h)+bar(h.ratio)+'<h3>Combat loop</h3><p>'+esc(h.loop)+'</p><h3>Abilities</h3>'+abilities(h);body.append(rest);
       footer.innerHTML='<button data-go="hero/'+esc(h.id)+'">Full profile</button><button data-go="hero/'+esc(h.id)+'/builds" class="primary">Builds</button>';
-      const actions=el('div','ux-quick-actions');actions.innerHTML='<button data-draft="'+esc(h.id)+'">Draft</button><button data-compare="'+esc(h.id)+'">Compare</button><button data-track="'+esc(h.id)+'">Log playtest</button>';body.append(actions);
+      const actions=el('div','ux-quick-actions');actions.innerHTML='<button data-go="hero/'+esc(h.id)+'/builds">Builds</button><button data-compare="'+esc(h.id)+'">Compare</button><button data-track="'+esc(h.id)+'">Log playtest</button>';body.append(actions);
     },opener)
   }
   const FILTER_IDS=['gun_fires','gun_range','tagFilter','viewFilter'];
@@ -320,7 +320,7 @@
     const stamp=(h,k)=>{const v=WF.profile(h)?.[k];return v?'<span class="zip-compare-stamp '+(k==='fires'?(rosterInk[v.toLowerCase()]||''):'range')+'">'+esc(v)+(k==='range'?' range':'')+'</span>':'—'};
     const val=(h,k)=>esc(h[k]??'—');
     const body=row('Hero',title(a),title(b))+row('Fires',stamp(a,'fires'),stamp(b,'fires'))+row('Range',stamp(a,'range'),stamp(b,'range'))+[['Gun','weapon'],['Class','weaponClass'],['Magazine','mag'],['Burst','burst'],['RPM','rpm']].map(([label,k])=>row(label,val(a,k),val(b,k))).join('')+row('Rhythm',esc(WF.profile(a)?.rhythm||'—'),esc(WF.profile(b)?.rhythm||'—'))+row('Style',esc(a.tags.join(' ◆ ')),esc(b.tags.join(' ◆ ')))+
-      row('Build mix',bar(a.ratio),bar(b.ratio))+row('Abilities',abilities(a),abilities(b))+row('Build starters',a.stages[0].items.map(itemButton).join(''),b.stages[0].items.map(itemButton).join(''))+row('Profile','<button data-go="hero/'+esc(a.id)+'">Full profile</button><button data-draft="'+esc(a.id)+'">Draft as '+esc(a.name)+'</button>','<button data-go="hero/'+esc(b.id)+'">Full profile</button><button data-draft="'+esc(b.id)+'">Draft as '+esc(b.name)+'</button>');
+      row('Build mix',bar(a.ratio),bar(b.ratio))+row('Abilities',abilities(a),abilities(b))+row('Build starters',a.stages[0].items.map(itemButton).join(''),b.stages[0].items.map(itemButton).join(''))+row('Profile','<button data-go="hero/'+esc(a.id)+'">Full profile</button><button data-go="hero/'+esc(a.id)+'/builds">Builds</button>','<button data-go="hero/'+esc(b.id)+'">Full profile</button><button data-go="hero/'+esc(b.id)+'/builds">Builds</button>');
     byId('compareResult').innerHTML='<div class="panel"><table class="ux-compare-table"><tbody>'+body+'</tbody></table><p class="notice">Historical weapon values are retained. A larger value is not automatically better; missing values are shown as —.</p></div>';artRefresh()
   };
   // Playtest input stays in its original form for compatibility and offline export.
@@ -385,21 +385,29 @@
   searchDialog.addEventListener('cancel',e=>{if(searchInput.value){e.preventDefault();searchInput.value='';ux.search();searchInput.focus()}});
   // A compact mobile navigation bar retains every desktop route via More.
   const mobileNav=el('nav','ux-mobile-nav');mobileNav.setAttribute('aria-label','Mobile navigation');
-  for(const [id,label,icon] of [['home','Home','⌂'],['heroes','Heroes','◈'],['items','Items','▦'],['draft','Draft','▤']]){
+  for(const [id,label,icon] of [['home','Home','⌂'],['heroes','Heroes','◈'],['items','Items','▦'],['compare','Compare','⇄']]){
     const a=el('a');a.href='#'+id;a.dataset.nav=id;const i=el('span','',icon);i.setAttribute('aria-hidden','true');a.append(i,document.createTextNode(label));mobileNav.append(a)
   }
   const more=button('More',()=>modal('more','More tools',(body,footer,d)=>{
-    for(const [id,label] of [['compare','Compare heroes'],['tracker','Playtests'],['learn','Learn Deadlock']])body.append(button(label,()=>{d.close();go(id)},'ux-selection'));
+    for(const [id,label] of [['tracker','Playtests'],['learn','Learn Deadlock']])body.append(button(label,()=>{d.close();go(id)},'ux-selection'));
     body.append(button('Search',()=>{d.close();byId('globalButton').click()},'ux-selection'),button('Glossary',()=>{d.close();window.companionLearning.open(more)},'ux-selection'),button('Settings',()=>{d.close();settings(more)},'ux-selection'));footer.append(button('Done',()=>d.close()))
   },more));
   more.prepend(el('span','','⋯'));mobileNav.append(more);document.body.append(mobileNav);
-  function syncMobile(){const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['compare','tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
+  function syncMobile(){const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
   // Guide progress shares the existing version-2 core state, so backups include it.
   const continueReading=button('',()=>go('learn/'+state.lastChapter),'ux-continue');continueReading.hidden=true;
   byId('recent').after(continueReading);
   function syncReading(){const c=byId(state.lastChapter||'');continueReading.hidden=!c;if(c)continueReading.textContent='Continue reading: '+c.querySelector('summary').textContent.trim()}
   byId('chapters').addEventListener('toggle',e=>{if(e.target.matches('.chapter')&&e.target.open&&!byId('learn').hidden){state.lastChapter=e.target.id;persist();syncReading()}},true);
   window.CompanionUX=ux;
+  // Retire the manual draft form from the enhanced UI. Keep the source-owned
+  // core markup dormant so the standalone fallback and shared scoring stay intact.
+  document.documentElement.classList.add('ux-no-draft');
+  byId('nav').querySelector('[data-nav="draft"]')?.remove();
+  const draftIndex=nav.findIndex(entry=>entry[0]==='draft');if(draftIndex!==-1)nav.splice(draftIndex,1);
+  const oldDraftRoute=()=>{if(location.hash==='#draft'||location.hash.startsWith('#draft/'))location.replace('#heroes')};
+  window.addEventListener('hashchange',oldDraftRoute,true);
+  oldDraftRoute();
   const settingsButton=button('⚙',()=>settings(settingsButton),'ux-settings-open');settingsButton.setAttribute('aria-label','Settings');settingsButton.title='Settings';
   const top=document.querySelector('.top-controls');top.append(settingsButton);
   const searchButton=byId('globalButton');searchButton.textContent='Search';searchButton.setAttribute('aria-label','Search');searchButton.title='Search (Ctrl+K)';
@@ -422,17 +430,12 @@
   function updateHome(){
     const recent=state.recent[0],primary=byId('home').querySelector('.hero-banner .primary');
     if(primary&&recent&&H.has(recent)){primary.dataset.go='hero/'+recent+'/builds';primary.textContent='Continue: '+H.get(recent).name+' build'}else if(primary){primary.dataset.go='hero/wraith/builds';primary.textContent="Open Wraith's build"}
+    const draftLink=byId('home').querySelector('.hero-banner [data-go="draft"]');
+    if(draftLink){draftLink.dataset.go='heroes';draftLink.textContent='Browse heroes'}
     const r=byId('recent');r.hidden=!state.recent.length;r.previousElementSibling.hidden=r.hidden;
   }
-  for(const id of ['draftHero','compareA','compareB'])bindPicker(byId(id),'hero');
-  for(const id of ['offer1','offer2','offer3'])bindPicker(byId(id),'item',()=>{if($$('.offer').every(x=>x.value))rankDraft();else byId('draftResults').replaceChildren()});
-  bindPicker(byId('ownedSelect'),'item',v=>{if(v)byId('addOwned').click()});
-  byId('addOwned').classList.add('ux-hidden');
-  for(const [id,labels] of [['draftStyle',{hybrid:'Suggested',weapon:'Weapon',spirit:'Spirit',vitality:'Vitality'}],['draftRound',null],['draftNeed',{'':'None'}]])segments(byId(id),labels);
-  
+  for(const id of ['compareA','compareB'])bindPicker(byId(id),'hero');
   const swap=button('Swap heroes',()=>{const a=byId('compareA'),b=byId('compareB'),v=a.value;a.value=b.value;b.value=v;compare();syncPickers()});byId('compareResult').before(swap);
-  const draftReset=byId('resetOffers'),oldReset=draftReset.onclick;draftReset.onclick=e=>{oldReset(e);syncPickers()};
-  const draftHero=byId('draftHero'),oldHero=draftHero.onchange;draftHero.onchange=e=>{oldHero(e);syncPickers()};
   function profileStyle(){
     const sel=byId('profileStyle');if(sel)segments(sel,{hybrid:'Original',weapon:'Weapon',spirit:'Spirit',vitality:'Defensive'});
   }

@@ -1,7 +1,7 @@
 name: Build UI standalone
 on:
   push:
-    branches: [ui/feedback-polish, ui/item-filter-relevance, ui/hero-dossier, ui/ability-item-synergies, ui/dossier-local-labels, ui/hero-healing-filter, ui/mobile-filter-scroll, ui/sticky-search-header, ui/subtle-favorite-stars, ui/single-line-playstyles, ui/auto-hide-header, ui/sidebar-only-chrome, ui/sidebar-logo]
+    branches: [ui/feedback-polish, ui/item-filter-relevance, ui/hero-dossier, ui/ability-item-synergies, ui/dossier-local-labels, ui/hero-healing-filter, ui/mobile-filter-scroll, ui/sticky-search-header, ui/subtle-favorite-stars, ui/single-line-playstyles, ui/auto-hide-header, ui/sidebar-only-chrome, ui/sidebar-logo, ui/quick-build-priorities]
     paths: ["src/**", "tests/**", ".github/workflows/feedback-polish-build.yml"]
 permissions:
   contents: write
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.repository == 'BigCatMellow/deadlock' && (github.ref == 'refs/heads/ui/feedback-polish' || github.ref == 'refs/heads/ui/item-filter-relevance' || github.ref == 'refs/heads/ui/hero-dossier' || github.ref == 'refs/heads/ui/ability-item-synergies' || github.ref == 'refs/heads/ui/dossier-local-labels' || github.ref == 'refs/heads/ui/hero-healing-filter' || github.ref == 'refs/heads/ui/mobile-filter-scroll' || github.ref == 'refs/heads/ui/sticky-search-header' || github.ref == 'refs/heads/ui/subtle-favorite-stars' || github.ref == 'refs/heads/ui/single-line-playstyles' || github.ref == 'refs/heads/ui/auto-hide-header' || github.ref == 'refs/heads/ui/sidebar-only-chrome' || github.ref == 'refs/heads/ui/sidebar-logo')
+    if: github.repository == 'BigCatMellow/deadlock' && (github.ref == 'refs/heads/ui/feedback-polish' || github.ref == 'refs/heads/ui/item-filter-relevance' || github.ref == 'refs/heads/ui/hero-dossier' || github.ref == 'refs/heads/ui/ability-item-synergies' || github.ref == 'refs/heads/ui/dossier-local-labels' || github.ref == 'refs/heads/ui/hero-healing-filter' || github.ref == 'refs/heads/ui/mobile-filter-scroll' || github.ref == 'refs/heads/ui/sticky-search-header' || github.ref == 'refs/heads/ui/subtle-favorite-stars' || github.ref == 'refs/heads/ui/single-line-playstyles' || github.ref == 'refs/heads/ui/auto-hide-header' || github.ref == 'refs/heads/ui/sidebar-only-chrome' || github.ref == 'refs/heads/ui/sidebar-logo' || github.ref == 'refs/heads/ui/quick-build-priorities')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:

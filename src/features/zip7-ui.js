@@ -19,7 +19,6 @@
     if(icons[key])a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[key]+'</svg>'+esc(label||'More');
   }
   const banner=$id('home').querySelector('.hero-banner'),hint=make('span','zip-search-hint','CTRL K · Search');banner.querySelector('.actions').append(hint);
-  $id('rankDraft').textContent='Compare offers';
   const vs=make('span','zip-versus','vs');$id('compareA').closest('label').after(vs);
   const compare=$id('compareResult');
   const historyRoot=$id('history'),ranks=make('div','zip-rank-list');historyRoot.before(ranks);
@@ -37,18 +36,6 @@
     artRefresh()
   }
   new MutationObserver(rankTrials).observe(historyRoot,{childList:true});rankTrials();
-  const results=$id('draftResults');
-  function draftMarks(){
-    for(const card of results.querySelectorAll('.rank')){
-      if(card.querySelector('.zip-score'))continue;
-      const pick=card.querySelector('[data-pick]');if(!pick)continue;
-      const item=I.get(pick.dataset.pick),hero=H.get($id('draftHero').value);if(!item||!hero)continue;
-      const score=scoreItem(hero,item,$id('draftStyle').value,$id('draftNeed').value,owned).score;
-      const badge=make('span','zip-score',String(Number(score.toFixed(2))));badge.append(make('small','','Heuristic score'));card.querySelector('h3').append(badge);
-      if(card.classList.contains('best')&&!owned.includes(item.name))card.querySelector('h3').append(make('span','zip-mark','Best pick'));
-    }
-  }
-  new MutationObserver(draftMarks).observe(results,{childList:true});draftMarks();
   // Single-chapter reader; keep original details and deep links so guide search and global search still work.
   const chapterRoot=$id('chapters'),learn=$id('learn'),toc=make('nav','zip-toc');toc.setAttribute('aria-label','Guide chapters');
   const shell=make('div','zip-learn-shell'),reader=make('div','zip-reader'),pager=make('div','zip-chapter-nav'),progress=make('p','zip-progress'),empty=make('p','notice','No chapters match. Try another search.');empty.hidden=true;
