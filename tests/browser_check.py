@@ -430,6 +430,22 @@ with sync_playwright() as p:
             const positions=rows.map(row=>Array.from(row.querySelectorAll('svg g.hb-ally')).slice(1).map(g=>Number(g.getAttribute('transform').match(/translate\\((\\d+)/)[1])).reduce((a,b)=>a+b,0)/3);
             return positions[1]>positions[0]&&positions[0]>positions[2]&&positions[2]>positions[3];
         }""")
+        page.evaluate("go('learn/fundamentals-5')")
+        rotation=page.locator("[data-diagram='rotation']")
+        rotation.wait_for(state="visible")
+        stages=rotation.locator(".hb-rotation-stage")
+        assert stages.count() == 2
+        assert stages.nth(0).locator(".hb-rotation-lanes>div").nth(0).locator("[data-hb-hero='kelvin']").count() == 1
+        assert stages.nth(1).locator(".hb-rotation-lanes>div").nth(1).locator("[data-hb-hero='kelvin']").count() == 1
+        assert rotation.locator(".hb-rotation-lanes>div>span").all_text_contents() == ["2 : 2","2 : 2","2 : 2","1 : 2","3 : 2","2 : 2"]
+        page.evaluate("go('learn/advanced-7')")
+        peel=page.locator("[data-diagram='peel']")
+        peel.wait_for(state="visible")
+        assert peel.locator(".hb-hero-chip strong").all_text_contents() == ["Wraith","Kelvin","Paradox"]
+        assert peel.locator(".hb-hero-chip>span:last-child").all_text_contents() == ["Carry · Ally","Protector · Ally","Attacker · Enemy"]
+        assert peel.locator(".hb-portrait").count() == 3
+        assert peel.locator(".hb-hero-chip").evaluate_all("nodes=>nodes.every(e=>e.scrollWidth<=e.clientWidth+2)")
+        assert page.locator("#chapters .hb-visual img[data-art]").evaluate_all("nodes=>nodes.every(n=>/^(hero:|city:)/.test(n.dataset.art))")
         page.evaluate("go('learn/fundamentals-8')")
         page.locator("#fundamentals-8:visible").wait_for()
         assert page.locator("#chapters .chapter:visible").count() == 1
