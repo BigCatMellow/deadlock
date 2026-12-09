@@ -25,9 +25,16 @@
   const cells=line=>line.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(x=>x.trim());
   const divider=line=>/^\s*\|?[\s:|-]+\|?\s*$/.test(line)&&line.includes('-');
   // The handbook's ASCII examples are conceptual diagrams, not coordinates.
-  // Draw them locally in scalable, accessible HTML/SVG. No game assets or network required.
+  // Use existing manifest-backed game artwork and hand-authored tactical overlays.
+  // Images use the same artwork controls and offline registry as the rest of the app.
   const figure=(kind,title,body)=>'<figure class="hb-diagram hb-visual" data-diagram="'+kind+'"><figcaption>'+safe(title)+'</figcaption>'+body+'</figure>';
   const svg=(w,h,label,body)=>'<svg class="hb-map" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+safe(label)+'" xmlns="http://www.w3.org/2000/svg">'+body+'</svg>';
+  const artwork=(key,cls)=>'<img class="'+cls+'" data-art="'+key+'" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" aria-hidden="true">';
+  const scene=(body,key='street')=>'<div class="hb-scene">'+artwork('city:'+key,'hb-scene-art')+'<div class="hb-scene-content">'+body+'</div></div>';
+  const portrait=(name,side)=>'<span class="hb-portrait hb-'+side+'" data-hb-hero="'+safe(name.toLowerCase())+'"><span class="hb-portrait-fallback" aria-hidden="true">'+safe(name[0])+'</span>'+artwork('hero:'+name.toLowerCase(),'hb-portrait-art')+'</span>';
+  const marker=(x,y,name,side,size=24)=>'<foreignObject x="'+(x-size/2)+'" y="'+(y-size/2)+'" width="'+size+'" height="'+size+'"><div xmlns="http://www.w3.org/1999/xhtml" class="hb-map-portrait">'+portrait(name,side)+'</div></foreignObject>';
+  const example=(text)=>'<p class="hb-example">'+safe(text)+'</p>';
+  const chip=(name,role,side)=>'<div class="hb-hero-chip hb-'+side+'">'+portrait(name,side)+'<strong>'+safe(name)+'</strong><span>'+safe(role)+'</span></div>';
   const line=(x1,y1,x2,y2,cls='hb-route')=>'<path class="'+cls+'" d="M'+x1+' '+y1+'L'+x2+' '+y2+'" />';
   const label=(x,y,t,cls='hb-map-label')=>'<text x="'+x+'" y="'+y+'" class="'+cls+'" text-anchor="middle">'+safe(t)+'</text>';
   const tower=(x,y,side)=>'<g class="hb-'+side+'" transform="translate('+x+' '+y+')"><path class="hb-symbol" d="M-9 10V-5L-5-5V-11H5V-5H9V10Z"/><path class="hb-symbol-line" d="M-4 10V3H4V10M0-10V-16"/></g>';
@@ -39,10 +46,10 @@
   const legend='<div class="hb-legend"><span><i class="hb-key hb-key-ally"></i>Ally</span><span><i class="hb-key hb-key-enemy"></i>Enemy</span></div>';
   const flow=steps=>'<ol class="hb-flow">'+steps.map(x=>'<li>'+safe(x)+'</li>').join('')+'</ol>';
   function lane(x,caption){
-    return svg(320,46,caption+', ally defense on left and enemy defense on right',
+    return scene(svg(320,46,caption+', ally defense on left and enemy defense on right',
       '<rect class="hb-lane-road" x="17" y="10" width="286" height="26" rx="5"/>'+
       line(23,23,297,23,'hb-lane-center')+tower(20,23,'ally')+tower(300,23,'enemy')+
-      [31,19,7].map(d=>unit(x-d,23,'ally')).join('')+[7,19,31].map(d=>unit(x+d,23,'enemy')).join(''));
+      [31,19,7].map(d=>unit(x-d,23,'ally')).join('')+[7,19,31].map(d=>unit(x+d,23,'enemy')).join('')));
   }
   function diagram(lines){
     const plain=lines.join('\n'),steps=lines.map(l=>l.trim()).filter(l=>l&&!/^[|v↓↑^+\-→]+$/.test(l));
@@ -60,18 +67,20 @@
       return figure('trooper-wave','Trooper waves meet', '<div class="hb-lane-ends"><span>Ally defense</span><span>Enemy defense</span></div>'+lane(160,'Friendly and enemy troopers meet in the lane')+legend);
     if(plain.includes('| Neutral')&&plain.includes('Near ally defense')){
       const rows=[['Neutral',160,'Waves meet near the center.'],['Pushing',242,'Your wave advances toward the enemy defense.'],['Incoming',91,'The enemy wave advances toward your defense.'],['Near ally defense',67,'Waves meet close to your defense.']];
-      return figure('wave-management','Wave positions','<div class="hb-lane-ends"><span>Ally defense</span><span>Enemy defense</span></div><div class="hb-wave-rows">'+rows.map(([name,x,note])=>'<div class="hb-wave-row" data-wave="'+safe(name)+'"><strong>'+safe(name)+'</strong>'+lane(x,name)+'<span class="hb-diagram-note">'+safe(note)+'</span></div>').join('')+'</div>'+legend);
+      return figure('wave-management','Wave positions',example('Four snapshots of the same lane. The triangles are troopers, not heroes.')+'<div class="hb-lane-ends"><span>Ally defense</span><span>Enemy defense</span></div><div class="hb-wave-rows">'+rows.map(([name,x,note])=>'<div class="hb-wave-row" data-wave="'+safe(name)+'"><strong>'+safe(name)+'</strong>'+lane(x,name)+'<span class="hb-diagram-note">'+safe(note)+'</span></div>').join('')+'</div>'+legend);
     }
     if(plain.includes('Before')&&plain.includes('After')&&plain.includes('2:2')){
-      const board=(after)=>'<div class="hb-rotation-stage"><strong>'+(after?'After':'Before')+'</strong><div class="hb-rotation-lanes">'+['Left','Mid','Right'].map((n,i)=>{const allies=after?[1,3,2][i]:2;return '<div><b>'+n+'</b>'+svg(80,56,allies+' allies versus 2 enemies',Array.from({length:allies},(_,j)=>unit(15+j*23,42,'ally',true)).join('')+[29,51].map(x=>unit(x,13,'enemy',true)).join(''))+'<span>'+allies+' : 2</span></div>'}).join('')+'</div></div>';
-      return figure('rotation','Rotation example',board(false)+'<div class="hb-between">↓ One ally moves from left to mid</div>'+board(true)+legend);
+      const board=(after)=>'<div class="hb-rotation-stage"><strong>'+(after?'After':'Before')+'</strong><div class="hb-rotation-lanes">'+['Left','Mid','Right'].map((n,i)=>{const allies=after?[1,3,2][i]:2,kelvin=after?i===1:i===0;return '<div><b>'+n+'</b>'+svg(80,56,allies+' allies versus 2 enemies'+(kelvin?', including Kelvin':''),Array.from({length:allies},(_,j)=>kelvin&&j===0?marker(15+j*23,42,'Kelvin','ally',23):unit(15+j*23,42,'ally',true)).join('')+[29,51].map(x=>unit(x,13,'enemy',true)).join(''))+'<span>'+allies+' : 2</span></div>'}).join('')+'</div></div>';
+      return figure('rotation','Rotation example',example('Kelvin leaves left lane to help mid. Left becomes 1 : 2; mid becomes 3 : 2.')+scene(board(false)+'<div class="hb-between">↓ Kelvin moves from left to mid</div>'+board(true),'blue')+legend);
     }
     if(plain.includes('Enemy backline')&&plain.includes('Ally flank'))
-      return figure('team-positioning','Team-fight positions',svg(320,200,'Enemy backline behind enemy frontline, ally frontline ahead of ally backline, ally flank to the side.',
-        '<rect class="hb-enemy-zone" x="35" y="12" width="250" height="73" rx="4"/><rect class="hb-ally-zone" x="35" y="115" width="250" height="73" rx="4"/>'+
-        label(160,27,'Enemy backline')+unit(150,40,'enemy',true)+unit(170,40,'enemy',true)+label(160,60,'Enemy frontline')+unit(160,73,'enemy',true)+line(28,100,292,100,'hb-lane-center')+
-        unit(160,125,'ally',true)+label(160,144,'Ally frontline')+unit(150,161,'ally',true)+unit(170,161,'ally',true)+label(160,181,'Ally backline')+
-        unit(278,117,'ally',true)+label(273,140,'Ally flank','hb-map-small')+arrow(278,107,278,68,'hb-motion hb-ally'))+legend);
+      return figure('team-positioning','Team-fight positions',example('Example heroes, not fixed roles. Wraith attacks from behind Dynamo. Lash approaches from the side.')+scene(svg(320,232,'Enemy backline: Paradox. Enemy frontline: Abrams. Ally frontline: Dynamo. Ally backline: Wraith. Lash moves around the flank.',
+        '<rect class="hb-enemy-zone" x="35" y="5" width="250" height="95" rx="4"/><rect class="hb-ally-zone" x="35" y="125" width="250" height="100" rx="4"/>'+
+        label(160,20,'Enemy backline')+marker(160,38,'Paradox','enemy',28)+label(160,59,'Paradox','hb-map-small')+
+        label(82,82,'Enemy frontline','hb-map-small')+marker(160,83,'Abrams','enemy',26)+line(28,112,292,112,'hb-lane-center')+
+        marker(160,143,'Dynamo','ally',28)+label(89,146,'Ally frontline','hb-map-small')+label(160,164,'Dynamo','hb-map-small')+
+        marker(160,189,'Wraith','ally',28)+label(160,209,'Wraith · ally backline','hb-map-small')+
+        marker(272,166,'Lash','ally',26)+label(272,189,'Lash · flank','hb-map-small')+arrow(272,149,272,74,'hb-motion hb-ally')),'blue')+legend);
     if(plain.includes('Observe -> Evaluate'))
       return figure('decision-cycle','Decision cycle',flow(['Observe','Evaluate','Decide','Act','Reassess'])+'<p class="hb-between">↻ Return to Observe when conditions change.</p>');
     if(plain.includes('Floating Soul Orb appears'))
@@ -81,11 +90,13 @@
     if(plain.includes('4 enemies pursue 1 ally'))
       return figure('space','Creating space','<div class="hb-two"><div><strong>Left side</strong>'+svg(140,76,'Four enemies pursue one ally',[18,40,62,84].map(x=>unit(x,20,'enemy',true)).join('')+unit(112,57,'ally',true)+arrow(75,30,102,51,'hb-motion hb-enemy'))+'<p>4 enemies pursue 1 ally.</p></div><div><strong>Right side</strong>'+svg(140,76,'Five allies can act elsewhere; two enemies remain available',[18,44,70,96,122].map(x=>unit(x,57,'ally',true)).join('')+[55,85].map(x=>unit(x,20,'enemy',true)).join(''))+'<p>5 allies can act elsewhere. 2 enemies remain available.</p></div></div>'+legend);
     if(plain.includes('NORTH: Enemy group attacks'))
-      return figure('cross-map','Cross-map play','<div class="hb-objective-row"><strong>North</strong>'+svg(320,58,'Enemy group attacks your structure',tower(24,29,'ally')+[244,267,290].map(x=>unit(x,29,'enemy',true)).join('')+arrow(220,29,55,29,'hb-motion hb-enemy'))+'<p>Enemy group attacks your structure.</p></div><div class="hb-objective-row"><strong>South</strong>'+svg(320,58,'Friendly group attacks their structure',[30,53,76].map(x=>unit(x,29,'ally',true)).join('')+tower(296,29,'enemy')+arrow(100,29,265,29,'hb-motion hb-ally'))+'<p>Friendly group attacks their structure.</p></div>'+legend);
+      return figure('cross-map','Cross-map play',example('The enemy group is occupied in the north. Your team can attack in the south.')+'<div class="hb-objective-row"><strong>North</strong>'+scene(svg(320,58,'Enemy group including Paradox attacks your structure',tower(24,29,'ally')+marker(244,29,'Paradox','enemy',28)+[267,290].map(x=>unit(x,29,'enemy',true)).join('')+arrow(220,29,55,29,'hb-motion hb-enemy')),'street')+'<p>Enemy group attacks your structure.</p></div><div class="hb-objective-row"><strong>South</strong>'+scene(svg(320,58,'Friendly group including Wraith attacks their structure',marker(30,29,'Wraith','ally',28)+[53,76].map(x=>unit(x,29,'ally',true)).join('')+tower(296,29,'enemy')+arrow(100,29,265,29,'hb-motion hb-ally')),'blue')+'<p>Friendly group attacks their structure.</p></div>'+legend);
     if(plain.includes('MAIN AREA:')&&plain.includes('SIDE LANE:'))
-      return figure('split-push','Split pushing','<div class="hb-objective-row"><strong>Main area</strong>'+svg(320,58,'Friendly group engages enemy group',[90,115,140].map(x=>unit(x,29,'ally',true)).join('')+[180,205,230].map(x=>unit(x,29,'enemy',true)).join(''))+'<p>Friendly group engages enemy group.</p></div><div class="hb-objective-row"><strong>Side lane</strong>'+svg(320,58,'Separate friendly player threatens a structure',unit(85,29,'ally',true)+tower(280,29,'enemy')+arrow(105,29,250,29,'hb-motion hb-ally'))+'<p>A separate friendly player threatens a structure. An enemy may leave the main group to defend.</p></div>'+legend);
+      return figure('split-push','Split pushing',example('Wraith and Dynamo fight with their team. Kelvin threatens a structure in a different lane.')+'<div class="hb-objective-row"><strong>Main area</strong>'+scene(svg(320,58,'Wraith, Dynamo and an ally engage an enemy group',marker(90,29,'Wraith','ally',28)+marker(120,29,'Dynamo','ally',28)+unit(145,29,'ally',true)+marker(180,29,'Paradox','enemy',28)+[205,230].map(x=>unit(x,29,'enemy',true)).join('')),'blue')+'<p>Friendly group engages enemy group.</p></div><div class="hb-objective-row"><strong>Side lane</strong>'+scene(svg(320,58,'Kelvin threatens an enemy structure',marker(85,29,'Kelvin','ally',32)+tower(280,29,'enemy')+arrow(105,29,250,29,'hb-motion hb-ally')),'street')+'<p>A separate friendly player threatens a structure. An enemy may leave the main group to defend.</p></div>'+legend);
     if(plain.includes('Friendly carry')&&plain.includes('Stops the attacker'))
-      return figure('peel','Peeling',svg(320,96,'Friendly protector stops an enemy attacker before it reaches the friendly carry.',unit(45,36,'ally',true)+unit(160,36,'ally',true)+unit(275,36,'enemy',true)+arrow(263,36,181,36,'hb-motion hb-enemy')+'<path class="hb-shield" d="M160 18L175 24V41Q175 51 160 57Q145 51 145 41V24Z"/>'+label(45,74,'Carry')+label(160,74,'Protector')+label(275,74,'Attacker')+label(160,91,'Stops the attacker','hb-map-small'))+legend);
+      return figure('peel','Peeling',example('Kelvin protects Wraith from an attacking Paradox.')+scene('<div class="hb-hero-line">'+chip('Wraith','Carry · Ally','ally')+chip('Kelvin','Protector · Ally','ally')+chip('Paradox','Attacker · Enemy','enemy')+'</div>'+
+        svg(320,45,'Paradox attacks toward Wraith. Kelvin intercepts the attack.',arrow(267,22,183,22,'hb-motion hb-enemy')+'<path class="hb-shield" d="M160 4L173 10V24Q173 34 160 41Q147 34 147 24V10Z"/>'+line(53,22,134,22,'hb-lane-center')+line(139,12,139,32,'hb-motion hb-ally')))+
+        '<p class="hb-diagram-note">Kelvin stops Paradox from reaching Wraith. Wraith can continue attacking from a safer position.</p>');
     if(plain.includes('Ultimate used')&&plain.includes('Cooldown window'))
       return figure('cooldown','Cooldown window','<div class="hb-timing"><div><strong>Ultimate used</strong><strong>Ultimate ready</strong></div><div class="hb-timing-track"><span></span></div><p>Cooldown window · Opportunity to act</p></div>');
     // Preserve an accessible text fallback for future, unrecognized source diagrams.
@@ -194,6 +205,7 @@
       if(i>0)pager.append(btn('← '+lessons[i-1].title,()=>selectLesson(lessons[i-1].id)));
       if(i+1<lessons.length)pager.append(btn('Next: '+lessons[i+1].title,()=>selectLesson(lessons[i+1].id),'primary'));
     }
+    artRefresh();
   }
   function sync(){
     if(learn.hidden)return;
