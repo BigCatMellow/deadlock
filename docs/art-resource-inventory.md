@@ -127,15 +127,15 @@ Both use remote URLs, no local copy. Only these two exact Steam news-image URLs 
 
 ## Hero introduction artwork (2026-12-09)
 
-The hero introduction prototype ([docs/hero-intro.md](hero-intro.md)) uses a separate `intro:<normalized name>` key, never roster or profile art. Three full / half-body cutouts are registered, copied byte-for-byte from the PR #7 candidates (same SHA-256), and embedded in the standalone by `pack_intro()`:
+The hero introduction ([docs/hero-intro.md](hero-intro.md)) assembles a splash card from three layers per hero, each under its own key, never roster or profile art. All files are copied byte-for-byte from `art/full-body-renders` (same SHA-256) and embedded in the standalone by `pack_intro()`. Per-file source URL, dimensions and hashes: `docs/wiki/art/hero-renders/intro-manifest.json`.
 
-| Key | Local path | Size | Source |
+| Hero | Cutout (`intro:`) | Background art (`intro-scene:`) | Name logo (`intro-name:`) |
 | --- | --- | --- | --- |
-| `intro:warden` | `docs/wiki/art/hero-renders/warden/render.webp` | 1200 × 1096 | Warden.png |
-| `intro:mokrill` | `docs/wiki/art/hero-renders/mo-krill/render.webp` | 1200 × 969 | Mo & Krill.png |
-| `intro:haze` | `docs/wiki/art/hero-renders/haze/render.webp` | 810 × 1200 | Haze.png |
+| Warden | `hero-renders/warden/render.webp` 1200 × 1096 | `hero-intros/warden/background.webp` 4096 × 2312 | `hero-wordmarks/warden/name.webp` 2400 × 494 |
+| Mo & Krill | `hero-renders/mo-krill/render.webp` 1200 × 969 | `hero-intros/mo-krill/background.webp` 4096 × 2312 | `hero-wordmarks/mo-krill/name.webp` 2400 × 845 |
+| Haze | `hero-renders/haze/render.webp` 810 × 1200 | `hero-intros/haze/background.webp` 4096 × 2312 | `hero-wordmarks/haze/name.webp` 2399 × 403 |
 
-Credit: Valve Corporation; game render capture and masking by Lovely, [Deadlock Graphical Library](https://forums.playdeadlock.com/resources/deadlock-graphical-library.30/). The creator provides the assets for public community use and asks for credit or a link. Permission basis for the game content: [SSA 2.D](https://store.steampowered.com/subscriber_agreement/#2). Per-file source URL, dimensions and hashes: `docs/wiki/art/hero-renders/intro-manifest.json`.
+Credit: Valve Corporation. Cutouts: game render capture and masking by Lovely, [Deadlock Graphical Library](https://forums.playdeadlock.com/resources/deadlock-graphical-library.30/); the creator provides them for public community use and asks for credit or a link. Background art: the game's hero background images, and name logos: the heroes' official `name_image` SVGs, both via the [Deadlock asset API](https://api.deadlock-api.com/docs/). Permission basis for the game content: [SSA 2.D](https://store.steampowered.com/subscriber_agreement/#2). The composed splash images on `art/full-body-renders` are not used here: their cutouts come from Deadlock Wiki renders, which this inventory treats as reference-only.
 
 ## Feedback polish UI credits
 

@@ -8,9 +8,11 @@ const data=JSON.parse(html.match(/<script[^>]*id="data"[^>]*>([\s\S]*?)<\/script
 assert.equal(TIMING.total,TIMING.enter+TIMING.reveal+TIMING.exit);
 assert.ok(TIMING.total>=1500&&TIMING.total<=4000,TIMING.total);
 // Exit: pieces leave the way they came, in reverse order; only the figure bounces out last.
-const order=['sub','rules','name','frame','burst','arch','backdrop'].map(n=>EXIT[n][0]);
+const order=['name','scene','backdrop'].map(n=>EXIT[n][0]);
 assert.deepEqual([...order].sort((a,b)=>a-b),order,'reverse of arrival order');
-for(const n of ['sub','rules','name','frame','burst','arch','backdrop'])assert.ok(EXIT[n][1]>EXIT[n][0],n);
+for(const n of ['name','scene','backdrop'])assert.ok(EXIT[n][1]>EXIT[n][0],n);
+// Arrival order is the mirror image: backdrop, then scene, then name.
+assert.ok(STEPS.backdrop[0]<STEPS.scene[0]&&STEPS.scene[0]<STEPS.name[0]);
 const [fw,fp,fe]=EXIT.figure;
 assert.ok(fw>=EXIT.backdrop[0]&&fw<fp&&fp<fe,'figure winds up, then leaves, after the backdrop starts closing');
 assert.match(EXIT.pull,/^-\d/,'wind-up moves left');
@@ -26,10 +28,14 @@ assert.deepEqual(Object.keys(HEROES).sort(),['haze','mokrill','warden']);
 const names=new Set(data.heroes.map(h=>norm(h.name)));
 const intro=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/wiki/art/hero-renders/intro-manifest.json'),'utf8'));
 for(const [n,c] of Object.entries(HEROES)){
-  assert.ok(names.has(n),n);assert.ok(c.h>0.5&&c.h<=1,n);
+  assert.ok(names.has(n),n);assert.ok(c.h>0.5&&c.h<=1.1,n);
   const a=intro.assets.find(x=>x.key==='intro:'+n);assert.ok(a,n);
   assert.equal(path.posix.normalize('src/'+c.src),a.path);assert.ok(fs.existsSync(path.join(__dirname,'..',a.path)),a.path);
   assert.doesNotMatch(c.src,/heroes\/|card|profile/);
+  for(const [layer,file] of [['intro-scene',c.scene],['intro-name',c.mark]]){
+    const l=intro.assets.find(x=>x.key===layer+':'+n);assert.ok(l,layer+':'+n);
+    assert.equal(path.posix.normalize('src/'+file),l.path);assert.ok(fs.existsSync(path.join(__dirname,'..',l.path)),l.path);
+  }
 }
 
 // Navigation targets: hero pages and their subpages, nothing else.
