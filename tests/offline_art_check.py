@@ -63,6 +63,13 @@ with sync_playwright() as p:
         assert pairs.count()==8
         page.wait_for_function("""()=>[...document.querySelectorAll('.proto-synergy-item img')].every(img=>img.classList.contains('ready')&&img.naturalWidth>0&&img.src.startsWith('data:image/'))""")
         assert pairs.evaluate_all("""buttons=>buttons.every(b=>b.querySelector('.item-art').getBoundingClientRect().width>=36&&getComputedStyle(b.querySelector('.proto-pair-name')).display==='none')""")
+        # Actual loaded item icons must straddle the lower frame rule.
+        assert pairs.evaluate_all("""buttons=>buttons.every(b=>{
+            const footer=b.closest('.proto-synergy'),f=footer.getBoundingClientRect(),r=b.getBoundingClientRect(),rule=getComputedStyle(footer,'::before');
+            const line=f.top+parseFloat(rule.height)-parseFloat(rule.borderBottomWidth)/2;
+            return Math.abs(line-(r.top+r.height/2))<=2 && rule.borderBottomWidth==='2px' &&
+                footer.closest('.proto-ability-frame') && getComputedStyle(b).backgroundColor!=='rgba(0, 0, 0, 0)';
+        })""")
         page.evaluate("artSet(false)")
         assert pairs.evaluate_all("""buttons=>buttons.every(b=>b.querySelector('.proto-pair-name').getBoundingClientRect().width>0)""")
         page.evaluate("go('learn/fundamentals-5')")

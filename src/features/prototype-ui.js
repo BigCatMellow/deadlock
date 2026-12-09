@@ -121,8 +121,9 @@
           copy.classList.add('proto-ability-copy');
           const name=copy.querySelector('h3');name.classList.add('proto-ability-name');
           const caption=make('div','proto-ability-caption');caption.append(name);
-          const frame=make('div','proto-ability-frame');frame.append(trigger);
-          header.append(caption,frame,copy);row.replaceChildren(header);
+          const artField=make('div','proto-ability-art-field');artField.append(trigger);
+          const frame=make('div','proto-ability-frame');frame.append(artField,copy);
+          header.append(caption,frame);row.replaceChildren(header);
           const suggestions=abilityItems(h.id,ability.name,n=>I.get(n));
           if(suggestions.length){
             const section=make('section','proto-synergy');section.setAttribute('aria-label','Item pairings for '+ability.name);
@@ -136,7 +137,7 @@
               button.append(make('span','proto-pair-name',item.name));
               entry.append(button);grid.append(entry);
             }
-            section.append(grid);row.append(section);
+            section.append(grid);frame.append(section);
           }
           cards.append(row);
         });
