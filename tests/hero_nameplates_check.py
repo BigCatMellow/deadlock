@@ -29,7 +29,9 @@ def run(browser, width, height):
     def fits(selector):
         assert page.evaluate("""selector => [...document.querySelectorAll(selector)].every(i=>{
           const a=i.getBoundingClientRect(),b=i.parentElement.getBoundingClientRect();
-          return a.width>0 && a.height>0 && a.left>=b.left-1 && a.right<=b.right+1;
+          const stage=i.closest('.ux-card-stage'),s=stage?.getBoundingClientRect();
+          return a.width>0 && a.height>0 && a.left>=b.left-1 && a.right<=b.right+1 &&
+            (!s || (a.top>=s.top-1 && a.bottom<=s.bottom+1));
         })""", selector)
         assert page.evaluate("document.documentElement.scrollWidth-innerWidth") <= 2
 
@@ -40,6 +42,10 @@ def run(browser, width, height):
             page.screenshot(path=str(folder / f"{name}-{width}.png"))
 
     fits("#heroGrid .dc-name-image")
+    print(page.locator('#heroGrid .dc-name-image').first.evaluate("""i=>{
+      const n=i.parentElement,s=n.closest('.ux-card-stage');
+      return {image:i.getBoundingClientRect().toJSON(),name:n.getBoundingClientRect().toJSON(),stage:s.getBoundingClientRect().toJSON(),position:getComputedStyle(n).position,opacity:getComputedStyle(i).opacity};
+    }"""), flush=True)
     capture("roster")
     page.locator("#heroSearch").fill("Wraith")
     page.wait_for_function("document.querySelectorAll('#heroGrid .dc-name-image').length===1")
