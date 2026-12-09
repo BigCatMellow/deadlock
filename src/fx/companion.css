@@ -918,3 +918,8 @@ html:not(.art-disabled) .hero-name:has(.hero-name-img.ready) .hero-name-text{pos
 #profile .proto-overview :is(.zip-dossier-play,.zip-gun,.zip-build,.zip-dossier-abilities,.zip-dossier-mistake){container-type:inline-size}
 #profile .proto-overview :is(.zip-dossier-play,.zip-gun,.zip-build)>h2:first-child{font-size:min(1.65rem,13cqi)}
 #profile .proto-overview .zip-dossier-abilities>h2:first-child{font-size:min(1.65rem,7.4cqi)}
+
+/* Hero banner favourite: the hero-card star, in the banner's top-right corner. */
+#profile .profile-head>.star{font-size:1.4rem;border-radius:10px;background:#0e11164d;color:#f3ead9;border:1px solid #ffffff26;box-shadow:none}
+#profile .profile-head>.star[aria-pressed="true"]{color:#ffc56b;border-color:#ffc56b80}
+@media(hover:hover){#profile .profile-head>.star:hover{background:#0e111699;border-color:#ffffff66}}

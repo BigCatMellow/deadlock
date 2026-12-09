@@ -91,14 +91,9 @@
       btn.append(initial,image,key);btn.onclick=()=>tabs.querySelector('[data-tab="abilities"]')?.click();abilities.append(btn);
     });
     copy.append(stamps,deco,role,abilities);
-    const actions=make('div','proto-actions');
-    for(const [key,label] of [['builds','Builds'],['track','Log playtest'],['compare','Compare']]){
-      if(key==='builds'&&profileTab==='builds')continue;
-      const btn=make('button',key==='builds'?'primary':'',label);btn.type='button';
-      if(key==='builds')btn.dataset.tab='builds';else btn.dataset[key]=h.id;actions.append(btn);
-    }
-    if(favorite){actions.append(favorite)}
-    tabs.before(actions);
+    // No action row: Builds is a tab, Compare and Playtests live in the navigation.
+    // The favorite star stays in the banner's top-right corner (.profile-head>.star).
+    if(favorite&&favorite.parentElement!==header)header.append(favorite);
     const panel=tabs.nextElementSibling;
     if(panel?.classList.contains('panel')){
       if(profileTab==='abilities'){

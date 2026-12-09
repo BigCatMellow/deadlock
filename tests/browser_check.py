@@ -269,22 +269,19 @@ with sync_playwright() as p:
         else:
             assert abs(gun["x"] - build["x"]) <= 2 and build["y"] >= gun["y"] + gun["height"] - 1
         assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
-        assert page.locator("#profile .proto-actions [data-tab='builds']").is_visible()
+        # No action row under the banner; the favourite star sits in the banner's top-right corner.
+        assert page.locator("#profile .proto-actions").count() == 0
         assert page.locator("#profile [data-draft]:visible").count() == 0
-        # Sidebar-style paper actions retain keyboard focus and touch target size.
-        primary = page.locator("#profile .proto-actions button.primary")
-        secondary = page.locator("#profile .proto-actions button[data-compare]")
-        assert primary.evaluate("""e => getComputedStyle(e, "::before").content === "none" && getComputedStyle(e).backgroundColor === getComputedStyle(document.querySelector("#nav a[aria-current=page]")).backgroundColor""")
-        for action in (primary, secondary):
-            assert action.evaluate("(e)=>getComputedStyle(e).boxShadow") != "none"
-            assert action.evaluate("(e)=>getComputedStyle(e).transitionDuration") == "0s"
-            assert action.bounding_box()["height"] >= 44
-            action.focus()
-            page.keyboard.press("Tab")
-            page.keyboard.press("Shift+Tab")
-            assert action.evaluate("(e)=>document.activeElement === e && e.matches(':focus-visible') && getComputedStyle(e).outlineStyle === 'solid'")
-        secondary.evaluate('(e)=>e.blur()')
-        assert page.locator("#profile .proto-actions [data-star='wraith']").is_visible()
+        star = page.locator("#profile .profile-head > .star[data-star='wraith']")
+        assert star.is_visible()
+        box, head = star.bounding_box(), page.locator("#profile .profile-head").bounding_box()
+        assert box["height"] >= 44 and box["width"] >= 44
+        assert head["x"] + head["width"] - (box["x"] + box["width"]) <= 24 and box["y"] - head["y"] <= 24
+        star.focus()
+        page.keyboard.press("Tab")
+        page.keyboard.press("Shift+Tab")
+        assert star.evaluate("(e)=>document.activeElement === e && e.matches(':focus-visible')")
+        star.evaluate('(e)=>e.blur()')
         page.locator("#profile .tabbar [data-tab='abilities']").click()
         page.locator("#profile .proto-ability-panel").wait_for()
         assert page.locator("#profile .proto-ability-panel .ability").count() == 4

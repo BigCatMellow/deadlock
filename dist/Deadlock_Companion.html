@@ -1458,6 +1458,11 @@ html:not(.art-disabled) .hero-name:has(.hero-name-img.ready) .hero-name-text{pos
 #profile .proto-overview :is(.zip-dossier-play,.zip-gun,.zip-build)>h2:first-child{font-size:min(1.65rem,13cqi)}
 #profile .proto-overview .zip-dossier-abilities>h2:first-child{font-size:min(1.65rem,7.4cqi)}
 
+/* Hero banner favourite: the hero-card star, in the banner's top-right corner. */
+#profile .profile-head>.star{font-size:1.4rem;border-radius:10px;background:#0e11164d;color:#f3ead9;border:1px solid #ffffff26;box-shadow:none}
+#profile .profile-head>.star[aria-pressed="true"]{color:#ffc56b;border-color:#ffc56b80}
+@media(hover:hover){#profile .profile-head>.star:hover{background:#0e111699;border-color:#ffffff66}}
+
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
    Temporary layer only; nothing here touches the hero page. Motion is driven by
@@ -5860,14 +5865,9 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       btn.append(initial,image,key);btn.onclick=()=>tabs.querySelector('[data-tab="abilities"]')?.click();abilities.append(btn);
     });
     copy.append(stamps,deco,role,abilities);
-    const actions=make('div','proto-actions');
-    for(const [key,label] of [['builds','Builds'],['track','Log playtest'],['compare','Compare']]){
-      if(key==='builds'&&profileTab==='builds')continue;
-      const btn=make('button',key==='builds'?'primary':'',label);btn.type='button';
-      if(key==='builds')btn.dataset.tab='builds';else btn.dataset[key]=h.id;actions.append(btn);
-    }
-    if(favorite){actions.append(favorite)}
-    tabs.before(actions);
+    // No action row: Builds is a tab, Compare and Playtests live in the navigation.
+    // The favorite star stays in the banner's top-right corner (.profile-head>.star).
+    if(favorite&&favorite.parentElement!==header)header.append(favorite);
     const panel=tabs.nextElementSibling;
     if(panel?.classList.contains('panel')){
       if(profileTab==='abilities'){
