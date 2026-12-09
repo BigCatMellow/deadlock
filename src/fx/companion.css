@@ -649,3 +649,13 @@ html.art-disabled .ux-dialog-body::before{display:none}
   @keyframes pol-strike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 }
 @media print{.fx-toasts,.pol-mile,.pol-confirm{display:none!important}}
+
+/* Retired draft UI; retain source-owned fallback without exposing it. */
+.ux-no-draft #draft,.ux-no-draft [data-draft],.ux-no-draft [data-go="draft"],.ux-no-draft [data-nav="draft"]{display:none!important}
+.ux-no-draft #profile .panel:has(#profileStyle)>.actions:has(>[data-draft]):not(:has(>button:not([data-draft]))){display:none!important}
+#profile .mb-name .mb-priority{color:var(--fg);font-weight:750;text-transform:uppercase;letter-spacing:.055em;font-size:.68rem}
+#profile .mb-name .mb-alternative{font-size:.68rem;color:var(--muted)}
+#profile .mb-name .mb-effect{font-size:.78rem;line-height:1.35;display:block;margin-top:5px}
+#profile .mb-guide{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px}
+#profile .mb-guide .mb-note{flex:1 1 220px}
+#profile .mb-counters{min-height:40px}
