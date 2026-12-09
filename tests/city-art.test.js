@@ -23,6 +23,8 @@ for(const h of data.heroes)for(const tab of ['overview','abilities','builds','co
   const d=design('profile',h.id,tab);
   assert.ok(assets[d.feature]&&assets[d.wallpaper]);
   assert.notEqual(d.feature,d.wallpaper);
-  assert.equal(d.mode,tab==='builds'?'functional':'immersive');
+  assert.deepEqual(d,design('profile',h.id,'abilities'));
+  assert.equal(d.mode,'immersive');
+  assert.equal(d.label,'Character dossier');
 }
 console.log('184 route/hero-tab designs: distinct approved art layers and correct visual intensity.');
