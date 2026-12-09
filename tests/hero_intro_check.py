@@ -39,7 +39,7 @@ def run(width, height, browser):
     def overlays():
         return page.locator(".dc-intro").count()
 
-    def wait_clear(limit=1.6):
+    def wait_clear(limit=3.2):
         t = time.time()
         page.wait_for_function("document.querySelectorAll('.dc-intro').length === 0", timeout=int(limit * 1000))
         return time.time() - t
@@ -68,13 +68,14 @@ def run(width, height, browser):
     assert page.evaluate("location.hash") == "#hero/warden"
     page.wait_for_function("!document.getElementById('profile').hidden && document.querySelector('.dc-intro')", timeout=300)
     assert page.locator("#profile h1").first.inner_text().strip().lower() == "warden", "destination page renders underneath"
-    page.wait_for_timeout(560)
+    page.wait_for_timeout(1450)
     nm = page.locator(".dc-intro .dc-intro-name").bounding_box()
     assert nm and nm["x"] >= 0 and nm["x"] + nm["width"] <= width + 1, f"name inside viewport {nm}"
     assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
     elapsed = wait_clear()
     total = page.evaluate("window.__intro.log.filter(x=>x.phase==='end').at(-1)")
-    assert total["reason"] == "complete" and total["elapsed"] < 1500, total
+    cap = page.evaluate("CompanionHeroIntro.TIMING.cap")
+    assert total["reason"] == "complete" and total["elapsed"] < cap, total
     assert unblocked(), "interface blocked after completion"
 
     # 2. Subpages and the current hero never replay it.

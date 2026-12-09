@@ -10,22 +10,23 @@ body.light .dc-intro[data-tone="dark"]{--intro-glow:rgba(140,107,55,.12)}
 
 .dc-intro-scrim{position:absolute;inset:0;background:color-mix(in srgb,var(--intro-bg) 78%,transparent)}
 .dc-intro-panel{position:absolute;inset:0;will-change:transform;
+  display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);align-items:center;
+  padding:clamp(28px,6vh,72px) clamp(28px,6vw,96px);gap:clamp(20px,4vw,64px)}
+/* The backdrop is its own layer so it can build up behind the figure after it arrives. */
+.dc-intro-bg{position:absolute;inset:0;will-change:clip-path;
   background:
     radial-gradient(ellipse 46% 70% at 26% 60%,var(--intro-bg2) 0%,transparent 70%),
     radial-gradient(ellipse 120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.38) 100%),
-    var(--intro-bg);
-  display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);align-items:center;
-  padding:clamp(28px,6vh,72px) clamp(28px,6vw,96px);gap:clamp(20px,4vw,64px)}
-body.light .dc-intro-panel{background:radial-gradient(ellipse 52% 70% at 30% 52%,var(--intro-bg2) 0%,transparent 70%),radial-gradient(ellipse 120% 90% at 50% 50%,transparent 60%,rgba(80,60,30,.14) 100%),var(--intro-bg)}
-/* Leading and trailing gold edges: visible while the card sweeps across the page. */
-.dc-intro-panel::before,.dc-intro-panel::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:var(--intro-gold);box-shadow:0 0 0 5px var(--intro-bg),0 0 0 6px var(--intro-line)}
-.dc-intro-panel::before{left:0}.dc-intro-panel::after{right:0}
+    var(--intro-bg)}
+body.light .dc-intro-bg{background:radial-gradient(ellipse 46% 70% at 26% 60%,var(--intro-bg2) 0%,transparent 70%),radial-gradient(ellipse 120% 90% at 50% 50%,transparent 60%,rgba(80,60,30,.14) 100%),var(--intro-bg)}
+/* Trailing gold edge: leads the card as it leaves to the right. */
+.dc-intro-bg::before{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--intro-gold);box-shadow:0 0 0 5px var(--intro-bg),0 0 0 6px var(--intro-line)}
 
 /* Restrained Art Deco ornament: a slow sunburst behind the figure and a double frame. */
 .dc-intro-burst{position:absolute;left:26.5vw;top:56%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;pointer-events:none;
   background:repeating-conic-gradient(from 0deg,var(--intro-glow) 0deg 1.1deg,transparent 1.1deg 7.5deg);
   -webkit-mask:radial-gradient(circle,#000 8%,transparent 46%);mask:radial-gradient(circle,#000 8%,transparent 46%);opacity:.42}
-.dc-intro-frame{position:absolute;inset:clamp(12px,2.2vmin,26px);border:1px solid var(--intro-line);pointer-events:none}
+.dc-intro-frame{position:absolute;inset:clamp(12px,2.2vmin,26px);will-change:opacity;border:1px solid var(--intro-line);pointer-events:none}
 .dc-intro-frame::after{content:"";position:absolute;inset:5px;border:1px solid var(--intro-line);opacity:.5}
 .dc-intro-frame i{position:absolute;width:14px;height:14px;border:1px solid var(--intro-gold);background:var(--intro-bg);transform:rotate(45deg)}
 .dc-intro-frame i:nth-child(1){left:-7px;top:-7px}.dc-intro-frame i:nth-child(2){right:-7px;top:-7px}

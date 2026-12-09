@@ -1351,22 +1351,23 @@ body.light .dc-intro[data-tone="dark"]{--intro-glow:rgba(140,107,55,.12)}
 
 .dc-intro-scrim{position:absolute;inset:0;background:color-mix(in srgb,var(--intro-bg) 78%,transparent)}
 .dc-intro-panel{position:absolute;inset:0;will-change:transform;
+  display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);align-items:center;
+  padding:clamp(28px,6vh,72px) clamp(28px,6vw,96px);gap:clamp(20px,4vw,64px)}
+/* The backdrop is its own layer so it can build up behind the figure after it arrives. */
+.dc-intro-bg{position:absolute;inset:0;will-change:clip-path;
   background:
     radial-gradient(ellipse 46% 70% at 26% 60%,var(--intro-bg2) 0%,transparent 70%),
     radial-gradient(ellipse 120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.38) 100%),
-    var(--intro-bg);
-  display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);align-items:center;
-  padding:clamp(28px,6vh,72px) clamp(28px,6vw,96px);gap:clamp(20px,4vw,64px)}
-body.light .dc-intro-panel{background:radial-gradient(ellipse 52% 70% at 30% 52%,var(--intro-bg2) 0%,transparent 70%),radial-gradient(ellipse 120% 90% at 50% 50%,transparent 60%,rgba(80,60,30,.14) 100%),var(--intro-bg)}
-/* Leading and trailing gold edges: visible while the card sweeps across the page. */
-.dc-intro-panel::before,.dc-intro-panel::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:var(--intro-gold);box-shadow:0 0 0 5px var(--intro-bg),0 0 0 6px var(--intro-line)}
-.dc-intro-panel::before{left:0}.dc-intro-panel::after{right:0}
+    var(--intro-bg)}
+body.light .dc-intro-bg{background:radial-gradient(ellipse 46% 70% at 26% 60%,var(--intro-bg2) 0%,transparent 70%),radial-gradient(ellipse 120% 90% at 50% 50%,transparent 60%,rgba(80,60,30,.14) 100%),var(--intro-bg)}
+/* Trailing gold edge: leads the card as it leaves to the right. */
+.dc-intro-bg::before{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--intro-gold);box-shadow:0 0 0 5px var(--intro-bg),0 0 0 6px var(--intro-line)}
 
 /* Restrained Art Deco ornament: a slow sunburst behind the figure and a double frame. */
 .dc-intro-burst{position:absolute;left:26.5vw;top:56%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;pointer-events:none;
   background:repeating-conic-gradient(from 0deg,var(--intro-glow) 0deg 1.1deg,transparent 1.1deg 7.5deg);
   -webkit-mask:radial-gradient(circle,#000 8%,transparent 46%);mask:radial-gradient(circle,#000 8%,transparent 46%);opacity:.42}
-.dc-intro-frame{position:absolute;inset:clamp(12px,2.2vmin,26px);border:1px solid var(--intro-line);pointer-events:none}
+.dc-intro-frame{position:absolute;inset:clamp(12px,2.2vmin,26px);will-change:opacity;border:1px solid var(--intro-line);pointer-events:none}
 .dc-intro-frame::after{content:"";position:absolute;inset:5px;border:1px solid var(--intro-line);opacity:.5}
 .dc-intro-frame i{position:absolute;width:14px;height:14px;border:1px solid var(--intro-gold);background:var(--intro-bg);transform:rotate(45deg)}
 .dc-intro-frame i:nth-child(1){left:-7px;top:-7px}.dc-intro-frame i:nth-child(2){right:-7px;top:-7px}
@@ -6445,9 +6446,16 @@ window.DeadlockHandbookSources={
 (function (root) {
   'use strict';
 
-  // Stage durations in ms (A entrance, B reveal, C exit). Total stays below 1.5 s.
-  const TIMING = { enter: 250, reveal: 500, exit: 300, dismiss: 160, cap: 1450, intent: 600 };
+  // Stage durations in ms. A: the figure enters alone. B: the backdrop builds behind it,
+  // then the name, then a hold. C: everything leaves to the right.
+  const TIMING = { enter: 550, reveal: 1550, exit: 400, dismiss: 180, intent: 600 };
   TIMING.total = TIMING.enter + TIMING.reveal + TIMING.exit;
+  TIMING.cap = TIMING.total + 300; // hard removal even if animation events stall
+  // Start/end (ms from the click) of each element in stage B. Tune feel here.
+  const STEPS = {
+    scrim: [300, 900], backdrop: [450, 1050], arch: [600, 1000], frame: [950, 1250],
+    burst: [800], name: [950, 1350], rules: [1000, 1350, 80], sub: [1150, 1500]
+  };
   const STORE = 'deadlock-hero-intro-enabled';
 
   // Prototype set. Keys are normalized hero names. Artwork is the dedicated
@@ -6481,7 +6489,7 @@ window.DeadlockHandbookSources={
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { TIMING, HEROES, STORE, norm, targetOf, currentHeroId, decide };
+    module.exports = { TIMING, STEPS, HEROES, STORE, norm, targetOf, currentHeroId, decide };
     return;
   }
 
@@ -6585,9 +6593,10 @@ window.DeadlockHandbookSources={
     const rule2 = el('span', 'dc-intro-rule dc-intro-rule-2'); rule2.append(el('b', '', '◆'));
     const sub = el('div', 'dc-intro-sub', cfg.subtitle || h.role || '');
     copy.append(rule1, name, rule2, sub);
-    panel.append(burst, arch, frame, fig, copy, el('div', 'dc-intro-grain'));
+    const bg = el('div', 'dc-intro-bg'), grain = el('div', 'dc-intro-grain');
+    panel.append(bg, burst, arch, frame, fig, copy, grain);
     rootEl.append(scrim, panel);
-    return { rootEl, scrim, panel, burst, arch, fig, name, sub, rules: [rule1, rule2], copy };
+    return { rootEl, scrim, panel, bg, grain, frame, burst, arch, fig, name, sub, rules: [rule1, rule2], copy };
   }
   // Shrink long names (e.g. "Mo & Krill" on a phone) instead of clipping or wrapping.
   function fitName(name) {
@@ -6607,45 +6616,68 @@ window.DeadlockHandbookSources={
     const E = k(TIMING.enter), X = k(TIMING.enter + TIMING.reveal);
     const out = 'cubic-bezier(.16,.84,.3,1)', inn = 'cubic-bezier(.62,0,.84,.4)', soft = 'cubic-bezier(.3,.6,.3,1)';
     const run = (node, frames) => { const an = node.animate(frames, { duration: T, fill: 'both' }); a.anims.push(an); return an; };
-    // A: sweep in from the left. C: leave toward the right, revealing the page.
+    // Backdrop grows outward from behind the figure (centre of its arch).
+    const r = parts.arch.getBoundingClientRect();
+    const cx = Math.round(r.left + r.width / 2), cy = Math.round(r.top + r.height * .45);
+    const at = 'at ' + cx + 'px ' + cy + 'px';
+    const reach = Math.ceil(Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy))) + 4;
+    const grain = parseFloat(getComputedStyle(parts.grain).opacity) || 0;
+    // C: the whole card leaves toward the right, revealing the page.
     const lead = run(parts.panel, [
-      { offset: 0, transform: 'translate3d(-101%,0,0)', easing: out },
-      { offset: E, transform: 'translate3d(0,0,0)' },
+      { offset: 0, transform: 'translate3d(0,0,0)' },
       { offset: X, transform: 'translate3d(0,0,0)', easing: inn },
       { offset: 1, transform: 'translate3d(101%,0,0)' }]);
+    const S = STEPS;
     run(parts.scrim, [
-      { offset: 0, opacity: 0, easing: out }, { offset: E, opacity: 1 },
-      { offset: X, opacity: 1, easing: 'ease-in' }, { offset: 1, opacity: 0 }]);
+      // Dims the page enough for the lone figure to read, but stays translucent so the
+      // backdrop is seen growing out from behind the character.
+      { offset: 0, opacity: 0, easing: out }, { offset: k(S.scrim[0]), opacity: .45, easing: soft }, { offset: k(S.scrim[1]), opacity: .7 },
+      { offset: X, opacity: .7, easing: 'ease-in' }, { offset: 1, opacity: 0 }]);
+    // A: the character arrives alone, left to right, over the page.
     run(parts.fig, [
-      { offset: 0, transform: 'translate3d(-9vw,0,0) scale(1.05)', opacity: 0, easing: out },
-      { offset: k(TIMING.enter + 90), transform: 'translate3d(0,0,0) scale(1.012)', opacity: 1, easing: soft },
-      { offset: X, transform: 'translate3d(0,0,0) scale(1)', opacity: 1, easing: inn },
-      { offset: 1, transform: 'translate3d(5vw,0,0) scale(1)', opacity: 1 }]);
-    run(parts.burst, [
-      { offset: 0, transform: 'rotate(-7deg) scale(1.08)', opacity: 0, easing: soft },
-      { offset: X, transform: 'rotate(0deg) scale(1)', opacity: 1 },
-      { offset: 1, transform: 'rotate(0deg) scale(1)', opacity: 1 }]);
+      { offset: 0, transform: 'translate3d(-62vw,0,0) scale(1)', easing: out },
+      { offset: E, transform: 'translate3d(0,0,0) scale(1.015)', easing: soft },
+      { offset: X, transform: 'translate3d(0,0,0) scale(1)', easing: inn },
+      { offset: 1, transform: 'translate3d(5vw,0,0) scale(1)' }]);
+    // B: the backdrop loads behind them: ground, arch, sunburst, frame.
+    run(parts.bg, [
+      { offset: 0, clipPath: 'circle(0% ' + at + ')' },
+      { offset: k(S.backdrop[0]), clipPath: 'circle(0% ' + at + ')', easing: 'cubic-bezier(.45,.05,.35,1)' },
+      { offset: k(S.backdrop[1]), clipPath: 'circle(' + reach + 'px ' + at + ')' },
+      { offset: 1, clipPath: 'circle(' + reach + 'px ' + at + ')' }]);
+    run(parts.grain, [
+      { offset: 0, opacity: 0 }, { offset: k(S.backdrop[0]), opacity: 0, easing: out },
+      { offset: k(S.backdrop[1]), opacity: grain }, { offset: 1, opacity: grain }]);
     run(parts.arch, [
-      { offset: 0, transform: 'translate3d(-4vw,0,0) scale(.94)', opacity: 0, easing: out },
-      { offset: k(TIMING.enter + 40), transform: 'translate3d(0,0,0) scale(1)', opacity: 1 },
+      { offset: 0, transform: 'translate3d(0,3vh,0) scale(.96)', opacity: 0 },
+      { offset: k(S.arch[0]), transform: 'translate3d(0,3vh,0) scale(.96)', opacity: 0, easing: out },
+      { offset: k(S.arch[1]), transform: 'translate3d(0,0,0) scale(1)', opacity: 1 },
       { offset: X, transform: 'translate3d(0,0,0) scale(1)', opacity: 1, easing: inn },
       { offset: 1, transform: 'translate3d(2vw,0,0) scale(1)', opacity: 1 }]);
-    // B: name, ornament and descriptor arrive while the movement settles.
+    run(parts.frame, [
+      { offset: 0, opacity: 0 }, { offset: k(S.frame[0]), opacity: 0, easing: out },
+      { offset: k(S.frame[1]), opacity: 1 }, { offset: 1, opacity: 1 }]);
+    run(parts.burst, [
+      { offset: 0, transform: 'rotate(-7deg) scale(1.08)', opacity: 0 },
+      { offset: k(S.burst[0]), transform: 'rotate(-7deg) scale(1.08)', opacity: 0, easing: soft },
+      { offset: X, transform: 'rotate(0deg) scale(1)', opacity: 1 },
+      { offset: 1, transform: 'rotate(0deg) scale(1)', opacity: 1 }]);
+    // Then the name, ornament and descriptor, held until the exit.
     run(parts.name, [
       { offset: 0, clipPath: 'inset(-10% 100% -10% 0)', transform: 'translate3d(-28px,0,0)' },
-      { offset: k(TIMING.enter - 60), clipPath: 'inset(-10% 100% -10% 0)', transform: 'translate3d(-28px,0,0)', easing: out },
-      { offset: k(TIMING.enter + 300), clipPath: 'inset(-10% -2% -10% 0)', transform: 'translate3d(0,0,0)' },
+      { offset: k(S.name[0]), clipPath: 'inset(-10% 100% -10% 0)', transform: 'translate3d(-28px,0,0)', easing: out },
+      { offset: k(S.name[1]), clipPath: 'inset(-10% -2% -10% 0)', transform: 'translate3d(0,0,0)' },
       { offset: X, clipPath: 'inset(-10% -2% -10% 0)', transform: 'translate3d(0,0,0)', easing: inn },
       { offset: 1, clipPath: 'inset(-10% -2% -10% 0)', transform: 'translate3d(9vw,0,0)' }]);
-    parts.rules.forEach((r, i) => run(r, [
+    parts.rules.forEach((rule, i) => run(rule, [
       { offset: 0, transform: 'scaleX(0)', opacity: 0 },
-      { offset: k(TIMING.enter + i * 60), transform: 'scaleX(0)', opacity: 0, easing: out },
-      { offset: k(TIMING.enter + 280 + i * 60), transform: 'scaleX(1)', opacity: 1 },
+      { offset: k(S.rules[0] + i * S.rules[2]), transform: 'scaleX(0)', opacity: 0, easing: out },
+      { offset: k(S.rules[1] + i * S.rules[2]), transform: 'scaleX(1)', opacity: 1 },
       { offset: 1, transform: 'scaleX(1)', opacity: 1 }]));
     run(parts.sub, [
       { offset: 0, opacity: 0, transform: 'translate3d(0,10px,0)' },
-      { offset: k(TIMING.enter + 170), opacity: 0, transform: 'translate3d(0,10px,0)', easing: out },
-      { offset: k(TIMING.enter + 400), opacity: 1, transform: 'translate3d(0,0,0)' },
+      { offset: k(S.sub[0]), opacity: 0, transform: 'translate3d(0,10px,0)', easing: out },
+      { offset: k(S.sub[1]), opacity: 1, transform: 'translate3d(0,0,0)' },
       { offset: X, opacity: 1, transform: 'translate3d(0,0,0)', easing: inn },
       { offset: 1, opacity: 1, transform: 'translate3d(7vw,0,0)' }]);
     lead.finished.then(() => { if (active === a) finish('complete'); }, () => {});

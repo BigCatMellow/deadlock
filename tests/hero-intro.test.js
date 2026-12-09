@@ -1,12 +1,17 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
-const {TIMING,HEROES,norm,targetOf,currentHeroId,decide}=require('../src/features/hero-intro.js');
+const {TIMING,STEPS,HEROES,norm,targetOf,currentHeroId,decide}=require('../src/features/hero-intro.js');
 const html=fs.readFileSync(path.join(__dirname,'../src/index.html'),'utf8');
 const data=JSON.parse(html.match(/<script[^>]*id="data"[^>]*>([\s\S]*?)<\/script>/)[1]);
 
-// Timing: about 1.05 s, always below 1.5 s, hard cap included.
-assert.equal(TIMING.total,1050);
-assert.ok(TIMING.cap<1500&&TIMING.cap>=TIMING.total);
+// Timing: figure alone first, backdrop and name inside stage B, hard cap after the sequence.
+assert.equal(TIMING.total,TIMING.enter+TIMING.reveal+TIMING.exit);
+assert.ok(TIMING.total>=1500&&TIMING.total<=3000,TIMING.total);
+assert.ok(TIMING.cap>TIMING.total&&TIMING.cap<=TIMING.total+500);
+const holdEnd=TIMING.enter+TIMING.reveal;
+for(const [k,[a,b=a]] of Object.entries(STEPS)){assert.ok(a>0&&b<=holdEnd&&a<=b,k)}
+assert.ok(STEPS.backdrop[0]<TIMING.enter&&STEPS.backdrop[0]>0,'backdrop starts after the figure is moving');
+assert.ok(STEPS.name[0]>=STEPS.backdrop[0]&&STEPS.name[1]<holdEnd-400,'name settles with time to read');
 
 // Prototype heroes exist in the roster and use the dedicated intro cutouts, never card or profile art.
 assert.deepEqual(Object.keys(HEROES).sort(),['haze','mokrill','warden']);

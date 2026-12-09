@@ -26,16 +26,21 @@ conventional upright composition; Wraith (and every hero without a cutout) opens
 | `tests/offline_art_check.py` | Counts the 400 game images separately from `intro:` images |
 | `tests/hero-intro.test.js` | Timing, prototype roster, navigation parsing, decision matrix, source hygiene |
 | `tests/hero_intro_check.py` | Offline browser check of the standalone at 1440 px and 390 px, plus reduced motion |
-| `docs/hero-intro/` | Visual evidence: stage contact sheet, mobile and light theme, two GIFs |
+| `docs/hero-intro/` | Visual evidence: stage stills (current sequence); mobile and light stills of the settled card |
 
 ## Sequence
 
-| Stage | Time | What moves |
+| Stage | Time | What happens |
 |---|---|---|
-| A — Entrance | 0–250 ms | Card sweeps in from the left; the figure and its deco arch slide into place; page is dimmed |
-| B — Reveal | 250–750 ms | Name wipes in, ornament rules draw, descriptor fades up; sunburst settles |
-| C — Exit | 750–1050 ms | Card leaves to the right; the page is revealed behind its trailing edge |
-| D — Completion | 1050 ms | Layer removed; a hard cap removes it at 1450 ms whatever happens |
+| A — Entrance | 0–550 ms | The character arrives **alone**, left to right, over the dimmed page |
+| B — Build | 450–1250 ms | The backdrop grows out from behind the figure (circle reveal from the arch centre), then the arch rises, the sunburst settles and the frame fades in |
+| B — Name | 950–1500 ms | Name wipes in, ornament rules draw, descriptor fades up |
+| B — Hold | to 2100 ms | Settled title card |
+| C — Exit | 2100–2500 ms | The whole card leaves to the right and reveals the page |
+| D — Completion | 2500 ms | Layer removed; a hard cap removes it at 2800 ms whatever happens |
+
+Stage B timings live in one `STEPS` table in `hero-intro.js` for tuning. The owner lifted the
+earlier 1.5 s limit; the hold gives the name time to read.
 
 Transforms, opacity and clip-path only, driven by the Web Animations API. No
 `requestAnimationFrame` loop, no interval, no particles. Grain is a static SVG noise tile.
@@ -55,7 +60,7 @@ Plays only for a click (pointer, touch or keyboard activation) on a control that
 - A hero without suitable introduction artwork, or artwork that is not decoded yet. Navigation is
   never delayed: the intro is skipped and the image keeps loading for next time.
 
-Click, tap or Escape dismisses it in 160 ms. A new hero selection replaces the current
+Click, tap or Escape dismisses it in 180 ms. A new hero selection replaces the current
 intro immediately (never two at once); the latest request wins. Navigating elsewhere,
 the page being hidden, or motion/artwork being switched off mid-sequence removes it.
 If the requested hash change does not arrive within 600 ms (navigation cancelled), it is removed.
@@ -91,7 +96,7 @@ If the requested hash change does not arrive within 600 ms (navigation cancelled
 - `python tests/check.py` — 0 failures, including 11 new hero-intro checks.
 - `node tests/hero-intro.test.js` — timing, roster, parsing and 11 decision cases.
 - `python tests/hero_intro_check.py` — offline standalone, 1440 × 900 and 390 × 844: plays on
-  deliberate selection with the embedded 1200 px cutout, page renders underneath, completes under 1.5 s, interface unblocked
+  deliberate selection with the embedded 1200 px cutout, page renders underneath, completes before the cap, interface unblocked
   afterwards; no replay on subpages or same hero; Escape and click dismissal; three rapid
   selections never overlap and the last wins; heroes without intro art (Abrams, Wraith) navigate
   immediately;
@@ -118,11 +123,9 @@ If the requested hash change does not arrive within 600 ms (navigation cancelled
 
 ## Failures and limitations
 
-- The hero page renders in the same moment as the click, so during the 250 ms sweep the new page
-  is visible (dimmed) on the not-yet-covered side. Holding the old page would mean touching
-  routing, which this task forbids.
-- Headless video capture is used for the GIFs; it can drop frames, so the real animation is
-  smoother than the recording.
+- The hero page renders in the same moment as the click, so while the figure enters alone the new
+  page is visible, dimmed, behind it until the backdrop covers it. Holding the old page would mean
+  touching routing, which this task forbids.
 - The cutouts are stylized game-render captures rather than painted illustrations; they were
   chosen by the owner for this layer. Their colors are muted slightly with the app's existing
   `--art-grade` filter so they sit in the palette.
