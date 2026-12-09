@@ -45,6 +45,26 @@ with sync_playwright() as p:
             assert page.locator(f".page#{expected}").is_visible(), route
             overflow = page.evaluate("document.documentElement.scrollWidth - innerWidth")
             assert overflow <= 2, f"{width}px {route}: {overflow}px horizontal overflow"
+        # Quiet navigation keeps its label, native keyboard action and touch target.
+        page.evaluate("go('hero/wraith')")
+        back = page.get_by_role('button', name='Hero browser', exact=True)
+        assert back.locator('svg[aria-hidden="true"]').count() == 1
+        assert back.evaluate("e => e.getBoundingClientRect().height >= 44")
+        for light in [False, True]:
+            page.evaluate("light => {document.body.classList.toggle('light',light);document.documentElement.classList.toggle('light',light)}", light)
+            assert back.evaluate("e => getComputedStyle(e).backgroundColor") == 'rgba(0, 0, 0, 0)'
+            assert back.evaluate("e => getComputedStyle(e).textTransform") == "uppercase"
+        page.evaluate("document.body.classList.remove('light');document.documentElement.classList.remove('light')")
+        back.focus()
+        page.keyboard.press('Enter')
+        page.wait_for_function("location.hash === '#heroes'")
+        page.evaluate("go('compare')")
+        pair = page.evaluate("[document.getElementById('compareA').value,document.getElementById('compareB').value]")
+        swap = page.get_by_role('button', name='Swap heroes', exact=True)
+        assert swap.locator('svg[aria-hidden="true"]').count() == 1
+        swap.locator('svg').click()
+        assert page.evaluate("[document.getElementById('compareA').value,document.getElementById('compareB').value]") == pair[::-1]
+        swap.click()
         # Sidebar-only chrome: no top header, search starts in flow then pins at zero.
         def check_sidebar(route, selector, screen_width):
             page.evaluate("(r)=>go(r)", route)
@@ -345,6 +365,13 @@ with sync_playwright() as p:
         assert page.locator(".ux-weapon-panel, .ux-modebar, .ux-active").count() == 0
         page.locator("#filterToggle").click()
         page.locator("#ux-filters").wait_for(state="visible")
+        close = page.get_by_role('button', name='Close Filter heroes', exact=True)
+        assert close.locator('svg[aria-hidden="true"]').count() == 1
+        assert close.evaluate('e => e.getBoundingClientRect().width >= 44 && e.getBoundingClientRect().height >= 44')
+        close.locator('svg').click()
+        assert not page.locator('#ux-filters').is_visible()
+        assert page.locator('#filterToggle').evaluate('e => document.activeElement === e')
+        page.locator('#filterToggle').click()
         hero_options = page.locator('#ux-filters .ux-chip-row button')
         assert hero_options.evaluate_all("""buttons => buttons.every(b => {
             const range = document.createRange(); range.selectNodeContents(b);
