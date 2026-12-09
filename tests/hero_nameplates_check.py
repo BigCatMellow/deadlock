@@ -44,8 +44,15 @@ def run(browser, width, height):
     fits("#heroGrid .dc-name-image")
     print(page.locator('#heroGrid .dc-name-image').first.evaluate("""i=>{
       const n=i.parentElement,s=n.closest('.ux-card-stage');
-      return {image:i.getBoundingClientRect().toJSON(),name:n.getBoundingClientRect().toJSON(),stage:s.getBoundingClientRect().toJSON(),position:getComputedStyle(n).position,opacity:getComputedStyle(i).opacity};
+      return {image:i.getBoundingClientRect().toJSON(),name:n.getBoundingClientRect().toJSON(),stage:s.getBoundingClientRect().toJSON(),position:getComputedStyle(n).position,opacity:getComputedStyle(i).opacity,ancestors:[i,n,s,s.parentElement].map(e=>({tag:e.tagName,cls:e.className,style:e.getAttribute('style'),visibility:getComputedStyle(e).visibility,opacity:getComputedStyle(e).opacity,display:getComputedStyle(e).display,clip:getComputedStyle(e).clipPath,z:getComputedStyle(e).zIndex,filter:getComputedStyle(e).filter}))};
     }"""), flush=True)
+    card = page.locator('#heroGrid .ux-hero').first
+    page.wait_for_function(READY, arg='#heroGrid .ux-hero:first-child .ux-card-portrait img')
+    before = card.screenshot()
+    card.locator('.dc-name-image').evaluate("e=>e.style.visibility='hidden'")
+    without = card.screenshot()
+    card.locator('.dc-name-image').evaluate("e=>e.style.removeProperty('visibility')")
+    assert before != without, "wordmark loads but is not painted on the roster card"
     capture("roster")
     page.locator("#heroSearch").fill("Wraith")
     page.wait_for_function("document.querySelectorAll('#heroGrid .dc-name-image').length===1")
@@ -124,3 +131,4 @@ with sync_playwright() as p:
     for width, height in ((1440, 900), (390, 844)):
         run(browser, width, height)
     browser.close()
+
