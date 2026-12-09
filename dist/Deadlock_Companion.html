@@ -732,8 +732,10 @@ html.art-disabled .ux-card-stage .hero-art.ux-card-portrait{width:auto;height:au
 #heroGrid .ux-stamps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 0}
 #heroGrid .ux-stamp{--ink:#e4d9c3;display:inline-block;padding:5px 8px 4px;color:var(--ink);border:2px solid var(--ink);border-radius:3px;box-shadow:inset 0 0 0 1.5px var(--surface),inset 0 0 0 2.5px var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent);font:600 .82rem/1.05 Impact,Haettenschweiler,Arial Narrow,sans-serif;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;transform:rotate(-2.5deg)}
 #heroGrid .ux-stamp.range{transform:rotate(1.8deg)}#heroGrid .ux-stamp.single{--ink:#91a9cb}#heroGrid .ux-stamp.burst{--ink:#b6a1cc}#heroGrid .ux-stamp.auto{--ink:#c77f71}#heroGrid .ux-stamp.spread{--ink:#c9a16e}#heroGrid .ux-stamp.beam{--ink:#86b5a4}#heroGrid .ux-stamp.splash{--ink:#c28ea8}
-#heroGrid .ux-decoline{display:flex;align-items:center;justify-content:center;gap:6px;margin:14px 0 2px;color:#bca477;font:small-caps .94rem Georgia,serif;letter-spacing:.04em;text-align:center;flex-wrap:wrap}
-#heroGrid .ux-decoline::before,#heroGrid .ux-decoline::after{content:"";flex:1;min-width:8px;height:3px;border-top:1px solid #7e6b47;border-bottom:1px solid #7e6b47}#heroGrid .ux-decoline i{font-style:normal;font-size:9px;color:inherit}
+#heroGrid .ux-decoline{display:flex;align-items:center;justify-content:center;gap:0;margin:14px 0 2px;color:#bca477;font:small-caps .94rem Georgia,serif;letter-spacing:.04em;text-align:center;flex-wrap:nowrap;white-space:nowrap;line-height:1.2}
+#heroGrid .ux-decoline::before,#heroGrid .ux-decoline::after{content:"";flex:1 1 0;min-width:0;height:3px;border-top:1px solid #7e6b47;border-bottom:1px solid #7e6b47}#heroGrid .ux-decoline i{font-style:normal;font-size:9px;color:inherit;margin-inline:4px;flex:none}
+#heroGrid .ux-decoline>span{flex:none;white-space:nowrap}
+#heroGrid .ux-decoline[data-deco-compact]::before,#heroGrid .ux-decoline[data-deco-compact]::after{display:none}
 html.light #heroGrid .ux-stamp{--ink:#67502c}html.light #heroGrid .ux-stamp.single{--ink:#3b6087}html.light #heroGrid .ux-stamp.burst{--ink:#735786}html.light #heroGrid .ux-stamp.auto{--ink:#913e34}html.light #heroGrid .ux-stamp.spread{--ink:#815b2c}html.light #heroGrid .ux-stamp.beam{--ink:#3c6b58}html.light #heroGrid .ux-stamp.splash{--ink:#865271}html.light #heroGrid .ux-decoline{color:#78551c}
 #heroGrid .ux-hero .ux-mix{height:6px;margin:4px 0 0}#heroGrid .ux-hero .ux-hero-actions button{border-radius:10px}
 .ux-mix{height:7px;display:flex;border-radius:4px;overflow:hidden;background:var(--line)}.ux-mix span{height:100%}.ux-mix .orange{background:#efa64a}.ux-mix .green{background:#82d5a0}.ux-mix .purple{background:#b495ed}
@@ -801,7 +803,7 @@ html.art-disabled .ux-dialog-body::before{display:none}
 .ux-escape-hint{display:inline-flex;gap:7px;align-items:center;margin-right:auto;color:var(--muted);font-family:var(--game-head);font-size:.8rem;text-transform:uppercase;font-weight:700;white-space:nowrap}.ux-escape-hint kbd{background:var(--game-frame);color:#fff;padding:3px 5px;border-radius:2px;font-weight:700}
 .ux-rating-row .ux-segments{gap:6px}.ux-rating-row button{font-size:1.12rem;font-weight:750;min-height:48px}.ux-rating-row button[aria-pressed="true"]{transform:rotate(-4deg) scale(1.04);box-shadow:0 3px 8px #0005;border:2px solid var(--game-frame)}
 @media(prefers-reduced-motion:reduce){.ux-rating-row button[aria-pressed="true"]{transform:none}.ux-switch::before{transition:none}}
-@media(max-width:700px){#heroGrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}#heroGrid .tile.ux-hero{padding:7px 7px 9px!important}#heroGrid .ux-card-stage{min-height:146px}#heroGrid .ux-stamp{font-size:.72rem;padding:4px 6px}#heroGrid .ux-stamps{gap:5px}#heroGrid .ux-decoline{font-size:.82rem;gap:4px}#heroGrid .ux-hero .ux-hero-actions button{font-size:.72rem}#heroGrid .ux-card-stage .ux-card-name,#heroGrid .ux-card-stage:has(.hero-art img.ready) .ux-card-name{font-size:1.12rem;padding:12px 8px 8px}.ux-dialog-head,.ux-dialog-body,.ux-dialog-footer{padding:12px}.ux-dialog-footer{flex-wrap:wrap}.ux-escape-hint{font-size:.72rem}.ux-dialog-head h2{font-size:1.4rem}}
+@media(max-width:700px){#heroGrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}#heroGrid .tile.ux-hero{padding:7px 7px 9px!important}#heroGrid .ux-card-stage{min-height:146px}#heroGrid .ux-stamp{font-size:.72rem;padding:4px 6px}#heroGrid .ux-stamps{gap:5px}#heroGrid .ux-decoline{font-size:.82rem}#heroGrid .ux-decoline i{margin-inline:3px}#heroGrid .ux-hero .ux-hero-actions button{font-size:.72rem}#heroGrid .ux-card-stage .ux-card-name,#heroGrid .ux-card-stage:has(.hero-art img.ready) .ux-card-name{font-size:1.12rem;padding:12px 8px 8px}.ux-dialog-head,.ux-dialog-body,.ux-dialog-footer{padding:12px}.ux-dialog-footer{flex-wrap:wrap}.ux-escape-hint{font-size:.72rem}.ux-dialog-head h2{font-size:1.4rem}}
 
 /* prototype-ui */
 #nav .proto-group{display:flex;align-items:center;gap:8px;margin:12px 6px 2px;color:#bca477;font:700 11px/1 var(--game-head);letter-spacing:.18em;text-transform:uppercase}
@@ -5147,10 +5149,50 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     },opener)
   }
   // The roster exposes its filters only through the existing native dialog.
+  // Preserve the entire playstyle line. Decorative rules yield first; only
+  // shrink the type when the labels alone exceed the actual available width.
+  const rosterGrid=byId('heroGrid');
+  function fitRosterDeco(){
+    if(!rosterGrid?.clientWidth)return;
+    const rows=[...rosterGrid.querySelectorAll('.ux-decoline')];
+    for(const row of rows){row.style.removeProperty('font-size');row.removeAttribute('data-deco-compact')}
+    const measurements=rows.map(row=>{
+      const width=row.clientWidth,style=getComputedStyle(row);
+      const textWidth=[...row.querySelectorAll(':scope > span')].reduce((sum,n)=>sum+n.getBoundingClientRect().width,0);
+      const separator=row.querySelector(':scope > i'),sepStyle=separator&&getComputedStyle(separator);
+      const separatorWidth=separator?separator.getBoundingClientRect().width+parseFloat(sepStyle.marginLeft)+parseFloat(sepStyle.marginRight):0;
+      return {row,width,textWidth,separatorWidth,fontSize:parseFloat(style.fontSize)};
+    });
+    for(const {row,width,textWidth,separatorWidth,fontSize} of measurements){
+      const available=width-separatorWidth;
+      if(available-textWidth<16)row.setAttribute('data-deco-compact','');
+      if(textWidth>available&&available>2){
+        row.style.fontSize=(fontSize*(available-2)/textWidth)+'px';
+        // Small-caps glyph metrics are not perfectly proportional to font size.
+        // Re-measure after scaling and correct rounding/hinting overflow.
+        for(let pass=0;pass<8;pass++){
+          const actual=[...row.querySelectorAll(':scope > span')].reduce((sum,n)=>sum+n.getBoundingClientRect().width,0);
+          if(actual<=available-1)break;
+          const size=parseFloat(getComputedStyle(row).fontSize);
+          row.style.fontSize=Math.max(1,Math.min(size-.5,size*(available-2)/actual))+'px';
+        }
+      }
+    }
+  }
+  let lastRosterWidth=-1;
+  if(rosterGrid&&typeof ResizeObserver==='function'){
+    const decoObserver=new ResizeObserver(()=>{
+      const width=rosterGrid.clientWidth;
+      if(width!==lastRosterWidth){lastRosterWidth=width;fitRosterDeco()}
+    });
+    decoObserver.observe(rosterGrid);
+  }
+  window.addEventListener('resize',fitRosterDeco,{passive:true});
   ux.syncRosterMode=()=>{
     const ids=rosterFilterIds().filter(id=>byId(id).value);
     byId('filterToggle').textContent='Filters'+(ids.length?' ('+ids.length+')':'');byId('filterToggle').setAttribute('aria-haspopup','dialog');byId('filterToggle').removeAttribute('aria-expanded');
     byId('heroActive').classList.add('ux-hidden');
+    fitRosterDeco();
   };
   ux.renderWeaponMode=()=>{renderHeroes();ux.syncRosterMode()};
   byId('filterToggle').onclick=()=>openFilters(byId('filterToggle'));

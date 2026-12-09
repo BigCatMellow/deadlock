@@ -102,6 +102,29 @@ with sync_playwright() as p:
         assert card.locator(".ux-stamp.auto").inner_text().lower() == "full auto"
         assert card.locator(".ux-stamp.range").inner_text().lower() == "mid range"
         assert card.locator(".ux-decoline > span").count() == 2
+        # All roster labels must remain legible on a single line, with rules yielding first.
+        def assert_deco_lines():
+            page.wait_for_function("""() => [...document.querySelectorAll('#heroGrid .ux-decoline')].every(row => {
+                const bounds = row.getBoundingClientRect();
+                const children = [...row.children].map(n=>n.getBoundingClientRect());
+                return getComputedStyle(row).flexWrap === 'nowrap' && children.every(b =>
+                    b.left >= bounds.left-1 && b.right <= bounds.right+1 &&
+                    Math.abs((b.top+b.bottom)/2-(bounds.top+bounds.bottom)/2)<=2);
+            })""")
+            assert page.locator("#heroGrid .ux-decoline").count() == 44
+        assert_deco_lines()
+        if width == 390:
+            # Exercise an even narrower two-column layout and restore it.
+            page.set_viewport_size({"width": 360, "height": height})
+            assert_deco_lines()
+            compact = page.locator("#heroGrid .ux-decoline[data-deco-compact]")
+            assert compact.count() > 0
+            assert compact.first.evaluate("e=>getComputedStyle(e,'::before').display") == "none"
+            assert compact.first.evaluate("e=>getComputedStyle(e,'::after').display") == "none"
+            page.set_viewport_size({"width": width, "height": height})
+            assert_deco_lines()
+        else:
+            assert page.locator("#heroGrid .ux-decoline:not([data-deco-compact])").count() > 0
         assert card.locator(".ux-stamp.auto").evaluate("(e)=>getComputedStyle(e).borderLeftWidth") == "2px"
         assert card.locator(".ux-decoline").evaluate("(e)=>getComputedStyle(e).fontFamily").startswith("Georgia")
         assert card.evaluate("(e)=>getComputedStyle(e,'::before').display") == "none"
