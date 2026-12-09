@@ -1326,11 +1326,11 @@ html.art-disabled #learn .hb-portrait-fallback{visibility:visible}
 
 /* Original character lettering: keep text available to assistive technology. */
 #profile .dc-nameplate{position:relative}
-:is(#heroGrid,#homeHeroes) .ux-card-stage .dc-nameplate{position:absolute;inset:auto 0 0;z-index:4}
+:is(#heroGrid,#homeHeroes) .ux-card-name.dc-nameplate{position:relative;inset:auto;padding:8px 8px 4px;z-index:1;background:none}
 .dc-nameplate .dc-name-image{display:none;object-fit:contain;object-position:left center;max-width:100%;filter:sepia(.15);pointer-events:none}
 .dc-nameplate .dc-name-image.ready{display:block}
 .dc-nameplate:has(.dc-name-image.ready) .dc-name-text{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-:is(#heroGrid,#homeHeroes) .ux-card-name .dc-name-image{width:100%;height:clamp(32px,3.5vw,48px);object-position:left bottom;filter:sepia(.15) drop-shadow(0 2px 3px #000)}
+:is(#heroGrid,#homeHeroes) .ux-card-name .dc-name-image{width:100%;height:clamp(32px,3.5vw,48px);object-position:left center;filter:sepia(.15)}
 #profile .profile-head h1 .dc-name-image{width:min(100%,420px);height:clamp(64px,8vw,110px)}
 html.art-disabled .dc-nameplate .dc-name-image{display:none}
 html.art-disabled .dc-nameplate .dc-name-text{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal}
@@ -6754,7 +6754,11 @@ window.DeadlockHandbookSources={
 
   function refresh() {
     for (const card of document.querySelectorAll('#heroGrid .ux-hero, #homeHeroes .ux-hero')) {
-      decorate(card.querySelector('.ux-card-name'), H.get(card.dataset.hero));
+      const name = card.querySelector('.ux-card-name');
+      const stage = card.querySelector('.ux-card-stage');
+      // Give the lettering its own plate below the portrait's clipping layer.
+      if (name && stage && name.parentElement === stage) stage.after(name);
+      decorate(name, H.get(card.dataset.hero));
     }
     decorate(document.querySelector('#profileContent .profile-head h1'), currentHero);
     artRefresh();
