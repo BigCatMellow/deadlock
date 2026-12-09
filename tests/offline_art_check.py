@@ -63,6 +63,8 @@ with sync_playwright() as p:
         assert pairs.count()==8
         page.wait_for_function("""()=>[...document.querySelectorAll('.proto-synergy-item img')].every(img=>img.classList.contains('ready')&&img.naturalWidth>0&&img.src.startsWith('data:image/'))""")
         assert pairs.evaluate_all("""buttons=>buttons.every(b=>b.querySelector('.item-art').getBoundingClientRect().width>=36&&getComputedStyle(b.querySelector('.proto-pair-name')).display==='none')""")
+        # Preserve the authentic icon silhouette against the new shared card background.
+        assert page.locator(".proto-ability-detail img").evaluate_all("""images=>images.every(img=>getComputedStyle(img).backgroundColor==='rgba(0, 0, 0, 0)'&&getComputedStyle(img.parentElement.querySelector('span')).visibility==='hidden')""")
         # Actual loaded item icons must straddle the lower frame rule.
         assert pairs.evaluate_all("""buttons=>buttons.every(b=>{
             const footer=b.closest('.proto-synergy'),f=footer.getBoundingClientRect(),r=b.getBoundingClientRect(),rule=getComputedStyle(footer,'::before');

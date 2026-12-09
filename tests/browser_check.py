@@ -273,6 +273,14 @@ with sync_playwright() as p:
                 return {check,icon:i.toJSON(),effect:d.toJSON(),items:f.toJSON(),row:r.toJSON(),frame:m.toJSON(),caption:c.toJSON(),name:n.toJSON()};
             })""")
             assert all(g["check"] for g in geometry), (width,hero,geometry)
+            # Match the existing hero-card vocabulary without changing geometry.
+            assert rows.evaluate_all("""rows=>rows.every(row=>{
+                const caption=row.querySelector('.proto-ability-caption'),frame=row.querySelector('.proto-ability-art-field'),art=row.querySelector('.proto-ability-detail .avatar'),rule=getComputedStyle(caption,'::before');
+                return rule.borderTopWidth==='1px'&&rule.borderBottomWidth==='1px'&&
+                    getComputedStyle(frame).backgroundImage.includes('radial-gradient')&&
+                    getComputedStyle(art).backgroundColor==='rgba(0, 0, 0, 0)'&&
+                    [...row.querySelectorAll('.proto-synergy-item button')].every(b=>getComputedStyle(b).boxShadow.includes('inset'));
+            })""")
             assert rows.evaluate_all("""(rows,desktop)=>{
                 const [a,b,c,d]=rows.map(e=>e.getBoundingClientRect());
                 return desktop?Math.abs(a.top-b.top)<=2&&Math.abs(c.top-d.top)<=2&&b.left>a.right&&c.top>a.bottom:
