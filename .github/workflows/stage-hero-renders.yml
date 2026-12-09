@@ -1,0 +1,32 @@
+name: Stage community hero renders
+on:
+  push:
+    branches: [art/full-body-renders]
+    paths: [docs/hero-render-sources.json, docs/collect-hero-renders.py, .github/workflows/stage-hero-renders.yml]
+permissions:
+  contents: write
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/art/full-body-renders'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: python docs/collect-hero-renders.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero-render-review
+          path: docs/wiki/art/hero-renders/
+      - name: Commit candidates to staging branch only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/wiki/art/hero-renders/
+          git diff --cached --quiet && exit 0
+          git commit -m "Save verified render candidates for visual review"
+          git push origin HEAD:refs/heads/art/full-body-renders

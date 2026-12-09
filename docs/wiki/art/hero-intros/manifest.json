@@ -1,0 +1,3231 @@
+{
+  "purpose": "Review candidates for hero introduction animation; not standalone asset distribution",
+  "source": "https://api.deadlock-api.com/v1/assets/",
+  "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+  "credit": "Valve Corporation; Deadlock API public asset delivery",
+  "expected": 44,
+  "coverage": {
+    "background": 44,
+    "wordmark": 0,
+    "character": 0,
+    "intro": 0
+  },
+  "approved": 0,
+  "heroes": [
+    {
+      "name": "Abrams",
+      "id": "abrams",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/abrams/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/abrams_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "917db32fe736be0f7e6d3bdbcd992da68c1692e373e5d7dc1c57eaa87110b18a",
+          "bytes": 422208,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab34040>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/bull_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/bull_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/bull_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/bull_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/bull_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/bull_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/bull_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/bull_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/bull_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/bull_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/bull_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/bull_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/bull_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/bull_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Apollo",
+      "id": "apollo",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/apollo/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/fencer_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "61196dffa647033b57471c524f0691a75efb072d69ef4aa51b065a2f35c18f8c",
+          "bytes": 526742,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab26ca0>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "main_menu/hero_release_vote/hero_fencer.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_fencer.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_fencer.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_fencer.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_fencer_name.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_fencer_name.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_fencer_name.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_fencer_name.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Baba",
+      "id": "baba",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/baba/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/baba_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "ceb076383663354e3aa7bd69700a7959db17c7b061fc498f0907510d2f373c9a",
+          "bytes": 227572,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab26cf0>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "main_menu/hero_release_vote/hero_baba_name.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_baba_name.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_baba.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_baba.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_baba.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_baba.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_baba_name.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_baba_name.png"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp",
+        "vote_sticker",
+        "vote_sticker_webp"
+      ]
+    },
+    {
+      "name": "Bebop",
+      "id": "bebop",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/bebop/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/bebop_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "da8fb53d602259f85b3bc94eec98337458a03de9600a02015b402a21efcd5920",
+          "bytes": 286660,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab26a70>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/bebop_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/bebop_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/bebop_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/bebop_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/bebop_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/bebop_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/bebop_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/bebop_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/bebop_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/bebop_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/bebop_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/bebop_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/bebop_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/bebop_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Billy",
+      "id": "billy",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/billy/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/billy_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "350f7bcffdc9440755f1933125e08fcca538e06d6833a70cc73399365575e330",
+          "bytes": 438714,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab1be70>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hud/hero_portraits/punkgoat_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/punkgoat_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/punkgoat_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/punkgoat_hud.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_punkgoat.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_punkgoat.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_punkgoat.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_punkgoat.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_punkgoat_name.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_punkgoat_name.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_punkgoat_name.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_punkgoat_name.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Calico",
+      "id": "calico",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/calico/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/calico_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "5dbfc881aeeba27f58cbf79664c51deb7375de322015ff6b455f2ffce505b602",
+          "bytes": 225374,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab1bfb0>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/nano_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/nano_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/nano_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/nano_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/nano_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/nano_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/nano_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/nano_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/nano_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/nano_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/nano_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/nano_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/nano_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/nano_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Celeste",
+      "id": "celeste",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/celeste/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/unicorn_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "82585040b1f9b272ba4df463eaa1b6378b05961f82fc80c0836f4b2760941bc8",
+          "bytes": 324952,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab24040>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "main_menu/hero_release_vote/hero_unicorn.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_unicorn.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_unicorn.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_unicorn.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_unicorn_name.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_unicorn_name.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_unicorn_name.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_unicorn_name.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Deadman Danny",
+      "id": "deadman-danny",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/deadman-danny/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/deadpack_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "95e467942630ef75a8c14327f401136061c5fa7afb29448b620bb5e059952ca3",
+          "bytes": 166740,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab34400>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "main_menu/hero_release_vote/hero_deadpack.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_deadpack.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_deadpack.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_deadpack.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_deadpack_name.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_deadpack_name.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_deadpack_name.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_deadpack_name.png"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp",
+        "vote_sticker",
+        "vote_sticker_webp"
+      ]
+    },
+    {
+      "name": "Drifter",
+      "id": "drifter",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/drifter/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/drifter_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "0224937422d63700fabd1aa35c36573e33944e2465afcc0b9bd00c9ed81d8a9a",
+          "bytes": 368642,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab34540>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "main_menu/hero_release_vote/hero_drifter.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_drifter.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_drifter.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_drifter.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_drifter_name.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_drifter_name.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_drifter_name.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_drifter_name.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Dynamo",
+      "id": "dynamo",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/dynamo/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/dynamo_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "7d5bafec91ea1eee14a6d0d4ab0d324743bcf37904c60033501f4b15d34ac43b",
+          "bytes": 484352,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab255d0>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/sumo_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/sumo_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/sumo_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/sumo_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/sumo_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/sumo_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/sumo_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/sumo_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/sumo_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/sumo_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/sumo_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/sumo_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/sumo_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/sumo_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Graves",
+      "id": "graves",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/graves/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/necro_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "dcd61df5789bf1b9de5a5cf511383a37c5e8f27596e9d3cad2a0321eb069823e",
+          "bytes": 420540,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab34590>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "main_menu/hero_release_vote/hero_necro.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_necro.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_necro.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_necro.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_necro_name.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_necro_name.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_necro_name.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_necro_name.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Grey Talon",
+      "id": "grey-talon",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/grey-talon/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/grey_talon_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "afe5d3b003f44f34d25d43130d4959012d88272bb9c84f25dc0ec516a0be98fd",
+          "bytes": 281344,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab34770>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/archer_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/archer_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/archer_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/archer_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/archer_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/archer_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/archer_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/archer_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/archer_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/archer_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/archer_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/archer_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/archer_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/archer_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Haze",
+      "id": "haze",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/haze/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/haze_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "a0176412fd77e42cf0663aeeb3145247fb8682cac7348fc2452a19b564e7644c",
+          "bytes": 270082,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab34950>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/haze_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/haze_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/haze_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/haze_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/haze_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/haze_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/haze_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/haze_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/haze_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/haze_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/haze_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/haze_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/haze_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/haze_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Holliday",
+      "id": "holliday",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/holliday/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/astro_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "f2644386b608edd22d6d8334663b461e2131942bf84da72e71ca44309c40769a",
+          "bytes": 424648,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab349a0>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/astro_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/astro_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/astro_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/astro_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/astro_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/astro_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/astro_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/astro_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/astro_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/astro_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/astro_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/astro_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/astro_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/astro_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Infernus",
+      "id": "infernus",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/infernus/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/infernus_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "325b2939c2a46d07e7b76f952170827519d74d216e4009ec65c290cd75d2ec65",
+          "bytes": 387110,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab34c20>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/inferno_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/inferno_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/inferno_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/inferno_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/inferno_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/inferno_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/inferno_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/inferno_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/inferno_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/inferno_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/inferno_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/inferno_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/inferno_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/inferno_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Ivy",
+      "id": "ivy",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/ivy/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/ivy_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "417c93bc5ed1b2db02396efe8dbed32296f57e0f31aa1269a480bc23aebfdb41",
+          "bytes": 151878,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab34e00>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/tengu_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/tengu_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/tengu_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/tengu_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/tengu_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/tengu_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/tengu_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/tengu_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/tengu_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/tengu_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/tengu_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/tengu_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/tengu_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/tengu_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Kelvin",
+      "id": "kelvin",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/kelvin/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/kelvin_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "54f299640b500ad268a3ba265aef6f11d9c2366cfc90d5bc1d8ef04df3649d68",
+          "bytes": 351428,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab35210>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/kelvin_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/kelvin_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/kelvin_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/kelvin_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/kelvin_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/kelvin_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/kelvin_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/kelvin_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/kelvin_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/kelvin_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/kelvin_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/kelvin_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/kelvin_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/kelvin_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Lady Geist",
+      "id": "lady-geist",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/lady-geist/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/geist_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "6bdfa86fa26dc01dec762c86f4b0fbd61d9375b2f5eb0a596f08ed44beabcf9d",
+          "bytes": 317538,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab24310>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/spectre_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/spectre_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/spectre_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/spectre_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/spectre_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/spectre_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/spectre_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/spectre_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/spectre_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/spectre_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/spectre_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/spectre_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/spectre_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/spectre_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Lash",
+      "id": "lash",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/lash/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/lash_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "e540b96cb5f5cde657cb401c76611bb5d56867502a20eabbda4f8d15924fe4fe",
+          "bytes": 187520,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab351c0>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/lash_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/lash_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/lash_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/lash_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/lash_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/lash_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/lash_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/lash_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/lash_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/lash_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/lash_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/lash_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/lash_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/lash_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "McGinnis",
+      "id": "mcginnis",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/mcginnis/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/mcginnis_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "191eeb6cd8b8ea79cb81bd3e11e4f2b47424c329109a75e6b5e18480a1fded30",
+          "bytes": 367102,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab35120>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/engineer_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/engineer_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/engineer_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/engineer_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/engineer_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/engineer_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/engineer_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/engineer_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/engineer_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/engineer_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/engineer_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/engineer_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/engineer_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/engineer_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Mina",
+      "id": "mina",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/mina/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/mina_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "36903953f138c8f4ff76e7d6a48035896917573b3080267e93226aa377353c26",
+          "bytes": 361736,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab26930>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "main_menu/hero_release_vote/hero_vampirebat.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_vampirebat.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_vampirebat.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_vampirebat.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_vampirebat_name.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_vampirebat_name.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_vampirebat_name.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_vampirebat_name.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Mirage",
+      "id": "mirage",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/mirage/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/mirage_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "245b59f0ba59110b3257baf12d28a49c6adc939db6c4402937921ef4a171193e",
+          "bytes": 332170,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab26b10>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/mirage_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/mirage_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/mirage_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/mirage_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/mirage_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/mirage_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/mirage_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/mirage_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/mirage_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/mirage_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/mirage_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/mirage_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/mirage_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/mirage_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Mo & Krill",
+      "id": "mo-krill",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/mo-krill/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/krill_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "c3f0292317c21d001f0768b1f92b043d8334e69c7591a48413e39b9af552bcf1",
+          "bytes": 305728,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab26610>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/digger_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/digger_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/digger_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/digger_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/digger_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/digger_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/digger_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/digger_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/digger_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/digger_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/digger_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/digger_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/digger_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/digger_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Nurse Harrow",
+      "id": "nurse-harrow",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/nurse-harrow/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/nurse_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "07e44902d6d73b5ae134300c0e79137521d6d1a8ca9d69631e52a4819b317be2",
+          "bytes": 318382,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab34040>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "main_menu/hero_release_vote/hero_nurse.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_nurse.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_nurse_name.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_nurse_name.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_nurse_name.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_nurse_name.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_nurse.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_nurse.png"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp",
+        "vote_sticker",
+        "vote_sticker_webp"
+      ]
+    },
+    {
+      "name": "Paige",
+      "id": "paige",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/paige/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/patience_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "e323957a0e14f1fb14f4cf7dbf46ad5755db7fae3d131ba248f7d9fe43767d89",
+          "bytes": 392054,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab270b0>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "main_menu/hero_release_vote/hero_bookworm.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_bookworm.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_bookworm.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_bookworm.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_bookworm_name.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_bookworm_name.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_bookworm_name.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_bookworm_name.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Paradox",
+      "id": "paradox",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/paradox/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/paradox_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "4e9ee073417a83ea2ae3b2a9f4507a2d8f5b0f52ae7b842203410f7e726a8d22",
+          "bytes": 383668,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab1bec0>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/chrono_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/chrono_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/chrono_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/chrono_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/chrono_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/chrono_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/chrono_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/chrono_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/chrono_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/chrono_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/chrono_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/chrono_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/chrono_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/chrono_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Pocket",
+      "id": "pocket",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/pocket/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/pocket_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "5cc5778f6171c63b7b41735d54e63731da327e78c346f63ed65d04338dfb83be",
+          "bytes": 734666,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab26d90>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/synth_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/synth_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/synth_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/synth_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/synth_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/synth_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/synth_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/synth_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/synth_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/synth_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/synth_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/synth_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/synth_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/synth_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Rat King",
+      "id": "rat-king",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/rat-king/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/ratking_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "e8d5fa2cec79f46479607c2d94da03497a38500f18eecf5b24172369f94e55c4",
+          "bytes": 119674,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab269d0>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "main_menu/hero_release_vote/hero_ratking_name.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_ratking_name.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_ratking.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_ratking.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_ratking.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_ratking.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_ratking_name.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_ratking_name.png"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp",
+        "vote_sticker",
+        "vote_sticker_webp"
+      ]
+    },
+    {
+      "name": "Rem",
+      "id": "rem",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/rem/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/familiar_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "9d5ebb0742e8c973879aa30b4e0de59511bf513b7043e24dc005e55f71d0acf0",
+          "bytes": 480104,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab26e30>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "main_menu/hero_release_vote/hero_familiar.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_familiar.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_familiar.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_familiar.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_familiar_name.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_familiar_name.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_familiar_name.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_familiar_name.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Seven",
+      "id": "seven",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/seven/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/seven_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "2c1636dc58577bbea5a302d97f9c83f1b0e066404ef904f1672c65f9792c2154",
+          "bytes": 385184,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab254e0>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Shiv",
+      "id": "shiv",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/shiv/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/shiv_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "fd2c01fd6a0fdf90b545c07798eae08e1da18dbde772aca4b81e50c22578c5ae",
+          "bytes": 182214,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab1bfb0>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/shiv_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/shiv_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/shiv_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/shiv_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/shiv_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/shiv_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/shiv_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/shiv_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/shiv_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/shiv_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/shiv_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/shiv_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/shiv_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/shiv_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Silver",
+      "id": "silver",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/silver/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/werewolf_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "f381cb0912af04ec4f4146eee003d97e41af6dd2f80c14e52f32de36c52e9309",
+          "bytes": 183084,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab36b60>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "main_menu/hero_release_vote/hero_werewolf.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_werewolf.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_werewolf.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_werewolf.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_werewolf_name.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_werewolf_name.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_werewolf_name.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_werewolf_name.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Sinclair",
+      "id": "sinclair",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/sinclair/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/magician_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "08423866c038074930734dd13e14664815803937ea50cdec16a647843aacd4cd",
+          "bytes": 164380,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab253a0>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hud/hero_portraits/magician_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/magician_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/magician_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/magician_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/magician_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/magician_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/magician_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/magician_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/magician_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/magician_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Solomon",
+      "id": "solomon",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/solomon/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/chessmaster_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "1717fc2bba683860cd0474e53396fdffd2c3477e83704d8f682d4679c9153a02",
+          "bytes": 115040,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab27330>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "main_menu/hero_release_vote/hero_chessmaster_name.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_chessmaster_name.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_chessmaster_name.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_chessmaster_name.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_chessmaster.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_chessmaster.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_chessmaster.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_chessmaster.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp",
+        "vote_sticker",
+        "vote_sticker_webp"
+      ]
+    },
+    {
+      "name": "The Doorman",
+      "id": "the-doorman",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/the-doorman/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/doorman_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "23f3f77f60e7404c4ec08d1f60ebe80da79616eb86fb643039bd0475a529403b",
+          "bytes": 467218,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab255d0>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hud/hero_portraits/doorman_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/doorman_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/doorman_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/doorman_hud.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_doorman.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_doorman.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_doorman.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_doorman.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_doorman_name.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_doorman_name.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_doorman_name.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_doorman_name.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Venator",
+      "id": "venator",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/venator/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/priest_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "923dbc23cce5aa1cc3961100fd9b896c59c2c75eed3bfc5003629aff08f749f7",
+          "bytes": 281494,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab35d50>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "main_menu/hero_release_vote/hero_priest.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_priest.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_priest.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_priest.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_priest_name.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_priest_name.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_priest_name.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_priest_name.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Victor",
+      "id": "victor",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/victor/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/victor_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "a1e181d8f4221b5276fa806fecc2267cfc8f1a3058d1e9f221b744ab50e5a023",
+          "bytes": 230736,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab27240>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "main_menu/hero_release_vote/hero_frank.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_frank.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_frank.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_frank.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_frank_name.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_frank_name.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_frank_name.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_frank_name.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Vindicta",
+      "id": "vindicta",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/vindicta/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/vindicta_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "8e28578552626399364616a6adad86e523243fecf76e125cb247fda77b585902",
+          "bytes": 335950,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab346d0>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/hornet_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/hornet_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/hornet_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/hornet_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/hornet_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/hornet_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/hornet_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/hornet_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/hornet_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/hornet_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/hornet_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/hornet_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/hornet_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/hornet_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Violet",
+      "id": "violet",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/violet/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/artist_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "d4e137b16d8b07cefd859f2edd7f31c1ed80366ce2113a1227e20cc49d75c6dc",
+          "bytes": 586042,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab377e0>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "abilities/artist/artist_portrait.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/artist/artist_portrait.png"
+        },
+        {
+          "index_path": "abilities/artist/artist_portrait.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/artist/artist_portrait.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_artist_name.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_artist_name.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_artist_name.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_artist_name.webp"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_artist.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_artist.png"
+        },
+        {
+          "index_path": "main_menu/hero_release_vote/hero_artist.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/main_menu/hero_release_vote/hero_artist.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp",
+        "vote_sticker",
+        "vote_sticker_webp"
+      ]
+    },
+    {
+      "name": "Viscous",
+      "id": "viscous",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/viscous/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/viscous_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "6ac682437e5db33e2457e52c138aac04b675c836e15797626e59203ad0fa528e",
+          "bytes": 261258,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab25440>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/viscous_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/viscous_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/viscous_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/viscous_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/viscous_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/viscous_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/viscous_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/viscous_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/viscous_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/viscous_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/viscous_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/viscous_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/viscous_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/viscous_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Vyper",
+      "id": "vyper",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/vyper/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/vyper_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "7d74cf44790e398bfd37fbab617ea20ff2710a589e5f04b1498e8858b4cc548c",
+          "bytes": 484920,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab27d80>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/kali_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/kali_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/kali_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/kali_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/kali_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/kali_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/kali_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/kali_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/kali_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/kali_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/kali_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/kali_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/kali_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/kali_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Warden",
+      "id": "warden",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/warden/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/warden_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "b0bd5b0a26d742525cf6a535e1dab219d028f5d46529fb7472a8cb52afee6115",
+          "bytes": 477928,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab25cb0>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/warden_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/warden_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/warden_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/warden_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/warden_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/warden_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/warden_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/warden_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/warden_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/warden_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/warden_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/warden_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/warden_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/warden_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Wraith",
+      "id": "wraith",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/wraith/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/wraith_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "2a89ba11aa78e83204bdace8ba6c917aeb604e2dda7ff1bf09684e1eb1dfce21",
+          "bytes": 209328,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab25cb0>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/wraith_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/wraith_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/wraith_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/wraith_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/wraith_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/wraith_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/wraith_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/wraith_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/wraith_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/wraith_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/wraith_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/wraith_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/wraith_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/wraith_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    },
+    {
+      "name": "Yamato",
+      "id": "yamato",
+      "status": "unreviewed",
+      "assets": {
+        "background": {
+          "path": "docs/wiki/art/hero-intros/yamato/background.webp",
+          "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/yamato_bg.png",
+          "source_dimensions": [
+            4096,
+            2312
+          ],
+          "dimensions": [
+            4096,
+            2312
+          ],
+          "sha256": "841c58075882bec91e667ab60a3fcc9044caea7d11d67ee4b4b69056d2434abd",
+          "bytes": 209148,
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "credit": "Valve Corporation",
+          "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2"
+        }
+      },
+      "errors": {
+        "wordmark": "cannot identify image file <_io.BytesIO object at 0x7fa33ab25cb0>",
+        "character": "0 unique potential loading/poster families; needs source review"
+      },
+      "candidate_links": [
+        {
+          "index_path": "hero_portraits/yamato_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/yamato_hud.png"
+        },
+        {
+          "index_path": "hero_portraits/yamato_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hero_portraits/yamato_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/yamato_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/yamato_hud.png"
+        },
+        {
+          "index_path": "hud/hero_portraits/yamato_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/yamato_hud.webp"
+        },
+        {
+          "index_path": "hud/hero_portraits/yamato_hud_psd.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/hud/hero_portraits/yamato_hud_psd.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/yamato_hud.png",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/yamato_hud.png"
+        },
+        {
+          "index_path": "shop/images/hud/hero_portraits/yamato_hud.webp",
+          "url": "https://assets-bucket.deadlock-api.com/assets-api-res/images/shop/images/hud/hero_portraits/yamato_hud.webp"
+        }
+      ],
+      "metadata_image_fields": [
+        "background_image",
+        "background_image_webp",
+        "hero_card_critical",
+        "hero_card_critical_webp",
+        "hero_card_gloat",
+        "hero_card_gloat_webp",
+        "icon_hero_card",
+        "icon_hero_card_webp",
+        "icon_image_small",
+        "icon_image_small_webp",
+        "minimap_image",
+        "minimap_image_webp",
+        "name_image",
+        "top_bar_vertical_image",
+        "top_bar_vertical_image_webp"
+      ]
+    }
+  ]
+}

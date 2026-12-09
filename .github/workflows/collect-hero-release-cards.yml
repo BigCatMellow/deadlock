@@ -1,0 +1,32 @@
+name: Collect official hero release title cards
+on:
+  push:
+    branches: [art/full-body-renders]
+    paths: ["docs/hero-intro-release-sources.json", "docs/collect-hero-release-cards.py", ".github/workflows/collect-hero-release-cards.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: deadlock-release-title-cards
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.repository == 'BigCatMellow/deadlock' && github.ref == 'refs/heads/art/full-body-renders'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: python docs/collect-hero-release-cards.py
+      - name: Save only title-card candidates and evidence
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- docs/wiki/art/hero-intros/
+          git diff --cached --quiet && exit 0
+          git commit -m "Save original Valve release title cards for introduction review"
+          git push origin HEAD:refs/heads/art/full-body-renders

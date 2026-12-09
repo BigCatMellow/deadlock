@@ -1,0 +1,165 @@
+[
+  {
+    "id": "venator",
+    "name": "Venator",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/a8fcf6c0e81b0fc764cb294caeba6cfd583e69a3.png",
+    "announcement": "Some Are Merciful, The Venator Is Not",
+    "reference_match": true,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/"
+  },
+  {
+    "id": "apollo",
+    "name": "Apollo",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/0aab19877fe18e934963918a7cb4f80364adc22d.png",
+    "announcement": "Apollo - A Cut Above",
+    "reference_match": true,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/"
+  },
+  {
+    "id": "celeste",
+    "name": "Celeste",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/a8b1361481f9292802bb6592cf79733971efa76f.png",
+    "announcement": "Introducing The Dazzling Celeste",
+    "reference_match": true,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/"
+  },
+  {
+    "id": "billy",
+    "name": "Billy",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/6155ec51cb83504f4649748ee9be6cce27920329.png",
+    "announcement": "Billy Comes in Swinging",
+    "reference_match": true,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/"
+  },
+  {
+    "id": "paige",
+    "name": "Paige",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/32461f95d508f369b02dd703d0a9c254c037bb34.png",
+    "announcement": "Paige Writes Her Own Story",
+    "reference_match": true,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/"
+  },
+  {
+    "id": "graves",
+    "name": "Graves",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/c167b4a0c1c8e9df56e26fa7989e1b8d8c2e58e2.png",
+    "announcement": "Graves Prefers The Dead",
+    "reference_match": false,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/"
+  },
+  {
+    "id": "mina",
+    "name": "Mina",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/13d1ac53868b9396831235f78b9317d4d417a695.png",
+    "announcement": "Six New Heroes",
+    "reference_match": true,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/"
+  },
+  {
+    "id": "drifter",
+    "name": "Drifter",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/effac101dabe092cef4b6eacc2fe486de845816f.png",
+    "announcement": "Drifter Emerges from the Shadows",
+    "reference_match": false,
+    "source_visual_match": true,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+    "discovery_evidence": "https://gamevigil.com/games/deadlock/"
+  },
+  {
+    "id": "victor",
+    "name": "Victor",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/5f17579aa198931ee073ad9540e2b044b80ea333.png",
+    "announcement": "You Can't Kill Victor",
+    "reference_match": false,
+    "source_visual_match": true,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+    "discovery_evidence": "https://gamevigil.com/games/deadlock/"
+  },
+  {
+    "id": "the-doorman",
+    "name": "The Doorman",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/c92f11d8ea510f5eea50f229f2ad06a0e56ba708.png",
+    "announcement": "The Doorman, at your Service",
+    "reference_match": false,
+    "source_visual_match": true,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+    "discovery_evidence": "https://gamevigil.com/games/deadlock/"
+  },
+  {
+    "id": "silver",
+    "name": "Silver",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/0841efa2500ec2bf46ca991f4df8150748d8defa.png",
+    "announcement": "The Curse Beckons for Silver",
+    "reference_match": false,
+    "source_visual_match": true,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+    "discovery_evidence": "https://gamevigil.com/games/deadlock/"
+  },
+  {
+    "id": "nurse-harrow",
+    "name": "Nurse Harrow",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/11ea258a7732d9a48d1f0b679d4aaf7f51292230.png",
+    "announcement": "Shh... This Won't Hurt a Bit.",
+    "reference_match": false,
+    "source_visual_match": false,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+    "discovery_evidence": "https://deadlock-update.com/"
+  },
+  {
+    "id": "violet",
+    "name": "Violet",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/8c5131174ced00e11e346cc1c3cb4d7c69013370.png",
+    "announcement": "Paint the Town",
+    "reference_match": false,
+    "source_visual_match": false,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+    "discovery_evidence": "https://deadlock-update.com/"
+  },
+  {
+    "id": "deadman-danny",
+    "name": "Deadman Danny",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/02829fc9750a193799ea05d6e0ab0ef78b0cffa0.png",
+    "announcement": "Fairfax Industries Employee Spotlight",
+    "reference_match": false,
+    "source_visual_match": false,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+    "discovery_evidence": "https://deadlock-update.com/"
+  },
+  {
+    "id": "solomon",
+    "name": "Solomon",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/23db53380c461b7f978c620d5607f9b23271e10c.png",
+    "announcement": "Make Your Move.",
+    "reference_match": false,
+    "source_visual_match": false,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+    "discovery_evidence": "https://deadlock-update.com/"
+  },
+  {
+    "id": "rem",
+    "name": "Rem",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/6c73693f5bc1ae125ff877ba896f5d87997a45e8.png",
+    "announcement": "Rem Enters The City That Never Sleeps",
+    "reference_match": false,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+    "discovery_evidence": "https://steamdb.info/patchnotes/21655833/"
+  },
+  {
+    "id": "baba",
+    "name": "Baba",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/720ba4e0f1b1ed105708f7b15cdfc7ad95bfdb30.png",
+    "announcement": "Mind the Birds!",
+    "reference_match": false,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+    "discovery_evidence": "https://deadlock-update.com/post/1845383656397580"
+  },
+  {
+    "id": "rat-king",
+    "name": "Rat King",
+    "source": "https://clan.fastly.steamstatic.com/images/45164767/40a0a47432b4e8c857d40152295f1551702c1012.png",
+    "announcement": "Listen up, Crumbums! Your King is here.",
+    "reference_match": false,
+    "source_page": "https://steamcommunity.com/app/1422450/announcements/",
+    "discovery_evidence": "https://changelog.frogtech.dev/listen-up-crumbums-your-king-is-here"
+  }
+]

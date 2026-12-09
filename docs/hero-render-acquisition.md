@@ -1,0 +1,7 @@
+> Superseded by [illustrated artwork direction](illustrated-hero-art.md). Historical evidence only; do not activate 3D/community captures.
+
+# Full-body hero render acquisition
+
+Staging only. The character selector and individual profile pages stay unchanged until all 44 roster heroes have a distinct, visually reviewed, permitted full-body render. Source index: [hero-render-sources.json](hero-render-sources.json). Current source folder lists 23 exact-name primary renders, five optional alternate poses (excluded), and 21 missing heroes. See the source index for exact names. Valve owns the game art; credit Lovely and the [Deadlock Graphical Library](https://forums.playdeadlock.com/resources/deadlock-graphical-library.30/) for the captures. The library README explicitly describes community use and requests attribution. The acquisition script checks source size, decoded format, alpha, dimensions and hash; these checks do not establish full-body framing. Review all images using the contact sheet and originals before enabling them. No profile art changes or partial deployment.
+
+The workflow is limited to this staging branch. It uses public downloads, only the named files in the source index, and stores optimized image candidates and an evidence manifest. No credentials for Google Drive, no hidden game assets or fonts, no writes to main. If a download is blocked, report it rather than bypassing the restriction.
