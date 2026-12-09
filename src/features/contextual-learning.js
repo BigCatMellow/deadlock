@@ -128,7 +128,7 @@
     mode=value;try{localStorage.setItem('deadlock-learning-mode',mode)}catch{}
     document.querySelectorAll('[data-learning-inline]').forEach(x=>x.remove());clearLabels();scan();
   }
-  window.companionLearning={get:()=>mode,set:setLearningMode,open:trigger=>openHelp(null,trigger),openTerm:(key,trigger)=>openHelp(terms[key]?key:null,trigger),search:q=>Object.keys(terms).filter(k=>String(q).toLowerCase().split(/\s+/).filter(Boolean).every(w=>[k,...terms[k]].join(' ').toLowerCase().includes(w))).map(k=>({name:k,description:terms[k][0]}))};
+  window.companionLearning={addHandbookTerms:rows=>{for(const {name,definition} of rows){if(name&&definition&&!Object.keys(terms).some(k=>k.toLowerCase()===name.toLowerCase()))terms[name]=[definition,'See Learn → Reference for the complete context.']}},get:()=>mode,set:setLearningMode,open:trigger=>openHelp(null,trigger),openTerm:(key,trigger)=>openHelp(terms[key]?key:null,trigger),search:q=>Object.keys(terms).filter(k=>String(q).toLowerCase().split(/\s+/).filter(Boolean).every(w=>[k,...terms[k]].join(' ').toLowerCase().includes(w))).map(k=>({name:k,description:terms[k][0]}))};
   function openHelp(key, trigger){
     hideTip(); currentTrigger=trigger; dialog.replaceChildren();
     const header=make('div','dialog-head'), title=make('h2','',key||'Deadlock glossary'), close=make('button','','Close'); close.type='button'; close.addEventListener('click',()=>dialog.close()); header.append(title,close); dialog.append(header);
