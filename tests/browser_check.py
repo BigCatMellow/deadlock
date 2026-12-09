@@ -186,6 +186,11 @@ with sync_playwright() as p:
         page.evaluate("go('heroes')")
         card.locator(".ux-hero-open").click()
         page.wait_for_function("location.hash === '#hero/wraith'")
+        # Opening a hero lands on Abilities, the first of four tabs in one row.
+        page.wait_for_function("profileTab === 'abilities'")
+        assert page.locator("#profile .tabbar button").evaluate_all("bs => bs.map(b => b.dataset.tab)") == ["abilities","overview","builds","counters"]
+        assert page.locator("#profile .tabbar button[aria-pressed='true']").get_attribute("data-tab") == "abilities"
+        assert len(set(round(b["y"]) for b in [page.locator("#profile .tabbar button").nth(i).bounding_box() for i in range(4)])) == 1
         page.evaluate("go('heroes')")
         card.locator('[data-go="hero/wraith/builds"]').click()
         page.locator(".mb-root").wait_for()
@@ -212,7 +217,7 @@ with sync_playwright() as p:
                 sizes.append((bounds["width"], bounds["height"]))
             assert all(abs(w-sizes[0][0]) <= 2 and abs(h-sizes[0][1]) <= 2 for w,h in sizes), (width, artwork, sizes)
         page.evaluate("artSet(false)")
-        page.evaluate("go('hero/wraith')")
+        page.evaluate("go('hero/wraith/overview')")
         # ZIP 4 profile/navigation adaptation.
         page.locator("#profile .proto-profile").wait_for()
         assert page.locator("#profile .proto-stamps .proto-stamp").count() == 2
@@ -358,7 +363,7 @@ with sync_playwright() as p:
         page.evaluate("go('hero/wraith/abilities')")
         page.locator("#profile .tabbar [data-tab='overview']").click()
         for hero in page.evaluate("heroes.map(h=>h.id)"):
-            page.evaluate("(h)=>go('hero/'+h)", hero)
+            page.evaluate("(h)=>go('hero/'+h+'/overview')", hero)
             page.wait_for_function("(h)=>currentHero?.id===h", arg=hero)
             overview = page.locator("#profile .proto-overview")
             overview.locator(".zip-dossier-abilities").wait_for()
@@ -695,7 +700,7 @@ with sync_playwright() as p:
         page.keyboard.press("Control+k")
         page.locator("#globalDialog").wait_for(state="visible")
         page.keyboard.press("Escape")
-        page.evaluate("go('hero/wraith')")
+        page.evaluate("go('hero/wraith/overview')")
         page.locator("#profile .dl-block-help").first.wait_for()
         assert page.locator("#profile [data-learning-key]").count() == 0
         if width == 390:

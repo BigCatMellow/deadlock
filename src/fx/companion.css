@@ -935,7 +935,9 @@ html:not(.art-disabled) .hero-name:has(.hero-name-img.ready) .hero-name-text{pos
 #profile .profile-head.proto-profile>.proto-copy{display:flex;flex-direction:column;align-self:stretch}
 /* The name is centred in the space above the deco line. */
 #profile .profile-head.proto-profile>.proto-copy>h1{margin:auto 0;padding-bottom:14px;text-align:center}
-#profile .profile-head.proto-profile>.proto-copy>.proto-deco{margin-top:0;transform:translateY(50%)}
+#profile .profile-head.proto-profile>.proto-copy>.proto-deco{margin-top:0;transform:translateY(50%);justify-content:center}
+/* Centred under the name: equal rules either side of the play-style words. */
+#profile .profile-head.proto-profile>.proto-copy>.proto-deco::before{flex:1;width:auto}
 /* Same cell, width and shape as the portrait, so its bottom edge is the picture's base line. */
 #profile .profile-head.proto-profile>.proto-stamp-base{grid-column:2;grid-row:1;justify-self:end;align-self:end;width:100%;max-width:236px!important;aspect-ratio:280/360;
   display:flex;align-items:flex-end;justify-content:center;z-index:2;pointer-events:none;container-type:inline-size}
@@ -956,3 +958,9 @@ html.art-disabled #profile .profile-head.proto-profile>.proto-stamp-base{aspect-
 }
 /* The hero's one-line role, moved out of the banner, leads the Playstyle box. */
 #profile .zip-dossier-play>.zip-play-role{margin:0 0 14px;color:var(--fg);font-size:1.05rem;font-weight:600;line-height:1.4}
+
+/* Hero tabs: one even row of four (Abilities first, the landing tab), compact on phones
+   so the row stays out of the way. Same buttons and active colours as before. */
+#profile .tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+#profile .tabbar button{min-width:0;padding-inline:4px;white-space:nowrap}
+@media(max-width:600px){#profile .tabbar{margin:10px 0 12px}#profile .tabbar button{min-height:44px;font-size:clamp(.72rem,3.4vw,.85rem);letter-spacing:.02em}}

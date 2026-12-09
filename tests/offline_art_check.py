@@ -46,7 +46,7 @@ with sync_playwright() as p:
         weapons = json.loads((ROOT / 'docs/wiki/art/weapons/manifest.json').read_text())['assets']
         assert page.evaluate("Object.keys(artEmbedded).filter(k=>k.startsWith('weapon:')).length") == len(weapons)
         for weapon in weapons:
-            page.evaluate("id => go('hero/'+id)", weapon['id'])
+            page.evaluate("id => go('hero/'+id+'/overview')", weapon['id'])
             page.wait_for_function("key => {const img=document.querySelector('.zip-weapon-render');return img?.dataset.art===key && img.complete && img.naturalWidth>0 && img.classList.contains('ready') && img.src.startsWith('data:image/');}", arg=weapon['key'])
         assert page.evaluate("allArtKeys().filter(k=>k.startsWith('weapon:')).every(k=>safeData(artEmbedded[k]))")
         # Tactical examples use the same embedded, provenance-checked game artwork.
