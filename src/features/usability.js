@@ -57,6 +57,16 @@
   const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;n.dataset.fx='ux';return n};
   const button=(txt,fn,cls='')=>{const b=el('button',cls,txt);b.type='button';b.onclick=fn;return b};
   const byId=id=>document.getElementById(id);
+  // Local line glyphs inherit the theme; no icon fonts or image requests.
+  function controlGlyph(control,path,label){
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
+    const line=document.createElementNS(svg.namespaceURI,'path');line.setAttribute('d',path);svg.append(line);
+    control.replaceChildren(svg);if(label)control.append(el('span','',label));
+  }
+  const profileReturn=byId('profile').querySelector(':scope > [data-go="heroes"]');
+  profileReturn.classList.add('ux-nav-return');
+  controlGlyph(profileReturn,'M19 12H5m6-6-6 6 6 6','Hero browser');
   // Styles are loaded once from fx/companion.css before rendering.
   // Shared native dialog: reusable, focus restoration, explicit close, no unsaved-form backdrop dismissal.
   function modal(id,title,build,opener=document.activeElement){
@@ -65,7 +75,7 @@
     if(d.open)d.close();
     d.replaceChildren();
     const head=el('div','ux-dialog-head'),h=el('h2','',title);h.id=d.id+'-title';
-    const close=button('Close',()=>d.close());close.textContent='×';close.setAttribute('aria-label','Close '+title);head.append(h,close);
+    const close=button('',()=>d.close(),'ux-icon-control');close.setAttribute('aria-label','Close '+title);close.title='Close';controlGlyph(close,'m6 6 12 12M18 6 6 18');head.append(h,close);
     const body=el('div','ux-dialog-body'),footer=el('div','ux-dialog-footer');
     d.append(head,body,footer);
     d.onclose=()=>{if(opener?.isConnected&&!opener.closest('[hidden]'))opener.focus({preventScroll:true})};
@@ -437,7 +447,7 @@
     const r=byId('recent');r.hidden=!state.recent.length;r.previousElementSibling.hidden=r.hidden;
   }
   for(const id of ['compareA','compareB'])bindPicker(byId(id),'hero');
-  const swap=button('Swap heroes',()=>{const a=byId('compareA'),b=byId('compareB'),v=a.value;a.value=b.value;b.value=v;compare();syncPickers()});byId('compareResult').before(swap);
+  const swap=button('Swap heroes',()=>{const a=byId('compareA'),b=byId('compareB'),v=a.value;a.value=b.value;b.value=v;compare();syncPickers()},'ux-utility-control');controlGlyph(swap,'M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4','Swap heroes');byId('compareResult').before(swap);
   function profileStyle(){
     const sel=byId('profileStyle');if(sel)segments(sel,{hybrid:'Original',weapon:'Weapon',spirit:'Spirit',vitality:'Defensive'});
   }

@@ -1070,7 +1070,7 @@ html.art-disabled .ux-dialog-body::before{display:none}
     :is([data-fx="scene-wallpaper"],[data-fx="scene-atmosphere"],[data-fx="scene-banner"]) {filter:saturate(.58) sepia(.12)}
     body.light .brand-art.ready{filter:var(--art-grade,saturate(.74) sepia(.10)) drop-shadow(0 0 2px #131313)}
     /* Match the sidebar's selected, slightly askew paper labels. Preserve functional controls. */
-    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]),button.primary:not(.ux-hero-open){
+    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]),button.primary:not(.ux-hero-open){
       border-radius:3px;
       font-family:var(--game-head);
       font-weight:750;
@@ -1080,7 +1080,7 @@ html.art-disabled .ux-dialog-body::before{display:none}
       box-shadow:0 4px 9px #0004;
       transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease,box-shadow 140ms ease;
     }
-    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]){
+    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]){
       background-color:var(--surface2);
       color:var(--fg);
       border-color:var(--game-frame);
@@ -1107,7 +1107,7 @@ html.art-disabled .ux-dialog-body::before{display:none}
       transform:rotate(1deg);
     }
     @media(hover:hover) and (pointer:fine){
-      :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]):not(:disabled):hover{
+      :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]):not(:disabled):hover{
         background-color:var(--game-active);
         color:var(--game-active-text);
         border-color:var(--game-active);
@@ -1119,16 +1119,47 @@ html.art-disabled .ux-dialog-body::before{display:none}
         border-color:var(--game-active);
       }
     }
-    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]):not(:disabled):active,button.primary:not(.ux-hero-open):not(:disabled):active{
+    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]):not(:disabled):active,button.primary:not(.ux-hero-open):not(:disabled):active{
       box-shadow:0 1px 3px #0005;
       transform:none;
     }
-    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]):focus-visible,button.primary:not(.ux-hero-open):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]):disabled,button.primary:not(.ux-hero-open):disabled{cursor:not-allowed;transform:none;box-shadow:none}
+    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]):focus-visible,button.primary:not(.ux-hero-open):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]):disabled,button.primary:not(.ux-hero-open):disabled{cursor:not-allowed;transform:none;box-shadow:none}
     @media(prefers-reduced-motion:reduce){
-      :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]),button.primary:not(.ux-hero-open),#home .hero-banner .actions button:not(.primary){transition:none!important}
+      :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]),button.primary:not(.ux-hero-open),#home .hero-banner .actions button:not(.primary){transition:none!important}
     }
-    .companion-reduce-motion :is(:is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]),button.primary:not(.ux-hero-open),#home .hero-banner .actions button:not(.primary)){transition:none!important}
+    .companion-reduce-motion :is(:is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]),button.primary:not(.ux-hero-open),#home .hero-banner .actions button:not(.primary)){transition:none!important}
+
+/* Navigation and utility controls use the same printed type as the surrounding UI.
+   Minimal arrow + label reference: https://uiverse.io/Jedi-hongbin/modern-sloth-8
+   Original glyph paths and styling; no third-party implementation copied. */
+#profile > .ux-nav-return,.ux-utility-control,.ux-dialog-head .ux-icon-control,
+.ux-compare-table [data-go],#home .ux-continue{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;
+  padding:8px 10px;border:1px solid transparent;background:transparent;color:var(--fg);
+  font:700 .9rem/1.25 var(--game-head);text-transform:uppercase;letter-spacing:.065em;
+  box-shadow:none;transform:none;text-decoration:none;
+  transition:color 140ms ease,background-color 140ms ease,border-color 140ms ease;
+}
+#profile > .ux-nav-return{margin:0 0 12px;padding-inline:6px 12px;justify-content:flex-start}
+.ux-utility-control{margin:4px 0 12px;border-color:var(--line)}
+.ux-dialog-head .ux-icon-control{width:44px;height:44px;padding:10px;flex:none}
+:is(.ux-nav-return,.ux-utility-control,.ux-icon-control) svg{
+  width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;
+}
+.ux-compare-table [data-go],#home .ux-continue{border-bottom-color:var(--line);border-radius:0}
+.ux-compare-table [data-go]::after,#home .ux-continue::after{content:'\2192';font-size:1.15em}
+@media(hover:hover){
+  #profile > .ux-nav-return:hover,.ux-utility-control:hover,.ux-dialog-head .ux-icon-control:hover,
+  .ux-compare-table [data-go]:hover,#home .ux-continue:hover{background:var(--surface2);border-color:var(--game-frame);color:var(--fg);box-shadow:none;transform:none}
+}
+#profile > .ux-nav-return:focus-visible,.ux-utility-control:focus-visible,.ux-dialog-head .ux-icon-control:focus-visible,
+.ux-compare-table [data-go]:focus-visible,#home .ux-continue:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  .ux-nav-return,.ux-utility-control,.ux-dialog-head .ux-icon-control,.ux-compare-table [data-go],#home .ux-continue{transition:none}
+}
+.companion-reduce-motion :is(.ux-nav-return,.ux-utility-control,.ux-icon-control),
+.companion-reduce-motion .ux-compare-table [data-go],.companion-reduce-motion #home .ux-continue{transition:none}
 
 /* item-tooltips */
 #companion-item-tooltip{position:fixed;inset:auto;margin:0;z-index:2147483647;width:min(340px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:13px 15px;border:1px solid var(--tip-ink,var(--game-frame));border-top:3px solid var(--tip-ink,var(--game-frame));border-radius:5px;background:var(--surface);color:var(--fg);box-shadow:0 8px 28px #0009,inset 0 0 0 1px var(--line);font:400 .88rem/1.45 system-ui,sans-serif;letter-spacing:normal;text-transform:none;text-align:left}
@@ -5253,6 +5284,16 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;n.dataset.fx='ux';return n};
   const button=(txt,fn,cls='')=>{const b=el('button',cls,txt);b.type='button';b.onclick=fn;return b};
   const byId=id=>document.getElementById(id);
+  // Local line glyphs inherit the theme; no icon fonts or image requests.
+  function controlGlyph(control,path,label){
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
+    const line=document.createElementNS(svg.namespaceURI,'path');line.setAttribute('d',path);svg.append(line);
+    control.replaceChildren(svg);if(label)control.append(el('span','',label));
+  }
+  const profileReturn=byId('profile').querySelector(':scope > [data-go="heroes"]');
+  profileReturn.classList.add('ux-nav-return');
+  controlGlyph(profileReturn,'M19 12H5m6-6-6 6 6 6','Hero browser');
   // Styles are loaded once from fx/companion.css before rendering.
   // Shared native dialog: reusable, focus restoration, explicit close, no unsaved-form backdrop dismissal.
   function modal(id,title,build,opener=document.activeElement){
@@ -5261,7 +5302,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     if(d.open)d.close();
     d.replaceChildren();
     const head=el('div','ux-dialog-head'),h=el('h2','',title);h.id=d.id+'-title';
-    const close=button('Close',()=>d.close());close.textContent='×';close.setAttribute('aria-label','Close '+title);head.append(h,close);
+    const close=button('',()=>d.close(),'ux-icon-control');close.setAttribute('aria-label','Close '+title);close.title='Close';controlGlyph(close,'m6 6 12 12M18 6 6 18');head.append(h,close);
     const body=el('div','ux-dialog-body'),footer=el('div','ux-dialog-footer');
     d.append(head,body,footer);
     d.onclose=()=>{if(opener?.isConnected&&!opener.closest('[hidden]'))opener.focus({preventScroll:true})};
@@ -5633,7 +5674,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     const r=byId('recent');r.hidden=!state.recent.length;r.previousElementSibling.hidden=r.hidden;
   }
   for(const id of ['compareA','compareB'])bindPicker(byId(id),'hero');
-  const swap=button('Swap heroes',()=>{const a=byId('compareA'),b=byId('compareB'),v=a.value;a.value=b.value;b.value=v;compare();syncPickers()});byId('compareResult').before(swap);
+  const swap=button('Swap heroes',()=>{const a=byId('compareA'),b=byId('compareB'),v=a.value;a.value=b.value;b.value=v;compare();syncPickers()},'ux-utility-control');controlGlyph(swap,'M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4','Swap heroes');byId('compareResult').before(swap);
   function profileStyle(){
     const sel=byId('profileStyle');if(sel)segments(sel,{hybrid:'Original',weapon:'Weapon',spirit:'Spirit',vitality:'Defensive'});
   }
