@@ -745,9 +745,17 @@ html.light #heroGrid .ux-stamp{--ink:#67502c}html.light #heroGrid .ux-stamp.sing
 #items .stickyfilters .filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 /* Search stays in normal flow until it reaches the measured bottom of the sticky header.
    Only the transitional horizontal navigation row adds a second top offset. */
-#heroes #heroFilters,#items .stickyfilters{position:sticky;top:var(--ux-header-height,66px);z-index:10}
-@media(max-width:760px){#heroes #heroFilters,#items .stickyfilters{top:var(--ux-header-height,56px)}#heroes .roster,#items .roster{scroll-margin-top:0}}
-@media(min-width:701px) and (max-width:760px){#nav{top:var(--ux-header-height,56px)}#heroes #heroFilters,#items .stickyfilters{top:calc(var(--ux-header-height,56px) + var(--ux-inline-nav-height,56px))}}
+/* One shared offset keeps the header, sidebar and search aligned in both states.
+   Leave the header in document flow to avoid changing scrollY when it hides. */
+:root{--ux-visible-header:var(--ux-header-height,66px)}
+:root[data-ux-header-hidden]{--ux-visible-header:0px}
+header.top{top:calc(var(--ux-visible-header) - var(--ux-header-height,66px))}
+#heroes #heroFilters,#items .stickyfilters{position:sticky;top:var(--ux-visible-header);z-index:10}
+@media(min-width:761px){#nav{top:var(--ux-visible-header);height:calc(100dvh - var(--ux-visible-header))}}
+@media(max-width:760px){:root{--ux-visible-header:var(--ux-header-height,56px)}#heroes .roster,#items .roster{scroll-margin-top:0}}
+@media(min-width:701px) and (max-width:760px){#nav{top:var(--ux-visible-header)}#heroes #heroFilters,#items .stickyfilters{top:calc(var(--ux-visible-header) + var(--ux-inline-nav-height,56px))}}
+@media(prefers-reduced-motion:no-preference){header.top,#nav,#heroes #heroFilters,#items .stickyfilters{transition:top .16s ease-out}}
+.companion-reduce-motion :is(header.top,#nav,#heroes #heroFilters,#items .stickyfilters){transition:none!important}
 #items #itemSearch{width:100%;min-width:0;grid-column:auto}
 #itemFilterToggle{min-height:44px;white-space:nowrap;font-family:var(--game-head);font-weight:750;text-transform:uppercase}
 #ux-item-filters .ux-item-filter-options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
@@ -5342,7 +5350,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   },more));
   more.prepend(el('span','','⋯'));mobileNav.append(more);document.body.append(mobileNav);
   // Observe actual chrome dimensions, not a legacy mobile header constant.
-  // No scroll listener: native sticky positioning handles the scroll itself.
+  // Native sticky layout uses a shared measured offset for the scroll-direction header.
   const stickyHeader=document.querySelector('header.top'),inlineNav=byId('nav');
   function syncStickyOffsets(){
     if(!stickyHeader)return;
@@ -5358,6 +5366,28 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     if(inlineNav)chromeObserver.observe(inlineNav);
   }
   window.addEventListener('resize',syncStickyOffsets,{passive:true});
+  // Ignore tiny scroll reversals; a short intentional upward scroll reveals the header.
+  // Keep the DOM height unchanged and coalesce scroll events into a single frame.
+  const chromeRoot=document.documentElement;
+  let lastScrollY=Math.max(0,window.scrollY),travel=0,scrollFrame=0;
+  function setHeaderHidden(hidden){chromeRoot.toggleAttribute('data-ux-header-hidden',hidden)}
+  function revealHeader(){setHeaderHidden(false);travel=0;lastScrollY=Math.max(0,window.scrollY)}
+  function updateHeaderDirection(){
+    scrollFrame=0;
+    const y=Math.max(0,Math.min(window.scrollY,chromeRoot.scrollHeight-innerHeight));
+    const delta=y-lastScrollY;lastScrollY=y;
+    if(y<=8||stickyHeader?.querySelector(':focus-visible')){setHeaderHidden(false);travel=0;return}
+    if(!delta)return;
+    if(Math.sign(delta)!==Math.sign(travel))travel=0;
+    travel+=delta;
+    if(travel>=12&&y>=(stickyHeader?.offsetHeight||66)){setHeaderHidden(true);travel=0}
+    else if(travel<=-8){setHeaderHidden(false);travel=0}
+  }
+  window.addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(updateHeaderDirection)},{passive:true});
+  stickyHeader?.addEventListener('focusin',revealHeader);
+  window.addEventListener('hashchange',revealHeader);
+  window.addEventListener('pageshow',revealHeader);
+
   function syncMobile(){const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['compare','tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
   // Guide progress shares the existing version-2 core state, so backups include it.
   const continueReading=button('',()=>go('learn/'+state.lastChapter),'ux-continue');continueReading.hidden=true;
