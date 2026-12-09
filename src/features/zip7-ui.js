@@ -132,8 +132,8 @@
     // Reuse existing nodes, build actions and learning help; descriptive labels are not navigation.
     const intro=make('div','zip-dossier-intro'),play=make('section','zip-dossier-play'),combat=make('section','zip-dossier-loop');
     play.append(playTitle,tags);combat.append(loopTitle,loop);intro.append(play,combat);
-    // The role is already displayed in the dossier header; keep a fallback if not.
-    if(!header.querySelector('.proto-role'))playTitle.after(role);
+    // The role line belongs to Playstyle; the banner keeps only the name, deco line and stamps.
+    if(!header.querySelector('.proto-role')){role.classList.add('zip-play-role');playTitle.after(role);}
 
     const pair=make('div','zip-dossier-pair'),gunPanel=make('section','zip-gun'),buildPanel=make('section','zip-build');
     gunPanel.append(make('h2','','The gun'),weaponVisual(hero),feel);
