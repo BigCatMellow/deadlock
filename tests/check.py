@@ -150,5 +150,25 @@ if node:
     r = subprocess.run([node, str(ROOT / "tests" / "feedback-polish.test.js")], capture_output=True, text=True)
     check(r.returncode == 0, "feedback undo model " + (r.stdout + r.stderr).strip()[:300])
 
+# Hero introduction: isolated temporary layer, offline, motion and artwork guards.
+intro_js, intro_css = SRC / "features" / "hero-intro.js", SRC / "features" / "hero-intro.css"
+check(intro_js.is_file() and 'features/hero-intro.js" data-fx-src' in html, "hero intro script included")
+check(intro_css.is_file() and html.index('features/hero-intro.css"') < html.index("</head>"), "hero intro stylesheet loads in head")
+if intro_js.is_file() and intro_css.is_file():
+    js, css = intro_js.read_text(encoding="utf-8"), intro_css.read_text(encoding="utf-8")
+    dist = (ROOT / "dist" / "Deadlock_Companion.html").read_text(encoding="utf-8")
+    check(not re.search(r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(", js) and not re.search(r"https?://", js), "hero intro adds no network requests or hosts")
+    check("dataset.fx = 'hero-intro'" in js, "hero intro nodes are marked for offline export")
+    check("prefers-reduced-motion" in js and "companion-reduce-motion" in js and "art-disabled" in js, "hero intro script honors motion and artwork settings")
+    check("prefers-reduced-motion: reduce" in css and "html.art-disabled .dc-intro" in css, "hero intro stylesheet has motion and artwork safety nets")
+    check(css.count("{") == css.count("}") and "@import" not in css and not re.search(r"url\(\s*['\"]?https?:", css), "hero intro stylesheet is self-contained")
+    check("window.CompanionHeroIntro?.settingsRow(row,button)" in ux.read_text(encoding="utf-8"), "introduction setting is offered in Settings")
+    check(js.replace("</script", "<\\/script") in dist and css in dist, "standalone includes current hero intro")
+    if node:
+        r = subprocess.run([node, "--check", str(intro_js)], capture_output=True, text=True)
+        check(r.returncode == 0, "hero intro parses " + r.stderr.strip()[:200])
+        r = subprocess.run([node, str(ROOT / "tests" / "hero-intro.test.js")], capture_output=True, text=True)
+        check(r.returncode == 0, "hero intro model tests " + (r.stdout + r.stderr).strip()[:300])
+
 print(f"\n{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)

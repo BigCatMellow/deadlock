@@ -1,0 +1,278 @@
+/* Hero introduction: a short vintage title card shown when the user deliberately
+   selects a different hero. Temporary and additive: it never changes routing,
+   state or the hero page. The destination page renders underneath, independently.
+   Injected nodes carry data-fx so the offline-copy export strips them. */
+(function (root) {
+  'use strict';
+
+  // Stage durations in ms (A entrance, B reveal, C exit). Total stays below 1.5 s.
+  const TIMING = { enter: 250, reveal: 500, exit: 300, dismiss: 160, cap: 1450, intent: 600 };
+  TIMING.total = TIMING.enter + TIMING.reveal + TIMING.exit;
+  const STORE = 'deadlock-hero-intro-enabled';
+
+  // Prototype set. Keys are normalized hero names. `aspect` is the art window's
+  // width/height; artwork keeps its own proportions (object-fit: cover, never stretched).
+  // `x`/`y` is the focal point, `tone` adjusts the backdrop for darker artwork.
+  // Dedicated `intro:<name>` artwork wins when registered; until then the embedded
+  // illustrated hero card is reused because it passes the visual requirements.
+  const HEROES = {
+    wraith: { x: '56%', y: '20%', aspect: 0.74, tone: 'standard' },
+    mokrill: { x: '46%', y: '34%', aspect: 0.92, tone: 'standard', wide: true },
+    haze: { x: '50%', y: '24%', aspect: 0.74, tone: 'dark' }
+  };
+
+  const norm = x => String(x ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  function targetOf(go) { const m = /^hero\/([a-z0-9-]+)(?:\/|$)/.exec(String(go || '')); return m ? m[1] : null; }
+  function currentHeroId(hash) { const [page, id] = String(hash || '').replace(/^#/, '').split('/'); return page === 'hero' && id ? id : null; }
+  // Pure decision. Returns 'play' or the reason the introduction is skipped.
+  function decide(c) {
+    if (!c.target) return 'no-target';
+    if (c.target === c.current) return 'same-hero';
+    if (!c.known) return 'unknown-hero';
+    if (!c.enabled) return 'setting-off';
+    if (c.reducedMotion) return 'reduced-motion';
+    if (!c.artOn) return 'artwork-off';
+    if (c.hidden) return 'page-hidden';
+    if (!c.configured) return 'no-intro-art';
+    if (!c.artReady) return 'art-not-ready';
+    return 'play';
+  }
+
+  if (typeof module === 'object' && module.exports) {
+    module.exports = { TIMING, HEROES, STORE, norm, targetOf, currentHeroId, decide };
+    return;
+  }
+
+  const doc = root.document, html = doc.documentElement;
+  if (root.CompanionHeroIntro) return;
+  const reduce = root.matchMedia('(prefers-reduced-motion: reduce)');
+  // The app's top-level bindings (classic-script globals), read live, never written.
+  const app = {
+    H: () => typeof H !== 'undefined' ? H : undefined,
+    artOn: () => typeof artOn !== 'undefined' ? artOn : true,
+    artEmbedded: () => typeof artEmbedded !== 'undefined' ? artEmbedded : {},
+    safeData: () => typeof safeData === 'function' ? safeData : () => false,
+    artCandidates: () => typeof artCandidates === 'function' ? artCandidates : () => [],
+    loadedArt: () => typeof loadedArt !== 'undefined' ? loadedArt : undefined
+  };
+  const g = name => app[name]();
+  const heroById = id => g('H')?.get?.(id);
+
+  // ---- setting (independent of the artwork setting)
+  function enabled() { try { return root.localStorage.getItem(STORE) !== 'false'; } catch { return true; } }
+  function set(on) {
+    try { root.localStorage.setItem(STORE, String(!!on)); } catch {}
+    if (!on) finish('setting-off'); else preloadAll();
+  }
+  const artIsOn = () => g('artOn') !== false && !html.classList.contains('art-disabled');
+  const reducedMotion = () => reduce.matches || html.classList.contains('companion-reduce-motion');
+
+  // ---- artwork: reuse the existing registry and candidates; no new loader or hosts
+  const art = new Map(); // normalized name -> {state:'loading'|'ready'|'failed', url, promise}
+  function sources(n) {
+    const embedded = g('artEmbedded') || {}, safe = g('safeData') || (() => false);
+    const candidates = g('artCandidates') || (() => []), loaded = g('loadedArt');
+    const out = [...candidates('intro:' + n)];
+    if (safe(embedded['hero:' + n])) out.push(embedded['hero:' + n]);
+    if (loaded?.get?.('hero:' + n)) out.push(loaded.get('hero:' + n));
+    out.push(...candidates('hero:' + n));
+    return [...new Set(out.filter(u => typeof u === 'string' && u))];
+  }
+  function preload(n) {
+    if (!HEROES[n]) return null;
+    const have = art.get(n);
+    if (have && have.state !== 'failed') return have.promise;
+    const entry = { state: 'loading', url: null };
+    entry.promise = (async () => {
+      for (const url of sources(n)) {
+        const img = new Image();
+        img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
+        try {
+          img.src = url;
+          await img.decode();
+          if (img.naturalWidth > 0) { entry.state = 'ready'; entry.url = url; entry.size = [img.naturalWidth, img.naturalHeight]; return true; }
+        } catch {}
+      }
+      entry.state = 'failed';
+      return false;
+    })();
+    art.set(n, entry);
+    return entry.promise;
+  }
+  function preloadAll() { if (enabled() && artIsOn()) for (const n of Object.keys(HEROES)) preload(n); }
+  const ready = n => art.get(n)?.state === 'ready';
+
+  // ---- one active introduction at most; the latest request wins
+  let active = null;
+  const ev = (phase, detail) => root.dispatchEvent(new CustomEvent('companion-hero-intro', { detail: { phase, ...detail } }));
+  function finish(reason) {
+    const a = active;
+    if (!a) return;
+    active = null;
+    for (const t of a.timers) clearTimeout(t);
+    for (const an of a.anims) { try { an.cancel(); } catch {} }
+    a.root.remove();
+    ev('end', { hero: a.id, reason, elapsed: Math.round(performance.now() - a.start) });
+  }
+  function dismiss(reason = 'dismissed') {
+    const a = active;
+    if (!a || a.leaving) return;
+    a.leaving = true;
+    a.root.style.pointerEvents = 'none';
+    const panel = a.root.querySelector('.dc-intro-panel'), scrim = a.root.querySelector('.dc-intro-scrim');
+    const from = getComputedStyle(panel).transform, fade = getComputedStyle(scrim).opacity;
+    for (const an of a.anims) { try { an.cancel(); } catch {} }
+    const opts = { duration: TIMING.dismiss, easing: 'cubic-bezier(.5,0,.9,.5)', fill: 'forwards' };
+    a.anims = [
+      panel.animate([{ transform: from === 'none' ? 'translate3d(0,0,0)' : from }, { transform: 'translate3d(101%,0,0)' }], opts),
+      scrim.animate([{ opacity: fade }, { opacity: 0 }], opts)
+    ];
+    a.timers.push(setTimeout(() => finish(reason), TIMING.dismiss + 20));
+  }
+
+  function el(tag, cls, text) { const n = doc.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+  function build(h, n, cfg, url) {
+    const rootEl = el('div', 'dc-intro');
+    rootEl.dataset.fx = 'hero-intro';
+    rootEl.dataset.hero = h.id;
+    rootEl.dataset.tone = cfg.tone || 'standard';
+    if (cfg.wide) rootEl.dataset.wide = '';
+    rootEl.setAttribute('aria-hidden', 'true');
+    rootEl.style.setProperty('--intro-aspect', String(cfg.aspect || 0.74));
+    rootEl.style.setProperty('--intro-focus', (cfg.x || '50%') + ' ' + (cfg.y || '25%'));
+    const scrim = el('div', 'dc-intro-scrim'), panel = el('div', 'dc-intro-panel');
+    const burst = el('div', 'dc-intro-burst'), frame = el('div', 'dc-intro-frame');
+    for (let i = 0; i < 4; i++) frame.append(el('i'));
+    const fig = el('div', 'dc-intro-art'), arch = el('div', 'dc-intro-arch'), img = el('img');
+    img.alt = ''; img.decoding = 'sync'; img.referrerPolicy = 'no-referrer'; img.src = url;
+    arch.append(img); fig.append(arch);
+    const copy = el('div', 'dc-intro-copy');
+    const rule1 = el('span', 'dc-intro-rule'), name = el('div', 'dc-intro-name', h.name);
+    const rule2 = el('span', 'dc-intro-rule dc-intro-rule-2'); rule2.append(el('b', '', '◆'));
+    const sub = el('div', 'dc-intro-sub', cfg.subtitle || h.role || '');
+    copy.append(rule1, name, rule2, sub);
+    panel.append(burst, frame, fig, copy, el('div', 'dc-intro-grain'));
+    rootEl.append(scrim, panel);
+    return { rootEl, scrim, panel, burst, fig, name, sub, rules: [rule1, rule2], copy };
+  }
+  // Shrink long names (e.g. "Mo & Krill" on a phone) instead of clipping or wrapping.
+  function fitName(name) {
+    const box = name.parentElement.clientWidth;
+    let size = parseFloat(getComputedStyle(name).fontSize);
+    for (let i = 0; i < 8 && name.scrollWidth > box && size > 18; i++) { size *= Math.max(.6, box / name.scrollWidth) * .98; name.style.fontSize = size + 'px'; }
+  }
+
+  function play(h, n) {
+    const cfg = HEROES[n], entry = art.get(n);
+    const parts = build(h, n, cfg, entry.url);
+    const a = { id: h.id, root: parts.rootEl, anims: [], timers: [], start: performance.now(), leaving: false };
+    active = a;
+    doc.body.append(parts.rootEl);
+    fitName(parts.name);
+    const T = TIMING.total, k = ms => Math.min(1, ms / T);
+    const E = k(TIMING.enter), X = k(TIMING.enter + TIMING.reveal);
+    const out = 'cubic-bezier(.16,.84,.3,1)', inn = 'cubic-bezier(.62,0,.84,.4)', soft = 'cubic-bezier(.3,.6,.3,1)';
+    const run = (node, frames) => { const an = node.animate(frames, { duration: T, fill: 'both' }); a.anims.push(an); return an; };
+    // A: sweep in from the left. C: leave toward the right, revealing the page.
+    const lead = run(parts.panel, [
+      { offset: 0, transform: 'translate3d(-101%,0,0)', easing: out },
+      { offset: E, transform: 'translate3d(0,0,0)' },
+      { offset: X, transform: 'translate3d(0,0,0)', easing: inn },
+      { offset: 1, transform: 'translate3d(101%,0,0)' }]);
+    run(parts.scrim, [
+      { offset: 0, opacity: 0, easing: out }, { offset: E, opacity: 1 },
+      { offset: X, opacity: 1, easing: 'ease-in' }, { offset: 1, opacity: 0 }]);
+    run(parts.fig, [
+      { offset: 0, transform: 'translate3d(-9vw,0,0) scale(1.05)', opacity: 0, easing: out },
+      { offset: k(TIMING.enter + 90), transform: 'translate3d(0,0,0) scale(1.012)', opacity: 1, easing: soft },
+      { offset: X, transform: 'translate3d(0,0,0) scale(1)', opacity: 1, easing: inn },
+      { offset: 1, transform: 'translate3d(5vw,0,0) scale(1)', opacity: 1 }]);
+    run(parts.burst, [
+      { offset: 0, transform: 'rotate(-7deg) scale(1.08)', opacity: 0, easing: soft },
+      { offset: X, transform: 'rotate(0deg) scale(1)', opacity: 1 },
+      { offset: 1, transform: 'rotate(0deg) scale(1)', opacity: 1 }]);
+    // B: name, ornament and descriptor arrive while the movement settles.
+    run(parts.name, [
+      { offset: 0, clipPath: 'inset(-10% 100% -10% 0)', transform: 'translate3d(-28px,0,0)' },
+      { offset: k(TIMING.enter - 60), clipPath: 'inset(-10% 100% -10% 0)', transform: 'translate3d(-28px,0,0)', easing: out },
+      { offset: k(TIMING.enter + 300), clipPath: 'inset(-10% -2% -10% 0)', transform: 'translate3d(0,0,0)' },
+      { offset: X, clipPath: 'inset(-10% -2% -10% 0)', transform: 'translate3d(0,0,0)', easing: inn },
+      { offset: 1, clipPath: 'inset(-10% -2% -10% 0)', transform: 'translate3d(9vw,0,0)' }]);
+    parts.rules.forEach((r, i) => run(r, [
+      { offset: 0, transform: 'scaleX(0)', opacity: 0 },
+      { offset: k(TIMING.enter + i * 60), transform: 'scaleX(0)', opacity: 0, easing: out },
+      { offset: k(TIMING.enter + 280 + i * 60), transform: 'scaleX(1)', opacity: 1 },
+      { offset: 1, transform: 'scaleX(1)', opacity: 1 }]));
+    run(parts.sub, [
+      { offset: 0, opacity: 0, transform: 'translate3d(0,10px,0)' },
+      { offset: k(TIMING.enter + 170), opacity: 0, transform: 'translate3d(0,10px,0)', easing: out },
+      { offset: k(TIMING.enter + 400), opacity: 1, transform: 'translate3d(0,0,0)' },
+      { offset: X, opacity: 1, transform: 'translate3d(0,0,0)', easing: inn },
+      { offset: 1, opacity: 1, transform: 'translate3d(7vw,0,0)' }]);
+    lead.finished.then(() => { if (active === a) finish('complete'); }, () => {});
+    // Hard cap: the layer can never outlive the sequence, even if animation events stall.
+    a.timers.push(setTimeout(() => { if (active === a) finish('watchdog'); }, TIMING.cap));
+    // Navigation cancelled: no hash change to the requested hero shortly after the click.
+    a.timers.push(setTimeout(() => { if (active === a && currentHeroId(root.location.hash) !== a.id) finish('cancelled'); }, TIMING.intent));
+    parts.rootEl.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); dismiss('click'); });
+    ev('start', { hero: h.id });
+  }
+
+  function context(target) {
+    const n = norm(heroById(target)?.name);
+    return {
+      target, current: currentHeroId(root.location.hash), known: !!heroById(target),
+      enabled: enabled(), reducedMotion: reducedMotion(), artOn: artIsOn(), hidden: doc.hidden,
+      configured: !!HEROES[n], artReady: ready(n), n
+    };
+  }
+  let last = null;
+  function request(target) {
+    if (active) finish('superseded');
+    const c = context(target), verdict = decide(c);
+    last = { hero: target, verdict };
+    if (verdict === 'art-not-ready') preload(c.n);
+    if (verdict !== 'play') { ev('skip', { hero: target, reason: verdict }); return verdict; }
+    try { play(heroById(target), c.n); } catch (err) { finish('error'); }
+    return verdict;
+  }
+
+  // Deliberate selection only: a click (pointer, touch or keyboard activation) on a
+  // control that navigates to a hero. Refresh, direct links, saved sessions and
+  // back/forward never pass through here.
+  root.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const t = e.target instanceof Element ? e.target.closest('[data-go]') : null;
+    if (!t || (active && active.root.contains(t))) return;
+    const target = targetOf(t.dataset.go);
+    if (target) request(target);
+    else if (active) finish('navigated-away');
+  }, true);
+  root.addEventListener('hashchange', () => { if (active && currentHeroId(root.location.hash) !== active.id) finish('navigated-away'); });
+  doc.addEventListener('keydown', e => { if (active && e.key === 'Escape') dismiss('escape'); }, true);
+  doc.addEventListener('visibilitychange', () => { if (doc.hidden) finish('hidden'); });
+  root.addEventListener('pagehide', () => finish('pagehide'));
+  root.addEventListener('companion-motion-change', () => { if (reducedMotion()) finish('reduced-motion'); });
+  reduce.addEventListener?.('change', () => { if (reduce.matches) finish('reduced-motion'); });
+  new MutationObserver(() => { if (!artIsOn()) finish('artwork-off'); else preloadAll(); }).observe(html, { attributes: true, attributeFilter: ['class'] });
+
+  const idle = root.requestIdleCallback || (fn => setTimeout(fn, 400));
+  if (doc.readyState === 'complete') idle(preloadAll); else root.addEventListener('load', () => idle(preloadAll), { once: true });
+
+  // Settings row hook, called by the existing settings dialog.
+  function settingsRow(row, button) {
+    const s = button('', () => { set(!enabled()); s.setAttribute('aria-checked', String(enabled())); }, 'ux-switch');
+    s.setAttribute('role', 'switch');
+    s.setAttribute('aria-label', 'Introduction animations');
+    s.setAttribute('aria-checked', String(enabled()));
+    row('Introduction animations', s);
+  }
+
+  root.CompanionHeroIntro = {
+    TIMING, HEROES, enabled, set, settingsRow, dismiss: () => dismiss('api'),
+    preload: id => preload(norm(heroById(id)?.name)),
+    ready: id => ready(norm(heroById(id)?.name)),
+    get active() { return active ? active.id : null; },
+    get last() { return last; }
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

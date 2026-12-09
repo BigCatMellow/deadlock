@@ -1,0 +1,78 @@
+/* Hero introduction title card. Temporary layer only; nothing here touches the hero page.
+   Motion is driven by hero-intro.js (Web Animations, transforms and opacity only).
+   The static rules below describe the settled frame of Stage B. */
+.dc-intro{--intro-bg:#171614;--intro-bg2:#24211d;--intro-ink:#f2e8d5;--intro-muted:#b9b09f;--intro-gold:var(--art-gold,#c9a66c);--intro-line:rgba(201,166,108,.55);--intro-glow:rgba(201,166,108,.20);--intro-art-filter:var(--art-grade,saturate(.74) sepia(.1));
+  position:fixed;inset:0;z-index:2147483000;overflow:hidden;cursor:pointer;contain:strict;
+  -webkit-tap-highlight-color:transparent;user-select:none}
+body.light .dc-intro{--intro-bg:#e7e0cf;--intro-bg2:#f3ecdd;--intro-ink:#2d2a22;--intro-muted:#5e594c;--intro-gold:#8c6b37;--intro-line:rgba(140,107,55,.55);--intro-glow:rgba(140,107,55,.16)}
+.dc-intro[data-tone="dark"]{--intro-glow:rgba(214,186,132,.34);--intro-art-filter:var(--art-grade,saturate(.74) sepia(.1)) brightness(1.12) contrast(1.04)}
+body.light .dc-intro[data-tone="dark"]{--intro-glow:rgba(140,107,55,.12)}
+
+.dc-intro-scrim{position:absolute;inset:0;background:color-mix(in srgb,var(--intro-bg) 78%,transparent)}
+.dc-intro-panel{position:absolute;inset:0;will-change:transform;
+  background:
+    radial-gradient(ellipse 52% 70% at 30% 52%,var(--intro-bg2) 0%,transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.38) 100%),
+    var(--intro-bg);
+  display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;
+  padding:clamp(28px,6vh,72px) clamp(28px,6vw,96px);gap:clamp(20px,4vw,64px)}
+body.light .dc-intro-panel{background:radial-gradient(ellipse 52% 70% at 30% 52%,var(--intro-bg2) 0%,transparent 70%),radial-gradient(ellipse 120% 90% at 50% 50%,transparent 60%,rgba(80,60,30,.14) 100%),var(--intro-bg)}
+/* Leading and trailing gold edges: visible while the card sweeps across the page. */
+.dc-intro-panel::before,.dc-intro-panel::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:var(--intro-gold);box-shadow:0 0 0 5px var(--intro-bg),0 0 0 6px var(--intro-line)}
+.dc-intro-panel::before{left:0}.dc-intro-panel::after{right:0}
+
+/* Restrained Art Deco ornament: a slow sunburst behind the figure and a double frame. */
+.dc-intro-burst{position:absolute;left:30%;top:52%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,var(--intro-glow) 0deg 1.1deg,transparent 1.1deg 7.5deg);
+  -webkit-mask:radial-gradient(circle,#000 8%,transparent 46%);mask:radial-gradient(circle,#000 8%,transparent 46%);opacity:.42}
+.dc-intro-frame{position:absolute;inset:clamp(12px,2.2vmin,26px);border:1px solid var(--intro-line);pointer-events:none}
+.dc-intro-frame::after{content:"";position:absolute;inset:5px;border:1px solid var(--intro-line);opacity:.5}
+.dc-intro-frame i{position:absolute;width:14px;height:14px;border:1px solid var(--intro-gold);background:var(--intro-bg);transform:rotate(45deg)}
+.dc-intro-frame i:nth-child(1){left:-7px;top:-7px}.dc-intro-frame i:nth-child(2){right:-7px;top:-7px}
+.dc-intro-frame i:nth-child(3){left:-7px;bottom:-7px}.dc-intro-frame i:nth-child(4){right:-7px;bottom:-7px}
+
+/* The illustration: an arched window at the artwork's native proportions. */
+.dc-intro-art{position:relative;justify-self:end;margin:0;will-change:transform,opacity;
+  height:min(72vh,560px);aspect-ratio:var(--intro-aspect,.74);max-width:100%}
+.dc-intro[data-wide] .dc-intro-art{height:min(66vh,520px)}
+.dc-intro-arch{position:absolute;inset:0;overflow:hidden;border-radius:50% 50% 3px 3px / 36% 36% 3px 3px;
+  background:radial-gradient(ellipse 70% 60% at 50% 38%,var(--intro-glow),transparent 72%),linear-gradient(180deg,var(--intro-bg2),var(--intro-bg));
+  box-shadow:0 0 0 1px var(--intro-gold),0 0 0 8px var(--intro-bg),0 0 0 9px var(--intro-line),0 28px 60px rgba(0,0,0,.35)}
+.dc-intro-arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--intro-focus,50% 25%);filter:var(--intro-art-filter);
+  -webkit-mask:linear-gradient(180deg,#000 78%,transparent 99%);mask:linear-gradient(180deg,#000 78%,transparent 99%)}
+
+/* The name: large, confident and readable; descriptor beneath. */
+.dc-intro-copy{position:relative;min-width:0;max-width:44rem;justify-self:start}
+.dc-intro-name{font-family:Georgia,'Times New Roman',serif;font-weight:700;text-transform:uppercase;letter-spacing:.035em;line-height:.92;
+  font-size:clamp(52px,8.4vw,136px);color:var(--intro-ink);white-space:nowrap;will-change:transform,clip-path;
+  text-shadow:0 2px 0 rgba(0,0,0,.22)}
+body.light .dc-intro-name{text-shadow:none}
+.dc-intro-rule{display:block;height:1px;width:min(100%,26rem);background:linear-gradient(90deg,var(--intro-gold),var(--intro-line) 70%,transparent);transform-origin:left center;margin:0 0 clamp(14px,2.4vh,24px)}
+.dc-intro-rule-2{position:relative;margin:clamp(16px,2.6vh,26px) 0 clamp(12px,2vh,18px);width:min(100%,18rem)}
+.dc-intro-rule-2 b{position:absolute;left:0;top:50%;transform:translate(-2px,-52%);font-size:11px;line-height:1;color:var(--intro-gold);font-weight:400}
+.dc-intro-sub{font-family:var(--game-head,system-ui,sans-serif);text-transform:uppercase;letter-spacing:.16em;font-size:clamp(13px,1.15vw,17px);color:var(--intro-muted);will-change:transform,opacity}
+
+/* Subtle film grain: a static SVG noise tile, no animation loop. */
+.dc-intro-grain{position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.2 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body.light .dc-intro-grain{opacity:.22;mix-blend-mode:multiply}
+
+/* Mobile: illustration above, name below; nothing clipped and no horizontal scroll. */
+@media (max-width:760px){
+  .dc-intro-panel{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;justify-items:center;padding:44px 24px;gap:22px;text-align:center}
+  .dc-intro-burst{left:50%;top:36%}
+  .dc-intro-art,.dc-intro[data-wide] .dc-intro-art{justify-self:center;height:min(48vh,400px);max-width:86vw}
+  .dc-intro[data-wide] .dc-intro-art{height:min(42vh,360px)}
+  .dc-intro-copy{justify-self:center;max-width:100%;width:100%}
+  .dc-intro-name{font-size:clamp(34px,12.5vw,64px)}
+  .dc-intro-rule{margin-left:auto;margin-right:auto;transform-origin:center;width:min(70%,16rem);background:linear-gradient(90deg,transparent,var(--intro-gold),transparent)}
+  .dc-intro-rule-2{width:min(56%,12rem)}
+  .dc-intro-rule-2 b{left:50%;transform:translate(-50%,-52%)}
+  .dc-intro-sub{font-size:12px;letter-spacing:.14em}
+}
+@media (max-height:520px) and (min-width:761px){.dc-intro-art,.dc-intro[data-wide] .dc-intro-art{height:min(80vh,400px)}}
+
+/* The script already skips the introduction under reduced motion; this is a safety net. */
+@media (prefers-reduced-motion: reduce){.dc-intro{display:none!important}}
+html.companion-reduce-motion .dc-intro,html.art-disabled .dc-intro{display:none!important}
+@media print{.dc-intro{display:none!important}}

@@ -6,6 +6,7 @@ task contracts under `.maps/tasks/` and review evidence under `.maps/reviews/`.
 | ID | Item | Status | Owner / Owning Task | Evidence | Blocker / Next Action |
 | --- | --- | --- | --- | --- | --- |
 | T1 | <first task> | `NEEDS_SHAPING` | <owner or `.maps/tasks/<task>.md`> | `.maps/tasks/<task>.md` | <next action> |
+| T3 | Hero introduction prototype (3 heroes) | `READY_FOR_REVIEW` | `.maps/tasks/TASK-0003.md` | `docs/hero-intro.md`, `docs/hero-intro/` | Owner evaluates feel; then dedicated `intro:` artwork and roster expansion |
 
 ## Status Values
 
