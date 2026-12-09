@@ -36,40 +36,6 @@
     artRefresh()
   }
   new MutationObserver(rankTrials).observe(historyRoot,{childList:true});rankTrials();
-  // Single-chapter reader; keep original details and deep links so guide search and global search still work.
-  const chapterRoot=$id('chapters'),learn=$id('learn'),toc=make('nav','zip-toc');toc.setAttribute('aria-label','Guide chapters');
-  const shell=make('div','zip-learn-shell'),reader=make('div','zip-reader'),pager=make('div','zip-chapter-nav'),progress=make('p','zip-progress'),empty=make('p','notice','No chapters match. Try another search.');empty.hidden=true;
-  chapterRoot.before(progress,shell);shell.append(toc,reader);reader.append(chapterRoot,empty,pager);
-  const titles=chapters.map(c=>c.querySelector('summary>span:last-child')?.textContent.trim()||c.querySelector('summary').textContent.trim());
-  const chapterButtons=[];
-  for(const [label,start,end] of [['Start here',0,6],['Heroes',6,14],['More',14,18]]){
-    toc.append(make('div','zip-deco',label));
-    for(let i=start;i<Math.min(end,chapters.length);i++){
-      const c=chapters[i],b=btn('',()=>go('learn/'+c.id));
-      b.append(make('span','',String(i+1).padStart(2,'0')),make('span','',titles[i]),make('span','zip-read-check',''));b.dataset.chapter=c.id;toc.append(b);chapterButtons.push(b)
-    }
-  }
-  let shown='';
-  function showChapter(id,record=true){
-    const query=$id('learnSearch').value.trim(),matchesList=chapters.filter(c=>!query||matches(query,c.textContent));
-    const c=matchesList.find(c=>c.id===id)||matchesList[0];
-    const read=new Set(state.readChapters||[]);
-    if(c&&record&&!learn.hidden){read.add(c.id);state.readChapters=[...read];state.lastChapter=c.id;persist()}
-    shown=c?.id||'';
-    chapters.forEach(x=>{x.hidden=x!==c;x.open=x===c});
-    chapterButtons.forEach(b=>{b.hidden=!matchesList.some(x=>x.id===b.dataset.chapter);b.setAttribute('aria-current',b.dataset.chapter===shown?'page':'false');b.querySelector('.zip-read-check').textContent=read.has(b.dataset.chapter)?'✓':''});
-    progress.textContent=read.size+' of '+chapters.length+' read';
-    empty.hidden=!!c;pager.replaceChildren();
-    if(c){const i=chapters.indexOf(c),heading=c.querySelector('summary');if(!heading.querySelector('.zip-chapter-label')){const n=make('span','zip-deco zip-chapter-label','Chapter '+String(i+1).padStart(2,'0'));heading.prepend(n)}
-      if(i>0)pager.append(btn('← '+titles[i-1],()=>go('learn/'+chapters[i-1].id)));
-      if(i+1<chapters.length)pager.append(btn('Next: '+titles[i+1],()=>go('learn/'+chapters[i+1].id),'primary'));
-    }
-    artRefresh()
-  }
-  $id('learnSearch').oninput=()=>showChapter(shown,false);
-  function syncLearn(){if(!learn.hidden){const id=location.hash.split('/')[1];showChapter(id||state.lastChapter||chapters[0]?.id,true)}}
-  window.addEventListener('hashchange',syncLearn);
-  if(!learn.hidden)syncLearn();else showChapter(state.lastChapter,false);
   window.addEventListener('companion-motion-change',()=>document.querySelectorAll('.fx-tilt').forEach(n=>n.style.removeProperty('transform')));
   // Overview content is rearranged, not rewritten or assigned invented values.
   const profile=$id('profileContent');
