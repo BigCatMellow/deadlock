@@ -257,30 +257,20 @@ with sync_playwright() as p:
             rows.first.wait_for()
             assert rows.count()==4
             assert rows.locator(".proto-ability-detail").evaluate_all("nodes=>nodes.map(n=>n.dataset.abilitySlot)")==["Ability 01","Ability 02","Ability 03","Ability 04"]
-            assert rows.locator(".proto-ability-name").all_text_contents()==page.evaluate("currentHero.abilities.map(a=>a.name)")
+            assert rows.locator(".ab-front .proto-ability-name").all_text_contents()==page.evaluate("currentHero.abilities.map(a=>a.name)")
             assert rows.locator(".proto-ability-copy p").all_text_contents()==page.evaluate("currentHero.abilities.map(a=>a.effect)")
-            # Assert the sketch's hierarchy and frame geometry, including inherited CSS.
+            # Cream frame, dark artwork, effect banner and visible item strip.
             geometry=rows.evaluate_all("""rows=>rows.map(row=>{
-                const icon=row.querySelector('.proto-ability-detail'),desc=row.querySelector('.proto-ability-copy'),footer=row.querySelector('.proto-synergy'),frame=row.querySelector('.proto-ability-frame'),art=row.querySelector('.proto-ability-art-field'),caption=row.querySelector('.proto-ability-caption'),name=row.querySelector('.proto-ability-name');
-                const i=icon.getBoundingClientRect(),d=desc.getBoundingClientRect(),f=footer.getBoundingClientRect(),r=row.getBoundingClientRect(),m=frame.getBoundingClientRect(),c=caption.getBoundingClientRect(),n=name.getBoundingClientRect();
-                const a=art.getBoundingClientRect(),rule=getComputedStyle(footer,'::before'),body=getComputedStyle(art),effect=getComputedStyle(desc);
-                const check=i.width>=110&&i.height>=110&&Math.abs(i.left+i.width/2-r.left-r.width/2)<=2&&
-                    c.bottom<=m.top+1&&i.top>=a.top-1&&i.bottom<=a.bottom+1&&Math.abs(d.top-a.bottom)<=1&&Math.abs(f.top-d.bottom)<=1&&Math.abs(f.bottom-m.bottom)<=1&&
-                    Math.abs(m.width-r.width)<=2&&Math.abs(f.width-r.width)<=2&&n.right>=r.right-35&&frame.contains(footer)&&
-                    body.borderLeftWidth==='2px'&&body.borderRightWidth==='2px'&&effect.borderLeftWidth==='2px'&&effect.borderRightWidth==='2px'&&
-                    body.backgroundColor===effect.backgroundColor&&body.backgroundColor===rule.backgroundColor&&rule.borderLeftWidth==='2px'&&rule.borderRightWidth==='2px'&&rule.borderBottomWidth==='2px'&&
-                    parseFloat(getComputedStyle(desc.querySelector('p')).fontSize)>parseFloat(getComputedStyle(name).fontSize)&&!footer.querySelector('h4');
-                return {check,icon:i.toJSON(),effect:d.toJSON(),items:f.toJSON(),row:r.toJSON(),frame:m.toJSON(),caption:c.toJSON(),name:n.toJSON()};
+                const art=row.querySelector('.proto-ability-art-field'),icon=row.querySelector('.proto-ability-detail'),banner=row.querySelector('.proto-ability-copy'),items=row.querySelector('.proto-synergy'),name=row.querySelector('.ab-front .proto-ability-name');
+                const a=art.getBoundingClientRect(),i=icon.getBoundingClientRect(),b=banner.getBoundingClientRect(),f=items.getBoundingClientRect(),r=row.getBoundingClientRect(),n=name.getBoundingClientRect();
+                const ink=getComputedStyle(art).borderLeftColor,band=getComputedStyle(banner);
+                return {check:i.width>=110&&i.height>=110&&Math.abs(i.left+i.width/2-r.left-r.width/2)<=2&&
+                    n.bottom<=a.top+1&&i.top>=a.top-1&&i.bottom<=a.bottom+1&&Math.abs(b.top-a.bottom)<=1&&f.top>=b.bottom-1&&
+                    parseFloat(getComputedStyle(art).borderLeftWidth)>=6&&band.backgroundColor===ink&&band.color!==ink&&
+                    row.querySelector('.ab-back').inert&&!row.querySelector('.ab-front').inert,
+                    art:a.toJSON(),icon:i.toJSON(),banner:b.toJSON(),items:f.toJSON(),row:r.toJSON(),name:n.toJSON()};
             })""")
             assert all(g["check"] for g in geometry), (width,hero,geometry)
-            # Match the existing hero-card vocabulary without changing geometry.
-            assert rows.evaluate_all("""rows=>rows.every(row=>{
-                const caption=row.querySelector('.proto-ability-caption'),frame=row.querySelector('.proto-ability-art-field'),art=row.querySelector('.proto-ability-detail .avatar'),rule=getComputedStyle(caption,'::before');
-                return rule.borderTopWidth==='1px'&&rule.borderBottomWidth==='1px'&&
-                    getComputedStyle(frame).backgroundImage.includes('radial-gradient')&&
-                    getComputedStyle(art).backgroundColor==='rgba(0, 0, 0, 0)'&&
-                    [...row.querySelectorAll('.proto-synergy-item button')].every(b=>getComputedStyle(b).boxShadow.includes('inset'));
-            })""")
             assert rows.evaluate_all("""(rows,desktop)=>{
                 const [a,b,c,d]=rows.map(e=>e.getBoundingClientRect());
                 return desktop?Math.abs(a.top-b.top)<=2&&Math.abs(c.top-d.top)<=2&&b.left>a.right&&c.top>a.bottom:
@@ -291,6 +281,19 @@ with sync_playwright() as p:
                 return r.width>=44 && r.height>=44 && b.getAttribute('aria-label') && name && name.getBoundingClientRect().width>0;
             })""")
             assert page.evaluate("document.documentElement.scrollWidth - innerWidth")<=2
+        # Reversing a card preserves curated pairings and restores focus.
+        first=page.locator(".proto-ability-cards .ability").first
+        original=first.locator(".proto-synergy-item button").evaluate_all("bs=>bs.map(b=>[b.dataset.item,b.dataset.pairingReason])")
+        first.locator(".ab-toggle").click()
+        assert first.locator(".ab-back").get_attribute("aria-hidden")=="false"
+        assert first.locator(".ab-front").evaluate("e=>e.inert")
+        assert first.locator(".ab-pair button").evaluate_all("bs=>bs.map(b=>[b.dataset.item,b.dataset.pairingReason])")==original
+        assert first.locator(".ab-why").all_text_contents()==[r[1] for r in original]
+        assert first.locator(".ab-back-btn").evaluate("e=>document.activeElement===e")
+        page.keyboard.press("Escape")
+        assert first.locator(".ab-front").get_attribute("aria-hidden")=="false"
+        assert first.locator(".ab-back").evaluate("e=>e.inert")
+        assert first.locator(".ab-toggle").evaluate("e=>document.activeElement===e")
         # Both icon types share the existing delayed, focus-accessible tooltip.
         page.evaluate("go('hero/wraith/abilities')")
         page.wait_for_function("currentHero?.id==='wraith'")
