@@ -206,9 +206,17 @@ html.light #heroGrid .ux-stamp{--ink:#67502c}html.light #heroGrid .ux-stamp.sing
 #items .stickyfilters .filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 /* Search stays in normal flow until it reaches the measured bottom of the sticky header.
    Only the transitional horizontal navigation row adds a second top offset. */
-#heroes #heroFilters,#items .stickyfilters{position:sticky;top:var(--ux-header-height,66px);z-index:10}
-@media(max-width:760px){#heroes #heroFilters,#items .stickyfilters{top:var(--ux-header-height,56px)}#heroes .roster,#items .roster{scroll-margin-top:0}}
-@media(min-width:701px) and (max-width:760px){#nav{top:var(--ux-header-height,56px)}#heroes #heroFilters,#items .stickyfilters{top:calc(var(--ux-header-height,56px) + var(--ux-inline-nav-height,56px))}}
+/* One shared offset keeps the header, sidebar and search aligned in both states.
+   Leave the header in document flow to avoid changing scrollY when it hides. */
+:root{--ux-visible-header:var(--ux-header-height,66px)}
+:root[data-ux-header-hidden]{--ux-visible-header:0px}
+header.top{top:calc(var(--ux-visible-header) - var(--ux-header-height,66px))}
+#heroes #heroFilters,#items .stickyfilters{position:sticky;top:var(--ux-visible-header);z-index:10}
+@media(min-width:761px){#nav{top:var(--ux-visible-header);height:calc(100dvh - var(--ux-visible-header))}}
+@media(max-width:760px){:root{--ux-visible-header:var(--ux-header-height,56px)}#heroes .roster,#items .roster{scroll-margin-top:0}}
+@media(min-width:701px) and (max-width:760px){#nav{top:var(--ux-visible-header)}#heroes #heroFilters,#items .stickyfilters{top:calc(var(--ux-visible-header) + var(--ux-inline-nav-height,56px))}}
+@media(prefers-reduced-motion:no-preference){header.top,#nav,#heroes #heroFilters,#items .stickyfilters{transition:top .16s ease-out}}
+.companion-reduce-motion :is(header.top,#nav,#heroes #heroFilters,#items .stickyfilters){transition:none!important}
 #items #itemSearch{width:100%;min-width:0;grid-column:auto}
 #itemFilterToggle{min-height:44px;white-space:nowrap;font-family:var(--game-head);font-weight:750;text-transform:uppercase}
 #ux-item-filters .ux-item-filter-options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
