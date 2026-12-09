@@ -359,7 +359,7 @@
     const heroResults=heroes.filter(h=>matches(q,heroText(h))).map(h=>{const ability=h.abilities.find(a=>matches(q,a.name+' '+a.effect));const reason=matches(q,h.name)?h.weaponClass:ability?'Ability: '+ability.name+' — '+ability.effect:matches(q,h.weapon+' '+h.weaponClass)?h.weaponClass:matches(q,h.role+' '+h.tags.join(' '))?h.role:'Matches hero notes or suggested items';return {name:h.name,reason,art:heroArt(h),go:'hero/'+h.id}});
     const itemResults=items.filter(i=>matches(q,itemText(i))).map(i=>({name:i.name,reason:i.effect,art:itemArt(i),item:i.name}));
     const abilityResults=heroes.flatMap(h=>h.abilities.filter(a=>matches(q,a.name+' '+a.effect)).map(a=>({name:a.name,reason:h.name+' — '+a.effect,art:heroArt(h),go:'hero/'+h.id+'/abilities'})));
-    const guideResults=chapters.filter(c=>matches(q,c.textContent)).map(c=>({name:c.querySelector('summary').textContent.trim(),reason:'Matching guide chapter',go:'learn/'+c.id}));
+    const guideResults=chapters.filter(c=>matches(q,c.textContent)).map(c=>({name:c.querySelector('summary>span:last-child')?.textContent.trim()||c.querySelector('summary').textContent.trim(),reason:'Matching guide chapter',go:'learn/'+c.id}));
     const termResults=(window.companionLearning?.search(q)||[]).map(t=>({name:t.name,reason:t.description,term:t.name}));
     const groups=[['Heroes',heroResults],['Items',itemResults],['Abilities',abilityResults],['Guide',guideResults],['Glossary',termResults]];
     for(const [name,results] of groups){
@@ -395,10 +395,11 @@
   more.prepend(el('span','','⋯'));mobileNav.append(more);document.body.append(mobileNav);
   function syncMobile(){const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
   // Guide progress shares the existing version-2 core state, so backups include it.
-  const continueReading=button('',()=>go('learn/'+state.lastChapter),'ux-continue');continueReading.hidden=true;
+  const currentLesson=()=>window.CompanionHandbook?window.CompanionHandbook.current():state.lastChapter;
+  const continueReading=button('',()=>go('learn/'+currentLesson()),'ux-continue');continueReading.hidden=true;
   byId('recent').after(continueReading);
-  function syncReading(){const c=byId(state.lastChapter||'');continueReading.hidden=!c;if(c)continueReading.textContent='Continue reading: '+c.querySelector('summary').textContent.trim()}
-  byId('chapters').addEventListener('toggle',e=>{if(e.target.matches('.chapter')&&e.target.open&&!byId('learn').hidden){state.lastChapter=e.target.id;persist();syncReading()}},true);
+  function syncReading(){const c=byId(currentLesson()||'');continueReading.hidden=!c;if(c)continueReading.textContent='Continue reading: '+(c.querySelector('summary>span:last-child')?.textContent.trim()||c.querySelector('summary').textContent.trim())}
+  ux.syncReading=syncReading;
   window.CompanionUX=ux;
   // Retire the manual draft form from the enhanced UI. Keep the source-owned
   // core markup dormant so the standalone fallback and shared scoring stay intact.
