@@ -7,7 +7,7 @@ const data=JSON.parse(html.match(/<script[^>]*id="data"[^>]*>([\s\S]*?)<\/script
 // Timing: figure alone first, backdrop and name inside stage B, hard cap after the sequence.
 assert.equal(TIMING.total,TIMING.enter+TIMING.reveal+TIMING.exit);
 assert.ok(TIMING.total>=1500&&TIMING.total<=3000,TIMING.total);
-assert.ok(TIMING.cap>TIMING.total&&TIMING.cap<=TIMING.total+500);
+assert.ok(TIMING.cap>TIMING.total+300&&TIMING.cap<=TIMING.total+2000);
 const holdEnd=TIMING.enter+TIMING.reveal;
 for(const [k,[a,b=a]] of Object.entries(STEPS)){assert.ok(a>0&&b<=holdEnd&&a<=b,k)}
 assert.ok(STEPS.backdrop[0]<TIMING.enter&&STEPS.backdrop[0]>0,'backdrop starts after the figure is moving');

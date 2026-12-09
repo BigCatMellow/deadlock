@@ -9,7 +9,7 @@
   // then the name, then a hold. C: everything leaves to the right.
   const TIMING = { enter: 550, reveal: 1550, exit: 400, dismiss: 180, intent: 600 };
   TIMING.total = TIMING.enter + TIMING.reveal + TIMING.exit;
-  TIMING.cap = TIMING.total + 300; // hard removal even if animation events stall
+  TIMING.cap = TIMING.total + 1500; // absolute backstop; the main cap runs from the animation's real start
   // Start/end (ms from the click) of each element in stage B. Tune feel here.
   const STEPS = {
     scrim: [300, 900], backdrop: [450, 1050], arch: [600, 1000], frame: [950, 1250],
@@ -241,6 +241,9 @@
       { offset: 1, opacity: 1, transform: 'translate3d(7vw,0,0)' }]);
     lead.finished.then(() => { if (active === a) finish('complete'); }, () => {});
     // Hard cap: the layer can never outlive the sequence, even if animation events stall.
+    // Measured from the animation's real start, because rendering the destination page can
+    // delay the first frame; an absolute backstop covers an animation that never starts.
+    lead.ready.then(() => { if (active === a) a.timers.push(setTimeout(() => { if (active === a) finish('watchdog'); }, TIMING.total + 300)); }, () => {});
     a.timers.push(setTimeout(() => { if (active === a) finish('watchdog'); }, TIMING.cap));
     // Navigation cancelled: no hash change to the requested hero shortly after the click.
     a.timers.push(setTimeout(() => { if (active === a && currentHeroId(root.location.hash) !== a.id) finish('cancelled'); }, TIMING.intent));

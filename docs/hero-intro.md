@@ -37,7 +37,7 @@ conventional upright composition; Wraith (and every hero without a cutout) opens
 | B — Name | 950–1500 ms | Name wipes in, ornament rules draw, descriptor fades up |
 | B — Hold | to 2100 ms | Settled title card |
 | C — Exit | 2100–2500 ms | The whole card leaves to the right and reveals the page |
-| D — Completion | 2500 ms | Layer removed; a hard cap removes it at 2800 ms whatever happens |
+| D — Completion | 2500 ms | Layer removed; a cap removes it 300 ms after the sequence should end (timed from the first animation frame), with an absolute backstop at 4000 ms |
 
 Stage B timings live in one `STEPS` table in `hero-intro.js` for tuning. The owner lifted the
 earlier 1.5 s limit; the hold gives the name time to read.
