@@ -5371,6 +5371,8 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   const brand=el('div','wordmark ux-sidebar-brand');
   brand.setAttribute('role','img');brand.setAttribute('aria-label','Deadlock Companion');
   brand.append(...originalBrand.childNodes);sidebar.prepend(brand);
+  // The logo starts display:none until loaded; lazy loading would never make it ready.
+  brand.querySelector('img[data-art="logo"]').loading='eager';
   top.classList.add('ux-sidebar-tools');top.setAttribute('role','group');top.setAttribute('aria-label','Companion utilities');sidebar.append(top);
   oldHeader.remove();
   document.documentElement.classList.add('ux-sidebar-layout');
