@@ -841,20 +841,25 @@ html.art-disabled .ux-dialog-body::before{display:none}
     #profile .proto-actions .star{position:static!important;width:auto!important;height:auto!important;padding:8px 13px!important;min-width:44px;line-height:1.3}
     #profile .proto-actions .star::after{content:" Favorite";font:700 .85rem/1 var(--game-head);color:var(--fg)}
     #profile .tabbar{gap:2px;margin-bottom:14px}#profile .tabbar button{min-height:44px;flex:1 1 100px;font-family:var(--game-head);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-    #profile .proto-ability-panel .ability{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin:0 0 10px;background:var(--surface2)}
-    #profile .proto-ability-panel .ability .avatar{border-radius:50%;width:52px;height:52px;flex:none;align-self:center}
-    #profile .proto-ability-panel .ability>div:nth-child(2){min-width:0;overflow-wrap:anywhere}
-    #profile .proto-ability-panel .ability h3{margin:0 0 5px;line-height:1.3}
+    /* Ability dossiers: clear identity band, then a quieter equipment reference. */
+    #profile .proto-ability-panel .ability{display:block;min-width:0;border:1px solid var(--line);border-radius:4px;padding:0;margin:0 0 20px;background:var(--surface)}
+    #profile .proto-ability-panel .ability:last-child{margin-bottom:0}
+    #profile .proto-ability-header{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;padding:14px 16px;border-inline-start:3px solid var(--zip-brass-lo);border-radius:3px 3px 0 0;background:var(--surface2)}
+    #profile .proto-ability-header .avatar{border-radius:50%;width:52px;height:52px;flex:none;align-self:center}
+    #profile .proto-ability-copy{min-width:0;overflow-wrap:anywhere}
+    #profile .proto-ability-slot{display:block;margin-bottom:3px;color:var(--muted);font:700 .7rem/1.2 var(--game-head);letter-spacing:.12em;text-transform:uppercase}
+    #profile .proto-ability-panel .ability h3{font-size:1.16rem;margin:0 0 5px;line-height:1.3;color:var(--fg)}
     #profile .proto-ability-panel .ability p{margin:0;line-height:1.5}
-    #profile .proto-synergy-note{font-size:.85rem;color:var(--muted);margin:0 0 14px}
-    #profile .proto-synergy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;min-width:0}
-    #profile .proto-synergy h4{color:var(--game-title);font-family:var(--game-head);margin:0 0 7px;font-size:.8rem}
-    #profile .proto-synergy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}
-    #profile .proto-synergy-item{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:5px;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+    #profile .proto-ability-copy p{color:var(--fg)}
+    #profile .proto-synergy-note{font-size:.85rem;color:var(--muted);margin:0 0 18px}
+    #profile .proto-synergy{border-top:1px solid var(--line);padding:13px 16px 16px;min-width:0}
+    #profile .proto-synergy h4{color:var(--game-title);font-family:var(--game-head);margin:0 0 10px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+    #profile .proto-synergy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px 18px}
+    #profile .proto-synergy-item{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:6px;min-width:0;padding:0 0 0 10px;border-inline-start:1px solid var(--line)}
     #profile .proto-synergy-item .itembtn{justify-self:start;max-width:100%;min-height:44px;white-space:normal;text-align:left;overflow-wrap:anywhere}
     #profile .proto-synergy-item .item-art{flex-shrink:0}
     #profile .proto-synergy-item .proto-synergy-reason{font-size:.82rem;color:var(--muted);overflow-wrap:anywhere}
-    @media(max-width:480px){#profile .proto-ability-panel .ability{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px}#profile .proto-ability-panel .ability .avatar{width:44px;height:44px}}
+    @media(max-width:480px){#profile .proto-ability-header{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px}#profile .proto-ability-header .avatar{width:44px;height:44px}#profile .proto-synergy{padding:12px}#profile .proto-ability-panel .ability{margin-bottom:16px}}
     #profile .mb-summary,#profile .mb-item{border-radius:4px}#profile .mb-stage h3{color:var(--game-title);font-family:var(--game-head);letter-spacing:.06em;text-transform:uppercase}
     #profile .proto-counter-panel .itembtn{min-height:44px;border-radius:3px}
     #profile .proto-copy>p[hidden],#profile .proto-overview button[hidden]{display:none!important}
@@ -5665,6 +5670,12 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
         panel.querySelector('h2')?.after(note);
         [...panel.querySelectorAll('.ability')].forEach((row,i)=>{
           const ability=h.abilities[i];if(!ability)return;
+          // Keep the ability identity and effect together, separate from optional equipment.
+          const [icon,copy]=row.children;
+          const header=make('div','proto-ability-header');
+          const slot=make('span','proto-ability-slot','Ability '+String(i+1).padStart(2,'0'));
+          copy.classList.add('proto-ability-copy');copy.prepend(slot);
+          header.append(icon,copy);row.prepend(header);
           const suggestions=abilityItems(h.id,ability.name,n=>I.get(n));
           if(!suggestions.length)return;
           const section=make('section','proto-synergy');section.setAttribute('aria-label','Item pairings for '+ability.name);
