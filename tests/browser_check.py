@@ -6,6 +6,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 import json
 import re
+import os
 
 HTML = (Path(__file__).resolve().parents[1] / "dist" / "Deadlock_Companion.html").as_uri()
 ROUTES = ["home", "heroes", "weapons", "hero/wraith", "hero/wraith/builds", "items", "compare", "tracker", "learn"]
@@ -217,6 +218,11 @@ with sync_playwright() as p:
         assert dossier.locator(".zip-ability-entry h3").all_text_contents() == page.evaluate("currentHero.abilities.map(a=>a.name)")
         assert dossier.locator(".zip-ability-entry p").all_text_contents() == page.evaluate("currentHero.abilities.map(a=>a.effect)")
         assert dossier.locator(".zip-dossier-loop p").text_content() == page.evaluate("currentHero.loop")
+        assert dossier.locator('.zip-shot-schematic svg[role="img"]').count() == 1
+        assert dossier.locator('.zip-build-graphic circle').count() == 3
+        assert dossier.locator('.zip-build .bar').count() == 0, "build percentages must appear only once"
+        assert not dossier.locator('.zip-gun-details').evaluate('e => e.open')
+        dossier.locator('.zip-gun-details summary').click()
         assert dossier.locator(".zip-gun .gun-table").is_visible()
         role_labels = dossier.locator(".zip-role-label")
         gun_labels = dossier.locator(".zip-gun-label")
@@ -234,6 +240,7 @@ with sync_playwright() as p:
         assert dossier.locator(".zip-gun .zip-weapon-note").is_visible()
         assert dossier.locator(".zip-build [data-tab='builds']").is_visible()
         assert dossier.locator(".zip-dossier-mistake").is_visible()
+        dossier.locator(".zip-gun-details summary").click()
         gun = dossier.locator(".zip-gun").bounding_box()
         build = dossier.locator(".zip-build").bounding_box()
         if width == 1440:
@@ -318,11 +325,24 @@ with sync_playwright() as p:
         page.keyboard.press("Escape")
         page.evaluate("go('hero/wraith/abilities')")
         page.locator("#profile .tabbar [data-tab='overview']").click()
-        for hero in ("haze", "abrams", "mo-krill", "deadman-danny", "wraith"):
+        for hero in page.evaluate("heroes.map(h=>h.id)"):
             page.evaluate("(h)=>go('hero/'+h)", hero)
             page.wait_for_function("(h)=>currentHero?.id===h", arg=hero)
             overview = page.locator("#profile .proto-overview")
             overview.locator(".zip-dossier-abilities").wait_for()
+            assert overview.locator('.zip-weapon-visual').get_attribute('data-fires') == page.evaluate('WF.profile(currentHero).fires')
+            assert overview.locator('.zip-weapon-visual').get_attribute('data-aim') == page.evaluate('WF.profile(currentHero).aim')
+            assert overview.locator('.zip-shot-schematic svg').get_attribute('aria-label').endswith('not to scale.')
+            assert overview.locator('.zip-build .zip-numbers strong').all_text_contents() == page.evaluate('currentHero.ratio.map(v=>v+"%")')
+            assert overview.locator('.zip-build .bar').count() == 0
+            assert overview.locator('.zip-gun .feel-plain').text_content() == page.evaluate('WF.profile(currentHero).tip')
+            assert not overview.locator('.zip-gun-details').evaluate('e=>e.open')
+            if os.environ.get('DEADLOCK_CAPTURE_OVERVIEW') == '1' and hero in ('grey-talon','abrams','bebop'):
+                page.evaluate('artSet(true)')
+                page.wait_for_function("[...document.querySelectorAll('#profile img')].every(i=>!i.getAttribute('src')||i.complete)")
+                target=Path('docs/reviews/visual-overview'); target.mkdir(parents=True,exist_ok=True)
+                page.locator('#profile').screenshot(path=str(target/f'{hero}-{width}.png'))
+                page.evaluate('artSet(false)')
             assert overview.locator(".zip-ability-entry").count() == 4
             assert overview.locator(".zip-ability-entry h3").all_text_contents() == page.evaluate("currentHero.abilities.map(a=>a.name)")
             assert page.locator("#profile .proto-abilities button").count() == 4
