@@ -60,30 +60,21 @@ with sync_playwright() as p:
         page.evaluate("go('hero/wraith/abilities')")
         page.locator(".proto-ability-cards").wait_for()
         page.wait_for_function("""()=>[...document.querySelectorAll('.proto-ability-detail img')].length===4&&[...document.querySelectorAll('.proto-ability-detail img')].every(img=>img.classList.contains('ready')&&img.naturalWidth>0&&img.src.startsWith('data:image/'))""")
-        pairs=page.locator(".proto-synergy-item button[data-item]")
-        assert pairs.count()==8
-        page.wait_for_function("""()=>[...document.querySelectorAll('.proto-synergy-item img')].every(img=>img.classList.contains('ready')&&img.naturalWidth>0&&img.src.startsWith('data:image/'))""")
-        assert pairs.evaluate_all("""buttons=>buttons.every(b=>b.querySelector('.item-art').getBoundingClientRect().width>=36&&getComputedStyle(b.querySelector('.proto-pair-name')).display==='none')""")
-        # Capture real rendered reference cards, including one reversed card.
+        assert page.locator(".proto-ability-cards :is(.itembtn,.ab-back,.ab-toggle)").count()==0
+        # Capture actual Wraith and Haze cards (Haze is the supplied visual reference).
         if os.environ.get("DEADLOCK_CAPTURE_ABILITY_STYLE")=="1":
             capture=ROOT / "test-artifacts" / "ability-dossier"
             capture.mkdir(parents=True, exist_ok=True)
             page.locator("#profile .profile-head").screenshot(path=str(capture / f"dossier-{width}.png"), animations="disabled")
-            page.locator(".proto-ability-cards").screenshot(path=str(capture / f"abilities-{width}.png"), animations="disabled")
-            card=page.locator(".proto-ability-cards .ability").first
-            card.locator(".ab-toggle").click()
-            card.locator(".ab-back-btn").wait_for(state="visible")
-            page.locator(".proto-ability-cards").screenshot(path=str(capture / f"abilities-reverse-{width}.png"), animations="disabled")
-            card.locator(".ab-back-btn").click()
+            page.locator(".proto-ability-panel").screenshot(path=str(capture / f"wraith-abilities-{width}.png"), animations="disabled")
+            page.evaluate("go('hero/haze/abilities')")
+            page.wait_for_function("currentHero?.id==='haze'")
+            page.wait_for_function("""()=>[...document.querySelectorAll('.proto-ability-detail img')].length===4&&[...document.querySelectorAll('.proto-ability-detail img')].every(img=>img.classList.contains('ready')&&img.naturalWidth>0)""")
+            page.locator(".proto-ability-panel").screenshot(path=str(capture / f"haze-abilities-{width}.png"), animations="disabled")
         # Preserve the authentic icon silhouette against the new shared card background.
         assert page.locator(".proto-ability-detail img").evaluate_all("""images=>images.every(img=>getComputedStyle(img).backgroundColor==='rgba(0, 0, 0, 0)'&&getComputedStyle(img.parentElement.querySelector('span')).visibility==='hidden')""")
-        # The actual item art remains visible on the front, beneath the effect banner.
-        assert pairs.evaluate_all("""buttons=>buttons.every(b=>{
-            const r=b.getBoundingClientRect(),band=b.closest('.ab-front').querySelector('.proto-ability-copy').getBoundingClientRect();
-            return r.top>=band.bottom-1&&r.width>=44&&r.height>=44;
-        })""")
         page.evaluate("artSet(false)")
-        assert pairs.evaluate_all("""buttons=>buttons.every(b=>b.querySelector('.proto-pair-name').getBoundingClientRect().width>0)""")
+        assert page.locator(".proto-ability-detail .avatar > span").evaluate_all("nodes=>nodes.length===4&&nodes.every(n=>getComputedStyle(n).visibility==='visible')")
         page.evaluate("go('learn/fundamentals-5')")
         assert page.locator("[data-diagram='rotation'] .hb-portrait-fallback").first.is_visible()
         assert page.evaluate("document.documentElement.classList.contains('art-disabled')")
