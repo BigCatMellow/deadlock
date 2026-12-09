@@ -259,13 +259,18 @@ with sync_playwright() as p:
                 const copy = row.querySelector(".proto-ability-copy").getBoundingClientRect();
                 const heading = row.querySelector("h3").getBoundingClientRect();
                 const desc = row.querySelector("p").getBoundingClientRect();
-                return copy.left - icon.right >= 10 && heading.bottom <= desc.top &&
+                return icon.width >= 60 && icon.height >= 60 && copy.left - icon.right >= 10 && heading.bottom <= desc.top &&
                     Math.abs((icon.top+icon.bottom)/2 - (copy.top+copy.bottom)/2) <= 2;
             })"""), f"{hero}: icon/text alignment at {width}px"
             rows=page.locator("#profile .proto-ability-panel .ability")
             assert rows.locator(".proto-ability-slot").all_text_contents() == ["Ability 01","Ability 02","Ability 03","Ability 04"]
             assert rows.locator(".proto-ability-header h3").all_text_contents() == page.evaluate("currentHero.abilities.map(a=>a.name)")
             assert rows.locator(".proto-ability-copy p").all_text_contents() == page.evaluate("currentHero.abilities.map(a=>a.effect)")
+            assert rows.evaluate_all("""rows=>rows.every(row=>{
+                const name=getComputedStyle(row.querySelector(".proto-ability-copy h3"));
+                const effect=getComputedStyle(row.querySelector(".proto-ability-copy p"));
+                return parseFloat(effect.fontSize)>parseFloat(name.fontSize) && Number(effect.fontWeight)>Number(name.fontWeight);
+            })""")
             assert rows.evaluate_all("""rows=>rows.every((row,i)=>{
                 const head=row.querySelector('.proto-ability-header'), section=row.querySelector('.proto-synergy');
                 const h=head.getBoundingClientRect(), b=section.getBoundingClientRect(), r=row.getBoundingClientRect();
@@ -276,7 +281,8 @@ with sync_playwright() as p:
             assert rows.locator(".proto-synergy-item").evaluate_all("""entries=>entries.every(e=>{
                 const button=e.querySelector('button[data-item]'), b=button.getBoundingClientRect(), r=e.getBoundingClientRect();
                 const style=getComputedStyle(e);
-                return b.height>=44 && b.left>=r.left-1 && b.right<=r.right+1 &&
+                const art=button.querySelector(".item-art");
+                return art && art.querySelector("img[data-art]") && art.getBoundingClientRect().width>=24 && b.height>=44 && b.left>=r.left-1 && b.right<=r.right+1 &&
                     style.borderTopWidth==='0px' && style.borderBottomWidth==='0px';
             })""")
             assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
