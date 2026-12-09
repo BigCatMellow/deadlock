@@ -246,21 +246,70 @@ with sync_playwright() as p:
         assert page.locator("#profile .proto-synergy-item button[data-item]").count() == 8
         assert page.locator("#profile .proto-synergy-item").evaluate_all("""rows => rows.every(row => {
             const b = row.querySelector("button[data-item]");
-            return b && I.has(b.dataset.item) && row.querySelector(".proto-synergy-reason")?.textContent.trim();
+            return b && I.has(b.dataset.item) && b.dataset.pairingReason?.trim() && b.dataset.pairingAbility?.trim();
         })""")
         assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
-        # Ability icons must fit their grid track, leaving a readable gap to the text.
-        for hero in ("wraith", "haze"):
+        # Representative full card layouts, including art-off text fallback.
+        for hero in ("wraith", "haze", "victor", "deadman-danny"):
             page.evaluate("(h)=>go('hero/'+h+'/abilities')", hero)
-            page.locator("#profile .proto-ability-panel .ability").first.wait_for()
-            assert page.locator("#profile .proto-ability-panel .ability").evaluate_all("""rows => rows.length === 4 && rows.every(row => {
-                const icon = row.querySelector(".avatar").getBoundingClientRect();
-                const copy = row.querySelector(":scope > div:nth-child(2)").getBoundingClientRect();
-                const heading = row.querySelector("h3").getBoundingClientRect();
-                const desc = row.querySelector("p").getBoundingClientRect();
-                return copy.left - icon.right >= 10 && heading.bottom <= desc.top &&
-                    Math.abs((icon.top+icon.bottom)/2 - (copy.top+copy.bottom)/2) <= 2;
-            })"""), f"{hero}: icon/text alignment at {width}px"
+            page.wait_for_function("(h)=>currentHero?.id===h && profileTab==='abilities'", arg=hero)
+            rows=page.locator("#profile .proto-ability-cards .ability")
+            rows.first.wait_for()
+            assert rows.count()==4
+            assert rows.locator(".proto-ability-detail").evaluate_all("nodes=>nodes.map(n=>n.dataset.abilitySlot)")==["Ability 01","Ability 02","Ability 03","Ability 04"]
+            assert rows.locator(".proto-ability-name").all_text_contents()==page.evaluate("currentHero.abilities.map(a=>a.name)")
+            assert rows.locator(".proto-ability-copy p").all_text_contents()==page.evaluate("currentHero.abilities.map(a=>a.effect)")
+            # Assert the sketch's hierarchy and frame geometry, including inherited CSS.
+            geometry=rows.evaluate_all("""rows=>rows.map(row=>{
+                const icon=row.querySelector('.proto-ability-detail'),desc=row.querySelector('.proto-ability-copy'),footer=row.querySelector('.proto-synergy'),frame=row.querySelector('.proto-ability-frame'),caption=row.querySelector('.proto-ability-caption'),name=row.querySelector('.proto-ability-name');
+                const i=icon.getBoundingClientRect(),d=desc.getBoundingClientRect(),f=footer.getBoundingClientRect(),r=row.getBoundingClientRect(),m=frame.getBoundingClientRect(),c=caption.getBoundingClientRect(),n=name.getBoundingClientRect();
+                const check=i.width>=110&&i.height>=110&&Math.abs(i.left+i.width/2-r.left-r.width/2)<=2&&
+                    c.bottom<=m.top+1&&i.top>=m.top-1&&i.bottom<=m.bottom+1&&d.top>=m.bottom-1&&f.top>=d.bottom-1&&
+                    Math.abs(m.width-r.width)<=2&&Math.abs(f.width-r.width)<=2&&n.right>=r.right-35&&
+                    getComputedStyle(frame).borderLeftWidth==='2px'&&getComputedStyle(frame).borderRightWidth==='2px'&&
+                    parseFloat(getComputedStyle(desc.querySelector('p')).fontSize)>parseFloat(getComputedStyle(name).fontSize)&&!footer.querySelector('h4');
+                return {check,icon:i.toJSON(),effect:d.toJSON(),items:f.toJSON(),row:r.toJSON(),frame:m.toJSON(),caption:c.toJSON(),name:n.toJSON()};
+            })""")
+            assert all(g["check"] for g in geometry), (width,hero,geometry)
+            assert rows.evaluate_all("""(rows,desktop)=>{
+                const [a,b,c,d]=rows.map(e=>e.getBoundingClientRect());
+                return desktop?Math.abs(a.top-b.top)<=2&&Math.abs(c.top-d.top)<=2&&b.left>a.right&&c.top>a.bottom:
+                    rows.every((e,i)=>!i||e.getBoundingClientRect().top>rows[i-1].getBoundingClientRect().bottom);
+            }""",width>760)
+            assert rows.locator(".proto-synergy-item button").evaluate_all("""buttons=>buttons.every(b=>{
+                const r=b.getBoundingClientRect(),name=b.querySelector('.proto-pair-name');
+                return r.width>=44 && r.height>=44 && b.getAttribute('aria-label') && name && name.getBoundingClientRect().width>0;
+            })""")
+            assert page.evaluate("document.documentElement.scrollWidth - innerWidth")<=2
+        # Both icon types share the existing delayed, focus-accessible tooltip.
+        page.evaluate("go('hero/wraith/abilities')")
+        page.wait_for_function("currentHero?.id==='wraith'")
+        ability=page.locator(".proto-ability-detail").first
+        ability.scroll_into_view_if_needed()
+        page.mouse.move(1,1)
+        ability.hover()
+        card_tip=page.locator("#companion-item-tooltip")
+        page.wait_for_timeout(100)
+        assert not card_tip.is_visible()
+        card_tip.wait_for(state="visible")
+        assert card_tip.locator("h3").text_content()==ability.get_attribute("data-ability-tip")
+        assert ability.get_attribute("data-ability-effect") in card_tip.inner_text()
+        page.keyboard.press("Escape")
+        assert not card_tip.is_visible()
+        pair=page.locator(".proto-synergy-item button[data-item]").first
+        pair.scroll_into_view_if_needed()
+        pair.click()
+        card_tip.wait_for(state="visible")
+        assert card_tip.locator("h3").text_content()==pair.get_attribute("data-item")
+        assert pair.get_attribute("data-pairing-ability") in card_tip.locator(".tip-pairing").inner_text()
+        assert pair.get_attribute("data-pairing-reason") in card_tip.locator(".tip-pairing").inner_text()
+        page.keyboard.press("Escape")
+        pair.focus()
+        page.keyboard.press("Tab")
+        page.keyboard.press("Shift+Tab")
+        card_tip.wait_for(state="visible")
+        assert card_tip.locator("h3").text_content()==pair.get_attribute("data-item")
+        page.keyboard.press("Escape")
         page.evaluate("go('hero/wraith/abilities')")
         page.locator("#profile .tabbar [data-tab='overview']").click()
         for hero in ("haze", "abrams", "mo-krill", "deadman-danny", "wraith"):

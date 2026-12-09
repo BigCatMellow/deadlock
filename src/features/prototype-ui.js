@@ -103,21 +103,42 @@
     if(panel?.classList.contains('panel')){
       if(profileTab==='abilities'){
         panel.classList.add('proto-ability-panel');
-        const note=make('p','proto-synergy-note','Optional item pairings • Based on the retained ability and item descriptions. Check live scaling, eligibility and triggers; these are not a purchase order.');
+        const note=make('p','proto-synergy-note','Item icons below each ability are optional pairings. Select an icon for details. Check live scaling, eligibility and triggers; these are not a purchase order.');
         panel.querySelector('h2')?.after(note);
+        const cards=make('div','proto-ability-cards');
+        note.after(cards);
         [...panel.querySelectorAll('.ability')].forEach((row,i)=>{
           const ability=h.abilities[i];if(!ability)return;
+          const [icon,copy]=row.children;
+          const header=make('div','proto-ability-header');
+          const slot='Ability '+String(i+1).padStart(2,'0');
+          const trigger=make('button','proto-ability-detail');trigger.type='button';
+          trigger.dataset.abilityTip=ability.name;trigger.dataset.abilityEffect=ability.effect;trigger.dataset.abilitySlot=slot;
+          trigger.setAttribute('aria-label',slot+': '+ability.name+' — details');
+          // Use the existing official ability art and numbered fallback, not new imagery.
+          const art=make('span',icon.className);art.append(...icon.childNodes);
+          trigger.append(art);trigger.onclick=()=>window.CompanionItemTips?.activate(trigger);
+          copy.classList.add('proto-ability-copy');
+          const name=copy.querySelector('h3');name.classList.add('proto-ability-name');
+          const caption=make('div','proto-ability-caption');caption.append(name);
+          const frame=make('div','proto-ability-frame');frame.append(trigger);
+          header.append(caption,frame,copy);row.replaceChildren(header);
           const suggestions=abilityItems(h.id,ability.name,n=>I.get(n));
-          if(!suggestions.length)return;
-          const section=make('section','proto-synergy');section.setAttribute('aria-label','Item pairings for '+ability.name);
-          section.append(make('h4','','Pairs well with'));
-          const grid=make('div','proto-synergy-grid');
-          for(const {item,reason} of suggestions){
-            const entry=make('div','proto-synergy-item');
-            entry.innerHTML=itemButton(item.name);
-            entry.append(make('p','proto-synergy-reason',reason));grid.append(entry);
+          if(suggestions.length){
+            const section=make('section','proto-synergy');section.setAttribute('aria-label','Item pairings for '+ability.name);
+            const grid=make('div','proto-synergy-grid');
+            for(const {item,reason} of suggestions){
+              const entry=make('div','proto-synergy-item');
+              const button=make('button','itembtn '+item.color.toLowerCase());button.type='button';
+              button.dataset.item=item.name;button.dataset.pairingAbility=ability.name;button.dataset.pairingReason=reason;
+              button.setAttribute('aria-label',item.name+' — pairing with '+ability.name);
+              button.innerHTML=itemArt(item);
+              button.append(make('span','proto-pair-name',item.name));
+              entry.append(button);grid.append(entry);
+            }
+            section.append(grid);row.append(section);
           }
-          section.append(grid);row.append(section);
+          cards.append(row);
         });
       }
       if(profileTab==='counters')panel.classList.add('proto-counter-panel');
