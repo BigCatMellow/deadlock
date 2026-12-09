@@ -15,7 +15,7 @@ check(html.index('fx/companion.css"') < html.index("</head>"), "final stylesheet
 check("companion-booting" in html, "first-paint initialization guard")
 check("#9ed8d1" not in html.split("</head>", 1)[0], "legacy teal removed from base CSS")
 check(companion_css.count("{") == companion_css.count("}"), "consolidated stylesheet braces balance")
-for feature in ("contextual-learning", "match-build", "city-art", "usability", "prototype-ui", "zip7-ui", "item-tooltips"):
+for feature in ("contextual-learning", "match-build", "city-art", "usability", "prototype-ui", "zip7-ui", "item-tooltips", "learn-content", "learn-handbook"):
     check("document.head.append(" not in (SRC / "features" / (feature + ".js")).read_text(encoding="utf-8"), feature + " has no runtime stylesheet injection")
 for name in ("scene.css", "scene.js", "motion.css", "motion.js"):
     p = SRC / "fx" / name
@@ -83,6 +83,16 @@ if learning.is_file():
         check(r.returncode == 0, "contextual learning parses " + r.stderr.strip()[:200])
     dist = ROOT / "dist" / "Deadlock_Companion.html"
     check(dist.is_file() and js.replace("</script", "<\\/script") in dist.read_text(encoding="utf-8"), "built HTML contains current learning feature")
+
+# Handbook: both supplied references and offline reader are embedded.
+for feature in ("learn-content", "learn-handbook"):
+    p = SRC / "features" / (feature + ".js")
+    check(p.is_file() and f'features/{feature}.js" data-fx-src' in html, feature + " included")
+    js = p.read_text(encoding="utf-8")
+    check(js.replace("</script", "<\\/script") in (ROOT / "dist" / "Deadlock_Companion.html").read_text(encoding="utf-8"), feature + " embedded")
+    if node:
+        r = subprocess.run([node, "--check", str(p)], capture_output=True, text=True)
+        check(r.returncode == 0, feature + " parses " + r.stderr.strip()[:200])
 
 # Match build tracker: compile and test the real hero shortlists.
 match_build = SRC / "features" / "match-build.js"
