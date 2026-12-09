@@ -5,14 +5,23 @@
   const COLORS=['Orange','Green','Purple'], LABELS=['Weapon','Vitality','Spirit'];
   const PAINT=['#efa64a','#82d5a0','#b495ed'];
   const unique=values=>[...new Set(values)];
-  function buildModel(stages,marked,lookup){
+  // Rank only within the same progression stage, preserving the source order on ties.
+  function rankStage(names,lookup,score=()=>0){
+    const rows=unique(names).map(name=>{
+      const item=lookup(name),value=item?score(item):NaN;
+      return {name,score:Number.isFinite(value)?value:-Infinity};
+    }).sort((a,b)=>b.score-a.score);
+    const best=rows[0]?.score;
+    return rows.map(r=>({name:r.name,priority:Number.isFinite(r.score)&&r.score===best}));
+  }
+  function buildModel(stages,marked,lookup,score){
     const names=unique(stages.flatMap(s=>s.items));
     const owned=new Set(marked.filter(n=>lookup(n)));
     const complete=names.filter(n=>owned.has(n));
     const missing=names.filter(n=>!owned.has(n));
     const counts=COLORS.map(c=>[...owned].filter(n=>lookup(n)?.color===c).length);
     const first=stages.find(s=>s.items.some(n=>!owned.has(n)&&lookup(n)));
-    return {names,complete,missing,counts,extra:[...owned].filter(n=>!names.includes(n)),next:first?unique(first.items).filter(n=>!owned.has(n)&&lookup(n)).slice(0,3):[],nextLabel:first?.label||''};
+    return {names,complete,missing,counts,extra:[...owned].filter(n=>!names.includes(n)),next:first?rankStage(first.items.filter(n=>!owned.has(n)&&lookup(n)),lookup,score).slice(0,3).map(r=>r.name):[],nextLabel:first?.label||''};
   }
   function toggleOwned(marked,name){
     return marked.includes(name)?marked.filter(n=>n!==name):[...marked,name];
@@ -25,7 +34,7 @@
     return 'conic-gradient('+parts.join(',')+')';
   }
   // Pure helpers are exposed only to the repository's test harness.
-  if(typeof module==='object'&&module.exports){module.exports={buildModel,toggleOwned,ring};return}
+  if(typeof module==='object'&&module.exports){module.exports={buildModel,rankStage,toggleOwned,ring};return}
   let saved={};
   try{
     const raw=JSON.parse(localStorage.getItem(STORAGE)||'{}');
@@ -47,7 +56,7 @@
   function button(label,cls,handler){
     const b=make('button',cls,label);b.type='button';b.addEventListener('click',handler);return b;
   }
-  function itemCard(name,marked,group){
+  function itemCard(name,marked,group,priority=null,brief=false){
     const item=I.get(name);
     const card=make('div','mb-item'+(marked?' is-owned':''));
     card.style.setProperty('--mb-color',PAINT[COLORS.indexOf(item?.color)]||'var(--line)');
@@ -67,6 +76,8 @@
     const art=make('span');if(item)art.innerHTML=itemArt(item);else art.textContent='—';
     const title=make('span','mb-name',name);
     title.append(make('small','',item?(item.tier===5?'Legendary':'Tier '+item.tier)+' · '+LABELS[COLORS.indexOf(item.color)]:'Not listed in item database'));
+    if(priority!==null&&!marked)title.append(make('small',priority?'mb-priority':'mb-alternative',priority?'Priority':'Alternative'));
+    if(brief&&item)title.append(make('small','mb-effect',item.effect));
     const check=make('span','mb-check',marked?'✓':'○');check.setAttribute('aria-hidden','true');
     toggle.append(art,title,check);if(!item)toggle.disabled=true;
     card.append(toggle);
@@ -77,16 +88,21 @@
     }
     return card;
   }
-  function itemGrid(names,owned,group){
+  function itemGrid(names,owned,group,priorities=null,brief=false){
     const grid=make('div','mb-grid');
-    names.forEach(n=>grid.append(itemCard(n,owned.has(n),group)));
+    names.forEach(n=>grid.append(itemCard(n,owned.has(n),group,priorities?priorities.has(n):null,brief)));
     return grid;
   }
   function render(root,focus){
     if(!root||!currentHero||profileTab!=='builds')return;
     const h=currentHero,stages=buildStyle==='hybrid'?h.stages:altBuild(h,buildStyle);
-    const marked=saved[h.id]||[],owned=new Set(marked), model=buildModel(stages,marked,n=>I.get(n)),target=buildRatio(h,buildStyle);
+    const marked=saved[h.id]||[],owned=new Set(marked),lookup=n=>I.get(n);
+    const score=item=>scoreItem(h,item,buildStyle,'',[]).score;
+    const model=buildModel(stages,marked,lookup,score),target=buildRatio(h,buildStyle);
     root.replaceChildren();
+    if(model.next.length){
+      const next=make('section','mb-next');next.append(make('h3','','Look for these first'),make('p','mb-note',model.nextLabel+' · strongest remaining fits for this build'),itemGrid(model.next,owned,'next',null,true));root.append(next);
+    }else if(!model.missing.length){root.append(make('p','mb-empty','All items in this shortlist are marked as owned.'))}
     const summary=make('section','mb-summary');
     const outer=make('div','mb-rings');outer.style.background=ring(target,100);
     outer.title='Outer ring: recommended balance. Inner ring: marked items. Orange = gun upgrades; green = survival; purple = special abilities.';outer.setAttribute('role','img');outer.setAttribute('aria-label','Suggested mix: '+target.map((n,i)=>LABELS[i]+' '+n+'%').join(', ')+'; marked items: '+model.counts.map((n,i)=>LABELS[i]+' '+n).join(', '));
@@ -97,26 +113,28 @@
     LABELS.forEach((label,i)=>{
       const key=make('span','mb-legend-name'),dot=make('span','mb-dot');dot.style.background=PAINT[i];key.append(dot,document.createTextNode(label));
       legend.append(key,make('span','mb-number',target[i]+'%'),make('span','mb-number',String(model.counts[i])));
-    });stats.append(legend);summary.append(outer,stats);root.append(summary);
+    });stats.append(legend);summary.append(outer,stats);
     const toolbar=make('div','mb-toolbar'),filter=make('label'),input=make('input');input.type='checkbox';input.checked=missingOnly;input.addEventListener('change',()=>{missingOnly=input.checked;render(root,{filter:true})});filter.append(input,document.createTextNode('Hide owned items'));
     const reset=button('Reset match','',async()=>{if(!marked.length)return;
       const ask='Clear all marked items for '+h.name+'?';
       const ok=window.dcConfirm?await window.dcConfirm({title:'Reset match?',body:ask+' This cannot be undone.',ok:'Reset match',danger:true}):confirm(ask);
       if(!ok||!root.isConnected||currentHero.id!==h.id)return;delete saved[h.id];persistMatch();render(root,{reset:true});window.dcToast?.({title:'Match reset',sub:h.name+' · all marks cleared'})});reset.dataset.matchReset='';reset.disabled=!marked.length;toolbar.append(filter,reset);root.append(toolbar);
-    if(model.next.length){
-      const next=make('section','mb-next');next.append(make('h3','','Suggested next'),make('p','mb-note',model.nextLabel+' · options, not a fixed order'),itemGrid(model.next,owned,'next'));root.append(next);
-    }else if(!model.missing.length){root.append(make('p','mb-empty','All items in this shortlist are marked as owned.'))}
+    const guidance=make('p','mb-note','Priority = strongest heuristic fit within its stage. Alternatives are still useful. Check the actual offer; this is not a fixed purchase order.');
+    const counters=button('Situational items','mb-counters',()=>{});counters.dataset.tab='counters';
+    const guide=make('div','mb-guide');guide.append(guidance,counters);root.append(guide);
     const seen=new Set();
     stages.forEach((stage,index)=>{
       const names=unique(stage.items).filter(n=>{if(seen.has(n))return false;seen.add(n);return true});
-      const visible=names.filter(n=>!missingOnly||!owned.has(n));
+      const ranked=rankStage(names,lookup,score),priority=new Set(ranked.filter(r=>r.priority).map(r=>r.name));
+      const visible=ranked.map(r=>r.name).filter(n=>!missingOnly||!owned.has(n));
       if(!visible.length)return;
       const section=make('section','mb-stage'),head=make('div','mb-stage-head');
-      head.append(make('h3','',stage.label),make('small','',names.filter(n=>owned.has(n)).length+'/'+names.length+' owned'));section.append(head,itemGrid(visible,owned,'stage-'+index));root.append(section);
+      head.append(make('h3','',stage.label),make('small','',names.filter(n=>owned.has(n)).length+'/'+names.length+' owned'));section.append(head,itemGrid(visible,owned,'stage-'+index,priority));root.append(section);
     });
     if(model.extra.length){
       const extra=make('details','mb-stage');extra.append(make('summary','',model.extra.length+' owned outside this shortlist'),itemGrid(model.extra,owned,'extra'));root.append(extra);
     }
+    root.append(summary);
     root.append(make('p','mb-note','Click an item to mark or unmark it. Select ⓘ for details. Marks stay on this device until reset.'));
     root.append(make('p','mb-note','These are suggested items, not a required purchase order. Generated alternatives are not individually playtested. Check available offers and current game tooltips.'));
     // Keep keyboard focus on the equivalent item after rerender; do not jump the page.
