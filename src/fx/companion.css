@@ -885,8 +885,12 @@ html:not(.art-disabled) .hero-name-img.ready{display:block;width:auto;max-width:
 html:not(.art-disabled) .hero-name:has(.hero-name-img.ready) .hero-name-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ux-card-name .hero-name-img.ready{height:clamp(26px,2.2em,38px)}
 .ux-card-name .hero-name-img.ready.tall{height:clamp(34px,2.9em,50px)}
-#profile .profile-head h1 .hero-name-img.ready{height:clamp(44px,5.6vw,88px);max-width:min(100%,560px)}
-#profile .profile-head h1 .hero-name-img.ready.tall{height:clamp(60px,7.4vw,118px)}
+/* Hero banner: the name logo scales with the banner's text column (container units),
+   modest on phones and filling the space on large screens. Width sets the size and a
+   height cap stops tall logos from dominating; taller logos get a slightly higher cap. */
+#profile .profile-head .proto-copy{container-type:inline-size}
+#profile .profile-head h1 .hero-name-img.ready{width:66cqi;height:auto;max-width:100%;max-height:clamp(56px,18cqi,190px);object-fit:contain;object-position:left center}
+#profile .profile-head h1 .hero-name-img.ready.tall{max-height:clamp(70px,19cqi,175px)}
 
 /* Overview boxes borrow the ability-card frame idea so each reads as its own card.
    Combat loop is left out: it already stands apart as the cream tactical note.
