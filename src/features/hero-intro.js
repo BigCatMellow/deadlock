@@ -34,32 +34,54 @@
     mark: ART + 'hero-wordmarks/' + id + '/name.svg',
     x: '62%', y: '100%', h: 1, w: 0.56, ...look
   });
-  // Every guide hero with a character cutout. Defaults keep the name logo clear of the
-  // figure; wide or airborne poses get a higher anchor, and a few a narrower box (`w`).
+  // All 44 guide heroes. Character layer: Graphical Library cutouts (23) or Deadlock Wiki
+  // renders (21; these carry the hero's backdrop shards). Defaults keep the name logo clear
+  // of the figure; wide or airborne poses sit higher, and a few use a narrower box (`w`).
   const HEROES = {
+    abrams: hero('abrams', { w: 0.5 }),
     apollo: hero('apollo'),
+    baba: hero('baba'),
+    bebop: hero('bebop'),
     billy: hero('billy', { x: '70%', y: '80%', h: 0.94 }),
     calico: hero('calico'),
+    celeste: hero('celeste'),
+    deadmandanny: hero('deadman-danny', { w: 0.5 }),
     drifter: hero('drifter', { x: '70%', y: '80%', h: 0.94 }),
     dynamo: hero('dynamo'),
+    graves: hero('graves'),
     greytalon: hero('grey-talon'),
     haze: hero('haze', { x: '66%', h: 1.02 }),
+    holliday: hero('holliday'),
+    infernus: hero('infernus'),
     ivy: hero('ivy'),
     kelvin: hero('kelvin', { w: 0.53 }),
+    ladygeist: hero('lady-geist'),
     lash: hero('lash'),
+    mcginnis: hero('mcginnis', { w: 0.52 }),
     mina: hero('mina'),
     mirage: hero('mirage'),
     mokrill: hero('mo-krill', { x: '70%', y: '60%', h: 0.94, w: 0.55 }),
+    nurseharrow: hero('nurse-harrow'),
+    paige: hero('paige'),
     paradox: hero('paradox', { x: '68%', y: '90%' }),
     pocket: hero('pocket', { x: '70%', y: '70%', h: 0.94 }),
+    ratking: hero('rat-king'),
     rem: hero('rem'),
     seven: hero('seven'),
+    shiv: hero('shiv'),
+    silver: hero('silver'),
     sinclair: hero('sinclair'),
+    solomon: hero('solomon'),
     thedoorman: hero('the-doorman', { w: 0.54 }),
+    venator: hero('venator'),
+    victor: hero('victor'),
     vindicta: hero('vindicta'),
+    violet: hero('violet'),
     viscous: hero('viscous'),
     vyper: hero('vyper', { x: '72%', y: '75%', h: 0.86 }),
-    warden: hero('warden')
+    warden: hero('warden'),
+    wraith: hero('wraith'),
+    yamato: hero('yamato')
   };
 
   const norm = x => String(x ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');

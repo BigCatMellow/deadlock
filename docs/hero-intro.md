@@ -5,10 +5,8 @@ It is a temporary layer over the page: it sweeps in from the left, shows the ill
 name, then leaves toward the right and reveals the hero page, which has already rendered
 underneath. Nothing on the hero page changes.
 
-Status: **live for 23 heroes**: every guide hero with a character cutout (Apollo, Billy, Calico,
-Drifter, Dynamo, Grey Talon, Haze, Ivy, Kelvin, Lash, Mina, Mirage, Mo & Krill, Paradox, Pocket,
-Rem, Seven, Sinclair, The Doorman, Vindicta, Viscous, Vyper, Warden). Approved by the owner on the
-three-hero prototype, then rolled out.
+Status: **all 44 guide heroes**. Approved by the owner on the three-hero prototype, then
+rolled out.
 
 Look: a splash title card built from the game's own layers, like the official hero
 release cards: the official **name logo** on the left, the hero's **background art** behind the
@@ -16,16 +14,18 @@ character on the right, on a near-black ground. Each layer animates on its own.
 
 | Layer | Key | Source |
 |---|---|---|
-| Character cutout | `intro:<name>` | Deadlock Graphical Library cutouts (same files as PR #7) |
+| Character | `intro:<name>` | Deadlock Graphical Library cutouts (23 heroes, same files as PR #7); Deadlock Wiki renders (21 heroes, owner decision 2026-12-09) |
 | Background art | `intro-scene:<name>` | Game hero background (`heroes/backgrounds/<hero>_bg.png`, Deadlock asset API), 2048 px derivative |
 | Name logo | `intro-name:<name>` | Official hero `name_image` **SVG** (vector, embedded as-is) |
 
-Cutouts and SVG logos are copied byte-for-byte from `art/full-body-renders`. Background art is
+Graphical Library cutouts and SVG logos are copied byte-for-byte from `art/full-body-renders`.
+Wiki renders are downloaded by `docs/collect-wiki-cutouts.py` (a branch-only workflow), checked
+against the hashes the art branch recorded where it had them, required to be transparent, and
+reduced to 1200 px like the Graphical Library set; provenance in `wiki-cutouts.json`. Background art is
 resized from the art-branch original (4096 px) to 2048 px WebP to keep the standalone small; the
-manifest records the original's hash and the derivation. The flat composed splash images there are not used:
-their cutouts come from the Deadlock Wiki's image server, which earlier project notes treat as
-reference-only. Roster and profile art are never used. Heroes without a cutout (including Wraith) open
-without an intro.
+manifest records the original's hash and the derivation. Roster and profile art are never used. The wiki renders for the 21 heroes **include the hero's
+backdrop shards** around the character, so for those heroes the character arrives with a slice
+of backdrop, and the full background art then builds behind it as usual.
 
 ## Files
 
@@ -37,14 +37,16 @@ without an intro.
 | `src/index.html` | Include block only (stylesheet in head, script after feedback polish) |
 | `tests/build.py` | Inlines `features/*.css` as well as `fx/*.css` |
 | `tests/embed_game_art.py` | `pack_intro()`: embeds the hash-verified layers; SVG logos must be plain vector art (no script, event handlers or external references) |
-| `docs/wiki/art/hero-renders/<hero>/render.webp` | Character cutouts (same bytes as PR #7) |
-| `docs/wiki/art/hero-renders/intro-manifest.json` | Provenance and hashes for all 69 layers |
+| `docs/wiki/art/hero-renders/<hero>/render.webp` | Character layers: 23 Graphical Library cutouts, 21 wiki renders |
+| `docs/wiki/art/hero-renders/intro-manifest.json` | Provenance and hashes for all 132 layers |
+| `docs/wiki/art/hero-renders/wiki-cutouts.json` | Download record for the 21 wiki renders |
+| `docs/collect-wiki-cutouts.py`, `.github/workflows/collect-wiki-cutouts.yml` | Branch-only collector for the wiki renders |
 | `docs/wiki/art/hero-intros/<hero>/intro-background.webp` | Game background art, 2048 px |
 | `docs/wiki/art/hero-wordmarks/<hero>/name.svg` | Official name logos (SVG) |
 | `tests/offline_art_check.py` | Counts the 400 game images separately from `intro:` images |
 | `tests/hero-intro.test.js` | Timing, prototype roster, navigation parsing, decision matrix, source hygiene |
 | `tests/hero_intro_check.py` | Offline browser check of the standalone at 1440 px and 390 px, plus reduced motion |
-| `docs/hero-intro/` | Stage stills, and the settled card for all 23 heroes on desktop and mobile |
+| `docs/hero-intro/` | Stage stills, and the settled card for all 44 heroes on desktop and mobile |
 
 ## Sequence
 
@@ -100,12 +102,13 @@ If the requested hash change does not arrive within 600 ms (navigation cancelled
   character on top, logo below. Artwork keeps its proportions (`object-fit`, never stretched).
 - **Per-hero values** in `HEROES` (`hero-intro.js`): figure anchor (`x`, `y`), height `h` and box
   width `w` (default 0.56). Wide or airborne poses (Billy, Drifter, Mo & Krill, Paradox, Pocket,
-  Vyper) sit higher; Kelvin and The Doorman use a narrower box so the logo stays clear.
+  Vyper) sit higher; Abrams, Deadman Danny, Kelvin, McGinnis and The Doorman use a narrower
+  box so the logo stays clear.
 - **SVG logos.** The app's general image check admits only PNG/JPEG/WebP/GIF data, so the module
   reads the embedded SVG logo itself and accepts only a plain base64 SVG data URI, shown through
   `<img>` (which never runs scripts). The build refuses any SVG with active or external content.
-- **Preloading.** After load, heroes' layers are decoded one at a time in idle moments (all 23
-  ready about 2.5 s after the app on a desktop). Hovering, touching or focusing a hero card warms
+- **Preloading.** After load, heroes' layers are decoded one at a time in idle moments (all 44
+  ready about 5 s after the app on a desktop). Hovering, touching or focusing a hero card warms
   that hero first. If art is not decoded yet when clicked, the intro is skipped, never waited for.
 - **Theme.** The card keeps the game's dark splash look in both app themes.
 - **Accessibility.** The layer is `aria-hidden` and not focusable; focus and the page's
@@ -118,7 +121,7 @@ If the requested hash change does not arrive within 600 ms (navigation cancelled
 - `python tests/hero_intro_check.py` — offline standalone, 1440 × 900 and 390 × 844: plays on
   deliberate selection with the embedded 1200 px cutout, page renders underneath, completes before the cap, interface unblocked
   afterwards; no replay on subpages or same hero; Escape and click dismissal; three rapid
-  selections never overlap and the last wins; heroes without intro art (Abrams, Wraith) navigate
+  selections never overlap and the last wins; a hero removed from the intro set (Abrams, Wraith in the test) navigates
   immediately;
   back/forward, reload and direct links do not play; Settings switch persists across reload and
   leaves the artwork switch alone; artwork-off and in-app reduce motion skip; all main routes
@@ -129,11 +132,11 @@ If the requested hash change does not arrive within 600 ms (navigation cancelled
 
 ## Remaining artwork dependencies
 
-1. **Cutouts for 21 heroes**: Abrams, Baba, Bebop, Celeste, Deadman Danny, Graves, Holliday,
+1. **Clean cutouts for 21 heroes** (Abrams, Baba, Bebop, Celeste, Deadman Danny, Graves, Holliday,
    Infernus, Lady Geist, McGinnis, Nurse Harrow, Paige, Rat King, Shiv, Silver, Solomon, Venator,
-   Victor, Violet, Wraith, Yamato. Their background art and SVG logos already exist on
-   `art/full-body-renders`. The only cutouts found so far for them are Deadlock Wiki renders (used
-   by the art branch's composed splashes), which need an owner decision first.
+   Victor, Violet, Wraith, Yamato). They currently use Deadlock Wiki renders with the backdrop
+   shards included, by owner decision "for now". If the Graphical Library releases them, swap the
+   files and their manifest entries; nothing else changes.
 2. **Offline export copies.** The in-app *Save offline artwork copy* re-packs only `allArtKeys()`
    in `index.html` (duma), so copies made that way skip the intro. The built `dist/` includes it.
 
@@ -142,4 +145,5 @@ If the requested hash change does not arrive within 600 ms (navigation cancelled
 - The hero page renders in the same moment as the click, so while the figure enters alone the new
   page is visible, dimmed, behind it until the backdrop covers it. Holding the old page would mean
   touching routing, which this task forbids.
-- The standalone grows by about 6.5 MB for the 69 embedded layers (now about 19.4 MB in all).
+- The standalone grows by about 11 MB for the 132 embedded layers (now about 25.7 MB in all).
+  Smaller background derivatives would trim it if size matters.

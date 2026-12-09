@@ -127,15 +127,15 @@ Both use remote URLs, no local copy. Only these two exact Steam news-image URLs 
 
 ## Hero introduction artwork (2026-12-09)
 
-The hero introduction ([docs/hero-intro.md](hero-intro.md)) assembles a splash card from three layers per hero, each under its own key, never roster or profile art. It covers the 23 guide heroes with a character cutout. Per-file source URL, dimensions and hashes for all 69 layers: `docs/wiki/art/hero-renders/intro-manifest.json`.
+The hero introduction ([docs/hero-intro.md](hero-intro.md)) assembles a splash card from three layers per hero, each under its own key, never roster or profile art. It covers all 44 guide heroes. Per-file source URL, dimensions and hashes for all 132 layers: `docs/wiki/art/hero-renders/intro-manifest.json`.
 
 | Layer | Key | Local path | Source |
 | --- | --- | --- | --- |
-| Character cutout | `intro:<name>` | `hero-renders/<hero>/render.webp` | Deadlock Graphical Library (Lovely); byte-for-byte copy of the PR #7 candidates |
+| Character | `intro:<name>` | `hero-renders/<hero>/render.webp` | 23 heroes: Deadlock Graphical Library (Lovely), byte-for-byte copy of the PR #7 candidates. 21 heroes: Deadlock Wiki `<Name>_Render.png`, 1200 px derivative (record: `wiki-cutouts.json`) |
 | Background art | `intro-scene:<name>` | `hero-intros/<hero>/intro-background.webp` | Game hero background via the Deadlock asset API; 2048 px derivative of the art-branch original (original hash recorded) |
 | Name logo | `intro-name:<name>` | `hero-wordmarks/<hero>/name.svg` | Official hero `name_image` SVG via the Deadlock asset API; byte-for-byte copy |
 
-Credit: Valve Corporation. Cutouts: game render capture and masking by Lovely, [Deadlock Graphical Library](https://forums.playdeadlock.com/resources/deadlock-graphical-library.30/); the creator provides them for public community use and asks for credit or a link. Background art and name logos: the game's own hero assets via the [Deadlock asset API](https://api.deadlock-api.com/docs/). Permission basis for the game content: [SSA 2.D](https://store.steampowered.com/subscriber_agreement/#2). The composed splash images on `art/full-body-renders` are not used: their cutouts come from Deadlock Wiki renders, which this inventory treats as reference-only.
+Credit: Valve Corporation. Cutouts: game render capture and masking by Lovely, [Deadlock Graphical Library](https://forums.playdeadlock.com/resources/deadlock-graphical-library.30/); the creator provides them for public community use and asks for credit or a link. Background art and name logos: the game's own hero assets via the [Deadlock asset API](https://api.deadlock-api.com/docs/). Permission basis for the game content: [SSA 2.D](https://store.steampowered.com/subscriber_agreement/#2). Deadlock Wiki renders (21 heroes: Abrams, Baba, Bebop, Celeste, Deadman Danny, Graves, Holliday, Infernus, Lady Geist, McGinnis, Nurse Harrow, Paige, Rat King, Shiv, Silver, Solomon, Venator, Victor, Violet, Wraith, Yamato): Valve game-pose renders published on the [Deadlock Wiki](https://deadlock.wiki/); used by owner decision on 2026-12-09 "for now", superseding the earlier reference-only note for this use. Replace with Graphical Library cutouts if they become available. The wiki's text licence does not cover these images; the permission basis is the same SSA 2.D noncommercial fan-work use as the other game art.
 
 ## Feedback polish UI credits
 

@@ -121,6 +121,8 @@ def run(width, height, browser):
     assert page.evaluate("window.__intro.max") == 1, "overlapping introductions"
 
     # 6. Missing intro artwork (no card/profile fallback): navigate at once, no introduction.
+    # Every hero has art now, so remove two heroes from the intro set for this check.
+    page.evaluate("delete CompanionHeroIntro.HEROES.abrams; delete CompanionHeroIntro.HEROES.wraith")
     for hero in ("abrams", "wraith"):
         n = starts()
         roster_click(hero)

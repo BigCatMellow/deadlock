@@ -1,34 +1,55 @@
 {
  "purpose": "Hero introduction layers: intro:<name> character cutout, intro-scene:<name> game background art, intro-name:<name> official name logo (SVG). Separate from roster and profile art.",
- "credit": "Valve Corporation; cutouts captured and masked by Lovely, Deadlock Graphical Library",
+ "credit": "Valve Corporation; cutouts captured and masked by Lovely, Deadlock Graphical Library (23 heroes); character renders via the Deadlock Wiki (21 heroes)",
  "source_page": "https://forums.playdeadlock.com/resources/deadlock-graphical-library.30/",
  "source_readme": "https://docs.google.com/document/d/1GlJF35nvhPRPUsr6J27vsJfyJo1glhJQwnBkadd0-NM/edit",
  "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
- "scope": "All 23 guide heroes with a Deadlock Graphical Library cutout. Cutouts and SVG name logos are byte-for-byte copies from art/full-body-renders (same SHA-256). Background art is a recorded 2048 px derivative of the art-branch original. The cutout creator provides the assets for public community use and asks for credit or a link.",
+ "scope": "All 44 guide heroes. Character layer: Deadlock Graphical Library cutouts for 23 heroes (byte-for-byte from PR #7); Deadlock Wiki renders for the other 21, used by owner decision on 2026-12-09 (see wiki-cutouts.json; these include the hero's backdrop shards). Background art: 2048 px derivatives of the game backgrounds (original hashes recorded). Name logos: the game's SVGs, byte-for-byte.",
  "heroes": [
+  "Abrams",
   "Apollo",
+  "Baba",
+  "Bebop",
   "Billy",
   "Calico",
+  "Celeste",
+  "Deadman Danny",
   "Drifter",
   "Dynamo",
+  "Graves",
   "Grey Talon",
   "Haze",
+  "Holliday",
+  "Infernus",
   "Ivy",
   "Kelvin",
+  "Lady Geist",
   "Lash",
+  "McGinnis",
   "Mina",
   "Mirage",
   "Mo & Krill",
+  "Nurse Harrow",
+  "Paige",
   "Paradox",
   "Pocket",
+  "Rat King",
   "Rem",
   "Seven",
+  "Shiv",
+  "Silver",
   "Sinclair",
+  "Solomon",
   "The Doorman",
+  "Venator",
+  "Victor",
   "Vindicta",
+  "Violet",
   "Viscous",
   "Vyper",
-  "Warden"
+  "Warden",
+  "Wraith",
+  "Yamato"
  ],
  "assets": [
   {
@@ -1294,6 +1315,1203 @@
    "source_field": "name_image",
    "bytes": 6723,
    "sha256": "b141380280b7ec6b077e2b32184f73a02a0410bd1c4305f22929a9b636859da6",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:abrams",
+   "hero": "Abrams",
+   "layer": "character render (wiki; backdrop shards included)",
+   "path": "docs/wiki/art/hero-renders/abrams/render.webp",
+   "source": "https://cdn.deadlock.wiki/Abrams_Render.png",
+   "source_page": "https://deadlock.wiki/File:Abrams_Render.png",
+   "source_dimensions": [
+    1639,
+    1440
+   ],
+   "source_sha256": "8a052ae82829e9f388335c60d3c1c8b6d8da41c80cee12262d1c33dd1c88fb06",
+   "derivation": "Longest side reduced to 1200 px (Lanczos), WebP quality 88, alpha kept",
+   "dimensions": [
+    1200,
+    1054
+   ],
+   "bytes": 156688,
+   "sha256": "e44bc6fbb608ac330ccfd9cb446a6b7604f4bf73d58eb03dac9160a335f75c54",
+   "credit": "Valve Corporation; published game-pose render via Deadlock Wiki",
+   "decision": "Owner approved using the wiki renders for now (2026-12-09), for heroes without a Graphical Library cutout."
+  },
+  {
+   "key": "intro-scene:abrams",
+   "hero": "Abrams",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/abrams/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/abrams_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/abrams/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 422208,
+    "sha256": "917db32fe736be0f7e6d3bdbcd992da68c1692e373e5d7dc1c57eaa87110b18a",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 102682,
+   "sha256": "e2fee2ca86d8802031b0979847751bf8a23ddee6cc2c85a6ff139a0dea3ca64e",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:abrams",
+   "hero": "Abrams",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/abrams/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/abrams.svg",
+   "source_field": "name_image",
+   "bytes": 84152,
+   "sha256": "31314bef2fd6b5e008d0ad3d52f63376e014aeb4bd928912fe747d9b5a34a9f0",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:baba",
+   "hero": "Baba",
+   "layer": "character render (wiki; backdrop shards included)",
+   "path": "docs/wiki/art/hero-renders/baba/render.webp",
+   "source": "https://cdn.deadlock.wiki/Baba_Render.png",
+   "source_page": "https://deadlock.wiki/File:Baba_Render.png",
+   "source_dimensions": [
+    1668,
+    1440
+   ],
+   "source_sha256": "68e9bc485b696d726e80e5d8a59b8482888d01d95f74c1050f537d89cb6f912a",
+   "derivation": "Longest side reduced to 1200 px (Lanczos), WebP quality 88, alpha kept",
+   "dimensions": [
+    1200,
+    1036
+   ],
+   "bytes": 134400,
+   "sha256": "92cf16ad7c6cc4f948d43861ab5da3724c4309f60e60e4a44a7341f43bf7fa94",
+   "credit": "Valve Corporation; published game-pose render via Deadlock Wiki",
+   "decision": "Owner approved using the wiki renders for now (2026-12-09), for heroes without a Graphical Library cutout."
+  },
+  {
+   "key": "intro-scene:baba",
+   "hero": "Baba",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/baba/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/baba_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/baba/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 227572,
+    "sha256": "ceb076383663354e3aa7bd69700a7959db17c7b061fc498f0907510d2f373c9a",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 41536,
+   "sha256": "83317242b3d47619e44d1ee6daf5bf626e44ba44cc81ca524ab5cbbf71f4c236",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:baba",
+   "hero": "Baba",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/baba/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/baba.svg",
+   "source_field": "name_image",
+   "bytes": 27256,
+   "sha256": "0cb75ffe2ff24976a9e746176a6bbae693bf5294d039a64fa6f06cfaf403e422",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:bebop",
+   "hero": "Bebop",
+   "layer": "character render (wiki; backdrop shards included)",
+   "path": "docs/wiki/art/hero-renders/bebop/render.webp",
+   "source": "https://cdn.deadlock.wiki/Bebop_Render.png",
+   "source_page": "https://deadlock.wiki/File:Bebop_Render.png",
+   "source_dimensions": [
+    1632,
+    1440
+   ],
+   "source_sha256": "c33877c07a2a5f1241737396c980cca80942538bae4eb5665158491e1d445b23",
+   "derivation": "Longest side reduced to 1200 px (Lanczos), WebP quality 88, alpha kept",
+   "dimensions": [
+    1200,
+    1059
+   ],
+   "bytes": 132666,
+   "sha256": "a2839822ff8fb0fa89a4e71aa9e44eab8a3778594252881607372d4535938172",
+   "credit": "Valve Corporation; published game-pose render via Deadlock Wiki",
+   "decision": "Owner approved using the wiki renders for now (2026-12-09), for heroes without a Graphical Library cutout."
+  },
+  {
+   "key": "intro-scene:bebop",
+   "hero": "Bebop",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/bebop/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/bebop_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/bebop/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 286660,
+    "sha256": "da8fb53d602259f85b3bc94eec98337458a03de9600a02015b402a21efcd5920",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 58796,
+   "sha256": "9c97d8ca08170efe96a95fb1575e904f755dacbb28f724bce517484ec07f618a",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:bebop",
+   "hero": "Bebop",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/bebop/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/bebop.svg",
+   "source_field": "name_image",
+   "bytes": 2480,
+   "sha256": "6b8928603b08b1681e4d9cea1daf2e2512d0e008de7136cee3c04351b7c920c1",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:celeste",
+   "hero": "Celeste",
+   "layer": "character render (wiki; backdrop shards included)",
+   "path": "docs/wiki/art/hero-renders/celeste/render.webp",
+   "source": "https://cdn.deadlock.wiki/Celeste_Render.png",
+   "source_page": "https://deadlock.wiki/File:Celeste_Render.png",
+   "source_dimensions": [
+    1681,
+    1440
+   ],
+   "source_sha256": "a856107dfdfb974af73457baee33499f4010042d755990f96a947a60dce6404e",
+   "derivation": "Longest side reduced to 1200 px (Lanczos), WebP quality 88, alpha kept",
+   "dimensions": [
+    1200,
+    1028
+   ],
+   "bytes": 171510,
+   "sha256": "24bc4041ef06214eed9d2de4427961cd4ba91a0ce3b794608d5ee0ed573f6587",
+   "credit": "Valve Corporation; published game-pose render via Deadlock Wiki",
+   "decision": "Owner approved using the wiki renders for now (2026-12-09), for heroes without a Graphical Library cutout."
+  },
+  {
+   "key": "intro-scene:celeste",
+   "hero": "Celeste",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/celeste/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/unicorn_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/celeste/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 324952,
+    "sha256": "82585040b1f9b272ba4df463eaa1b6378b05961f82fc80c0836f4b2760941bc8",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 65200,
+   "sha256": "781bffdf8a9845d31f7a124baeae895848e15cf7b6d8517fa79a9bcc8c2271fe",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:celeste",
+   "hero": "Celeste",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/celeste/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/unicorn.svg",
+   "source_field": "name_image",
+   "bytes": 27383,
+   "sha256": "f22621a77494dc3be5942f82f444d4a17d0dc7aeeb059497af34cd5c749e8721",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:deadmandanny",
+   "hero": "Deadman Danny",
+   "layer": "character render (wiki; backdrop shards included)",
+   "path": "docs/wiki/art/hero-renders/deadman-danny/render.webp",
+   "source": "https://cdn.deadlock.wiki/Deadman_Danny_Render.png",
+   "source_page": "https://deadlock.wiki/File:Deadman_Danny_Render.png",
+   "source_dimensions": [
+    1464,
+    1440
+   ],
+   "source_sha256": "cabd6c92493fe4a466781d06125abf5eff5a461a7c30543d927ccd547260b066",
+   "derivation": "Longest side reduced to 1200 px (Lanczos), WebP quality 88, alpha kept",
+   "dimensions": [
+    1200,
+    1180
+   ],
+   "bytes": 173494,
+   "sha256": "1984a1db3600dbcb8eb4731816fad417ae16b2791371c7bd3ce408797a3e8797",
+   "credit": "Valve Corporation; published game-pose render via Deadlock Wiki",
+   "decision": "Owner approved using the wiki renders for now (2026-12-09), for heroes without a Graphical Library cutout."
+  },
+  {
+   "key": "intro-scene:deadmandanny",
+   "hero": "Deadman Danny",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/deadman-danny/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/deadpack_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/deadman-danny/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 166740,
+    "sha256": "95e467942630ef75a8c14327f401136061c5fa7afb29448b620bb5e059952ca3",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 49388,
+   "sha256": "84da6cc3d471f7efd4268c81017e309efcc975f6c1d118616f4057e4346272fe",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:deadmandanny",
+   "hero": "Deadman Danny",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/deadman-danny/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/deadpack.svg",
+   "source_field": "name_image",
+   "bytes": 17640,
+   "sha256": "09a98632a7cda08d2ee1563b0206be3a86850582eded332e4eab4b56f9ec9f67",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:graves",
+   "hero": "Graves",
+   "layer": "character render (wiki; backdrop shards included)",
+   "path": "docs/wiki/art/hero-renders/graves/render.webp",
+   "source": "https://cdn.deadlock.wiki/Graves_Render.png",
+   "source_page": "https://deadlock.wiki/File:Graves_Render.png",
+   "source_dimensions": [
+    1558,
+    1440
+   ],
+   "source_sha256": "da54d920b6f9a860f6dd2f033a907edb9f7958a3bba7bfdc5b4a688bd3ba86bc",
+   "derivation": "Longest side reduced to 1200 px (Lanczos), WebP quality 88, alpha kept",
+   "dimensions": [
+    1200,
+    1109
+   ],
+   "bytes": 176036,
+   "sha256": "9955293de234d801d3c179ea462da72afe6f03c2a975b6fcd584046cb00987d5",
+   "credit": "Valve Corporation; published game-pose render via Deadlock Wiki",
+   "decision": "Owner approved using the wiki renders for now (2026-12-09), for heroes without a Graphical Library cutout."
+  },
+  {
+   "key": "intro-scene:graves",
+   "hero": "Graves",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/graves/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/necro_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/graves/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 420540,
+    "sha256": "dcd61df5789bf1b9de5a5cf511383a37c5e8f27596e9d3cad2a0321eb069823e",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 88156,
+   "sha256": "c3adde00dc2877ffb7cf213ac0ac16207cd9f1cd0fe3c1c2daa3737e7df213da",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:graves",
+   "hero": "Graves",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/graves/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/necro.svg",
+   "source_field": "name_image",
+   "bytes": 13576,
+   "sha256": "5ce87aee5848f98dfb469da36d1d9ec5e0e983848d242ec35cf20c03d8b7bd0e",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:holliday",
+   "hero": "Holliday",
+   "layer": "character render (wiki; backdrop shards included)",
+   "path": "docs/wiki/art/hero-renders/holliday/render.webp",
+   "source": "https://cdn.deadlock.wiki/Holliday_Render.png",
+   "source_page": "https://deadlock.wiki/File:Holliday_Render.png",
+   "source_dimensions": [
+    1112,
+    1024
+   ],
+   "source_sha256": "0f2c0f7db3c2305c099e6c1f2516ad691aa43cca8d11bf287a8f4b3be38e93e8",
+   "derivation": "Longest side reduced to 1200 px (Lanczos), WebP quality 88, alpha kept",
+   "dimensions": [
+    1112,
+    1024
+   ],
+   "bytes": 129976,
+   "sha256": "be2557d340fd39ff0aa0eca90296e884b4a59794515dce223e09368f093ee8aa",
+   "credit": "Valve Corporation; published game-pose render via Deadlock Wiki",
+   "decision": "Owner approved using the wiki renders for now (2026-12-09), for heroes without a Graphical Library cutout."
+  },
+  {
+   "key": "intro-scene:holliday",
+   "hero": "Holliday",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/holliday/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/astro_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/holliday/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 424648,
+    "sha256": "f2644386b608edd22d6d8334663b461e2131942bf84da72e71ca44309c40769a",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 80170,
+   "sha256": "7e27ac0a1463cc567db70e0c783ade3010f8eba6f31a0f0d1beaf652a14d07d8",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:holliday",
+   "hero": "Holliday",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/holliday/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/holliday.svg",
+   "source_field": "name_image",
+   "bytes": 60299,
+   "sha256": "c9916a88cf198958a4ca2792d8881decf6306bb1f66cd82a8f66a7f002db74ff",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:infernus",
+   "hero": "Infernus",
+   "layer": "character render (wiki; backdrop shards included)",
+   "path": "docs/wiki/art/hero-renders/infernus/render.webp",
+   "source": "https://cdn.deadlock.wiki/Infernus_Render.png",
+   "source_page": "https://deadlock.wiki/File:Infernus_Render.png",
+   "source_dimensions": [
+    1754,
+    1440
+   ],
+   "source_sha256": "1750119fe3de70bbf0ac798544a1a21090f6fa7fd1711f9d32497ac2f48bd7d2",
+   "derivation": "Longest side reduced to 1200 px (Lanczos), WebP quality 88, alpha kept",
+   "dimensions": [
+    1200,
+    985
+   ],
+   "bytes": 126592,
+   "sha256": "29358138f267cfedb23d07e8e25935a957fb22ba340b871382eb6bb90219fc5b",
+   "credit": "Valve Corporation; published game-pose render via Deadlock Wiki",
+   "decision": "Owner approved using the wiki renders for now (2026-12-09), for heroes without a Graphical Library cutout."
+  },
+  {
+   "key": "intro-scene:infernus",
+   "hero": "Infernus",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/infernus/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/infernus_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/infernus/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 387110,
+    "sha256": "325b2939c2a46d07e7b76f952170827519d74d216e4009ec65c290cd75d2ec65",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 82408,
+   "sha256": "49648be5ce3ba81bf48e7db63383bb3d1a41396c3c074261d57e4c1f9f4f83f1",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:infernus",
+   "hero": "Infernus",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/infernus/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/infernus.svg",
+   "source_field": "name_image",
+   "bytes": 7098,
+   "sha256": "f6a40b98260d07c274e0e52d7c8d058098e14e0eb8e7f005a4095fdf91c2cff1",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:ladygeist",
+   "hero": "Lady Geist",
+   "layer": "character render (wiki; backdrop shards included)",
+   "path": "docs/wiki/art/hero-renders/lady-geist/render.webp",
+   "source": "https://cdn.deadlock.wiki/Lady_Geist_Render.png",
+   "source_page": "https://deadlock.wiki/File:Lady_Geist_Render.png",
+   "source_dimensions": [
+    1834,
+    1440
+   ],
+   "source_sha256": "9a36e996267a7380e01168b0f900af2720dd339513da2ea73de149f067ba901d",
+   "derivation": "Longest side reduced to 1200 px (Lanczos), WebP quality 88, alpha kept",
+   "dimensions": [
+    1200,
+    942
+   ],
+   "bytes": 110860,
+   "sha256": "a06a7e847023c39a6c729ea66d51bcbd5c232e516b5eb7882efff9134ad89065",
+   "credit": "Valve Corporation; published game-pose render via Deadlock Wiki",
+   "decision": "Owner approved using the wiki renders for now (2026-12-09), for heroes without a Graphical Library cutout."
+  },
+  {
+   "key": "intro-scene:ladygeist",
+   "hero": "Lady Geist",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/lady-geist/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/geist_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/lady-geist/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 317538,
+    "sha256": "6bdfa86fa26dc01dec762c86f4b0fbd61d9375b2f5eb0a596f08ed44beabcf9d",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 57708,
+   "sha256": "7e6d711ef2b2a48ccd1ec344a739f19ebb81983c3b3512085879fb521bb2f2c4",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:ladygeist",
+   "hero": "Lady Geist",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/lady-geist/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/lady_geist.svg",
+   "source_field": "name_image",
+   "bytes": 5031,
+   "sha256": "15c5bc06b68d4591197ef8a91ce25adac3ba911af6121cf833676674d2b889b9",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:mcginnis",
+   "hero": "McGinnis",
+   "layer": "character render (wiki; backdrop shards included)",
+   "path": "docs/wiki/art/hero-renders/mcginnis/render.webp",
+   "source": "https://cdn.deadlock.wiki/McGinnis_Render.png",
+   "source_page": "https://deadlock.wiki/File:McGinnis_Render.png",
+   "source_dimensions": [
+    1642,
+    1440
+   ],
+   "source_sha256": "ca10e2ee5256b33907ec2b5e7bdafc1ef5fda2a16f500cd025e672c1e98b44c3",
+   "derivation": "Longest side reduced to 1200 px (Lanczos), WebP quality 88, alpha kept",
+   "dimensions": [
+    1200,
+    1052
+   ],
+   "bytes": 163264,
+   "sha256": "9449c3151fd07d456edbc1c542719297ab706558ce59684d379c182e7bf0c6c8",
+   "credit": "Valve Corporation; published game-pose render via Deadlock Wiki",
+   "decision": "Owner approved using the wiki renders for now (2026-12-09), for heroes without a Graphical Library cutout."
+  },
+  {
+   "key": "intro-scene:mcginnis",
+   "hero": "McGinnis",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/mcginnis/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/mcginnis_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/mcginnis/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 367102,
+    "sha256": "191eeb6cd8b8ea79cb81bd3e11e4f2b47424c329109a75e6b5e18480a1fded30",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 61932,
+   "sha256": "200feee9083ab91af6235f60c6a75d922100a24adc71daf312431959052e9bc9",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:mcginnis",
+   "hero": "McGinnis",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/mcginnis/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/mcginnis.svg",
+   "source_field": "name_image",
+   "bytes": 56045,
+   "sha256": "51821afe406e77f7a41ffd1682c161e8f478d05aa3d9a892314f093eef6c158a",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:nurseharrow",
+   "hero": "Nurse Harrow",
+   "layer": "character render (wiki; backdrop shards included)",
+   "path": "docs/wiki/art/hero-renders/nurse-harrow/render.webp",
+   "source": "https://cdn.deadlock.wiki/Nurse_Harrow_Render.png",
+   "source_page": "https://deadlock.wiki/File:Nurse_Harrow_Render.png",
+   "source_dimensions": [
+    1400,
+    1125
+   ],
+   "source_sha256": "45bfa5961c3f378afc377734719d60147ce4fe3d4fea5c2ff564f52abefabb8c",
+   "derivation": "Longest side reduced to 1200 px (Lanczos), WebP quality 88, alpha kept",
+   "dimensions": [
+    1200,
+    964
+   ],
+   "bytes": 110612,
+   "sha256": "18df66284d78e347a6d45c1a94108e66c13e33673abb899e6109a7b66182d78a",
+   "credit": "Valve Corporation; published game-pose render via Deadlock Wiki",
+   "decision": "Owner approved using the wiki renders for now (2026-12-09), for heroes without a Graphical Library cutout."
+  },
+  {
+   "key": "intro-scene:nurseharrow",
+   "hero": "Nurse Harrow",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/nurse-harrow/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/nurse_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/nurse-harrow/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 318382,
+    "sha256": "07e44902d6d73b5ae134300c0e79137521d6d1a8ca9d69631e52a4819b317be2",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 59160,
+   "sha256": "82a513f30bf7ba4e30a2205d48bda5ba9cfc86a7a7b17825203458c65260337a",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:nurseharrow",
+   "hero": "Nurse Harrow",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/nurse-harrow/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/nurse.svg",
+   "source_field": "name_image",
+   "bytes": 7224,
+   "sha256": "238138dd14ccc1d815982399e733da6e5e2705437f60e337f283cd102561555a",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:paige",
+   "hero": "Paige",
+   "layer": "character render (wiki; backdrop shards included)",
+   "path": "docs/wiki/art/hero-renders/paige/render.webp",
+   "source": "https://cdn.deadlock.wiki/Paige_Render.png",
+   "source_page": "https://deadlock.wiki/File:Paige_Render.png",
+   "source_dimensions": [
+    1608,
+    1440
+   ],
+   "source_sha256": "0b42e918c82e629bec9e8afc501ea94180bc85da96aa111eaa2b9bf661a62c4e",
+   "derivation": "Longest side reduced to 1200 px (Lanczos), WebP quality 88, alpha kept",
+   "dimensions": [
+    1200,
+    1075
+   ],
+   "bytes": 162302,
+   "sha256": "07e92004af5915c59085b5482d88ec4c5e4b40326c3aea2d7ca1d3c48c52a8b9",
+   "credit": "Valve Corporation; published game-pose render via Deadlock Wiki",
+   "decision": "Owner approved using the wiki renders for now (2026-12-09), for heroes without a Graphical Library cutout."
+  },
+  {
+   "key": "intro-scene:paige",
+   "hero": "Paige",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/paige/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/patience_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/paige/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 392054,
+    "sha256": "e323957a0e14f1fb14f4cf7dbf46ad5755db7fae3d131ba248f7d9fe43767d89",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 74662,
+   "sha256": "333a81e76a03c2907e573de39aae2c213d1bb84ef8c84e240c1fdbbd2828bfdf",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:paige",
+   "hero": "Paige",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/paige/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/paige.svg",
+   "source_field": "name_image",
+   "bytes": 11317,
+   "sha256": "591b4c295fa15ea69a503b24a94ea70179aafa475d921b5ef360f948d55f8c68",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:ratking",
+   "hero": "Rat King",
+   "layer": "character render (wiki; backdrop shards included)",
+   "path": "docs/wiki/art/hero-renders/rat-king/render.webp",
+   "source": "https://cdn.deadlock.wiki/Rat_King_Render.png",
+   "source_page": "https://deadlock.wiki/File:Rat_King_Render.png",
+   "source_dimensions": [
+    1779,
+    1440
+   ],
+   "source_sha256": "d1fdb179fbc1509c1c0fa23d631ebab7438cfc4675cac5631c11fcad7c779fda",
+   "derivation": "Longest side reduced to 1200 px (Lanczos), WebP quality 88, alpha kept",
+   "dimensions": [
+    1200,
+    971
+   ],
+   "bytes": 106868,
+   "sha256": "4caf4558a2bdfd325578e1b50f8f3b3d251702f1071af059969cf1ae67bca03d",
+   "credit": "Valve Corporation; published game-pose render via Deadlock Wiki",
+   "decision": "Owner approved using the wiki renders for now (2026-12-09), for heroes without a Graphical Library cutout."
+  },
+  {
+   "key": "intro-scene:ratking",
+   "hero": "Rat King",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/rat-king/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/ratking_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/rat-king/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 119674,
+    "sha256": "e8d5fa2cec79f46479607c2d94da03497a38500f18eecf5b24172369f94e55c4",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 28062,
+   "sha256": "fe2b3fc34dfe9615d9eecbb7f51dbb70c4ee3059b98482516158dc7bdc2620e5",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:ratking",
+   "hero": "Rat King",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/rat-king/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/ratking.svg",
+   "source_field": "name_image",
+   "bytes": 71623,
+   "sha256": "1b8c24898b73d3448dc951137256ed2761cc43064258a6e308f300b55694a152",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:shiv",
+   "hero": "Shiv",
+   "layer": "character render (wiki; backdrop shards included)",
+   "path": "docs/wiki/art/hero-renders/shiv/render.webp",
+   "source": "https://cdn.deadlock.wiki/Shiv_Render.png",
+   "source_page": "https://deadlock.wiki/File:Shiv_Render.png",
+   "source_dimensions": [
+    1808,
+    1440
+   ],
+   "source_sha256": "807543a7de23765f521c4f4d3dd10d6507f10ae1280b62a6c5f076e699bb7991",
+   "derivation": "Longest side reduced to 1200 px (Lanczos), WebP quality 88, alpha kept",
+   "dimensions": [
+    1200,
+    956
+   ],
+   "bytes": 106244,
+   "sha256": "6f8912fd168fa2ce826bbd6ba1edbca162afb8f6b8bbca10126d701a11eeb78c",
+   "credit": "Valve Corporation; published game-pose render via Deadlock Wiki",
+   "decision": "Owner approved using the wiki renders for now (2026-12-09), for heroes without a Graphical Library cutout."
+  },
+  {
+   "key": "intro-scene:shiv",
+   "hero": "Shiv",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/shiv/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/shiv_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/shiv/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 182214,
+    "sha256": "fd2c01fd6a0fdf90b545c07798eae08e1da18dbde772aca4b81e50c22578c5ae",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 40196,
+   "sha256": "456567fed924de85e78bd9c89772d5886afe71c33205bbe5590e0e276eb0b178",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:shiv",
+   "hero": "Shiv",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/shiv/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/shiv.svg",
+   "source_field": "name_image",
+   "bytes": 20745,
+   "sha256": "78ec92b232afb6e56cb70d7be3bbfbd16ef61fdaad44559f3b5dfcdc32f129fe",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:silver",
+   "hero": "Silver",
+   "layer": "character render (wiki; backdrop shards included)",
+   "path": "docs/wiki/art/hero-renders/silver/render.webp",
+   "source": "https://cdn.deadlock.wiki/Silver_Render.png",
+   "source_page": "https://deadlock.wiki/File:Silver_Render.png",
+   "source_dimensions": [
+    1503,
+    1440
+   ],
+   "source_sha256": "034a8035221f1f7424c0b6a7d0d639185b775f88a5ff5f2a9a956a3f06054ac9",
+   "derivation": "Longest side reduced to 1200 px (Lanczos), WebP quality 88, alpha kept",
+   "dimensions": [
+    1200,
+    1150
+   ],
+   "bytes": 165918,
+   "sha256": "d10a9e35f2820429e5e8ecb1ede51b756cd4a3f9727d734124f2f15c9657df65",
+   "credit": "Valve Corporation; published game-pose render via Deadlock Wiki",
+   "decision": "Owner approved using the wiki renders for now (2026-12-09), for heroes without a Graphical Library cutout."
+  },
+  {
+   "key": "intro-scene:silver",
+   "hero": "Silver",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/silver/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/werewolf_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/silver/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 183084,
+    "sha256": "f381cb0912af04ec4f4146eee003d97e41af6dd2f80c14e52f32de36c52e9309",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 40290,
+   "sha256": "41ac944aab0cda01045ed55947acdd4c8c2b6987b9002950c03ca41b3285d60d",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:silver",
+   "hero": "Silver",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/silver/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/werewolf.svg",
+   "source_field": "name_image",
+   "bytes": 16492,
+   "sha256": "23c310fcf02f293051350a3fbbd05206cb63c2f4f3a6a412240005df7f6c56de",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:solomon",
+   "hero": "Solomon",
+   "layer": "character render (wiki; backdrop shards included)",
+   "path": "docs/wiki/art/hero-renders/solomon/render.webp",
+   "source": "https://cdn.deadlock.wiki/Solomon_Render.png",
+   "source_page": "https://deadlock.wiki/File:Solomon_Render.png",
+   "source_dimensions": [
+    1769,
+    1440
+   ],
+   "source_sha256": "cfd37311f16dcc8ad9c4a833cc5f68555a6e00384f9336d939aa2cf527814f98",
+   "derivation": "Longest side reduced to 1200 px (Lanczos), WebP quality 88, alpha kept",
+   "dimensions": [
+    1200,
+    977
+   ],
+   "bytes": 128260,
+   "sha256": "e456b8b8d55b9a5996afb9d131de911efa44b6319f3da993a8bbce3bbe0b4e19",
+   "credit": "Valve Corporation; published game-pose render via Deadlock Wiki",
+   "decision": "Owner approved using the wiki renders for now (2026-12-09), for heroes without a Graphical Library cutout."
+  },
+  {
+   "key": "intro-scene:solomon",
+   "hero": "Solomon",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/solomon/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/chessmaster_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/solomon/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 115040,
+    "sha256": "1717fc2bba683860cd0474e53396fdffd2c3477e83704d8f682d4679c9153a02",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 31282,
+   "sha256": "cd086946ff161bc753303e0be7e478709ede69ea947c5cb12d854d7cb31b6e1b",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:solomon",
+   "hero": "Solomon",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/solomon/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/solomon.svg",
+   "source_field": "name_image",
+   "bytes": 5134,
+   "sha256": "98b8abb1ee73718cf53faa21257f1c998cd44d4cca8eefef5ade72583462ec68",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:venator",
+   "hero": "Venator",
+   "layer": "character render (wiki; backdrop shards included)",
+   "path": "docs/wiki/art/hero-renders/venator/render.webp",
+   "source": "https://cdn.deadlock.wiki/Venator_Render.png",
+   "source_page": "https://deadlock.wiki/File:Venator_Render.png",
+   "source_dimensions": [
+    1639,
+    1440
+   ],
+   "source_sha256": "c8845d55c9424940f3dd42d2d4a03f3ad9b14facac2135521282f1fc0a129a90",
+   "derivation": "Longest side reduced to 1200 px (Lanczos), WebP quality 88, alpha kept",
+   "dimensions": [
+    1200,
+    1054
+   ],
+   "bytes": 144226,
+   "sha256": "f54232ca1c82b2b3b390f0c4d693219ba2a78819ae473b10184879752bcfe80b",
+   "credit": "Valve Corporation; published game-pose render via Deadlock Wiki",
+   "decision": "Owner approved using the wiki renders for now (2026-12-09), for heroes without a Graphical Library cutout."
+  },
+  {
+   "key": "intro-scene:venator",
+   "hero": "Venator",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/venator/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/priest_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/venator/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 281494,
+    "sha256": "923dbc23cce5aa1cc3961100fd9b896c59c2c75eed3bfc5003629aff08f749f7",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 69474,
+   "sha256": "0c4e67770f5ad0e079a52e54f3b2498c520e278376994deb1e285af680a3ea04",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:venator",
+   "hero": "Venator",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/venator/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/priest.svg",
+   "source_field": "name_image",
+   "bytes": 63732,
+   "sha256": "a538b73adc9d6857d46464f7599c08f135e0724c06d984f4f702bb7f828d83fb",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:victor",
+   "hero": "Victor",
+   "layer": "character render (wiki; backdrop shards included)",
+   "path": "docs/wiki/art/hero-renders/victor/render.webp",
+   "source": "https://cdn.deadlock.wiki/Victor_Render.png",
+   "source_page": "https://deadlock.wiki/File:Victor_Render.png",
+   "source_dimensions": [
+    1594,
+    1440
+   ],
+   "source_sha256": "b543946a6ffacaa9430eb46a524a3216ab87dc25e553991d84584eda11715d88",
+   "derivation": "Longest side reduced to 1200 px (Lanczos), WebP quality 88, alpha kept",
+   "dimensions": [
+    1200,
+    1084
+   ],
+   "bytes": 89020,
+   "sha256": "3246c265d11e3fff4e4b16a51279a9c4bb3893d1d6f7ba5db8d6dcf98fb4f788",
+   "credit": "Valve Corporation; published game-pose render via Deadlock Wiki",
+   "decision": "Owner approved using the wiki renders for now (2026-12-09), for heroes without a Graphical Library cutout."
+  },
+  {
+   "key": "intro-scene:victor",
+   "hero": "Victor",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/victor/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/victor_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/victor/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 230736,
+    "sha256": "a1e181d8f4221b5276fa806fecc2267cfc8f1a3058d1e9f221b744ab50e5a023",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 46230,
+   "sha256": "b5408db9eb0cc610c0b19ea09c3e584f5d66005f1e0a48af85b6f835074f031c",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:victor",
+   "hero": "Victor",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/victor/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/victor.svg",
+   "source_field": "name_image",
+   "bytes": 2027,
+   "sha256": "a1e987fd043cfd79b5413a590ce18fb1a05bf09ac5864e54ab0e2eedbbf10db7",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:violet",
+   "hero": "Violet",
+   "layer": "character render (wiki; backdrop shards included)",
+   "path": "docs/wiki/art/hero-renders/violet/render.webp",
+   "source": "https://cdn.deadlock.wiki/Violet_Render.png",
+   "source_page": "https://deadlock.wiki/File:Violet_Render.png",
+   "source_dimensions": [
+    1761,
+    1440
+   ],
+   "source_sha256": "96527dbd06f1a1f1423abc6056ad1e8833ded03a0be01e8cd0b4b88950920837",
+   "derivation": "Longest side reduced to 1200 px (Lanczos), WebP quality 88, alpha kept",
+   "dimensions": [
+    1200,
+    981
+   ],
+   "bytes": 159820,
+   "sha256": "d1cca21661ccc2671cf2d1e7d6c59601c30c832ee4c1fddea87e98f20ef95daa",
+   "credit": "Valve Corporation; published game-pose render via Deadlock Wiki",
+   "decision": "Owner approved using the wiki renders for now (2026-12-09), for heroes without a Graphical Library cutout."
+  },
+  {
+   "key": "intro-scene:violet",
+   "hero": "Violet",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/violet/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/artist_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/violet/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 586042,
+    "sha256": "d4e137b16d8b07cefd859f2edd7f31c1ed80366ce2113a1227e20cc49d75c6dc",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 141470,
+   "sha256": "05c08168ec7bd464627578536304198d9e7b64c6330e7758ddb8d16dcb59b0d6",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:violet",
+   "hero": "Violet",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/violet/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/violet.svg",
+   "source_field": "name_image",
+   "bytes": 16998,
+   "sha256": "1326a306282214b4133df8ed56862a1c41e6bccd059da6a220ac33926b2b74f8",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:wraith",
+   "hero": "Wraith",
+   "layer": "character render (wiki; backdrop shards included)",
+   "path": "docs/wiki/art/hero-renders/wraith/render.webp",
+   "source": "https://cdn.deadlock.wiki/Wraith_Render.png",
+   "source_page": "https://deadlock.wiki/File:Wraith_Render.png",
+   "source_dimensions": [
+    1683,
+    1440
+   ],
+   "source_sha256": "1f3510ac705fcfa8da7baaa772ae5b3027ab88e0f82c636d77ccdf33b3476fd4",
+   "derivation": "Longest side reduced to 1200 px (Lanczos), WebP quality 88, alpha kept",
+   "dimensions": [
+    1200,
+    1027
+   ],
+   "bytes": 114822,
+   "sha256": "c1a65281d91a8276583ac1aeef69c2021f506f715dc9340132d7a96817d068b8",
+   "credit": "Valve Corporation; published game-pose render via Deadlock Wiki",
+   "decision": "Owner approved using the wiki renders for now (2026-12-09), for heroes without a Graphical Library cutout."
+  },
+  {
+   "key": "intro-scene:wraith",
+   "hero": "Wraith",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/wraith/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/wraith_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/wraith/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 209328,
+    "sha256": "2a89ba11aa78e83204bdace8ba6c917aeb604e2dda7ff1bf09684e1eb1dfce21",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 46460,
+   "sha256": "1df66c66ef5c1d9eedf0630ceb05fbb6a70458dbd2a8e40bc9acdbc76fb2df53",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:wraith",
+   "hero": "Wraith",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/wraith/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/wraith.svg",
+   "source_field": "name_image",
+   "bytes": 6231,
+   "sha256": "748ecd08d8ae632f5e7ff228c3a0c58eb2ff8ec8dba868cd31417068dbcd15a8",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro:yamato",
+   "hero": "Yamato",
+   "layer": "character render (wiki; backdrop shards included)",
+   "path": "docs/wiki/art/hero-renders/yamato/render.webp",
+   "source": "https://cdn.deadlock.wiki/Yamato_Render.png",
+   "source_page": "https://deadlock.wiki/File:Yamato_Render.png",
+   "source_dimensions": [
+    1543,
+    1440
+   ],
+   "source_sha256": "61a024557fb5de243a9a6725262ec47532a6172bca1a04d76ed6571e30a69bff",
+   "derivation": "Longest side reduced to 1200 px (Lanczos), WebP quality 88, alpha kept",
+   "dimensions": [
+    1200,
+    1120
+   ],
+   "bytes": 123428,
+   "sha256": "11c1cb05a0854cd4e17da07c4e70b4a4714641f7de645662e67ded4bb2ac504a",
+   "credit": "Valve Corporation; published game-pose render via Deadlock Wiki",
+   "decision": "Owner approved using the wiki renders for now (2026-12-09), for heroes without a Graphical Library cutout."
+  },
+  {
+   "key": "intro-scene:yamato",
+   "hero": "Yamato",
+   "layer": "background art",
+   "path": "docs/wiki/art/hero-intros/yamato/intro-background.webp",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/backgrounds/yamato_bg.png",
+   "derived_from": {
+    "path_on_art_branch": "docs/wiki/art/hero-intros/yamato/background.webp",
+    "dimensions": [
+     4096,
+     2312
+    ],
+    "bytes": 209148,
+    "sha256": "841c58075882bec91e667ab60a3fcc9044caea7d11d67ee4b4b69056d2434abd",
+    "derivation": "Lanczos resize to 2048 px wide, WebP quality 80"
+   },
+   "dimensions": [
+    2048,
+    1156
+   ],
+   "bytes": 47036,
+   "sha256": "9a8d76bab30ba4b52f74c09110f5ff3765622736f26579f6817c9b613f25cdab",
+   "credit": "Valve Corporation"
+  },
+  {
+   "key": "intro-name:yamato",
+   "hero": "Yamato",
+   "layer": "name logo",
+   "path": "docs/wiki/art/hero-wordmarks/yamato/name.svg",
+   "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/yamato.svg",
+   "source_field": "name_image",
+   "bytes": 4204,
+   "sha256": "b6f7b1bdf417f0c60f336f5a7ed26c42eb0079599d091e337835342b27f92101",
    "credit": "Valve Corporation"
   }
  ]
