@@ -6249,7 +6249,7 @@ window.DeadlockHandbookSources={
     if(g.fires==='Spread')marks='<path d="M30 48 252 15M30 48H252M30 48 252 81"/><circle cx="252" cy="15" r="4"/><circle cx="252" cy="48" r="4"/><circle cx="252" cy="81" r="4"/>';
     else if(g.fires==='Beam')marks='<path class="shot-beam" d="M30 48H260"/>';
     else if(g.aim==='Arcs down'||g.fires==='Splash')marks='<path d="M30 68Q150 -22 260 68"/><path d="m251 55 9 13-16-1"/>';
-    else if(g.fires==='Bursts')marks=[55,70,85,140,155,170,225,240,255].map(x=>'<circle cx="'+x+'" cy="48" r="4"/>').join('');
+    else if(g.fires==='Bursts')marks='<path stroke-width="6" d="M45 48h45m25 0h45m25 0h45"/>';
     else if(g.fires==='Full auto')marks=Array.from({length:12},(_,i)=>'<circle cx="'+(48+i*18)+'" cy="48" r="3.5"/>').join('');
     else marks='<path d="M30 48H260m-12-8 12 8-12 8"/>';
     if(g.fires==='Splash')marks+='<circle cx="260" cy="68" r="17" stroke-dasharray="3 4"/>';
