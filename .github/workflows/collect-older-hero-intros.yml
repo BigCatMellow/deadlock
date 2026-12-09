@@ -1,0 +1,32 @@
+name: Collect remaining 26 hero art candidates
+on:
+  push:
+    branches: [art/full-body-renders]
+    paths: ["docs/collect-older-hero-intros.py", ".github/workflows/collect-older-hero-intros.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: deadlock-older-hero-intro-assets
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.repository == 'BigCatMellow/deadlock' && github.ref == 'refs/heads/art/full-body-renders'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow CairoSVG defusedxml
+      - run: python docs/collect-older-hero-intros.py
+      - name: Commit only candidate artwork and source evidence
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- docs/wiki/art/hero-intros/
+          git diff --cached --quiet && exit 0
+          git commit -m "Collect remaining hero intro candidates and report missing art"
+          git push origin HEAD:refs/heads/art/full-body-renders
