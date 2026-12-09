@@ -65,7 +65,8 @@ def run(browser, width, height):
     # Light theme retains the dark nameplate surface; artwork-off reveals text.
     page.evaluate("state.theme='light';applyTheme();artSet(false)")
     text = page.locator("#profile h1 .dc-name-text")
-    assert text.inner_text() == "Nurse Harrow"
+    # Check stored text; the existing heading style displays uppercase.
+    assert text.text_content() == "Nurse Harrow"
     assert text.evaluate("e=>getComputedStyle(e).clipPath") == "none"
     assert not page.locator("#profile h1 .dc-name-image").is_visible()
     page.evaluate("artSet(true)")
@@ -116,3 +117,4 @@ with sync_playwright() as p:
     for width, height in ((1440, 900), (390, 844)):
         run(browser, width, height)
     browser.close()
+
