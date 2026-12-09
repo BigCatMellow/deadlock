@@ -98,6 +98,7 @@ def run(browser, width, height):
         embedded = json.loads(re.search(r'<script[^>]*id="art-embedded"[^>]*>(.*?)</script>', html, re.S)[1])
         assert sum(k.startswith("nameplate:") for k in embedded) == 44
         page.goto(copy.as_uri() + "#hero/wraith")
+        assert not errors, errors
         page.wait_for_function(READY, arg="#profile h1 .dc-name-image")
         assert page.get_by_role("heading", name="Wraith", exact=True, level=1).count() == 1
 
@@ -117,4 +118,3 @@ with sync_playwright() as p:
     for width, height in ((1440, 900), (390, 844)):
         run(browser, width, height)
     browser.close()
-
