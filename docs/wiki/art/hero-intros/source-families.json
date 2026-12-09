@@ -1,0 +1,18 @@
+[
+  "abilities/artist",
+  "hero_portraits",
+  "hud",
+  "hud/core",
+  "hud/hero_portraits",
+  "items/seasonal",
+  "main_menu/hero_release_vote",
+  "main_menu/temp",
+  "maps",
+  "shop",
+  "shop/catalog",
+  "shop/images/hud",
+  "shop/images/hud/hero_portraits",
+  "shop/images/hud/ping",
+  "shop/images/hud/top_bar",
+  "shop/images/shop"
+]
