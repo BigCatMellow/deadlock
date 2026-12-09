@@ -45,75 +45,54 @@ with sync_playwright() as p:
             assert page.locator(f".page#{expected}").is_visible(), route
             overflow = page.evaluate("document.documentElement.scrollWidth - innerWidth")
             assert overflow <= 2, f"{width}px {route}: {overflow}px horizontal overflow"
-        # Search begins in flow, pins below visible chrome, and follows a collapsing header.
-        def check_sticky_search(route, selector, screen_width):
+        # Sidebar-only chrome: no top header, search starts in flow then pins at zero.
+        def check_sidebar(route, selector, screen_width):
             page.evaluate("(r)=>go(r)", route)
             bar = page.locator(selector)
             bar.wait_for(state="visible")
-            header = page.locator("header.top")
+            assert page.locator("header.top").count() == 0
+            assert page.locator("#nav .ux-sidebar-brand").count() == 1
+            assert page.locator("#nav .ux-sidebar-tools").count() == 1
+            assert page.locator("#nav .ux-sidebar-tools button:visible").count() == (3 if screen_width>760 else 0)
+            assert page.locator(".ux-mobile-nav").is_visible() == (screen_width<=760)
             page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
-            page.wait_for_function("window.scrollY === 0 && !document.documentElement.hasAttribute('data-ux-header-hidden')")
-            chrome_bottom = """() => {
-                const header = document.querySelector('header.top');
-                const nav = document.querySelector('#nav');
-                return Math.max(0,header.getBoundingClientRect().bottom) +
-                    (innerWidth > 700 && innerWidth <= 760 ? nav.getBoundingClientRect().height : 0);
-            }"""
-            def assert_pinned():
-                page.wait_for_function("""sel => {
-                    const header = document.querySelector('header.top');
-                    const nav = document.querySelector('#nav');
-                    const bottom = Math.max(0,header.getBoundingClientRect().bottom) +
-                        (innerWidth > 700 && innerWidth <= 760 ? nav.getBoundingClientRect().height : 0);
-                    return Math.abs(document.querySelector(sel).getBoundingClientRect().top-bottom)<=2;
-                }""", arg=selector)
-            def scroll_to(y):
-                page.evaluate("(y)=>window.scrollTo({top:y,behavior:'instant'})", y)
-                page.wait_for_function("(y)=>Math.abs(window.scrollY-y)<=2", arg=y)
-            start = bar.evaluate("e=>e.getBoundingClientRect().top")
-            offset = page.evaluate(chrome_bottom)
-            assert start > offset, f"{screen_width}px {route}: search starts in normal flow"
-            assert bar.evaluate("e=>getComputedStyle(e).position") == "sticky"
-            early = max(1,min(5,int((start-offset)/2)))
-            scroll_to(early)
+            page.wait_for_function("window.scrollY===0")
+            start=bar.evaluate("e=>e.getBoundingClientRect().top")
+            assert start>0
+            assert bar.evaluate("e=>getComputedStyle(e).position")=="sticky"
+            early=max(1,min(5,int(start/2)))
+            page.evaluate("(y)=>window.scrollTo({top:y,behavior:'instant'})",early)
+            page.wait_for_function("(y)=>Math.abs(window.scrollY-y)<=2",arg=early)
             assert abs(bar.evaluate("e=>e.getBoundingClientRect().top")-(start-early))<=2
-            distance=int(start+350)
-            scroll_to(distance)
-            page.wait_for_function("document.documentElement.hasAttribute('data-ux-header-hidden')")
-            assert_pinned()
-            assert header.evaluate("e=>e.getBoundingClientRect().bottom")<=2
-            if screen_width<=700:
-                assert bar.evaluate("e=>e.getBoundingClientRect().bottom") < page.locator(".ux-mobile-nav").evaluate("e=>e.getBoundingClientRect().top")
-            # A tiny reverse movement does not flicker the chrome; a short upward scroll reveals it.
-            scroll_to(distance-2)
-            assert page.evaluate("document.documentElement.hasAttribute('data-ux-header-hidden')")
-            scroll_to(distance-16)
-            page.wait_for_function("!document.documentElement.hasAttribute('data-ux-header-hidden')")
-            assert_pinned()
-            assert abs(header.evaluate("e=>e.getBoundingClientRect().top"))<=2
-            # Visible header resize must preserve alignment.
-            page.evaluate("document.querySelector('header.top').style.minHeight='95px'")
-            page.wait_for_function("Math.abs(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ux-header-height'))-document.querySelector('header.top').getBoundingClientRect().height)<=2")
-            assert_pinned()
-            page.evaluate("document.querySelector('header.top').style.removeProperty('min-height')")
-            page.wait_for_function("Math.abs(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ux-header-height'))-document.querySelector('header.top').getBoundingClientRect().height)<=2")
-            assert_pinned()
-            scroll_to(distance+100)
-            page.wait_for_function("document.documentElement.hasAttribute('data-ux-header-hidden')")
-            # Keyboard focus must always restore access to top controls.
-            page.locator("#globalButton").focus()
-            page.wait_for_function("!document.documentElement.hasAttribute('data-ux-header-hidden')")
-            page.locator("#globalButton").evaluate("e=>e.blur()")
-            scroll_to(0)
-            page.wait_for_function("!document.documentElement.hasAttribute('data-ux-header-hidden')")
+            for distance in (int(start+150),int(start+350),int(start+334)):
+                page.evaluate("(y)=>window.scrollTo({top:y,behavior:'instant'})",distance)
+                page.wait_for_function("(y)=>Math.abs(window.scrollY-y)<=2",arg=distance)
+                page.wait_for_function("sel=>Math.abs(document.querySelector(sel).getBoundingClientRect().top)<=2",arg=selector)
+                if screen_width<=760:
+                    assert bar.evaluate("e=>e.getBoundingClientRect().bottom")<page.locator(".ux-mobile-nav").evaluate("e=>e.getBoundingClientRect().top")
+                else:
+                    assert abs(page.locator("#nav").evaluate("e=>e.getBoundingClientRect().top"))<=2
+                    assert abs(page.locator("#nav").evaluate("e=>e.getBoundingClientRect().height")-height)<=2
+                    assert page.locator("#nav").evaluate("e=>e.lastElementChild.classList.contains('ux-sidebar-tools')")
+            page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+            page.wait_for_function("window.scrollY===0")
             assert abs(bar.evaluate("e=>e.getBoundingClientRect().top")-start)<=2
-        for route, selector in [("heroes", "#heroFilters"), ("items", "#items .stickyfilters")]:
-            check_sticky_search(route, selector, width)
-        if width == 390:
-            page.set_viewport_size({"width": 730, "height": height})
-            for route, selector in [("heroes", "#heroFilters"), ("items", "#items .stickyfilters")]:
-                check_sticky_search(route, selector, 730)
-            page.set_viewport_size({"width": width, "height": height})
+        for route,selector in [("heroes","#heroFilters"),("items","#items .stickyfilters")]:
+            check_sidebar(route,selector,width)
+        if width==390:
+            page.set_viewport_size({"width":730,"height":height})
+            for route,selector in [("heroes","#heroFilters"),("items","#items .stickyfilters")]:
+                check_sidebar(route,selector,730)
+            page.set_viewport_size({"width":width,"height":height})
+        def open_utility(name,desktop_selector):
+            if width<=760:
+                page.locator(".ux-mobile-nav button").click()
+                page.locator("#ux-more").get_by_role("button",name=name,exact=True).click()
+            else:
+                page.locator(desktop_selector).click()
+        open_utility("Glossary","#nav .dl-glossary-open")
+        page.get_by_role("searchbox",name="Search glossary").wait_for()
+        page.keyboard.press("Escape")
         page.evaluate("go('heroes')")
         page.locator("#heroGrid .ux-hero").first.wait_for()
         assert page.locator("#heroGrid .ux-hero").count() == 44
@@ -450,9 +429,7 @@ with sync_playwright() as p:
         assert backup["version"] == 3 and backup["extras"]["matchBuild"]["wraith"]
         assert backup["extras"]["artwork"] is False
         page.evaluate("(b)=>{CompanionUX.validateBackup(b);CompanionUX.restoreExtras(b)}", backup)
-        page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
-        page.wait_for_function("!document.documentElement.hasAttribute('data-ux-header-hidden')")
-        page.locator(".ux-settings-open").click()
+        open_utility("Settings",".ux-settings-open")
         try:
             page.locator("#ux-settings").wait_for(state="visible", timeout=5000)
         except Exception:
@@ -478,9 +455,7 @@ with sync_playwright() as p:
         assert page.locator("#ux-playtest .ux-rating-row").first.get_by_role("button", name="5", exact=True).get_attribute("aria-pressed") == "true"
         assert page.get_by_role("button", name="Save playtest", exact=True).last.is_disabled()
         page.keyboard.press("Escape")
-        page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
-        page.wait_for_function("!document.documentElement.hasAttribute('data-ux-header-hidden')")
-        page.locator("#globalButton").click()
+        open_utility("Search","#globalButton")
         page.locator("#globalSearch").fill("heal")
         assert page.locator(".ux-search-group").count() >= 2
         page.locator("#globalSearch").press("ArrowDown")
@@ -489,6 +464,9 @@ with sync_playwright() as p:
         assert page.locator("#globalSearch").input_value() == ""
         page.keyboard.press("Escape")
         assert not page.locator("#globalDialog").is_visible()
+        page.keyboard.press("Control+k")
+        page.locator("#globalDialog").wait_for(state="visible")
+        page.keyboard.press("Escape")
         page.evaluate("go('hero/wraith')")
         page.locator("#profile .dl-block-help").first.wait_for()
         assert page.locator("#profile [data-learning-key]").count() == 0
