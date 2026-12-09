@@ -52,35 +52,6 @@ def run(browser, width, height):
     card.locator('.dc-name-image').evaluate("e=>e.style.visibility='hidden'")
     without = card.screenshot()
     card.locator('.dc-name-image').evaluate("e=>e.style.removeProperty('visibility')")
-    if before == without:
-        print("PAINT DEBUG", card.locator('.dc-name-image').evaluate("""i=>{
-          const c=document.createElement('canvas');c.width=120;c.height=50;
-          const x=c.getContext('2d');x.drawImage(i,0,0,120,50);
-          const pixels=x.getImageData(0,0,120,50).data;
-          const alphas=[...pixels].filter((_,j)=>j%4===3);
-          const chain=[];for(let e=i;e;e=e.parentElement){
-            const s=getComputedStyle(e);chain.push({tag:e.tagName,cls:e.className,
-              hidden:e.hidden,visibility:s.visibility,opacity:s.opacity,display:s.display,
-              z:s.zIndex,filter:s.filter,content:s.content,mask:s.maskImage,clip:s.clipPath,
-              overflow:s.overflow,transform:s.transform,contain:s.contain,contentVisibility:s.contentVisibility,
-              rect:e.getBoundingClientRect().toJSON()});}
-          const css=[];for(const sheet of document.styleSheets)for(const rule of sheet.cssRules||[]){
-            if(rule.selectorText && (i.matches(rule.selectorText)||i.parentElement.matches(rule.selectorText)))css.push(rule.cssText);}
-          return {key:i.dataset.art,src:i.src.slice(0,50),dims:[i.naturalWidth,i.naturalHeight],
-            alpha:[Math.min(...alphas),Math.max(...alphas),alphas.filter(a=>a>0).length],chain,css};
-        }"""), flush=True)
-        for mode in ("no-filter", "front", "png", "reset"):
-            card.locator('.dc-name-image').evaluate("""(i,mode)=>{
-              if(mode==='no-filter')i.style.setProperty('filter','none','important');
-              if(mode==='front'){i.parentElement.style.setProperty('z-index','2147483647','important');i.style.position='relative';}
-              if(mode==='png'){const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext('2d').drawImage(i,0,0);i.src=c.toDataURL('image/png');}
-              if(mode==='reset'){i.style.cssText='display:block!important;visibility:visible!important;opacity:1!important;width:220px!important;height:60px!important;filter:none!important';i.parentElement.style.cssText='display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2147483647!important;background:red!important;overflow:visible!important';}
-            }""", mode)
-            a=card.screenshot()
-            card.locator('.dc-name-image').evaluate("e=>e.style.visibility='hidden'")
-            b=card.screenshot()
-            card.locator('.dc-name-image').evaluate("e=>e.style.removeProperty('visibility')")
-            print("PAINT EXPERIMENT",mode,a!=b,flush=True)
     assert before != without, "wordmark loads but is not painted on the roster card"
     capture("roster")
     page.locator("#heroSearch").fill("Wraith")
