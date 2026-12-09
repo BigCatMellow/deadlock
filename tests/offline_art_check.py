@@ -41,7 +41,23 @@ with sync_playwright() as p:
                 img.src.startsWith('data:image/') && img.classList.contains('ready') &&
                 !img.closest('[hidden]'))""", arg=key, timeout=15000)
             assert page.evaluate("document.documentElement.scrollWidth-innerWidth") <= 2, (width, route)
+        # Tactical examples use the same embedded, provenance-checked game artwork.
+        page.evaluate("go('learn/advanced-7')")
+        page.locator("[data-diagram='peel']").wait_for(state="visible")
+        for name in ("wraith","kelvin","paradox"):
+            page.wait_for_function("""name=> {
+                const img=document.querySelector("[data-diagram='peel'] [data-hb-hero='"+name+"'] img");
+                return img && img.complete && img.naturalWidth>0 && img.classList.contains('ready') && img.src.startsWith('data:image/');
+            }""",arg=name)
+        page.wait_for_function("""()=> {
+            const img=document.querySelector("[data-diagram='peel'] .hb-scene-art");
+            return img && img.complete && img.naturalWidth>0 && img.classList.contains('ready') && img.src.startsWith('data:image/');
+        }""")
+        page.evaluate("go('learn/fundamentals-5')")
+        page.locator("[data-diagram='rotation']").wait_for(state="visible")
+        page.wait_for_function("""()=> [...document.querySelectorAll("[data-diagram='rotation'] [data-hb-hero='kelvin'] img")].length===2 && [...document.querySelectorAll("[data-diagram='rotation'] [data-hb-hero='kelvin'] img")].every(img=>img.complete && img.naturalWidth>0 && img.classList.contains('ready') && img.src.startsWith('data:image/'))""")
         page.evaluate("artSet(false)")
+        assert page.locator("[data-diagram='rotation'] .hb-portrait-fallback").first.is_visible()
         assert page.evaluate("document.documentElement.classList.contains('art-disabled')")
         assert page.evaluate("Array.from(document.querySelectorAll('img[data-art]')).every(img=>!img.hasAttribute('src'))")
         if width>760:
