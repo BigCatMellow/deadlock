@@ -8,7 +8,7 @@ import json
 import re
 
 HTML = (Path(__file__).resolve().parents[1] / "dist" / "Deadlock_Companion.html").as_uri()
-ROUTES = ["home", "heroes", "weapons", "hero/wraith", "hero/wraith/builds", "items", "draft", "compare", "tracker", "learn"]
+ROUTES = ["home", "heroes", "weapons", "hero/wraith", "hero/wraith/builds", "items", "compare", "tracker", "learn"]
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
@@ -222,7 +222,8 @@ with sync_playwright() as p:
         else:
             assert abs(gun["x"] - build["x"]) <= 2 and build["y"] >= gun["y"] + gun["height"] - 1
         assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
-        assert page.locator("#profile .proto-actions [data-draft='wraith']").is_visible()
+        assert page.locator("#profile .proto-actions [data-tab='builds']").is_visible()
+        assert page.locator("#profile [data-draft]:visible").count() == 0
         # Sidebar-style paper actions retain keyboard focus and touch target size.
         primary = page.locator("#profile .proto-actions button.primary")
         secondary = page.locator("#profile .proto-actions button[data-compare]")
@@ -413,17 +414,26 @@ with sync_playwright() as p:
         page.evaluate("go('compare')")
         assert page.locator(".zip-versus").is_visible()
         assert page.locator(".zip-compare-stamp").count() == 4
+        assert page.locator("[data-nav='draft']").count() == 0
+        assert page.locator("[data-go='draft']:visible,[data-draft]:visible").count() == 0
         page.evaluate("go('draft')")
-        page.locator("#offer1 + .ux-selection").click()
-        page.locator("#ux-picker").wait_for(state="visible")
-        assert page.locator("#ux-picker [aria-label='Item tier']").count() == 1
-        assert page.locator("#ux-picker [aria-label='Item color']").count() == 1
-        page.locator("#ux-picker .ux-pick").first.hover()
-        tip.wait_for(state="visible")
-        page.locator("#ux-picker .ux-pick").first.click()
-        assert not tip.is_visible()
-        assert page.locator("#offer1").input_value()
+        page.wait_for_function("location.hash==='#heroes' && !document.getElementById('heroes').hidden")
+        assert not page.locator("#draft").is_visible()
         page.evaluate("go('hero/wraith/builds')")
+        page.locator(".mb-next").wait_for()
+        assert page.locator(".mb-root").evaluate("e=>e.firstElementChild.classList.contains('mb-next')")
+        assert page.locator(".mb-next h3").inner_text() == "Look for these first"
+        assert page.locator(".mb-next .mb-effect").count() == page.locator(".mb-next .mb-toggle").count()
+        assert page.locator(".mb-stage .mb-priority").count() >= 1
+        assert page.locator(".mb-stage").evaluate_all("""stages => stages.every(stage => {
+            const names=[...stage.querySelectorAll('.mb-toggle')].map(b=>b.dataset.matchName);
+            const scores=names.map(n=>scoreItem(currentHero,I.get(n),buildStyle,'',[]).score);
+            return scores.every((s,i)=>i===0||s<=scores[i-1]);
+        })""")
+        page.locator(".mb-counters").click()
+        page.wait_for_function("profileTab==='counters'")
+        page.evaluate("go('hero/wraith/builds')")
+        page.locator(".mb-root").wait_for()
         match_tile = page.locator(".mb-toggle[data-item-tip]").first
         match_tile.scroll_into_view_if_needed()
         page.mouse.move(1, 1)
