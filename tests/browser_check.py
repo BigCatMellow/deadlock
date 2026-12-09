@@ -345,6 +345,16 @@ with sync_playwright() as p:
         assert page.locator(".ux-weapon-panel, .ux-modebar, .ux-active").count() == 0
         page.locator("#filterToggle").click()
         page.locator("#ux-filters").wait_for(state="visible")
+        hero_options = page.locator('#ux-filters .ux-chip-row button')
+        assert hero_options.evaluate_all("""buttons => buttons.every(b => {
+            const range = document.createRange(); range.selectNodeContents(b);
+            return range.getClientRects().length === 1 && b.scrollWidth <= b.clientWidth;
+        })"""), f"{width}px: hero filter label wrapped or overflowed"
+        assert page.locator('#ux-filters').evaluate('e => e.scrollWidth <= e.clientWidth')
+        hero_filter_format = hero_options.first.evaluate("""e => {
+            const s = getComputedStyle(e);
+            return [s.font, s.textTransform, s.letterSpacing, s.minHeight, s.padding, s.borderRadius];
+        }""")
         page.keyboard.press("Escape")
         assert not page.locator("#ux-filters").is_visible()
         assert page.locator("#filterToggle").evaluate("(e)=>document.activeElement===e")
@@ -371,6 +381,10 @@ with sync_playwright() as p:
         page.locator("#itemFilterToggle").click()
         filters = page.locator("#ux-item-filters")
         filters.wait_for(state="visible")
+        assert filters.locator('.ux-item-filter-options button').first.evaluate("""e => {
+            const s = getComputedStyle(e);
+            return [s.font, s.textTransform, s.letterSpacing, s.minHeight, s.padding, s.borderRadius];
+        }""") == hero_filter_format, "hero and item filter option formatting differs"
         # Keep every option on one line, including the longest purpose labels.
         assert filters.locator('.ux-item-filter-options button').evaluate_all("""buttons => buttons.every(b => {
             const range = document.createRange(); range.selectNodeContents(b);
