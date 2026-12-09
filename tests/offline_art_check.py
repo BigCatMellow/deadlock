@@ -16,7 +16,8 @@ with sync_playwright() as p:
         page.goto(HTML + "#home")
         page.wait_for_function("Boolean(window.CompanionUX)")
         page.evaluate("artSet(true)")
-        assert page.evaluate("Object.keys(artEmbedded).length") == 400
+        assert page.evaluate("Object.keys(artEmbedded).length") == 444
+        assert page.evaluate("heroes.every(h => safeData(artEmbedded[artKey('profile', h.name)]) && artEmbedded[artKey('profile', h.name)] !== artEmbedded[artKey('hero', h.name)])")
         if width>760:
             logo=page.locator("#nav .ux-sidebar-brand img[data-art='logo']")
             page.wait_for_function("""() => {

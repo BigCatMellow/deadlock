@@ -208,7 +208,7 @@ def verify():
             assert list(im.size)==a["dimensions"]
             im.verify()
         counts[a["category"]] += 1
-    assert paths == {p for p in OUT.rglob("*") if p.suffix in {".png",".jpg"}}
+    assert paths == {p for p in OUT.rglob("*") if p.suffix in {".png",".jpg",".webp"}}
     assert sum(p.stat().st_size for p in paths) <= 70*1024*1024
     print("VERIFIED IMAGE COUNTS",json.dumps(dict(counts),sort_keys=True),flush=True)
     print("VERIFIED BYTES",sum(p.stat().st_size for p in paths),flush=True)

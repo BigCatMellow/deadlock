@@ -28,11 +28,14 @@ def pack(root, html):
         | {"ability:" + norm(h["name"]) + ":" + norm(a["name"]) for h in data["heroes"] for a in h["abilities"]}
         | {"item:" + norm(i["name"]) for i in data["items"]}
     )
+    profiles = {"profile:" + norm(h["name"]) for h in data["heroes"]}
     packed = {}
     for asset in manifest["assets"]:
         cat, name = asset["category"], asset["name"]
         if cat == "hero-card":
             key = "hero:" + norm(name)
+        elif cat == "hero-render":
+            key = "profile:" + norm(name)
         elif cat == "ability":
             key = "ability:" + norm(asset["hero"]) + ":" + norm(name)
         elif cat == "item":
@@ -51,7 +54,7 @@ def pack(root, html):
         assert key not in packed, key
         packed[key] = "data:image/" + mime + ";base64," + base64.b64encode(raw).decode("ascii")
     assert expected - packed.keys() == MISSING, sorted(expected - packed.keys())
-    assert packed.keys() - expected == set(PROMOTIONAL.values()) | {"city:" + k for k in SCENES}
+    assert packed.keys() - expected == set(PROMOTIONAL.values()) | {"city:" + k for k in SCENES} | profiles
     return packed
 
 def embed(root, html):

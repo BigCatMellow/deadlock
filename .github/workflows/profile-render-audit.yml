@@ -1,0 +1,46 @@
+name: Collect and verify profile render candidates
+on:
+  push:
+    branches: [art/profile-render-audit]
+    paths: ["docs/collect-profile-art.py", ".github/workflows/profile-render-audit.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: deadlock-profile-render-audit
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.repository == 'BigCatMellow/deadlock' && github.ref == 'refs/heads/art/profile-render-audit'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install Pillow playwright
+      - run: python docs/collect-profile-art.py
+      - run: python tests/build.py
+      - run: python tests/check.py
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/offline_art_check.py
+      - run: python tests/browser_check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: profile-render-review
+          path: profile-art-review/
+          if-no-files-found: warn
+      - name: Commit candidates to review branch only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- docs/wiki/art/game dist/Deadlock_Companion.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Collect technically verified profile selection artwork"
+          git push origin HEAD:refs/heads/art/profile-render-audit
