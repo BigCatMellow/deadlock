@@ -841,25 +841,33 @@ html.art-disabled .ux-dialog-body::before{display:none}
     #profile .proto-actions .star{position:static!important;width:auto!important;height:auto!important;padding:8px 13px!important;min-width:44px;line-height:1.3}
     #profile .proto-actions .star::after{content:" Favorite";font:700 .85rem/1 var(--game-head);color:var(--fg)}
     #profile .tabbar{gap:2px;margin-bottom:14px}#profile .tabbar button{min-height:44px;flex:1 1 100px;font-family:var(--game-head);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-    /* Ability dossiers: clear identity band, then a quieter equipment reference. */
-    #profile .proto-ability-panel .ability{display:block;min-width:0;border:1px solid var(--line);border-radius:4px;padding:0;margin:0 0 20px;background:var(--surface)}
-    #profile .proto-ability-panel .ability:last-child{margin-bottom:0}
-    #profile .proto-ability-header{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;padding:16px;border-inline-start:3px solid var(--zip-brass-lo);border-radius:3px 3px 0 0;background:var(--surface2)}
-    #profile .proto-ability-header .avatar{border-radius:50%;width:76px;height:76px;flex:none;align-self:center;font-size:1.4rem}
-    #profile .proto-ability-copy{min-width:0;overflow-wrap:anywhere}
-    #profile .proto-ability-slot{display:inline;margin-inline-end:8px;color:var(--muted);font:700 .7rem/1.3 var(--game-head);letter-spacing:.08em;text-transform:uppercase}
-    #profile .proto-ability-panel .ability h3{display:inline;font-size:.84rem;font-weight:500;margin:0;line-height:1.4;color:var(--muted)}
-    #profile .proto-ability-panel .ability p{margin:0;line-height:1.5}
-    #profile .proto-ability-panel .proto-ability-copy p{font-size:1.16rem;font-weight:650;line-height:1.4;color:var(--fg);margin:7px 0 0}
-    #profile .proto-synergy-note{font-size:.85rem;color:var(--muted);margin:0 0 18px}
-    #profile .proto-synergy{border-top:1px solid var(--line);padding:13px 16px 16px;min-width:0}
-    #profile .proto-synergy h4{color:var(--game-title);font-family:var(--game-head);margin:0 0 10px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
-    #profile .proto-synergy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px 18px}
-    #profile .proto-synergy-item{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:6px;min-width:0;padding:0 0 0 10px;border-inline-start:1px solid var(--line)}
-    #profile .proto-synergy-item .itembtn{justify-self:start;max-width:100%;min-height:44px;white-space:normal;text-align:left;overflow-wrap:anywhere}
-    #profile .proto-synergy-item .item-art{flex-shrink:0;width:26px;height:26px}
-    #profile .proto-synergy-item .proto-synergy-reason{font-size:.82rem;color:var(--muted);overflow-wrap:anywhere}
-    @media(max-width:480px){#profile .proto-ability-header{grid-template-columns:60px minmax(0,1fr);gap:12px;padding:12px}#profile .proto-ability-header .avatar{width:60px;height:60px}#profile .proto-ability-panel .proto-ability-copy p{font-size:1.06rem}#profile .proto-synergy{padding:12px}#profile .proto-ability-panel .ability{margin-bottom:16px}}
+    /* Collectible ability cards: recognize the icon, read the effect, then consult pairings. */
+    #profile .proto-ability-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 18px;container-type:inline-size}
+    #profile .proto-ability-panel .ability{display:flex;flex-direction:column;min-width:0;border:1px solid var(--game-frame);border-radius:4px;padding:0;margin:0;background:var(--surface);overflow-wrap:anywhere}
+    #profile .proto-ability-header{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:16px 12px 18px;text-align:center;background:var(--surface2);border-radius:3px 3px 0 0}
+    #profile .proto-ability-slot{color:var(--game-title);font:700 .75rem/1.3 var(--game-head);letter-spacing:.1em;text-transform:uppercase}
+    #profile .proto-ability-detail{display:grid;place-items:center;padding:0;width:96px;height:96px;border:1px solid var(--game-frame);border-radius:50%!important;background:var(--surface);color:var(--fg)}
+    #profile .proto-ability-detail .avatar{width:90px;height:90px;border-radius:50%;border:0;font-size:1.8rem}
+    #profile .proto-ability-detail:focus-visible,#profile .proto-synergy-item button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    #profile .proto-ability-copy{width:100%;min-width:0}
+    #profile .proto-ability-name{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    #profile .proto-ability-panel .proto-ability-copy p{font-size:1.12rem;font-weight:650;line-height:1.4;color:var(--fg);margin:0}
+    #profile .proto-synergy-note{font-size:.8rem;color:var(--muted);margin:0 0 12px}
+    #profile .proto-synergy{border-top:1px solid var(--line);padding:10px 12px 12px;min-width:0;text-align:center}
+    #profile .proto-synergy h4{color:var(--muted);font-family:var(--game-head);margin:0 0 8px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+    #profile .proto-synergy-grid{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+    #profile .proto-synergy-item{min-width:0;max-width:100%;display:flex}
+    #profile .proto-synergy-item .itembtn{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-width:48px;min-height:48px;padding:5px;margin:0;border-radius:4px;white-space:normal;overflow-wrap:anywhere}
+    #profile .proto-synergy-item .item-art{width:36px;height:36px;flex:none;margin:0}
+    #profile .proto-pair-name{display:none}
+    /* Missing or disabled art must not turn distinct items into indistinguishable tier numbers. */
+    #profile .proto-synergy-item .itembtn:not(:has(img.ready)) .proto-pair-name{display:block;font-size:.74rem;line-height:1.3;text-align:left}
+    #profile .proto-synergy-item .itembtn:not(:has(img.ready)){gap:6px}
+    html.art-disabled #profile .proto-synergy-item .item-art{display:none}
+    html.art-disabled #profile .proto-pair-name{display:block;font-size:.8rem}
+    #companion-item-tooltip .tip-pairing{margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}
+    #companion-item-tooltip .tip-pairing strong{font-size:.8rem;color:var(--game-title)}
+    @media(max-width:760px){#profile .proto-ability-cards{grid-template-columns:minmax(0,1fr)}#profile .proto-ability-detail{width:82px;height:82px}#profile .proto-ability-detail .avatar{width:76px;height:76px}}
     #profile .mb-summary,#profile .mb-item{border-radius:4px}#profile .mb-stage h3{color:var(--game-title);font-family:var(--game-head);letter-spacing:.06em;text-transform:uppercase}
     #profile .proto-counter-panel .itembtn{min-height:44px;border-radius:3px}
     #profile .proto-copy>p[hidden],#profile .proto-overview button[hidden]{display:none!important}
@@ -5668,25 +5676,39 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
         panel.classList.add('proto-ability-panel');
         const note=make('p','proto-synergy-note','Optional item pairings • Based on the retained ability and item descriptions. Check live scaling, eligibility and triggers; these are not a purchase order.');
         panel.querySelector('h2')?.after(note);
+        const cards=make('div','proto-ability-cards');
+        note.after(cards);
         [...panel.querySelectorAll('.ability')].forEach((row,i)=>{
           const ability=h.abilities[i];if(!ability)return;
-          // Keep the ability identity and effect together, separate from optional equipment.
           const [icon,copy]=row.children;
           const header=make('div','proto-ability-header');
           const slot=make('span','proto-ability-slot','Ability '+String(i+1).padStart(2,'0'));
-          copy.classList.add('proto-ability-copy');copy.prepend(slot);
-          header.append(icon,copy);row.prepend(header);
+          const trigger=make('button','proto-ability-detail');trigger.type='button';
+          trigger.dataset.abilityTip=ability.name;trigger.dataset.abilityEffect=ability.effect;trigger.dataset.abilitySlot=slot.textContent;
+          trigger.setAttribute('aria-label',slot.textContent+': '+ability.name+' — details');
+          // Use the existing official ability art and numbered fallback, not new imagery.
+          const art=make('span',icon.className);art.append(...icon.childNodes);
+          trigger.append(art);trigger.onclick=()=>window.CompanionItemTips?.activate(trigger);
+          copy.classList.add('proto-ability-copy');
+          copy.querySelector('h3').classList.add('proto-ability-name');
+          header.append(slot,trigger,copy);row.replaceChildren(header);
           const suggestions=abilityItems(h.id,ability.name,n=>I.get(n));
-          if(!suggestions.length)return;
-          const section=make('section','proto-synergy');section.setAttribute('aria-label','Item pairings for '+ability.name);
-          section.append(make('h4','','Pairs well with'));
-          const grid=make('div','proto-synergy-grid');
-          for(const {item,reason} of suggestions){
-            const entry=make('div','proto-synergy-item');
-            entry.innerHTML=itemButton(item.name);
-            entry.append(make('p','proto-synergy-reason',reason));grid.append(entry);
+          if(suggestions.length){
+            const section=make('section','proto-synergy');section.setAttribute('aria-label','Item pairings for '+ability.name);
+            section.append(make('h4','','Pairs well with'));
+            const grid=make('div','proto-synergy-grid');
+            for(const {item,reason} of suggestions){
+              const entry=make('div','proto-synergy-item');
+              const button=make('button','itembtn '+item.color.toLowerCase());button.type='button';
+              button.dataset.item=item.name;button.dataset.pairingAbility=ability.name;button.dataset.pairingReason=reason;
+              button.setAttribute('aria-label',item.name+' — pairing with '+ability.name);
+              button.innerHTML=itemArt(item);
+              button.append(make('span','proto-pair-name',item.name));
+              entry.append(button);grid.append(entry);
+            }
+            section.append(grid);row.append(section);
           }
-          section.append(grid);row.append(section);
+          cards.append(row);
         });
       }
       if(profileTab==='counters')panel.classList.add('proto-counter-panel');
@@ -6108,8 +6130,9 @@ window.DeadlockHandbookSources={
   // Unverified items use the existing qualitative effect; never infer numbers from category or tier.
   const itemStats={"Close Quarters":[["+20%","Melee resistance"],["+20%","Weapon damage within 15 m"]],"Extended Magazine":[["+30%","Max ammo"],["+8%","Weapon damage"]],"Extra Health":[["+210","Bonus health"]],"Extra Spirit":[["+10","Spirit power"]],"High-Velocity Rounds":[["+45%","Bullet velocity"],["+8%","Weapon damage"]],"Rapid Rounds":[["+9%","Fire rate"]]};
   let anchor=null,shownName='',timer=null,pointerKind='mouse';
-  const target=e=>e instanceof Element?e.closest('button[data-item],button[data-item-tip]'):null;
+  const target=e=>e instanceof Element?e.closest('button[data-item],button[data-item-tip],button[data-ability-tip]'):null;
   const itemFor=b=>b&&I.get(b.dataset.itemTip||b.dataset.item);
+  const contentFor=b=>b?.dataset.abilityTip?{name:b.dataset.abilityTip,effect:b.dataset.abilityEffect,ability:true}:itemFor(b);
   const node=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n};
   function clearTimer(){if(timer!==null){clearTimeout(timer);timer=null}}
   function detachDescription(b){if(!b)return;const ids=(b.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id&&id!==tip.id);if(ids.length)b.setAttribute('aria-describedby',ids.join(' '));else b.removeAttribute('aria-describedby')}
@@ -6128,28 +6151,40 @@ window.DeadlockHandbookSources={
     tip.style.top=Math.max(pad,Math.min(y,innerHeight-h-pad))+'px';
   }
   function show(b){
-    const item=itemFor(b);if(!item||!b.isConnected||b.closest('[hidden]')||b.disabled)return;
+    const item=contentFor(b);if(!item||!b.isConnected||b.closest('[hidden]')||b.disabled)return;
     hover.cancel();clearTimer();
     if(anchor===b&&shownName===item.name&&!tip.hidden){position(b);return}
     hide();anchor=b;shownName=item.name;
     const modal=b.closest('dialog[open]'),host=modal||document.body;if(tip.parentElement!==host)host.append(tip);
-    const head=node('div','tip-head'),art=node('div');art.innerHTML=itemArt(item);const meta=node('div');
-    const category=cats[colors.indexOf(item.color)],tier=item.tier===5?'Street Brawl legendary':'Tier '+item.tier+' · '+[800,1600,3200,6400][item.tier-1].toLocaleString()+' souls (standard)';
-    meta.append(node('h3','',item.name),node('div','tip-meta',category+' · '+tier));
-    head.append(art,meta);tip.dataset.color=item.color;tip.replaceChildren(head,node('p','',item.effect));
-    const stats=itemStats[item.name];
-    if(stats){
-      const list=node('dl','tip-stats');
-      for(const [value,label] of stats){list.append(node('dt','',label),node('dd','',value))}
-      tip.append(list);
-      tip.append(node('p','tip-note','Default stats · Dec 8, 2026 snapshot'));
-    }else tip.append(node('p','tip-note',item.limited?'Exact effect or trigger not verified.':'Exact numerical stats not yet verified.'));
+    const head=node('div','tip-head'),meta=node('div');
+    if(item.ability){
+      delete tip.dataset.color;
+      meta.append(node('h3','',item.name),node('div','tip-meta',b.dataset.abilitySlot||'Ability'));
+      head.append(meta);tip.replaceChildren(head,node('p','',item.effect));
+    }else{
+      const art=node('div');art.innerHTML=itemArt(item);
+      const category=cats[colors.indexOf(item.color)],tier=item.tier===5?'Street Brawl legendary':'Tier '+item.tier+' · '+[800,1600,3200,6400][item.tier-1].toLocaleString()+' souls (standard)';
+      meta.append(node('h3','',item.name),node('div','tip-meta',category+' · '+tier));
+      head.append(art,meta);tip.dataset.color=item.color;tip.replaceChildren(head,node('p','',item.effect));
+      if(b.dataset.pairingReason){
+        const pairing=node('div','tip-pairing');
+        pairing.append(node('strong','','Pairs with '+b.dataset.pairingAbility),node('p','',b.dataset.pairingReason));
+        tip.append(pairing);
+      }
+      const stats=itemStats[item.name];
+      if(stats){
+        const list=node('dl','tip-stats');
+        for(const [value,label] of stats){list.append(node('dt','',label),node('dd','',value))}
+        tip.append(list);
+        tip.append(node('p','tip-note','Default stats · Dec 8, 2026 snapshot'));
+      }else tip.append(node('p','tip-note',item.limited?'Exact effect or trigger not verified.':'Exact numerical stats not yet verified.'));
+    }
     const ids=new Set((b.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean));ids.add(tip.id);b.setAttribute('aria-describedby',[...ids].join(' '));
     tip.hidden=false;position(b);if(supportsPopover)tip.showPopover();
     position(b);artRefresh();
   }
   function activate(b){
-    if(!itemFor(b))return;
+    if(!contentFor(b))return;
     if(pointerKind==='touch'&&anchor===b&&!tip.hidden){hide();return}
     show(b);
   }
@@ -6162,7 +6197,7 @@ window.DeadlockHandbookSources={
     pointerKind=e.pointerType||'mouse';
     if(tip.contains(e.target)){hover.cancel();clearTimer();return}
     const b=target(e.target);
-    if(!b||!itemFor(b)||b.disabled)return;
+    if(!b||!contentFor(b)||b.disabled)return;
     if(anchor===b&&!tip.hidden){clearTimer();return}
     if(anchor)hide();
     hover.start(b);
@@ -6195,7 +6230,7 @@ window.DeadlockHandbookSources={
   window.addEventListener('blur',hide);
   window.addEventListener('scroll',e=>{if(tip.contains(e.target))return;const pending=hover.target;hover.cancel();if(pending?.matches(':hover')&&pending.isConnected&&!pending.closest('[hidden]'))hover.start(pending);if(!anchor)return;const r=anchor.getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight||r.right<=0||r.left>=innerWidth)hide();else position(anchor)},true);
   // DOM changes from filtering or tab switches must not leave a stale tooltip.
-  new MutationObserver(()=>{const pending=hover.target;if(pending&&(!pending.isConnected||pending.closest('[hidden]')||!itemFor(pending)||pending.disabled))hover.cancel();if(anchor&&(!anchor.isConnected||anchor.closest('[hidden]')||itemFor(anchor)?.name!==shownName))hide()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','data-item-tip']});
+  new MutationObserver(()=>{const pending=hover.target;if(pending&&(!pending.isConnected||pending.closest('[hidden]')||!contentFor(pending)||pending.disabled))hover.cancel();if(anchor&&(!anchor.isConnected||anchor.closest('[hidden]')||contentFor(anchor)?.name!==shownName))hide()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','data-item-tip','data-ability-tip']});
   window.CompanionItemTips={activate,hide};
 })();
 
