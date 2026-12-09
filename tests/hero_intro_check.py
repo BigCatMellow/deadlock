@@ -39,7 +39,9 @@ def run(width, height, browser):
     def overlays():
         return page.locator(".dc-intro").count()
 
-    def wait_clear(limit=3.2):
+    def wait_clear(limit=None):
+        if limit is None:  # the intro's own absolute cap
+            limit = page.evaluate("CompanionHeroIntro.TIMING.cap") / 1000
         t = time.time()
         page.wait_for_function("document.querySelectorAll('.dc-intro').length === 0", timeout=int(limit * 1000))
         return time.time() - t
@@ -68,7 +70,7 @@ def run(width, height, browser):
     assert page.evaluate("location.hash") == "#hero/warden"
     page.wait_for_function("!document.getElementById('profile').hidden && document.querySelector('.dc-intro')", timeout=300)
     assert page.locator("#profile h1").first.inner_text().strip().lower() == "warden", "destination page renders underneath"
-    page.wait_for_timeout(1450)
+    page.wait_for_timeout(1600)
     nm = page.locator(".dc-intro .dc-intro-name").bounding_box()
     assert nm and nm["x"] >= 0 and nm["x"] + nm["width"] <= width + 1, f"name inside viewport {nm}"
     assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2

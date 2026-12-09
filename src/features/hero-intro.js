@@ -6,15 +6,24 @@
   'use strict';
 
   // Stage durations in ms. A: the figure enters alone. B: the backdrop builds behind it,
-  // then the name, then a hold. C: everything leaves to the right.
-  const TIMING = { enter: 550, reveal: 1550, exit: 400, dismiss: 180, intent: 600 };
-  TIMING.total = TIMING.enter + TIMING.reveal + TIMING.exit;
-  TIMING.cap = TIMING.total + 1500; // absolute backstop; the main cap runs from the animation's real start
+  // then the name, then a hold. C: the card breaks down in reverse order, piece by piece.
   // Start/end (ms from the click) of each element in stage B. Tune feel here.
   const STEPS = {
     scrim: [300, 900], backdrop: [450, 1050], arch: [600, 1000], frame: [950, 1250],
     burst: [800], name: [950, 1350], rules: [1000, 1350, 80], sub: [1150, 1500]
   };
+  // Stage C, ms from the start of the exit. Everything leaves the way it came in, in
+  // reverse order (text, frame, sunburst, arch, then the backdrop shrinks back into the
+  // figure). Only the character bounces out: it winds up left by `pull`, then exits right.
+  const EXIT = {
+    sub: [0, 200], rules: [60, 320, 60], name: [120, 440], frame: [260, 460],
+    burst: [300, 660], arch: [380, 660], backdrop: [450, 900],
+    figure: [800, 950, 1250], pull: '-3.5vw'
+  };
+  const TIMING = { enter: 550, reveal: 1550, dismiss: 180, intent: 600 };
+  TIMING.exit = EXIT.figure[2];
+  TIMING.total = TIMING.enter + TIMING.reveal + TIMING.exit;
+  TIMING.cap = TIMING.total + 1500; // absolute backstop; the main cap runs from the animation's real start
   const STORE = 'deadlock-hero-intro-enabled';
 
   // Prototype set. Keys are normalized hero names. Artwork is the dedicated
@@ -48,7 +57,7 @@
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { TIMING, STEPS, HEROES, STORE, norm, targetOf, currentHeroId, decide };
+    module.exports = { TIMING, STEPS, EXIT, HEROES, STORE, norm, targetOf, currentHeroId, decide };
     return;
   }
 
@@ -172,8 +181,8 @@
     doc.body.append(parts.rootEl);
     fitName(parts.name);
     const T = TIMING.total, k = ms => Math.min(1, ms / T);
-    const E = k(TIMING.enter), X = k(TIMING.enter + TIMING.reveal);
-    const out = 'cubic-bezier(.16,.84,.3,1)', inn = 'cubic-bezier(.62,0,.84,.4)', soft = 'cubic-bezier(.3,.6,.3,1)';
+    const E = k(TIMING.enter);
+    const out = 'cubic-bezier(.16,.84,.3,1)', soft = 'cubic-bezier(.3,.6,.3,1)';
     const run = (node, frames) => { const an = node.animate(frames, { duration: T, fill: 'both' }); a.anims.push(an); return an; };
     // Backdrop grows outward from behind the figure (centre of its arch).
     const r = parts.arch.getBoundingClientRect();
@@ -181,64 +190,72 @@
     const at = 'at ' + cx + 'px ' + cy + 'px';
     const reach = Math.ceil(Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy))) + 4;
     const grain = parseFloat(getComputedStyle(parts.grain).opacity) || 0;
-    // C: the whole card leaves toward the right, revealing the page.
-    const lead = run(parts.panel, [
-      { offset: 0, transform: 'translate3d(0,0,0)' },
-      { offset: X, transform: 'translate3d(0,0,0)', easing: inn },
-      { offset: 1, transform: 'translate3d(101%,0,0)' }]);
     const S = STEPS;
+    // C: times for the exit, measured from the end of the hold.
+    const H = TIMING.enter + TIMING.reveal, x = ms => k(H + ms), C = EXIT;
+    const back = 'cubic-bezier(.5,0,.75,.2)';
     run(parts.scrim, [
       // Dims the page enough for the lone figure to read, but stays translucent so the
       // backdrop is seen growing out from behind the character.
       { offset: 0, opacity: 0, easing: out }, { offset: k(S.scrim[0]), opacity: .45, easing: soft }, { offset: k(S.scrim[1]), opacity: .7 },
-      { offset: X, opacity: .7, easing: 'ease-in' }, { offset: 1, opacity: 0 }]);
-    // A: the character arrives alone, left to right, over the page.
-    run(parts.fig, [
+      { offset: x(C.backdrop[0]), opacity: .7, easing: 'ease-in-out' }, { offset: x(C.figure[1]), opacity: .45, easing: 'ease-in' },
+      { offset: 1, opacity: 0 }]);
+    // A: the character arrives alone, left to right, over the page. It leaves last with a
+    // bounce: a small wind-up to the left, then off to the right.
+    const lead = run(parts.fig, [
       { offset: 0, transform: 'translate3d(-62vw,0,0) scale(1)', easing: out },
       { offset: E, transform: 'translate3d(0,0,0) scale(1.015)', easing: soft },
-      { offset: X, transform: 'translate3d(0,0,0) scale(1)', easing: inn },
-      { offset: 1, transform: 'translate3d(5vw,0,0) scale(1)' }]);
-    // B: the backdrop loads behind them: ground, arch, sunburst, frame.
+      { offset: x(C.figure[0]), transform: 'translate3d(0,0,0) scale(1)', easing: 'cubic-bezier(.3,0,.35,1)' },
+      { offset: x(C.figure[1]), transform: 'translate3d(' + C.pull + ',0,0) scale(1)', easing: 'cubic-bezier(.42,0,.68,.32)' },
+      { offset: 1, transform: 'translate3d(110vw,0,0) scale(1)' }]);
+    // B: the backdrop loads behind them: ground, arch, sunburst, frame. C reverses each.
+    const none = 'circle(0% ' + at + ')', full = 'circle(' + reach + 'px ' + at + ')';
+    const grow = 'cubic-bezier(.45,.05,.35,1)';
     run(parts.bg, [
-      { offset: 0, clipPath: 'circle(0% ' + at + ')' },
-      { offset: k(S.backdrop[0]), clipPath: 'circle(0% ' + at + ')', easing: 'cubic-bezier(.45,.05,.35,1)' },
-      { offset: k(S.backdrop[1]), clipPath: 'circle(' + reach + 'px ' + at + ')' },
-      { offset: 1, clipPath: 'circle(' + reach + 'px ' + at + ')' }]);
+      { offset: 0, clipPath: none },
+      { offset: k(S.backdrop[0]), clipPath: none, easing: grow },
+      { offset: k(S.backdrop[1]), clipPath: full },
+      { offset: x(C.backdrop[0]), clipPath: full, easing: grow },
+      { offset: x(C.backdrop[1]), clipPath: none }, { offset: 1, clipPath: none }]);
     run(parts.grain, [
       { offset: 0, opacity: 0 }, { offset: k(S.backdrop[0]), opacity: 0, easing: out },
-      { offset: k(S.backdrop[1]), opacity: grain }, { offset: 1, opacity: grain }]);
+      { offset: k(S.backdrop[1]), opacity: grain },
+      { offset: x(C.backdrop[0]), opacity: grain, easing: back },
+      { offset: x(C.backdrop[1]), opacity: 0 }, { offset: 1, opacity: 0 }]);
+    const archOff = { transform: 'translate3d(0,3vh,0) scale(.96)', opacity: 0 }, archOn = { transform: 'translate3d(0,0,0) scale(1)', opacity: 1 };
     run(parts.arch, [
-      { offset: 0, transform: 'translate3d(0,3vh,0) scale(.96)', opacity: 0 },
-      { offset: k(S.arch[0]), transform: 'translate3d(0,3vh,0) scale(.96)', opacity: 0, easing: out },
-      { offset: k(S.arch[1]), transform: 'translate3d(0,0,0) scale(1)', opacity: 1 },
-      { offset: X, transform: 'translate3d(0,0,0) scale(1)', opacity: 1, easing: inn },
-      { offset: 1, transform: 'translate3d(2vw,0,0) scale(1)', opacity: 1 }]);
+      { offset: 0, ...archOff }, { offset: k(S.arch[0]), ...archOff, easing: out },
+      { offset: k(S.arch[1]), ...archOn }, { offset: x(C.arch[0]), ...archOn, easing: back },
+      { offset: x(C.arch[1]), ...archOff }, { offset: 1, ...archOff }]);
     run(parts.frame, [
       { offset: 0, opacity: 0 }, { offset: k(S.frame[0]), opacity: 0, easing: out },
-      { offset: k(S.frame[1]), opacity: 1 }, { offset: 1, opacity: 1 }]);
+      { offset: k(S.frame[1]), opacity: 1 }, { offset: x(C.frame[0]), opacity: 1, easing: back },
+      { offset: x(C.frame[1]), opacity: 0 }, { offset: 1, opacity: 0 }]);
+    const burstOff = { transform: 'rotate(-7deg) scale(1.08)', opacity: 0 }, burstOn = { transform: 'rotate(0deg) scale(1)', opacity: 1 };
     run(parts.burst, [
-      { offset: 0, transform: 'rotate(-7deg) scale(1.08)', opacity: 0 },
-      { offset: k(S.burst[0]), transform: 'rotate(-7deg) scale(1.08)', opacity: 0, easing: soft },
-      { offset: X, transform: 'rotate(0deg) scale(1)', opacity: 1 },
-      { offset: 1, transform: 'rotate(0deg) scale(1)', opacity: 1 }]);
-    // Then the name, ornament and descriptor, held until the exit.
+      { offset: 0, ...burstOff }, { offset: k(S.burst[0]), ...burstOff, easing: soft },
+      { offset: k(H - 200), ...burstOn }, { offset: x(C.burst[0]), ...burstOn, easing: back },
+      { offset: x(C.burst[1]), ...burstOff }, { offset: 1, ...burstOff }]);
+    // Then the name, ornament and descriptor; on exit they wipe and fade back out.
+    const nameOff = { clipPath: 'inset(-10% 100% -10% 0)', transform: 'translate3d(-28px,0,0)' };
+    const nameOn = { clipPath: 'inset(-10% -2% -10% 0)', transform: 'translate3d(0,0,0)' };
     run(parts.name, [
-      { offset: 0, clipPath: 'inset(-10% 100% -10% 0)', transform: 'translate3d(-28px,0,0)' },
-      { offset: k(S.name[0]), clipPath: 'inset(-10% 100% -10% 0)', transform: 'translate3d(-28px,0,0)', easing: out },
-      { offset: k(S.name[1]), clipPath: 'inset(-10% -2% -10% 0)', transform: 'translate3d(0,0,0)' },
-      { offset: X, clipPath: 'inset(-10% -2% -10% 0)', transform: 'translate3d(0,0,0)', easing: inn },
-      { offset: 1, clipPath: 'inset(-10% -2% -10% 0)', transform: 'translate3d(9vw,0,0)' }]);
-    parts.rules.forEach((rule, i) => run(rule, [
-      { offset: 0, transform: 'scaleX(0)', opacity: 0 },
-      { offset: k(S.rules[0] + i * S.rules[2]), transform: 'scaleX(0)', opacity: 0, easing: out },
-      { offset: k(S.rules[1] + i * S.rules[2]), transform: 'scaleX(1)', opacity: 1 },
-      { offset: 1, transform: 'scaleX(1)', opacity: 1 }]));
+      { offset: 0, ...nameOff }, { offset: k(S.name[0]), ...nameOff, easing: out },
+      { offset: k(S.name[1]), ...nameOn }, { offset: x(C.name[0]), ...nameOn, easing: back },
+      { offset: x(C.name[1]), ...nameOff }, { offset: 1, ...nameOff }]);
+    parts.rules.forEach((rule, i) => {
+      const off = { transform: 'scaleX(0)', opacity: 0 }, on = { transform: 'scaleX(1)', opacity: 1 };
+      const leave = C.rules[0] + (1 - i) * C.rules[2]; // the lower rule arrived last, so it leaves first
+      run(rule, [
+        { offset: 0, ...off }, { offset: k(S.rules[0] + i * S.rules[2]), ...off, easing: out },
+        { offset: k(S.rules[1] + i * S.rules[2]), ...on }, { offset: x(leave), ...on, easing: back },
+        { offset: x(leave + C.rules[1] - C.rules[0]), ...off }, { offset: 1, ...off }]);
+    });
+    const subOff = { opacity: 0, transform: 'translate3d(0,10px,0)' }, subOn = { opacity: 1, transform: 'translate3d(0,0,0)' };
     run(parts.sub, [
-      { offset: 0, opacity: 0, transform: 'translate3d(0,10px,0)' },
-      { offset: k(S.sub[0]), opacity: 0, transform: 'translate3d(0,10px,0)', easing: out },
-      { offset: k(S.sub[1]), opacity: 1, transform: 'translate3d(0,0,0)' },
-      { offset: X, opacity: 1, transform: 'translate3d(0,0,0)', easing: inn },
-      { offset: 1, opacity: 1, transform: 'translate3d(7vw,0,0)' }]);
+      { offset: 0, ...subOff }, { offset: k(S.sub[0]), ...subOff, easing: out },
+      { offset: k(S.sub[1]), ...subOn }, { offset: x(C.sub[0]), ...subOn, easing: back },
+      { offset: x(C.sub[1]), ...subOff }, { offset: 1, ...subOff }]);
     lead.finished.then(() => { if (active === a) finish('complete'); }, () => {});
     // Hard cap: the layer can never outlive the sequence, even if animation events stall.
     // Measured from the animation's real start, because rendering the destination page can

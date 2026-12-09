@@ -1,12 +1,20 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
-const {TIMING,STEPS,HEROES,norm,targetOf,currentHeroId,decide}=require('../src/features/hero-intro.js');
+const {TIMING,STEPS,EXIT,HEROES,norm,targetOf,currentHeroId,decide}=require('../src/features/hero-intro.js');
 const html=fs.readFileSync(path.join(__dirname,'../src/index.html'),'utf8');
 const data=JSON.parse(html.match(/<script[^>]*id="data"[^>]*>([\s\S]*?)<\/script>/)[1]);
 
 // Timing: figure alone first, backdrop and name inside stage B, hard cap after the sequence.
 assert.equal(TIMING.total,TIMING.enter+TIMING.reveal+TIMING.exit);
-assert.ok(TIMING.total>=1500&&TIMING.total<=3000,TIMING.total);
+assert.ok(TIMING.total>=1500&&TIMING.total<=4000,TIMING.total);
+// Exit: pieces leave the way they came, in reverse order; only the figure bounces out last.
+const order=['sub','rules','name','frame','burst','arch','backdrop'].map(n=>EXIT[n][0]);
+assert.deepEqual([...order].sort((a,b)=>a-b),order,'reverse of arrival order');
+for(const n of ['sub','rules','name','frame','burst','arch','backdrop'])assert.ok(EXIT[n][1]>EXIT[n][0],n);
+const [fw,fp,fe]=EXIT.figure;
+assert.ok(fw>=EXIT.backdrop[0]&&fw<fp&&fp<fe,'figure winds up, then leaves, after the backdrop starts closing');
+assert.match(EXIT.pull,/^-\d/,'wind-up moves left');
+assert.equal(TIMING.exit,EXIT.figure[2]);
 assert.ok(TIMING.cap>TIMING.total+300&&TIMING.cap<=TIMING.total+2000);
 const holdEnd=TIMING.enter+TIMING.reveal;
 for(const [k,[a,b=a]] of Object.entries(STEPS)){assert.ok(a>0&&b<=holdEnd&&a<=b,k)}
