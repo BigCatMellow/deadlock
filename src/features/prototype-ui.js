@@ -105,15 +105,12 @@
         panel.classList.add('proto-ability-panel');
         const cards=make('div','proto-ability-cards');cards.setAttribute('role','list');cards.setAttribute('aria-label',h.name+' abilities');
         panel.querySelector('h2')?.after(cards);
-        const note=make('p','proto-synergy-note','Item icons show optional pairings. Select Items to turn a card over for the pairing reasons. Check live scaling, eligibility and triggers; these are not a purchase order.');
-        cards.after(note);
         [...panel.querySelectorAll('.ability')].forEach((row,i)=>{
           const ability=h.abilities[i];if(!ability)return;
           const [icon,copy]=row.children;
-          const suggestions=abilityItems(h.id,ability.name,n=>I.get(n));
-          const inner=make('div','ab-inner'),front=make('div','ab-face ab-front'),back=make('div','ab-face ab-back');
           const header=make('div','proto-ability-header');
           row.setAttribute('role','listitem');
+          if(ability.name.length>14)row.classList.add(ability.name.length>18?'ab-xlong':'ab-long');
           const slot='Ability '+String(i+1).padStart(2,'0');
           const trigger=make('button','proto-ability-detail');trigger.type='button';
           trigger.dataset.abilityTip=ability.name;trigger.dataset.abilityEffect=ability.effect;trigger.dataset.abilitySlot=slot;
@@ -145,48 +142,8 @@
           const caption=make('div','proto-ability-caption');caption.append(name);
           const artField=make('div','proto-ability-art-field');artField.append(trigger);
           const number=make('span','ab-num',String(i+1));number.setAttribute('aria-hidden','true');artField.append(number);
-          const toggle=make('button','ab-toggle','Items ↻');toggle.type='button';
-          toggle.setAttribute('aria-label','Show item pairings for '+ability.name);toggle.setAttribute('aria-controls','ab-back-'+i);toggle.setAttribute('aria-expanded','false');
-          artField.append(toggle);
-          const frame=make('div','proto-ability-frame');frame.append(artField,copy);
-          header.append(caption,frame);front.append(header);
-          const itemControl=(item,reason,compact)=>{
-            const button=make('button','itembtn '+item.color.toLowerCase());button.type='button';
-            button.dataset.item=item.name;button.dataset.pairingAbility=ability.name;button.dataset.pairingReason=reason;
-            button.setAttribute('aria-label',item.name+' — pairing with '+ability.name);
-            button.innerHTML=itemArt(item);button.append(make('span',compact?'proto-pair-name':'ab-pair-name',item.name));
-            return button;
-          };
-          const section=make('section','proto-synergy');section.setAttribute('aria-label','Item pairings for '+ability.name);
-          const grid=make('div','proto-synergy-grid');
-          for(const {item,reason} of suggestions){
-            const entry=make('div','proto-synergy-item');entry.append(itemControl(item,reason,true));grid.append(entry);
-          }
-          section.append(grid);front.append(section);
-          back.id='ab-back-'+i;back.setAttribute('role','group');back.setAttribute('aria-label','Item pairings for '+ability.name);
-          const backHeader=make('div','proto-ability-caption ab-back-caption');backHeader.append(make('h3','proto-ability-name','Pairs with'));
-          const backFrame=make('div','ab-back-frame'),list=make('ul','ab-pair-list');
-          for(const {item,reason} of suggestions){
-            const entry=make('li','ab-pair');
-            entry.append(itemControl(item,reason,false),make('p','ab-why',reason));list.append(entry);
-          }
-          if(!suggestions.length)list.append(make('li','ab-why','No suggestions available.'));
-          backFrame.append(list);
-          const returnButton=make('button','ab-back-btn','↺ '+ability.name);returnButton.type='button';returnButton.setAttribute('aria-label','Back to '+ability.name);
-          back.append(backHeader,backFrame,returnButton);
-          const flip=(on,focus)=>{
-            window.CompanionItemTips?.hide();
-            row.classList.toggle('is-flipped',on);toggle.setAttribute('aria-expanded',String(on));
-            // Move focus before hiding the old face from assistive technology.
-            const next=on?back:front,previous=on?front:back;
-            next.inert=false;next.setAttribute('aria-hidden','false');
-            if(focus)(on?returnButton:toggle).focus();
-            previous.inert=true;previous.setAttribute('aria-hidden','true');
-            if(on)artRefresh();
-          };
-          toggle.onclick=()=>flip(true,true);returnButton.onclick=()=>flip(false,true);
-          back.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();flip(false,true)}});
-          inner.append(front,back);row.replaceChildren(inner);cards.append(row);flip(false,false);
+          artField.prepend(caption);
+          header.append(artField,copy);row.replaceChildren(header);cards.append(row);
         });
       }
       if(profileTab==='counters')panel.classList.add('proto-counter-panel');

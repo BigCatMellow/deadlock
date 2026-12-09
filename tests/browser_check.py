@@ -241,13 +241,7 @@ with sync_playwright() as p:
         page.locator("#profile .proto-abilities button").first.click()
         page.locator("#profile .proto-ability-panel").wait_for()
         assert page.locator("#profile .proto-ability-panel .ability").count() == 4
-        pairings = page.locator("#profile .proto-ability-panel .proto-synergy")
-        assert pairings.count() == 4
-        assert page.locator("#profile .proto-synergy-item button[data-item]").count() == 8
-        assert page.locator("#profile .proto-synergy-item").evaluate_all("""rows => rows.every(row => {
-            const b = row.querySelector("button[data-item]");
-            return b && I.has(b.dataset.item) && b.dataset.pairingReason?.trim() && b.dataset.pairingAbility?.trim();
-        })""")
+        assert page.locator("#profile .proto-ability-cards :is(.itembtn,.ab-back,.ab-toggle,.ab-inner)").count()==0
         assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
         # Representative full card layouts, including art-off text fallback.
         for hero in ("wraith", "haze", "victor", "deadman-danny"):
@@ -257,18 +251,22 @@ with sync_playwright() as p:
             rows.first.wait_for()
             assert rows.count()==4
             assert rows.locator(".proto-ability-detail").evaluate_all("nodes=>nodes.map(n=>n.dataset.abilitySlot)")==["Ability 01","Ability 02","Ability 03","Ability 04"]
-            assert rows.locator(".ab-front .proto-ability-name").all_text_contents()==page.evaluate("currentHero.abilities.map(a=>a.name)")
+            assert rows.locator(".proto-ability-name").all_text_contents()==page.evaluate("currentHero.abilities.map(a=>a.name)")
             assert rows.locator(".proto-ability-copy p").all_text_contents()==page.evaluate("currentHero.abilities.map(a=>a.effect)")
-            # Cream frame, dark artwork, effect banner and visible item strip.
+            # Reference composition: top rule joins left border, right rule starts
+            # below the name, cream banner overlaps the reserved lower frame band.
             geometry=rows.evaluate_all("""rows=>rows.map(row=>{
-                const art=row.querySelector('.proto-ability-art-field'),icon=row.querySelector('.proto-ability-detail'),banner=row.querySelector('.proto-ability-copy'),items=row.querySelector('.proto-synergy'),name=row.querySelector('.ab-front .proto-ability-name');
-                const a=art.getBoundingClientRect(),i=icon.getBoundingClientRect(),b=banner.getBoundingClientRect(),f=items.getBoundingClientRect(),r=row.getBoundingClientRect(),n=name.getBoundingClientRect();
-                const ink=getComputedStyle(art).borderLeftColor,band=getComputedStyle(banner);
-                return {check:i.width>=110&&i.height>=110&&Math.abs(i.left+i.width/2-r.left-r.width/2)<=2&&
-                    n.bottom<=a.top+1&&i.top>=a.top-1&&i.bottom<=a.bottom+1&&Math.abs(b.top-a.bottom)<=1&&f.top>=b.bottom-1&&
-                    parseFloat(getComputedStyle(art).borderLeftWidth)>=6&&band.backgroundColor===ink&&band.color!==ink&&
-                    row.querySelector('.ab-back').inert&&!row.querySelector('.ab-front').inert,
-                    art:a.toJSON(),icon:i.toJSON(),banner:b.toJSON(),items:f.toJSON(),row:r.toJSON(),name:n.toJSON()};
+                const art=row.querySelector('.proto-ability-art-field'),icon=row.querySelector('.proto-ability-detail'),banner=row.querySelector('.proto-ability-copy'),caption=row.querySelector('.proto-ability-caption'),name=row.querySelector('.proto-ability-name');
+                const a=art.getBoundingClientRect(),i=icon.getBoundingClientRect(),b=banner.getBoundingClientRect(),r=row.getBoundingClientRect(),n=name.getBoundingClientRect(),c=caption.getBoundingClientRect();
+                const css=getComputedStyle(art),ink=css.borderLeftColor,band=getComputedStyle(banner),right=getComputedStyle(art,'::after'),top=getComputedStyle(caption,'::before');
+                const near=(x,y)=>Math.abs(x-y)<=2;
+                return {check:near(a.left,r.left)&&near(a.right+parseFloat(css.borderLeftWidth),r.right)&&i.width>=44&&near(i.width,i.height)&&Math.abs(i.left+i.width/2-(a.left+parseFloat(css.borderLeftWidth)+(a.width-parseFloat(css.borderLeftWidth))/2))<=2&&
+                    near(c.left,a.left)&&near(c.top,a.top)&&parseFloat(top.height)>0&&top.backgroundColor===ink&&
+                    parseFloat(right.top)>parseFloat(top.height)&&right.backgroundColor===ink&&
+                    n.right<=c.right+1&&n.left>=c.left&&n.width>0&&n.bottom<=a.top+parseFloat(right.top)+2&&
+                    i.bottom<=b.top+1&&b.left<a.left&&b.right>a.right&&b.top<a.bottom&&b.bottom>=a.bottom-2&&
+                    parseFloat(css.borderLeftWidth)>=6&&band.backgroundColor===ink&&band.color!==ink,
+                    art:a.toJSON(),icon:i.toJSON(),banner:b.toJSON(),row:r.toJSON(),name:n.toJSON(),caption:c.toJSON(),rightTop:right.top};
             })""")
             assert all(g["check"] for g in geometry), (width,hero,geometry)
             assert rows.evaluate_all("""(rows,desktop)=>{
@@ -276,25 +274,9 @@ with sync_playwright() as p:
                 return desktop?Math.abs(a.top-b.top)<=2&&Math.abs(c.top-d.top)<=2&&b.left>a.right&&c.top>a.bottom:
                     rows.every((e,i)=>!i||e.getBoundingClientRect().top>rows[i-1].getBoundingClientRect().bottom);
             }""",width>760)
-            assert rows.locator(".proto-synergy-item button").evaluate_all("""buttons=>buttons.every(b=>{
-                const r=b.getBoundingClientRect(),name=b.querySelector('.proto-pair-name');
-                return r.width>=44 && r.height>=44 && b.getAttribute('aria-label') && name && name.getBoundingClientRect().width>0;
-            })""")
+            assert rows.locator(":is(.itembtn,.ab-back,.ab-toggle,.ab-inner)").count()==0
             assert page.evaluate("document.documentElement.scrollWidth - innerWidth")<=2
-        # Reversing a card preserves curated pairings and restores focus.
-        first=page.locator(".proto-ability-cards .ability").first
-        original=first.locator(".proto-synergy-item button").evaluate_all("bs=>bs.map(b=>[b.dataset.item,b.dataset.pairingReason])")
-        first.locator(".ab-toggle").click()
-        assert first.locator(".ab-back").get_attribute("aria-hidden")=="false"
-        assert first.locator(".ab-front").evaluate("e=>e.inert")
-        assert first.locator(".ab-pair button").evaluate_all("bs=>bs.map(b=>[b.dataset.item,b.dataset.pairingReason])")==original
-        assert first.locator(".ab-why").all_text_contents()==[r[1] for r in original]
-        assert first.locator(".ab-back-btn").evaluate("e=>document.activeElement===e")
-        page.keyboard.press("Escape")
-        assert first.locator(".ab-front").get_attribute("aria-hidden")=="false"
-        assert first.locator(".ab-back").evaluate("e=>e.inert")
-        assert first.locator(".ab-toggle").evaluate("e=>document.activeElement===e")
-        # Both icon types share the existing delayed, focus-accessible tooltip.
+        # Ability details remain accessible without turning the card over.
         page.evaluate("go('hero/wraith/abilities')")
         page.wait_for_function("currentHero?.id==='wraith'")
         ability=page.locator(".proto-ability-detail").first
@@ -309,19 +291,10 @@ with sync_playwright() as p:
         assert ability.get_attribute("data-ability-effect") in card_tip.inner_text()
         page.keyboard.press("Escape")
         assert not card_tip.is_visible()
-        pair=page.locator(".proto-synergy-item button[data-item]").first
-        pair.scroll_into_view_if_needed()
-        pair.click()
+        ability.click()
         card_tip.wait_for(state="visible")
-        assert card_tip.locator("h3").text_content()==pair.get_attribute("data-item")
-        assert pair.get_attribute("data-pairing-ability") in card_tip.locator(".tip-pairing").inner_text()
-        assert pair.get_attribute("data-pairing-reason") in card_tip.locator(".tip-pairing").inner_text()
-        page.keyboard.press("Escape")
-        pair.focus()
-        page.keyboard.press("Tab")
-        page.keyboard.press("Shift+Tab")
-        card_tip.wait_for(state="visible")
-        assert card_tip.locator("h3").text_content()==pair.get_attribute("data-item")
+        assert card_tip.locator("h3").text_content()==ability.get_attribute("data-ability-tip")
+        assert page.locator(".proto-ability-cards .is-flipped").count()==0
         page.keyboard.press("Escape")
         page.evaluate("go('hero/wraith/abilities')")
         page.locator("#profile .tabbar [data-tab='overview']").click()
