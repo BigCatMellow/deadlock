@@ -1328,8 +1328,8 @@ html.art-disabled #learn .hb-portrait-fallback{visibility:visible}
 #profile .dc-nameplate{position:relative}
 :is(#heroGrid,#homeHeroes) .ux-card-name.dc-nameplate{position:relative;inset:auto;padding:8px 8px 4px;z-index:1;background:none;text-transform:uppercase}
 .dc-nameplate .dc-name-image{display:none;object-fit:contain;object-position:left center;max-width:100%;filter:none;pointer-events:none}
-.dc-nameplate .dc-name-image.ready{display:block}
-.dc-nameplate:has(.dc-name-image.ready) .dc-name-text{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.dc-nameplate .dc-name-image.ready.dc-name-decoded{display:block}
+.dc-nameplate:has(.dc-name-image.ready.dc-name-decoded) .dc-name-text{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 :is(#heroGrid,#homeHeroes) .ux-card-name .dc-name-image{width:100%;height:clamp(32px,3.5vw,48px);object-position:left center;filter:none}
 #profile .profile-head h1 .dc-name-image{width:min(100%,420px);height:clamp(64px,8vw,110px)}
 html.art-disabled .dc-nameplate .dc-name-image{display:none}
@@ -6750,6 +6750,16 @@ window.DeadlockHandbookSources={
     image.dataset.art = artKey('nameplate', hero.name);
     image.dataset.fx = 'hero-nameplates';
     image.decoding = 'sync';
+    // Keep the text fallback until the actual bitmap is decoded.
+    image.addEventListener('load', async () => {
+      image.classList.remove('dc-name-decoded');
+      const source = image.currentSrc;
+      try {
+        await image.decode();
+        if (image.currentSrc === source && image.complete && image.naturalWidth > 0) image.classList.add('dc-name-decoded');
+      } catch { /* Existing loader or text fallback handles unavailable images. */ }
+    });
+    image.addEventListener('error', () => image.classList.remove('dc-name-decoded'));
     // Load these small labels eagerly; hidden routes are deferred by artRefresh.
     node.append(image);
   }
