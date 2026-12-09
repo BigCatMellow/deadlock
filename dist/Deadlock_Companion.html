@@ -1189,6 +1189,16 @@ html.art-disabled .ux-dialog-body::before{display:none}
 }
 @media print{.fx-toasts,.pol-mile,.pol-confirm{display:none!important}}
 
+/* Retired draft UI; retain source-owned fallback without exposing it. */
+.ux-no-draft #draft,.ux-no-draft [data-draft],.ux-no-draft [data-go="draft"],.ux-no-draft [data-nav="draft"]{display:none!important}
+.ux-no-draft #profile .panel:has(#profileStyle)>.actions:has(>[data-draft]):not(:has(>button:not([data-draft]))){display:none!important}
+#profile .mb-name .mb-priority{color:var(--fg);font-weight:750;text-transform:uppercase;letter-spacing:.055em;font-size:.68rem}
+#profile .mb-name .mb-alternative{font-size:.68rem;color:var(--muted)}
+#profile .mb-name .mb-effect{font-size:.78rem;line-height:1.35;display:block;margin-top:5px}
+#profile .mb-guide{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px}
+#profile .mb-guide .mb-note{flex:1 1 220px}
+#profile .mb-counters{min-height:40px}
+
 </style></head><body>
 <a class="skip" href="#workspace">Skip to content</a><header class="top"><a aria-label="Deadlock Companion — home" class="wordmark" href="#home"><img alt="" class="brand-art" data-art="logo" decoding="async" loading="lazy" referrerpolicy="no-referrer"/>DEADLOCK <span>COMPANION</span></a><div class="top-controls"><button id="globalButton" title="Search (Ctrl+K)">Search <kbd>Ctrl K</kbd></button><button aria-label="Toggle color theme" id="theme">Theme</button></div></header>
 <div class="layout"><nav aria-label="Main navigation" class="nav" id="nav"></nav><main id="workspace" tabindex="-1">
@@ -4688,14 +4698,23 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   const COLORS=['Orange','Green','Purple'], LABELS=['Weapon','Vitality','Spirit'];
   const PAINT=['#efa64a','#82d5a0','#b495ed'];
   const unique=values=>[...new Set(values)];
-  function buildModel(stages,marked,lookup){
+  // Rank only within the same progression stage, preserving the source order on ties.
+  function rankStage(names,lookup,score=()=>0){
+    const rows=unique(names).map(name=>{
+      const item=lookup(name),value=item?score(item):NaN;
+      return {name,score:Number.isFinite(value)?value:-Infinity};
+    }).sort((a,b)=>b.score-a.score);
+    const best=rows[0]?.score;
+    return rows.map(r=>({name:r.name,priority:Number.isFinite(r.score)&&r.score===best}));
+  }
+  function buildModel(stages,marked,lookup,score){
     const names=unique(stages.flatMap(s=>s.items));
     const owned=new Set(marked.filter(n=>lookup(n)));
     const complete=names.filter(n=>owned.has(n));
     const missing=names.filter(n=>!owned.has(n));
     const counts=COLORS.map(c=>[...owned].filter(n=>lookup(n)?.color===c).length);
     const first=stages.find(s=>s.items.some(n=>!owned.has(n)&&lookup(n)));
-    return {names,complete,missing,counts,extra:[...owned].filter(n=>!names.includes(n)),next:first?unique(first.items).filter(n=>!owned.has(n)&&lookup(n)).slice(0,3):[],nextLabel:first?.label||''};
+    return {names,complete,missing,counts,extra:[...owned].filter(n=>!names.includes(n)),next:first?rankStage(first.items.filter(n=>!owned.has(n)&&lookup(n)),lookup,score).slice(0,3).map(r=>r.name):[],nextLabel:first?.label||''};
   }
   function toggleOwned(marked,name){
     return marked.includes(name)?marked.filter(n=>n!==name):[...marked,name];
@@ -4708,7 +4727,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     return 'conic-gradient('+parts.join(',')+')';
   }
   // Pure helpers are exposed only to the repository's test harness.
-  if(typeof module==='object'&&module.exports){module.exports={buildModel,toggleOwned,ring};return}
+  if(typeof module==='object'&&module.exports){module.exports={buildModel,rankStage,toggleOwned,ring};return}
   let saved={};
   try{
     const raw=JSON.parse(localStorage.getItem(STORAGE)||'{}');
@@ -4730,7 +4749,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   function button(label,cls,handler){
     const b=make('button',cls,label);b.type='button';b.addEventListener('click',handler);return b;
   }
-  function itemCard(name,marked,group){
+  function itemCard(name,marked,group,priority=null,brief=false){
     const item=I.get(name);
     const card=make('div','mb-item'+(marked?' is-owned':''));
     card.style.setProperty('--mb-color',PAINT[COLORS.indexOf(item?.color)]||'var(--line)');
@@ -4750,6 +4769,8 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     const art=make('span');if(item)art.innerHTML=itemArt(item);else art.textContent='—';
     const title=make('span','mb-name',name);
     title.append(make('small','',item?(item.tier===5?'Legendary':'Tier '+item.tier)+' · '+LABELS[COLORS.indexOf(item.color)]:'Not listed in item database'));
+    if(priority!==null&&!marked)title.append(make('small',priority?'mb-priority':'mb-alternative',priority?'Priority':'Alternative'));
+    if(brief&&item)title.append(make('small','mb-effect',item.effect));
     const check=make('span','mb-check',marked?'✓':'○');check.setAttribute('aria-hidden','true');
     toggle.append(art,title,check);if(!item)toggle.disabled=true;
     card.append(toggle);
@@ -4760,16 +4781,21 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     }
     return card;
   }
-  function itemGrid(names,owned,group){
+  function itemGrid(names,owned,group,priorities=null,brief=false){
     const grid=make('div','mb-grid');
-    names.forEach(n=>grid.append(itemCard(n,owned.has(n),group)));
+    names.forEach(n=>grid.append(itemCard(n,owned.has(n),group,priorities?priorities.has(n):null,brief)));
     return grid;
   }
   function render(root,focus){
     if(!root||!currentHero||profileTab!=='builds')return;
     const h=currentHero,stages=buildStyle==='hybrid'?h.stages:altBuild(h,buildStyle);
-    const marked=saved[h.id]||[],owned=new Set(marked), model=buildModel(stages,marked,n=>I.get(n)),target=buildRatio(h,buildStyle);
+    const marked=saved[h.id]||[],owned=new Set(marked),lookup=n=>I.get(n);
+    const score=item=>scoreItem(h,item,buildStyle,'',[]).score;
+    const model=buildModel(stages,marked,lookup,score),target=buildRatio(h,buildStyle);
     root.replaceChildren();
+    if(model.next.length){
+      const next=make('section','mb-next');next.append(make('h3','','Look for these first'),make('p','mb-note',model.nextLabel+' · strongest remaining fits for this build'),itemGrid(model.next,owned,'next',null,true));root.append(next);
+    }else if(!model.missing.length){root.append(make('p','mb-empty','All items in this shortlist are marked as owned.'))}
     const summary=make('section','mb-summary');
     const outer=make('div','mb-rings');outer.style.background=ring(target,100);
     outer.title='Outer ring: recommended balance. Inner ring: marked items. Orange = gun upgrades; green = survival; purple = special abilities.';outer.setAttribute('role','img');outer.setAttribute('aria-label','Suggested mix: '+target.map((n,i)=>LABELS[i]+' '+n+'%').join(', ')+'; marked items: '+model.counts.map((n,i)=>LABELS[i]+' '+n).join(', '));
@@ -4780,26 +4806,28 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     LABELS.forEach((label,i)=>{
       const key=make('span','mb-legend-name'),dot=make('span','mb-dot');dot.style.background=PAINT[i];key.append(dot,document.createTextNode(label));
       legend.append(key,make('span','mb-number',target[i]+'%'),make('span','mb-number',String(model.counts[i])));
-    });stats.append(legend);summary.append(outer,stats);root.append(summary);
+    });stats.append(legend);summary.append(outer,stats);
     const toolbar=make('div','mb-toolbar'),filter=make('label'),input=make('input');input.type='checkbox';input.checked=missingOnly;input.addEventListener('change',()=>{missingOnly=input.checked;render(root,{filter:true})});filter.append(input,document.createTextNode('Hide owned items'));
     const reset=button('Reset match','',async()=>{if(!marked.length)return;
       const ask='Clear all marked items for '+h.name+'?';
       const ok=window.dcConfirm?await window.dcConfirm({title:'Reset match?',body:ask+' This cannot be undone.',ok:'Reset match',danger:true}):confirm(ask);
       if(!ok||!root.isConnected||currentHero.id!==h.id)return;delete saved[h.id];persistMatch();render(root,{reset:true});window.dcToast?.({title:'Match reset',sub:h.name+' · all marks cleared'})});reset.dataset.matchReset='';reset.disabled=!marked.length;toolbar.append(filter,reset);root.append(toolbar);
-    if(model.next.length){
-      const next=make('section','mb-next');next.append(make('h3','','Suggested next'),make('p','mb-note',model.nextLabel+' · options, not a fixed order'),itemGrid(model.next,owned,'next'));root.append(next);
-    }else if(!model.missing.length){root.append(make('p','mb-empty','All items in this shortlist are marked as owned.'))}
+    const guidance=make('p','mb-note','Priority = strongest heuristic fit within its stage. Alternatives are still useful. Check the actual offer; this is not a fixed purchase order.');
+    const counters=button('Situational items','mb-counters',()=>{});counters.dataset.tab='counters';
+    const guide=make('div','mb-guide');guide.append(guidance,counters);root.append(guide);
     const seen=new Set();
     stages.forEach((stage,index)=>{
       const names=unique(stage.items).filter(n=>{if(seen.has(n))return false;seen.add(n);return true});
-      const visible=names.filter(n=>!missingOnly||!owned.has(n));
+      const ranked=rankStage(names,lookup,score),priority=new Set(ranked.filter(r=>r.priority).map(r=>r.name));
+      const visible=ranked.map(r=>r.name).filter(n=>!missingOnly||!owned.has(n));
       if(!visible.length)return;
       const section=make('section','mb-stage'),head=make('div','mb-stage-head');
-      head.append(make('h3','',stage.label),make('small','',names.filter(n=>owned.has(n)).length+'/'+names.length+' owned'));section.append(head,itemGrid(visible,owned,'stage-'+index));root.append(section);
+      head.append(make('h3','',stage.label),make('small','',names.filter(n=>owned.has(n)).length+'/'+names.length+' owned'));section.append(head,itemGrid(visible,owned,'stage-'+index,priority));root.append(section);
     });
     if(model.extra.length){
       const extra=make('details','mb-stage');extra.append(make('summary','',model.extra.length+' owned outside this shortlist'),itemGrid(model.extra,owned,'extra'));root.append(extra);
     }
+    root.append(summary);
     root.append(make('p','mb-note','Click an item to mark or unmark it. Select ⓘ for details. Marks stay on this device until reset.'));
     root.append(make('p','mb-note','These are suggested items, not a required purchase order. Generated alternatives are not individually playtested. Check available offers and current game tooltips.'));
     // Keep keyboard focus on the equivalent item after rerender; do not jump the page.
@@ -5131,7 +5159,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       const info=el('div','ux-quick-head');info.innerHTML=heroArt(h,true)+'<div><h3>'+esc(h.role)+'</h3><p class="muted">'+esc(h.weapon)+' · '+h.mag+' rounds</p></div>';body.append(info);
       const rest=el('div');rest.innerHTML=feelCard(h)+bar(h.ratio)+'<h3>Combat loop</h3><p>'+esc(h.loop)+'</p><h3>Abilities</h3>'+abilities(h);body.append(rest);
       footer.innerHTML='<button data-go="hero/'+esc(h.id)+'">Full profile</button><button data-go="hero/'+esc(h.id)+'/builds" class="primary">Builds</button>';
-      const actions=el('div','ux-quick-actions');actions.innerHTML='<button data-draft="'+esc(h.id)+'">Draft</button><button data-compare="'+esc(h.id)+'">Compare</button><button data-track="'+esc(h.id)+'">Log playtest</button>';body.append(actions);
+      const actions=el('div','ux-quick-actions');actions.innerHTML='<button data-go="hero/'+esc(h.id)+'/builds">Builds</button><button data-compare="'+esc(h.id)+'">Compare</button><button data-track="'+esc(h.id)+'">Log playtest</button>';body.append(actions);
     },opener)
   }
   const FILTER_IDS=['gun_fires','gun_range','tagFilter','viewFilter'];
@@ -5280,7 +5308,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     const stamp=(h,k)=>{const v=WF.profile(h)?.[k];return v?'<span class="zip-compare-stamp '+(k==='fires'?(rosterInk[v.toLowerCase()]||''):'range')+'">'+esc(v)+(k==='range'?' range':'')+'</span>':'—'};
     const val=(h,k)=>esc(h[k]??'—');
     const body=row('Hero',title(a),title(b))+row('Fires',stamp(a,'fires'),stamp(b,'fires'))+row('Range',stamp(a,'range'),stamp(b,'range'))+[['Gun','weapon'],['Class','weaponClass'],['Magazine','mag'],['Burst','burst'],['RPM','rpm']].map(([label,k])=>row(label,val(a,k),val(b,k))).join('')+row('Rhythm',esc(WF.profile(a)?.rhythm||'—'),esc(WF.profile(b)?.rhythm||'—'))+row('Style',esc(a.tags.join(' ◆ ')),esc(b.tags.join(' ◆ ')))+
-      row('Build mix',bar(a.ratio),bar(b.ratio))+row('Abilities',abilities(a),abilities(b))+row('Build starters',a.stages[0].items.map(itemButton).join(''),b.stages[0].items.map(itemButton).join(''))+row('Profile','<button data-go="hero/'+esc(a.id)+'">Full profile</button><button data-draft="'+esc(a.id)+'">Draft as '+esc(a.name)+'</button>','<button data-go="hero/'+esc(b.id)+'">Full profile</button><button data-draft="'+esc(b.id)+'">Draft as '+esc(b.name)+'</button>');
+      row('Build mix',bar(a.ratio),bar(b.ratio))+row('Abilities',abilities(a),abilities(b))+row('Build starters',a.stages[0].items.map(itemButton).join(''),b.stages[0].items.map(itemButton).join(''))+row('Profile','<button data-go="hero/'+esc(a.id)+'">Full profile</button><button data-go="hero/'+esc(a.id)+'/builds">Builds</button>','<button data-go="hero/'+esc(b.id)+'">Full profile</button><button data-go="hero/'+esc(b.id)+'/builds">Builds</button>');
     byId('compareResult').innerHTML='<div class="panel"><table class="ux-compare-table"><tbody>'+body+'</tbody></table><p class="notice">Historical weapon values are retained. A larger value is not automatically better; missing values are shown as —.</p></div>';artRefresh()
   };
   // Playtest input stays in its original form for compatibility and offline export.
@@ -5345,21 +5373,29 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   searchDialog.addEventListener('cancel',e=>{if(searchInput.value){e.preventDefault();searchInput.value='';ux.search();searchInput.focus()}});
   // A compact mobile navigation bar retains every desktop route via More.
   const mobileNav=el('nav','ux-mobile-nav');mobileNav.setAttribute('aria-label','Mobile navigation');
-  for(const [id,label,icon] of [['home','Home','⌂'],['heroes','Heroes','◈'],['items','Items','▦'],['draft','Draft','▤']]){
+  for(const [id,label,icon] of [['home','Home','⌂'],['heroes','Heroes','◈'],['items','Items','▦'],['compare','Compare','⇄']]){
     const a=el('a');a.href='#'+id;a.dataset.nav=id;const i=el('span','',icon);i.setAttribute('aria-hidden','true');a.append(i,document.createTextNode(label));mobileNav.append(a)
   }
   const more=button('More',()=>modal('more','More tools',(body,footer,d)=>{
-    for(const [id,label] of [['compare','Compare heroes'],['tracker','Playtests'],['learn','Learn Deadlock']])body.append(button(label,()=>{d.close();go(id)},'ux-selection'));
+    for(const [id,label] of [['tracker','Playtests'],['learn','Learn Deadlock']])body.append(button(label,()=>{d.close();go(id)},'ux-selection'));
     body.append(button('Search',()=>{d.close();byId('globalButton').click()},'ux-selection'),button('Glossary',()=>{d.close();window.companionLearning.open(more)},'ux-selection'),button('Settings',()=>{d.close();settings(more)},'ux-selection'));footer.append(button('Done',()=>d.close()))
   },more));
   more.prepend(el('span','','⋯'));mobileNav.append(more);document.body.append(mobileNav);
-  function syncMobile(){const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['compare','tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
+  function syncMobile(){const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
   // Guide progress shares the existing version-2 core state, so backups include it.
   const continueReading=button('',()=>go('learn/'+state.lastChapter),'ux-continue');continueReading.hidden=true;
   byId('recent').after(continueReading);
   function syncReading(){const c=byId(state.lastChapter||'');continueReading.hidden=!c;if(c)continueReading.textContent='Continue reading: '+c.querySelector('summary').textContent.trim()}
   byId('chapters').addEventListener('toggle',e=>{if(e.target.matches('.chapter')&&e.target.open&&!byId('learn').hidden){state.lastChapter=e.target.id;persist();syncReading()}},true);
   window.CompanionUX=ux;
+  // Retire the manual draft form from the enhanced UI. Keep the source-owned
+  // core markup dormant so the standalone fallback and shared scoring stay intact.
+  document.documentElement.classList.add('ux-no-draft');
+  byId('nav').querySelector('[data-nav="draft"]')?.remove();
+  const draftIndex=nav.findIndex(entry=>entry[0]==='draft');if(draftIndex!==-1)nav.splice(draftIndex,1);
+  const oldDraftRoute=()=>{if(location.hash==='#draft'||location.hash.startsWith('#draft/'))location.replace('#heroes')};
+  window.addEventListener('hashchange',oldDraftRoute,true);
+  oldDraftRoute();
   const settingsButton=button('⚙',()=>settings(settingsButton),'ux-settings-open');settingsButton.setAttribute('aria-label','Settings');settingsButton.title='Settings';
   const top=document.querySelector('.top-controls');top.append(settingsButton);
   const searchButton=byId('globalButton');searchButton.textContent='Search';searchButton.setAttribute('aria-label','Search');searchButton.title='Search (Ctrl+K)';
@@ -5382,17 +5418,12 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   function updateHome(){
     const recent=state.recent[0],primary=byId('home').querySelector('.hero-banner .primary');
     if(primary&&recent&&H.has(recent)){primary.dataset.go='hero/'+recent+'/builds';primary.textContent='Continue: '+H.get(recent).name+' build'}else if(primary){primary.dataset.go='hero/wraith/builds';primary.textContent="Open Wraith's build"}
+    const draftLink=byId('home').querySelector('.hero-banner [data-go="draft"]');
+    if(draftLink){draftLink.dataset.go='heroes';draftLink.textContent='Browse heroes'}
     const r=byId('recent');r.hidden=!state.recent.length;r.previousElementSibling.hidden=r.hidden;
   }
-  for(const id of ['draftHero','compareA','compareB'])bindPicker(byId(id),'hero');
-  for(const id of ['offer1','offer2','offer3'])bindPicker(byId(id),'item',()=>{if($$('.offer').every(x=>x.value))rankDraft();else byId('draftResults').replaceChildren()});
-  bindPicker(byId('ownedSelect'),'item',v=>{if(v)byId('addOwned').click()});
-  byId('addOwned').classList.add('ux-hidden');
-  for(const [id,labels] of [['draftStyle',{hybrid:'Suggested',weapon:'Weapon',spirit:'Spirit',vitality:'Vitality'}],['draftRound',null],['draftNeed',{'':'None'}]])segments(byId(id),labels);
-  
+  for(const id of ['compareA','compareB'])bindPicker(byId(id),'hero');
   const swap=button('Swap heroes',()=>{const a=byId('compareA'),b=byId('compareB'),v=a.value;a.value=b.value;b.value=v;compare();syncPickers()});byId('compareResult').before(swap);
-  const draftReset=byId('resetOffers'),oldReset=draftReset.onclick;draftReset.onclick=e=>{oldReset(e);syncPickers()};
-  const draftHero=byId('draftHero'),oldHero=draftHero.onchange;draftHero.onchange=e=>{oldHero(e);syncPickers()};
   function profileStyle(){
     const sel=byId('profileStyle');if(sel)segments(sel,{hybrid:'Original',weapon:'Weapon',spirit:'Spirit',vitality:'Defensive'});
   }
@@ -5469,7 +5500,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   // Styles are loaded once from fx/companion.css before rendering.
   const nav=document.getElementById('nav');
   if(nav){
-    for(const [label,ids] of [['Browse',['home','heroes','items']],['Tools',['draft','compare','tracker']],['Guide',['learn']]]){
+    for(const [label,ids] of [['Browse',['home','heroes','items']],['Tools',['compare','tracker']],['Guide',['learn']]]){
       const g=make('div','proto-group',label);g.setAttribute('aria-hidden','true');nav.append(g);
       for(const id of ids){const a=nav.querySelector('[data-nav="'+id+'"]');if(a)nav.append(a)}
     }
@@ -5503,8 +5534,10 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     });
     copy.append(stamps,deco,role,abilities);
     const actions=make('div','proto-actions');
-    for(const [key,label] of [['draft','Draft as '+h.name],['track','Log playtest'],['compare','Compare']]){
-      const btn=make('button',key==='draft'?'primary':'',label);btn.type='button';btn.dataset[key]=h.id;actions.append(btn);
+    for(const [key,label] of [['builds','Builds'],['track','Log playtest'],['compare','Compare']]){
+      if(key==='builds'&&profileTab==='builds')continue;
+      const btn=make('button',key==='builds'?'primary':'',label);btn.type='button';
+      if(key==='builds')btn.dataset.tab='builds';else btn.dataset[key]=h.id;actions.append(btn);
     }
     if(favorite){actions.append(favorite)}
     tabs.before(actions);
@@ -5563,7 +5596,6 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     if(icons[key])a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[key]+'</svg>'+esc(label||'More');
   }
   const banner=$id('home').querySelector('.hero-banner'),hint=make('span','zip-search-hint','CTRL K · Search');banner.querySelector('.actions').append(hint);
-  $id('rankDraft').textContent='Compare offers';
   const vs=make('span','zip-versus','vs');$id('compareA').closest('label').after(vs);
   const compare=$id('compareResult');
   const historyRoot=$id('history'),ranks=make('div','zip-rank-list');historyRoot.before(ranks);
@@ -5581,18 +5613,6 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     artRefresh()
   }
   new MutationObserver(rankTrials).observe(historyRoot,{childList:true});rankTrials();
-  const results=$id('draftResults');
-  function draftMarks(){
-    for(const card of results.querySelectorAll('.rank')){
-      if(card.querySelector('.zip-score'))continue;
-      const pick=card.querySelector('[data-pick]');if(!pick)continue;
-      const item=I.get(pick.dataset.pick),hero=H.get($id('draftHero').value);if(!item||!hero)continue;
-      const score=scoreItem(hero,item,$id('draftStyle').value,$id('draftNeed').value,owned).score;
-      const badge=make('span','zip-score',String(Number(score.toFixed(2))));badge.append(make('small','','Heuristic score'));card.querySelector('h3').append(badge);
-      if(card.classList.contains('best')&&!owned.includes(item.name))card.querySelector('h3').append(make('span','zip-mark','Best pick'));
-    }
-  }
-  new MutationObserver(draftMarks).observe(results,{childList:true});draftMarks();
   // Single-chapter reader; keep original details and deep links so guide search and global search still work.
   const chapterRoot=$id('chapters'),learn=$id('learn'),toc=make('nav','zip-toc');toc.setAttribute('aria-label','Guide chapters');
   const shell=make('div','zip-learn-shell'),reader=make('div','zip-reader'),pager=make('div','zip-chapter-nav'),progress=make('p','zip-progress'),empty=make('p','notice','No chapters match. Try another search.');empty.hidden=true;
