@@ -410,6 +410,28 @@ with sync_playwright() as p:
         page.wait_for_function("location.hash==='#learn/fundamentals-8'")
         page.locator("#fundamentals-8:visible").wait_for()
         assert page.locator("#chapters .chapter").count() == 28
+        # Every supplied diagram has a purpose-built, offline-capable representation.
+        assert page.locator("#chapters .hb-visual").count() == 14
+        assert page.locator("#chapters .hb-diagram pre").count() == 0
+        assert page.locator("#chapters .hb-map").evaluate_all("nodes=>nodes.every(n=>n.getAttribute('role')==='img' && n.getAttribute('aria-label') && n.getAttribute('viewBox'))")
+        diagram_routes = ["fundamentals-1","fundamentals-2","fundamentals-4","fundamentals-5","fundamentals-11","fundamentals-13","advanced-2","advanced-4","advanced-5","advanced-6","advanced-7"]
+        for lesson in diagram_routes:
+            page.evaluate("(id)=>go('learn/'+id)", lesson)
+            page.locator("#"+lesson+":visible").wait_for()
+            assert page.locator("#"+lesson+" .hb-visual:visible").count() >= 1
+            assert page.evaluate("document.documentElement.scrollWidth-innerWidth") <= 2
+            assert page.locator("#"+lesson+" .hb-map:visible").evaluate_all("nodes=>nodes.every(n=>{const b=n.getBoundingClientRect();return b.width>0&&b.height>0&&b.left>=-1&&b.right<=innerWidth+1})")
+        page.evaluate("go('learn/fundamentals-4')")
+        wave=page.locator("[data-diagram='wave-management']")
+        wave.wait_for(state="visible")
+        assert wave.locator(".hb-wave-row").count() == 4
+        assert wave.locator(".hb-wave-row strong").all_text_contents() == ["Neutral","Pushing","Incoming","Near ally defense"]
+        assert wave.locator(".hb-wave-row").evaluate_all("""rows=>{
+            const positions=rows.map(row=>Array.from(row.querySelectorAll('svg g.hb-ally')).slice(1).map(g=>Number(g.getAttribute('transform').match(/translate\\((\\d+)/)[1])).reduce((a,b)=>a+b,0)/3);
+            return positions[1]>positions[0]&&positions[0]>positions[2]&&positions[2]>positions[3];
+        }""")
+        page.evaluate("go('learn/fundamentals-8')")
+        page.locator("#fundamentals-8:visible").wait_for()
         assert page.locator("#chapters .chapter:visible").count() == 1
         assert page.locator("#chapters .chapter details").count() == 0
         assert page.locator(".zip-toc [data-chapter='fundamentals-8']").get_attribute("aria-current") == "page"
