@@ -107,6 +107,12 @@
         panel.querySelector('h2')?.after(note);
         [...panel.querySelectorAll('.ability')].forEach((row,i)=>{
           const ability=h.abilities[i];if(!ability)return;
+          // Keep the ability identity and effect together, separate from optional equipment.
+          const [icon,copy]=row.children;
+          const header=make('div','proto-ability-header');
+          const slot=make('span','proto-ability-slot','Ability '+String(i+1).padStart(2,'0'));
+          copy.classList.add('proto-ability-copy');copy.prepend(slot);
+          header.append(icon,copy);row.prepend(header);
           const suggestions=abilityItems(h.id,ability.name,n=>I.get(n));
           if(!suggestions.length)return;
           const section=make('section','proto-synergy');section.setAttribute('aria-label','Item pairings for '+ability.name);
