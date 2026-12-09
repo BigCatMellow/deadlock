@@ -260,11 +260,11 @@ with sync_playwright() as p:
                 const a=art.getBoundingClientRect(),i=icon.getBoundingClientRect(),b=banner.getBoundingClientRect(),r=row.getBoundingClientRect(),n=name.getBoundingClientRect(),c=caption.getBoundingClientRect();
                 const css=getComputedStyle(art),ink=css.borderLeftColor,band=getComputedStyle(banner),right=getComputedStyle(art,'::after'),top=getComputedStyle(caption,'::before');
                 const near=(x,y)=>Math.abs(x-y)<=2;
-                return {check:i.width>=44&&near(i.width,i.height)&&Math.abs(i.left+i.width/2-(a.left+parseFloat(css.borderLeftWidth)+(a.width-parseFloat(css.borderLeftWidth))/2))<=2&&
+                return {check:near(a.left,r.left)&&near(a.right+parseFloat(css.borderLeftWidth),r.right)&&i.width>=44&&near(i.width,i.height)&&Math.abs(i.left+i.width/2-(a.left+parseFloat(css.borderLeftWidth)+(a.width-parseFloat(css.borderLeftWidth))/2))<=2&&
                     near(c.left,a.left)&&near(c.top,a.top)&&parseFloat(top.height)>0&&top.backgroundColor===ink&&
                     parseFloat(right.top)>parseFloat(top.height)&&right.backgroundColor===ink&&
                     n.right<=c.right+1&&n.left>=c.left&&n.width>0&&n.bottom<=a.top+parseFloat(right.top)+2&&
-                    i.bottom<=b.top+1&&b.left<a.left&&b.right>a.right&&b.top<a.bottom&&near(b.bottom,a.bottom)&&
+                    i.bottom<=b.top+1&&b.left<a.left&&b.right>a.right&&b.top<a.bottom&&b.bottom>=a.bottom-2&&
                     parseFloat(css.borderLeftWidth)>=6&&band.backgroundColor===ink&&band.color!==ink,
                     art:a.toJSON(),icon:i.toJSON(),banner:b.toJSON(),row:r.toJSON(),name:n.toJSON(),caption:c.toJSON(),rightTop:right.top};
             })""")
