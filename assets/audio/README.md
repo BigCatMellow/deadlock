@@ -44,7 +44,7 @@ Listen to selected clips and record context, credit, source URL, permission basi
 
 ## Companion sounds
 
-The companion plays a small set of these clips (off by default; Settings > Game sounds):
+The companion plays a small set of these clips (on by default; switch off in Settings > Game sounds):
 `companion-sounds.json` lists them, about 140 in all: the shop buy sound per item category for
 *Mark as owned*, the shop category click for selecting an item on Items, the starred click for
 favourites, the sell sound for *Reset match*, and three character-select lines per hero.

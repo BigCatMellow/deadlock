@@ -1,5 +1,5 @@
-/* Game sounds: a few Deadlock clips on deliberate actions. Off until the player turns it on
-   (Settings > Game sounds). Plays only local/embedded clips (window.CompanionSoundData); with
+/* Game sounds: a few Deadlock clips on deliberate actions. On by default; the player can
+   turn them off (Settings > Game sounds). Plays only local/embedded clips (window.CompanionSoundData); with
    no clips present it does nothing and the switch is hidden. Additive: no app state changes. */
 (() => {
   'use strict';
@@ -11,7 +11,7 @@
   const fades = new Map(), caps = new Map();
   const data = () => window.CompanionSoundData || {};
   const available = () => Object.keys(data()).length > 0;
-  const read = () => { try { return localStorage.getItem(KEY) === 'on'; } catch { return false; } };
+  const read = () => { try { return localStorage.getItem(KEY) !== 'off'; } catch { return true; } };
   let on = read();
   const set = v => { on = !!v; try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch { /* storage off: session only */ } };
   const cache = new Map();
@@ -47,10 +47,10 @@
     // Starring a favourite (not un-starring).
     const star = t.closest('button[data-star]');
     if (star) { setTimeout(() => { if (star.getAttribute('aria-pressed') === 'true') play('star'); }); return; }
-    // Selecting an item on the Items tab.
+    // Selecting an item on the Items tab (not turning the selected card over again).
     const tile = t.closest('#itemGrid .ux-shop-tile');
-    if (tile) { setTimeout(() => { if (tile.getAttribute('aria-pressed') === 'true') play('pick.' + itemColor(tile.dataset.itemTip)); }); }
-  });
+    if (tile) { const was = tile.getAttribute('aria-pressed') === 'true'; setTimeout(() => { if (!was && tile.getAttribute('aria-pressed') === 'true') play('pick.' + itemColor(tile.dataset.itemTip)); }); }
+  }, true); // capture: see the card's state before the click changes it
   // Opening a hero's page from elsewhere: one of their character-select lines.
   let lastHero = null;
   const heroOf = h => { const [page, id] = (h || '').replace(/^#/, '').split('/'); return page === 'hero' ? id : null; };

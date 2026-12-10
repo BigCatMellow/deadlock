@@ -1803,6 +1803,21 @@ html:not(.companion-reduce-motion) #profile .mb-root .mb-card.mb-just.is-owned .
 .ux-compare-table td,#companion-item-tooltip .tip-stats,#profile .mb-stage-head small,#profile .mb-summary,#itemCount,.count,.ux-rel-count,.ux-mix,#tracker table,#tracker .pol-rank,.zip-score,#profile .zip-build,.mb-next-alt{font-variant-numeric:tabular-nums}
 
 
+/* Items: the selected card's picture square flips over to show what the item does.
+   The name band stays. Tapping the card again turns it back; connections stay lit. */
+#items .ux-shop-mat{container-type:inline-size;transform-origin:50% 50%}
+#items .ux-shop-back{position:absolute;inset:0 0 16px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 9px 6px;
+  background:color-mix(in srgb,var(--ux-paint,var(--ux-color)) 12%,#171512);color:#ece4d3;pointer-events:none}
+#items .ux-shop-tile.is-flipped .ux-shop-back{display:flex}
+#items .ux-shop-tile.is-flipped .ux-shop-mat>.item-art,#items .ux-shop-tile.is-flipped .ux-shop-num{visibility:hidden}
+#items .ux-shop-effect{font-weight:600;font-size:clamp(9.5px,12cqi,14px);line-height:1.25;text-wrap:pretty;overflow-wrap:anywhere}
+#items .ux-shop-cost{font:800 clamp(8px,7.5cqi,10px)/1 var(--game-head);letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--ux-paint,var(--ux-color)) 70%,#e9dfcb)}
+#itemGrid .ux-shop-tile.is-flipped[data-rel="self"] .ux-shop-mat{background:color-mix(in srgb,var(--ux-paint,var(--ux-color)) 12%,#171512)}
+html.art-disabled #items .ux-shop-tile.is-flipped .ux-shop-mat{height:auto;min-height:40px}
+html.art-disabled #items .ux-shop-tile.is-flipped .ux-shop-back{position:static;padding:8px 8px 22px}
+#items .ux-shop-effect.is-long{font-size:clamp(9px,10.6cqi,13px);line-height:1.2}
+.ux-rel-head button{white-space:nowrap;flex:none}
+
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
    Temporary layer only; nothing here touches the hero page. Motion is driven by
@@ -1943,7 +1958,7 @@ html.art-disabled .dc-splash{display:none!important}
 </style></head><body>
 <a class="skip" href="#workspace">Skip to content</a><header class="top"><a aria-label="Deadlock Companion — home" class="wordmark" href="#home"><img alt="" class="brand-art" data-art="logo" decoding="async" loading="lazy" referrerpolicy="no-referrer"/>DEADLOCK <span>COMPANION</span></a><div class="top-controls"><button id="globalButton" title="Search (Ctrl+K)">Search <kbd>Ctrl K</kbd></button><button aria-label="Toggle color theme" id="theme">Theme</button></div></header>
 <div class="layout"><nav aria-label="Main navigation" class="nav" id="nav"></nav><main id="workspace" tabindex="-1">
-<section class="page" id="home"><div class="hero-banner"><img alt="" class="banner-art" data-art="banner" decoding="async" referrerpolicy="no-referrer"/><div class="eyebrow">Personal reference / illustrated edition</div><h1>Make the next<br/>play count.</h1><p>Find a hero, understand your upgrades and build around the way you enjoy playing.</p><div class="statline" id="stats"></div><div class="actions"><button class="primary" data-go="hero/wraith/builds">Open Wraith's build</button><button data-go="draft">Street Brawl draft</button></div></div><details class="art-controls" id="artControls"><summary>Game artwork &amp; offline copy</summary><p>Authentic Valve game art, sourced from the official <a href="https://store.steampowered.com/app/1422450/Deadlock/" rel="noopener noreferrer" target="_blank">Steam page</a>, <a href="https://deadlock-api.com/" rel="noopener noreferrer" target="_blank">Deadlock API</a> and <a href="https://0xthiagoamaral.github.io/deadlock-open-assets/" rel="noopener noreferrer" target="_blank">Deadlock Open Assets</a>. Artwork belongs to Valve Corporation. Optional game sound clips (off unless switched on in Settings) also belong to Valve Corporation; they were located through the Deadlock API sound index. This is an unofficial, personal-use fan companion. Steam promotional art is cataloged at <a href="https://steamdb.info/app/1422450/screenshots/" rel="noopener noreferrer" target="_blank">SteamDB</a>. Ability icons are matched only when their names identify one ability unambiguously; unmatched icons keep the numbered fallback.</p><p>Artwork is retrieved from public asset hosts only; your ratings, favorites and build selections are not transmitted. If images are unavailable, the guide displays initials and category markers. Gameplay information remains the original December 2026 snapshot.</p><div class="actions"><button aria-pressed="true" id="artToggle">Hide artwork</button><button id="artRetry">Reload artwork</button><button id="artPack">Save offline artwork copy</button></div><p aria-live="polite" class="artstatus" id="artStatus" role="status">Looking up game assets…</p><progress hidden="" id="artProgress" max="1" value="0"></progress><p class="small">Saving a copy embeds the images that can be downloaded by your browser. A connection is needed for that one-time download. Unavailable images retain their placeholders; the existing HTML is not overwritten.</p></details><h2>Your heroes</h2><div class="tilegrid" id="homeHeroes"></div><h2>Explore the companion</h2><div class="tilegrid" id="homeTools"></div><h2>Recently viewed</h2><div class="actions" id="recent"></div><p class="notice">Reference snapshot: December 7, 2026. Builds and weapon groupings are editorial suggestions. Always use current in-game tooltips for patch-specific mechanics. All gameplay tools work offline. Artwork can be loaded or saved separately.</p></section>
+<section class="page" id="home"><div class="hero-banner"><img alt="" class="banner-art" data-art="banner" decoding="async" referrerpolicy="no-referrer"/><div class="eyebrow">Personal reference / illustrated edition</div><h1>Make the next<br/>play count.</h1><p>Find a hero, understand your upgrades and build around the way you enjoy playing.</p><div class="statline" id="stats"></div><div class="actions"><button class="primary" data-go="hero/wraith/builds">Open Wraith's build</button><button data-go="draft">Street Brawl draft</button></div></div><details class="art-controls" id="artControls"><summary>Game artwork &amp; offline copy</summary><p>Authentic Valve game art, sourced from the official <a href="https://store.steampowered.com/app/1422450/Deadlock/" rel="noopener noreferrer" target="_blank">Steam page</a>, <a href="https://deadlock-api.com/" rel="noopener noreferrer" target="_blank">Deadlock API</a> and <a href="https://0xthiagoamaral.github.io/deadlock-open-assets/" rel="noopener noreferrer" target="_blank">Deadlock Open Assets</a>. Artwork belongs to Valve Corporation. Game sound clips (on by default; switch them off in Settings) also belong to Valve Corporation; they were located through the Deadlock API sound index. This is an unofficial, personal-use fan companion. Steam promotional art is cataloged at <a href="https://steamdb.info/app/1422450/screenshots/" rel="noopener noreferrer" target="_blank">SteamDB</a>. Ability icons are matched only when their names identify one ability unambiguously; unmatched icons keep the numbered fallback.</p><p>Artwork is retrieved from public asset hosts only; your ratings, favorites and build selections are not transmitted. If images are unavailable, the guide displays initials and category markers. Gameplay information remains the original December 2026 snapshot.</p><div class="actions"><button aria-pressed="true" id="artToggle">Hide artwork</button><button id="artRetry">Reload artwork</button><button id="artPack">Save offline artwork copy</button></div><p aria-live="polite" class="artstatus" id="artStatus" role="status">Looking up game assets…</p><progress hidden="" id="artProgress" max="1" value="0"></progress><p class="small">Saving a copy embeds the images that can be downloaded by your browser. A connection is needed for that one-time download. Unavailable images retain their placeholders; the existing HTML is not overwritten.</p></details><h2>Your heroes</h2><div class="tilegrid" id="homeHeroes"></div><h2>Explore the companion</h2><div class="tilegrid" id="homeTools"></div><h2>Recently viewed</h2><div class="actions" id="recent"></div><p class="notice">Reference snapshot: December 7, 2026. Builds and weapon groupings are editorial suggestions. Always use current in-game tooltips for patch-specific mechanics. All gameplay tools work offline. Artwork can be loaded or saved separately.</p></section>
 <section class="page" hidden="" id="heroes"><div aria-hidden="true" class="section-art"><img alt="" class="section-scene" data-art="banner" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><div class="mast-cards"><span class="mast-card hero" title="Wraith"><img alt="" class="" data-art="hero:wraith" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Wraith</span></span><span class="mast-card hero" title="Paradox"><img alt="" class="" data-art="hero:paradox" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Paradox</span></span><span class="mast-card hero" title="Lash"><img alt="" class="" data-art="hero:lash" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Lash</span></span></div><span class="section-art-label">THE CURSED APPLE / HEROES</span></div><div class="page-title"><div><div class="eyebrow">Roster / build laboratory</div><h1>Heroes</h1><p>Search by name, ability, playstyle, weapon or item.</p></div><span class="count" id="heroCount" role="status"></span></div><div class="stickyfilters" id="heroFilters"><div class="filters"><input aria-label="Search heroes" id="heroSearch" placeholder="e.g. Wraith cards, support, burst" type="search"/><button aria-controls="heroFilters" aria-expanded="false" class="filterToggle" id="filterToggle">More filters</button><select aria-label="Weapon class" id="weaponFilter"></select><select aria-label="Playstyle" id="tagFilter"></select><select aria-label="Build priority" id="colorFilter"><option value="">All colors</option><option>Weapon</option><option>Vitality</option><option>Spirit</option></select><select aria-label="Hero selection" id="viewFilter"><option value="">All heroes</option><option value="favorites">Favorites</option><option value="shortlist">Original shortlist</option></select><select aria-label="Gun: Fires" id="gun_fires" class="gun-select"><option value="">Fires: any</option><option>Single shots</option><option>Bursts</option><option>Full auto</option><option>Beam</option><option>Spread</option><option>Splash</option></select><select aria-label="Gun: Range" id="gun_range" class="gun-select"><option value="">Range: any</option><option>Close</option><option>Mid</option><option>Long</option></select><select aria-label="Gun: Aiming" id="gun_aim" class="gun-select"><option value="">Aiming: any</option><option>Point and shoot</option><option>Lead your shots</option><option>Arcs down</option><option>Hold on target</option></select><select aria-label="Gun: Magazine" id="gun_mag" class="gun-select"><option value="">Magazine: any</option><option>Small</option><option>Medium</option><option>Huge</option></select><select aria-label="Gun: Rhythm" id="gun_rhythm" class="gun-select"><option value="">Rhythm: any</option><option>Slow, heavy hits</option><option>Steady</option><option>Fast, light hits</option><option>Constant</option></select><button id="clearHeroes">Reset</button></div></div><div id="heroActive"></div><div class="tilegrid roster" id="heroGrid"></div></section>
 <section class="page" hidden="" id="profile"><button data-go="heroes">← Hero browser</button><div id="profileContent"></div></section>
 <section class="page" hidden="" id="items"><div aria-hidden="true" class="section-art"><img alt="" class="section-scene" data-art="header" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><div class="mast-cards"><span class="mast-card item" title="Rapid Rounds"><img alt="" class="" data-art="item:rapidrounds" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Rapid Rounds</span></span><span class="mast-card item" title="Extra Health"><img alt="" class="" data-art="item:extrahealth" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Extra Health</span></span><span class="mast-card item" title="Extra Spirit"><img alt="" class="" data-art="item:extraspirit" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Extra Spirit</span></span></div><span class="section-art-label">THE CURSED APPLE / ITEMS</span></div><div class="page-title"><div><div class="eyebrow">Upgrade reference</div><h1>Items</h1><p>Search names or effects. Click an item to see its upgrades and related items.</p></div><span class="count" id="itemCount" role="status"></span></div><div class="stickyfilters"><div class="filters"><input aria-label="Search items" id="itemSearch" placeholder="e.g. anti-heal, escape, fire rate" type="search"/><select aria-label="Item color" id="itemColor"><option value="">All colors</option><option>Orange</option><option>Green</option><option>Purple</option></select><select aria-label="Item tier" id="itemTier"><option value="">All tiers</option><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option><option value="4">Tier 4</option><option value="5">Brawl legendary</option></select><button id="clearItems">Reset</button></div></div><div class="tilegrid roster" id="itemGrid"></div></section>
@@ -6297,14 +6312,34 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   const LABEL={from:'Builds from',into:'Upgrades into',similar:'Similar',works:'Works with'};
   // collapsed: the panel is tucked into a small bar; the highlights stay. Kept while browsing.
   let selected='',panel=null,lines=null,collapsed=true; // starts tucked: the grid highlights do the talking
+  // The selected card flips its picture over to show what the item does. Tapping it again
+  // turns it back; the connections stay until cleared (✕, Esc or leaving the page).
+  let flipped=false;
   const grid=()=>document.getElementById('itemGrid');
   const tiles=()=>[...(grid()?.querySelectorAll('.ux-shop-tile')||[])];
   const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('companion-reduce-motion');
   const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
   function clear(){
     selected='';const g=grid();if(g){g.classList.remove('ux-focus');}
-    for(const t of tiles()){delete t.dataset.rel;t.style.removeProperty('--rel-i');t.setAttribute('aria-pressed','false');t.querySelector('.ux-rel')?.remove()}
+    for(const t of tiles()){delete t.dataset.rel;t.style.removeProperty('--rel-i');t.setAttribute('aria-pressed','false');t.querySelector('.ux-rel')?.remove();unback(t)}
     lines?.remove();lines=null;panel?.remove();panel=null;document.body.classList.remove('ux-rel-open');
+  }
+  // ---- the flip: the card's picture square turns over to the item's effect; the name stays
+  function back(t,item){
+    if(t.querySelector('.ux-shop-back'))return;
+    const b=make('span','ux-shop-back');b.id='ux-back-'+String(item.name).toLowerCase().replace(/[^a-z0-9]+/g,'-');
+    const fx=make('span','ux-shop-effect',item.effect||'');if(fx.textContent.length>56)fx.classList.add('is-long');b.append(fx);
+    if(item.tier<5)b.append(make('span','ux-shop-cost',[800,1600,3200,6400][item.tier-1].toLocaleString()+' souls'));
+    t.querySelector('.ux-shop-mat')?.append(b);t.setAttribute('aria-describedby',b.id);
+  }
+  function unback(t){t.classList.remove('is-flipped');t.querySelector('.ux-shop-back')?.remove();t.removeAttribute('aria-describedby')}
+  function turn(t,show,animate=true){
+    const mat=t.querySelector('.ux-shop-mat');flipped=show;
+    if(!mat||!animate||reduce()||!mat.animate){t.classList.toggle('is-flipped',show);return}
+    mat.getAnimations().forEach(a=>a.cancel());
+    const half=mat.animate([{transform:'perspective(700px) rotateY(0deg)'},{transform:'perspective(700px) rotateY(90deg)'}],{duration:110,easing:'cubic-bezier(.5,0,.9,.6)'});
+    half.onfinish=()=>{t.classList.toggle('is-flipped',show);
+      mat.animate([{transform:'perspective(700px) rotateY(-90deg)'},{transform:'perspective(700px) rotateY(0deg)'}],{duration:170,easing:'cubic-bezier(.2,.7,.3,1)'})};
   }
   function drawLines(rel){
     lines?.remove();lines=null;const g=grid();if(!g||!rel.from.length&&!rel.into.length)return;
@@ -6333,7 +6368,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     hide.textContent=v?'Show':'Hide';hide.setAttribute('aria-expanded',String(!v));
     hide.setAttribute('aria-label',(v?'Show':'Hide')+' connection list (highlights stay on)');
   }
-  function select(name,scroll){
+  function select(name,scroll,flip=true,animate=true){
     const all=typeof I!=='undefined'?I:null;const rel=all&&relations(name,all);if(!rel)return;
     clear();selected=name;const g=grid();g.classList.add('ux-focus');
     const kinds=new Map([[name,'self'],...rel.from.map(n=>[n,'from']),...rel.into.map(n=>[n,'into']),...rel.similar.map(n=>[n,'similar']),...rel.works.map(n=>[n,'works'])]);
@@ -6341,6 +6376,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     for(const t of tiles()){
       const k=kinds.get(t.dataset.itemTip);t.setAttribute('aria-pressed',String(k==='self'));
       if(!k)continue;t.dataset.rel=k;t.style.setProperty('--rel-i',String(lit++));
+      if(k==='self'){back(t,all.get(name));if(flip)turn(t,true,animate);else flipped=false}
       if(k!=='self'){const tag=make('span','ux-rel',LABEL[k]);tag.setAttribute('aria-hidden','true');t.querySelector('.ux-shop-mat')?.append(tag)}
     }
     panel=make('section','ux-rel-panel');panel.setAttribute('aria-label','Connections for '+name);
@@ -6360,7 +6396,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     if(!count)body.append(make('p','ux-rel-none','No upgrade path or close matches for this item.'));
     const note=make('p','ux-rel-note',(rel.from.length||rel.into.length?'Upgrade paths from the Deadlock Wiki. ':'')+'Similar and Works with are suggestions from item tags.');
     panel.append(body,note);
-    const live=make('p','ux-rel-live',name+' selected. '+['from','into','similar','works'].filter(k=>rel[k].length).map(k=>LABEL[k]+': '+rel[k].join(', ')).join('. ')+'.');live.setAttribute('role','status');panel.append(live);
+    const live=make('p','ux-rel-live',name+' selected: '+(all.get(name)?.effect||'')+' '+['from','into','similar','works'].filter(k=>rel[k].length).map(k=>LABEL[k]+': '+rel[k].join(', ')).join('. ')+'.');live.setAttribute('role','status');panel.append(live);
     const count_=make('span','ux-rel-count',count?count+' connected':'No connections');count_.setAttribute('aria-hidden','true');title.after(count_);
     document.body.append(panel);document.body.classList.add('ux-rel-open');setCollapsed(collapsed);
     requestAnimationFrame(()=>drawLines(rel));
@@ -6369,7 +6405,8 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   document.addEventListener('click',e=>{
     const t=e.target instanceof Element&&e.target.closest('#itemGrid .ux-shop-tile');if(!t)return;
     const name=t.dataset.itemTip;if(!name)return;
-    if(selected===name){clear();return}
+    // Tapping the selected card turns it over again; the connections stay.
+    if(selected===name){turn(t,!flipped);return}
     select(name,false);
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selected&&!document.querySelector('dialog[open]')){const t=tiles().find(x=>x.dataset.itemTip===selected);clear();t?.focus()}});
@@ -6379,10 +6416,10 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   // Search and filters re-render the grid: keep the selection if the item is still there.
   const watch=()=>{const g=grid();if(!g)return setTimeout(watch,200);new MutationObserver(m=>{
     if(!selected||!m.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&n.matches?.('section.ux-shop-tier,.notice'))))return;
-    const name=selected;if(tiles().some(t=>t.dataset.itemTip===name))select(name,false);else clear();
+    const name=selected;if(tiles().some(t=>t.dataset.itemTip===name))select(name,false,flipped,false);else clear();
   }).observe(g,{childList:true})};
   watch();
-  window.CompanionItemConnections={select,clear,relations:n=>relations(n,I)};
+  window.CompanionItemConnections={select,clear,relations:n=>relations(n,I),get flipped(){return selected&&flipped?selected:''}};
 })();
 
 </script>
@@ -6567,8 +6604,8 @@ window.CompanionSoundData={
 
 </script>
 <script data-fx-src>
-/* Game sounds: a few Deadlock clips on deliberate actions. Off until the player turns it on
-   (Settings > Game sounds). Plays only local/embedded clips (window.CompanionSoundData); with
+/* Game sounds: a few Deadlock clips on deliberate actions. On by default; the player can
+   turn them off (Settings > Game sounds). Plays only local/embedded clips (window.CompanionSoundData); with
    no clips present it does nothing and the switch is hidden. Additive: no app state changes. */
 (() => {
   'use strict';
@@ -6580,7 +6617,7 @@ window.CompanionSoundData={
   const fades = new Map(), caps = new Map();
   const data = () => window.CompanionSoundData || {};
   const available = () => Object.keys(data()).length > 0;
-  const read = () => { try { return localStorage.getItem(KEY) === 'on'; } catch { return false; } };
+  const read = () => { try { return localStorage.getItem(KEY) !== 'off'; } catch { return true; } };
   let on = read();
   const set = v => { on = !!v; try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch { /* storage off: session only */ } };
   const cache = new Map();
@@ -6616,10 +6653,10 @@ window.CompanionSoundData={
     // Starring a favourite (not un-starring).
     const star = t.closest('button[data-star]');
     if (star) { setTimeout(() => { if (star.getAttribute('aria-pressed') === 'true') play('star'); }); return; }
-    // Selecting an item on the Items tab.
+    // Selecting an item on the Items tab (not turning the selected card over again).
     const tile = t.closest('#itemGrid .ux-shop-tile');
-    if (tile) { setTimeout(() => { if (tile.getAttribute('aria-pressed') === 'true') play('pick.' + itemColor(tile.dataset.itemTip)); }); }
-  });
+    if (tile) { const was = tile.getAttribute('aria-pressed') === 'true'; setTimeout(() => { if (!was && tile.getAttribute('aria-pressed') === 'true') play('pick.' + itemColor(tile.dataset.itemTip)); }); }
+  }, true); // capture: see the card's state before the click changes it
   // Opening a hero's page from elsewhere: one of their character-select lines.
   let lastHero = null;
   const heroOf = h => { const [page, id] = (h || '').replace(/^#/, '').split('/'); return page === 'hero' ? id : null; };

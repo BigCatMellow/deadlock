@@ -558,6 +558,24 @@ with sync_playwright() as p:
         assert panel.is_visible() and panel.locator("h3").inner_text().lower() == "extended magazine"
         pb = panel.bounding_box(); assert pb["x"] >= 0 and pb["x"] + pb["width"] <= width
         assert not tip.is_visible()
+        # One click also flips the card over to what the item does (name band stays, fits without clipping).
+        page.wait_for_function("document.querySelector('#itemGrid .ux-shop-tile[data-rel=self]')?.classList.contains('is-flipped')")
+        effect = page.evaluate("I.get('Extended Magazine').effect")
+        back = tile.locator(".ux-shop-back")
+        assert back.is_visible() and tile.locator(".ux-shop-effect").inner_text() == effect
+        assert tile.locator(".ux-shop-name").is_visible()
+        bb, eb = back.bounding_box(), tile.locator(".ux-shop-effect").bounding_box()
+        assert eb["y"] >= bb["y"] - 1 and eb["y"] + eb["height"] <= bb["y"] + bb["height"] + 1, (bb, eb)
+        assert tile.get_attribute("aria-describedby") == back.get_attribute("id")
+        # Tapping it again turns it back but keeps the connections lit; a third tap flips it again.
+        tile.click()
+        page.wait_for_timeout(450)
+        assert not tile.evaluate("t => t.classList.contains('is-flipped')") and not back.is_visible()
+        assert tile.get_attribute("data-rel") == "self" and page.evaluate("document.getElementById('itemGrid').classList.contains('ux-focus')")
+        assert page.locator("#itemGrid .ux-shop-tile[data-rel='into']").count() == 2 and panel.is_visible()
+        tile.click()
+        page.wait_for_timeout(450)
+        assert tile.evaluate("t => t.classList.contains('is-flipped')")
         # Details opens the full item window.
         panel.locator(".ux-rel-details").click()
         page.locator("#itemDialog").wait_for(state="visible")
@@ -572,6 +590,8 @@ with sync_playwright() as p:
         panel.get_by_role("button", name="Titanic Magazine").click()
         page.wait_for_function("document.querySelector('#itemGrid .ux-shop-tile[data-rel=self]')?.dataset.itemTip === 'Titanic Magazine'")
         assert page.locator("#itemGrid .ux-shop-tile[data-rel='from']").evaluate_all("ts => ts.map(t => t.dataset.itemTip)") == ["Extended Magazine"]
+        # Following a connection moves the flip to the new card; the old one turns back.
+        assert page.locator("#itemGrid .ux-shop-tile.is-flipped").evaluate_all("ts => ts.map(t => t.dataset.itemTip)") == ["Titanic Magazine"]
         # Hide tucks the list away but keeps the highlights; Show brings it back.
         panel.locator(".ux-rel-hide").click()
         assert panel.evaluate("p => p.classList.contains('is-collapsed')")
