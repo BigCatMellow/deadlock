@@ -1341,3 +1341,6 @@ html.art-disabled #items .ux-shop-tile.is-flipped .ux-shop-back{position:static;
   #home .hero-banner:has(>[data-fx="city-scene"].ready){min-height:250px}
   #home .home-title-card::after{height:15px}
 }
+
+/* Compare motion (compare-motion.js): numbers keep their width while counting up. */
+#compare .ux-compare-table td{font-variant-numeric:tabular-nums}
