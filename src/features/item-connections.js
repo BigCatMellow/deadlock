@@ -65,14 +65,34 @@
   const LABEL={from:'Builds from',into:'Upgrades into',similar:'Similar',works:'Works with'};
   // collapsed: the panel is tucked into a small bar; the highlights stay. Kept while browsing.
   let selected='',panel=null,lines=null,collapsed=true; // starts tucked: the grid highlights do the talking
+  // The selected card flips its picture over to show what the item does. Tapping it again
+  // turns it back; the connections stay until cleared (✕, Esc or leaving the page).
+  let flipped=false;
   const grid=()=>document.getElementById('itemGrid');
   const tiles=()=>[...(grid()?.querySelectorAll('.ux-shop-tile')||[])];
   const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('companion-reduce-motion');
   const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
   function clear(){
     selected='';const g=grid();if(g){g.classList.remove('ux-focus');}
-    for(const t of tiles()){delete t.dataset.rel;t.style.removeProperty('--rel-i');t.setAttribute('aria-pressed','false');t.querySelector('.ux-rel')?.remove()}
+    for(const t of tiles()){delete t.dataset.rel;t.style.removeProperty('--rel-i');t.setAttribute('aria-pressed','false');t.querySelector('.ux-rel')?.remove();unback(t)}
     lines?.remove();lines=null;panel?.remove();panel=null;document.body.classList.remove('ux-rel-open');
+  }
+  // ---- the flip: the card's picture square turns over to the item's effect; the name stays
+  function back(t,item){
+    if(t.querySelector('.ux-shop-back'))return;
+    const b=make('span','ux-shop-back');b.id='ux-back-'+String(item.name).toLowerCase().replace(/[^a-z0-9]+/g,'-');
+    const fx=make('span','ux-shop-effect',item.effect||'');if(fx.textContent.length>56)fx.classList.add('is-long');b.append(fx);
+    if(item.tier<5)b.append(make('span','ux-shop-cost',[800,1600,3200,6400][item.tier-1].toLocaleString()+' souls'));
+    t.querySelector('.ux-shop-mat')?.append(b);t.setAttribute('aria-describedby',b.id);
+  }
+  function unback(t){t.classList.remove('is-flipped');t.querySelector('.ux-shop-back')?.remove();t.removeAttribute('aria-describedby')}
+  function turn(t,show,animate=true){
+    const mat=t.querySelector('.ux-shop-mat');flipped=show;
+    if(!mat||!animate||reduce()||!mat.animate){t.classList.toggle('is-flipped',show);return}
+    mat.getAnimations().forEach(a=>a.cancel());
+    const half=mat.animate([{transform:'perspective(700px) rotateY(0deg)'},{transform:'perspective(700px) rotateY(90deg)'}],{duration:110,easing:'cubic-bezier(.5,0,.9,.6)'});
+    half.onfinish=()=>{t.classList.toggle('is-flipped',show);
+      mat.animate([{transform:'perspective(700px) rotateY(-90deg)'},{transform:'perspective(700px) rotateY(0deg)'}],{duration:170,easing:'cubic-bezier(.2,.7,.3,1)'})};
   }
   function drawLines(rel){
     lines?.remove();lines=null;const g=grid();if(!g||!rel.from.length&&!rel.into.length)return;
@@ -101,7 +121,7 @@
     hide.textContent=v?'Show':'Hide';hide.setAttribute('aria-expanded',String(!v));
     hide.setAttribute('aria-label',(v?'Show':'Hide')+' connection list (highlights stay on)');
   }
-  function select(name,scroll){
+  function select(name,scroll,flip=true,animate=true){
     const all=typeof I!=='undefined'?I:null;const rel=all&&relations(name,all);if(!rel)return;
     clear();selected=name;const g=grid();g.classList.add('ux-focus');
     const kinds=new Map([[name,'self'],...rel.from.map(n=>[n,'from']),...rel.into.map(n=>[n,'into']),...rel.similar.map(n=>[n,'similar']),...rel.works.map(n=>[n,'works'])]);
@@ -109,6 +129,7 @@
     for(const t of tiles()){
       const k=kinds.get(t.dataset.itemTip);t.setAttribute('aria-pressed',String(k==='self'));
       if(!k)continue;t.dataset.rel=k;t.style.setProperty('--rel-i',String(lit++));
+      if(k==='self'){back(t,all.get(name));if(flip)turn(t,true,animate);else flipped=false}
       if(k!=='self'){const tag=make('span','ux-rel',LABEL[k]);tag.setAttribute('aria-hidden','true');t.querySelector('.ux-shop-mat')?.append(tag)}
     }
     panel=make('section','ux-rel-panel');panel.setAttribute('aria-label','Connections for '+name);
@@ -128,7 +149,7 @@
     if(!count)body.append(make('p','ux-rel-none','No upgrade path or close matches for this item.'));
     const note=make('p','ux-rel-note',(rel.from.length||rel.into.length?'Upgrade paths from the Deadlock Wiki. ':'')+'Similar and Works with are suggestions from item tags.');
     panel.append(body,note);
-    const live=make('p','ux-rel-live',name+' selected. '+['from','into','similar','works'].filter(k=>rel[k].length).map(k=>LABEL[k]+': '+rel[k].join(', ')).join('. ')+'.');live.setAttribute('role','status');panel.append(live);
+    const live=make('p','ux-rel-live',name+' selected: '+(all.get(name)?.effect||'')+' '+['from','into','similar','works'].filter(k=>rel[k].length).map(k=>LABEL[k]+': '+rel[k].join(', ')).join('. ')+'.');live.setAttribute('role','status');panel.append(live);
     const count_=make('span','ux-rel-count',count?count+' connected':'No connections');count_.setAttribute('aria-hidden','true');title.after(count_);
     document.body.append(panel);document.body.classList.add('ux-rel-open');setCollapsed(collapsed);
     requestAnimationFrame(()=>drawLines(rel));
@@ -137,7 +158,8 @@
   document.addEventListener('click',e=>{
     const t=e.target instanceof Element&&e.target.closest('#itemGrid .ux-shop-tile');if(!t)return;
     const name=t.dataset.itemTip;if(!name)return;
-    if(selected===name){clear();return}
+    // Tapping the selected card turns it over again; the connections stay.
+    if(selected===name){turn(t,!flipped);return}
     select(name,false);
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selected&&!document.querySelector('dialog[open]')){const t=tiles().find(x=>x.dataset.itemTip===selected);clear();t?.focus()}});
@@ -147,8 +169,8 @@
   // Search and filters re-render the grid: keep the selection if the item is still there.
   const watch=()=>{const g=grid();if(!g)return setTimeout(watch,200);new MutationObserver(m=>{
     if(!selected||!m.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&n.matches?.('section.ux-shop-tier,.notice'))))return;
-    const name=selected;if(tiles().some(t=>t.dataset.itemTip===name))select(name,false);else clear();
+    const name=selected;if(tiles().some(t=>t.dataset.itemTip===name))select(name,false,flipped,false);else clear();
   }).observe(g,{childList:true})};
   watch();
-  window.CompanionItemConnections={select,clear,relations:n=>relations(n,I)};
+  window.CompanionItemConnections={select,clear,relations:n=>relations(n,I),get flipped(){return selected&&flipped?selected:''}};
 })();

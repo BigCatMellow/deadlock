@@ -1272,3 +1272,18 @@ html:not(.companion-reduce-motion) #profile .mb-root .mb-card.mb-just.is-owned .
 /* Same-width digits wherever numbers sit in columns or counts. */
 .ux-compare-table td,#companion-item-tooltip .tip-stats,#profile .mb-stage-head small,#profile .mb-summary,#itemCount,.count,.ux-rel-count,.ux-mix,#tracker table,#tracker .pol-rank,.zip-score,#profile .zip-build,.mb-next-alt{font-variant-numeric:tabular-nums}
 
+
+/* Items: the selected card's picture square flips over to show what the item does.
+   The name band stays. Tapping the card again turns it back; connections stay lit. */
+#items .ux-shop-mat{container-type:inline-size;transform-origin:50% 50%}
+#items .ux-shop-back{position:absolute;inset:0 0 16px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 9px 6px;
+  background:color-mix(in srgb,var(--ux-paint,var(--ux-color)) 12%,#171512);color:#ece4d3;pointer-events:none}
+#items .ux-shop-tile.is-flipped .ux-shop-back{display:flex}
+#items .ux-shop-tile.is-flipped .ux-shop-mat>.item-art,#items .ux-shop-tile.is-flipped .ux-shop-num{visibility:hidden}
+#items .ux-shop-effect{font-weight:600;font-size:clamp(9.5px,12cqi,14px);line-height:1.25;text-wrap:pretty;overflow-wrap:anywhere}
+#items .ux-shop-cost{font:800 clamp(8px,7.5cqi,10px)/1 var(--game-head);letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--ux-paint,var(--ux-color)) 70%,#e9dfcb)}
+#itemGrid .ux-shop-tile.is-flipped[data-rel="self"] .ux-shop-mat{background:color-mix(in srgb,var(--ux-paint,var(--ux-color)) 12%,#171512)}
+html.art-disabled #items .ux-shop-tile.is-flipped .ux-shop-mat{height:auto;min-height:40px}
+html.art-disabled #items .ux-shop-tile.is-flipped .ux-shop-back{position:static;padding:8px 8px 22px}
+#items .ux-shop-effect.is-long{font-size:clamp(9px,10.6cqi,13px);line-height:1.2}
+.ux-rel-head button{white-space:nowrap;flex:none}
