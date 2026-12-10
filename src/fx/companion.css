@@ -1002,7 +1002,7 @@ html.art-disabled #profile .profile-head.proto-profile>.proto-stamp-base{aspect-
 /* Tier sits faded in the mat's corner, like the ability cards' numbers. */
 #profile .mb-root .mb-card .mb-art{position:relative}
 #profile .mb-root .mb-num{display:none}
-#profile .mb-root .mb-card .mb-num{display:block;position:absolute;left:10px;bottom:24px;font:800 clamp(1.3rem,2.4vw,2rem)/1 var(--game-head);color:#e9dfcb40;pointer-events:none}
+#profile .mb-root .mb-card .mb-num{display:block;position:absolute;left:10px;bottom:26px;font:800 clamp(.62rem,.8vw,.72rem)/1 var(--game-head);letter-spacing:.04em;color:#e9dfcb59;pointer-events:none}
 html.art-disabled #profile .mb-root .mb-card .mb-art{aspect-ratio:auto;min-height:0;height:46px;padding:0}
 #profile .mb-root .mb-next-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px;align-items:start;margin-top:4px}
 #profile .mb-root .mb-next-alt{display:grid;gap:8px;align-content:start}
@@ -1042,8 +1042,8 @@ html.art-disabled #profile .mb-root .mb-card .mb-art{aspect-ratio:auto;min-heigh
   #profile .mb-root .mb-tile :is(.mb-meta,.mb-effect){display:none}
   #profile .mb-root .mb-tile:not(.is-owned) .mb-check{display:none}
   #profile .mb-root .mb-tile .mb-check{position:absolute;top:4px;left:4px;font-size:.75rem}
-  #profile .mb-root .mb-card .mb-num{left:7px;bottom:20px;font-size:1.05rem}
-  #profile .mb-root .mb-tile .mb-num{display:block;position:absolute;top:5px;left:7px;font:800 .9rem/1 var(--game-head);color:color-mix(in srgb,currentColor 35%,transparent);pointer-events:none}
+  #profile .mb-root .mb-card .mb-num{left:7px;bottom:22px;font-size:.6rem}
+  #profile .mb-root .mb-tile .mb-num{display:block;position:absolute;top:6px;left:7px;font:800 .6rem/1 var(--game-head);letter-spacing:.04em;color:color-mix(in srgb,currentColor 45%,transparent);pointer-events:none}
   #profile .mb-root .mb-tile.is-owned .mb-num{display:none}
   #profile .mb-root .mb-tile .mb-info{position:absolute;top:0;right:0;width:28px;height:28px;min-height:28px!important;border-left:0!important;background:transparent!important}
 }
