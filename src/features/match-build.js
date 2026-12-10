@@ -90,7 +90,7 @@
     toggle.setAttribute('aria-label',(marked?'Remove from owned: ':'Mark as owned: ')+name);
     const check=make('span','mb-check',marked?'✓':'');check.setAttribute('aria-hidden','true');toggle.append(check);
     const open=button('', 'mb-open',()=>{});
-    if(item){open.dataset.item=name;open.setAttribute('aria-label',name+', '+(item.tier===5?'Legendary':'Tier '+item.tier)+' '+label+(priority?', best fit':'')+(marked?', owned':'')+'. Show details')}
+    if(item){open.dataset.item=name;open.dataset.tipHover='off';open.setAttribute('aria-label',name+', '+(item.tier===5?'Legendary':'Tier '+item.tier)+' '+label+(priority?', best fit':'')+(marked?', owned':'')+'. Show details')}
     const art=make('span','mb-art');art.setAttribute('aria-hidden','true');if(item){art.innerHTML=itemArt(item);art.append(make('span','mb-num',item.tier===5?'L':'T'+item.tier))}else art.textContent='—';
     const title=make('span','mb-name');title.append(make('span','mb-label',name));
     if(kind==='tile'&&item)title.append(make('small','mb-meta',tierText(item)+' · '+label));
@@ -173,7 +173,7 @@
       const extra=make('details','mb-stage');extra.append(make('summary','',extraOwned.length+' owned outside this build'),itemGrid(extraOwned,owned,'extra',{kind:'tile'},'mb-grid mb-tiles'));root.append(extra);
     }
     root.append(summary);
-    root.append(make('p','mb-note','Tap an item to mark it owned; ⓘ opens details. Marks stay on this device until reset. Best fit and More good picks are ranked from this hero\'s traits and item tags, not a fixed purchase order or playtested. Check the shop offer and live tooltips.'));
+    root.append(make('p','mb-note','Tap an item for its details; tap the circle to mark it owned. Marks stay on this device until reset. Best fit and More good picks are ranked from this hero\'s traits and item tags, not a fixed purchase order or playtested. Check the shop offer and live tooltips.'));
     // Keep keyboard focus on the equivalent item after rerender; do not jump the page.
     if(focus){
       let targetNode=focus.filter?input:focus.reset?reset:[...root.querySelectorAll('[data-match-name]')].find(el=>el.dataset.matchName===focus.name&&el.dataset.matchGroup===focus.group);
