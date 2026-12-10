@@ -464,9 +464,11 @@
     const line=homeBannerLines[Math.random()<0.75 ? 0 : 1+Math.floor(Math.random()*(homeBannerLines.length-1))];
     const lead=homeBannerHeading.querySelector('.home-title-lead');
     const main=homeBannerHeading.querySelector('.home-title-main');
-    lead.textContent=line.lead;lead.hidden=!line.lead;
-    main.textContent=line.main;
-    homeBannerHeading.setAttribute('aria-label',[line.lead,line.main].filter(Boolean).join(' '));
+    // Keep source wording in the catalog; omit punctuation in the decorative title.
+    const titleText=value=>value.replace(/\p{P}/gu,'');
+    lead.textContent=titleText(line.lead);lead.hidden=!lead.textContent;
+    main.textContent=titleText(line.main);
+    homeBannerHeading.setAttribute('aria-label',[lead.textContent,main.textContent].filter(Boolean).join(' '));
     homeBannerHeading.dataset.source=line.source;
   }
   function updateHome(){
