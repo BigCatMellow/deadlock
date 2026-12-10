@@ -164,7 +164,8 @@
   artCandidates=function(k){
     if(!k.startsWith('roster:'))return originalArtCandidates(k);
     const key=k.slice(7), fallback=originalArtCandidates(key), local=rosterPortraits.get(key);
-    return [...new Set([...fallback.filter(v=>v.startsWith('data:')), ...(artOn&&local?[local]:[]), ...fallback])];
+    // Embedded copies first (data: in the offline file, art/<hash> files in the web build), then the repository copy.
+    return [...new Set([...fallback.filter(v=>v.startsWith('data:')||/^art\/[0-9a-f]{16}\./.test(v)), ...(artOn&&local?[local]:[]), ...fallback])];
   };
   const rosterInk={'single shots':'single','bursts':'burst','full auto':'auto','spread':'spread','beam':'beam','splash':'splash'};
   ux.heroTile=h=>{

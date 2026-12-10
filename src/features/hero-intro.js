@@ -146,7 +146,7 @@
   // accept only a plain base64 SVG data URI here (shown through <img>, so it cannot run code).
   function svgData(key) {
     const v = g('artEmbedded')?.[key];
-    return typeof v === 'string' && /^data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+$/.test(v) ? v : null;
+    return typeof v === 'string' && /^(?:data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+|art\/[0-9a-f]{16}\.svg)$/.test(v) ? v : null;
   }
   async function first(urls) {
     urls = urls.filter(Boolean);

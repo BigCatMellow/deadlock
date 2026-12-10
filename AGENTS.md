@@ -82,7 +82,8 @@ rule. Do not change existing file ownership or unrelated authorization boundarie
   #hero/wraith, #items, #draft, #compare, #tracker, #learn) and confirm there are no
   console errors.
 - Build: `python tests\build.py` inlines the fx files into `dist\Deadlock_Companion.html`
-  as a single shareable file.
+  as a single shareable file, and writes the hosted web build to `dist\web\` (same page;
+  images and sounds as separate files).
 
 ## Start here
 Run `maps resume` first. It shows `.maps\CURRENT.md`, your work and the latest save
