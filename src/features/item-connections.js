@@ -71,7 +71,7 @@
   const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
   function clear(){
     selected='';const g=grid();if(g){g.classList.remove('ux-focus');}
-    for(const t of tiles()){delete t.dataset.rel;t.setAttribute('aria-pressed','false');t.querySelector('.ux-rel')?.remove()}
+    for(const t of tiles()){delete t.dataset.rel;t.style.removeProperty('--rel-i');t.setAttribute('aria-pressed','false');t.querySelector('.ux-rel')?.remove()}
     lines?.remove();lines=null;panel?.remove();panel=null;document.body.classList.remove('ux-rel-open');
   }
   function drawLines(rel){
@@ -105,9 +105,10 @@
     const all=typeof I!=='undefined'?I:null;const rel=all&&relations(name,all);if(!rel)return;
     clear();selected=name;const g=grid();g.classList.add('ux-focus');
     const kinds=new Map([[name,'self'],...rel.from.map(n=>[n,'from']),...rel.into.map(n=>[n,'into']),...rel.similar.map(n=>[n,'similar']),...rel.works.map(n=>[n,'works'])]);
+    let lit=0;
     for(const t of tiles()){
       const k=kinds.get(t.dataset.itemTip);t.setAttribute('aria-pressed',String(k==='self'));
-      if(!k)continue;t.dataset.rel=k;
+      if(!k)continue;t.dataset.rel=k;t.style.setProperty('--rel-i',String(lit++));
       if(k!=='self'){const tag=make('span','ux-rel',LABEL[k]);tag.setAttribute('aria-hidden','true');t.querySelector('.ux-shop-mat')?.append(tag)}
     }
     panel=make('section','ux-rel-panel');panel.setAttribute('aria-label','Connections for '+name);
