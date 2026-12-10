@@ -1048,3 +1048,29 @@ html.art-disabled #profile .mb-root .mb-card .mb-art{aspect-ratio:auto;min-heigh
   #profile .mb-root .mb-tile .mb-info{position:absolute;top:0;right:0;width:28px;height:28px;min-height:28px!important;border-left:0!important;background:transparent!important}
 }
 
+/* Items tab: the shop uses the Builds item cards. Each category is a header line in its
+   shop colour, and every item is a framed mat with a big icon, a faded tier mark in the
+   corner and the name in a cream band. */
+#items .ux-shop-col[data-color="Orange"]{--ux-paint:#efa64a}#items .ux-shop-col[data-color="Green"]{--ux-paint:#82d5a0}#items .ux-shop-col[data-color="Purple"]{--ux-paint:#b495ed}
+#items .ux-shop-tier{margin:22px 0 8px}
+#items .ux-shop-tier>h2{margin:0 0 12px;font:800 1.25rem/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase;color:var(--game-title,var(--fg))}
+#items .ux-shop-row{gap:14px 22px}
+#items .ux-shop-col{border:0;border-radius:0;padding:0;background:none}
+#items .ux-shop-col>h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:800 .82rem/1 var(--game-head);letter-spacing:.08em;text-transform:uppercase;color:var(--ux-paint,var(--ux-color))}
+#items .ux-shop-col>h3::after{content:"";flex:1;height:3px;background:color-mix(in srgb,var(--ux-paint,var(--ux-color)) 70%,transparent)}
+#items .ux-shop-items{grid-template-columns:repeat(auto-fill,minmax(min(100%,104px),1fr));gap:18px 10px}
+#items .ux-shop-tile{--ux-w:4px;--ux-cream:#e9dfcb;position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;min-height:0;padding:0 0 2px;border:0;border-radius:0;background:none;color:inherit;text-align:center;overflow:visible;box-shadow:none}
+#items .ux-shop-mat{position:relative;display:grid;place-items:center;aspect-ratio:1;padding:10px 8px 22px;background:#171512;border:solid var(--ux-paint,var(--ux-color));border-width:var(--ux-w) var(--ux-w) 0}
+#items .ux-shop-tile .item-art{width:min(62%,64px);height:auto;aspect-ratio:1;margin:0;border-radius:6px;background:transparent;filter:drop-shadow(0 6px 14px #000a)}
+#items .ux-shop-mat .item-art:has(img.ready) .art-fallback{visibility:hidden}
+#items .ux-shop-num{position:absolute;left:7px;bottom:22px;font:800 .6rem/1 var(--game-head);letter-spacing:.04em;color:#e9dfcb59;pointer-events:none}
+#items .ux-shop-name{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:3em;margin:-16px -3px 0;padding:7px 4px;border-radius:3px;background:var(--ux-cream);color:#292622;box-shadow:0 8px 22px #0007;font:800 .74rem/1.12 var(--game-head);letter-spacing:.03em;text-transform:uppercase;overflow-wrap:normal;word-break:normal;hyphens:none}
+#items .ux-shop-tile:hover .ux-shop-mat{background:color-mix(in srgb,var(--ux-paint,var(--ux-color)) 14%,#171512)}
+#items .ux-shop-tile:focus-visible{outline:3px solid var(--zip-brass,#bca477);outline-offset:4px}
+#items .ux-shop-tile.ux-hit .ux-shop-name{box-shadow:0 0 0 2px var(--accent),0 8px 22px #0007}
+html.art-disabled #items .ux-shop-mat{aspect-ratio:auto;height:40px;padding:0}
+@media(max-width:520px){
+  #items .ux-shop-items{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px}
+  #items .ux-shop-name{font-size:clamp(.64rem,3vw,.74rem)}
+}
+
