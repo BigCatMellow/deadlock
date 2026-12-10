@@ -548,6 +548,11 @@ with sync_playwright() as p:
         panel = page.locator(".ux-rel-panel")
         assert panel.is_visible() and panel.locator("h3").inner_text().lower() == "extended magazine"
         pb = panel.bounding_box(); assert pb["x"] >= 0 and pb["x"] + pb["width"] <= width
+        # The panel starts tucked away; Show opens the list. Chips wrap, never scroll sideways.
+        assert panel.evaluate("p => p.classList.contains('is-collapsed')")
+        panel.locator(".ux-rel-hide").click()
+        assert panel.locator(".ux-rel-groups").is_visible()
+        assert panel.locator(".ux-rel-list").evaluate_all("ls => ls.every(l => l.scrollWidth <= l.clientWidth + 1)")
         panel.get_by_role("button", name="Titanic Magazine").click()
         page.wait_for_function("document.querySelector('#itemGrid .ux-shop-tile[data-rel=self]')?.dataset.itemTip === 'Titanic Magazine'")
         assert page.locator("#itemGrid .ux-shop-tile[data-rel='from']").evaluate_all("ts => ts.map(t => t.dataset.itemTip)") == ["Extended Magazine"]

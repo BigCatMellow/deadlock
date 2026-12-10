@@ -1672,7 +1672,7 @@ html:not(.companion-reduce-motion) #itemGrid .ux-shop-tile[data-rel="self"]{tran
 .ux-rel-note,.ux-rel-none{margin:10px 0 0;font-size:.74rem;color:var(--muted)}
 @media(max-width:760px){
   /* Phones: a compact sheet so the lit-up items stay visible above it. */
-  .ux-rel-panel{left:8px;right:8px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-height:34vh;padding:8px 10px 8px}
+  .ux-rel-panel{left:8px;right:8px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-height:60vh;padding:8px 10px 8px}
   .ux-rel-head{margin-bottom:6px}
   .ux-rel-head h3{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .ux-rel-head button{min-height:36px;padding:4px 10px}
@@ -1680,8 +1680,7 @@ html:not(.companion-reduce-motion) #itemGrid .ux-shop-tile[data-rel="self"]{tran
   .ux-rel-groups{gap:5px}
   .ux-rel-row{grid-template-columns:68px minmax(0,1fr);align-items:center;gap:6px}
   .ux-rel-label{font-size:.6rem;line-height:1.1}
-  .ux-rel-list{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
-  .ux-rel-chip{flex:none;min-height:34px;padding:4px 9px;font-size:.78rem;white-space:nowrap}
+  .ux-rel-chip{min-height:34px;padding:4px 9px;font-size:.78rem}
   .ux-rel-note{display:none}
   #itemGrid .ux-rel{font-size:.5rem;padding:2px 4px}
 }
@@ -1694,21 +1693,21 @@ html:not(.companion-reduce-motion) #itemGrid .ux-shop-tile[data-rel="self"]{tran
 .ux-rel-panel.is-collapsed :is(.ux-rel-groups,.ux-rel-note){display:none}
 .ux-rel-panel.is-collapsed .ux-rel-head h3{font-size:.95rem}
 @media(max-width:1180px){
-  .ux-rel-panel{width:min(460px,calc(100vw - 24px));right:12px;bottom:12px;max-height:38vh;padding:10px 12px}
+  .ux-rel-panel{width:min(640px,calc(100vw - 24px));right:12px;bottom:12px;max-height:60vh;padding:10px 12px}
   .ux-rel-head h3{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .ux-rel-head button{min-height:36px;padding:4px 10px}
   .ux-rel-groups{gap:5px}
   .ux-rel-row{grid-template-columns:72px minmax(0,1fr);align-items:center;gap:6px}
   .ux-rel-label{font-size:.6rem;line-height:1.1}
-  .ux-rel-list{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
-  .ux-rel-chip{flex:none;min-height:34px;padding:4px 9px;font-size:.8rem;white-space:nowrap}
+  .ux-rel-chip{min-height:34px;padding:4px 9px;font-size:.8rem}
   .ux-rel-note{display:none}
 }
 @media(max-width:760px){
   .ux-rel-panel{left:8px;right:8px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px))}
   .ux-rel-count{display:none}
 }
-
+/* Chips wrap onto more lines instead of scrolling sideways. */
+.ux-rel-list{flex-wrap:wrap;overflow:visible}
 
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
@@ -6122,7 +6121,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
 
   const LABEL={from:'Builds from',into:'Upgrades into',similar:'Similar',works:'Works with'};
   // collapsed: the panel is tucked into a small bar; the highlights stay. Kept while browsing.
-  let selected='',panel=null,lines=null,collapsed=false;
+  let selected='',panel=null,lines=null,collapsed=true; // starts tucked: the grid highlights do the talking
   const grid=()=>document.getElementById('itemGrid');
   const tiles=()=>[...(grid()?.querySelectorAll('.ux-shop-tile')||[])];
   const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('companion-reduce-motion');
