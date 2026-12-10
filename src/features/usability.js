@@ -446,31 +446,6 @@
   searchDialog.addEventListener('close',()=>{if(matchMedia('(max-width:760px)').matches&&!document.querySelector('dialog[open]'))more.focus({preventScroll:true})});
   byId('exportData').closest('.panel').classList.add('ux-backup-panel');
   const homeTools=byId('homeTools');homeTools.previousElementSibling.classList.add('ux-hidden');homeTools.classList.add('ux-hidden');
-  // Authentic Valve wording only. Sources: game dialogue transcripts and official update titles.
-  // Select once per document load, not on route changes or home re-renders.
-  const homeBannerLines=[
-    {lead:'Welcome to the',main:'Cursed Apple.',source:'https://deadlock.vlviewer.com/characters/newscaster/'},
-    {lead:'',main:'City Never Sleeps',source:'https://www.playdeadlock.com/cityneversleeps'},
-    {lead:'Old Gods,',main:'New Blood',source:'https://deadlock.wiki/Old_Gods%2C_New_Blood'},
-    {lead:"It's time to",main:'complete the ritual.',source:'https://deadlock.wiki/Sapphire_Flame/Quotes'},
-    {lead:'The Ritual grows',main:'closer to completion.',source:'https://deadlock.wiki/Nurse_Harrow/Voice_lines'},
-    {lead:"It's time to",main:'finish the Ritual.',source:'https://deadlock.wiki/Nurse_Harrow/Voice_lines'},
-    {lead:'',main:'Welcome to New York!',source:'https://deadlock.wiki/index.php?section=9&title=Cursed_Apple'},
-    {lead:'And so the blood begins',main:'to flow down Manhattan.',source:'https://deadlock.wiki/index.php/Map'}
-  ];
-  const homeBannerHeading=byId('home').querySelector('.home-title-card');
-  if(homeBannerHeading){
-    // The signature greeting is the default on 75% of page loads. The remaining 25% is shared equally by the other headlines.
-    const line=homeBannerLines[Math.random()<0.75 ? 0 : 1+Math.floor(Math.random()*(homeBannerLines.length-1))];
-    const lead=homeBannerHeading.querySelector('.home-title-lead');
-    const main=homeBannerHeading.querySelector('.home-title-main');
-    // Keep source wording in the catalog; omit punctuation in the decorative title.
-    const titleText=value=>value.replace(/\p{P}/gu,'');
-    lead.textContent=titleText(line.lead);lead.hidden=!lead.textContent;
-    main.textContent=titleText(line.main);
-    homeBannerHeading.setAttribute('aria-label',[lead.textContent,main.textContent].filter(Boolean).join(' '));
-    homeBannerHeading.dataset.source=line.source;
-  }
   function updateHome(){
     const recent=state.recent[0],primary=byId('home').querySelector('.hero-banner .primary');
     if(primary&&recent&&H.has(recent)){primary.dataset.go='hero/'+recent+'/builds';primary.textContent='Continue: '+H.get(recent).name+' build'}else if(primary){primary.dataset.go='hero/wraith/builds';primary.textContent="Open Wraith's build"}
