@@ -41,3 +41,18 @@ This writes ignored working copies under `local/` and refreshes `audio-verificat
 ## Before public audio publication
 
 Listen to selected clips and record context, credit, source URL, permission basis, local path, duration, format and SHA-256. Check current game membership and applicable rights for the intended companion use. Keep uncertain working copies in ignored `local/`; do not publish a standalone raw asset dump. See [CREDITS.md](CREDITS.md). No audio binaries are included in this PR.
+
+## Companion sounds
+
+The companion plays a small set of these clips (off by default; Settings > Game sounds):
+`companion-sounds.json` lists them, about 140 in all: the shop buy sound per item category for
+*Mark as owned*, the shop category click for selecting an item on Items, the starred click for
+favourites, the sell sound for *Reset match*, and three character-select lines per hero.
+
+```sh
+python assets/audio/fetch_companion_sounds.py   # downloads into src/audio/, writes the clip map
+python tests/build.py                           # inlines them into the standalone file
+```
+
+Until the clips are fetched the app stays silent and hides the switch. Listening review is still
+pending; swap any clip by editing its URL/file in `companion-sounds.json` and re-running the fetch.

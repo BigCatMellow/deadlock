@@ -15,3 +15,12 @@ No audio binaries included. Source links do not confer redistribution rights. Un
 ## API acquisition evidence (2026-12-10)
 
 Actual response retrieved from the documented API endpoint. Returned audio URLs use `https://assets-bucket.deadlock-api.com/assets-api-res/sounds/`. The 757 resolved candidate URLs are metadata references; 58 bounded working copies were fetched and decoded under ignored `local/`. See [ACQUISITION-STATUS.md](ACQUISITION-STATUS.md) for counts, unresolved paths and verification limits. Valve fan-work terms were inspected; asset-specific redistribution review remains open. No audio bytes are published by this PR.
+
+## Clips bundled in the companion (2026-12-10)
+
+140 clips are now bundled under `src/audio/` for the optional in-app Game sounds (off by default):
+the 8 shop interface sounds and 3 character-select lines per hero listed in `companion-sounds.json`.
+Each file's source URL, byte size and SHA-256 are recorded in `src/audio/sounds.json`. Downloaded from
+`https://assets-bucket.deadlock-api.com/assets-api-res/sounds/` with the owner's approval for this
+noncommercial, unofficial fan use. Audio belongs to Valve Corporation. Not a standalone asset dump:
+only the clips the app plays are included. Listening review still pending.

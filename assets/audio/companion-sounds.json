@@ -1,0 +1,986 @@
+{
+ "version": 1,
+ "note": "Clips the companion plays. Fetched by assets/audio/fetch_companion_sounds.py into src/audio/. Game audio (c) Valve Corporation; unofficial noncommercial fan use. URLs from api.deadlock-api.com (see CREDITS.md). Listening review pending.",
+ "clips": {
+  "own.Orange": {
+   "use": "Mark a weapon item owned",
+   "event": "UI.Shop.Mod.Activate.Weapon",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/ui/ui_shop_mod_purchase_t4_weapon.mp3",
+   "file": "ui_shop_mod_purchase_t4_weapon.mp3",
+   "source": "https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/pak01_dir/soundevents/ui.vsndevts"
+  },
+  "own.Green": {
+   "use": "Mark a vitality item owned",
+   "event": "UI.Shop.Mod.Activate.Vitality",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/ui/ui_shop_mod_purchase_t4_vitality.mp3",
+   "file": "ui_shop_mod_purchase_t4_vitality.mp3",
+   "source": "https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/pak01_dir/soundevents/ui.vsndevts"
+  },
+  "own.Purple": {
+   "use": "Mark a spirit item owned",
+   "event": "UI.Shop.Mod.Activate.Spirit",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/ui/ui_shop_mod_purchase_t4_spirit.mp3",
+   "file": "ui_shop_mod_purchase_t4_spirit.mp3",
+   "source": "https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/pak01_dir/soundevents/ui.vsndevts"
+  },
+  "reset": {
+   "use": "Reset match",
+   "event": "UI.Shop.Item.Destroy",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/ui/ui_shop_purchase_item_01.mp3",
+   "file": "ui_shop_purchase_item_01.mp3",
+   "source": "https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/pak01_dir/soundevents/ui.vsndevts"
+  },
+  "star": {
+   "use": "Star a favorite hero",
+   "event": "UI.Shop.Mod.Starred.Click",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/ui/ui_shop_panel_starred.mp3",
+   "file": "ui_shop_panel_starred.mp3",
+   "source": "https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/pak01_dir/soundevents/ui.vsndevts"
+  },
+  "pick.Orange": {
+   "use": "Select a weapon item on Items",
+   "event": "UI.Shop.Mod.Weapon.Click",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/ui/ui_shop_panel_weapon.mp3",
+   "file": "ui_shop_panel_weapon.mp3",
+   "source": "https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/pak01_dir/soundevents/ui.vsndevts"
+  },
+  "pick.Green": {
+   "use": "Select a vitality item on Items",
+   "event": "UI.Shop.Mod.Vitality.Click",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/ui/ui_shop_panel_vitality.mp3",
+   "file": "ui_shop_panel_vitality.mp3",
+   "source": "https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/pak01_dir/soundevents/ui.vsndevts"
+  },
+  "pick.Purple": {
+   "use": "Select a spirit item on Items",
+   "event": "UI.Shop.Mod.Magic.Click",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/ui/ui_shop_panel_magic.mp3",
+   "file": "ui_shop_panel_magic.mp3",
+   "source": "https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/pak01_dir/soundevents/ui.vsndevts"
+  },
+  "hero.abrams.1": {
+   "use": "Open Abrams's page",
+   "hero": "Abrams",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/atlas/abrams_select_01.mp3",
+   "file": "atlas_abrams_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/atlas/abrams_select_01.mp3.json"
+  },
+  "hero.abrams.2": {
+   "use": "Open Abrams's page",
+   "hero": "Abrams",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/atlas/abrams_select_02.mp3",
+   "file": "atlas_abrams_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/atlas/abrams_select_02.mp3.json"
+  },
+  "hero.abrams.3": {
+   "use": "Open Abrams's page",
+   "hero": "Abrams",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/atlas/abrams_select_03.mp3",
+   "file": "atlas_abrams_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/atlas/abrams_select_03.mp3.json"
+  },
+  "hero.apollo.1": {
+   "use": "Open Apollo's page",
+   "hero": "Apollo",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/fencer/fencer_select_01.mp3",
+   "file": "fencer_fencer_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/fencer/fencer_select_01.mp3.json"
+  },
+  "hero.apollo.2": {
+   "use": "Open Apollo's page",
+   "hero": "Apollo",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/fencer/fencer_select_02.mp3",
+   "file": "fencer_fencer_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/fencer/fencer_select_02.mp3.json"
+  },
+  "hero.apollo.3": {
+   "use": "Open Apollo's page",
+   "hero": "Apollo",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/fencer/fencer_select_03.mp3",
+   "file": "fencer_fencer_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/fencer/fencer_select_03.mp3.json"
+  },
+  "hero.baba.1": {
+   "use": "Open Baba's page",
+   "hero": "Baba",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/baba/baba_select_01.mp3",
+   "file": "baba_baba_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/baba/baba_select_01.mp3.json"
+  },
+  "hero.baba.2": {
+   "use": "Open Baba's page",
+   "hero": "Baba",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/baba/baba_select_02.mp3",
+   "file": "baba_baba_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/baba/baba_select_02.mp3.json"
+  },
+  "hero.baba.3": {
+   "use": "Open Baba's page",
+   "hero": "Baba",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/baba/baba_select_03.mp3",
+   "file": "baba_baba_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/baba/baba_select_03.mp3.json"
+  },
+  "hero.bebop.1": {
+   "use": "Open Bebop's page",
+   "hero": "Bebop",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/bebop/bebop_select_01.mp3",
+   "file": "bebop_bebop_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/bebop/bebop_select_01.mp3.json"
+  },
+  "hero.bebop.2": {
+   "use": "Open Bebop's page",
+   "hero": "Bebop",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/bebop/bebop_select_02.mp3",
+   "file": "bebop_bebop_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/bebop/bebop_select_02.mp3.json"
+  },
+  "hero.bebop.3": {
+   "use": "Open Bebop's page",
+   "hero": "Bebop",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/bebop/bebop_select_03.mp3",
+   "file": "bebop_bebop_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/bebop/bebop_select_03.mp3.json"
+  },
+  "hero.billy.1": {
+   "use": "Open Billy's page",
+   "hero": "Billy",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/punkgoat/punkgoat_select_01.mp3",
+   "file": "punkgoat_punkgoat_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/punkgoat/punkgoat_select_01.mp3.json"
+  },
+  "hero.billy.2": {
+   "use": "Open Billy's page",
+   "hero": "Billy",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/punkgoat/punkgoat_select_02.mp3",
+   "file": "punkgoat_punkgoat_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/punkgoat/punkgoat_select_02.mp3.json"
+  },
+  "hero.billy.3": {
+   "use": "Open Billy's page",
+   "hero": "Billy",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/punkgoat/punkgoat_select_03.mp3",
+   "file": "punkgoat_punkgoat_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/punkgoat/punkgoat_select_03.mp3.json"
+  },
+  "hero.calico.1": {
+   "use": "Open Calico's page",
+   "hero": "Calico",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/nano/calico_select_01.mp3",
+   "file": "nano_calico_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/nano/calico_select_01.mp3.json"
+  },
+  "hero.calico.2": {
+   "use": "Open Calico's page",
+   "hero": "Calico",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/nano/calico_select_02.mp3",
+   "file": "nano_calico_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/nano/calico_select_02.mp3.json"
+  },
+  "hero.calico.3": {
+   "use": "Open Calico's page",
+   "hero": "Calico",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/nano/calico_select_03.mp3",
+   "file": "nano_calico_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/nano/calico_select_03.mp3.json"
+  },
+  "hero.celeste.1": {
+   "use": "Open Celeste's page",
+   "hero": "Celeste",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/unicorn/unicorn_select_01.mp3",
+   "file": "unicorn_unicorn_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/unicorn/unicorn_select_01.mp3.json"
+  },
+  "hero.celeste.2": {
+   "use": "Open Celeste's page",
+   "hero": "Celeste",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/unicorn/unicorn_select_02.mp3",
+   "file": "unicorn_unicorn_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/unicorn/unicorn_select_02.mp3.json"
+  },
+  "hero.celeste.3": {
+   "use": "Open Celeste's page",
+   "hero": "Celeste",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/unicorn/unicorn_select_03.mp3",
+   "file": "unicorn_unicorn_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/unicorn/unicorn_select_03.mp3.json"
+  },
+  "hero.deadman-danny.1": {
+   "use": "Open Deadman Danny's page",
+   "hero": "Deadman Danny",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/deadpack/deadpack_select_01.mp3",
+   "file": "deadpack_deadpack_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/deadpack/deadpack_select_01.mp3.json"
+  },
+  "hero.deadman-danny.2": {
+   "use": "Open Deadman Danny's page",
+   "hero": "Deadman Danny",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/deadpack/deadpack_select_02.mp3",
+   "file": "deadpack_deadpack_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/deadpack/deadpack_select_02.mp3.json"
+  },
+  "hero.deadman-danny.3": {
+   "use": "Open Deadman Danny's page",
+   "hero": "Deadman Danny",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/deadpack/deadpack_select_03.mp3",
+   "file": "deadpack_deadpack_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/deadpack/deadpack_select_03.mp3.json"
+  },
+  "hero.drifter.1": {
+   "use": "Open Drifter's page",
+   "hero": "Drifter",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/drifter/drifter_select_01.mp3",
+   "file": "drifter_drifter_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/drifter/drifter_select_01.mp3.json"
+  },
+  "hero.drifter.2": {
+   "use": "Open Drifter's page",
+   "hero": "Drifter",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/drifter/drifter_select_02.mp3",
+   "file": "drifter_drifter_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/drifter/drifter_select_02.mp3.json"
+  },
+  "hero.drifter.3": {
+   "use": "Open Drifter's page",
+   "hero": "Drifter",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/drifter/drifter_select_03.mp3",
+   "file": "drifter_drifter_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/drifter/drifter_select_03.mp3.json"
+  },
+  "hero.dynamo.1": {
+   "use": "Open Dynamo's page",
+   "hero": "Dynamo",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/dynamo/dynamo_select_01.mp3",
+   "file": "dynamo_dynamo_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/dynamo/dynamo_select_01.mp3.json"
+  },
+  "hero.dynamo.2": {
+   "use": "Open Dynamo's page",
+   "hero": "Dynamo",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/dynamo/dynamo_select_02.mp3",
+   "file": "dynamo_dynamo_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/dynamo/dynamo_select_02.mp3.json"
+  },
+  "hero.dynamo.3": {
+   "use": "Open Dynamo's page",
+   "hero": "Dynamo",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/dynamo/dynamo_select_03.mp3",
+   "file": "dynamo_dynamo_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/dynamo/dynamo_select_03.mp3.json"
+  },
+  "hero.graves.1": {
+   "use": "Open Graves's page",
+   "hero": "Graves",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/necro/necro_select_03.mp3",
+   "file": "necro_necro_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/necro/necro_select_03.mp3.json"
+  },
+  "hero.graves.2": {
+   "use": "Open Graves's page",
+   "hero": "Graves",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/necro/necro_select_04.mp3",
+   "file": "necro_necro_select_04.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/necro/necro_select_04.mp3.json"
+  },
+  "hero.graves.3": {
+   "use": "Open Graves's page",
+   "hero": "Graves",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/necro/necro_select_05.mp3",
+   "file": "necro_necro_select_05.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/necro/necro_select_05.mp3.json"
+  },
+  "hero.grey-talon.1": {
+   "use": "Open Grey Talon's page",
+   "hero": "Grey Talon",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/orion/orion_select_01.mp3",
+   "file": "orion_orion_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/orion/orion_select_01.mp3.json"
+  },
+  "hero.grey-talon.2": {
+   "use": "Open Grey Talon's page",
+   "hero": "Grey Talon",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/orion/orion_select_02.mp3",
+   "file": "orion_orion_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/orion/orion_select_02.mp3.json"
+  },
+  "hero.grey-talon.3": {
+   "use": "Open Grey Talon's page",
+   "hero": "Grey Talon",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/orion/orion_select_03.mp3",
+   "file": "orion_orion_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/orion/orion_select_03.mp3.json"
+  },
+  "hero.haze.1": {
+   "use": "Open Haze's page",
+   "hero": "Haze",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/haze/haze_select_01.mp3",
+   "file": "haze_haze_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/haze/haze_select_01.mp3.json"
+  },
+  "hero.haze.2": {
+   "use": "Open Haze's page",
+   "hero": "Haze",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/haze/haze_select_02.mp3",
+   "file": "haze_haze_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/haze/haze_select_02.mp3.json"
+  },
+  "hero.haze.3": {
+   "use": "Open Haze's page",
+   "hero": "Haze",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/haze/haze_select_03.mp3",
+   "file": "haze_haze_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/haze/haze_select_03.mp3.json"
+  },
+  "hero.holliday.1": {
+   "use": "Open Holliday's page",
+   "hero": "Holliday",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/astro/astro_select_01.mp3",
+   "file": "astro_astro_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/astro/astro_select_01.mp3.json"
+  },
+  "hero.holliday.2": {
+   "use": "Open Holliday's page",
+   "hero": "Holliday",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/astro/astro_select_02.mp3",
+   "file": "astro_astro_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/astro/astro_select_02.mp3.json"
+  },
+  "hero.holliday.3": {
+   "use": "Open Holliday's page",
+   "hero": "Holliday",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/astro/astro_select_03.mp3",
+   "file": "astro_astro_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/astro/astro_select_03.mp3.json"
+  },
+  "hero.infernus.1": {
+   "use": "Open Infernus's page",
+   "hero": "Infernus",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/inferno/inferno_select_01.mp3",
+   "file": "inferno_inferno_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/inferno/inferno_select_01.mp3.json"
+  },
+  "hero.infernus.2": {
+   "use": "Open Infernus's page",
+   "hero": "Infernus",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/inferno/inferno_select_02.mp3",
+   "file": "inferno_inferno_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/inferno/inferno_select_02.mp3.json"
+  },
+  "hero.infernus.3": {
+   "use": "Open Infernus's page",
+   "hero": "Infernus",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/inferno/inferno_select_03.mp3",
+   "file": "inferno_inferno_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/inferno/inferno_select_03.mp3.json"
+  },
+  "hero.ivy.1": {
+   "use": "Open Ivy's page",
+   "hero": "Ivy",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/tengu/tengu_select_01.mp3",
+   "file": "tengu_ivy_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/tengu/ivy_select_01.mp3.json"
+  },
+  "hero.ivy.2": {
+   "use": "Open Ivy's page",
+   "hero": "Ivy",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/tengu/tengu_select_02.mp3",
+   "file": "tengu_ivy_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/tengu/ivy_select_02.mp3.json"
+  },
+  "hero.ivy.3": {
+   "use": "Open Ivy's page",
+   "hero": "Ivy",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/tengu/tengu_select_03.mp3",
+   "file": "tengu_ivy_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/tengu/ivy_select_03.mp3.json"
+  },
+  "hero.kelvin.1": {
+   "use": "Open Kelvin's page",
+   "hero": "Kelvin",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/kelvin/kelvin_select_01.mp3",
+   "file": "kelvin_kelvin_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/kelvin/kelvin_select_01.mp3.json"
+  },
+  "hero.kelvin.2": {
+   "use": "Open Kelvin's page",
+   "hero": "Kelvin",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/kelvin/kelvin_select_02.mp3",
+   "file": "kelvin_kelvin_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/kelvin/kelvin_select_02.mp3.json"
+  },
+  "hero.kelvin.3": {
+   "use": "Open Kelvin's page",
+   "hero": "Kelvin",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/kelvin/kelvin_select_03.mp3",
+   "file": "kelvin_kelvin_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/kelvin/kelvin_select_03.mp3.json"
+  },
+  "hero.lady-geist.1": {
+   "use": "Open Lady Geist's page",
+   "hero": "Lady Geist",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/ghost/geist_select_01.mp3",
+   "file": "ghost_geist_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/ghost/geist_select_01.mp3.json"
+  },
+  "hero.lady-geist.2": {
+   "use": "Open Lady Geist's page",
+   "hero": "Lady Geist",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/ghost/geist_select_02.mp3",
+   "file": "ghost_geist_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/ghost/geist_select_02.mp3.json"
+  },
+  "hero.lady-geist.3": {
+   "use": "Open Lady Geist's page",
+   "hero": "Lady Geist",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/ghost/geist_select_03.mp3",
+   "file": "ghost_geist_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/ghost/geist_select_03.mp3.json"
+  },
+  "hero.lash.1": {
+   "use": "Open Lash's page",
+   "hero": "Lash",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/lash/lash_select_01.mp3",
+   "file": "lash_lash_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/lash/lash_select_01.mp3.json"
+  },
+  "hero.lash.2": {
+   "use": "Open Lash's page",
+   "hero": "Lash",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/lash/lash_select_02.mp3",
+   "file": "lash_lash_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/lash/lash_select_02.mp3.json"
+  },
+  "hero.lash.3": {
+   "use": "Open Lash's page",
+   "hero": "Lash",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/lash/lash_select_03.mp3",
+   "file": "lash_lash_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/lash/lash_select_03.mp3.json"
+  },
+  "hero.mcginnis.1": {
+   "use": "Open McGinnis's page",
+   "hero": "McGinnis",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/forge/forge_select_01.mp3",
+   "file": "forge_forge_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/forge/forge_select_01.mp3.json"
+  },
+  "hero.mcginnis.2": {
+   "use": "Open McGinnis's page",
+   "hero": "McGinnis",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/forge/forge_select_02.mp3",
+   "file": "forge_forge_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/forge/forge_select_02.mp3.json"
+  },
+  "hero.mcginnis.3": {
+   "use": "Open McGinnis's page",
+   "hero": "McGinnis",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/forge/forge_select_03.mp3",
+   "file": "forge_forge_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/forge/forge_select_03.mp3.json"
+  },
+  "hero.mina.1": {
+   "use": "Open Mina's page",
+   "hero": "Mina",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/vampirebat/vampirebat_select_01.mp3",
+   "file": "vampirebat_vampirebat_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/vampirebat/vampirebat_select_01.mp3.json"
+  },
+  "hero.mina.2": {
+   "use": "Open Mina's page",
+   "hero": "Mina",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/vampirebat/vampirebat_select_02.mp3",
+   "file": "vampirebat_vampirebat_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/vampirebat/vampirebat_select_02.mp3.json"
+  },
+  "hero.mina.3": {
+   "use": "Open Mina's page",
+   "hero": "Mina",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/vampirebat/vampirebat_select_03.mp3",
+   "file": "vampirebat_vampirebat_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/vampirebat/vampirebat_select_03.mp3.json"
+  },
+  "hero.mirage.1": {
+   "use": "Open Mirage's page",
+   "hero": "Mirage",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/mirage/mirage_select_01.mp3",
+   "file": "mirage_mirage_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/mirage/mirage_select_01.mp3.json"
+  },
+  "hero.mirage.2": {
+   "use": "Open Mirage's page",
+   "hero": "Mirage",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/mirage/mirage_select_02.mp3",
+   "file": "mirage_mirage_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/mirage/mirage_select_02.mp3.json"
+  },
+  "hero.mirage.3": {
+   "use": "Open Mirage's page",
+   "hero": "Mirage",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/mirage/mirage_select_03.mp3",
+   "file": "mirage_mirage_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/mirage/mirage_select_03.mp3.json"
+  },
+  "hero.mo-krill.1": {
+   "use": "Open Mo & Krill's page",
+   "hero": "Mo & Krill",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/krill/krill_select_01.mp3",
+   "file": "krill_krill_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/krill/krill_select_01.mp3.json"
+  },
+  "hero.mo-krill.2": {
+   "use": "Open Mo & Krill's page",
+   "hero": "Mo & Krill",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/krill/krill_select_02.mp3",
+   "file": "krill_krill_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/krill/krill_select_02.mp3.json"
+  },
+  "hero.mo-krill.3": {
+   "use": "Open Mo & Krill's page",
+   "hero": "Mo & Krill",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/krill/krill_select_03.mp3",
+   "file": "krill_krill_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/krill/krill_select_03.mp3.json"
+  },
+  "hero.nurse-harrow.1": {
+   "use": "Open Nurse Harrow's page",
+   "hero": "Nurse Harrow",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/nurse/nurse_select_01.mp3",
+   "file": "nurse_nurse_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/nurse/nurse_select_01.mp3.json"
+  },
+  "hero.nurse-harrow.2": {
+   "use": "Open Nurse Harrow's page",
+   "hero": "Nurse Harrow",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/nurse/nurse_select_02.mp3",
+   "file": "nurse_nurse_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/nurse/nurse_select_02.mp3.json"
+  },
+  "hero.nurse-harrow.3": {
+   "use": "Open Nurse Harrow's page",
+   "hero": "Nurse Harrow",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/nurse/nurse_select_03.mp3",
+   "file": "nurse_nurse_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/nurse/nurse_select_03.mp3.json"
+  },
+  "hero.paige.1": {
+   "use": "Open Paige's page",
+   "hero": "Paige",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/bookworm/bookworm_select_01.mp3",
+   "file": "bookworm_bookworm_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/bookworm/bookworm_select_01.mp3.json"
+  },
+  "hero.paige.2": {
+   "use": "Open Paige's page",
+   "hero": "Paige",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/bookworm/bookworm_select_02.mp3",
+   "file": "bookworm_bookworm_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/bookworm/bookworm_select_02.mp3.json"
+  },
+  "hero.paige.3": {
+   "use": "Open Paige's page",
+   "hero": "Paige",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/bookworm/bookworm_select_03.mp3",
+   "file": "bookworm_bookworm_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/bookworm/bookworm_select_03.mp3.json"
+  },
+  "hero.paradox.1": {
+   "use": "Open Paradox's page",
+   "hero": "Paradox",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/chrono/chrono_select_01.mp3",
+   "file": "chrono_chrono_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/chrono/chrono_select_01.mp3.json"
+  },
+  "hero.paradox.2": {
+   "use": "Open Paradox's page",
+   "hero": "Paradox",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/chrono/chrono_select_02.mp3",
+   "file": "chrono_chrono_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/chrono/chrono_select_02.mp3.json"
+  },
+  "hero.paradox.3": {
+   "use": "Open Paradox's page",
+   "hero": "Paradox",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/chrono/chrono_select_03.mp3",
+   "file": "chrono_chrono_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/chrono/chrono_select_03.mp3.json"
+  },
+  "hero.pocket.1": {
+   "use": "Open Pocket's page",
+   "hero": "Pocket",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/synth/pocket_select_01.mp3",
+   "file": "synth_pocket_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/synth/pocket_select_01.mp3.json"
+  },
+  "hero.pocket.2": {
+   "use": "Open Pocket's page",
+   "hero": "Pocket",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/synth/pocket_select_02.mp3",
+   "file": "synth_pocket_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/synth/pocket_select_02.mp3.json"
+  },
+  "hero.pocket.3": {
+   "use": "Open Pocket's page",
+   "hero": "Pocket",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/synth/pocket_select_03.mp3",
+   "file": "synth_pocket_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/synth/pocket_select_03.mp3.json"
+  },
+  "hero.rat-king.1": {
+   "use": "Open Rat King's page",
+   "hero": "Rat King",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/ratking/ratking_select_01.mp3",
+   "file": "ratking_ratking_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/ratking/ratking_select_01.mp3.json"
+  },
+  "hero.rat-king.2": {
+   "use": "Open Rat King's page",
+   "hero": "Rat King",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/ratking/ratking_select_02.mp3",
+   "file": "ratking_ratking_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/ratking/ratking_select_02.mp3.json"
+  },
+  "hero.rat-king.3": {
+   "use": "Open Rat King's page",
+   "hero": "Rat King",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/ratking/ratking_select_03.mp3",
+   "file": "ratking_ratking_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/ratking/ratking_select_03.mp3.json"
+  },
+  "hero.rem.1": {
+   "use": "Open Rem's page",
+   "hero": "Rem",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/familiar/familiar_select_01.mp3",
+   "file": "familiar_familiar_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/familiar/familiar_select_01.mp3.json"
+  },
+  "hero.rem.2": {
+   "use": "Open Rem's page",
+   "hero": "Rem",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/familiar/familiar_select_02.mp3",
+   "file": "familiar_familiar_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/familiar/familiar_select_02.mp3.json"
+  },
+  "hero.rem.3": {
+   "use": "Open Rem's page",
+   "hero": "Rem",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/familiar/familiar_select_03.mp3",
+   "file": "familiar_familiar_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/familiar/familiar_select_03.mp3.json"
+  },
+  "hero.seven.1": {
+   "use": "Open Seven's page",
+   "hero": "Seven",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/gigawatt/gigawatt_select_01.mp3",
+   "file": "gigawatt_gigawatt_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/gigawatt/gigawatt_select_01.mp3.json"
+  },
+  "hero.seven.2": {
+   "use": "Open Seven's page",
+   "hero": "Seven",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/gigawatt/gigawatt_select_02.mp3",
+   "file": "gigawatt_gigawatt_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/gigawatt/gigawatt_select_02.mp3.json"
+  },
+  "hero.seven.3": {
+   "use": "Open Seven's page",
+   "hero": "Seven",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/gigawatt/gigawatt_select_03.mp3",
+   "file": "gigawatt_gigawatt_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/gigawatt/gigawatt_select_03.mp3.json"
+  },
+  "hero.shiv.1": {
+   "use": "Open Shiv's page",
+   "hero": "Shiv",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/shiv/shiv_select_01.mp3",
+   "file": "shiv_shiv_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/shiv/shiv_select_01.mp3.json"
+  },
+  "hero.shiv.2": {
+   "use": "Open Shiv's page",
+   "hero": "Shiv",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/shiv/shiv_select_02.mp3",
+   "file": "shiv_shiv_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/shiv/shiv_select_02.mp3.json"
+  },
+  "hero.shiv.3": {
+   "use": "Open Shiv's page",
+   "hero": "Shiv",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/shiv/shiv_select_03.mp3",
+   "file": "shiv_shiv_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/shiv/shiv_select_03.mp3.json"
+  },
+  "hero.silver.1": {
+   "use": "Open Silver's page",
+   "hero": "Silver",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/werewolf/werewolf_select_01.mp3",
+   "file": "werewolf_werewolf_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/werewolf/werewolf_select_01.mp3.json"
+  },
+  "hero.silver.2": {
+   "use": "Open Silver's page",
+   "hero": "Silver",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/werewolf/werewolf_select_02.mp3",
+   "file": "werewolf_werewolf_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/werewolf/werewolf_select_02.mp3.json"
+  },
+  "hero.silver.3": {
+   "use": "Open Silver's page",
+   "hero": "Silver",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/werewolf/werewolf_select_03.mp3",
+   "file": "werewolf_werewolf_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/werewolf/werewolf_select_03.mp3.json"
+  },
+  "hero.sinclair.1": {
+   "use": "Open Sinclair's page",
+   "hero": "Sinclair",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/magician/magician_henry_select_01.mp3",
+   "file": "magician_magician_henry_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/magician/magician_henry_select_01.mp3.json"
+  },
+  "hero.sinclair.2": {
+   "use": "Open Sinclair's page",
+   "hero": "Sinclair",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/magician/magician_henry_select_02.mp3",
+   "file": "magician_magician_henry_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/magician/magician_henry_select_02.mp3.json"
+  },
+  "hero.sinclair.3": {
+   "use": "Open Sinclair's page",
+   "hero": "Sinclair",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/magician/magician_henry_select_03.mp3",
+   "file": "magician_magician_henry_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/magician/magician_henry_select_03.mp3.json"
+  },
+  "hero.solomon.1": {
+   "use": "Open Solomon's page",
+   "hero": "Solomon",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/chessmaster/chessmaster_select_01.mp3",
+   "file": "chessmaster_chessmaster_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/chessmaster/chessmaster_select_01.mp3.json"
+  },
+  "hero.solomon.2": {
+   "use": "Open Solomon's page",
+   "hero": "Solomon",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/chessmaster/chessmaster_select_02.mp3",
+   "file": "chessmaster_chessmaster_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/chessmaster/chessmaster_select_02.mp3.json"
+  },
+  "hero.solomon.3": {
+   "use": "Open Solomon's page",
+   "hero": "Solomon",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/chessmaster/chessmaster_select_03.mp3",
+   "file": "chessmaster_chessmaster_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/chessmaster/chessmaster_select_03.mp3.json"
+  },
+  "hero.the-doorman.1": {
+   "use": "Open The Doorman's page",
+   "hero": "The Doorman",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/doorman/doorman_select_01.mp3",
+   "file": "doorman_doorman_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/doorman/doorman_select_01.mp3.json"
+  },
+  "hero.the-doorman.2": {
+   "use": "Open The Doorman's page",
+   "hero": "The Doorman",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/doorman/doorman_select_02.mp3",
+   "file": "doorman_doorman_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/doorman/doorman_select_02.mp3.json"
+  },
+  "hero.the-doorman.3": {
+   "use": "Open The Doorman's page",
+   "hero": "The Doorman",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/doorman/doorman_select_03.mp3",
+   "file": "doorman_doorman_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/doorman/doorman_select_03.mp3.json"
+  },
+  "hero.venator.1": {
+   "use": "Open Venator's page",
+   "hero": "Venator",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/priest/priest_select_01.mp3",
+   "file": "priest_priest_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/priest/priest_select_01.mp3.json"
+  },
+  "hero.venator.2": {
+   "use": "Open Venator's page",
+   "hero": "Venator",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/priest/priest_select_02.mp3",
+   "file": "priest_priest_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/priest/priest_select_02.mp3.json"
+  },
+  "hero.venator.3": {
+   "use": "Open Venator's page",
+   "hero": "Venator",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/priest/priest_select_03.mp3",
+   "file": "priest_priest_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/priest/priest_select_03.mp3.json"
+  },
+  "hero.victor.1": {
+   "use": "Open Victor's page",
+   "hero": "Victor",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/frank/frank_select_01.mp3",
+   "file": "frank_frank_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/frank/frank_select_01.mp3.json"
+  },
+  "hero.victor.2": {
+   "use": "Open Victor's page",
+   "hero": "Victor",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/frank/frank_select_02.mp3",
+   "file": "frank_frank_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/frank/frank_select_02.mp3.json"
+  },
+  "hero.victor.3": {
+   "use": "Open Victor's page",
+   "hero": "Victor",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/frank/frank_select_03.mp3",
+   "file": "frank_frank_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/frank/frank_select_03.mp3.json"
+  },
+  "hero.vindicta.1": {
+   "use": "Open Vindicta's page",
+   "hero": "Vindicta",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/hornet/hornet_select_01.mp3",
+   "file": "hornet_hornet_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/hornet/hornet_select_01.mp3.json"
+  },
+  "hero.vindicta.2": {
+   "use": "Open Vindicta's page",
+   "hero": "Vindicta",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/hornet/hornet_select_02.mp3",
+   "file": "hornet_hornet_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/hornet/hornet_select_02.mp3.json"
+  },
+  "hero.vindicta.3": {
+   "use": "Open Vindicta's page",
+   "hero": "Vindicta",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/hornet/hornet_select_03.mp3",
+   "file": "hornet_hornet_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/hornet/hornet_select_03.mp3.json"
+  },
+  "hero.violet.1": {
+   "use": "Open Violet's page",
+   "hero": "Violet",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/artist/artist_select_01.mp3",
+   "file": "artist_artist_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/artist/artist_select_01.mp3.json"
+  },
+  "hero.violet.2": {
+   "use": "Open Violet's page",
+   "hero": "Violet",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/artist/artist_select_03.mp3",
+   "file": "artist_artist_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/artist/artist_select_03.mp3.json"
+  },
+  "hero.violet.3": {
+   "use": "Open Violet's page",
+   "hero": "Violet",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/artist/artist_select_04.mp3",
+   "file": "artist_artist_select_04.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/artist/artist_select_04.mp3.json"
+  },
+  "hero.viscous.1": {
+   "use": "Open Viscous's page",
+   "hero": "Viscous",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/viscous/viscous_select_01.mp3",
+   "file": "viscous_viscous_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/viscous/viscous_select_01.mp3.json"
+  },
+  "hero.viscous.2": {
+   "use": "Open Viscous's page",
+   "hero": "Viscous",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/viscous/viscous_select_02.mp3",
+   "file": "viscous_viscous_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/viscous/viscous_select_02.mp3.json"
+  },
+  "hero.viscous.3": {
+   "use": "Open Viscous's page",
+   "hero": "Viscous",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/viscous/viscous_select_03.mp3",
+   "file": "viscous_viscous_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/viscous/viscous_select_03.mp3.json"
+  },
+  "hero.vyper.1": {
+   "use": "Open Vyper's page",
+   "hero": "Vyper",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/viper/viper_select_01.mp3",
+   "file": "viper_viper_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/viper/viper_select_01.mp3.json"
+  },
+  "hero.vyper.2": {
+   "use": "Open Vyper's page",
+   "hero": "Vyper",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/viper/viper_select_02.mp3",
+   "file": "viper_viper_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/viper/viper_select_02.mp3.json"
+  },
+  "hero.vyper.3": {
+   "use": "Open Vyper's page",
+   "hero": "Vyper",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/viper/viper_select_03.mp3",
+   "file": "viper_viper_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/viper/viper_select_03.mp3.json"
+  },
+  "hero.warden.1": {
+   "use": "Open Warden's page",
+   "hero": "Warden",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/warden/warden_select_01.mp3",
+   "file": "warden_warden_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/warden/warden_select_01.mp3.json"
+  },
+  "hero.warden.2": {
+   "use": "Open Warden's page",
+   "hero": "Warden",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/warden/warden_select_02.mp3",
+   "file": "warden_warden_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/warden/warden_select_02.mp3.json"
+  },
+  "hero.warden.3": {
+   "use": "Open Warden's page",
+   "hero": "Warden",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/warden/warden_select_03.mp3",
+   "file": "warden_warden_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/warden/warden_select_03.mp3.json"
+  },
+  "hero.wraith.1": {
+   "use": "Open Wraith's page",
+   "hero": "Wraith",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/wraith/wraith_select_01.mp3",
+   "file": "wraith_wraith_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/wraith/wraith_select_01.mp3.json"
+  },
+  "hero.wraith.2": {
+   "use": "Open Wraith's page",
+   "hero": "Wraith",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/wraith/wraith_select_02.mp3",
+   "file": "wraith_wraith_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/wraith/wraith_select_02.mp3.json"
+  },
+  "hero.wraith.3": {
+   "use": "Open Wraith's page",
+   "hero": "Wraith",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/wraith/wraith_select_03.mp3",
+   "file": "wraith_wraith_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/wraith/wraith_select_03.mp3.json"
+  },
+  "hero.yamato.1": {
+   "use": "Open Yamato's page",
+   "hero": "Yamato",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/yamato/yamato_select_01.mp3",
+   "file": "yamato_yamato_select_01.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/yamato/yamato_select_01.mp3.json"
+  },
+  "hero.yamato.2": {
+   "use": "Open Yamato's page",
+   "hero": "Yamato",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/yamato/yamato_select_02.mp3",
+   "file": "yamato_yamato_select_02.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/yamato/yamato_select_02.mp3.json"
+  },
+  "hero.yamato.3": {
+   "use": "Open Yamato's page",
+   "hero": "Yamato",
+   "url": "https://assets-bucket.deadlock-api.com/assets-api-res/sounds/vo/yamato/yamato_select_03.mp3",
+   "file": "yamato_yamato_select_03.mp3",
+   "source": "https://github.com/mcallbosco/Deadlock-Transcriptions/blob/520444a753c7e3a5f9a45c29270eabd1042f1297/transcripts/yamato/yamato_select_03.mp3.json"
+  }
+ }
+}
