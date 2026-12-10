@@ -702,7 +702,10 @@ with sync_playwright() as p:
         assert page.locator(".zip-versus").is_visible() and not page.locator("#compare .ux-cmp-faceoff").is_visible()
         assert page.locator(".ux-compare-table tr:first-child h3").first.is_visible()
         page.evaluate("v=>artSet(v)", art_was)
-        assert page.locator(".zip-compare-stamp").count() == 4
+        # Every row is plain text: no ink stamps in the table.
+        assert page.locator(".ux-compare-table .zip-compare-stamp").count() == 0
+        fires = page.locator(".ux-compare-table tr", has=page.locator("th", has_text="Fires")).locator("td")
+        assert fires.evaluate_all("tds => tds.map(t => t.textContent.trim())") == page.evaluate("[WF.profile(H.get(compareA.value)).fires, WF.profile(H.get(compareB.value)).fires]")
         assert page.locator(".ux-compare-table tr").evaluate_all("""rows => rows.every(row => {
             const [left,label,right]=row.children;
             return getComputedStyle(left).textAlign==='right' &&
