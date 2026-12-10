@@ -97,6 +97,54 @@
       "url": "https://cdn.deadlock.wiki/Wraith_select_09.mp3",
       "source": "https://deadlock.wiki/Wraith/Voice_lines",
       "status": "source-linked; playback unverified"
+    },
+    {
+      "path": "Fencer_select_04.mp3",
+      "hero": "Apollo",
+      "category": "selection",
+      "url": "https://cdn.deadlock.wiki/Fencer_select_04.mp3",
+      "source": "https://deadlock.wiki/Apollo/Voice_lines",
+      "status": "source-linked; playback unverified"
+    },
+    {
+      "path": "Fencer_select_06.mp3",
+      "hero": "Apollo",
+      "category": "selection",
+      "url": "https://cdn.deadlock.wiki/Fencer_select_06.mp3",
+      "source": "https://deadlock.wiki/Apollo/Voice_lines",
+      "status": "source-linked; playback unverified"
+    },
+    {
+      "path": "Fencer_select_08.mp3",
+      "hero": "Apollo",
+      "category": "selection",
+      "url": "https://cdn.deadlock.wiki/Fencer_select_08.mp3",
+      "source": "https://deadlock.wiki/Apollo/Voice_lines",
+      "status": "source-linked; playback unverified"
+    },
+    {
+      "path": "Krill_select_03.mp3",
+      "hero": "Mo & Krill",
+      "category": "selection",
+      "url": "https://cdn.deadlock.wiki/Krill_select_03.mp3",
+      "source": "https://deadlock.wiki/Mo_%26_Krill/Voice_lines",
+      "status": "source-linked; playback unverified"
+    },
+    {
+      "path": "Krill_select_04.mp3",
+      "hero": "Mo & Krill",
+      "category": "selection",
+      "url": "https://cdn.deadlock.wiki/Krill_select_04.mp3",
+      "source": "https://deadlock.wiki/Mo_%26_Krill/Voice_lines",
+      "status": "source-linked; playback unverified"
+    },
+    {
+      "path": "Krill_select_09.mp3",
+      "hero": "Mo & Krill",
+      "category": "selection",
+      "url": "https://cdn.deadlock.wiki/Krill_select_09.mp3",
+      "source": "https://deadlock.wiki/Mo_%26_Krill/Voice_lines",
+      "status": "source-linked; playback unverified"
     }
   ]
 }
