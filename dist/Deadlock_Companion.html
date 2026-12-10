@@ -1916,7 +1916,7 @@ html.art-disabled #items .ux-shop-tile.is-flipped .ux-shop-back{position:static;
   mask:linear-gradient(180deg,transparent 0,#000 20%,#000 88%,transparent 100%),linear-gradient(90deg,#000 82%,transparent 100%);mask-composite:intersect}
 #compare .ux-cmp-vs{grid-column:2;position:relative;z-index:3;padding:0 clamp(4px,1.5vw,18px);font:800 clamp(1.6rem,4vw,3.2rem)/1 var(--game-head);letter-spacing:.04em;color:var(--zip-brass,#bca477);text-shadow:0 2px 0 #000,0 0 24px #000}
 /* Names under the pictures: plain text that opens the hero picker. */
-#compare .ux-cmp-names{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:0;padding:2px 0 4px;background:#121211;border-radius:0 0 4px 4px}
+#compare .ux-cmp-names{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:0;padding:2px 0 4px;background:#121211;border-radius:0 0 4px 4px}
 #compare .ux-cmp-names-gap{width:clamp(40px,8vw,110px)}
 #compare .ux-cmp-name{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;padding:6px 10px 8px;border:0!important;border-radius:4px;background:none!important;box-shadow:none!important;color:#f2ede2;cursor:pointer;text-align:center}
 #compare .ux-cmp-plate{--plate-base:clamp(64px,8.5vw,104px);display:block;width:auto;max-width:100%;height:calc(var(--plate-base) * var(--plate-isr,.5));object-fit:contain;filter:drop-shadow(0 2px 8px #000a)}
@@ -6228,7 +6228,8 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     const a=H.get(byId('compareA').value),b=H.get(byId('compareB').value);if(!a||!b)return;
     const row=(name,left,right)=>'<tr><td>'+left+'</td><th scope="row">'+name+'</th><td>'+right+'</td></tr>';
     const title=h=>heroArt(h,true)+'<h3>'+esc(h.name)+'</h3>';
-    const stamp=(h,k)=>{const v=WF.profile(h)?.[k];return v?'<span class="zip-compare-stamp '+(k==='fires'?(rosterInk[v.toLowerCase()]||''):'range')+'">'+esc(v)+(k==='range'?' range':'')+'</span>':'—'};
+    // Plain text like every other row (the face-off above carries the art).
+    const stamp=(h,k)=>{const v=WF.profile(h)?.[k];return v?esc(v)+(k==='range'?' range':''):'—'};
     const val=(h,k)=>esc(h[k]??'—');
     // Numbers both heroes have get a bar growing out from the middle, scaled to the larger value.
     const num=(h,k)=>{const v=Number(h[k]);return Number.isFinite(v)&&v>0?v:null};
@@ -6552,14 +6553,14 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
    The stage shows both heroes full-body over their own background art (the hero
    introduction's layers) above the table, with each name underneath as the way to change
    that hero (the picker row above is hidden while the stage is shown). On entering Compare or swapping, they cross the stage into their places (the left
-   one comes in from the right and the right one from the left); the gun stamps land,
+   one comes in from the right and the right one from the left);
    numbers count up and the bars fill in from the middle.
    Additive only: the stage is a layer (data-fx; pictures aria-hidden) whose name buttons open
    the app's own hero picker; the table and app state are never changed directly. Without artwork there is no stage and the table portraits
    cross instead. Reduced motion (system or the app's setting): nothing moves. */
 (() => {
   'use strict';
-  const TIMING = { cross: 760, stageCross: 900, crossDelay: 100, rowStep: 35, rowFrom: 240, stamp: 430, fill: 520, fillFor: 700, count: 700 };
+  const TIMING = { cross: 760, stageCross: 900, crossDelay: 100, rowStep: 35, rowFrom: 240, fill: 520, fillFor: 700, count: 700 };
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('companion-reduce-motion');
   const result = () => document.getElementById('compareResult');
   const page = () => document.getElementById('compare');
@@ -6691,10 +6692,6 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     const rows = [...table.querySelectorAll('tr')].slice(1);
     rows.forEach((tr, i) => run(tr, [{ opacity: 0, transform: 'translate3d(0,6px,0)' }, { opacity: 1, transform: 'none' }],
       { duration: 320, delay: TIMING.rowFrom + Math.min(i, 12) * TIMING.rowStep }));
-    // Gun stamps land like a rubber stamp.
-    table.querySelectorAll('.zip-compare-stamp').forEach((s, i) => run(s, [
-      { opacity: 0, scale: '1.7', rotate: (i % 2 ? 7 : -7) + 'deg' }, { opacity: 1, scale: '.94', rotate: '0deg', offset: .7 }, { opacity: 1, scale: '1', rotate: '0deg' }],
-    { duration: 300, delay: TIMING.stamp + i * 70, easing: 'cubic-bezier(.3,0,.5,1)' }));
     // Number bars grow out from the middle; their numbers count up alongside.
     for (const bar of table.querySelectorAll('.ux-cmp-bar i')) {
       run(bar, [{ width: '0%' }, { width: bar.style.width }], { duration: TIMING.fillFor, delay: TIMING.fill });

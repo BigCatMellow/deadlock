@@ -332,7 +332,8 @@
     const a=H.get(byId('compareA').value),b=H.get(byId('compareB').value);if(!a||!b)return;
     const row=(name,left,right)=>'<tr><td>'+left+'</td><th scope="row">'+name+'</th><td>'+right+'</td></tr>';
     const title=h=>heroArt(h,true)+'<h3>'+esc(h.name)+'</h3>';
-    const stamp=(h,k)=>{const v=WF.profile(h)?.[k];return v?'<span class="zip-compare-stamp '+(k==='fires'?(rosterInk[v.toLowerCase()]||''):'range')+'">'+esc(v)+(k==='range'?' range':'')+'</span>':'—'};
+    // Plain text like every other row (the face-off above carries the art).
+    const stamp=(h,k)=>{const v=WF.profile(h)?.[k];return v?esc(v)+(k==='range'?' range':''):'—'};
     const val=(h,k)=>esc(h[k]??'—');
     // Numbers both heroes have get a bar growing out from the middle, scaled to the larger value.
     const num=(h,k)=>{const v=Number(h[k]);return Number.isFinite(v)&&v>0?v:null};

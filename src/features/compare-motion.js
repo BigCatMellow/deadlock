@@ -2,14 +2,14 @@
    The stage shows both heroes full-body over their own background art (the hero
    introduction's layers) above the table, with each name underneath as the way to change
    that hero (the picker row above is hidden while the stage is shown). On entering Compare or swapping, they cross the stage into their places (the left
-   one comes in from the right and the right one from the left); the gun stamps land,
+   one comes in from the right and the right one from the left);
    numbers count up and the bars fill in from the middle.
    Additive only: the stage is a layer (data-fx; pictures aria-hidden) whose name buttons open
    the app's own hero picker; the table and app state are never changed directly. Without artwork there is no stage and the table portraits
    cross instead. Reduced motion (system or the app's setting): nothing moves. */
 (() => {
   'use strict';
-  const TIMING = { cross: 760, stageCross: 900, crossDelay: 100, rowStep: 35, rowFrom: 240, stamp: 430, fill: 520, fillFor: 700, count: 700 };
+  const TIMING = { cross: 760, stageCross: 900, crossDelay: 100, rowStep: 35, rowFrom: 240, fill: 520, fillFor: 700, count: 700 };
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('companion-reduce-motion');
   const result = () => document.getElementById('compareResult');
   const page = () => document.getElementById('compare');
@@ -141,10 +141,6 @@
     const rows = [...table.querySelectorAll('tr')].slice(1);
     rows.forEach((tr, i) => run(tr, [{ opacity: 0, transform: 'translate3d(0,6px,0)' }, { opacity: 1, transform: 'none' }],
       { duration: 320, delay: TIMING.rowFrom + Math.min(i, 12) * TIMING.rowStep }));
-    // Gun stamps land like a rubber stamp.
-    table.querySelectorAll('.zip-compare-stamp').forEach((s, i) => run(s, [
-      { opacity: 0, scale: '1.7', rotate: (i % 2 ? 7 : -7) + 'deg' }, { opacity: 1, scale: '.94', rotate: '0deg', offset: .7 }, { opacity: 1, scale: '1', rotate: '0deg' }],
-    { duration: 300, delay: TIMING.stamp + i * 70, easing: 'cubic-bezier(.3,0,.5,1)' }));
     // Number bars grow out from the middle; their numbers count up alongside.
     for (const bar of table.querySelectorAll('.ux-cmp-bar i')) {
       run(bar, [{ width: '0%' }, { width: bar.style.width }], { duration: TIMING.fillFor, delay: TIMING.fill });
