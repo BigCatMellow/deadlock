@@ -5,6 +5,9 @@
 - [Deadlock Wiki effects](https://deadlock.wiki/Sounds): effects reference.
 - [Deadlock API](https://api.deadlock-api.com/docs): public metadata endpoint https://api.deadlock-api.com/v1/assets/sounds.
 - [Deadlock Sound Forge](https://deadlockforge.net/sound/): searchable listening reference.
+- [Deadlock-Transcriptions](https://github.com/mcallbosco/Deadlock-Transcriptions/tree/520444a753c7e3a5f9a45c29270eabd1042f1297): pinned transcript filename and character mapping references. No dialogue text copied.
+- [Deadlock Voice Line Viewer](https://deadlock.vlviewer.com/): candidate listening lookup links, not verified direct media URLs.
+- [SteamTracking/GameTracking-Deadlock](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/pak01_dir/soundevents/ui.vsndevts): pinned game UI sound-event and resource path definitions.
 - [Steam Subscriber Agreement §2.D](https://store.steampowered.com/subscriber_agreement/#2): conditional noncommercial fan-work permission, not blanket permission for raw sound redistribution.
 
 No audio binaries included. Source links do not confer redistribution rights. Unofficial, not affiliated with Valve.
