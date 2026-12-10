@@ -34,6 +34,8 @@ const wiki = intro.filter(a => a.key.startsWith('intro:') && /deadlock\.wiki/.te
 const HI = require('../src/features/hero-intro.js');
 assert.deepStrictEqual([...HI.BOXED].sort(), wiki);
 assert.ok(wiki.every(n => HI.HEROES[n].boxed) && Object.keys(HI.HEROES).filter(n => HI.HEROES[n].boxed).length === wiki.length);
+// The wordmark takes its time (about a second) and the line under it follows it.
+assert.ok(S.STEPS.word[1] - S.STEPS.word[0] >= 900 && S.STEPS.tag[0] >= S.STEPS.word[1] - 200 && S.STEPS.tag[1] < S.TIMING.hold);
 // The whole card is gone well within four seconds.
 assert.ok(S.TIMING.total <= 3200 && S.TIMING.still <= 2000);
 console.log('startup splash model ok');
