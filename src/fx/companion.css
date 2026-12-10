@@ -917,8 +917,8 @@ html:not(.art-disabled) .hero-name:has(.hero-name-img.ready) .hero-name-text{pos
 #profile .proto-overview .zip-dossier-mistake>h3.zip-deco{color:var(--fg)!important;font:750 1.15rem/1.2 var(--game-head)!important;letter-spacing:normal}
 /* Titles must fit on the frame line at any width: scale them to their own box when it is narrow. */
 #profile .proto-overview :is(.zip-dossier-play,.zip-gun,.zip-build,.zip-dossier-abilities,.zip-dossier-mistake){container-type:inline-size}
-#profile .proto-overview :is(.zip-dossier-play,.zip-gun,.zip-build)>h2:first-child{font-size:min(1.65rem,13cqi)}
-#profile .proto-overview .zip-dossier-abilities>h2:first-child{font-size:min(1.65rem,7.4cqi)}
+#profile .proto-overview :is(.zip-dossier-play,.zip-gun,.zip-build)>h2:first-child{font-size:min(1.65rem,12cqi)}
+#profile .proto-overview .zip-dossier-abilities>h2:first-child{font-size:min(1.65rem,6.9cqi)}
 
 /* Hero banner favourite: the hero-card star, in the banner's top-right corner. */
 #profile .profile-head>.star{font-size:1.4rem;border-radius:10px;background:#0e11164d;color:#f3ead9;border:1px solid #ffffff26;box-shadow:none}
@@ -1225,4 +1225,11 @@ html:not(.companion-reduce-motion) #profile .mb-root .mb-item.mb-just.is-owned .
 html:not(.companion-reduce-motion) #profile .mb-root .mb-item.mb-just.is-owned .mb-art::before{animation:mb-stamp-flecks .6s ease-out both}
 html:not(.companion-reduce-motion) #profile .mb-root .mb-card.mb-just.is-owned .mb-art{animation:mb-stamp-jolt .38s ease-out both}
 @media(prefers-reduced-motion:reduce){#profile .mb-root .mb-item.mb-just.is-owned :is(.mb-art,.mb-art::after,.mb-art::before){animation:none!important}}
+
+/* Framed titles (ability cards, Overview boxes): the name sits a short line in from the
+   corner, and the side line turns down from the corner, so each frame reads as a closed box. */
+#profile .proto-ability-caption::after{content:"";flex:0 0 calc(var(--ab-w)*3.2);align-self:stretch;background:var(--ab-line)}
+#profile .proto-ability-art-field::after{top:0}
+#profile .proto-overview :is(.zip-dossier-play,.zip-gun,.zip-build,.zip-dossier-abilities,.zip-dossier-mistake)>:is(h2,h3):first-child::after{content:"";flex:0 0 calc(var(--ov-w)*3.2);align-self:stretch;height:auto;margin:0;border:0;background:var(--fg)}
+#profile .proto-overview :is(.zip-dossier-play,.zip-gun,.zip-build,.zip-dossier-abilities,.zip-dossier-mistake)::after{top:0}
 
