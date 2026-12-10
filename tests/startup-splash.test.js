@@ -36,6 +36,12 @@ assert.deepStrictEqual([...HI.BOXED].sort(), wiki);
 assert.ok(wiki.every(n => HI.HEROES[n].boxed) && Object.keys(HI.HEROES).filter(n => HI.HEROES[n].boxed).length === wiki.length);
 // The wordmark takes its time (about a second) and the line under it follows it.
 assert.ok(S.STEPS.word[1] - S.STEPS.word[0] >= 900 && S.STEPS.tag[0] >= S.STEPS.word[1] - 200 && S.STEPS.tag[1] < S.TIMING.hold);
-// The whole card is gone well within four seconds.
-assert.ok(S.TIMING.total <= 3200 && S.TIMING.still <= 2000);
+// The complete card holds about a second before anything leaves.
+const settled = Math.max(...Object.entries(S.STEPS).filter(([k]) => k !== 'figure').map(([, v]) => v[1]));
+assert.ok(S.TIMING.hold - settled >= 900, 'hold after everything is in');
+// It leaves in reverse order: tag, then wordmark, then emblem, then the card.
+assert.ok(S.EXIT.tag[0] <= S.EXIT.word[0] && S.EXIT.word[0] < S.EXIT.emblem[0] && S.EXIT.emblem[0] < S.EXIT.card[0]);
+assert.ok(Object.values(S.EXIT).every(([a, b]) => a < b && b <= S.TIMING.exit));
+// The whole card is gone within about four and a half seconds.
+assert.ok(S.TIMING.total <= 4500 && S.TIMING.still <= 2600);
 console.log('startup splash model ok');

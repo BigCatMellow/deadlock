@@ -8236,9 +8236,13 @@ window.DeadlockHandbookSources={
 (function (root) {
   'use strict';
 
-  // ms from the start. Each entry is [start, end]. Tune feel here.
+  // Entrance, ms from the start. Each entry is [start, end]. Tune feel here.
   const STEPS = { scene: [0, 700], emblem: [150, 850], word: [500, 1500], tag: [1350, 1750], figure: [350, 1000] };
-  const TIMING = { hold: 2500, exit: 500, wait: 900, skip: 240, still: 1600 };
+  // Exit, ms from the end of the hold: everything leaves the way it came, in reverse order.
+  // The line under the logo goes first, the wordmark erases left to right, the emblem turns
+  // back out, and last the city (with the whole card) fades to the page.
+  const EXIT = { tag: [0, 220], word: [100, 750], emblem: [600, 1100], figure: [600, 1100], card: [900, 1450] };
+  const TIMING = { hold: 2750, exit: 1450, wait: 900, skip: 240, still: 2400 };
   TIMING.total = TIMING.hold + TIMING.exit;
   TIMING.cap = TIMING.wait + TIMING.total + 1500; // absolute backstop
   const STORE = 'deadlock-startup-splash-enabled';
@@ -8270,7 +8274,7 @@ window.DeadlockHandbookSources={
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { STEPS, TIMING, SCENES, STORE, SHOW_HERO, norm, pickHero, pickScene, decide };
+    module.exports = { STEPS, EXIT, TIMING, SCENES, STORE, SHOW_HERO, norm, pickHero, pickScene, decide };
     return;
   }
 
@@ -8375,7 +8379,7 @@ window.DeadlockHandbookSources={
   }
 
   function animate(a, p, still) {
-    const T = TIMING.total, k = ms => Math.min(1, ms / T), H = k(TIMING.hold), S = STEPS;
+    const T = TIMING.total, k = ms => Math.min(1, ms / T), S = STEPS;
     const out = 'cubic-bezier(.16,.84,.3,1)', soft = 'cubic-bezier(.3,.6,.3,1)', inn = 'cubic-bezier(.5,0,.75,.2)';
     const run = (node, frames, opts = {}) => { if (!node.isConnected) return null; const an = node.animate(frames, { duration: T, fill: 'both', ...opts }); a.anims.push(an); return an; };
     let lead;
@@ -8385,27 +8389,34 @@ window.DeadlockHandbookSources={
       lead = run(p.r, [{ offset: 0, opacity: 1 }, { offset: f(D - 350), opacity: 1 }, { offset: 1, opacity: 0 }], { duration: D });
       for (const n of [p.scene, p.fig, p.lock]) run(n, [{ offset: 0, opacity: 0 }, { offset: f(250), opacity: 1 }, { offset: 1, opacity: 1 }], { duration: D });
     } else {
-      // The whole card leaves together, fading out to the page underneath.
-      lead = run(p.r, [{ offset: 0, opacity: 1 }, { offset: H, opacity: 1, easing: 'ease-in' }, { offset: 1, opacity: 0 }]);
+      const x = ms => k(TIMING.hold + ms), X = EXIT;
+      // Last out: the whole card (the city with it) fades to the page underneath.
+      lead = run(p.r, [{ offset: 0, opacity: 1 }, { offset: x(X.card[0]), opacity: 1, easing: 'ease-in' }, { offset: 1, opacity: 0 }]);
       // The city fades up and settles slowly the whole time.
       run(p.scene, [{ offset: 0, opacity: 0, transform: 'scale(1.1)', easing: out }, { offset: k(S.scene[1]), opacity: 1, transform: 'scale(1.06)', easing: 'linear' }, { offset: 1, opacity: 1, transform: 'scale(1)' }]);
-      // The emblem turns into place like a lock's wheel.
+      // The emblem turns into place like a lock's wheel, and turns back out the same way.
+      const embOff = { opacity: 0, transform: 'scale(1.35) rotate(-75deg)' }, embOn = { opacity: 1, transform: 'scale(1) rotate(0deg)' };
       run(p.emblem, [
-        { offset: 0, opacity: 0, transform: 'scale(1.35) rotate(-75deg)' },
-        { offset: k(S.emblem[0]), opacity: 0, transform: 'scale(1.35) rotate(-75deg)', easing: out },
-        { offset: k(S.emblem[1]), opacity: 1, transform: 'scale(1) rotate(0deg)' },
-        { offset: 1, opacity: 1, transform: 'scale(1) rotate(0deg)' }]);
-      // The wordmark wipes in, left to right, at an even, unhurried pace (about a second).
+        { offset: 0, ...embOff }, { offset: k(S.emblem[0]), ...embOff, easing: out },
+        { offset: k(S.emblem[1]), ...embOn }, { offset: x(X.emblem[0]), ...embOn, easing: inn },
+        { offset: x(X.emblem[1]), ...embOff }, { offset: 1, ...embOff }]);
+      // The wordmark wipes in left to right at an even pace (about a second), and later
+      // erases left to right: its left edge is cut away first.
       const wordOff = { clipPath: 'inset(-10% 100% -10% 0)', transform: 'translate3d(-18px,0,0)' }, wordOn = { clipPath: 'inset(-10% -2% -10% 0)', transform: 'translate3d(0,0,0)' };
-      run(p.word, [{ offset: 0, ...wordOff }, { offset: k(S.word[0]), ...wordOff, easing: 'cubic-bezier(.4,.1,.3,1)' }, { offset: k(S.word[1]), ...wordOn }, { offset: 1, ...wordOn }]);
-      run(p.tag, [{ offset: 0, opacity: 0 }, { offset: k(S.tag[0]), opacity: 0, easing: soft }, { offset: k(S.tag[1]), opacity: 1 }, { offset: 1, opacity: 1 }]);
-      // The character steps in from the right and drifts back out as the card fades.
+      const wordGone = { clipPath: 'inset(-10% -2% -10% 100%)', transform: 'translate3d(18px,0,0)' };
+      const even = 'cubic-bezier(.4,.1,.3,1)';
+      run(p.word, [
+        { offset: 0, ...wordOff }, { offset: k(S.word[0]), ...wordOff, easing: even }, { offset: k(S.word[1]), ...wordOn },
+        { offset: x(X.word[0]), ...wordOn, easing: even }, { offset: x(X.word[1]), ...wordGone }, { offset: 1, ...wordGone }]);
+      run(p.tag, [{ offset: 0, opacity: 0 }, { offset: k(S.tag[0]), opacity: 0, easing: soft }, { offset: k(S.tag[1]), opacity: 1 },
+        { offset: x(X.tag[0]), opacity: 1, easing: soft }, { offset: x(X.tag[1]), opacity: 0 }, { offset: 1, opacity: 0 }]);
+      // The character (when shown) steps in from the right and steps back out to the right.
       run(p.fig, [
         { offset: 0, opacity: 0, transform: 'translate3d(12vw,0,0)' },
         { offset: k(S.figure[0]), opacity: 0, transform: 'translate3d(12vw,0,0)', easing: out },
         { offset: k(S.figure[1]), opacity: 1, transform: 'translate3d(0,0,0)' },
-        { offset: H, opacity: 1, transform: 'translate3d(0,0,0)', easing: inn },
-        { offset: 1, opacity: 1, transform: 'translate3d(6vw,0,0)' }]);
+        { offset: x(X.figure[0]), opacity: 1, transform: 'translate3d(0,0,0)', easing: inn },
+        { offset: x(X.figure[1]), opacity: 0, transform: 'translate3d(12vw,0,0)' }, { offset: 1, opacity: 0, transform: 'translate3d(12vw,0,0)' }]);
     }
     lead.finished.then(() => { if (active === a) finish('complete'); }, () => {});
     lead.ready.then(() => { if (active === a) a.timers.push(setTimeout(() => { if (active === a) finish('watchdog'); }, (still ? TIMING.still : T) + 300)); }, () => {});

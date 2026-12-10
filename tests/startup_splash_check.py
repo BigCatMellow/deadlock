@@ -61,10 +61,21 @@ with sync_playwright() as p:
         check(info["dataUrls"], f"{tag} splash art comes from the embedded copies (offline)")
         check(info["lockIn"] and info["tag"] == "Unofficial companion", f"{tag} lockup fully on screen and labelled unofficial")
         check(info["cover"], f"{tag} splash covers the page while it plays")
+        # It leaves the way it came, in reverse: mid-exit the line under the logo is gone, the
+        # wordmark is erasing from its left edge, and the emblem has not started to go.
+        mid = page.evaluate("""() => {
+          const r = document.querySelector('.dc-splash'), q = s => r.querySelector(s);
+          const anims = document.getAnimations().filter(a => r.contains(a.effect.target) || a.effect.target === r);
+          const T = CompanionSplash.TIMING; anims.forEach(a => { a.pause(); a.currentTime = T.hold + 420; });
+          const g = (s, p) => getComputedStyle(q(s))[p];
+          const out = {tag: +g('.dc-splash-tag', 'opacity'), clip: g('.dc-splash-word', 'clipPath'), emblem: +g('.dc-splash-emblem', 'opacity'), card: +getComputedStyle(r).opacity};
+          anims.forEach(a => a.play()); return out; }""")
+        left = float(mid["clip"].split("inset(")[1].split(")")[0].split()[3].rstrip("%")) if "inset(" in mid["clip"] else 0
+        check(mid["tag"] < 0.05 and left > 5 and mid["emblem"] > 0.95 and mid["card"] > 0.95, f"{tag} exit runs in reverse: tag, then wordmark erasing left to right, emblem and card still in ({mid})")
         ended(page)
         page.wait_for_timeout(100)
         state = page.evaluate("[document.querySelectorAll('.dc-splash').length, window.__splash.at(-1), location.hash]")
-        check(state[0] == 0 and state[1]["reason"] == "complete" and state[1]["elapsed"] < 4200, f"{tag} splash removes itself after the sequence ({state[1]})")
+        check(state[0] == 0 and state[1]["reason"] == "complete" and state[1]["elapsed"] < 5400, f"{tag} splash removes itself after the sequence ({state[1]})")
         check(state[2] == "#home", f"{tag} routing untouched")
         check(not errors, f"{tag} no console errors {errors[:2]}")
         ctx.close()
@@ -98,7 +109,7 @@ with sync_playwright() as p:
         .flatMap(a => a.effect.getKeyframes()).some(k => k.transform && k.transform !== 'none' || k.clipPath)""")
     check(page.evaluate("window.__splash.find(d=>d.phase==='start').still") is True and not moving, "reduced motion: no movement, fades only")
     ended(page, 4000)
-    check(page.evaluate("window.__splash.at(-1).elapsed") < 2600, "reduced motion splash is short")
+    check(page.evaluate("window.__splash.at(-1).elapsed") < 3400, "reduced motion splash is short")
     ctx.close()
 
     # The app's own reduce-motion setting counts too.
