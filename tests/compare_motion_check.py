@@ -33,16 +33,25 @@ with sync_playwright() as p:
         page.wait_for_function("window.__cm.length === 1")
         d = page.evaluate("window.__cm[0]")
         check(d["entered"] and d["which"] == [True, True], f"{tag} entering plays both heroes ({d})")
+        # The face-off stage: both heroes full-body (intro character layers), decorative.
+        page.wait_for_function("document.querySelectorAll('.ux-cmp-stage .ux-cmp-fig img').length === 2 && [...document.querySelectorAll('.ux-cmp-stage img')].every(i => i.complete && i.naturalWidth)")
+        st = page.evaluate("""() => { const s = document.querySelector('#compareResult .ux-cmp-stage');
+          return {hidden: s.getAttribute('aria-hidden'), fx: s.dataset.fx, src: [...s.querySelectorAll('img')].map(i => i.src.slice(0, 15)),
+            portraits: [...document.querySelectorAll('.ux-compare-table tr:first-child .hero-art')].map(e => getComputedStyle(e).display),
+            names: [...document.querySelectorAll('.ux-compare-table tr:first-child h3')].map(h => h.offsetHeight > 0)}; }""")
+        check(st["hidden"] == "true" and st["fx"] == "compare-stage" and all(x.startswith("data:image/") for x in st["src"]), f"{tag} stage shows both heroes from the embedded layers ({st['src']})")
+        check(st["portraits"] == ["none", "none"] and all(st["names"]), f"{tag} table portraits step aside, names stay")
         # Freeze mid-cross: the left hero is right of its place, the right hero left of its place.
+        page.wait_for_function("document.getAnimations().some(a => a.effect?.target?.classList?.contains('ux-cmp-fig'))")
         pos = page.evaluate("""() => {
-          const cells = [...document.querySelectorAll('.ux-compare-table tr:first-child td')];
-          const at = () => cells.map(c => c.querySelector('.hero-art').getBoundingClientRect().left);
-          const anims = document.getAnimations().filter(a => cells.some(c => c.contains(a.effect.target)));
-          anims.forEach(a => { a.pause(); a.currentTime = 100 + 760 * .3; });
+          const figs = [...document.querySelectorAll('.ux-cmp-stage .ux-cmp-fig')];
+          const at = () => figs.map(f => f.getBoundingClientRect().left);
+          const anims = document.getAnimations().filter(a => figs.includes(a.effect.target));
+          anims.forEach(a => { a.pause(); a.currentTime = 100 + 900 * .3; });
           const mid = at(); anims.forEach(a => a.finish()); const end = at();
           return {mid, end, n: anims.length};
         }""")
-        check(pos["n"] >= 4 and pos["mid"][0] > pos["end"][0] + 10 and pos["mid"][1] < pos["end"][1] - 10, f"{tag} heroes cross the page ({pos})")
+        check(pos["n"] == 2 and pos["mid"][0] > pos["end"][0] + 10 and pos["mid"][1] < pos["end"][1] - 10, f"{tag} heroes cross the stage ({pos})")
         page.wait_for_timeout(1700)
         final = page.evaluate("""() => {
           const t = document.querySelector('.ux-compare-table');
@@ -65,6 +74,20 @@ with sync_playwright() as p:
         check(d["which"] == [False, True] and not d["swapped"], f"{tag} changing one hero moves only that one ({d})")
         check(not errors, f"{tag} no page errors {errors[:2]}")
         ctx.close()
+
+    # Artwork hidden: no stage; the table portraits cross instead.
+    ctx = browser.new_context(viewport={"width": 1280, "height": 800}, reduced_motion="no-preference")
+    ctx.add_init_script("window.CompanionSplash={settingsRow(){},stub:true}")
+    ctx.route("http**://**/*", lambda r: r.abort())
+    page = ctx.new_page()
+    page.goto(HTML + "#home")
+    page.wait_for_function("Boolean(window.CompanionUX && window.CompanionCompareMotion)")
+    page.evaluate(LOG + "artSet(false)")
+    page.evaluate("go('compare')")
+    page.wait_for_function("window.__cm.length === 1")
+    moved = page.evaluate("document.getAnimations().filter(a=>a.effect?.target?.closest?.('.ux-compare-table tr:first-child')).length")
+    check(page.evaluate("!document.querySelector('.ux-cmp-stage') && !compareResult.classList.contains('has-stage')") and moved >= 4, f"artwork hidden: no stage, table heroes cross ({moved})")
+    ctx.close()
 
     # Reduced motion (system and the app's own setting): nothing moves.
     for label, motion, extra in [("system", "reduce", ""), ("app setting", "no-preference", "state.reduceMotion=true;applyTheme();")]:

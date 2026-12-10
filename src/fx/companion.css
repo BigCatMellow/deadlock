@@ -1344,3 +1344,26 @@ html.art-disabled #items .ux-shop-tile.is-flipped .ux-shop-back{position:static;
 
 /* Compare motion (compare-motion.js): numbers keep their width while counting up. */
 #compare .ux-compare-table td{font-variant-numeric:tabular-nums}
+/* Compare face-off stage (compare-motion.js): both heroes full-body above the table, on the
+   hero introduction's dark ground (kept dark in both themes). The table's small portraits
+   step aside while the stage is shown; the names stay. */
+#compare .ux-cmp-stage{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:clamp(240px,30vw,400px);margin:-2px -2px 14px;overflow:hidden;border-radius:4px;
+  background:repeating-radial-gradient(circle at 50% 120%,transparent 0 96px,rgba(255,255,255,.035) 97px 98px),radial-gradient(ellipse 120% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.45) 100%),#121211}
+#compare .ux-cmp-stage::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,#121211e6);pointer-events:none}
+#compare .ux-cmp-fig{position:relative;height:100%;min-width:0}
+#compare .ux-cmp-fig.is-right{grid-column:3}
+#compare .ux-cmp-fig img{position:absolute;display:block;max-width:none;filter:drop-shadow(0 14px 30px rgba(0,0,0,.55));
+  -webkit-mask:linear-gradient(180deg,#000 88%,transparent 100%);mask:linear-gradient(180deg,#000 88%,transparent 100%)}
+#compare .ux-cmp-fig.is-boxed img{-webkit-mask:linear-gradient(180deg,transparent 0,#000 20%,#000 88%,transparent 100%),linear-gradient(90deg,#000 82%,transparent 100%);-webkit-mask-composite:source-in;
+  mask:linear-gradient(180deg,transparent 0,#000 20%,#000 88%,transparent 100%),linear-gradient(90deg,#000 82%,transparent 100%);mask-composite:intersect}
+#compare .ux-cmp-vs{grid-column:2;position:relative;z-index:3;padding:0 clamp(4px,1.5vw,18px);font:800 clamp(1.6rem,4vw,3.2rem)/1 var(--game-head);letter-spacing:.04em;color:var(--zip-brass,#bca477);text-shadow:0 2px 0 #000,0 0 24px #000}
+#compare .ux-cmp-fig.is-left{z-index:2}
+#compareResult.has-stage .ux-compare-table tr:first-child .hero-art{display:none}
+html.art-disabled #compare .ux-cmp-stage{display:none}
+html.art-disabled #compareResult.has-stage .ux-compare-table tr:first-child .hero-art{display:block}
+@media(max-width:520px){
+  #compare .ux-cmp-stage{display:block;height:clamp(230px,66vw,320px);margin-bottom:10px}
+  #compare .ux-cmp-fig{position:absolute;top:0;bottom:0;width:54%}
+  #compare .ux-cmp-fig.is-left{left:0}#compare .ux-cmp-fig.is-right{right:0}
+  #compare .ux-cmp-vs{position:absolute;left:50%;top:16px;transform:translateX(-50%);padding:0;font-size:1.5rem}
+}

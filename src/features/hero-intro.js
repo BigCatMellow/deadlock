@@ -84,6 +84,13 @@
     yamato: hero('yamato')
   };
 
+  // Character layers that are Deadlock Wiki renders carry the hero's backdrop shards, cut
+  // square at the top of the image. Fine on the intro's dark card; layers that sit over
+  // other art (startup splash, Compare stage) soften that top edge (`boxed`).
+  const BOXED = new Set(['abrams', 'baba', 'bebop', 'celeste', 'deadmandanny', 'graves', 'holliday', 'infernus', 'ladygeist', 'mcginnis',
+    'nurseharrow', 'paige', 'ratking', 'shiv', 'silver', 'solomon', 'venator', 'victor', 'violet', 'wraith', 'yamato']);
+  for (const n of BOXED) HEROES[n].boxed = true;
+
   const norm = x => String(x ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
   function targetOf(go) { const m = /^hero\/([a-z0-9-]+)(?:\/|$)/.exec(String(go || '')); return m ? m[1] : null; }
   function currentHeroId(hash) { const [page, id] = String(hash || '').replace(/^#/, '').split('/'); return page === 'hero' && id ? id : null; }
@@ -102,7 +109,7 @@
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { TIMING, STEPS, EXIT, HEROES, STORE, norm, targetOf, currentHeroId, decide };
+    module.exports = { TIMING, STEPS, EXIT, HEROES, BOXED, STORE, norm, targetOf, currentHeroId, decide };
     return;
   }
 

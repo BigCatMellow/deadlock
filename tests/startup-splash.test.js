@@ -25,13 +25,15 @@ assert.strictEqual(S.decide({ ...base, enabled: false }), 'setting-off');
 assert.strictEqual(S.decide({ ...base, artOn: false }), 'artwork-off');
 assert.strictEqual(S.decide({ ...base, hidden: true }), 'page-hidden');
 
-// Every splash scene has a web copy, and the boxed list matches the Wiki renders.
+// Every splash scene has a web copy, and the intro's boxed list matches the Wiki renders.
 const root = path.join(__dirname, '..');
 const web = JSON.parse(fs.readFileSync(path.join(root, 'docs/wiki/art/startup-splash/web/manifest.json'), 'utf8')).assets;
 assert.deepStrictEqual(S.SCENES.slice().sort(), web.filter(a => a.key.startsWith('splash-bg:')).map(a => a.key.slice(10)).sort());
 const intro = JSON.parse(fs.readFileSync(path.join(root, 'docs/wiki/art/hero-renders/intro-manifest.json'), 'utf8')).assets;
 const wiki = intro.filter(a => a.key.startsWith('intro:') && /deadlock\.wiki/.test(a.source)).map(a => S.norm(a.hero)).sort();
-assert.deepStrictEqual([...S.BOXED].sort(), wiki);
+const HI = require('../src/features/hero-intro.js');
+assert.deepStrictEqual([...HI.BOXED].sort(), wiki);
+assert.ok(wiki.every(n => HI.HEROES[n].boxed) && Object.keys(HI.HEROES).filter(n => HI.HEROES[n].boxed).length === wiki.length);
 // The whole card is gone well within four seconds.
 assert.ok(S.TIMING.total <= 3200 && S.TIMING.still <= 2000);
 console.log('startup splash model ok');

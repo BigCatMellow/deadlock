@@ -1883,6 +1883,29 @@ html.art-disabled #items .ux-shop-tile.is-flipped .ux-shop-back{position:static;
 
 /* Compare motion (compare-motion.js): numbers keep their width while counting up. */
 #compare .ux-compare-table td{font-variant-numeric:tabular-nums}
+/* Compare face-off stage (compare-motion.js): both heroes full-body above the table, on the
+   hero introduction's dark ground (kept dark in both themes). The table's small portraits
+   step aside while the stage is shown; the names stay. */
+#compare .ux-cmp-stage{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:clamp(240px,30vw,400px);margin:-2px -2px 14px;overflow:hidden;border-radius:4px;
+  background:repeating-radial-gradient(circle at 50% 120%,transparent 0 96px,rgba(255,255,255,.035) 97px 98px),radial-gradient(ellipse 120% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.45) 100%),#121211}
+#compare .ux-cmp-stage::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,#121211e6);pointer-events:none}
+#compare .ux-cmp-fig{position:relative;height:100%;min-width:0}
+#compare .ux-cmp-fig.is-right{grid-column:3}
+#compare .ux-cmp-fig img{position:absolute;display:block;max-width:none;filter:drop-shadow(0 14px 30px rgba(0,0,0,.55));
+  -webkit-mask:linear-gradient(180deg,#000 88%,transparent 100%);mask:linear-gradient(180deg,#000 88%,transparent 100%)}
+#compare .ux-cmp-fig.is-boxed img{-webkit-mask:linear-gradient(180deg,transparent 0,#000 20%,#000 88%,transparent 100%),linear-gradient(90deg,#000 82%,transparent 100%);-webkit-mask-composite:source-in;
+  mask:linear-gradient(180deg,transparent 0,#000 20%,#000 88%,transparent 100%),linear-gradient(90deg,#000 82%,transparent 100%);mask-composite:intersect}
+#compare .ux-cmp-vs{grid-column:2;position:relative;z-index:3;padding:0 clamp(4px,1.5vw,18px);font:800 clamp(1.6rem,4vw,3.2rem)/1 var(--game-head);letter-spacing:.04em;color:var(--zip-brass,#bca477);text-shadow:0 2px 0 #000,0 0 24px #000}
+#compare .ux-cmp-fig.is-left{z-index:2}
+#compareResult.has-stage .ux-compare-table tr:first-child .hero-art{display:none}
+html.art-disabled #compare .ux-cmp-stage{display:none}
+html.art-disabled #compareResult.has-stage .ux-compare-table tr:first-child .hero-art{display:block}
+@media(max-width:520px){
+  #compare .ux-cmp-stage{display:block;height:clamp(230px,66vw,320px);margin-bottom:10px}
+  #compare .ux-cmp-fig{position:absolute;top:0;bottom:0;width:54%}
+  #compare .ux-cmp-fig.is-left{left:0}#compare .ux-cmp-fig.is-right{right:0}
+  #compare .ux-cmp-vs{position:absolute;left:50%;top:16px;transform:translateX(-50%);padding:0;font-size:1.5rem}
+}
 
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
@@ -6513,20 +6536,73 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
 
 </script>
 <script data-fx-src>
-/* Compare: a little motion when the comparison appears. The two heroes cross the page into
-   their places (the left one comes in from the right and the right one from the left), the
-   gun stamps land, numbers count up and the bars fill in from the middle.
-   Additive only: it animates what ux.compare renders and never changes the table or state.
-   Reduced motion (system or the app's setting): nothing moves; the table is shown as is. */
+/* Compare: a face-off stage and a little motion when the comparison appears.
+   The stage shows both heroes full-body (the hero introduction's character layers) above the
+   table. On entering Compare or swapping, they cross the stage into their places (the left
+   one comes in from the right and the right one from the left); the gun stamps land,
+   numbers count up and the bars fill in from the middle.
+   Additive only: the stage is a decorative layer (data-fx, aria-hidden); the table and
+   app state are never changed. Without artwork there is no stage and the table portraits
+   cross instead. Reduced motion (system or the app's setting): nothing moves. */
 (() => {
   'use strict';
-  const TIMING = { cross: 760, crossDelay: 100, rowStep: 35, rowFrom: 240, stamp: 430, fill: 520, fillFor: 700, count: 700 };
+  const TIMING = { cross: 760, stageCross: 900, crossDelay: 100, rowStep: 35, rowFrom: 240, stamp: 430, fill: 520, fillFor: 700, count: 700 };
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('companion-reduce-motion');
   const result = () => document.getElementById('compareResult');
   const page = () => document.getElementById('compare');
   const out = 'cubic-bezier(.2,.8,.25,1)';
   let last = null, entering = false, queued = false;
   const names = r => [...(r?.querySelectorAll('.ux-compare-table tr:first-child h3') || [])].map(h => h.textContent);
+  const norm = x => String(x ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const artIsOn = () => (typeof artOn === 'undefined' || artOn !== false) && !document.documentElement.classList.contains('art-disabled');
+
+  // ---- the face-off stage: full-body character layers, reused from the hero introduction
+  const loaded = new Map(); // url -> {w,h} once decoded
+  function layer(name) {
+    const n = norm(name), cfg = window.CompanionHeroIntro?.HEROES?.[n];
+    if (!cfg) return null;
+    const own = typeof artCandidates === 'function' ? artCandidates('intro:' + n) : [];
+    return { cfg, urls: [...new Set([...own, cfg.src].filter(Boolean))] };
+  }
+  async function decode(urls) {
+    for (const url of urls) {
+      if (loaded.has(url)) return { url, ...loaded.get(url) };
+      const img = new Image(); img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
+      try { img.src = url; await img.decode(); if (img.naturalWidth) { loaded.set(url, { w: img.naturalWidth, h: img.naturalHeight }); return { url, w: img.naturalWidth, h: img.naturalHeight }; } } catch {}
+    }
+    return null;
+  }
+  // Size the figure to its own picture, standing on the stage floor, so edge fades follow the art.
+  function fit(box, img, size) {
+    const b = box.getBoundingClientRect(); if (!b.width || !b.height) return;
+    // Fill the height; a wide pose may spill a little past its half (clipped by the stage).
+    const k = Math.min(b.height / size.h, b.width * 1.3 / size.w), w = size.w * k, h = size.h * k;
+    const left = box.classList.contains('is-left') ? (b.width - w) * .35 : (b.width - w) * .65;
+    Object.assign(img.style, { width: w + 'px', height: h + 'px', left: left + 'px', top: (b.height - h) + 'px' });
+  }
+  function stage(r, now) {
+    const panel = r.querySelector('.panel'), table = r.querySelector('.ux-compare-table');
+    if (!panel || !table || !artIsOn()) return null;
+    const sides = now.map(layer);
+    if (!sides[0] || !sides[1]) return null;
+    const st = document.createElement('div');
+    st.className = 'ux-cmp-stage'; st.dataset.fx = 'compare-stage'; st.setAttribute('aria-hidden', 'true');
+    const figs = sides.map((side, i) => {
+      const f = document.createElement('div'); f.className = 'ux-cmp-fig ' + (i ? 'is-right' : 'is-left') + (side.cfg.boxed ? ' is-boxed' : '');
+      return f;
+    });
+    const vs = document.createElement('div'); vs.className = 'ux-cmp-vs'; vs.textContent = 'VS';
+    st.append(figs[0], vs, figs[1]);
+    panel.prepend(st);
+    const ready = Promise.all(sides.map((side, i) => decode(side.urls).then(got => {
+      if (!got) return false;
+      const img = document.createElement('img'); img.alt = ''; img.decoding = 'sync'; img.referrerPolicy = 'no-referrer'; img.src = got.url;
+      figs[i].append(img); fit(figs[i], img, got); figs[i]._fit = () => fit(figs[i], img, got);
+      return true;
+    })));
+    return { st, figs, vs, ready };
+  }
+  addEventListener('resize', () => document.querySelectorAll('.ux-cmp-fig').forEach(f => f._fit?.()), { passive: true });
 
   function run(node, frames, opts) { if (!node?.animate) return null; return node.animate(frames, { fill: 'backwards', easing: out, ...opts }); }
 
@@ -6549,6 +6625,23 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
           { opacity: 1, transform: 'translate3d(0,0,0) scale(1)' }], { duration: TIMING.cross, delay: TIMING.crossDelay, easing: 'cubic-bezier(.45,.05,.25,1)' });
       }
     });
+  }
+
+  // On the stage the full-body figures cross from one side to the other, then VS lands.
+  function crossStage(sg, which) {
+    const [a, b] = sg.figs;
+    const dx = b.getBoundingClientRect().left - a.getBoundingClientRect().left;
+    const side = [{ f: a, from: dx, lift: -14, scale: 1.04 }, { f: b, from: -dx, lift: 10, scale: .94 }];
+    side.forEach((s, i) => {
+      if (!which[i]) return;
+      run(s.f, [
+        { opacity: 0, transform: `translate3d(${s.from}px,0,0) scale(${s.scale})` },
+        { opacity: 1, offset: .2 },
+        { transform: `translate3d(${s.from * .45}px,${s.lift}px,0) scale(${s.scale})`, offset: .5 },
+        { opacity: 1, transform: 'translate3d(0,0,0) scale(1)' }], { duration: TIMING.stageCross, delay: TIMING.crossDelay, easing: 'cubic-bezier(.45,.05,.25,1)' });
+    });
+    run(sg.vs, [{ opacity: 0, scale: '2.2', rotate: '-8deg' }, { opacity: 1, scale: '.92', rotate: '0deg', offset: .7 }, { opacity: 1, scale: '1', rotate: '0deg' }],
+      { duration: 320, delay: TIMING.crossDelay + TIMING.stageCross * .72, easing: 'cubic-bezier(.3,0,.5,1)' });
   }
 
   function details(table) {
@@ -6586,9 +6679,13 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     requestAnimationFrame(tick);
   }
 
+  let sg = null;
   function play() {
     queued = false;
     const r = result(), table = r?.querySelector('.ux-compare-table'), now = names(r);
+    if (table && !r.querySelector('.ux-cmp-stage') && now.length === 2) sg = stage(r, now);
+    else if (!table) sg = null;
+    r?.classList.toggle('has-stage', !!r.querySelector('.ux-cmp-stage'));
     const prev = last; last = now;
     const enter = entering; entering = false;
     if (!table || page()?.hidden || now.length !== 2 || reduce()) return;
@@ -6600,7 +6697,14 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     else if (changed[0] || changed[1]) which = changed;
     else return; // same heroes re-rendered: leave it still
     const cells = [...table.querySelectorAll('tr:first-child td')];
-    if (cells.length === 2) cross(cells, which);
+    const mine = sg && sg.st.isConnected ? sg : null;
+    if (mine) {
+      // Hold the figures off-stage until their pictures are decoded, then cross.
+      mine.figs.forEach((f, i) => { if (which[i]) f.style.opacity = '0'; });
+      mine.vs.style.opacity = '0';
+      const go = () => { mine.figs.forEach(f => f.style.removeProperty('opacity')); mine.vs.style.removeProperty('opacity'); if (mine.st.isConnected) crossStage(mine, which); };
+      Promise.race([mine.ready, new Promise(res => setTimeout(res, 700))]).then(go);
+    } else if (cells.length === 2) cross(cells, which);
     details(table);
     document.dispatchEvent(new CustomEvent('companion-compare-motion', { detail: { heroes: now, which, swapped: !!swapped, entered: enter } }));
   }
@@ -6609,11 +6713,13 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   const watch = () => {
     const r = result();
     if (!r) return setTimeout(watch, 200);
-    new MutationObserver(schedule).observe(r, { childList: true });
+    new MutationObserver(m => { if (m.some(x => [...x.addedNodes].some(n => n.nodeType === 1 && !n.classList?.contains('ux-cmp-stage')))) schedule(); }).observe(r, { childList: true });
     addEventListener('hashchange', () => { if (location.hash.replace(/^#/, '').split('/')[0] === 'compare') { entering = true; schedule(); } });
     if (location.hash.replace(/^#/, '').split('/')[0] === 'compare') { entering = true; schedule(); }
   };
-  watch();
+  // Start once the page has finished loading: the stage reuses the hero introduction's
+  // layers, and that script loads after this one.
+  if (document.readyState === 'complete') watch(); else addEventListener('load', watch, { once: true });
   window.CompanionCompareMotion = { TIMING };
 })();
 
@@ -7787,6 +7893,13 @@ window.DeadlockHandbookSources={
     yamato: hero('yamato')
   };
 
+  // Character layers that are Deadlock Wiki renders carry the hero's backdrop shards, cut
+  // square at the top of the image. Fine on the intro's dark card; layers that sit over
+  // other art (startup splash, Compare stage) soften that top edge (`boxed`).
+  const BOXED = new Set(['abrams', 'baba', 'bebop', 'celeste', 'deadmandanny', 'graves', 'holliday', 'infernus', 'ladygeist', 'mcginnis',
+    'nurseharrow', 'paige', 'ratking', 'shiv', 'silver', 'solomon', 'venator', 'victor', 'violet', 'wraith', 'yamato']);
+  for (const n of BOXED) HEROES[n].boxed = true;
+
   const norm = x => String(x ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
   function targetOf(go) { const m = /^hero\/([a-z0-9-]+)(?:\/|$)/.exec(String(go || '')); return m ? m[1] : null; }
   function currentHeroId(hash) { const [page, id] = String(hash || '').replace(/^#/, '').split('/'); return page === 'hero' && id ? id : null; }
@@ -7805,7 +7918,7 @@ window.DeadlockHandbookSources={
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { TIMING, STEPS, EXIT, HEROES, STORE, norm, targetOf, currentHeroId, decide };
+    module.exports = { TIMING, STEPS, EXIT, HEROES, BOXED, STORE, norm, targetOf, currentHeroId, decide };
     return;
   }
 
@@ -8097,10 +8210,6 @@ window.DeadlockHandbookSources={
   // Splash backgrounds (keys embedded in the standalone; repository copies when run from src/).
   const SCENES = ['gothic', 'slums', 'skyline', 'times-square', 'plaza', 'monochrome'];
   const scenePath = s => ART + 'bg-' + s + '.webp';
-  // Character layers that are Deadlock Wiki renders: they carry the hero's backdrop shards,
-  // cut square at the top of the image. Over a city scene that top edge is softened.
-  const BOXED = new Set(['abrams', 'baba', 'bebop', 'celeste', 'deadmandanny', 'graves', 'holliday', 'infernus', 'ladygeist', 'mcginnis',
-    'nurseharrow', 'paige', 'ratking', 'shiv', 'silver', 'solomon', 'venator', 'victor', 'violet', 'wraith', 'yamato']);
 
   const norm = x => String(x ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
   // Pure: a random favorite that has character art, else any hero that has it.
@@ -8121,7 +8230,7 @@ window.DeadlockHandbookSources={
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { STEPS, TIMING, SCENES, BOXED, STORE, SHOW_HERO, norm, pickHero, pickScene, decide };
+    module.exports = { STEPS, TIMING, SCENES, STORE, SHOW_HERO, norm, pickHero, pickScene, decide };
     return;
   }
 
@@ -8210,7 +8319,7 @@ window.DeadlockHandbookSources={
       p.r.style.setProperty('--splash-h', String(cfg.h || 1));
       if (cfg.w) p.r.style.setProperty('--splash-w', String(cfg.w));
       const i = img('', got.figure.url);
-      p.fig.classList.toggle('is-boxed', BOXED.has(got.figure.n));
+      p.fig.classList.toggle('is-boxed', !!cfg.boxed);
       p.fig.append(i);
       p.fit = () => fit(p.fig, i, got.figure, cfg);
       p.fit();
