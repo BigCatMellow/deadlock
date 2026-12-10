@@ -664,15 +664,33 @@ with sync_playwright() as p:
         page.wait_for_function("profileTab==='counters'")
         page.evaluate("go('hero/wraith/builds')")
         page.locator(".mb-root").wait_for()
-        match_tile = page.locator(".mb-toggle[data-item-tip]").first
+        match_tile = page.locator(".mb-open[data-item]").first
         match_tile.scroll_into_view_if_needed()
         page.mouse.move(1, 1)
         page.wait_for_timeout(150)
         match_tile.hover()
         tip.wait_for(state="visible")
-        assert tip.locator("h3").text_content() == match_tile.get_attribute("data-item-tip")
-        page.locator(".mb-toggle").first.click()
+        assert tip.locator("h3").text_content() == match_tile.get_attribute("data-item")
+        # No separate info buttons: tapping the card opens details, which offer Mark as owned.
+        assert page.locator(".mb-root .mb-info").count() == 0
+        page.mouse.move(1, 1)
+        page.wait_for_timeout(300)
+        name = match_tile.get_attribute("data-item")
+        match_tile.click()
+        tip.wait_for(state="visible")
+        own = tip.locator(".tip-own")
+        assert own.inner_text().lower() == "mark as owned"
+        own.click()
+        page.wait_for_function("n => (companionMatchData.get().wraith || []).includes(n)", arg=name)
+        assert not tip.is_visible()
+        # The corner circle toggles ownership directly (here: back off).
+        circle = page.locator(f'.mb-picks .mb-toggle[data-match-name="{name}"]').first
+        assert circle.get_attribute("aria-pressed") == "true"
+        box = circle.bounding_box(); assert box["width"] >= 40 and box["height"] >= 40
+        circle.click()
+        page.wait_for_function("n => !(companionMatchData.get().wraith || []).includes(n)", arg=name)
         assert not page.locator("#itemDialog").is_visible()
+        page.locator(".mb-toggle").first.click()
         backup = page.evaluate("CompanionUX.exportData()")
         assert backup["version"] == 3 and backup["extras"]["matchBuild"]["wraith"]
         assert backup["extras"]["artwork"] is False
@@ -748,7 +766,7 @@ with sync_playwright() as p:
         page.evaluate("go('hero/wraith/builds')")
         page.locator("[data-match-reset]").wait_for()
         if page.locator("[data-match-reset]").is_disabled():
-            page.locator(".mb-toggle[data-item-tip]").first.click()
+            page.locator(".mb-toggle[data-match-name]").first.click()
         marks_before_reset = page.evaluate("companionMatchData.get().wraith || []")
         assert marks_before_reset
         page.locator("[data-match-reset]").click()

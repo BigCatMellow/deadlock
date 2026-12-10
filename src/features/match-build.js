@@ -64,6 +64,8 @@
     const item=I.get(name),label=item?LABELS[COLORS.indexOf(item.color)]:'';
     const card=make('div','mb-item mb-'+kind+(marked?' is-owned':'')+(priority?' is-best':''));
     card.style.setProperty('--mb-color',PAINT[COLORS.indexOf(item?.color)]||'var(--line)');
+    // The card opens the item's details (which offer Mark as owned); the corner circle
+    // marks it owned directly.
     const toggle=button('', 'mb-toggle',()=>{
       if(!item)return;
       saved[currentHero.id]=toggleOwned(saved[currentHero.id]||[],name);persistMatch();
@@ -75,25 +77,21 @@
       const styleName=document.getElementById('profileStyle')?.selectedOptions?.[0]?.textContent||'';
       document.dispatchEvent(new CustomEvent('companion:owned',{detail:{hero:currentHero.id,heroName:currentHero.name,style:styleName,name,owned:nowOwned,done:m.complete.length,total:m.names.length,img:card?.querySelector('img')?.currentSrc||''}}));
     });
-    toggle.dataset.matchName=name;toggle.dataset.matchGroup=group;if(item)toggle.dataset.itemTip=name;toggle.setAttribute('aria-pressed',String(marked));
-    toggle.setAttribute('aria-label',(marked?'Remove from owned: ':'Mark as owned: ')+name+(item?', '+(item.tier===5?'Legendary':'Tier '+item.tier)+' '+label:'')+(priority?', best fit':''));
+    toggle.dataset.matchName=name;toggle.dataset.matchGroup=group;toggle.dataset.tipOwn='';toggle.setAttribute('aria-pressed',String(marked));
+    toggle.setAttribute('aria-label',(marked?'Remove from owned: ':'Mark as owned: ')+name);
+    const check=make('span','mb-check',marked?'✓':'');check.setAttribute('aria-hidden','true');toggle.append(check);
+    const open=button('', 'mb-open',()=>{});
+    if(item){open.dataset.item=name;open.setAttribute('aria-label',name+', '+(item.tier===5?'Legendary':'Tier '+item.tier)+' '+label+(priority?', best fit':'')+(marked?', owned':'')+'. Show details')}
     const art=make('span','mb-art');art.setAttribute('aria-hidden','true');if(item){art.innerHTML=itemArt(item);art.append(make('span','mb-num',item.tier===5?'L':'T'+item.tier))}else art.textContent='—';
     const title=make('span','mb-name');title.append(make('span','mb-label',name));
     if(kind==='tile'&&item)title.append(make('small','mb-meta',tierText(item)+' · '+label));
     if(brief&&item)title.append(make('small','mb-effect',item.effect));
-    const check=make('span','mb-check',marked?'✓':'○');check.setAttribute('aria-hidden','true');
     if(kind==='card'){
-      const tier=make('span','mb-tier');tier.setAttribute('aria-hidden','true');
-      toggle.append(tier);
-      if(priority){const best=make('span','mb-priority','Best fit');best.setAttribute('aria-hidden','true');toggle.append(best)}
+      const tier=make('span','mb-tier');tier.setAttribute('aria-hidden','true');open.append(tier);
+      if(priority){const best=make('span','mb-priority','Best fit');best.setAttribute('aria-hidden','true');open.append(best)}
     }
-    toggle.append(art,title,check);if(!item)toggle.disabled=true;
-    card.append(toggle);
-    if(item){
-      const details=button('ⓘ','mb-info',()=>{});details.dataset.item=name;
-      details.setAttribute('aria-label','Item details: '+name);
-      card.append(details);
-    }
+    open.append(art,title);if(!item){open.disabled=true;toggle.disabled=true}
+    card.dataset.tipOwner='';card.append(open,toggle);
     return card;
   }
   function itemGrid(names,owned,group,opts={},cls='mb-grid'){
