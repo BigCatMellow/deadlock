@@ -39,7 +39,7 @@ with sync_playwright() as p:
           return {hidden: s.getAttribute('aria-hidden'), fx: s.closest('.ux-cmp-faceoff').dataset.fx, src: [...s.querySelectorAll('img')].map(i => i.src.slice(0, 15)),
             row: getComputedStyle(document.querySelector('.ux-compare-table tr:first-child')).display,
             pickers: getComputedStyle(document.querySelector('#compare > .formgrid')).display,
-            names: [...document.querySelectorAll('#compare .ux-cmp-name')].map(b => b.offsetHeight >= 44 && b.textContent)}; }""")
+            names: [...document.querySelectorAll('#compare .ux-cmp-name')].map(b => b.offsetHeight >= 44 && !!b.querySelector('.ux-cmp-plate') && b.getAttribute('aria-label'))}; }""")
         check(st["hidden"] == "true" and st["fx"] == "compare-stage" and len(st["src"]) == 4 and all(x.startswith("data:image/") for x in st["src"]), f"{tag} stage shows both heroes and their backgrounds from the embedded layers ({st['src']})")
         check(st["row"] == "none" and st["pickers"] == "none" and all(st["names"]), f"{tag} names under the pictures replace the picker row and table hero row ({st['names']})")
         # Freeze mid-cross: the left hero is right of its place, the right hero left of its place.

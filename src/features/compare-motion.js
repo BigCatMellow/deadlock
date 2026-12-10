@@ -25,7 +25,11 @@
     const n = norm(name), cfg = window.CompanionHeroIntro?.HEROES?.[n];
     if (!cfg) return null;
     const own = k => typeof artCandidates === 'function' ? artCandidates(k + n) : [];
-    return { cfg, urls: [...new Set([...own('intro:'), cfg.src].filter(Boolean))], scene: [...new Set([...own('intro-scene:'), cfg.scene].filter(Boolean))] };
+    // Name plates are embedded as SVG, which the general art check does not admit: accept only
+    // a plain base64 SVG data URI (shown through <img>, so it cannot run code), else the repo copy.
+    const svg = typeof artEmbedded !== 'undefined' ? artEmbedded['intro-name:' + n] : null;
+    const mark = typeof svg === 'string' && /^data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+$/.test(svg) ? svg : (artIsOn() ? cfg.mark : null);
+    return { cfg, mark, urls: [...new Set([...own('intro:'), cfg.src].filter(Boolean))], scene: [...new Set([...own('intro-scene:'), cfg.scene].filter(Boolean))] };
   }
   async function decode(urls) {
     for (const url of urls) {
@@ -64,7 +68,14 @@
     const buttons = now.map((name, i) => {
       const b = make('button', 'ux-cmp-name ' + pos(i)); b.type = 'button'; b.dataset.compareSide = ids[i];
       b.setAttribute('aria-label', name + ', change ' + (i ? 'second' : 'first') + ' hero');
-      b.append(make('span', 'ux-cmp-name-text', name), make('span', 'ux-cmp-name-hint', 'Change hero'));
+      // The hero's official name plate when available; plain text otherwise.
+      const plate = sides[i].mark, text = make('span', 'ux-cmp-name-text', name);
+      if (plate) { const im = pic(plate); im.className = 'ux-cmp-plate'; im.setAttribute('aria-hidden', 'true'); im.addEventListener('error', () => im.replaceWith(text), { once: true });
+        // Even out long and short plates, as the roster cards do (height ∝ 1/√aspect).
+        const even = () => { if (im.naturalWidth && im.naturalHeight) im.style.setProperty('--plate-isr', String(1 / Math.sqrt(im.naturalWidth / im.naturalHeight))); };
+        if (im.complete) even(); else im.addEventListener('load', even, { once: true });
+        b.append(im); } else b.append(text);
+      b.append(make('span', 'ux-cmp-name-hint', 'Change hero'));
       b.addEventListener('click', () => window.CompanionUX?.chooseCompare?.(ids[i], b, () => { refocus = ids[i]; }));
       return b;
     });
