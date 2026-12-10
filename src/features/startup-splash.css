@@ -1,0 +1,58 @@
+/* Startup splash: a title card in the spirit of the game's own title screen.
+   Temporary layer only. Motion is driven by startup-splash.js (Web Animations:
+   transforms, opacity and clip-path only). Keeps the dark splash look in both themes,
+   like the hero introduction. */
+.dc-splash{--splash-base:#121211;--splash-ink:#f2ede2;--splash-brass:#bca477;--splash-rule:#7e6b47;
+  position:fixed;inset:0;z-index:2147483001;overflow:hidden;cursor:pointer;contain:strict;
+  background:var(--splash-base);-webkit-tap-highlight-color:transparent;user-select:none}
+
+/* A random city scene, full bleed. */
+.dc-splash-scene{position:absolute;inset:-2%;will-change:transform,opacity;pointer-events:none}
+.dc-splash-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+/* Darkens the left for the lockup and grounds the character. */
+.dc-splash-shade{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(90deg,rgba(14,13,12,.86) 0%,rgba(14,13,12,.62) 34%,rgba(14,13,12,.18) 62%,rgba(14,13,12,.28) 100%),
+  linear-gradient(0deg,rgba(14,13,12,.7) 0%,transparent 34%),
+  radial-gradient(ellipse 120% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.45) 100%)}
+
+/* The character: a favorite (or any hero), rising from the bottom on the right. */
+.dc-splash-art{position:absolute;right:0;bottom:0;width:calc(var(--splash-w,.56) * 100vw);height:calc(var(--splash-h,1) * 100vh);will-change:transform,opacity}
+.dc-splash-art img{position:absolute;display:block;max-width:none;
+  filter:drop-shadow(0 18px 40px rgba(0,0,0,.55));
+  -webkit-mask:linear-gradient(180deg,#000 90%,transparent 100%);mask:linear-gradient(180deg,#000 90%,transparent 100%)}
+/* Wiki renders: soften the square-cut top of the backdrop shards. */
+.dc-splash-art.is-boxed img{
+  -webkit-mask:linear-gradient(180deg,transparent 0,#000 22%,#000 90%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 22%,#000 90%,transparent 100%)}
+
+/* Emblem over wordmark, as on the title screen, then a small brass line. */
+.dc-splash-lockup{position:absolute;left:7vw;top:50%;width:min(36vw,620px);transform:translateY(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.2vh,24px)}
+.dc-splash-emblem{width:28%;aspect-ratio:1;will-change:transform,opacity}
+.dc-splash-emblem img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 18px rgba(0,0,0,.6))}
+.dc-splash-word{width:100%;will-change:transform,clip-path}
+.dc-splash-word img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 18px rgba(0,0,0,.6))}
+.dc-splash-word.is-text{font-family:var(--game-head,system-ui,sans-serif);font-weight:700;text-transform:uppercase;text-align:center;
+  letter-spacing:.08em;line-height:1;font-size:clamp(40px,6vw,104px);color:var(--splash-ink)}
+.dc-splash-tag{font-family:var(--game-head,system-ui,sans-serif);font-weight:600;text-transform:uppercase;letter-spacing:.32em;
+  font-size:clamp(11px,1vw,15px);color:var(--splash-brass);padding-left:.32em;white-space:nowrap;
+  display:flex;align-items:center;gap:.9em;will-change:opacity}
+.dc-splash-tag::before,.dc-splash-tag::after{content:"";width:2.6em;height:3px;box-sizing:border-box;border-top:1px solid var(--splash-rule);border-bottom:1px solid var(--splash-rule)}
+
+/* Subtle film grain, static. */
+.dc-splash-grain{position:absolute;inset:0;pointer-events:none;opacity:.1;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.2 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Phones: character on top, lockup below, nothing clipped. */
+@media (max-width:760px){
+  .dc-splash-shade{background:
+    linear-gradient(0deg,rgba(14,13,12,.92) 0%,rgba(14,13,12,.7) 30%,rgba(14,13,12,.1) 60%,rgba(14,13,12,.3) 100%)}
+  .dc-splash-scene img{object-position:60% 50%}
+  .dc-splash-art{left:0;right:0;top:2vh;bottom:auto;width:100%;height:calc(var(--splash-h,1) * 62vh)}
+  .dc-splash-lockup{left:9vw;right:9vw;width:auto;top:auto;bottom:7vh;transform:none;gap:12px}
+  .dc-splash-emblem{width:22%}
+  .dc-splash-word.is-text{font-size:clamp(34px,12vw,60px)}
+  .dc-splash-tag{font-size:11px;letter-spacing:.26em}
+}
+
+html.art-disabled .dc-splash{display:none!important}
+@media print{.dc-splash{display:none!important}}

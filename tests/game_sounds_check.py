@@ -17,6 +17,7 @@ def fake_map(keys):
 with sync_playwright() as p:
     browser = p.chromium.launch()
     ctx = browser.new_context(viewport={"width": 1280, "height": 900}, reduced_motion="reduce")
+    ctx.add_init_script("window.CompanionSplash={settingsRow(){},stub:true}")  # keep the startup splash out of the way; it has its own check (touching localStorage here races reloads)
     ctx.route("http**://**/*", lambda r: r.abort())
     page = ctx.new_page()
     errors = []

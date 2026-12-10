@@ -15,6 +15,7 @@ with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
     for width, height in [(1440, 900), (390, 844)]:
         ctx = browser.new_context(viewport={"width": width, "height": height}, reduced_motion="reduce", accept_downloads=True)
+        ctx.add_init_script("window.CompanionSplash={settingsRow(){},stub:true}")  # keep the startup splash out of the way; it has its own check (touching localStorage here races reloads)
         ctx.route("http**://**/*", lambda r: r.abort())
         page = ctx.new_page()
         errors = []

@@ -4,6 +4,10 @@ Resource collection only. No splash animation, application logic, or standalone 
 
 This folder holds selected original-resolution environment, map, ensemble, and branding images for potential use in the free unofficial companion. See `sources.json` for the verified source listings and `manifest.json` for actually retrieved files, dimensions, SHA-256 hashes, and any download failures. The source listing alone is not evidence of a successful download.
 
+## Web copies used by the startup splash
+
+`make_web.py` writes the downsized copies the companion embeds to `web/` (record: `web/manifest.json`). See [docs/startup-splash.md](../../../startup-splash.md).
+
 ## Existing reusable assets (do not duplicate)
 
 - `../hero-renders/<hero>/render.webp` — 44 character layers.

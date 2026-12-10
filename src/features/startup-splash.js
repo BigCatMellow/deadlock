@@ -1,0 +1,248 @@
+/* Startup splash: a short title card shown once when the companion loads, in the spirit
+   of the game's own title screen. A random city scene, the Deadlock emblem and wordmark,
+   and one character: a random favorite, or any hero when there are none.
+   Temporary and additive: it never changes routing, state or the page underneath, and it
+   reuses the hero introduction's character layers (no duplicate art).
+   Injected nodes carry data-fx so the offline-copy export strips them. */
+(function (root) {
+  'use strict';
+
+  // ms from the start. Each entry is [start, end]. Tune feel here.
+  const STEPS = { scene: [0, 700], emblem: [150, 850], word: [550, 1050], tag: [900, 1300], figure: [350, 1000] };
+  const TIMING = { hold: 2500, exit: 500, wait: 900, skip: 240, still: 1600 };
+  TIMING.total = TIMING.hold + TIMING.exit;
+  TIMING.cap = TIMING.wait + TIMING.total + 1500; // absolute backstop
+  const STORE = 'deadlock-startup-splash-enabled';
+  const ART = '../docs/wiki/art/startup-splash/web/';
+  // Splash backgrounds (keys embedded in the standalone; repository copies when run from src/).
+  const SCENES = ['gothic', 'slums', 'skyline', 'times-square', 'plaza', 'monochrome'];
+  const scenePath = s => ART + 'bg-' + s + '.webp';
+  // Character layers that are Deadlock Wiki renders: they carry the hero's backdrop shards,
+  // cut square at the top of the image. Over a city scene that top edge is softened.
+  const BOXED = new Set(['abrams', 'baba', 'bebop', 'celeste', 'deadmandanny', 'graves', 'holliday', 'infernus', 'ladygeist', 'mcginnis',
+    'nurseharrow', 'paige', 'ratking', 'shiv', 'silver', 'solomon', 'venator', 'victor', 'violet', 'wraith', 'yamato']);
+
+  const norm = x => String(x ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  // Pure: a random favorite that has character art, else any hero that has it.
+  function pickHero(favorites, available, rand = Math.random) {
+    const has = new Set(available);
+    const favs = [...new Set(favorites || [])].filter(id => has.has(id));
+    const pool = favs.length ? favs : [...has];
+    return pool.length ? pool[Math.min(pool.length - 1, Math.floor(rand() * pool.length))] : null;
+  }
+  const pickScene = (rand = Math.random) => SCENES[Math.min(SCENES.length - 1, Math.floor(rand() * SCENES.length))];
+  // Pure decision. Returns 'play', 'still' (fades only) or the reason the splash is skipped.
+  function decide(c) {
+    if (!c.enabled) return 'setting-off';
+    if (!c.artOn) return 'artwork-off';
+    if (c.hidden) return 'page-hidden';
+    if (c.reducedMotion) return 'still';
+    return 'play';
+  }
+
+  if (typeof module === 'object' && module.exports) {
+    module.exports = { STEPS, TIMING, SCENES, BOXED, STORE, norm, pickHero, pickScene, decide };
+    return;
+  }
+
+  const doc = root.document, html = doc.documentElement;
+  if (root.CompanionSplash) return;
+  const reduce = root.matchMedia('(prefers-reduced-motion: reduce)');
+  // The app's top-level bindings (classic-script globals), read live, never written.
+  const app = {
+    heroes: () => typeof heroes !== 'undefined' ? heroes : [],
+    favorites: () => typeof state !== 'undefined' && Array.isArray(state.favorites) ? state.favorites : [],
+    artOn: () => typeof artOn !== 'undefined' ? artOn : true,
+    artCandidates: () => typeof artCandidates === 'function' ? artCandidates : () => [],
+    artEmbedded: () => typeof artEmbedded !== 'undefined' ? artEmbedded : {}
+  };
+
+  function enabled() { try { return root.localStorage.getItem(STORE) !== 'false'; } catch { return true; } }
+  function set(on) { try { root.localStorage.setItem(STORE, String(!!on)); } catch {} }
+  const artIsOn = () => app.artOn() !== false && !html.classList.contains('art-disabled');
+  const reducedMotion = () => reduce.matches || html.classList.contains('companion-reduce-motion') ||
+    (typeof state !== 'undefined' && state.reduceMotion === true);
+
+  // ---- artwork: the existing registry first, then the repository copy
+  function sources(key, fallback) {
+    return [...new Set([...app.artCandidates()(key), fallback].filter(u => typeof u === 'string' && u))];
+  }
+  function svgData(key) {
+    const v = app.artEmbedded()?.[key];
+    return typeof v === 'string' && /^data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+$/.test(v) ? v : null;
+  }
+  async function decoded(urls) {
+    for (const url of urls.filter(Boolean)) {
+      const img = new Image();
+      img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
+      try { img.src = url; await img.decode(); if (img.naturalWidth > 0) return { url, w: img.naturalWidth, h: img.naturalHeight }; } catch {}
+    }
+    return null;
+  }
+  const first = async urls => (await decoded(urls))?.url || null;
+
+  function el(tag, cls, text) { const n = doc.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+  function img(cls, url) { const i = el('img', cls); i.alt = ''; i.decoding = 'sync'; i.referrerPolicy = 'no-referrer'; i.src = url; return i; }
+
+  let active = null, last = null;
+  const ev = (phase, detail) => root.dispatchEvent(new CustomEvent('companion-splash', { detail: { phase, ...detail } }));
+  function finish(reason) {
+    const a = active;
+    if (!a) return;
+    active = null;
+    for (const t of a.timers) clearTimeout(t);
+    for (const an of a.anims) { try { an.cancel(); } catch {} }
+    a.root.remove();
+    doc.removeEventListener('keydown', a.onKey, true);
+    root.removeEventListener('resize', a.onResize);
+    if (last) last.end = reason;
+    ev('end', { reason, hero: a.hero, scene: a.scene, elapsed: Math.round(performance.now() - a.start) });
+  }
+  function skip(reason) {
+    const a = active;
+    if (!a || a.leaving) return;
+    a.leaving = true;
+    a.root.style.pointerEvents = 'none';
+    const from = getComputedStyle(a.root).opacity;
+    for (const an of a.anims) { try { an.pause(); } catch {} }
+    a.anims.push(a.root.animate([{ opacity: from }, { opacity: 0 }], { duration: TIMING.skip, easing: 'ease-in', fill: 'forwards' }));
+    a.timers.push(setTimeout(() => finish(reason), TIMING.skip + 20));
+  }
+
+  function build(a) {
+    const r = el('div', 'dc-splash');
+    r.dataset.fx = 'startup-splash';
+    r.setAttribute('aria-hidden', 'true');
+    const scene = el('div', 'dc-splash-scene'), shade = el('div', 'dc-splash-shade');
+    const fig = el('div', 'dc-splash-art'), lock = el('div', 'dc-splash-lockup');
+    const emblem = el('div', 'dc-splash-emblem'), word = el('div', 'dc-splash-word'), tag = el('div', 'dc-splash-tag', 'Unofficial companion');
+    const grain = el('div', 'dc-splash-grain');
+    lock.append(emblem, word, tag);
+    r.append(scene, shade, fig, lock, grain);
+    return { r, scene, shade, fig, lock, emblem, word, tag, grain };
+  }
+  // Fill the layers once their images are decoded; anything missing keeps a plain fallback.
+  function dress(p, got, cfg) {
+    if (got.scene) p.scene.append(img('', got.scene));
+    if (got.emblem) p.emblem.append(img('', got.emblem)); else p.emblem.remove();
+    if (got.word) p.word.append(img('', got.word)); else { p.word.textContent = 'Deadlock'; p.word.classList.add('is-text'); }
+    if (got.figure && cfg) {
+      p.r.style.setProperty('--splash-h', String(cfg.h || 1));
+      if (cfg.w) p.r.style.setProperty('--splash-w', String(cfg.w));
+      const i = img('', got.figure.url);
+      p.fig.classList.toggle('is-boxed', BOXED.has(got.figure.n));
+      p.fig.append(i);
+      p.fit = () => fit(p.fig, i, got.figure, cfg);
+      p.fit();
+    } else p.fig.remove();
+  }
+  // Size the character to its own picture (contain, anchored like the hero introduction),
+  // so its edge fades follow the artwork rather than the box.
+  function fit(box, i, size, cfg) {
+    const b = box.getBoundingClientRect(), s = Math.min(b.width / size.w, b.height / size.h);
+    const w = size.w * s, h = size.h * s, phone = root.matchMedia('(max-width:760px)').matches;
+    const fx = phone ? .5 : parseFloat(cfg.x || '62') / 100, fy = phone ? 1 : parseFloat(cfg.y || '100') / 100;
+    Object.assign(i.style, { width: w + 'px', height: h + 'px', left: (b.width - w) * fx + 'px', top: (b.height - h) * fy + 'px' });
+  }
+
+  function animate(a, p, still) {
+    const T = TIMING.total, k = ms => Math.min(1, ms / T), H = k(TIMING.hold), S = STEPS;
+    const out = 'cubic-bezier(.16,.84,.3,1)', soft = 'cubic-bezier(.3,.6,.3,1)', inn = 'cubic-bezier(.5,0,.75,.2)';
+    const run = (node, frames, opts = {}) => { if (!node.isConnected) return null; const an = node.animate(frames, { duration: T, fill: 'both', ...opts }); a.anims.push(an); return an; };
+    let lead;
+    if (still) {
+      // Reduced motion: no movement. The art fades up on the dark card, holds, and the card fades out.
+      const D = TIMING.still, f = ms => ms / D;
+      lead = run(p.r, [{ offset: 0, opacity: 1 }, { offset: f(D - 350), opacity: 1 }, { offset: 1, opacity: 0 }], { duration: D });
+      for (const n of [p.scene, p.fig, p.lock]) run(n, [{ offset: 0, opacity: 0 }, { offset: f(250), opacity: 1 }, { offset: 1, opacity: 1 }], { duration: D });
+    } else {
+      // The whole card leaves together, fading out to the page underneath.
+      lead = run(p.r, [{ offset: 0, opacity: 1 }, { offset: H, opacity: 1, easing: 'ease-in' }, { offset: 1, opacity: 0 }]);
+      // The city fades up and settles slowly the whole time.
+      run(p.scene, [{ offset: 0, opacity: 0, transform: 'scale(1.1)', easing: out }, { offset: k(S.scene[1]), opacity: 1, transform: 'scale(1.06)', easing: 'linear' }, { offset: 1, opacity: 1, transform: 'scale(1)' }]);
+      // The emblem turns into place like a lock's wheel.
+      run(p.emblem, [
+        { offset: 0, opacity: 0, transform: 'scale(1.35) rotate(-75deg)' },
+        { offset: k(S.emblem[0]), opacity: 0, transform: 'scale(1.35) rotate(-75deg)', easing: out },
+        { offset: k(S.emblem[1]), opacity: 1, transform: 'scale(1) rotate(0deg)' },
+        { offset: 1, opacity: 1, transform: 'scale(1) rotate(0deg)' }]);
+      // The wordmark wipes in, left to right.
+      const wordOff = { clipPath: 'inset(-10% 100% -10% 0)', transform: 'translate3d(-18px,0,0)' }, wordOn = { clipPath: 'inset(-10% -2% -10% 0)', transform: 'translate3d(0,0,0)' };
+      run(p.word, [{ offset: 0, ...wordOff }, { offset: k(S.word[0]), ...wordOff, easing: out }, { offset: k(S.word[1]), ...wordOn }, { offset: 1, ...wordOn }]);
+      run(p.tag, [{ offset: 0, opacity: 0 }, { offset: k(S.tag[0]), opacity: 0, easing: soft }, { offset: k(S.tag[1]), opacity: 1 }, { offset: 1, opacity: 1 }]);
+      // The character steps in from the right and drifts back out as the card fades.
+      run(p.fig, [
+        { offset: 0, opacity: 0, transform: 'translate3d(12vw,0,0)' },
+        { offset: k(S.figure[0]), opacity: 0, transform: 'translate3d(12vw,0,0)', easing: out },
+        { offset: k(S.figure[1]), opacity: 1, transform: 'translate3d(0,0,0)' },
+        { offset: H, opacity: 1, transform: 'translate3d(0,0,0)', easing: inn },
+        { offset: 1, opacity: 1, transform: 'translate3d(6vw,0,0)' }]);
+    }
+    lead.finished.then(() => { if (active === a) finish('complete'); }, () => {});
+    lead.ready.then(() => { if (active === a) a.timers.push(setTimeout(() => { if (active === a) finish('watchdog'); }, (still ? TIMING.still : T) + 300)); }, () => {});
+    ev('start', { hero: a.hero, scene: a.scene, still });
+  }
+
+  function start() {
+    const c = { enabled: enabled(), artOn: artIsOn(), hidden: doc.hidden, reducedMotion: reducedMotion() };
+    const verdict = decide(c);
+    last = { verdict };
+    if (verdict !== 'play' && verdict !== 'still') { ev('skip', { reason: verdict }); return verdict; }
+    const heroes = root.CompanionHeroIntro?.HEROES || {};
+    const byNorm = new Map(app.heroes().map(h => [norm(h.name), h.id]));
+    const available = Object.keys(heroes).map(n => byNorm.get(n)).filter(Boolean);
+    const heroId = pickHero(app.favorites(), available), scene = pickScene();
+    const h = app.heroes().find(x => x.id === heroId), n = h ? norm(h.name) : null, cfg = n ? heroes[n] : null;
+    const a = { root: null, anims: [], timers: [], start: performance.now(), leaving: false, hero: heroId, scene };
+    last.hero = heroId; last.scene = scene;
+    const p = build(a);
+    a.root = p.r;
+    active = a;
+    doc.body.append(p.r);
+    a.onResize = () => p.fit?.();
+    root.addEventListener('resize', a.onResize);
+    p.r.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); skip('click'); });
+    a.onKey = e => { if (active === a && !['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) skip('key'); };
+    doc.addEventListener('keydown', a.onKey, true);
+    a.timers.push(setTimeout(() => { if (active === a) finish('watchdog'); }, TIMING.cap));
+    // Decode the layers, but never hold the page for long: whatever is ready plays.
+    const want = {
+      scene: first(sources('splash-bg:' + scene, scenePath(scene))),
+      emblem: first(sources('splash-emblem', ART + 'emblem.webp')),
+      word: first([svgData('splash-wordmark'), ART + 'wordmark.svg']),
+      figure: cfg ? decoded(sources('intro:' + n, cfg.src)).then(f => f && { ...f, n }) : Promise.resolve(null)
+    };
+    const got = {};
+    const all = Promise.all(Object.entries(want).map(([key, pr]) => pr.then(url => { got[key] = url; })));
+    const wait = new Promise(r => setTimeout(r, TIMING.wait));
+    Promise.race([all, wait]).then(() => {
+      if (active !== a || a.leaving) return;
+      try { dress(p, { ...got }, cfg); animate(a, p, verdict === 'still'); } catch { finish('error'); }
+    });
+    return verdict;
+  }
+
+  doc.addEventListener('visibilitychange', () => { if (doc.hidden) finish('hidden'); });
+  root.addEventListener('pagehide', () => finish('pagehide'));
+  root.addEventListener('beforeprint', () => finish('print'));
+  new MutationObserver(() => { if (!artIsOn()) finish('artwork-off'); }).observe(html, { attributes: true, attributeFilter: ['class'] });
+
+  // Settings row hook, called by the existing settings dialog.
+  function settingsRow(row, button) {
+    const s = button('', () => { set(!enabled()); s.setAttribute('aria-checked', String(enabled())); }, 'ux-switch');
+    s.setAttribute('role', 'switch');
+    s.setAttribute('aria-label', 'Startup splash');
+    s.setAttribute('aria-checked', String(enabled()));
+    row('Startup splash', s);
+  }
+
+  root.CompanionSplash = {
+    TIMING, SCENES, enabled, set, settingsRow, pickHero, skip: () => skip('api'),
+    replay: () => { if (active) finish('superseded'); return start(); },
+    get active() { return !!active; },
+    get last() { return last; }
+  };
+  // Once per page load, right away: the page is still hidden behind the boot guard,
+  // so the card is in place before anything else shows.
+  start();
+})(typeof window !== 'undefined' ? window : globalThis);

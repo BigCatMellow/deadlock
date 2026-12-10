@@ -137,6 +137,18 @@ The hero introduction ([docs/hero-intro.md](hero-intro.md)) assembles a splash c
 
 Credit: Valve Corporation. Cutouts: game render capture and masking by Lovely, [Deadlock Graphical Library](https://forums.playdeadlock.com/resources/deadlock-graphical-library.30/); the creator provides them for public community use and asks for credit or a link. Background art and name logos: the game's own hero assets via the [Deadlock asset API](https://api.deadlock-api.com/docs/). Permission basis for the game content: [SSA 2.D](https://store.steampowered.com/subscriber_agreement/#2). Deadlock Wiki renders (21 heroes: Abrams, Baba, Bebop, Celeste, Deadman Danny, Graves, Holliday, Infernus, Lady Geist, McGinnis, Nurse Harrow, Paige, Rat King, Shiv, Silver, Solomon, Venator, Victor, Violet, Wraith, Yamato): Valve game-pose renders published on the [Deadlock Wiki](https://deadlock.wiki/); used by owner decision on 2026-12-09 "for now", superseding the earlier reference-only note for this use. Replace with Graphical Library cutouts if they become available. The wiki's text licence does not cover these images; the permission basis is the same SSA 2.D noncommercial fan-work use as the other game art.
 
+## Startup splash artwork (2026-12-10)
+
+The startup splash ([docs/startup-splash.md](startup-splash.md)) shows one city scene, the Deadlock emblem and wordmark, and one hero. The originals were collected in `docs/wiki/art/startup-splash/` (sources, hashes and permission in its `manifest.json`). `make_web.py` derives the web copies in `startup-splash/web/`; `web/manifest.json` records each copy's key, hash, original file, source URL and credit. The hero reuses the hero introduction's character layer (`intro:<name>`); nothing is duplicated.
+
+| Layer | Key | Local path | Source |
+| --- | --- | --- | --- |
+| City scene | `splash-bg:<scene>` (gothic, slums, skyline, times-square, plaza, monochrome) | `startup-splash/web/bg-<scene>.webp` | Deadlock Wiki concept art and map scenes; at most 1920 px wide WebP derivative |
+| Emblem | `splash-emblem` | `startup-splash/web/emblem.webp` | Deadlock Wiki `Deadlock_logo_icon_new`; 480 px WebP derivative |
+| Wordmark | `splash-wordmark` | `startup-splash/web/wordmark.svg` | Official site wordmark via Wikimedia Commons; fill recoloured to the splash's cream ink |
+
+Credit: Valve Corporation. The title-screen, hero-lineup and panorama images in that folder are not used.
+
 ## Feedback polish UI credits
 
 The supplied feedback-polish design credits these [Uiverse.io](https://uiverse.io) components (MIT): 0xnihilism_cold-tiger-22 (empty eye), Fujitawa_slimy-vampirebat-16 (milestone), MijailVillegas_swift-fireant-79 (rank badge), NguyenHaiNam24082000_nervous-insect-23 (hazard stripes), ahmedyasserdev_wise-newt-71 (tooltip), Uncannypotato69_ugly-shrimp-58 (check mark), timlmit_stupid-mouse-79 (progress), PriyanshuGupta28_sour-rat-57 (toast), JohnnyCSilva_ugly-stingray-77 (telegram). Adapted to repository-local colors and consolidated styles; no external runtime assets added. The stamp is original to this companion. Credit and licence characterization are from the submitted design guide.

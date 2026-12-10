@@ -1,0 +1,92 @@
+{
+  "assets": [
+    {
+      "key": "splash-bg:gothic",
+      "label": "Gothic city environment (1920x977 web copy)",
+      "path": "docs/wiki/art/startup-splash/web/bg-gothic.webp",
+      "bytes": 88456,
+      "sha256": "71a2a90a210462f56e6e66238d9586d707d80fb91568c15ce130ccc8580a7fcd",
+      "derived_from": "docs/wiki/art/startup-splash/gothic-city.png",
+      "source": "https://deadlock.wiki/File:Background_gothic.png",
+      "credit": "Valve Corporation; via Deadlock Wiki",
+      "permission": "Steam Subscriber Agreement \u00a72.D; noncommercial fan-work use subject to applicable terms; not relicensed"
+    },
+    {
+      "key": "splash-bg:slums",
+      "label": "Haunted Slums map scene (1920x1080 web copy)",
+      "path": "docs/wiki/art/startup-splash/web/bg-slums.webp",
+      "bytes": 87644,
+      "sha256": "a51b65bfd942c6d3093673e65d87a48869240f76a9a6c56f8c2fc2eab8268b20",
+      "derived_from": "docs/wiki/art/startup-splash/haunted-slums.jpg",
+      "source": "https://deadlock.wiki/File:Haunted_slums_01.jpg",
+      "credit": "Valve Corporation; via Deadlock Wiki",
+      "permission": "Steam Subscriber Agreement \u00a72.D; noncommercial fan-work use subject to applicable terms; not relicensed"
+    },
+    {
+      "key": "splash-bg:skyline",
+      "label": "Hideout skyline concept (1920x1080 web copy)",
+      "path": "docs/wiki/art/startup-splash/web/bg-skyline.webp",
+      "bytes": 67470,
+      "sha256": "cc3dc7b7f06080df6ccab3d254b6e26912819d1c50d6a44da305934e7fcf05b3",
+      "derived_from": "docs/wiki/art/startup-splash/hideout-skyline.png",
+      "source": "https://deadlock.wiki/File:Hideout_bg_concept.png",
+      "credit": "Valve Corporation; via Deadlock Wiki",
+      "permission": "Steam Subscriber Agreement \u00a72.D; noncommercial fan-work use subject to applicable terms; not relicensed"
+    },
+    {
+      "key": "splash-bg:times-square",
+      "label": "Times Square map scene (1920x1080 web copy)",
+      "path": "docs/wiki/art/startup-splash/web/bg-times-square.webp",
+      "bytes": 89578,
+      "sha256": "4be8f0d29e68afbc29187516845932122d5c4cfb2d9db9ee524d0326bf099394",
+      "derived_from": "docs/wiki/art/startup-splash/times-square.jpg",
+      "source": "https://deadlock.wiki/File:Times_square_05.jpg",
+      "credit": "Valve Corporation; via Deadlock Wiki",
+      "permission": "Steam Subscriber Agreement \u00a72.D; noncommercial fan-work use subject to applicable terms; not relicensed"
+    },
+    {
+      "key": "splash-bg:plaza",
+      "label": "City plaza concept (1390x743 web copy)",
+      "path": "docs/wiki/art/startup-splash/web/bg-plaza.webp",
+      "bytes": 66030,
+      "sha256": "5bb5cfe647a387208e09237063a1b22df91228c416e882c0a1036319e37fcbab",
+      "derived_from": "docs/wiki/art/startup-splash/city-plaza.png",
+      "source": "https://deadlock.wiki/File:City_concept_art.png",
+      "credit": "Valve Corporation; via Deadlock Wiki",
+      "permission": "Steam Subscriber Agreement \u00a72.D; noncommercial fan-work use subject to applicable terms; not relicensed"
+    },
+    {
+      "key": "splash-bg:monochrome",
+      "label": "Monochrome city building concept art (1920x1078 web copy)",
+      "path": "docs/wiki/art/startup-splash/web/bg-monochrome.webp",
+      "bytes": 45890,
+      "sha256": "e7779bdd18890cd7f89f403a262b18e31d050179888a9e92010128e8f86278be",
+      "derived_from": "docs/wiki/art/startup-splash/city-monochrome.png",
+      "source": "https://deadlock.wiki/File:City_buildings_BW.png",
+      "credit": "Valve Corporation; via Deadlock Wiki",
+      "permission": "Steam Subscriber Agreement \u00a72.D; noncommercial fan-work use subject to applicable terms; not relicensed"
+    },
+    {
+      "key": "splash-emblem",
+      "label": "Deadlock emblem (480 px web copy)",
+      "path": "docs/wiki/art/startup-splash/web/emblem.webp",
+      "bytes": 51214,
+      "sha256": "cbc9375223b579ae808259eedc7d687a1ebb0bc7efe9eda839b42742b553a802",
+      "derived_from": "docs/wiki/art/startup-splash/deadlock-emblem.png",
+      "source": "https://deadlock.wiki/File:Deadlock_logo_icon_new.png",
+      "credit": "Valve Corporation; via Deadlock Wiki",
+      "permission": "Steam Subscriber Agreement \u00a72.D; noncommercial fan-work use subject to applicable terms; not relicensed"
+    },
+    {
+      "key": "splash-wordmark",
+      "label": "Deadlock wordmark, recoloured cream",
+      "path": "docs/wiki/art/startup-splash/web/wordmark.svg",
+      "bytes": 25296,
+      "sha256": "c4a6a0c55532a28adaca381ac692012ae9c5ef7214ab544a478fff91c885a043",
+      "derived_from": "docs/wiki/art/startup-splash/deadlock-wordmark.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:Deadlock_logo.svg",
+      "credit": "Valve Corporation; via Wikimedia Commons",
+      "permission": "Commons marks the text logo public domain; trademark restrictions may apply. Noncommercial unofficial fan project."
+    }
+  ]
+}

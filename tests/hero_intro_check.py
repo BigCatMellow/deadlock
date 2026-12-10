@@ -20,6 +20,7 @@ MONITOR = """() => {
 
 def run(width, height, browser):
     ctx = browser.new_context(viewport={"width": width, "height": height}, reduced_motion="no-preference")
+    ctx.add_init_script("window.CompanionSplash={settingsRow(){},stub:true}")  # keep the startup splash out of the way; it has its own check (touching localStorage here races reloads)
     ctx.route("http**://**/*", lambda r: r.abort())
     page = ctx.new_page()
     errors = []
@@ -185,6 +186,7 @@ def run(width, height, browser):
 
 def reduced(browser):
     ctx = browser.new_context(viewport={"width": 1280, "height": 800}, reduced_motion="reduce")
+    ctx.add_init_script("window.CompanionSplash={settingsRow(){},stub:true}")  # keep the startup splash out of the way; it has its own check (touching localStorage here races reloads)
     ctx.route("http**://**/*", lambda r: r.abort())
     page = ctx.new_page()
     page.goto(HTML + "#heroes")
