@@ -21,10 +21,6 @@
   // Splash backgrounds (keys embedded in the standalone; repository copies when run from src/).
   const SCENES = ['gothic', 'slums', 'skyline', 'times-square', 'plaza', 'monochrome'];
   const scenePath = s => ART + 'bg-' + s + '.webp';
-  // Character layers that are Deadlock Wiki renders: they carry the hero's backdrop shards,
-  // cut square at the top of the image. Over a city scene that top edge is softened.
-  const BOXED = new Set(['abrams', 'baba', 'bebop', 'celeste', 'deadmandanny', 'graves', 'holliday', 'infernus', 'ladygeist', 'mcginnis',
-    'nurseharrow', 'paige', 'ratking', 'shiv', 'silver', 'solomon', 'venator', 'victor', 'violet', 'wraith', 'yamato']);
 
   const norm = x => String(x ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
   // Pure: a random favorite that has character art, else any hero that has it.
@@ -45,7 +41,7 @@
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { STEPS, TIMING, SCENES, BOXED, STORE, SHOW_HERO, norm, pickHero, pickScene, decide };
+    module.exports = { STEPS, TIMING, SCENES, STORE, SHOW_HERO, norm, pickHero, pickScene, decide };
     return;
   }
 
@@ -134,7 +130,7 @@
       p.r.style.setProperty('--splash-h', String(cfg.h || 1));
       if (cfg.w) p.r.style.setProperty('--splash-w', String(cfg.w));
       const i = img('', got.figure.url);
-      p.fig.classList.toggle('is-boxed', BOXED.has(got.figure.n));
+      p.fig.classList.toggle('is-boxed', !!cfg.boxed);
       p.fig.append(i);
       p.fit = () => fit(p.fig, i, got.figure, cfg);
       p.fit();

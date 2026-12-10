@@ -1894,6 +1894,52 @@ html.art-disabled #items .ux-shop-tile.is-flipped .ux-shop-back{position:static;
   #home .hero-banner:has(>[data-fx="city-scene"].ready){min-height:250px}
 }
 
+/* Compare motion (compare-motion.js): numbers keep their width while counting up. */
+#compare .ux-compare-table td{font-variant-numeric:tabular-nums}
+/* Compare face-off (compare-motion.js): both heroes full-body over their own background art,
+   split on a slant, kept dark in both themes. Each name underneath changes that hero; the
+   picker row and the table's hero row step aside while the face-off is shown. */
+#compare .ux-cmp-faceoff{margin:-2px -2px 14px}
+#compare .ux-cmp-stage{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:clamp(250px,32vw,420px);overflow:hidden;border-radius:4px 4px 0 0;
+  background:repeating-radial-gradient(circle at 50% 120%,transparent 0 96px,rgba(255,255,255,.035) 97px 98px),radial-gradient(ellipse 120% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.45) 100%),#121211}
+#compare .ux-cmp-stage::after{content:"";position:absolute;inset:auto 0 0;z-index:2;height:20%;background:linear-gradient(transparent,#121211);pointer-events:none}
+#compare .ux-cmp-bg{position:absolute;top:0;bottom:0;width:55%;overflow:hidden;z-index:0}
+#compare .ux-cmp-bg.is-left{left:0;clip-path:polygon(0 0,100% 0,90% 100%,0 100%)}
+#compare .ux-cmp-bg.is-right{right:0;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%)}
+#compare .ux-cmp-bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:82% 40%;opacity:.9}
+#compare .ux-cmp-fig{position:relative;height:100%;min-width:0;z-index:1}
+#compare .ux-cmp-fig.is-left{grid-column:1;z-index:2}
+#compare .ux-cmp-fig.is-right{grid-column:3}
+#compare .ux-cmp-fig img{position:absolute;display:block;max-width:none;filter:drop-shadow(0 14px 30px rgba(0,0,0,.55));
+  -webkit-mask:linear-gradient(180deg,#000 88%,transparent 100%);mask:linear-gradient(180deg,#000 88%,transparent 100%)}
+#compare .ux-cmp-fig.is-boxed img{-webkit-mask:linear-gradient(180deg,transparent 0,#000 20%,#000 88%,transparent 100%),linear-gradient(90deg,#000 82%,transparent 100%);-webkit-mask-composite:source-in;
+  mask:linear-gradient(180deg,transparent 0,#000 20%,#000 88%,transparent 100%),linear-gradient(90deg,#000 82%,transparent 100%);mask-composite:intersect}
+#compare .ux-cmp-vs{grid-column:2;position:relative;z-index:3;padding:0 clamp(4px,1.5vw,18px);font:800 clamp(1.6rem,4vw,3.2rem)/1 var(--game-head);letter-spacing:.04em;color:var(--zip-brass,#bca477);text-shadow:0 2px 0 #000,0 0 24px #000}
+/* Names under the pictures: plain text that opens the hero picker. */
+#compare .ux-cmp-names{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:0;padding:2px 0 4px;background:#121211;border-radius:0 0 4px 4px}
+#compare .ux-cmp-names-gap{width:clamp(40px,8vw,110px)}
+#compare .ux-cmp-name{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;padding:6px 10px 8px;border:0!important;border-radius:4px;background:none!important;box-shadow:none!important;color:#f2ede2;cursor:pointer;text-align:center}
+#compare .ux-cmp-plate{--plate-base:clamp(64px,8.5vw,104px);display:block;width:auto;max-width:100%;height:calc(var(--plate-base) * var(--plate-isr,.5));object-fit:contain;filter:drop-shadow(0 2px 8px #000a)}
+@media(max-width:520px){#compare .ux-cmp-plate{--plate-base:58px}}
+#compare .ux-cmp-name-text{font:800 clamp(1.05rem,2.2vw,1.6rem)/1.05 var(--game-head);letter-spacing:.04em;text-transform:uppercase}
+#compare .ux-cmp-name-hint{display:inline-flex;align-items:center;gap:.4em;font:700 .68rem/1 var(--game-head);letter-spacing:.14em;text-transform:uppercase;color:var(--zip-brass,#bca477)}
+#compare .ux-cmp-name-hint::after{content:"";width:.5em;height:.5em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-.15em) rotate(45deg)}
+@media(hover:hover){#compare .ux-cmp-name:hover .ux-cmp-name-text{text-decoration:underline;text-decoration-color:var(--zip-brass,#bca477);text-underline-offset:.18em}}
+#compare .ux-cmp-name:focus-visible{outline:2px solid var(--zip-brass,#bca477);outline-offset:2px}
+#compare.has-stage>.formgrid{display:none}
+#compareResult.has-stage .ux-compare-table tr:first-child{display:none}
+html.art-disabled #compare .ux-cmp-faceoff{display:none}
+html.art-disabled #compare.has-stage>.formgrid{display:grid}
+html.art-disabled #compareResult.has-stage .ux-compare-table tr:first-child{display:table-row}
+@media(max-width:520px){
+  #compare .ux-cmp-stage{display:block;height:clamp(230px,66vw,320px)}
+  #compare .ux-cmp-fig{position:absolute;top:0;bottom:0;width:54%}
+  #compare .ux-cmp-fig.is-left{left:0}#compare .ux-cmp-fig.is-right{right:0}
+  #compare .ux-cmp-vs{position:absolute;left:50%;top:16px;transform:translateX(-50%);padding:0;font-size:1.5rem}
+  #compare .ux-cmp-names-gap{width:8px}
+  #compare .ux-cmp-name-text{font-size:1rem}
+}
+
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
    Temporary layer only; nothing here touches the hero page. Motion is driven by
@@ -6304,6 +6350,8 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     const r=byId('recent');r.hidden=!state.recent.length;r.previousElementSibling.hidden=r.hidden;
   }
   for(const id of ['compareA','compareB'])bindPicker(byId(id),'hero');
+  // The Compare face-off stage offers each hero's name as the way to change that hero.
+  ux.chooseCompare=(id,opener,after)=>{const select=byId(id);if(!select)return;picker('hero',select.value,v=>{after?.(v);setSelect(select,v);syncPickers()},opener,id==='compareA'?'Choose first hero':'Choose second hero')};
   const swap=button('Swap heroes',()=>{const a=byId('compareA'),b=byId('compareB'),v=a.value;a.value=b.value;b.value=v;compare();syncPickers()},'ux-utility-control');controlGlyph(swap,'M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4','Swap heroes');byId('compareResult').before(swap);
   function profileStyle(){
     const sel=byId('profileStyle');if(sel)segments(sel,{hybrid:'Original',weapon:'Weapon',spirit:'Spirit',vitality:'Defensive'});
@@ -6496,6 +6544,226 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   }).observe(g,{childList:true})};
   watch();
   window.CompanionItemConnections={select,clear,relations:n=>relations(n,I),get flipped(){return selected&&flipped?selected:''}};
+})();
+
+</script>
+<script data-fx-src>
+/* Compare: a face-off stage and a little motion when the comparison appears.
+   The stage shows both heroes full-body over their own background art (the hero
+   introduction's layers) above the table, with each name underneath as the way to change
+   that hero (the picker row above is hidden while the stage is shown). On entering Compare or swapping, they cross the stage into their places (the left
+   one comes in from the right and the right one from the left); the gun stamps land,
+   numbers count up and the bars fill in from the middle.
+   Additive only: the stage is a layer (data-fx; pictures aria-hidden) whose name buttons open
+   the app's own hero picker; the table and app state are never changed directly. Without artwork there is no stage and the table portraits
+   cross instead. Reduced motion (system or the app's setting): nothing moves. */
+(() => {
+  'use strict';
+  const TIMING = { cross: 760, stageCross: 900, crossDelay: 100, rowStep: 35, rowFrom: 240, stamp: 430, fill: 520, fillFor: 700, count: 700 };
+  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('companion-reduce-motion');
+  const result = () => document.getElementById('compareResult');
+  const page = () => document.getElementById('compare');
+  const out = 'cubic-bezier(.2,.8,.25,1)';
+  let last = null, entering = false, queued = false;
+  const names = r => [...(r?.querySelectorAll('.ux-compare-table tr:first-child h3') || [])].map(h => h.textContent);
+  const norm = x => String(x ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const artIsOn = () => (typeof artOn === 'undefined' || artOn !== false) && !document.documentElement.classList.contains('art-disabled');
+
+  // ---- the face-off stage: full-body character layers, reused from the hero introduction
+  const loaded = new Map(); // url -> {w,h} once decoded
+  function layer(name) {
+    const n = norm(name), cfg = window.CompanionHeroIntro?.HEROES?.[n];
+    if (!cfg) return null;
+    const own = k => typeof artCandidates === 'function' ? artCandidates(k + n) : [];
+    // Name plates are embedded as SVG, which the general art check does not admit: accept only
+    // a plain base64 SVG data URI (shown through <img>, so it cannot run code), else the repo copy.
+    const svg = typeof artEmbedded !== 'undefined' ? artEmbedded['intro-name:' + n] : null;
+    const mark = typeof svg === 'string' && /^data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+$/.test(svg) ? svg : (artIsOn() ? cfg.mark : null);
+    return { cfg, mark, urls: [...new Set([...own('intro:'), cfg.src].filter(Boolean))], scene: [...new Set([...own('intro-scene:'), cfg.scene].filter(Boolean))] };
+  }
+  async function decode(urls) {
+    for (const url of urls) {
+      if (loaded.has(url)) return { url, ...loaded.get(url) };
+      const img = new Image(); img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
+      try { img.src = url; await img.decode(); if (img.naturalWidth) { loaded.set(url, { w: img.naturalWidth, h: img.naturalHeight }); return { url, w: img.naturalWidth, h: img.naturalHeight }; } } catch {}
+    }
+    return null;
+  }
+  // Size the figure to its own picture, standing on the stage floor, so edge fades follow the art.
+  function fit(box, img, size) {
+    const b = box.getBoundingClientRect(); if (!b.width || !b.height) return;
+    // Fill the height; a wide pose may spill a little past its half (clipped by the stage).
+    const k = Math.min(b.height / size.h, b.width * 1.3 / size.w), w = size.w * k, h = size.h * k;
+    const left = box.classList.contains('is-left') ? (b.width - w) * .35 : (b.width - w) * .65;
+    Object.assign(img.style, { width: w + 'px', height: h + 'px', left: left + 'px', top: (b.height - h) + 'px' });
+  }
+  const make = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const pic = url => { const i = make('img'); i.alt = ''; i.decoding = 'sync'; i.referrerPolicy = 'no-referrer'; i.src = url; return i; };
+  // The face-off: each hero's own background art on their side of a slanted split, the
+  // full-body character over it, and their name underneath as the way to change them.
+  function stage(r, now) {
+    const panel = r.querySelector('.panel'), table = r.querySelector('.ux-compare-table');
+    if (!panel || !table || !artIsOn()) return null;
+    const sides = now.map(layer);
+    if (!sides[0] || !sides[1]) return null;
+    const wrap = make('div', 'ux-cmp-faceoff'); wrap.dataset.fx = 'compare-stage';
+    const st = make('div', 'ux-cmp-stage'); st.setAttribute('aria-hidden', 'true');
+    const pos = i => i ? 'is-right' : 'is-left';
+    const bgs = sides.map((side, i) => make('div', 'ux-cmp-bg ' + pos(i)));
+    const figs = sides.map((side, i) => make('div', 'ux-cmp-fig ' + pos(i) + (side.cfg.boxed ? ' is-boxed' : '')));
+    const vs = make('div', 'ux-cmp-vs', 'VS');
+    st.append(bgs[0], bgs[1], figs[0], vs, figs[1]);
+    const names = make('div', 'ux-cmp-names');
+    const ids = ['compareA', 'compareB'];
+    const buttons = now.map((name, i) => {
+      const b = make('button', 'ux-cmp-name ' + pos(i)); b.type = 'button'; b.dataset.compareSide = ids[i];
+      b.setAttribute('aria-label', name + ', change ' + (i ? 'second' : 'first') + ' hero');
+      // The hero's official name plate when available; plain text otherwise.
+      const plate = sides[i].mark, text = make('span', 'ux-cmp-name-text', name);
+      if (plate) { const im = pic(plate); im.className = 'ux-cmp-plate'; im.setAttribute('aria-hidden', 'true'); im.addEventListener('error', () => im.replaceWith(text), { once: true });
+        // Even out long and short plates, as the roster cards do (height ∝ 1/√aspect).
+        const even = () => { if (im.naturalWidth && im.naturalHeight) im.style.setProperty('--plate-isr', String(1 / Math.sqrt(im.naturalWidth / im.naturalHeight))); };
+        if (im.complete) even(); else im.addEventListener('load', even, { once: true });
+        b.append(im); } else b.append(text);
+      b.append(make('span', 'ux-cmp-name-hint', 'Change hero'));
+      b.addEventListener('click', () => window.CompanionUX?.chooseCompare?.(ids[i], b, () => { refocus = ids[i]; }));
+      return b;
+    });
+    names.append(buttons[0], make('span', 'ux-cmp-names-gap'), buttons[1]);
+    wrap.append(st, names);
+    panel.prepend(wrap);
+    if (refocus) { const b = buttons[ids.indexOf(refocus)]; refocus = null; b?.focus({ preventScroll: true }); }
+    const ready = Promise.all(sides.map((side, i) => Promise.all([
+      decode(side.urls).then(got => {
+        if (!got) return false;
+        const img = pic(got.url); figs[i].append(img); fit(figs[i], img, got); figs[i]._fit = () => fit(figs[i], img, got);
+        return true;
+      }),
+      decode(side.scene).then(got => { if (got) bgs[i].append(pic(got.url)); })
+    ])));
+    return { st: wrap, figs, bgs, vs, ready };
+  }
+  let refocus = null; // after choosing a hero by name, focus returns to that side's new name
+  addEventListener('resize', () => document.querySelectorAll('.ux-cmp-fig').forEach(f => f._fit?.()), { passive: true });
+
+  function run(node, frames, opts) { if (!node?.animate) return null; return node.animate(frames, { fill: 'backwards', easing: out, ...opts }); }
+
+  // The heroes cross: each slides in from the other hero's place.
+  function cross(cells, which) {
+    const [a, b] = cells;
+    const ra = a.querySelector('.hero-art')?.getBoundingClientRect(), rb = b.querySelector('.hero-art')?.getBoundingClientRect();
+    if (!ra || !rb) return;
+    const dx = (rb.left + rb.width / 2) - (ra.left + ra.width / 2);
+    // The left hero passes in front (a touch larger), the right one behind (a touch smaller).
+    const side = [{ cell: a, from: dx, lift: -10, scale: 1.05, z: 2 }, { cell: b, from: -dx, lift: 10, scale: .95, z: 1 }];
+    side.forEach((s, i) => {
+      if (!which[i]) return;
+      s.cell.style.position = 'relative'; s.cell.style.zIndex = String(s.z);
+      for (const n of s.cell.children) {
+        run(n, [
+          { opacity: 0, transform: `translate3d(${s.from}px,0,0) scale(${s.scale})` },
+          { opacity: 1, offset: .25 },
+          { transform: `translate3d(${s.from * .45}px,${s.lift}px,0) scale(${s.scale})`, offset: .5 },
+          { opacity: 1, transform: 'translate3d(0,0,0) scale(1)' }], { duration: TIMING.cross, delay: TIMING.crossDelay, easing: 'cubic-bezier(.45,.05,.25,1)' });
+      }
+    });
+  }
+
+  // On the stage the full-body figures cross from one side to the other, then VS lands.
+  function crossStage(sg, which) {
+    const [a, b] = sg.figs;
+    const dx = b.getBoundingClientRect().left - a.getBoundingClientRect().left;
+    const side = [{ f: a, from: dx, lift: -14, scale: 1.04 }, { f: b, from: -dx, lift: 10, scale: .94 }];
+    side.forEach((s, i) => {
+      if (!which[i]) return;
+      run(s.f, [
+        { opacity: 0, transform: `translate3d(${s.from}px,0,0) scale(${s.scale})` },
+        { opacity: 1, offset: .2 },
+        { transform: `translate3d(${s.from * .45}px,${s.lift}px,0) scale(${s.scale})`, offset: .5 },
+        { opacity: 1, transform: 'translate3d(0,0,0) scale(1)' }], { duration: TIMING.stageCross, delay: TIMING.crossDelay, easing: 'cubic-bezier(.45,.05,.25,1)' });
+    });
+    sg.bgs.forEach((bg, i) => { if (which[i]) run(bg, [{ opacity: 0, transform: `translate3d(${i ? 4 : -4}%,0,0) scale(1.08)` }, { opacity: 1, transform: 'none' }], { duration: TIMING.stageCross, delay: TIMING.crossDelay + 120 }); });
+    run(sg.vs, [{ opacity: 0, scale: '2.2', rotate: '-8deg' }, { opacity: 1, scale: '.92', rotate: '0deg', offset: .7 }, { opacity: 1, scale: '1', rotate: '0deg' }],
+      { duration: 320, delay: TIMING.crossDelay + TIMING.stageCross * .72, easing: 'cubic-bezier(.3,0,.5,1)' });
+  }
+
+  function details(table) {
+    const rows = [...table.querySelectorAll('tr')].slice(1);
+    rows.forEach((tr, i) => run(tr, [{ opacity: 0, transform: 'translate3d(0,6px,0)' }, { opacity: 1, transform: 'none' }],
+      { duration: 320, delay: TIMING.rowFrom + Math.min(i, 12) * TIMING.rowStep }));
+    // Gun stamps land like a rubber stamp.
+    table.querySelectorAll('.zip-compare-stamp').forEach((s, i) => run(s, [
+      { opacity: 0, scale: '1.7', rotate: (i % 2 ? 7 : -7) + 'deg' }, { opacity: 1, scale: '.94', rotate: '0deg', offset: .7 }, { opacity: 1, scale: '1', rotate: '0deg' }],
+    { duration: 300, delay: TIMING.stamp + i * 70, easing: 'cubic-bezier(.3,0,.5,1)' }));
+    // Number bars grow out from the middle; their numbers count up alongside.
+    for (const bar of table.querySelectorAll('.ux-cmp-bar i')) {
+      run(bar, [{ width: '0%' }, { width: bar.style.width }], { duration: TIMING.fillFor, delay: TIMING.fill });
+      const cell = bar.closest('td'), text = [...cell.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.textContent));
+      if (text) count(text, cell);
+    }
+    // Build mix bars wipe in from the middle line.
+    table.querySelectorAll('td .bar').forEach(b => {
+      const left = !!b.closest('td:first-child');
+      run(b, [{ clipPath: left ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: TIMING.fillFor, delay: TIMING.fill + 80 });
+    });
+  }
+  function count(node, cell) {
+    const target = Number(node.textContent.trim());
+    if (!Number.isFinite(target) || target <= 0) return;
+    const final = node.textContent, start = performance.now() + TIMING.fill;
+    cell.classList.add('ux-cmp-counting');
+    node.textContent = '0';
+    const tick = now => {
+      if (!node.isConnected) return;
+      const k = Math.min(1, Math.max(0, (now - start) / TIMING.count)), e = 1 - Math.pow(1 - k, 3);
+      node.textContent = k >= 1 ? final : String(Math.round(target * e));
+      if (k < 1) requestAnimationFrame(tick); else cell.classList.remove('ux-cmp-counting');
+    };
+    requestAnimationFrame(tick);
+  }
+
+  let sg = null;
+  function play() {
+    queued = false;
+    const r = result(), table = r?.querySelector('.ux-compare-table'), now = names(r);
+    if (table && !r.querySelector('.ux-cmp-faceoff') && now.length === 2) sg = stage(r, now);
+    else if (!table) sg = null;
+    const staged = !!r?.querySelector('.ux-cmp-faceoff'); r?.classList.toggle('has-stage', staged); page()?.classList.toggle('has-stage', staged);
+    const prev = last; last = now;
+    const enter = entering; entering = false;
+    if (!table || page()?.hidden || now.length !== 2 || reduce()) return;
+    if (window.CompanionSplash?.active) { addEventListener('companion-splash', e => { if (e.detail.phase === 'end') { entering = true; last = prev; schedule(); } }, { once: true }); return; }
+    const swapped = prev && prev[0] === now[1] && prev[1] === now[0] && now[0] !== now[1];
+    const changed = prev ? [prev[0] !== now[0], prev[1] !== now[1]] : [true, true];
+    let which;
+    if (enter || swapped || !prev) which = [true, true];
+    else if (changed[0] || changed[1]) which = changed;
+    else return; // same heroes re-rendered: leave it still
+    const cells = [...table.querySelectorAll('tr:first-child td')];
+    const mine = sg && sg.st.isConnected ? sg : null;
+    if (mine) {
+      // Hold the figures off-stage until their pictures are decoded, then cross.
+      [...mine.figs, ...mine.bgs].forEach((f, i) => { if (which[i % 2]) f.style.opacity = '0'; });
+      mine.vs.style.opacity = '0';
+      const go = () => { [...mine.figs, ...mine.bgs].forEach(f => f.style.removeProperty('opacity')); mine.vs.style.removeProperty('opacity'); if (mine.st.isConnected) crossStage(mine, which); };
+      Promise.race([mine.ready, new Promise(res => setTimeout(res, 700))]).then(go);
+    } else if (cells.length === 2) cross(cells, which);
+    details(table);
+    document.dispatchEvent(new CustomEvent('companion-compare-motion', { detail: { heroes: now, which, swapped: !!swapped, entered: enter } }));
+  }
+  function schedule() { if (queued) return; queued = true; requestAnimationFrame(() => requestAnimationFrame(play)); }
+
+  const watch = () => {
+    const r = result();
+    if (!r) return setTimeout(watch, 200);
+    new MutationObserver(m => { if (m.some(x => [...x.addedNodes].some(n => n.nodeType === 1 && !n.classList?.contains('ux-cmp-stage')))) schedule(); }).observe(r, { childList: true });
+    addEventListener('hashchange', () => { if (location.hash.replace(/^#/, '').split('/')[0] === 'compare') { entering = true; schedule(); } });
+    if (location.hash.replace(/^#/, '').split('/')[0] === 'compare') { entering = true; schedule(); }
+  };
+  // Start once the page has finished loading: the stage reuses the hero introduction's
+  // layers, and that script loads after this one.
+  if (document.readyState === 'complete') watch(); else addEventListener('load', watch, { once: true });
+  window.CompanionCompareMotion = { TIMING };
 })();
 
 </script>
@@ -7668,6 +7936,13 @@ window.DeadlockHandbookSources={
     yamato: hero('yamato')
   };
 
+  // Character layers that are Deadlock Wiki renders carry the hero's backdrop shards, cut
+  // square at the top of the image. Fine on the intro's dark card; layers that sit over
+  // other art (startup splash, Compare stage) soften that top edge (`boxed`).
+  const BOXED = new Set(['abrams', 'baba', 'bebop', 'celeste', 'deadmandanny', 'graves', 'holliday', 'infernus', 'ladygeist', 'mcginnis',
+    'nurseharrow', 'paige', 'ratking', 'shiv', 'silver', 'solomon', 'venator', 'victor', 'violet', 'wraith', 'yamato']);
+  for (const n of BOXED) HEROES[n].boxed = true;
+
   const norm = x => String(x ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
   function targetOf(go) { const m = /^hero\/([a-z0-9-]+)(?:\/|$)/.exec(String(go || '')); return m ? m[1] : null; }
   function currentHeroId(hash) { const [page, id] = String(hash || '').replace(/^#/, '').split('/'); return page === 'hero' && id ? id : null; }
@@ -7686,7 +7961,7 @@ window.DeadlockHandbookSources={
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { TIMING, STEPS, EXIT, HEROES, STORE, norm, targetOf, currentHeroId, decide };
+    module.exports = { TIMING, STEPS, EXIT, HEROES, BOXED, STORE, norm, targetOf, currentHeroId, decide };
     return;
   }
 
@@ -7978,10 +8253,6 @@ window.DeadlockHandbookSources={
   // Splash backgrounds (keys embedded in the standalone; repository copies when run from src/).
   const SCENES = ['gothic', 'slums', 'skyline', 'times-square', 'plaza', 'monochrome'];
   const scenePath = s => ART + 'bg-' + s + '.webp';
-  // Character layers that are Deadlock Wiki renders: they carry the hero's backdrop shards,
-  // cut square at the top of the image. Over a city scene that top edge is softened.
-  const BOXED = new Set(['abrams', 'baba', 'bebop', 'celeste', 'deadmandanny', 'graves', 'holliday', 'infernus', 'ladygeist', 'mcginnis',
-    'nurseharrow', 'paige', 'ratking', 'shiv', 'silver', 'solomon', 'venator', 'victor', 'violet', 'wraith', 'yamato']);
 
   const norm = x => String(x ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
   // Pure: a random favorite that has character art, else any hero that has it.
@@ -8002,7 +8273,7 @@ window.DeadlockHandbookSources={
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { STEPS, TIMING, SCENES, BOXED, STORE, SHOW_HERO, norm, pickHero, pickScene, decide };
+    module.exports = { STEPS, TIMING, SCENES, STORE, SHOW_HERO, norm, pickHero, pickScene, decide };
     return;
   }
 
@@ -8091,7 +8362,7 @@ window.DeadlockHandbookSources={
       p.r.style.setProperty('--splash-h', String(cfg.h || 1));
       if (cfg.w) p.r.style.setProperty('--splash-w', String(cfg.w));
       const i = img('', got.figure.url);
-      p.fig.classList.toggle('is-boxed', BOXED.has(got.figure.n));
+      p.fig.classList.toggle('is-boxed', !!cfg.boxed);
       p.fig.append(i);
       p.fit = () => fit(p.fig, i, got.figure, cfg);
       p.fit();
