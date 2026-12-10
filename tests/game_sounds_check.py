@@ -1,4 +1,4 @@
-"""Game sounds: off by default, hidden without clips, and the right clip for each action.
+"""Game sounds: on by default, hidden without clips, and the right clip for each action.
 Uses stand-in clips injected at runtime (no game audio needed) and records play() calls.
 Run: python tests/game_sounds_check.py"""
 import json
@@ -36,17 +36,27 @@ with sync_playwright() as p:
             "hero.wraith.1", "hero.wraith.2", "hero.haze.1"]
     page.evaluate("m=>{window.CompanionSoundData=m}", fake_map(keys))
     page.evaluate(SPY)
-    # Off by default: actions make no sound.
-    assert page.evaluate("CompanionSounds.enabled()") is False
+    # On by default.
+    assert page.evaluate("CompanionSounds.enabled()") is True
+
+    # The switch appears with clips; switched off, actions are silent.
+    page.evaluate("go('heroes')")
+    page.evaluate("CompanionUX.openSettings ? CompanionUX.openSettings() : document.querySelector('.ux-settings-open')?.click()")
+    switch = page.get_by_role("switch", name="Game sounds")
+    assert switch.get_attribute("aria-checked") == "true"
+    switch.click()
+    assert switch.get_attribute("aria-checked") == "false"
+    assert page.evaluate("localStorage.getItem('companion-game-sounds')") == "off"
+    page.keyboard.press("Escape")
+    page.evaluate("window.__played=[]")
     page.evaluate("go('hero/wraith')")
     page.wait_for_timeout(300)
     assert page.evaluate("window.__played") == [], page.evaluate("window.__played")
 
-    # The switch appears with clips and turns sound on (with a short confirmation click).
+    # Back on (with a short confirmation click).
     page.evaluate("go('heroes')")
+    page.wait_for_timeout(200)
     page.evaluate("CompanionUX.openSettings ? CompanionUX.openSettings() : document.querySelector('.ux-settings-open')?.click()")
-    switch = page.get_by_role("switch", name="Game sounds")
-    assert switch.get_attribute("aria-checked") == "false"
     switch.click()
     assert switch.get_attribute("aria-checked") == "true"
     assert page.evaluate("localStorage.getItem('companion-game-sounds')") == "on"
@@ -100,7 +110,7 @@ with sync_playwright() as p:
     page.wait_for_timeout(50)
     assert page.evaluate("window.__played") == ["star"], page.evaluate("window.__played")
 
-    # Selecting an item on Items plays its category click; clearing it is silent.
+    # Selecting an item on Items plays its category click; turning the card back over is silent.
     page.evaluate("go('items')")
     page.wait_for_timeout(500)
     page.evaluate("window.__played=[]")
