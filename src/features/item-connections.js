@@ -64,7 +64,7 @@
 
   const LABEL={from:'Builds from',into:'Upgrades into',similar:'Similar',works:'Works with'};
   // collapsed: the panel is tucked into a small bar; the highlights stay. Kept while browsing.
-  let selected='',panel=null,lines=null,collapsed=false;
+  let selected='',panel=null,lines=null,collapsed=true; // starts tucked: the grid highlights do the talking
   const grid=()=>document.getElementById('itemGrid');
   const tiles=()=>[...(grid()?.querySelectorAll('.ux-shop-tile')||[])];
   const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('companion-reduce-motion');
