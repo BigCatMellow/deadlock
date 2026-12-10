@@ -1709,6 +1709,35 @@ html:not(.companion-reduce-motion) #itemGrid .ux-shop-tile[data-rel="self"]{tran
 /* Chips wrap onto more lines instead of scrolling sideways. */
 .ux-rel-list{flex-wrap:wrap;overflow:visible}
 
+/* Garnish: quiet finishing touches. Everything here sits behind no-reduced-motion. */
+@keyframes g-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes g-lit{from{opacity:.25;filter:grayscale(.7)}to{opacity:1;filter:none}}
+@keyframes g-wipe-l{from{box-shadow:inset calc(-1 * var(--g-w)) 0 0 0 var(--g-from)}to{box-shadow:inset 0 0 0 0 var(--g-from)}}
+@keyframes g-wipe-r{from{box-shadow:inset var(--g-w) 0 0 0 var(--g-from)}to{box-shadow:inset 0 0 0 0 var(--g-from)}}
+@media(prefers-reduced-motion:no-preference){
+  /* Cards lift a touch under the pointer and press down when tapped. */
+  @media(hover:hover){
+  html:not(.companion-reduce-motion) #profile .mb-root .mb-card,html:not(.companion-reduce-motion) #profile .mb-root .mb-tile,html:not(.companion-reduce-motion) #items .ux-shop-tile{transition:transform .18s cubic-bezier(.2,.7,.3,1)}
+  html:not(.companion-reduce-motion) #profile .mb-root .mb-card:has(.mb-open:hover),html:not(.companion-reduce-motion) #profile .mb-root .mb-tile:has(.mb-open:hover),html:not(.companion-reduce-motion) #items .ux-shop-tile:hover{transform:translateY(-3px)}
+  html:not(.companion-reduce-motion) #profile .mb-root .mb-card .item-art,html:not(.companion-reduce-motion) #items .ux-shop-tile .item-art{transition:transform .22s cubic-bezier(.2,.7,.3,1)}
+  html:not(.companion-reduce-motion) #profile .mb-root .mb-card .mb-open:hover .item-art,html:not(.companion-reduce-motion) #items .ux-shop-tile:hover .item-art{transform:scale(1.05)}
+  html:not(.companion-reduce-motion) #profile .mb-root .mb-card .mb-priority{transition:transform .2s ease}
+  html:not(.companion-reduce-motion) #profile .mb-root .mb-card:has(.mb-open:hover) .mb-priority{transform:rotate(-6deg) translateY(-1px)}
+  }
+  html:not(.companion-reduce-motion) #profile .mb-root .mb-card:has(.mb-open:active),html:not(.companion-reduce-motion) #profile .mb-root .mb-tile:has(.mb-open:active),html:not(.companion-reduce-motion) #items .ux-shop-tile:active{transform:translateY(0) scale(.985)}
+  html:not(.companion-reduce-motion) #profile .tabbar>button:active,html:not(.companion-reduce-motion) .ux-segments>button:active{transform:scale(.97)}
+  /* Header rules draw in the first time they come into view. */
+  html:not(.companion-reduce-motion) #items .ux-shop-col>h3.g-draw::after{transform-origin:left;animation:g-draw .6s cubic-bezier(.2,.7,.2,1) both}
+  html:not(.companion-reduce-motion) #profile .proto-deco.g-draw::before{transform-origin:right;animation:g-draw .6s cubic-bezier(.2,.7,.2,1) .1s both}
+  html:not(.companion-reduce-motion) #profile .proto-deco.g-draw::after{transform-origin:left;animation:g-draw .6s cubic-bezier(.2,.7,.2,1) .1s both}
+  /* Tabs: the fill wipes in from the side you came from. */
+  html:not(.companion-reduce-motion) .g-wipe-l{animation:g-wipe-l .28s cubic-bezier(.3,.7,.2,1)}
+  html:not(.companion-reduce-motion) .g-wipe-r{animation:g-wipe-r .28s cubic-bezier(.3,.7,.2,1)}
+  /* Item connections light up one after another. */
+  html:not(.companion-reduce-motion) #itemGrid.ux-focus .ux-shop-tile[data-rel]:not([data-rel="self"]){animation:g-lit .32s ease both;animation-delay:calc(min(var(--rel-i,0),12) * 45ms)}
+}
+/* Unowned circle hints at the tick on hover (no motion). */
+@media(hover:hover){#profile .mb-root .mb-item:not(.is-owned) .mb-toggle:hover .mb-check::before{content:"✓";opacity:.45}}
 /* Owned: a worn ink stamp across the item, like the stamps on the hero banner and toasts.
    Newly marked items get the stamp slammed on; with reduced motion it simply appears.
    The name stays readable (no strike-through); the band greys and the icon dims. */
@@ -6156,7 +6185,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
   function clear(){
     selected='';const g=grid();if(g){g.classList.remove('ux-focus');}
-    for(const t of tiles()){delete t.dataset.rel;t.setAttribute('aria-pressed','false');t.querySelector('.ux-rel')?.remove()}
+    for(const t of tiles()){delete t.dataset.rel;t.style.removeProperty('--rel-i');t.setAttribute('aria-pressed','false');t.querySelector('.ux-rel')?.remove()}
     lines?.remove();lines=null;panel?.remove();panel=null;document.body.classList.remove('ux-rel-open');
   }
   function drawLines(rel){
@@ -6190,9 +6219,10 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     const all=typeof I!=='undefined'?I:null;const rel=all&&relations(name,all);if(!rel)return;
     clear();selected=name;const g=grid();g.classList.add('ux-focus');
     const kinds=new Map([[name,'self'],...rel.from.map(n=>[n,'from']),...rel.into.map(n=>[n,'into']),...rel.similar.map(n=>[n,'similar']),...rel.works.map(n=>[n,'works'])]);
+    let lit=0;
     for(const t of tiles()){
       const k=kinds.get(t.dataset.itemTip);t.setAttribute('aria-pressed',String(k==='self'));
-      if(!k)continue;t.dataset.rel=k;
+      if(!k)continue;t.dataset.rel=k;t.style.setProperty('--rel-i',String(lit++));
       if(k!=='self'){const tag=make('span','ux-rel',LABEL[k]);tag.setAttribute('aria-hidden','true');t.querySelector('.ux-shop-mat')?.append(tag)}
     }
     panel=make('section','ux-rel-panel');panel.setAttribute('aria-label','Connections for '+name);
@@ -6235,6 +6265,39 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   }).observe(g,{childList:true})};
   watch();
   window.CompanionItemConnections={select,clear,relations:n=>relations(n,I)};
+})();
+
+</script>
+<script data-fx-src>
+/* Garnish: small finishing touches so the app doesn't feel flat. Additive and quiet:
+   no state, storage or routing changes, no loops; nothing runs with reduced motion. */
+(() => {
+  'use strict';
+  const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('companion-reduce-motion');
+  // Rules draw in from the left the first time they scroll into view.
+  const RULES='#items .ux-shop-col>h3,#profile .proto-deco';
+  const io='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+    for(const e of entries)if(e.isIntersecting){e.target.classList.add('g-draw');io.unobserve(e.target)}
+  },{rootMargin:'0px 0px -8% 0px'}):null;
+  const watch=root=>{if(!io||still())return;for(const el of (root.querySelectorAll?root:document).querySelectorAll(RULES))if(!el.dataset.gSeen){el.dataset.gSeen='1';io.observe(el)}};
+  new MutationObserver(m=>{if(m.some(r=>r.addedNodes.length))watch(document)}).observe(document.body,{childList:true,subtree:true});
+  watch(document);
+  // Tabs: the cream fill wipes in from the side of the tab you came from.
+  const GROUPS=['#profile .tabbar','.ux-segments'];
+  document.addEventListener('click',e=>{
+    if(still())return;
+    const b=e.target instanceof Element&&e.target.closest(GROUPS.map(g=>g+' > button').join(','));if(!b||b.getAttribute('aria-pressed')==='true')return;
+    const group=GROUPS.find(g=>b.parentElement.matches(g));const old=b.parentElement.querySelector('button[aria-pressed="true"]');if(!old)return;
+    const fromRight=old.getBoundingClientRect().left>b.getBoundingClientRect().left;
+    const key=b.dataset.tab||b.dataset.value||b.textContent;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      const now=[...document.querySelectorAll(group+' > button[aria-pressed="true"]')].find(x=>(x.dataset.tab||x.dataset.value||x.textContent)===key);if(!now)return;
+      const dark=getComputedStyle([...now.parentElement.children].find(x=>x!==now)||now).backgroundColor;
+      now.style.setProperty('--g-from',dark);now.style.setProperty('--g-w',now.offsetWidth+'px');
+      now.classList.remove('g-wipe-l','g-wipe-r');void now.offsetWidth;now.classList.add(fromRight?'g-wipe-r':'g-wipe-l');
+      setTimeout(()=>now.classList.remove('g-wipe-l','g-wipe-r'),320);
+    }));
+  },true);
 })();
 
 </script>

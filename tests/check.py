@@ -85,6 +85,9 @@ if learning.is_file():
     check(dist.is_file() and js.replace("</script", "<\\/script") in dist.read_text(encoding="utf-8"), "built HTML contains current learning feature")
 
 # Handbook: both supplied references and offline reader are embedded.
+garnish = SRC / "features" / "garnish.js"
+check(garnish.is_file() and 'features/garnish.js" data-fx-src' in html, "garnish included")
+check("still()" in garnish.read_text(encoding="utf-8"), "garnish respects reduced motion")
 conn = SRC / "features" / "item-connections.js"
 check(conn.is_file() and 'features/item-connections.js" data-fx-src' in html, "item connections included")
 check(html.index('features/usability.js') < html.index('features/item-connections.js'), "item connections load after the shop renderer")
