@@ -458,7 +458,8 @@
   ];
   const homeBannerHeading=byId('home').querySelector('.home-title-card');
   if(homeBannerHeading){
-    const line=homeBannerLines[Math.floor(Math.random()*homeBannerLines.length)];
+    // The signature greeting is the default on 75% of page loads.
+    const line=homeBannerLines[Math.random()<0.75 ? 0 : 1+Math.floor(Math.random()*(homeBannerLines.length-1))];
     const lead=homeBannerHeading.querySelector('.home-title-lead');
     const main=homeBannerHeading.querySelector('.home-title-main');
     lead.textContent=line.lead;lead.hidden=!line.lead;
