@@ -1,0 +1,34 @@
+name: Collect startup splash artwork
+on:
+  push:
+    branches: [art/startup-splash-assets]
+    paths: [".github/workflows/collect-startup-splash.yml", "docs/wiki/art/startup-splash/sources.json", "docs/wiki/art/startup-splash/collect.py"]
+permissions:
+  contents: write
+concurrency:
+  group: deadlock-startup-splash-assets
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.repository == 'BigCatMellow/deadlock' && github.ref == 'refs/heads/art/startup-splash-assets'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: python docs/wiki/art/startup-splash/collect.py
+      - name: Commit only collected artwork and validation manifest
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- docs/wiki/art/startup-splash/
+          if ! git diff --cached --quiet; then
+            git diff --cached --name-only | python -c 'import sys; assert all(p.startswith("docs/wiki/art/startup-splash/") for p in sys.stdin.read().splitlines())'
+            git commit -m "Collect original-resolution startup splash assets"
+            git push origin HEAD:refs/heads/art/startup-splash-assets
+          fi
+      - name: Require every selected asset
+        run: python -c 'import json; m=json.load(open("docs/wiki/art/startup-splash/manifest.json")); assert not m["failed"], m["failed"]'
