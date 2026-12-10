@@ -5,6 +5,10 @@
   'use strict';
   const KEY = 'companion-game-sounds';
   const VOLUME = { ui: 0.45, hero: 0.7 };
+  // Some shop sounds ring on for ~5 s and a few hero lines run long: fade them out after this.
+  const MAX_MS = { ui: 1800, hero: 8000 };
+  const FADE_MS = 400;
+  const fades = new Map(), caps = new Map();
   const data = () => window.CompanionSoundData || {};
   const available = () => Object.keys(data()).length > 0;
   const read = () => { try { return localStorage.getItem(KEY) === 'on'; } catch { return false; } };
@@ -18,8 +22,18 @@
     let a = cache.get(key);
     if (!a) { a = new Audio(src); a.preload = 'auto'; cache.set(key, a); }
     if (kind === 'hero') { if (voice && voice !== a) { voice.pause(); } voice = a; }
+    clearInterval(fades.get(a)); clearTimeout(caps.get(a));
     a.volume = VOLUME[kind]; a.currentTime = 0;
     a.play()?.catch(() => {});
+    caps.set(a, setTimeout(() => fadeOut(a), MAX_MS[kind]));
+  }
+  function fadeOut(a) {
+    if (a.paused) return;
+    const step = a.volume / (FADE_MS / 40);
+    fades.set(a, setInterval(() => {
+      a.volume = Math.max(0, a.volume - step);
+      if (a.volume <= 0.001) { clearInterval(fades.get(a)); a.pause(); }
+    }, 40));
   }
   const heroLines = id => Object.keys(data()).filter(k => k.startsWith('hero.' + id + '.'));
   const itemColor = name => (typeof I !== 'undefined' && I.get(name)?.color) || '';
