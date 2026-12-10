@@ -1504,6 +1504,90 @@ html.art-disabled #profile .profile-head.proto-profile>.proto-stamp-base{aspect-
 #profile .tabbar button{min-width:0;padding-inline:4px;white-space:nowrap}
 @media(max-width:600px){#profile .tabbar{margin:10px 0 12px}#profile .tabbar button{min-height:44px;font-size:clamp(.72rem,3.4vw,.85rem);letter-spacing:.02em}}
 
+/* Builds tab: item cards learn from the ability cards. A framed mat in the item's shop
+   colour holds a big icon, the tier sits on the frame line, and the name reads in a
+   solid cream band. Build picks run three across at every width; "More good picks"
+   are compact tiles ranked for this hero so new players see more of the shop. */
+#profile #profileStyle + .ux-segments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+#profile #profileStyle + .ux-segments button{min-width:0;padding-inline:4px;white-space:nowrap}
+#profile .mb-root{gap:18px}
+#profile .mb-root .mb-next{border:0;padding:0;background:none}
+#profile .mb-root .mb-next h3{color:var(--game-title);font-family:var(--game-head);letter-spacing:.06em;text-transform:uppercase}
+#profile .mb-root .mb-grid.mb-picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px;margin-top:4px}
+#profile .mb-root .mb-card{--mb-w:5px;--mb-cream:#e9dfcb;position:relative;display:block;min-width:0;border:0;border-radius:0;background:none;overflow:visible}
+#profile .mb-root .mb-card .mb-toggle{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;padding:0 0 2px!important;min-height:0!important;background:none!important;text-align:center;color:inherit;position:relative}
+#profile .mb-root .mb-card .mb-tier{position:relative;z-index:2;display:flex;align-items:center;gap:0;height:1rem;font:800 .78rem/1 var(--game-head);letter-spacing:.05em;text-transform:uppercase;color:var(--mb-color);white-space:nowrap}
+#profile .mb-root .mb-card .mb-tier::before,#profile .mb-root .mb-card .mb-tier::after{content:"";height:var(--mb-w);background:var(--mb-color)}
+#profile .mb-root .mb-card .mb-tier::before{flex:1;min-width:8px}
+#profile .mb-root .mb-card .mb-tier::after{flex:0 0 10px}
+#profile .mb-root .mb-card .mb-art{display:grid;place-items:center;aspect-ratio:4/3;margin-top:calc(-.5rem - var(--mb-w)/2);padding:14px 10px 26px;background:#171512;border:solid var(--mb-color);border-width:0 var(--mb-w)}
+#profile .mb-root .mb-card .mb-toggle .item-art{width:min(58%,118px);height:auto;aspect-ratio:1;margin:0;border-radius:6px;background:transparent;filter:drop-shadow(0 6px 14px #000a)}
+#profile .mb-root .mb-card .mb-name{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;min-height:3.1em;margin:-20px -8px 0;padding:9px 8px;border-radius:3px;background:var(--mb-cream);color:#292622;box-shadow:0 8px 22px #0007;flex:none}
+#profile .mb-root .mb-card .mb-label{font:800 clamp(.82rem,1.35vw,1.05rem)/1.1 var(--game-head);letter-spacing:.03em;text-transform:uppercase}
+#profile .mb-root .mb-card .mb-effect{display:block;margin-top:5px;font-size:.78rem;line-height:1.3;color:#4a443b;font-weight:500}
+#profile .mb-root .mb-card .mb-check{position:absolute;z-index:2;top:calc(1rem + 2px);right:calc(var(--mb-w) + 7px);color:var(--mb-cream);font-size:1.05rem}
+#profile .mb-root .mb-card .mb-info{position:absolute;z-index:3;top:calc(1rem - 2px);left:calc(var(--mb-w) + 3px);width:32px;min-width:32px!important;height:32px;min-height:32px!important;border:0!important;border-radius:50%!important;background:#0000!important;color:var(--mb-cream);font-size:.95rem;padding:0!important}
+#profile .mb-root .mb-card .mb-info:hover{background:#ffffff1a!important}
+#profile .mb-root .mb-card .mb-priority{position:absolute;z-index:3;top:-3px;left:8px;padding:3px 6px 2px;border-radius:2px;background:var(--mb-cream);color:#292622;font:800 .66rem/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-3deg);box-shadow:0 2px 6px #0008}
+#profile .mb-root .mb-card .mb-toggle:hover .mb-art{background:color-mix(in srgb,var(--mb-color) 14%,#171512)}
+#profile .mb-root .mb-card .mb-toggle:focus-visible{outline:3px solid var(--zip-brass,#bca477);outline-offset:4px}
+#profile .mb-root .mb-card.is-owned .mb-name{background:#9b9488;text-decoration:none}
+#profile .mb-root .mb-card.is-owned .mb-label{text-decoration:line-through}
+#profile .mb-root .mb-card.is-owned .mb-check{color:#82d5a0}
+#profile .mb-root .mb-more{margin-top:6px;display:grid;gap:8px}
+#profile .mb-root .item-art:has(img.ready) .art-fallback{visibility:hidden}
+/* Artwork off: no icon, so the mat shrinks to a short framed strip above the name. */
+/* Light theme: the tier text sits on the pale panel, so ink it darker (the frame keeps the shop colour). */
+/* Tier sits faded in the mat's corner, like the ability cards' numbers. */
+#profile .mb-root .mb-card .mb-art{position:relative}
+#profile .mb-root .mb-num{display:none}
+#profile .mb-root .mb-card .mb-num{display:block;position:absolute;left:10px;bottom:26px;font:800 clamp(.62rem,.8vw,.72rem)/1 var(--game-head);letter-spacing:.04em;color:#e9dfcb59;pointer-events:none}
+html.art-disabled #profile .mb-root .mb-card .mb-art{aspect-ratio:auto;min-height:0;height:46px;padding:0}
+#profile .mb-root .mb-next-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px;align-items:start;margin-top:4px}
+#profile .mb-root .mb-next-alt{display:grid;gap:8px;align-content:start}
+#profile .mb-root .mb-next-alt .mb-grid.mb-tiles{grid-template-columns:minmax(0,1fr)}
+#profile .mb-root .mb-tile .mb-effect{display:block;margin-top:3px;font-size:.76rem;color:var(--muted);font-weight:400}
+@media(min-width:601px){#profile .mb-root .mb-card .mb-art{aspect-ratio:16/10}}
+#profile .mb-root .mb-more-head{margin:0;font:800 .8rem/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#profile .mb-root .mb-grid.mb-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#profile .mb-root .mb-tile .mb-toggle{min-height:52px!important;padding:6px 8px!important;gap:10px}
+#profile .mb-root .mb-tile .mb-toggle .item-art{width:40px;height:40px}
+#profile .mb-root .mb-tile .mb-label{display:block;font-weight:650;font-size:.88rem;line-height:1.2}
+#profile .mb-root .mb-tile .mb-meta{margin-top:2px}
+#profile .mb-root .mb-toolbar{justify-content:flex-start}
+#profile .mb-root .mb-toolbar [data-match-reset]{margin-left:auto}
+@media(max-width:600px){
+  #profile .mb-root .mb-grid.mb-picks{gap:22px 10px}
+  #profile .mb-root .mb-card{--mb-w:4px}
+  #profile .mb-root .mb-card .mb-art{padding:10px 6px 22px}
+  #profile .mb-root .mb-card .mb-name{margin-inline:-3px;padding:8px 3px;min-height:3.3em}
+  #profile .mb-root .mb-card .mb-label{font-size:clamp(.72rem,3.3vw,.86rem)}
+  #profile .mb-root .mb-card .mb-effect{display:none}
+  #profile .mb-root .mb-card .mb-priority{font-size:.6rem;left:4px;padding:3px 4px 2px}
+  #profile .mb-root .mb-card .mb-info{top:calc(1rem + 2px);left:var(--mb-w);width:28px;min-width:28px!important;height:28px;min-height:28px!important}
+  #profile .mb-root .mb-card .mb-check{right:calc(var(--mb-w) + 4px)}
+  #profile .mb-root .mb-card.is-owned .mb-check::after{content:""}
+  #profile .mb-root .mb-card .mb-art{aspect-ratio:1}
+  #profile .mb-root .mb-next .mb-card .mb-effect{display:block;font-size:.72rem}
+  #profile .mb-root .mb-next-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  /* Phones: tiles become mini cards (icon over name), three across, so names never break mid-word. */
+  #profile .mb-root .mb-grid.mb-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #profile .mb-root .mb-next-alt .mb-grid.mb-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #profile .mb-root .mb-tile{position:relative;border-left:1px solid var(--line);border-top:4px solid var(--mb-color)}
+  #profile .mb-root .mb-tile .mb-toggle{flex-direction:column;justify-content:flex-start;text-align:center;gap:6px;padding:12px 4px 8px!important}
+  #profile .mb-root .mb-tile .mb-toggle .item-art{width:46px;height:46px}
+  #profile .mb-root .mb-tile .mb-name{flex:none;width:100%;overflow-wrap:normal;word-break:normal;hyphens:none}
+  #profile .mb-root .mb-tile .mb-label{font-size:.76rem;line-height:1.15}
+  #profile .mb-root .mb-tile :is(.mb-meta,.mb-effect){display:none}
+  #profile .mb-root .mb-tile:not(.is-owned) .mb-check{display:none}
+  #profile .mb-root .mb-tile .mb-check{position:absolute;top:4px;left:4px;font-size:.75rem}
+  #profile .mb-root .mb-card .mb-num{left:7px;bottom:22px;font-size:.6rem}
+  #profile .mb-root .mb-tile .mb-num{display:block;position:absolute;top:6px;left:7px;font:800 .6rem/1 var(--game-head);letter-spacing:.04em;color:color-mix(in srgb,currentColor 45%,transparent);pointer-events:none}
+  #profile .mb-root .mb-tile.is-owned .mb-num{display:none}
+  #profile .mb-root .mb-tile .mb-info{position:absolute;top:0;right:0;width:28px;height:28px;min-height:28px!important;border-left:0!important;background:transparent!important}
+}
+
+
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
    Temporary layer only; nothing here touches the hero page. Motion is driven by
@@ -5119,9 +5203,13 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   function button(label,cls,handler){
     const b=make('button',cls,label);b.type='button';b.addEventListener('click',handler);return b;
   }
-  function itemCard(name,marked,group,priority=null,brief=false){
-    const item=I.get(name);
-    const card=make('div','mb-item'+(marked?' is-owned':''));
+  const tierText=item=>item.tier===5?'Legend':'T'+item.tier;
+  // Item cards borrow the ability cards' concepts: a framed mat with a big icon, the
+  // name in a solid band, the tier on the frame line. kind 'card' is a build pick,
+  // kind 'tile' is a compact "more options" entry.
+  function itemCard(name,marked,group,{kind='card',priority=null,brief=false}={}){
+    const item=I.get(name),label=item?LABELS[COLORS.indexOf(item.color)]:'';
+    const card=make('div','mb-item mb-'+kind+(marked?' is-owned':'')+(priority?' is-best':''));
     card.style.setProperty('--mb-color',PAINT[COLORS.indexOf(item?.color)]||'var(--line)');
     const toggle=button('', 'mb-toggle',()=>{
       if(!item)return;
@@ -5135,13 +5223,17 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       document.dispatchEvent(new CustomEvent('companion:owned',{detail:{hero:currentHero.id,heroName:currentHero.name,style:styleName,name,owned:nowOwned,done:m.complete.length,total:m.names.length,img:card?.querySelector('img')?.currentSrc||''}}));
     });
     toggle.dataset.matchName=name;toggle.dataset.matchGroup=group;if(item)toggle.dataset.itemTip=name;toggle.setAttribute('aria-pressed',String(marked));
-    toggle.setAttribute('aria-label',(marked?'Remove from owned: ':'Mark as owned: ')+name);
-    const art=make('span');if(item)art.innerHTML=itemArt(item);else art.textContent='—';
-    const title=make('span','mb-name',name);
-    title.append(make('small','',item?(item.tier===5?'Legendary':'Tier '+item.tier)+' · '+LABELS[COLORS.indexOf(item.color)]:'Not listed in item database'));
-    if(priority!==null&&!marked)title.append(make('small',priority?'mb-priority':'mb-alternative',priority?'Priority':'Alternative'));
+    toggle.setAttribute('aria-label',(marked?'Remove from owned: ':'Mark as owned: ')+name+(item?', '+(item.tier===5?'Legendary':'Tier '+item.tier)+' '+label:'')+(priority?', best fit':''));
+    const art=make('span','mb-art');art.setAttribute('aria-hidden','true');if(item){art.innerHTML=itemArt(item);art.append(make('span','mb-num',item.tier===5?'L':'T'+item.tier))}else art.textContent='—';
+    const title=make('span','mb-name');title.append(make('span','mb-label',name));
+    if(kind==='tile'&&item)title.append(make('small','mb-meta',tierText(item)+' · '+label));
     if(brief&&item)title.append(make('small','mb-effect',item.effect));
     const check=make('span','mb-check',marked?'✓':'○');check.setAttribute('aria-hidden','true');
+    if(kind==='card'){
+      const tier=make('span','mb-tier');tier.setAttribute('aria-hidden','true');
+      toggle.append(tier);
+      if(priority){const best=make('span','mb-priority','Best fit');best.setAttribute('aria-hidden','true');toggle.append(best)}
+    }
     toggle.append(art,title,check);if(!item)toggle.disabled=true;
     card.append(toggle);
     if(item){
@@ -5151,10 +5243,18 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     }
     return card;
   }
-  function itemGrid(names,owned,group,priorities=null,brief=false){
-    const grid=make('div','mb-grid');
-    names.forEach(n=>grid.append(itemCard(n,owned.has(n),group,priorities?priorities.has(n):null,brief)));
+  function itemGrid(names,owned,group,opts={},cls='mb-grid'){
+    const grid=make('div',cls);
+    names.forEach(n=>grid.append(itemCard(n,owned.has(n),group,{...opts,priority:opts.priorities?opts.priorities.has(n):null})));
     return grid;
+  }
+  // More options for new players: the shop holds far more items per tier than a
+  // shortlist, so rank the rest of the stage's tiers for this hero and build.
+  function moreOptions(stageNames,exclude,score,count=6){
+    const tiers=new Set(stageNames.map(n=>I.get(n)?.tier).filter(Boolean));
+    return [...I.values()].filter(i=>tiers.has(i.tier)&&!exclude.has(i.name))
+      .map(i=>({name:i.name,score:score(i)})).filter(r=>Number.isFinite(r.score))
+      .sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).slice(0,count).map(r=>r.name);
   }
   function render(root,focus){
     if(!root||!currentHero||profileTab!=='builds')return;
@@ -5164,7 +5264,15 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     const model=buildModel(stages,marked,lookup,score),target=buildRatio(h,buildStyle);
     root.replaceChildren();
     if(model.next.length){
-      const next=make('section','mb-next');next.append(make('h3','','Look for these first'),make('p','mb-note',model.nextLabel+' · strongest remaining fits for this build'),itemGrid(model.next,owned,'next',null,true));root.append(next);
+      const next=make('section','mb-next'),head=make('div','mb-stage-head');
+      head.append(make('h3','','Buy next'),make('small','',model.nextLabel));
+      // One clear pick, with two fallbacks in case the shop doesn't offer it.
+      const body=make('div','mb-next-body');
+      body.append(itemCard(model.next[0],owned.has(model.next[0]),'next',{brief:true,priority:true}));
+      if(model.next.length>1){
+        const alt=make('div','mb-next-alt');alt.append(make('p','mb-more-head','Not in the shop? Try'),itemGrid(model.next.slice(1),owned,'next',{kind:'tile',brief:true},'mb-grid mb-tiles'));body.append(alt);
+      }
+      next.append(head,body);root.append(next);
     }else if(!model.missing.length){root.append(make('p','mb-empty','All items in this shortlist are marked as owned.'))}
     const summary=make('section','mb-summary');
     const outer=make('div','mb-rings');outer.style.background=ring(target,100);
@@ -5182,24 +5290,29 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       const ask='Clear all marked items for '+h.name+'?';
       const ok=window.dcConfirm?await window.dcConfirm({title:'Reset match?',body:ask+' This cannot be undone.',ok:'Reset match',danger:true}):confirm(ask);
       if(!ok||!root.isConnected||currentHero.id!==h.id)return;delete saved[h.id];persistMatch();render(root,{reset:true});window.dcToast?.({title:'Match reset',sub:h.name+' · all marks cleared'})});reset.dataset.matchReset='';reset.disabled=!marked.length;toolbar.append(filter,reset);root.append(toolbar);
-    const guidance=make('p','mb-note','Priority = strongest heuristic fit within its stage. Alternatives are still useful. Check the actual offer; this is not a fixed purchase order.');
     const counters=button('Situational items','mb-counters',()=>{});counters.dataset.tab='counters';
-    const guide=make('div','mb-guide');guide.append(guidance,counters);root.append(guide);
-    const seen=new Set();
+    toolbar.insertBefore(counters,reset);
+    const seen=new Set(),shown=new Set(stages.flatMap(s=>s.items)),shownMore=new Set();
     stages.forEach((stage,index)=>{
       const names=unique(stage.items).filter(n=>{if(seen.has(n))return false;seen.add(n);return true});
       const ranked=rankStage(names,lookup,score),priority=new Set(ranked.filter(r=>r.priority).map(r=>r.name));
       const visible=ranked.map(r=>r.name).filter(n=>!missingOnly||!owned.has(n));
       if(!visible.length)return;
       const section=make('section','mb-stage'),head=make('div','mb-stage-head');
-      head.append(make('h3','',stage.label),make('small','',names.filter(n=>owned.has(n)).length+'/'+names.length+' owned'));section.append(head,itemGrid(visible,owned,'stage-'+index,priority));root.append(section);
+      head.append(make('h3','',stage.label),make('small','',names.filter(n=>owned.has(n)).length+'/'+names.length+' owned'));section.append(head,itemGrid(visible,owned,'stage-'+index,{priorities:priority},'mb-grid mb-picks'));
+      const more=moreOptions(names,new Set([...shown,...shownMore]),score).filter(n=>!missingOnly||!owned.has(n));
+      if(more.length){
+        more.forEach(n=>shownMore.add(n));
+        const box=make('div','mb-more');box.append(make('p','mb-more-head','More good picks'),itemGrid(more,owned,'more-'+index,{kind:'tile'},'mb-grid mb-tiles'));section.append(box);
+      }
+      root.append(section);
     });
-    if(model.extra.length){
-      const extra=make('details','mb-stage');extra.append(make('summary','',model.extra.length+' owned outside this shortlist'),itemGrid(model.extra,owned,'extra'));root.append(extra);
+    const extraOwned=model.extra.filter(n=>!shownMore.has(n));
+    if(extraOwned.length){
+      const extra=make('details','mb-stage');extra.append(make('summary','',extraOwned.length+' owned outside this build'),itemGrid(extraOwned,owned,'extra',{kind:'tile'},'mb-grid mb-tiles'));root.append(extra);
     }
     root.append(summary);
-    root.append(make('p','mb-note','Click an item to mark or unmark it. Select ⓘ for details. Marks stay on this device until reset.'));
-    root.append(make('p','mb-note','These are suggested items, not a required purchase order. Generated alternatives are not individually playtested. Check available offers and current game tooltips.'));
+    root.append(make('p','mb-note','Tap an item to mark it owned; ⓘ opens details. Marks stay on this device until reset. Best fit and More good picks are ranked from this hero\'s traits and item tags, not a fixed purchase order or playtested. Check the shop offer and live tooltips.'));
     // Keep keyboard focus on the equivalent item after rerender; do not jump the page.
     if(focus){
       let targetNode=focus.filter?input:focus.reset?reset:[...root.querySelectorAll('[data-match-name]')].find(el=>el.dataset.matchName===focus.name&&el.dataset.matchGroup===focus.group);
