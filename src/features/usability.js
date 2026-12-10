@@ -458,7 +458,7 @@
   ];
   const homeBannerHeading=byId('home').querySelector('.home-title-card');
   if(homeBannerHeading){
-    // The signature greeting is the default on 75% of page loads.
+    // The signature greeting is the default on 75% of page loads. The remaining 25% is shared equally by the other headlines.
     const line=homeBannerLines[Math.random()<0.75 ? 0 : 1+Math.floor(Math.random()*(homeBannerLines.length-1))];
     const lead=homeBannerHeading.querySelector('.home-title-lead');
     const main=homeBannerHeading.querySelector('.home-title-main');
