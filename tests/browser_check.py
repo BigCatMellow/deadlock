@@ -156,7 +156,11 @@ with sync_playwright() as p:
         else:
             assert page.locator("#heroGrid .ux-decoline:not([data-deco-compact])").count() > 0
         assert card.locator(".ux-stamp.auto").evaluate("(e)=>getComputedStyle(e).borderLeftWidth") == "2px"
-        assert card.locator(".ux-decoline").evaluate("(e)=>getComputedStyle(e).fontFamily").startswith("Georgia")
+        # The play-style line uses the same condensed uppercase type as the hero banner.
+        deco_style = card.locator(".ux-decoline").evaluate("(e)=>{const s=getComputedStyle(e);return [s.fontFamily,s.textTransform]}")
+        assert not deco_style[0].startswith("Georgia") and deco_style[1] == "uppercase", deco_style
+        # Every card in a row has the same height, so Quick view / Builds line up.
+        assert page.evaluate("""()=>{const rows={};for(const c of document.querySelectorAll('#heroGrid .ux-hero')){const r=c.getBoundingClientRect();(rows[Math.round(r.top)]??=[]).push(r.height)}return Object.values(rows).every(v=>Math.max(...v)-Math.min(...v)<=1.5)}""")
         assert card.evaluate("(e)=>getComputedStyle(e,'::before').display") == "none"
         assert card.evaluate("(e)=>getComputedStyle(e).borderLeftWidth") == "1px"
         assert card.locator(".ux-mix").bounding_box()["height"] == 6
@@ -173,9 +177,11 @@ with sync_playwright() as p:
             card.locator(".star").click()
         assert card.locator(".star").get_attribute("aria-pressed") == "false"
         page.mouse.move(0, 0)
-        assert card.locator(".star").evaluate("e=>getComputedStyle(e).backgroundColor") == "rgba(14, 17, 22, 0.3)"
+        # The star sits in a notch cut into the portrait's top-right corner: card-coloured, no border.
+        assert card.locator(".star").evaluate("e=>getComputedStyle(e).backgroundColor") == card.evaluate("e=>getComputedStyle(e).backgroundColor")
         assert card.locator(".star").evaluate("e=>getComputedStyle(e).opacity") == "1"
-        assert card.locator(".star").evaluate("e=>getComputedStyle(e).borderColor") == "rgba(255, 255, 255, 0.15)"
+        assert card.locator(".star").evaluate("e=>getComputedStyle(e).borderTopWidth") == "0px"
+        assert card.locator(".star").evaluate("""e=>{const s=e.getBoundingClientRect(),p=e.parentElement.querySelector('.ux-card-portrait').getBoundingClientRect();return Math.abs(s.top-p.top)<=1&&Math.abs(s.right-p.right)<=1}""")
         assert card.locator(".star").bounding_box()["height"] >= 44
         card.locator(".star").click()
         assert card.locator(".star").get_attribute("aria-pressed") == "true"
