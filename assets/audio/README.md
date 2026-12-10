@@ -1,24 +1,43 @@
 # Deadlock sound archive
 
-Independent audio reference library for the unofficial noncommercial companion. No companion UI or standalone build changes.
+Independent audio reference browser for the unofficial noncommercial companion. No companion runtime changes.
 
-Open `roster-catalog.html` locally for the complete 44-hero reference catalog: 437 selection candidates, 170 ability dialogue candidates, 29 shared dialogue candidates, and 67 UI sound events referencing 128 distinct sound resource paths. See [coverage and source evidence](ROSTER-COVERAGE.md). These are source identifiers, not downloaded audio. The separate `sound-browser.html` contains 18 direct wiki-linked selection clips for six heroes. Playback and downloads have not been verified. Audio streams only on explicit Play. Filter by hero, category and filename; select candidates and export JSON. Selections are session-only.
+Open **[sound-browser.html](sound-browser.html)** locally to audition **757 API-matched candidates**. All 44 companion heroes have 8–10 selection lines. Search by hero, filename, category or UI event name. Audio streams only when you press Play. Select favorites and export JSON. Selections persist in the same browser when storage is available; export to move them between devices.
 
-Click **Load full API index** to retrieve the documented sound tree. If browser access fails, run from repository root:
+**58 representative recordings downloaded and decoded successfully**, including one selection line per hero. Listening reviews and real-browser streaming checks remain pending. See [acquisition evidence and limitations](ACQUISITION-STATUS.md) and [sample verification metadata](audio-verification.json).
+
+[playable-catalog.json](playable-catalog.json) contains resolved URLs, coverage and unresolved references. [roster-catalog.html](roster-catalog.html) / [roster-catalog.json](roster-catalog.json) retain the full pinned source-file reference catalog, including unavailable clips and event definitions. [ROSTER-COVERAGE.md](ROSTER-COVERAGE.md) documents that original discovery snapshot. The earlier 18 wiki URLs in `manifest.json` are historical unverified seeds; the browser now uses actual API-matched URLs.
+
+## Refresh and check
+
+Run from repository root. The raw metadata response is ignored; it is approximately 19 MB and contains no audio bytes.
 
 ```sh
 python assets/audio/index_sounds.py
 ```
 
-Import `raw-sounds.json` into the browser. Export the flattened catalog or selected clips. Classification is heuristic and internal IDs may differ from hero names; verify by listening. Unrecognized categories remain searchable under Other.
+```sh
+python assets/audio/resolve_sounds.py
+```
 
-## Priorities
-1. Listen to and curate at least three selection lines per hero from the existing filename catalog, verifying current-version coverage.
-2. Short interface sounds for navigation, selection, confirmation and purchases.
-3. Ability and weapon sound candidates.
-4. Optional ambience.
+The resolver refreshes `playable-catalog.json` and the browser's embedded metadata. It only uses URLs present in the response, retains shared event names, and records missing resources without guessing. Full API indexing in the browser remains optional; import the raw JSON if browser API loading fails.
 
-## Curation gate
-Before adding binaries to the public repo, verify applicable game/source terms and individual rights, confirm intended use in the companion, listen to each clip, and record source URL, credit, permission basis, local path, duration, format and SHA-256. Do not publish a standalone raw asset dump. Authorized curated clips may be organized under heroes/<hero>/, abilities/<hero>/, weapons/<hero>/, interface/, and environment/. Keep working copies under ignored local/. No raw audio downloaded or verified as of 2026-12-10.
+```sh
+python assets/audio/test_audio.py
+```
 
-See [CREDITS.md](CREDITS.md), [roster-catalog.json](roster-catalog.json), and [manifest.json](manifest.json).
+```sh
+node assets/audio/test_browser.cjs
+```
+
+To repeat the bounded 58-clip sample download and full decode, install ffprobe and ffmpeg, then run:
+
+```sh
+python assets/audio/verify_audio.py
+```
+
+This writes ignored working copies under `local/` and refreshes `audio-verification.json`. It samples candidates mechanically; it does not mark them listened or suitable. It never downloads the full asset tree.
+
+## Before public audio publication
+
+Listen to selected clips and record context, credit, source URL, permission basis, local path, duration, format and SHA-256. Check current game membership and applicable rights for the intended companion use. Keep uncertain working copies in ignored `local/`; do not publish a standalone raw asset dump. See [CREDITS.md](CREDITS.md). No audio binaries are included in this PR.

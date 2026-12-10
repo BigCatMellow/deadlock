@@ -11,3 +11,7 @@
 - [Steam Subscriber Agreement §2.D](https://store.steampowered.com/subscriber_agreement/#2): conditional noncommercial fan-work permission, not blanket permission for raw sound redistribution.
 
 No audio binaries included. Source links do not confer redistribution rights. Unofficial, not affiliated with Valve.
+
+## API acquisition evidence (2026-12-10)
+
+Actual response retrieved from the documented API endpoint. Returned audio URLs use `https://assets-bucket.deadlock-api.com/assets-api-res/sounds/`. The 757 resolved candidate URLs are metadata references; 58 bounded working copies were fetched and decoded under ignored `local/`. See [ACQUISITION-STATUS.md](ACQUISITION-STATUS.md) for counts, unresolved paths and verification limits. Valve fan-work terms were inspected; asset-specific redistribution review remains open. No audio bytes are published by this PR.
