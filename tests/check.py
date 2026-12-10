@@ -184,5 +184,27 @@ if intro_js.is_file() and intro_css.is_file():
         r = subprocess.run([node, str(ROOT / "tests" / "hero-intro.test.js")], capture_output=True, text=True)
         check(r.returncode == 0, "hero intro model tests " + (r.stdout + r.stderr).strip()[:300])
 
+# Startup splash: isolated temporary layer at load, offline, motion and artwork guards.
+splash_js, splash_css = SRC / "features" / "startup-splash.js", SRC / "features" / "startup-splash.css"
+check(splash_js.is_file() and 'features/startup-splash.js" data-fx-src' in html, "startup splash script included")
+check(splash_css.is_file() and html.index('features/startup-splash.css"') < html.index("</head>"), "startup splash stylesheet loads in head")
+if splash_js.is_file() and splash_css.is_file():
+    js, css = splash_js.read_text(encoding="utf-8"), splash_css.read_text(encoding="utf-8")
+    dist = (ROOT / "dist" / "Deadlock_Companion.html").read_text(encoding="utf-8")
+    check(html.index('features/startup-splash.js"') > html.index('features/hero-intro.js"'), "startup splash loads after the hero intro (reuses its character layers)")
+    check(not re.search(r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(", js) and not re.search(r"https?://", js), "startup splash adds no network requests or hosts")
+    check("dataset.fx = 'startup-splash'" in js and "aria-hidden" in js, "startup splash is decorative and marked for offline export")
+    check("prefers-reduced-motion" in js and "companion-reduce-motion" in js and "art-disabled" in js, "startup splash honors motion and artwork settings")
+    check("html.art-disabled .dc-splash" in css and "@media print" in css, "startup splash stylesheet has artwork and print safety nets")
+    check(css.count("{") == css.count("}") and "@import" not in css and not re.search(r"url\(\s*['\"]?https?:", css), "startup splash stylesheet is self-contained")
+    check("window.CompanionSplash?.settingsRow(row,button)" in ux.read_text(encoding="utf-8"), "startup splash setting is offered in Settings")
+    check(js.replace("</script", "<\\/script") in dist and css in dist, "standalone includes current startup splash")
+    check('"splash-emblem":"data:image/webp' in dist and '"splash-wordmark":"data:image/svg+xml' in dist and dist.count('"splash-bg:') == 6, "standalone embeds the splash art")
+    if node:
+        r = subprocess.run([node, "--check", str(splash_js)], capture_output=True, text=True)
+        check(r.returncode == 0, "startup splash parses " + r.stderr.strip()[:200])
+        r = subprocess.run([node, str(ROOT / "tests" / "startup-splash.test.js")], capture_output=True, text=True)
+        check(r.returncode == 0, "startup splash model tests " + (r.stdout + r.stderr).strip()[:300])
+
 print(f"\n{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)

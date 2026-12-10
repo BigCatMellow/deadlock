@@ -95,6 +95,31 @@ def pack_weapons(root):
         packed[asset["key"]] = "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
     return packed
 
+SVG_ACTIVE = r"<script|<foreignObject|\son\w+\s*=|javascript:|(?:xlink:)?href\s*=\s*[\"'](?!#)|@import|url\(\s*['\"]?(?!#)"
+
+def pack_splash(root):
+    """Startup splash layers (splash-bg:, splash-emblem, splash-wordmark) from their web manifest, hash-verified."""
+    directory = root / "docs/wiki/art/startup-splash/web"
+    manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+    packed = {}
+    for asset in manifest["assets"]:
+        key = asset["key"]
+        assert re.fullmatch(r"splash-bg:[a-z-]+|splash-emblem|splash-wordmark", key), key
+        path = (root / asset["path"]).resolve()
+        assert path.is_relative_to(directory.resolve()) and path.is_file()
+        raw = path.read_bytes()
+        assert len(raw) == asset["bytes"] and hashlib.sha256(raw).hexdigest() == asset["sha256"], asset["path"]
+        if path.suffix == ".svg":
+            assert key == "splash-wordmark" and not re.search(SVG_ACTIVE, raw.decode("utf-8"), re.I), key
+            mime = "svg+xml"
+        else:
+            assert path.suffix == ".webp", key
+            mime = "webp"
+        assert key not in packed, key
+        packed[key] = "data:image/" + mime + ";base64," + base64.b64encode(raw).decode("ascii")
+    assert sum(k.startswith("splash-bg:") for k in packed) >= 1 and {"splash-emblem", "splash-wordmark"} <= packed.keys()
+    return packed
+
 def embed(root, html):
     packed = pack(root, html)
     intro = pack_intro(root, html)
@@ -103,9 +128,12 @@ def embed(root, html):
     weapons = pack_weapons(root)
     assert not weapons.keys() & packed.keys()
     packed.update(weapons)
+    splash = pack_splash(root)
+    assert not splash.keys() & packed.keys()
+    packed.update(splash)
     pattern = r'(<script id="art-embedded" type="application/json">).*?(</script>)'
     result, n = re.subn(pattern, lambda m: m[1] + json.dumps(packed, sort_keys=True, separators=(",", ":")) + m[2], html, flags=re.S)
     assert n == 1
-    print(f"Embedded {len(packed) - len(intro) - len(weapons)} verified game images and {len(intro)} introduction layers; three item icons retain existing fallbacks.")
-    print(f"Embedded {len(weapons)} verified weapon illustrations.")
+    print(f"Embedded {len(packed) - len(intro) - len(weapons) - len(splash)} verified game images and {len(intro)} introduction layers; three item icons retain existing fallbacks.")
+    print(f"Embedded {len(weapons)} verified weapon illustrations and {len(splash)} startup splash layers.")
     return result

@@ -1,0 +1,222 @@
+{
+  "assets": [
+    {
+      "name": "city-monochrome.png",
+      "category": "environment",
+      "label": "Monochrome city building concept art",
+      "width": 3833,
+      "height": 2152,
+      "source": "https://deadlock.wiki/File:City_buildings_BW.png",
+      "url": "https://cdn.deadlock.wiki/City_buildings_BW.png",
+      "credit": "Valve Corporation; via Deadlock Wiki",
+      "permission": "Steam Subscriber Agreement \u00a72.D; noncommercial fan-work use subject to applicable terms; not relicensed",
+      "path": "docs/wiki/art/startup-splash/city-monochrome.png",
+      "bytes": 3270234,
+      "sha256": "f4ffe8244e61108c2a4f32111fb31138f1ce3cc6ec79d31b58e3e578f090392e",
+      "validated_dimensions": {
+        "width": 3833,
+        "height": 2152
+      }
+    },
+    {
+      "name": "gothic-city.png",
+      "category": "environment",
+      "label": "Gothic city environment",
+      "width": 3244,
+      "height": 1650,
+      "source": "https://deadlock.wiki/File:Background_gothic.png",
+      "url": "https://cdn.deadlock.wiki/Background_gothic.png",
+      "credit": "Valve Corporation; via Deadlock Wiki",
+      "permission": "Steam Subscriber Agreement \u00a72.D; noncommercial fan-work use subject to applicable terms; not relicensed",
+      "path": "docs/wiki/art/startup-splash/gothic-city.png",
+      "bytes": 8464056,
+      "sha256": "49761d5ee2f1f3b1401bcb9e6e9b8c0d37c8c2bfd7ac79192605188b4e30ef35",
+      "validated_dimensions": {
+        "width": 3244,
+        "height": 1650
+      }
+    },
+    {
+      "name": "hideout-skyline.png",
+      "category": "environment",
+      "label": "Hideout skyline concept",
+      "width": 2633,
+      "height": 1481,
+      "source": "https://deadlock.wiki/File:Hideout_bg_concept.png",
+      "url": "https://cdn.deadlock.wiki/Hideout_bg_concept.png",
+      "credit": "Valve Corporation; via Deadlock Wiki",
+      "permission": "Steam Subscriber Agreement \u00a72.D; noncommercial fan-work use subject to applicable terms; not relicensed",
+      "path": "docs/wiki/art/startup-splash/hideout-skyline.png",
+      "bytes": 3128283,
+      "sha256": "f7f774bacec4f4c84ed1433752cca3ec688bcd1793976d56894cd3e7d91d0b0b",
+      "validated_dimensions": {
+        "width": 2633,
+        "height": 1481
+      }
+    },
+    {
+      "name": "city-panorama.jpg",
+      "category": "environment",
+      "label": "Colored Steam banner concept",
+      "width": 1920,
+      "height": 620,
+      "source": "https://deadlock.wiki/File:City_buildings.jpg",
+      "url": "https://cdn.deadlock.wiki/City_buildings.jpg",
+      "credit": "Valve Corporation; via Deadlock Wiki",
+      "permission": "Steam Subscriber Agreement \u00a72.D; noncommercial fan-work use subject to applicable terms; not relicensed",
+      "path": "docs/wiki/art/startup-splash/city-panorama.jpg",
+      "bytes": 210330,
+      "sha256": "895f270548eccbc9599a9ad56383e94972fcf2fe4efb4128bb9d3409d2db07f9",
+      "validated_dimensions": {
+        "width": 1920,
+        "height": 620
+      }
+    },
+    {
+      "name": "city-plaza.png",
+      "category": "environment",
+      "label": "City plaza concept",
+      "width": 1390,
+      "height": 743,
+      "source": "https://deadlock.wiki/File:City_concept_art.png",
+      "url": "https://cdn.deadlock.wiki/City_concept_art.png",
+      "credit": "Valve Corporation; via Deadlock Wiki",
+      "permission": "Steam Subscriber Agreement \u00a72.D; noncommercial fan-work use subject to applicable terms; not relicensed",
+      "path": "docs/wiki/art/startup-splash/city-plaza.png",
+      "bytes": 1430744,
+      "sha256": "12b098db0dd5e45e71ec3d4b7bb13b382a76c1e88c674e555998679fb8161157",
+      "validated_dimensions": {
+        "width": 1390,
+        "height": 743
+      }
+    },
+    {
+      "name": "times-square.jpg",
+      "category": "map",
+      "label": "Times Square map scene",
+      "width": 1920,
+      "height": 1080,
+      "source": "https://deadlock.wiki/File:Times_square_05.jpg",
+      "url": "https://cdn.deadlock.wiki/Times_square_05.jpg",
+      "credit": "Valve Corporation; via Deadlock Wiki",
+      "permission": "Steam Subscriber Agreement \u00a72.D; noncommercial fan-work use subject to applicable terms; not relicensed",
+      "path": "docs/wiki/art/startup-splash/times-square.jpg",
+      "bytes": 214429,
+      "sha256": "7aa0fc4b9db32613b0036a786021767ad6f427ab01d8159baa133715479e11da",
+      "validated_dimensions": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "haunted-slums.jpg",
+      "category": "map",
+      "label": "Haunted Slums map scene",
+      "width": 1920,
+      "height": 1080,
+      "source": "https://deadlock.wiki/File:Haunted_slums_01.jpg",
+      "url": "https://cdn.deadlock.wiki/Haunted_slums_01.jpg",
+      "credit": "Valve Corporation; via Deadlock Wiki",
+      "permission": "Steam Subscriber Agreement \u00a72.D; noncommercial fan-work use subject to applicable terms; not relicensed",
+      "path": "docs/wiki/art/startup-splash/haunted-slums.jpg",
+      "bytes": 206971,
+      "sha256": "1242f08c7853cdc584c9b315818cb945db1ae00ee8919810ec39cbe088e603c7",
+      "validated_dimensions": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "city-never-sleeps.png",
+      "category": "ensemble",
+      "label": "City Never Sleeps hero lineup",
+      "width": 1748,
+      "height": 819,
+      "source": "https://deadlock.wiki/File:DeadlockHeroes_City_Never_Sleeps.png",
+      "url": "https://cdn.deadlock.wiki/DeadlockHeroes_City_Never_Sleeps.png",
+      "credit": "Valve Corporation; via Deadlock Wiki",
+      "permission": "Steam Subscriber Agreement \u00a72.D; noncommercial fan-work use subject to applicable terms; not relicensed",
+      "path": "docs/wiki/art/startup-splash/city-never-sleeps.png",
+      "bytes": 1691289,
+      "sha256": "4d6ee4ea58e1cba56aeefad285d2fbaca73d2c38ac822681bdec63a03f554c92",
+      "validated_dimensions": {
+        "width": 1748,
+        "height": 819
+      }
+    },
+    {
+      "name": "august-2025-heroes.png",
+      "category": "ensemble",
+      "label": "August 2025 hero lineup",
+      "width": 2000,
+      "height": 1125,
+      "source": "https://deadlock.wiki/File:Deadlock_Update_TitleImage_19082025.png",
+      "url": "https://cdn.deadlock.wiki/Deadlock_Update_TitleImage_19082025.png",
+      "credit": "Valve Corporation; via Deadlock Wiki",
+      "permission": "Steam Subscriber Agreement \u00a72.D; noncommercial fan-work use subject to applicable terms; not relicensed",
+      "path": "docs/wiki/art/startup-splash/august-2025-heroes.png",
+      "bytes": 3254829,
+      "sha256": "418e9f7254983d3c71af3e7a8c45d6d64a1fe32688b0f9074ee94a98d4dfdccc",
+      "validated_dimensions": {
+        "width": 2000,
+        "height": 1125
+      }
+    },
+    {
+      "name": "title-screen.png",
+      "category": "reference",
+      "label": "Old Gods New Blood title screen, includes game text",
+      "width": 1920,
+      "height": 1080,
+      "source": "https://deadlock.wiki/File:Title_screen.png",
+      "url": "https://cdn.deadlock.wiki/Title_screen.png",
+      "credit": "Valve Corporation; via Deadlock Wiki",
+      "permission": "Steam Subscriber Agreement \u00a72.D; noncommercial fan-work use subject to applicable terms; not relicensed",
+      "path": "docs/wiki/art/startup-splash/title-screen.png",
+      "bytes": 2360897,
+      "sha256": "d3d2792c25ff629118642346bc429eebebaf1c8e1a798d2659e233bff0b5bdc5",
+      "validated_dimensions": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "deadlock-emblem.png",
+      "category": "branding",
+      "label": "Deadlock emblem",
+      "width": 597,
+      "height": 595,
+      "source": "https://deadlock.wiki/File:Deadlock_logo_icon_new.png",
+      "url": "https://cdn.deadlock.wiki/Deadlock_logo_icon_new.png",
+      "credit": "Valve Corporation; via Deadlock Wiki",
+      "permission": "Steam Subscriber Agreement \u00a72.D; noncommercial fan-work use subject to applicable terms; not relicensed",
+      "path": "docs/wiki/art/startup-splash/deadlock-emblem.png",
+      "bytes": 49972,
+      "sha256": "d6f09ee4ce303829e3a5ff40f70746884edbe716c53f5e64f9dd27ea4e9ac017",
+      "validated_dimensions": {
+        "width": 597,
+        "height": 595
+      }
+    },
+    {
+      "name": "deadlock-wordmark.svg",
+      "category": "branding",
+      "label": "Official site wordmark",
+      "width": 512,
+      "height": 84,
+      "source": "https://commons.wikimedia.org/wiki/File:Deadlock_logo.svg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Deadlock_logo.svg",
+      "credit": "Valve Corporation; via Wikimedia Commons",
+      "permission": "Commons marks the text logo public domain; trademark restrictions may apply. Noncommercial unofficial fan project.",
+      "path": "docs/wiki/art/startup-splash/deadlock-wordmark.svg",
+      "bytes": 25396,
+      "sha256": "dea39d2a319f41e2310685e17bc9ce921e9d02e99701214e3a2418985e2f3665",
+      "validated_dimensions": {
+        "viewBox": "0 0 2206.25 360.67",
+        "width_attribute": null,
+        "height_attribute": null
+      }
+    }
+  ],
+  "failed": []
+}
