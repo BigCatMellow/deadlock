@@ -1,0 +1,143 @@
+/* Items tab connections: select an item to light up its upgrade path, similar items and
+   items it works well with; everything else fades. Additive: it reads the shop grid that
+   usability.js renders and never changes app state, storage or routing. */
+(() => {
+  'use strict';
+  // Upgrade components (item -> the item(s) it is built from). Source: Deadlock Wiki,
+  // Data:ItemData.json "Components" and Category:Items_with_components, checked 2026-12-10.
+  const COMPONENTS={
+    'Arcane Surge':['Extra Stamina'],'Arctic Blast':['Cold Front'],'Armor Piercer':['High-Velocity Rounds'],
+    'Ballistic Enchantment':['Mystic Expansion'],'Boundless Spirit':['Improved Spirit'],'Burst Fire':['Rapid Rounds'],
+    'Capacitor':['Tesla Bullets'],'Colossus':['Extra Health'],'Crippling Headshot':['Weakening Headshot'],
+    'Crushing Fists':['Melee Charge'],'Cultist Sacrifice':['Monster Rounds'],'Disarming Hex':['Rusted Barrel'],
+    'Divine Barrier':['Guardian Ward'],'Enduring Speed':['Sprint Boots'],'Escalating Exposure':['Mystic Vulnerability'],
+    'Escalating Resilience':['Extended Magazine'],'Express Shot':['High-Velocity Rounds'],'Focus Lens':['Spirit Sap'],
+    'Fortitude':['Extra Health'],'Fury Trance':['Bullet Lifesteal'],'Greater Expansion':['Mystic Expansion'],
+    'Guardian Ward':['Grit'],'Headhunter':['Headshot Booster'],'Healing Nova':['Healing Rite'],
+    'Healing Tempo':['Healing Booster'],'Improved Spirit':['Extra Spirit'],'Indomitable':['Reactive Barrier'],
+    'Infuser':['Spirit Lifesteal'],'Juggernaut':['Enduring Speed'],'Kinetic Dash':['Extra Stamina'],
+    'Leech':['Bullet Lifesteal','Spirit Lifesteal'],'Lifestrike':['Melee Lifesteal'],'Lightning Scroll':['Mystic Slow'],
+    'Mercurial Magnum':['Quicksilver Reload'],'Opening Rounds':['High-Velocity Rounds'],'Point Blank':['Close Quarters'],
+    'Radiant Regeneration':['Mystic Regeneration'],'Rapid Recharge':['Extra Charge'],'Reactive Barrier':['Grit'],
+    'Rescue Beam':['Healing Rite'],'Shadow Weave':['Sprint Boots'],'Sharpshooter':['Long Range','High-Velocity Rounds'],
+    'Spellbreaker':['Debuff Reducer'],'Spirit Rend':['Spirit Shredder'],'Spirit Shielding':['Grit'],
+    'Spirit Snatch':['Spirit Strike'],'Spiritual Overflow':['Spirit Lifesteal'],'Stamina Mastery':['Extra Stamina'],
+    'Superior Cooldown':['Compress Cooldown'],'Superior Duration':['Duration Extender'],'Surge of Power':['Extra Spirit'],
+    'Swift Striker':['Rapid Rounds'],'Tankbuster':['Mystic Burst'],'Titanic Magazine':['Extended Magazine'],
+    'Transcendent Cooldown':['Superior Cooldown'],'Trophy Collector':['Sprint Boots'],'Unstoppable':['Debuff Reducer'],
+    'Vampiric Burst':['Bullet Lifesteal'],'Vortex Web':['Slowing Hex'],'Weapon Shielding':['Grit'],
+    'Weighted Shots':['Slowing Bullets']
+  };
+  // Tag words too broad to call two items alike on their own.
+  const BROAD=new Set(['weapon','spirit','damage','ability','legendary','synergy','survival','sustain','support','on','hit','close','range','area','power','resistance','anti']);
+  // Suggested pairings: an item with the first word works with items carrying any listed word.
+  const WORKS={
+    fire:['ammo','magazine','reload','lifesteal'],rate:['ammo','magazine','reload'],
+    ammo:['fire','reload'],magazine:['fire','reload'],reload:['fire','ammo','magazine'],
+    lifesteal:['fire','rate'],headshot:['precision','shred'],precision:['headshot'],
+    cooldown:['charges','duration'],charges:['cooldown','duration'],duration:['cooldown','charges'],
+    healing:['regeneration','support'],regeneration:['healing'],melee:['parry','mobility'],
+    slow:['crowd','control'],shred:['burst','headshot'],stamina:['mobility'],mobility:['stamina']
+  };
+  const words=i=>String(i.tags||'').toLowerCase().split(/\s+/).filter(Boolean);
+  const UPGRADES={};
+  for(const [up,parts] of Object.entries(COMPONENTS))for(const part of parts)(UPGRADES[part]=UPGRADES[part]||[]).push(up);
+  function relations(name,all){
+    const item=all.get(name);if(!item)return null;
+    const from=(COMPONENTS[name]||[]).filter(n=>all.has(n)),into=(UPGRADES[name]||[]).filter(n=>all.has(n));
+    const taken=new Set([name,...from,...into]);
+    const own=words(item),key=own.filter(w=>!BROAD.has(w));
+    const similar=[...all.values()].filter(o=>!taken.has(o.name)).map(o=>{
+      const ow=new Set(words(o));const shared=key.filter(w=>ow.has(w)).length;
+      return {name:o.name,shared,score:shared*10+(o.color===item.color?3:0)-Math.abs((o.tier||0)-(item.tier||0))};
+    }).filter(r=>r.shared>0).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).slice(0,4).map(r=>r.name);
+    similar.forEach(n=>taken.add(n));
+    const wants=new Set(own.flatMap(w=>WORKS[w]||[]));
+    // Debuffs that reduce an enemy stat (e.g. fire rate reduction) are not pairings.
+    const works=wants.size?[...all.values()].filter(o=>!taken.has(o.name)&&!words(o).includes('reduction')).map(o=>{
+      const hits=words(o).filter(w=>wants.has(w)).length;
+      return {name:o.name,hits,score:hits*10-Math.abs((o.tier||0)-(item.tier||0))};
+    }).filter(r=>r.hits>0).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).slice(0,4).map(r=>r.name):[];
+    return {from,into,similar,works};
+  }
+  if(typeof module==='object'&&module.exports){module.exports={COMPONENTS,UPGRADES,relations};return}
+
+  const LABEL={from:'Builds from',into:'Upgrades into',similar:'Similar',works:'Works with'};
+  let selected='',panel=null,lines=null;
+  const grid=()=>document.getElementById('itemGrid');
+  const tiles=()=>[...(grid()?.querySelectorAll('.ux-shop-tile')||[])];
+  const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('companion-reduce-motion');
+  const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
+  function clear(){
+    selected='';const g=grid();if(g){g.classList.remove('ux-focus');}
+    for(const t of tiles()){delete t.dataset.rel;t.setAttribute('aria-pressed','false');t.querySelector('.ux-rel')?.remove()}
+    lines?.remove();lines=null;panel?.remove();panel=null;document.body.classList.remove('ux-rel-open');
+  }
+  function drawLines(rel){
+    lines?.remove();lines=null;const g=grid();if(!g||!rel.from.length&&!rel.into.length)return;
+    const box=g.getBoundingClientRect(),tile=n=>tiles().find(t=>t.dataset.itemTip===n&&t.offsetParent);
+    const pairs=[...rel.from.map(n=>[n,selected]),...rel.into.map(n=>[selected,n])].map(([a,b])=>[tile(a),tile(b)]).filter(([a,b])=>a&&b);
+    if(!pairs.length)return;
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','ux-links');svg.setAttribute('aria-hidden','true');
+    svg.setAttribute('width',box.width);svg.setAttribute('height',g.scrollHeight);
+    for(const [a,b] of pairs){
+      const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+      const x1=ra.left+ra.width/2-box.left,y1=ra.bottom-box.top,x2=rb.left+rb.width/2-box.left,y2=rb.top-box.top;
+      const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+      const my=(y1+y2)/2;p.setAttribute('d',`M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}`);
+      p.style.setProperty('--ux-link',getComputedStyle(b.closest('.ux-shop-col')).getPropertyValue('--ux-paint')||'#e9dfcb');
+      svg.append(p);
+    }
+    g.append(svg);lines=svg;
+  }
+  function chip(name,kind){
+    const b=make('button','ux-rel-chip',name);b.type='button';b.dataset.kind=kind;
+    b.addEventListener('click',()=>{select(name,true)});return b;
+  }
+  function select(name,scroll){
+    const all=typeof I!=='undefined'?I:null;const rel=all&&relations(name,all);if(!rel)return;
+    clear();selected=name;const g=grid();g.classList.add('ux-focus');
+    const kinds=new Map([[name,'self'],...rel.from.map(n=>[n,'from']),...rel.into.map(n=>[n,'into']),...rel.similar.map(n=>[n,'similar']),...rel.works.map(n=>[n,'works'])]);
+    for(const t of tiles()){
+      const k=kinds.get(t.dataset.itemTip);t.setAttribute('aria-pressed',String(k==='self'));
+      if(!k)continue;t.dataset.rel=k;
+      if(k!=='self'){const tag=make('span','ux-rel',LABEL[k]);tag.setAttribute('aria-hidden','true');t.querySelector('.ux-shop-mat')?.append(tag)}
+    }
+    panel=make('section','ux-rel-panel');panel.setAttribute('aria-label','Connections for '+name);
+    const head=make('div','ux-rel-head');
+    const title=make('h3','',name);
+    const details=make('button','ux-rel-details','Details');details.type='button';details.addEventListener('click',()=>{if(typeof openItem==='function')openItem(name)});
+    const close=make('button','ux-rel-close','✕');close.type='button';close.setAttribute('aria-label','Clear selection');close.addEventListener('click',()=>{const t=tiles().find(x=>x.dataset.itemTip===name);clear();t?.focus()});
+    head.append(title,details,close);panel.append(head);
+    const body=make('div','ux-rel-groups');let count=0;
+    for(const kind of ['from','into','similar','works']){
+      if(!rel[kind].length)continue;count+=rel[kind].length;
+      const row=make('div','ux-rel-row');row.dataset.kind=kind;row.append(make('span','ux-rel-label',LABEL[kind]));
+      const list=make('div','ux-rel-list');rel[kind].forEach(n=>list.append(chip(n,kind)));row.append(list);body.append(row);
+    }
+    if(!count)body.append(make('p','ux-rel-none','No upgrade path or close matches for this item.'));
+    const note=make('p','ux-rel-note',(rel.from.length||rel.into.length?'Upgrade paths from the Deadlock Wiki. ':'')+'Similar and Works with are suggestions from item tags.');
+    panel.append(body,note);
+    const live=make('p','ux-rel-live',name+' selected. '+['from','into','similar','works'].filter(k=>rel[k].length).map(k=>LABEL[k]+': '+rel[k].join(', ')).join('. ')+'.');live.setAttribute('role','status');panel.append(live);
+    document.body.append(panel);document.body.classList.add('ux-rel-open');
+    requestAnimationFrame(()=>drawLines(rel));
+    if(scroll){const t=tiles().find(x=>x.dataset.itemTip===name);t?.scrollIntoView({block:'center',behavior:reduce()?'auto':'smooth'});t?.focus({preventScroll:true})}
+  }
+  document.addEventListener('click',e=>{
+    const t=e.target instanceof Element&&e.target.closest('#itemGrid .ux-shop-tile');if(!t)return;
+    const name=t.dataset.itemTip;if(!name)return;
+    if(selected===name){clear();return}
+    select(name,false);
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selected&&!document.querySelector('dialog[open]')){const t=tiles().find(x=>x.dataset.itemTip===selected);clear();t?.focus()}});
+  const leave=()=>{if(selected)clear()};
+  window.addEventListener('hashchange',leave);
+  let resizeTimer=null;window.addEventListener('resize',()=>{if(!selected)return;clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{const all=typeof I!=='undefined'?I:null;const rel=all&&relations(selected,all);if(rel)drawLines(rel)},120)});
+  // Search and filters re-render the grid: keep the selection if the item is still there.
+  const watch=()=>{const g=grid();if(!g)return setTimeout(watch,200);new MutationObserver(m=>{
+    if(!selected||!m.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&n.matches?.('section.ux-shop-tier,.notice'))))return;
+    const name=selected;if(tiles().some(t=>t.dataset.itemTip===name))select(name,false);else clear();
+  }).observe(g,{childList:true})};
+  watch();
+  window.CompanionItemConnections={select,clear,relations:n=>relations(n,I)};
+})();
