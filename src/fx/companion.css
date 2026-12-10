@@ -1199,4 +1199,30 @@ html:not(.companion-reduce-motion) #itemGrid .ux-shop-tile[data-rel="self"]{tran
 }
 /* Unowned circle hints at the tick on hover (no motion). */
 @media(hover:hover){#profile .mb-root .mb-item:not(.is-owned) .mb-toggle:hover .mb-check::before{content:"✓";opacity:.45}}
+/* Owned: a worn ink stamp across the item, like the stamps on the hero banner and toasts.
+   Newly marked items get the stamp slammed on; with reduced motion it simply appears.
+   The name stays readable (no strike-through); the band greys and the icon dims. */
+#profile .mb-root .mb-item .mb-art{position:relative}
+#profile .mb-root .mb-item.is-owned .mb-name,#profile .mb-root .mb-item.is-owned .mb-label{text-decoration:none}
+#profile .mb-root .mb-item.is-owned .mb-name::after{content:none}
+#profile .mb-root .mb-item.is-owned .mb-open .item-art{filter:grayscale(1) brightness(.6);opacity:1}
+#profile .mb-root .mb-item.is-owned .mb-art::after{content:"OWNED";position:absolute;z-index:2;left:50%;top:46%;padding:.32em .6em .2em;border:.16em solid #82d5a0;border-radius:.2em;color:#82d5a0;font:900 var(--mb-stamp,1.3rem)/1 var(--game-head);letter-spacing:.12em;white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%) rotate(-12deg);-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='60'><filter id='r'><feTurbulence baseFrequency='.55' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.6'/></filter><rect width='100%' height='100%' filter='url(%23r)'/></svg>");mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='60'><filter id='r'><feTurbulence baseFrequency='.55' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.6'/></filter><rect width='100%' height='100%' filter='url(%23r)'/></svg>")}
+#profile .mb-root .mb-card{--mb-stamp:clamp(1rem,2.6vw,2rem)}
+#profile .mb-root .mb-tile{--mb-stamp:.62rem}
+#profile .mb-root .mb-tile.is-owned .mb-art::after{top:50%;border-width:2px;padding:.3em .45em .2em}
+/* Desktop rows: the stamp spans the row (its icon is too small to carry it). */
+@media(min-width:601px){#profile .mb-root .mb-tile{--mb-stamp:.9rem}#profile .mb-root .mb-tile .mb-art{position:static}#profile .mb-root .mb-tile.is-owned .mb-art::after{left:66%}}
+@keyframes mb-stamp-slam{
+  0%{transform:translate(-50%,-50%) rotate(-4deg) scale(2.1);opacity:0;filter:blur(2px)}
+  55%{transform:translate(-50%,-50%) rotate(-13deg) scale(.9);opacity:1;filter:none}
+  75%{transform:translate(-50%,-50%) rotate(-12deg) scale(1.04)}
+  100%{transform:translate(-50%,-50%) rotate(-12deg) scale(1);opacity:1}
+}
+@keyframes mb-stamp-flecks{0%,50%{opacity:0}60%{opacity:1}100%{opacity:0}}
+@keyframes mb-stamp-jolt{0%,50%,100%{transform:none}58%{transform:translateY(2px)}}
+#profile .mb-root .mb-item.mb-just.is-owned .mb-art::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(3px 3px at 22% 30%,#82d5a0aa 98%,transparent),radial-gradient(2px 2px at 78% 26%,#82d5a0aa 98%,transparent),radial-gradient(4px 4px at 70% 66%,#82d5a099 98%,transparent),radial-gradient(2px 2px at 28% 70%,#82d5a0aa 98%,transparent),radial-gradient(3px 3px at 86% 48%,#82d5a088 98%,transparent)}
+html:not(.companion-reduce-motion) #profile .mb-root .mb-item.mb-just.is-owned .mb-art::after{animation:mb-stamp-slam .38s cubic-bezier(.2,.7,.3,1) both}
+html:not(.companion-reduce-motion) #profile .mb-root .mb-item.mb-just.is-owned .mb-art::before{animation:mb-stamp-flecks .6s ease-out both}
+html:not(.companion-reduce-motion) #profile .mb-root .mb-card.mb-just.is-owned .mb-art{animation:mb-stamp-jolt .38s ease-out both}
+@media(prefers-reduced-motion:reduce){#profile .mb-root .mb-item.mb-just.is-owned :is(.mb-art,.mb-art::after,.mb-art::before){animation:none!important}}
 
