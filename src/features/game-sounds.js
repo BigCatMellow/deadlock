@@ -4,7 +4,7 @@
 (() => {
   'use strict';
   const KEY = 'companion-game-sounds';
-  const VOLUME = { ui: 0.45, hero: 0.7 };
+  const VOLUME = { ui: 0.3, hero: 0.5 };
   // Some shop sounds ring on for ~5 s and a few hero lines run long: fade them out after this.
   const MAX_MS = { ui: 1800, hero: 8000 };
   const FADE_MS = 400;
