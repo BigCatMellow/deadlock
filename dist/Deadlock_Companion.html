@@ -717,26 +717,26 @@ body{overflow-wrap:break-word}
 html.art-disabled .ux-card-stage .hero-art.ux-card-portrait{width:auto;height:auto}.ux-card-stage .hero-art.ux-card-portrait:has(img.ready) [data-fx="scene-sigil"]{display:none}
 @media(max-width:700px){.ux-card-stage{height:clamp(146px,37vw,190px)}.ux-card-strip{min-height:25px;padding:4px 5px;gap:4px}.ux-card-tag{font-size:.69rem}.ux-card-name{font-size:1.12rem}.ux-hero .ux-hero-actions button{font-size:.72rem}}
 @media(max-width:359px){.ux-card-stage{height:170px}}
-#heroGrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:20px;align-items:start}
-#heroGrid .tile.ux-hero{padding:10px 10px 12px!important;gap:8px!important;border:1px solid var(--line)!important;border-radius:18px;background:var(--surface)!important;box-shadow:none;overflow:visible}
-#heroGrid .ux-card-stage{height:auto;aspect-ratio:280/330;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,color-mix(in srgb,var(--card-ink) 38%,#1b2029),#141820 70%)}
-#heroGrid .ux-card-stage::before{display:none}#heroGrid .ux-card-stage::after{inset:auto 0 0;height:38%;border:0;border-radius:0;background:linear-gradient(transparent,#0b0d11e6);z-index:0}
-#heroGrid .ux-card-stage .hero-art.ux-card-portrait{inset:0;width:auto;height:auto;border-radius:14px;z-index:-1}
-#heroGrid .ux-card-portrait img{object-fit:cover;object-position:center top;mask-image:none}
-#heroGrid .ux-card-stage .ux-card-name,#heroGrid .ux-card-stage:has(.hero-art img.ready) .ux-card-name{inset:auto 0 0;text-align:left;padding:16px 14px 12px;background:none;font:800 1.35rem/1.1 system-ui,sans-serif;z-index:3}
-#heroGrid .ux-hero>.star{top:16px;right:16px;border-radius:10px;background:#0e11164d;border:1px solid #ffffff26;box-shadow:none}
-#heroGrid .ux-hero>.star[aria-pressed="true"]{color:#ffc56b;border-color:#ffc56b80}
-#heroGrid .ux-hero>.star:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media(hover:hover){#heroGrid .ux-hero>.star:hover{background:#0e111699;border-color:#ffffff66}}
-#heroGrid .ux-stamps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 0}
-#heroGrid .ux-stamp{--ink:#e4d9c3;display:inline-block;padding:5px 8px 4px;color:var(--ink);border:2px solid var(--ink);border-radius:3px;box-shadow:inset 0 0 0 1.5px var(--surface),inset 0 0 0 2.5px var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent);font:600 .82rem/1.05 Impact,Haettenschweiler,Arial Narrow,sans-serif;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;transform:rotate(-2.5deg)}
-#heroGrid .ux-stamp.range{transform:rotate(1.8deg)}#heroGrid .ux-stamp.single{--ink:#91a9cb}#heroGrid .ux-stamp.burst{--ink:#b6a1cc}#heroGrid .ux-stamp.auto{--ink:#c77f71}#heroGrid .ux-stamp.spread{--ink:#c9a16e}#heroGrid .ux-stamp.beam{--ink:#86b5a4}#heroGrid .ux-stamp.splash{--ink:#c28ea8}
-#heroGrid .ux-decoline{display:flex;align-items:center;justify-content:center;gap:0;margin:14px 0 2px;color:#bca477;font:small-caps .94rem Georgia,serif;letter-spacing:.04em;text-align:center;flex-wrap:nowrap;white-space:nowrap;line-height:1.2}
-#heroGrid .ux-decoline::before,#heroGrid .ux-decoline::after{content:"";flex:1 1 0;min-width:0;height:3px;border-top:1px solid #7e6b47;border-bottom:1px solid #7e6b47}#heroGrid .ux-decoline i{font-style:normal;font-size:9px;color:inherit;margin-inline:4px;flex:none}
-#heroGrid .ux-decoline>span{flex:none;white-space:nowrap}
-#heroGrid .ux-decoline[data-deco-compact]::before,#heroGrid .ux-decoline[data-deco-compact]::after{display:none}
-html.light #heroGrid .ux-stamp{--ink:#67502c}html.light #heroGrid .ux-stamp.single{--ink:#3b6087}html.light #heroGrid .ux-stamp.burst{--ink:#735786}html.light #heroGrid .ux-stamp.auto{--ink:#913e34}html.light #heroGrid .ux-stamp.spread{--ink:#815b2c}html.light #heroGrid .ux-stamp.beam{--ink:#3c6b58}html.light #heroGrid .ux-stamp.splash{--ink:#865271}html.light #heroGrid .ux-decoline{color:#78551c}
-#heroGrid .ux-hero .ux-mix{height:6px;margin:4px 0 0}#heroGrid .ux-hero .ux-hero-actions button{border-radius:10px}
+:is(#heroGrid,#homeHeroes){grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:20px;align-items:start}
+:is(#heroGrid,#homeHeroes) .tile.ux-hero{padding:10px 10px 12px!important;gap:8px!important;border:1px solid var(--line)!important;border-radius:18px;background:var(--surface)!important;box-shadow:none;overflow:visible}
+:is(#heroGrid,#homeHeroes) .ux-card-stage{height:auto;aspect-ratio:280/330;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,color-mix(in srgb,var(--card-ink) 38%,#1b2029),#141820 70%)}
+:is(#heroGrid,#homeHeroes) .ux-card-stage::before{display:none}:is(#heroGrid,#homeHeroes) .ux-card-stage::after{inset:auto 0 0;height:38%;border:0;border-radius:0;background:linear-gradient(transparent,#0b0d11e6);z-index:0}
+:is(#heroGrid,#homeHeroes) .ux-card-stage .hero-art.ux-card-portrait{inset:0;width:auto;height:auto;border-radius:14px;z-index:-1}
+:is(#heroGrid,#homeHeroes) .ux-card-portrait img{object-fit:cover;object-position:center top;mask-image:none}
+:is(#heroGrid,#homeHeroes) .ux-card-stage .ux-card-name,:is(#heroGrid,#homeHeroes) .ux-card-stage:has(.hero-art img.ready) .ux-card-name{inset:auto 0 0;text-align:left;padding:16px 14px 12px;background:none;font:800 1.35rem/1.1 system-ui,sans-serif;z-index:3}
+:is(#heroGrid,#homeHeroes) .ux-hero>.star{top:16px;right:16px;border-radius:10px;background:#0e11164d;border:1px solid #ffffff26;box-shadow:none}
+:is(#heroGrid,#homeHeroes) .ux-hero>.star[aria-pressed="true"]{color:#ffc56b;border-color:#ffc56b80}
+:is(#heroGrid,#homeHeroes) .ux-hero>.star:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(hover:hover){:is(#heroGrid,#homeHeroes) .ux-hero>.star:hover{background:#0e111699;border-color:#ffffff66}}
+:is(#heroGrid,#homeHeroes) .ux-stamps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+:is(#heroGrid,#homeHeroes) .ux-stamp{--ink:#e4d9c3;display:inline-block;padding:5px 8px 4px;color:var(--ink);border:2px solid var(--ink);border-radius:3px;box-shadow:inset 0 0 0 1.5px var(--surface),inset 0 0 0 2.5px var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent);font:600 .82rem/1.05 Impact,Haettenschweiler,Arial Narrow,sans-serif;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;transform:rotate(-2.5deg)}
+:is(#heroGrid,#homeHeroes) .ux-stamp.range{transform:rotate(1.8deg)}:is(#heroGrid,#homeHeroes) .ux-stamp.single{--ink:#91a9cb}:is(#heroGrid,#homeHeroes) .ux-stamp.burst{--ink:#b6a1cc}:is(#heroGrid,#homeHeroes) .ux-stamp.auto{--ink:#c77f71}:is(#heroGrid,#homeHeroes) .ux-stamp.spread{--ink:#c9a16e}:is(#heroGrid,#homeHeroes) .ux-stamp.beam{--ink:#86b5a4}:is(#heroGrid,#homeHeroes) .ux-stamp.splash{--ink:#c28ea8}
+:is(#heroGrid,#homeHeroes) .ux-decoline{display:flex;align-items:center;justify-content:center;gap:0;margin:14px 0 2px;color:#bca477;font:small-caps .94rem Georgia,serif;letter-spacing:.04em;text-align:center;flex-wrap:nowrap;white-space:nowrap;line-height:1.2}
+:is(#heroGrid,#homeHeroes) .ux-decoline::before,:is(#heroGrid,#homeHeroes) .ux-decoline::after{content:"";flex:1 1 0;min-width:0;height:3px;border-top:1px solid #7e6b47;border-bottom:1px solid #7e6b47}:is(#heroGrid,#homeHeroes) .ux-decoline i{font-style:normal;font-size:9px;color:inherit;margin-inline:4px;flex:none}
+:is(#heroGrid,#homeHeroes) .ux-decoline>span{flex:none;white-space:nowrap}
+:is(#heroGrid,#homeHeroes) .ux-decoline[data-deco-compact]::before,:is(#heroGrid,#homeHeroes) .ux-decoline[data-deco-compact]::after{display:none}
+html.light :is(#heroGrid,#homeHeroes) .ux-stamp{--ink:#67502c}html.light :is(#heroGrid,#homeHeroes) .ux-stamp.single{--ink:#3b6087}html.light :is(#heroGrid,#homeHeroes) .ux-stamp.burst{--ink:#735786}html.light :is(#heroGrid,#homeHeroes) .ux-stamp.auto{--ink:#913e34}html.light :is(#heroGrid,#homeHeroes) .ux-stamp.spread{--ink:#815b2c}html.light :is(#heroGrid,#homeHeroes) .ux-stamp.beam{--ink:#3c6b58}html.light :is(#heroGrid,#homeHeroes) .ux-stamp.splash{--ink:#865271}html.light :is(#heroGrid,#homeHeroes) .ux-decoline{color:#78551c}
+:is(#heroGrid,#homeHeroes) .ux-hero .ux-mix{height:6px;margin:4px 0 0}:is(#heroGrid,#homeHeroes) .ux-hero .ux-hero-actions button{border-radius:10px}
 .ux-mix{height:7px;display:flex;border-radius:4px;overflow:hidden;background:var(--line)}.ux-mix span{height:100%}.ux-mix .orange{background:#efa64a}.ux-mix .green{background:#82d5a0}.ux-mix .purple{background:#b495ed}
 .ux-quick-head{display:flex;align-items:center;gap:12px}.ux-quick-head h3{margin:0}.ux-quick-head .hero-art.large{width:90px;height:105px}.ux-quick-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.ux-quick-actions button{flex:1}
 #itemGrid.ux-shop{display:block}.ux-shop-tier{margin:14px 0}.ux-shop-tier h2{margin:0 0 7px;font-size:1rem}.ux-shop-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ux-shop-col{border:1px solid var(--line);border-top:3px solid var(--ux-color);border-radius:8px;padding:8px;background:var(--surface);min-width:0}.ux-shop-col h3{font-size:.8rem;margin:0 0 7px;color:var(--ux-color)}.ux-shop-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,90px),1fr));gap:6px}.ux-shop-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-height:78px;padding:6px 3px;line-height:1.18;font-size:.75rem;overflow-wrap:anywhere;white-space:normal}.ux-shop-tile .item-art{width:35px;height:35px;margin:0}.ux-shop-tile.ux-dim{opacity:.32}.ux-shop-tile.ux-dim:focus-visible,.ux-shop-tile.ux-dim:hover{opacity:1}.ux-shop-tile.ux-hit{border-color:var(--accent)}
@@ -782,8 +782,8 @@ html.ux-sidebar-layout{--top:0px;scroll-padding-top:64px}
 @media(max-width:700px){.top .wordmark span,.top-controls kbd{display:none!important}.top .wordmark{font-size:.9rem;letter-spacing:.05em}.top-controls button{padding:6px;min-width:44px}.ux-dialog{margin:auto auto 0;width:100%;max-width:100%;max-height:90dvh;border-radius:15px 15px 0 0}.ux-dialog-body{padding:12px}.ux-shop[data-color=""] .ux-shop-row{grid-template-columns:1fr}.ux-compare-table th,.ux-compare-table td{padding:6px 4px}.ux-compare-table .itembtn{display:flex;width:100%;white-space:normal}.ux-rating-row .ux-segments{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .ux-search-group{margin:14px 0}.ux-search-group h3{font-size:.85rem;margin:0 0 6px;color:var(--muted)}.ux-search-result{display:flex;align-items:center;gap:8px;width:100%;text-align:left;min-height:48px;margin:5px 0}.ux-search-result>span:last-child{min-width:0;overflow-wrap:anywhere}.ux-search-result small{display:block;color:var(--muted);font-weight:400}.ux-search-result .hero-art.small{width:42px;height:48px;flex:none}.ux-search-result .item-art{width:36px;height:36px;flex:none}.ux-mobile-nav{display:none}.ux-continue{margin:10px 0}
 @media(max-width:760px){#nav{display:none!important}.ux-mobile-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;position:fixed;z-index:25;bottom:0;left:0;right:0;padding:5px 5px max(5px,env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}.ux-mobile-nav a,.ux-mobile-nav button{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:48px;min-width:0;text-align:center;padding:2px;font-size:.71rem;color:var(--muted);gap:2px;border:0;background:none;text-decoration:none;line-height:1.15}.ux-mobile-nav a[aria-current="page"],.ux-mobile-nav button[aria-pressed="true"]{color:var(--accent);background:var(--surface2);border-radius:6px}.ux-mobile-nav span{font-size:1rem}main{padding-bottom:90px!important}}
-@media(max-width:520px){#homeHeroes,#heroGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}.top .brand-art{max-width:24px}.ux-shop-items{grid-template-columns:repeat(auto-fill,minmax(min(100%,100px),1fr))}.ux-modebar button{flex:1 1 auto}.ux-picker-grid{grid-template-columns:1fr}.ux-compare-table{font-size:.82rem}.ux-compare-table .bar span{font-size:0}.ux-compare-table .hero-art.small{width:44px;height:54px}}
-@media(max-width:359px){#homeHeroes,#heroGrid{grid-template-columns:1fr}}
+@media(max-width:520px){#heroGrid,#homeHeroes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}.top .brand-art{max-width:24px}.ux-shop-items{grid-template-columns:repeat(auto-fill,minmax(min(100%,100px),1fr))}.ux-modebar button{flex:1 1 auto}.ux-picker-grid{grid-template-columns:1fr}.ux-compare-table{font-size:.82rem}.ux-compare-table .bar span{font-size:0}.ux-compare-table .hero-art.small{width:44px;height:54px}}
+@media(max-width:359px){#heroGrid,#homeHeroes{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ux-dialog{animation:none!important}}
 @media print{.ux-modebar,.ux-active,.ux-log,.ux-selection,.ux-settings-open{display:none!important}}
 /* Game-inspired chrome. Keep the roster's ink stamps and brass playstyle line. */
@@ -803,10 +803,10 @@ button.primary::before,button.primary::after{content:none}
 
 .ux-segments:not(.ux-rating-row .ux-segments){gap:2px}.ux-segments button[aria-pressed="true"],.tabbar button[aria-pressed="true"]{background:var(--game-active);color:var(--game-active-text);border-color:var(--game-active)}
 .ux-chip-row button,.ux-modebar button,.ux-active button{border-radius:999px!important}.ux-chip-row button[aria-pressed="true"],.ux-modebar button[aria-pressed="true"]{background:var(--game-active);color:var(--game-active-text);border-color:var(--game-active)}
-#heroGrid .tile.ux-hero{border-radius:12px}#heroGrid .ux-card-stage,#heroGrid .ux-card-stage .hero-art.ux-card-portrait{border-radius:8px}
-#heroGrid .ux-card-stage .ux-card-name,#heroGrid .ux-card-stage:has(.hero-art img.ready) .ux-card-name{font-family:var(--game-head);font-weight:800;font-stretch:condensed;text-transform:uppercase;letter-spacing:.01em;color:#f1e4c8}
-#heroGrid .ux-hero .ux-hero-actions button{border-radius:3px;font-size:.82rem}
-body.light #heroGrid .ux-stamp{--ink:#67502c}body.light #heroGrid .ux-stamp.single{--ink:#3b6087}body.light #heroGrid .ux-stamp.burst{--ink:#735786}body.light #heroGrid .ux-stamp.auto{--ink:#913e34}body.light #heroGrid .ux-stamp.spread{--ink:#815b2c}body.light #heroGrid .ux-stamp.beam{--ink:#3c6b58}body.light #heroGrid .ux-stamp.splash{--ink:#865271}body.light #heroGrid .ux-decoline{color:#78551c}
+:is(#heroGrid,#homeHeroes) .tile.ux-hero{border-radius:12px}:is(#heroGrid,#homeHeroes) .ux-card-stage,:is(#heroGrid,#homeHeroes) .ux-card-stage .hero-art.ux-card-portrait{border-radius:8px}
+:is(#heroGrid,#homeHeroes) .ux-card-stage .ux-card-name,:is(#heroGrid,#homeHeroes) .ux-card-stage:has(.hero-art img.ready) .ux-card-name{font-family:var(--game-head);font-weight:800;font-stretch:condensed;text-transform:uppercase;letter-spacing:.01em;color:#f1e4c8}
+:is(#heroGrid,#homeHeroes) .ux-hero .ux-hero-actions button{border-radius:3px;font-size:.82rem}
+body.light :is(#heroGrid,#homeHeroes) .ux-stamp{--ink:#67502c}body.light :is(#heroGrid,#homeHeroes) .ux-stamp.single{--ink:#3b6087}body.light :is(#heroGrid,#homeHeroes) .ux-stamp.burst{--ink:#735786}body.light :is(#heroGrid,#homeHeroes) .ux-stamp.auto{--ink:#913e34}body.light :is(#heroGrid,#homeHeroes) .ux-stamp.spread{--ink:#815b2c}body.light :is(#heroGrid,#homeHeroes) .ux-stamp.beam{--ink:#3c6b58}body.light :is(#heroGrid,#homeHeroes) .ux-stamp.splash{--ink:#865271}body.light :is(#heroGrid,#homeHeroes) .ux-decoline{color:#78551c}
 .ux-dialog,dialog:not(.ux-dialog){border-radius:6px;box-shadow:0 24px 70px #0009;border-color:var(--game-frame)}
 .ux-dialog-head,.ux-dialog-footer{background:var(--surface);border-color:var(--line)}
 .ux-dialog-head{padding:18px 22px 10px}.ux-dialog-body{padding:12px 22px 16px}.ux-dialog-footer{align-items:center;padding:12px 22px}
@@ -821,7 +821,7 @@ html.art-disabled .ux-dialog-body::before{display:none}
 .ux-escape-hint{display:inline-flex;gap:7px;align-items:center;margin-right:auto;color:var(--muted);font-family:var(--game-head);font-size:.8rem;text-transform:uppercase;font-weight:700;white-space:nowrap}.ux-escape-hint kbd{background:var(--game-frame);color:#fff;padding:3px 5px;border-radius:2px;font-weight:700}
 .ux-rating-row .ux-segments{gap:6px}.ux-rating-row button{font-size:1.12rem;font-weight:750;min-height:48px}.ux-rating-row button[aria-pressed="true"]{transform:rotate(-4deg) scale(1.04);box-shadow:0 3px 8px #0005;border:2px solid var(--game-frame)}
 @media(prefers-reduced-motion:reduce){.ux-rating-row button[aria-pressed="true"]{transform:none}.ux-switch::before{transition:none}}
-@media(max-width:700px){#heroGrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}#heroGrid .tile.ux-hero{padding:7px 7px 9px!important}#heroGrid .ux-card-stage{min-height:146px}#heroGrid .ux-stamp{font-size:.72rem;padding:4px 6px}#heroGrid .ux-stamps{gap:5px}#heroGrid .ux-decoline{font-size:.82rem}#heroGrid .ux-decoline i{margin-inline:3px}#heroGrid .ux-hero .ux-hero-actions button{font-size:.72rem}#heroGrid .ux-card-stage .ux-card-name,#heroGrid .ux-card-stage:has(.hero-art img.ready) .ux-card-name{font-size:1.12rem;padding:12px 8px 8px}.ux-dialog-head,.ux-dialog-body,.ux-dialog-footer{padding:12px}.ux-dialog-footer{flex-wrap:wrap}.ux-escape-hint{font-size:.72rem}.ux-dialog-head h2{font-size:1.4rem}}
+@media(max-width:700px){:is(#heroGrid,#homeHeroes){grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}:is(#heroGrid,#homeHeroes) .tile.ux-hero{padding:7px 7px 9px!important}:is(#heroGrid,#homeHeroes) .ux-card-stage{min-height:146px}:is(#heroGrid,#homeHeroes) .ux-stamp{font-size:.72rem;padding:4px 6px}:is(#heroGrid,#homeHeroes) .ux-stamps{gap:5px}:is(#heroGrid,#homeHeroes) .ux-decoline{font-size:.82rem}:is(#heroGrid,#homeHeroes) .ux-decoline i{margin-inline:3px}:is(#heroGrid,#homeHeroes) .ux-hero .ux-hero-actions button{font-size:.72rem}:is(#heroGrid,#homeHeroes) .ux-card-stage .ux-card-name,:is(#heroGrid,#homeHeroes) .ux-card-stage:has(.hero-art img.ready) .ux-card-name{font-size:1.12rem;padding:12px 8px 8px}.ux-dialog-head,.ux-dialog-body,.ux-dialog-footer{padding:12px}.ux-dialog-footer{flex-wrap:wrap}.ux-escape-hint{font-size:.72rem}.ux-dialog-head h2{font-size:1.4rem}}
 
 /* prototype-ui */
 #nav .proto-group{display:flex;align-items:center;gap:8px;margin:12px 6px 2px;color:#bca477;font:700 11px/1 var(--game-head);letter-spacing:.18em;text-transform:uppercase}
@@ -903,21 +903,12 @@ html.art-disabled .ux-dialog-body::before{display:none}
     #home .hero-banner h1{font-family:Georgia,serif!important;font-weight:700;text-transform:none;letter-spacing:-.035em}
     #home .hero-banner{min-height:340px}#home .hero-banner .actions{flex-wrap:wrap}
     #home .zip-search-hint{font-size:.8rem;color:#e4d9c2;align-self:center}
-    #homeHeroes .tile.ux-hero{padding:8px!important;border:1px solid var(--line)!important;border-radius:12px;background:var(--surface)!important}
-    #homeHeroes .ux-card-stage{height:auto;aspect-ratio:280/330;background:radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--card-ink) 38%,#1b2029),#141820 75%);border-radius:8px;overflow:hidden}
-    #homeHeroes .ux-card-stage::before{display:none}#homeHeroes .ux-card-stage::after{inset:auto 0 0;height:40%;border:0;background:linear-gradient(transparent,#0b0d11e6)}
-    #homeHeroes .ux-card-stage .hero-art.ux-card-portrait{inset:0;z-index:-1}#homeHeroes .ux-card-portrait img{object-position:center top;mask-image:none}
-    #homeHeroes .ux-card-name{inset:auto 0 0;text-align:left;background:none;font:750 1.1rem/1.1 var(--game-head);text-transform:uppercase}
-    #heroGrid .ux-card-portrait img{object-position:center top;transform:translateY(-2%) scale(1.04)}
-    #homeHeroes .ux-stamps{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px}
-    #homeHeroes .ux-stamp,.zip-compare-stamp,.zip-mark{--ink:#e4d9c3;display:inline-block;padding:5px 7px 4px;border:2px solid var(--ink);border-radius:3px;color:var(--ink);font:600 .78rem/1 Impact,Haettenschweiler,"Arial Narrow",sans-serif;letter-spacing:.04em;text-transform:uppercase;box-shadow:inset 0 0 0 1px var(--surface),inset 0 0 0 2px var(--ink);transform:rotate(-2.5deg)}
-    :is(#homeHeroes .ux-stamp,.zip-compare-stamp).range{transform:rotate(1.8deg)}
-    :is(#homeHeroes .ux-stamp,.zip-compare-stamp).single{--ink:#91a9cb}:is(#homeHeroes .ux-stamp,.zip-compare-stamp).burst{--ink:#b6a1cc}:is(#homeHeroes .ux-stamp,.zip-compare-stamp).auto{--ink:#c77f71}:is(#homeHeroes .ux-stamp,.zip-compare-stamp).spread{--ink:#c9a16e}:is(#homeHeroes .ux-stamp,.zip-compare-stamp).beam{--ink:#86b5a4}:is(#homeHeroes .ux-stamp,.zip-compare-stamp).splash{--ink:#c28ea8}
-    body.light :is(#homeHeroes .ux-stamp,.zip-compare-stamp,.zip-mark){--ink:#67502c}
-    #homeHeroes .ux-decoline{display:flex;align-items:center;justify-content:center;gap:5px;color:var(--zip-brass);font:700 .8rem/1.2 var(--game-head);text-transform:uppercase;flex-wrap:wrap;margin:12px 0 4px}
-    #homeHeroes .ux-decoline::before,#homeHeroes .ux-decoline::after,.zip-deco::before,.zip-deco::after{content:"";height:3px;border-top:1px solid var(--zip-brass-lo);border-bottom:1px solid var(--zip-brass-lo);flex:1;min-width:6px}
-    #homeHeroes .ux-decoline i{font-style:normal;font-size:9px}
-    #homeHeroes .ux-mix{height:6px}
+    :is(#heroGrid,#homeHeroes) .ux-card-portrait img{object-position:center top;transform:translateY(-2%) scale(1.04)}
+    .zip-compare-stamp,.zip-mark{--ink:#e4d9c3;display:inline-block;padding:5px 7px 4px;border:2px solid var(--ink);border-radius:3px;color:var(--ink);font:600 .78rem/1 Impact,Haettenschweiler,"Arial Narrow",sans-serif;letter-spacing:.04em;text-transform:uppercase;box-shadow:inset 0 0 0 1px var(--surface),inset 0 0 0 2px var(--ink);transform:rotate(-2.5deg)}
+    .zip-compare-stamp.range{transform:rotate(1.8deg)}
+    .zip-compare-stamp.single{--ink:#91a9cb}.zip-compare-stamp.burst{--ink:#b6a1cc}.zip-compare-stamp.auto{--ink:#c77f71}.zip-compare-stamp.spread{--ink:#c9a16e}.zip-compare-stamp.beam{--ink:#86b5a4}.zip-compare-stamp.splash{--ink:#c28ea8}
+    body.light :is(.zip-compare-stamp,.zip-mark){--ink:#67502c}
+    .zip-deco::before,.zip-deco::after{content:"";height:3px;border-top:1px solid var(--zip-brass-lo);border-bottom:1px solid var(--zip-brass-lo);flex:1;min-width:6px}
     .ux-weapon-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0 16px}
     .ux-weapon-panel .ux-filter-block{display:flex;align-items:baseline;gap:10px;margin:8px 0}.ux-weapon-panel .ux-filter-block h3{min-width:80px;font:700 .72rem/1.2 var(--game-head);text-transform:uppercase;letter-spacing:.08em}
     .ux-weapon-panel .ux-chip-row{flex:1}.ux-weapon-panel .ux-chip-row button{font:600 .8rem/1 system-ui;text-transform:none;letter-spacing:0}
@@ -1775,26 +1766,26 @@ html:not(.companion-reduce-motion) #profile .mb-root .mb-card.mb-just.is-owned .
 /* ---- Review polish ---- */
 /* Hero cards: fire/range stamps stay on one line (sized to the card), so every card is the
    same height and the Quick view / Builds row lines up across the grid. */
-#heroGrid .ux-stamps,#homeHeroes .ux-stamps{flex-wrap:nowrap;align-items:center;min-height:32px;container-type:inline-size}
-#heroGrid .ux-stamp,#homeHeroes .ux-stamp{font-size:clamp(.56rem,5.2cqi,.82rem);padding:.42em .6em .32em;white-space:nowrap}
-#heroGrid .ux-stamps,#homeHeroes .ux-stamps{gap:clamp(4px,3cqi,8px)}
+:is(#heroGrid,#homeHeroes) .ux-stamps,#homeHeroes .ux-stamps{flex-wrap:nowrap;align-items:center;min-height:32px;container-type:inline-size}
+:is(#heroGrid,#homeHeroes) .ux-stamp,#homeHeroes .ux-stamp{font-size:clamp(.56rem,5.2cqi,.82rem);padding:.42em .6em .32em;white-space:nowrap}
+:is(#heroGrid,#homeHeroes) .ux-stamps,#homeHeroes .ux-stamps{gap:clamp(4px,3cqi,8px)}
 /* Narrow cards: two stamps can't share a line legibly, so they may stack, but every card
    reserves room for two lines, so heights still match across the row. */
-@media(max-width:700px){#heroGrid .ux-stamps{flex-wrap:wrap;align-content:center;min-height:60px;row-gap:5px}#heroGrid .ux-stamp{font-size:.68rem}}
-#heroGrid .tile.ux-hero{display:flex;flex-direction:column}
-#heroGrid .ux-hero>.ux-hero-open{flex:1;display:flex;flex-direction:column}
-#heroGrid .ux-hero>.ux-hero-open>.ux-decoline{margin-top:auto}
-#heroGrid .ux-hero>.ux-hero-open>.ux-stamps{margin-top:12px}
+@media(max-width:700px){:is(#heroGrid,#homeHeroes) .ux-stamps{flex-wrap:wrap;align-content:center;min-height:60px;row-gap:5px}:is(#heroGrid,#homeHeroes) .ux-stamp{font-size:.68rem}}
+:is(#heroGrid,#homeHeroes) .tile.ux-hero{display:flex;flex-direction:column}
+:is(#heroGrid,#homeHeroes) .ux-hero>.ux-hero-open{flex:1;display:flex;flex-direction:column}
+:is(#heroGrid,#homeHeroes) .ux-hero>.ux-hero-open>.ux-decoline{margin-top:auto}
+:is(#heroGrid,#homeHeroes) .ux-hero>.ux-hero-open>.ux-stamps{margin-top:12px}
 /* Name logos carry the same visual weight: height scales with 1/sqrt(aspect), like the banner. */
-#heroGrid .ux-card-name .hero-name-img.ready,#heroGrid .ux-card-name .hero-name-img.ready.tall{height:calc(68px * var(--name-isr,.58));width:auto;max-width:100%}
+:is(#heroGrid,#homeHeroes) .ux-card-name .hero-name-img.ready,:is(#heroGrid,#homeHeroes) .ux-card-name .hero-name-img.ready.tall{height:calc(68px * var(--name-isr,.58));width:auto;max-width:100%}
 /* Favourite star tucked into the portrait's top-right corner, like a notch cut in the card. */
-#heroGrid .ux-hero>.star{top:10px;right:10px;width:44px;height:44px;min-width:44px;min-height:44px;border:0!important;border-radius:0 8px 0 10px!important;background:var(--surface)!important;color:#e9dfcb;font-size:1.1rem}
-#heroGrid .ux-hero>.star[aria-pressed="true"]{color:#ffc56b}
-@media(hover:hover){#heroGrid .ux-hero>.star:hover{background:var(--surface2)!important}}
-@media(max-width:700px){#heroGrid .ux-hero>.star{top:7px;right:7px}}
+:is(#heroGrid,#homeHeroes) .ux-hero>.star{top:10px;right:10px;width:44px;height:44px;min-width:44px;min-height:44px;border:0!important;border-radius:0 8px 0 10px!important;background:var(--surface)!important;color:#e9dfcb;font-size:1.1rem}
+:is(#heroGrid,#homeHeroes) .ux-hero>.star[aria-pressed="true"]{color:#ffc56b}
+@media(hover:hover){:is(#heroGrid,#homeHeroes) .ux-hero>.star:hover{background:var(--surface2)!important}}
+@media(max-width:700px){:is(#heroGrid,#homeHeroes) .ux-hero>.star{top:7px;right:7px}}
 /* One play-style line everywhere: the banner's condensed uppercase in brass. */
-#heroGrid .ux-decoline{font:700 .8rem/1.2 var(--game-head);text-transform:uppercase;letter-spacing:.06em;color:var(--zip-brass,#bca477);height:20px}
-@media(max-width:700px){#heroGrid .ux-decoline{font-size:.7rem;height:18px}}
+:is(#heroGrid,#homeHeroes) .ux-decoline{font:700 .8rem/1.2 var(--game-head);text-transform:uppercase;letter-spacing:.06em;color:var(--zip-brass,#bca477);height:20px}
+@media(max-width:700px){:is(#heroGrid,#homeHeroes) .ux-decoline{font-size:.7rem;height:18px}}
 /* Quieter secondary controls: tabs you are not on read as underlined labels; unselected
    approach buttons are outlines; Situational items is a link. The selected one stays cream. */
 #profile .tabbar>button:not([aria-pressed="true"]){background:transparent!important;border-color:transparent!important;border-bottom:2px solid var(--game-frame,#3a3631)!important;color:var(--muted)!important}
@@ -5999,10 +5990,12 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   // The roster exposes its filters only through the existing native dialog.
   // Preserve the entire playstyle line. Decorative rules yield first; only
   // shrink the type when the labels alone exceed the actual available width.
-  const rosterGrid=byId('heroGrid');
-  function fitRosterDeco(){
-    if(!rosterGrid?.clientWidth)return;
-    const rows=[...rosterGrid.querySelectorAll('.ux-decoline')];
+  // The same hero cards appear on Heroes and on Home ("Your heroes"); fit both.
+  const rosterGrid=byId('heroGrid'),cardGrids=[rosterGrid,byId('homeHeroes')].filter(Boolean);
+  function fitRosterDeco(){for(const g of cardGrids)fitDeco(g)}
+  function fitDeco(grid){
+    if(!grid?.clientWidth)return;
+    const rows=[...grid.querySelectorAll('.ux-decoline')];
     for(const row of rows){row.style.removeProperty('font-size');row.removeAttribute('data-deco-compact')}
     const measurements=rows.map(row=>{
       const width=row.clientWidth,style=getComputedStyle(row);
@@ -6027,14 +6020,14 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       }
     }
   }
-  let lastRosterWidth=-1;
-  if(rosterGrid&&typeof ResizeObserver==='function'){
-    const decoObserver=new ResizeObserver(()=>{
-      const width=rosterGrid.clientWidth;
-      if(width!==lastRosterWidth){lastRosterWidth=width;fitRosterDeco()}
+  if(typeof ResizeObserver==='function'){
+    const widths=new Map();
+    const decoObserver=new ResizeObserver(entries=>{
+      for(const e of entries){const g=e.target,width=g.clientWidth;if(width!==widths.get(g)){widths.set(g,width);fitDeco(g)}}
     });
-    decoObserver.observe(rosterGrid);
+    cardGrids.forEach(g=>decoObserver.observe(g));
   }
+  byId('homeHeroes')&&new MutationObserver(()=>fitDeco(byId('homeHeroes'))).observe(byId('homeHeroes'),{childList:true});
   window.addEventListener('resize',fitRosterDeco,{passive:true});
   ux.syncRosterMode=()=>{
     const ids=rosterFilterIds().filter(id=>byId(id).value);
