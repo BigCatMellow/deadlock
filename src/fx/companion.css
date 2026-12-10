@@ -1272,3 +1272,67 @@ html:not(.companion-reduce-motion) #profile .mb-root .mb-card.mb-just.is-owned .
 /* Same-width digits wherever numbers sit in columns or counts. */
 .ux-compare-table td,#companion-item-tooltip .tip-stats,#profile .mb-stage-head small,#profile .mb-summary,#itemCount,.count,.ux-rel-count,.ux-mix,#tracker table,#tracker .pol-rank,.zip-score,#profile .zip-build,.mb-next-alt{font-variant-numeric:tabular-nums}
 
+
+
+/* Home masthead: preserve the existing character art, give the faces the upper
+   two-thirds, and place one authentic Deadlock line over the bottom vignette.
+   Legacy nodes are hidden, not removed, because existing renderers update them. */
+#home .hero-banner,
+#home .hero-banner:has(>[data-fx="city-scene"].ready){
+  position:relative;
+  isolation:isolate;
+  min-height:clamp(250px,32vw,390px);
+  container-type:inline-size;
+  border-color:#a18554;
+}
+#home .hero-banner::after,
+#home .hero-banner:has(>[data-fx="city-scene"].ready)::after{
+  background:linear-gradient(0deg,#101719f7 0%,#101719df 18%,#10171985 42%,#10171928 68%,#10171912 100%);
+}
+#home .hero-banner > :is(.eyebrow,p,.statline,.actions){display:none!important}
+#home .hero-banner .home-title-card{
+  position:absolute;
+  z-index:2;
+  top:75%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:94%;
+  max-width:100%;
+  margin:0;
+  padding:0 8px;
+  text-align:center;
+  color:#f1e4c8;
+  font-family:"Reaver","VALVE Oracle",Georgia,serif!important;
+  font-weight:700;
+  font-size:clamp(1.55rem,4vw,3.2rem);
+  font-size:clamp(1.3rem,7cqi,3.2rem);
+  line-height:1.04;
+  letter-spacing:.015em;
+  text-transform:uppercase;
+  text-shadow:0 2px 8px #000c;
+}
+#home .home-title-card .home-title-lead{
+  display:block;
+  font-size:.43em;
+  letter-spacing:.13em;
+  margin-bottom:.32em;
+  line-height:1.2;
+}
+#home .home-title-card .home-title-lead[hidden]{display:none}
+#home .home-title-card .home-title-main{
+  display:block;
+  overflow-wrap:break-word;
+}
+#home .home-title-card::after{
+  content:"";
+  display:block;
+  width:min(48%,290px);
+  height:20px;
+  margin:.24em auto 0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24'%3E%3Cg fill='none' stroke='%23c6a168' stroke-width='1.4'%3E%3Cpath d='M0 12H132M168 12H300M137 12Q150 0 163 12Q150 24 137 12Z'/%3E%3Ccircle cx='150' cy='12' r='4'/%3E%3Cpath d='M150 0V4M150 20V24M141 3L144 6M159 3L156 6M141 21L144 18M159 21L156 18'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media(max-width:600px){
+  #home .hero-banner,
+  #home .hero-banner:has(>[data-fx="city-scene"].ready){min-height:250px}
+  #home .home-title-card::after{height:15px}
+}
