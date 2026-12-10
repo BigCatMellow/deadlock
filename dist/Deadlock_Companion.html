@@ -571,16 +571,15 @@ html:not(.art-disabled) .item-art:has(img[src]:not(.ready))::before{content:"";p
 .mb-stage-head small{color:var(--muted);white-space:nowrap}
 .mb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,196px),1fr));gap:7px}
 .mb-item{display:flex;align-items:stretch;min-width:0;border:1px solid var(--line);border-left:4px solid var(--mb-color,var(--line));border-radius:8px;background:var(--surface2);overflow:hidden}
-.mb-toggle{display:flex;flex:1;align-items:center;gap:8px;text-align:left;border:0!important;border-radius:0!important;min-width:0!important;min-height:52px!important;padding:7px!important;background:transparent!important;line-height:1.2}
-.mb-toggle:hover{background:color-mix(in srgb,var(--mb-color) 12%,var(--surface2))!important}
-.mb-toggle:focus-visible,.mb-info:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
-.mb-toggle .item-art{width:38px;height:38px;flex:none;margin:0}
+.mb-open{display:flex;flex:1;align-items:center;gap:8px;text-align:left;border:0!important;border-radius:0!important;min-width:0!important;min-height:52px!important;padding:7px!important;background:transparent!important;line-height:1.2}
+.mb-open:hover{background:color-mix(in srgb,var(--mb-color) 12%,var(--surface2))!important}
+.mb-open:focus-visible,.mb-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.mb-open .item-art{width:38px;height:38px;flex:none;margin:0}
 .mb-name{font-size:.9rem;overflow-wrap:anywhere;flex:1;min-width:0}
 .mb-name small{display:block;color:var(--muted);font-weight:400;margin-top:3px;font-size:.72rem}
 .mb-check{font-size:1rem;flex:none;color:var(--muted);font-weight:800;line-height:1}
-.mb-info{border:0!important;border-left:1px solid var(--line)!important;border-radius:0!important;min-width:32px!important;width:32px;min-height:0!important;padding:0!important;font-size:.82rem;background:transparent!important;color:var(--muted)}
 .mb-item.is-owned{border-left-color:var(--muted);background:var(--surface)}
-.mb-item.is-owned .mb-toggle .item-art{filter:grayscale(1);opacity:.45}
+.mb-item.is-owned .mb-open .item-art{filter:grayscale(1);opacity:.45}
 .mb-item.is-owned .mb-name{color:var(--muted);text-decoration:line-through}
 .mb-item.is-owned .mb-check{color:var(--green)}
 .mb-note{font-size:.78rem;color:var(--muted);margin:0}
@@ -795,7 +794,7 @@ html.ux-sidebar-layout{--top:0px;scroll-padding-top:64px}
 .page .hero-banner h1,.page .profile-head h1{color:#f1e4c8}.page .hero-banner h1{font-family:var(--game-head);font-weight:800;text-transform:uppercase;letter-spacing:.01em}
 body.light .page .profile-head h1{color:var(--fg)}
 .top .wordmark,.nav a{font-family:var(--game-head);font-weight:750;text-transform:uppercase;letter-spacing:.04em}.nav a{border-radius:3px}.nav a[aria-current=page]{color:var(--game-active-text);background:var(--game-active);box-shadow:none}
-button:not(.star):not(.ux-hero-open):not(.ux-pick):not(.ux-selection):not(.ux-search-result):not(.ux-shop-tile):not(.itembtn):not(.mb-toggle):not([data-learning-key]):not(.ux-switch),.filelabel{border-radius:3px}
+button:not(.star):not(.ux-hero-open):not(.ux-pick):not(.ux-selection):not(.ux-search-result):not(.ux-shop-tile):not(.itembtn):not(.mb-open):not(.mb-toggle):not([data-learning-key]):not(.ux-switch),.filelabel{border-radius:3px}
 .top-controls button,.actions button,.ux-dialog-footer button,.ux-setting-actions button,.ux-hero-actions button,.ux-segments button,.tabbar button,.ux-modebar button,#filterToggle{font-family:var(--game-head);font-stretch:condensed;font-weight:700;text-transform:uppercase;letter-spacing:.035em}
 .ux-hero-actions button,.ux-setting-actions button,.ux-dialog-footer button:not(.primary),.top-controls button{background:var(--surface2);color:var(--fg);border-color:var(--game-frame)}
 .ux-hero-actions button:hover,.ux-setting-actions button:hover,.ux-dialog-footer button:not(.primary):hover{background:var(--game-hover);border-color:var(--accent)}
@@ -1124,7 +1123,7 @@ html.art-disabled .ux-dialog-body::before{display:none}
     :is([data-fx="scene-wallpaper"],[data-fx="scene-atmosphere"],[data-fx="scene-banner"]) {filter:saturate(.58) sepia(.12)}
     body.light .brand-art.ready{filter:var(--art-grade,saturate(.74) sepia(.10)) drop-shadow(0 0 2px #131313)}
     /* Match the sidebar's selected, slightly askew paper labels. Preserve functional controls. */
-    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]),button.primary:not(.ux-hero-open){
+    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-open,.mb-toggle,[data-learning-key],[aria-pressed]),button.primary:not(.ux-hero-open){
       border-radius:3px;
       font-family:var(--game-head);
       font-weight:750;
@@ -1134,7 +1133,7 @@ html.art-disabled .ux-dialog-body::before{display:none}
       box-shadow:0 4px 9px #0004;
       transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease,box-shadow 140ms ease;
     }
-    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]){
+    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-open,.mb-toggle,[data-learning-key],[aria-pressed]){
       background-color:var(--surface2);
       color:var(--fg);
       border-color:var(--game-frame);
@@ -1161,7 +1160,7 @@ html.art-disabled .ux-dialog-body::before{display:none}
       transform:rotate(1deg);
     }
     @media(hover:hover) and (pointer:fine){
-      :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]):not(:disabled):hover{
+      :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-open,.mb-toggle,[data-learning-key],[aria-pressed]):not(:disabled):hover{
         background-color:var(--game-active);
         color:var(--game-active-text);
         border-color:var(--game-active);
@@ -1173,16 +1172,16 @@ html.art-disabled .ux-dialog-body::before{display:none}
         border-color:var(--game-active);
       }
     }
-    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]):not(:disabled):active,button.primary:not(.ux-hero-open):not(:disabled):active{
+    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-open,.mb-toggle,[data-learning-key],[aria-pressed]):not(:disabled):active,button.primary:not(.ux-hero-open):not(:disabled):active{
       box-shadow:0 1px 3px #0005;
       transform:none;
     }
-    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]):focus-visible,button.primary:not(.ux-hero-open):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]):disabled,button.primary:not(.ux-hero-open):disabled{cursor:not-allowed;transform:none;box-shadow:none}
+    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-open,.mb-toggle,[data-learning-key],[aria-pressed]):focus-visible,button.primary:not(.ux-hero-open):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-open,.mb-toggle,[data-learning-key],[aria-pressed]):disabled,button.primary:not(.ux-hero-open):disabled{cursor:not-allowed;transform:none;box-shadow:none}
     @media(prefers-reduced-motion:reduce){
-      :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]),button.primary:not(.ux-hero-open),#home .hero-banner .actions button:not(.primary){transition:none!important}
+      :is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-open,.mb-toggle,[data-learning-key],[aria-pressed]),button.primary:not(.ux-hero-open),#home .hero-banner .actions button:not(.primary){transition:none!important}
     }
-    .companion-reduce-motion :is(:is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-toggle,[data-learning-key],[aria-pressed]),button.primary:not(.ux-hero-open),#home .hero-banner .actions button:not(.primary)){transition:none!important}
+    .companion-reduce-motion :is(:is(.actions,.proto-actions,.ux-hero-actions,.ux-dialog-footer,.ux-setting-actions,.ux-quick-actions,.zip-chapter-nav) > button:not(.primary,.star,.ux-switch,.ux-hero-open,.itembtn,.ux-pick,.ux-shop-tile,.ux-search-result,.mb-open,.mb-toggle,[data-learning-key],[aria-pressed]),button.primary:not(.ux-hero-open),#home .hero-banner .actions button:not(.primary)){transition:none!important}
 
 /* Navigation and utility controls use the same printed type as the surrounding UI.
    Minimal arrow + label reference: https://uiverse.io/Jedi-hongbin/modern-sloth-8
@@ -1515,22 +1514,20 @@ html.art-disabled #profile .profile-head.proto-profile>.proto-stamp-base{aspect-
 #profile .mb-root .mb-next h3{color:var(--game-title);font-family:var(--game-head);letter-spacing:.06em;text-transform:uppercase}
 #profile .mb-root .mb-grid.mb-picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px;margin-top:4px}
 #profile .mb-root .mb-card{--mb-w:5px;--mb-cream:#e9dfcb;position:relative;display:block;min-width:0;border:0;border-radius:0;background:none;overflow:visible}
-#profile .mb-root .mb-card .mb-toggle{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;padding:0 0 2px!important;min-height:0!important;background:none!important;text-align:center;color:inherit;position:relative}
+#profile .mb-root .mb-card .mb-open{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;padding:0 0 2px!important;min-height:0!important;background:none!important;text-align:center;color:inherit;position:relative}
 #profile .mb-root .mb-card .mb-tier{position:relative;z-index:2;display:flex;align-items:center;gap:0;height:1rem;font:800 .78rem/1 var(--game-head);letter-spacing:.05em;text-transform:uppercase;color:var(--mb-color);white-space:nowrap}
 #profile .mb-root .mb-card .mb-tier::before,#profile .mb-root .mb-card .mb-tier::after{content:"";height:var(--mb-w);background:var(--mb-color)}
 #profile .mb-root .mb-card .mb-tier::before{flex:1;min-width:8px}
 #profile .mb-root .mb-card .mb-tier::after{flex:0 0 10px}
 #profile .mb-root .mb-card .mb-art{display:grid;place-items:center;aspect-ratio:4/3;margin-top:calc(-.5rem - var(--mb-w)/2);padding:14px 10px 26px;background:#171512;border:solid var(--mb-color);border-width:0 var(--mb-w)}
-#profile .mb-root .mb-card .mb-toggle .item-art{width:min(58%,118px);height:auto;aspect-ratio:1;margin:0;border-radius:6px;background:transparent;filter:drop-shadow(0 6px 14px #000a)}
+#profile .mb-root .mb-card .mb-open .item-art{width:min(58%,118px);height:auto;aspect-ratio:1;margin:0;border-radius:6px;background:transparent;filter:drop-shadow(0 6px 14px #000a)}
 #profile .mb-root .mb-card .mb-name{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;min-height:3.1em;margin:-20px -8px 0;padding:9px 8px;border-radius:3px;background:color-mix(in srgb,var(--mb-color) 30%,var(--mb-cream));color:#292622;box-shadow:0 8px 22px #0007;flex:none}
 #profile .mb-root .mb-card .mb-label{font:800 clamp(.82rem,1.35vw,1.05rem)/1.1 var(--game-head);letter-spacing:.03em;text-transform:uppercase}
 #profile .mb-root .mb-card .mb-effect{display:block;margin-top:5px;font-size:.78rem;line-height:1.3;color:#4a443b;font-weight:500}
 #profile .mb-root .mb-card .mb-check{position:absolute;z-index:2;top:calc(1rem + 2px);right:calc(var(--mb-w) + 7px);color:var(--mb-cream);font-size:1.05rem}
-#profile .mb-root .mb-card .mb-info{position:absolute;z-index:3;top:calc(1rem - 2px);left:calc(var(--mb-w) + 3px);width:32px;min-width:32px!important;height:32px;min-height:32px!important;border:0!important;border-radius:50%!important;background:#0000!important;color:var(--mb-cream);font-size:.95rem;padding:0!important}
-#profile .mb-root .mb-card .mb-info:hover{background:#ffffff1a!important}
 #profile .mb-root .mb-card .mb-priority{position:absolute;z-index:3;top:-3px;left:8px;padding:3px 6px 2px;border-radius:2px;background:var(--mb-cream);color:#292622;font:800 .66rem/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-3deg);box-shadow:0 2px 6px #0008}
-#profile .mb-root .mb-card .mb-toggle:hover .mb-art{background:color-mix(in srgb,var(--mb-color) 14%,#171512)}
-#profile .mb-root .mb-card .mb-toggle:focus-visible{outline:3px solid var(--zip-brass,#bca477);outline-offset:4px}
+#profile .mb-root .mb-card .mb-open:hover .mb-art{background:color-mix(in srgb,var(--mb-color) 14%,#171512)}
+#profile .mb-root .mb-card .mb-open:focus-visible{outline:3px solid var(--zip-brass,#bca477);outline-offset:4px}
 #profile .mb-root .mb-card.is-owned .mb-name{background:#9b9488;text-decoration:none}
 #profile .mb-root .mb-card.is-owned .mb-label{text-decoration:line-through}
 #profile .mb-root .mb-card.is-owned .mb-check{color:#82d5a0}
@@ -1550,8 +1547,8 @@ html.art-disabled #profile .mb-root .mb-card .mb-art{aspect-ratio:auto;min-heigh
 @media(min-width:601px){#profile .mb-root .mb-card .mb-art{aspect-ratio:16/10}}
 #profile .mb-root .mb-more-head{margin:0;font:800 .8rem/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 #profile .mb-root .mb-grid.mb-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-#profile .mb-root .mb-tile .mb-toggle{min-height:52px!important;padding:6px 8px!important;gap:10px}
-#profile .mb-root .mb-tile .mb-toggle .item-art{width:40px;height:40px}
+#profile .mb-root .mb-tile .mb-open{min-height:52px!important;padding:6px 8px!important;gap:10px}
+#profile .mb-root .mb-tile .mb-open .item-art{width:40px;height:40px}
 #profile .mb-root .mb-tile .mb-label{display:block;font-weight:650;font-size:.88rem;line-height:1.2}
 #profile .mb-root .mb-tile .mb-meta{margin-top:2px}
 #profile .mb-root .mb-toolbar{justify-content:flex-start}
@@ -1564,7 +1561,6 @@ html.art-disabled #profile .mb-root .mb-card .mb-art{aspect-ratio:auto;min-heigh
   #profile .mb-root .mb-card .mb-label{font-size:clamp(.72rem,3.3vw,.86rem)}
   #profile .mb-root .mb-card .mb-effect{display:none}
   #profile .mb-root .mb-card .mb-priority{font-size:.6rem;left:4px;padding:3px 4px 2px}
-  #profile .mb-root .mb-card .mb-info{top:calc(1rem + 2px);left:var(--mb-w);width:28px;min-width:28px!important;height:28px;min-height:28px!important}
   #profile .mb-root .mb-card .mb-check{right:calc(var(--mb-w) + 4px)}
   #profile .mb-root .mb-card.is-owned .mb-check::after{content:""}
   #profile .mb-root .mb-card .mb-art{aspect-ratio:1}
@@ -1574,17 +1570,14 @@ html.art-disabled #profile .mb-root .mb-card .mb-art{aspect-ratio:auto;min-heigh
   #profile .mb-root .mb-grid.mb-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
   #profile .mb-root .mb-next-alt .mb-grid.mb-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   #profile .mb-root .mb-tile{position:relative;border-left:1px solid var(--line);border-top:4px solid var(--mb-color)}
-  #profile .mb-root .mb-tile .mb-toggle{flex-direction:column;justify-content:flex-start;text-align:center;gap:6px;padding:12px 4px 8px!important}
-  #profile .mb-root .mb-tile .mb-toggle .item-art{width:46px;height:46px}
+  #profile .mb-root .mb-tile .mb-open{flex-direction:column;justify-content:flex-start;text-align:center;gap:6px;padding:12px 4px 8px!important}
+  #profile .mb-root .mb-tile .mb-open .item-art{width:46px;height:46px}
   #profile .mb-root .mb-tile .mb-name{flex:none;width:100%;overflow-wrap:normal;word-break:normal;hyphens:none}
   #profile .mb-root .mb-tile .mb-label{font-size:.76rem;line-height:1.15}
   #profile .mb-root .mb-tile :is(.mb-meta,.mb-effect){display:none}
-  #profile .mb-root .mb-tile:not(.is-owned) .mb-check{display:none}
-  #profile .mb-root .mb-tile .mb-check{position:absolute;top:4px;left:4px;font-size:.75rem}
   #profile .mb-root .mb-card .mb-num{left:7px;bottom:22px;font-size:.6rem}
   #profile .mb-root .mb-tile .mb-num{display:block;position:absolute;top:6px;left:7px;font:800 .6rem/1 var(--game-head);letter-spacing:.04em;color:color-mix(in srgb,currentColor 45%,transparent);pointer-events:none}
   #profile .mb-root .mb-tile.is-owned .mb-num{display:none}
-  #profile .mb-root .mb-tile .mb-info{position:absolute;top:0;right:0;width:28px;height:28px;min-height:28px!important;border-left:0!important;background:transparent!important}
 }
 
 /* Items tab: the shop uses the Builds item cards. Each category is a header line in its
@@ -1613,6 +1606,39 @@ html.art-disabled #items .ux-shop-mat{aspect-ratio:auto;height:40px;padding:0}
   #items .ux-shop-name{font-size:clamp(.64rem,3vw,.74rem)}
 }
 
+/* Build cards: tapping a card opens its details (with Mark as owned); the circle in the
+   corner marks it owned directly. 44px hit area around a small circle. */
+#profile .mb-item{position:relative}
+#profile .mb-root .mb-toggle{position:absolute;z-index:3;top:calc(1rem - 6px);right:0;display:grid;place-items:center;width:44px;height:44px;min-width:44px!important;min-height:44px!important;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;color:var(--mb-cream,#e9dfcb);flex:none}
+#profile .mb-root .mb-toggle .mb-check{display:grid;place-items:center;width:22px;height:22px;border:2px solid currentColor;border-radius:50%;font:800 .8rem/1 var(--game-head);color:inherit;background:#0006;transform:none;padding:0}
+#profile .mb-root .mb-toggle:hover .mb-check{background:#ffffff26}
+#profile .mb-root .mb-item.is-owned .mb-toggle .mb-check{background:#82d5a0;border-color:#82d5a0;color:#14251b}
+#profile .mb-root .mb-item.is-owned .mb-toggle .mb-check::after{content:none}
+#profile .mb-root .mb-tile .mb-toggle{top:50%;right:2px;transform:translateY(-50%);color:var(--muted)}
+#profile .mb-root .mb-tile .mb-open{padding-right:44px!important}
+#companion-item-tooltip .tip-own{display:block;width:100%;margin-top:11px;min-height:44px;font:800 .9rem/1 var(--game-head);letter-spacing:.05em;text-transform:uppercase;border-radius:3px;background:#e9dfcb;color:#292622;border:0}
+#companion-item-tooltip .tip-own:hover{background:#f6eedd}
+/* Phones: the toolbar is two tidy rows (Hide owned; then two equal buttons). */
+@media(max-width:600px){
+  #profile .mb-root .mb-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #profile .mb-root .mb-toolbar>:first-child{grid-column:1/-1}
+  #profile .mb-root .mb-toolbar>button{width:100%;margin:0;min-height:44px}
+  #profile .mb-root .mb-tile .mb-toggle{top:-6px;right:-6px;transform:none;width:40px;height:40px;min-width:40px!important;min-height:40px!important}
+  #profile .mb-root .mb-tile .mb-toggle .mb-check{width:18px;height:18px;font-size:.66rem}
+  #profile .mb-root .mb-tile .mb-open{padding:28px 4px 8px!important}
+  #profile .mb-root .mb-tile .mb-num{top:6px;left:6px;font-size:.55rem}
+
+  #profile .mb-root .mb-card .mb-open .item-art{width:min(52%,118px)}
+  #profile .mb-root .mb-card .mb-toggle .mb-check{width:20px;height:20px}
+}
+/* Card circle sits snug in the frame's top-right inner corner: 3px inside the side and
+   top lines. The 44px hit box is centred on the circle (--mb-dot is the circle size). */
+#profile .mb-root .mb-card{--mb-dot:22px}
+#profile .mb-root .mb-card .mb-toggle{top:calc(.5rem + var(--mb-w) / 2 + 3px - (44px - var(--mb-dot)) / 2);right:calc(var(--mb-w) + 3px - (44px - var(--mb-dot)) / 2)}
+#profile .mb-root .mb-card .mb-toggle .mb-check{width:var(--mb-dot);height:var(--mb-dot)}
+@media(max-width:600px){#profile .mb-root .mb-card{--mb-dot:20px}}
+/* Centre the circle exactly in its hit box, whatever the button's inherited layout. */
+#profile .mb-root .mb-toggle .mb-check{position:absolute;inset:0;margin:auto}
 
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
@@ -5237,6 +5263,8 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     const item=I.get(name),label=item?LABELS[COLORS.indexOf(item.color)]:'';
     const card=make('div','mb-item mb-'+kind+(marked?' is-owned':'')+(priority?' is-best':''));
     card.style.setProperty('--mb-color',PAINT[COLORS.indexOf(item?.color)]||'var(--line)');
+    // The card opens the item's details (which offer Mark as owned); the corner circle
+    // marks it owned directly.
     const toggle=button('', 'mb-toggle',()=>{
       if(!item)return;
       saved[currentHero.id]=toggleOwned(saved[currentHero.id]||[],name);persistMatch();
@@ -5248,25 +5276,21 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       const styleName=document.getElementById('profileStyle')?.selectedOptions?.[0]?.textContent||'';
       document.dispatchEvent(new CustomEvent('companion:owned',{detail:{hero:currentHero.id,heroName:currentHero.name,style:styleName,name,owned:nowOwned,done:m.complete.length,total:m.names.length,img:card?.querySelector('img')?.currentSrc||''}}));
     });
-    toggle.dataset.matchName=name;toggle.dataset.matchGroup=group;if(item)toggle.dataset.itemTip=name;toggle.setAttribute('aria-pressed',String(marked));
-    toggle.setAttribute('aria-label',(marked?'Remove from owned: ':'Mark as owned: ')+name+(item?', '+(item.tier===5?'Legendary':'Tier '+item.tier)+' '+label:'')+(priority?', best fit':''));
+    toggle.dataset.matchName=name;toggle.dataset.matchGroup=group;toggle.dataset.tipOwn='';toggle.setAttribute('aria-pressed',String(marked));
+    toggle.setAttribute('aria-label',(marked?'Remove from owned: ':'Mark as owned: ')+name);
+    const check=make('span','mb-check',marked?'✓':'');check.setAttribute('aria-hidden','true');toggle.append(check);
+    const open=button('', 'mb-open',()=>{});
+    if(item){open.dataset.item=name;open.setAttribute('aria-label',name+', '+(item.tier===5?'Legendary':'Tier '+item.tier)+' '+label+(priority?', best fit':'')+(marked?', owned':'')+'. Show details')}
     const art=make('span','mb-art');art.setAttribute('aria-hidden','true');if(item){art.innerHTML=itemArt(item);art.append(make('span','mb-num',item.tier===5?'L':'T'+item.tier))}else art.textContent='—';
     const title=make('span','mb-name');title.append(make('span','mb-label',name));
     if(kind==='tile'&&item)title.append(make('small','mb-meta',tierText(item)+' · '+label));
     if(brief&&item)title.append(make('small','mb-effect',item.effect));
-    const check=make('span','mb-check',marked?'✓':'○');check.setAttribute('aria-hidden','true');
     if(kind==='card'){
-      const tier=make('span','mb-tier');tier.setAttribute('aria-hidden','true');
-      toggle.append(tier);
-      if(priority){const best=make('span','mb-priority','Best fit');best.setAttribute('aria-hidden','true');toggle.append(best)}
+      const tier=make('span','mb-tier');tier.setAttribute('aria-hidden','true');open.append(tier);
+      if(priority){const best=make('span','mb-priority','Best fit');best.setAttribute('aria-hidden','true');open.append(best)}
     }
-    toggle.append(art,title,check);if(!item)toggle.disabled=true;
-    card.append(toggle);
-    if(item){
-      const details=button('ⓘ','mb-info',()=>{});details.dataset.item=name;
-      details.setAttribute('aria-label','Item details: '+name);
-      card.append(details);
-    }
+    open.append(art,title);if(!item){open.disabled=true;toggle.disabled=true}
+    card.dataset.tipOwner='';card.append(open,toggle);
     return card;
   }
   function itemGrid(names,owned,group,opts={},cls='mb-grid'){
@@ -6602,6 +6626,14 @@ window.DeadlockHandbookSources={
         tip.append(list);
         tip.append(node('p','tip-note','Default stats · Dec 8, 2026 snapshot'));
       }else tip.append(node('p','tip-note',item.limited?'Exact effect or trigger not verified.':'Exact numerical stats not yet verified.'));
+      // A build card pairs its details with an ownership toggle; offer it here too.
+      const own=b.closest('[data-tip-owner]')?.querySelector('[data-tip-own]');
+      if(own&&!own.disabled){
+        const owned=own.getAttribute('aria-pressed')==='true';
+        const action=node('button','tip-own',owned?'✓ Owned · remove':'Mark as owned');action.type='button';
+        action.addEventListener('click',()=>{hide();own.click()});
+        tip.append(action);
+      }
     }
     const ids=new Set((b.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean));ids.add(tip.id);b.setAttribute('aria-describedby',[...ids].join(' '));
     tip.hidden=false;position(b);if(supportsPopover)tip.showPopover();

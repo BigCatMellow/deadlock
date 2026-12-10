@@ -72,6 +72,14 @@
         tip.append(list);
         tip.append(node('p','tip-note','Default stats · Dec 8, 2026 snapshot'));
       }else tip.append(node('p','tip-note',item.limited?'Exact effect or trigger not verified.':'Exact numerical stats not yet verified.'));
+      // A build card pairs its details with an ownership toggle; offer it here too.
+      const own=b.closest('[data-tip-owner]')?.querySelector('[data-tip-own]');
+      if(own&&!own.disabled){
+        const owned=own.getAttribute('aria-pressed')==='true';
+        const action=node('button','tip-own',owned?'✓ Owned · remove':'Mark as owned');action.type='button';
+        action.addEventListener('click',()=>{hide();own.click()});
+        tip.append(action);
+      }
     }
     const ids=new Set((b.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean));ids.add(tip.id);b.setAttribute('aria-describedby',[...ids].join(' '));
     tip.hidden=false;position(b);if(supportsPopover)tip.showPopover();
