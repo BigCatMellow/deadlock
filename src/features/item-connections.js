@@ -63,7 +63,8 @@
   if(typeof module==='object'&&module.exports){module.exports={COMPONENTS,UPGRADES,relations};return}
 
   const LABEL={from:'Builds from',into:'Upgrades into',similar:'Similar',works:'Works with'};
-  let selected='',panel=null,lines=null;
+  // collapsed: the panel is tucked into a small bar; the highlights stay. Kept while browsing.
+  let selected='',panel=null,lines=null,collapsed=false;
   const grid=()=>document.getElementById('itemGrid');
   const tiles=()=>[...(grid()?.querySelectorAll('.ux-shop-tile')||[])];
   const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('companion-reduce-motion');
@@ -94,6 +95,12 @@
     const b=make('button','ux-rel-chip',name);b.type='button';b.dataset.kind=kind;
     b.addEventListener('click',()=>{select(name,true)});return b;
   }
+  function setCollapsed(v){
+    collapsed=v;if(!panel)return;panel.classList.toggle('is-collapsed',v);
+    const hide=panel.querySelector('.ux-rel-hide');
+    hide.textContent=v?'Show':'Hide';hide.setAttribute('aria-expanded',String(!v));
+    hide.setAttribute('aria-label',(v?'Show':'Hide')+' connection list (highlights stay on)');
+  }
   function select(name,scroll){
     const all=typeof I!=='undefined'?I:null;const rel=all&&relations(name,all);if(!rel)return;
     clear();selected=name;const g=grid();g.classList.add('ux-focus');
@@ -108,7 +115,9 @@
     const title=make('h3','',name);
     const details=make('button','ux-rel-details','Details');details.type='button';details.addEventListener('click',()=>{if(typeof openItem==='function')openItem(name)});
     const close=make('button','ux-rel-close','✕');close.type='button';close.setAttribute('aria-label','Clear selection');close.addEventListener('click',()=>{const t=tiles().find(x=>x.dataset.itemTip===name);clear();t?.focus()});
-    head.append(title,details,close);panel.append(head);
+    const hide=make('button','ux-rel-hide','');hide.type='button';
+    hide.addEventListener('click',()=>setCollapsed(!collapsed));
+    head.append(title,details,hide,close);panel.append(head);
     const body=make('div','ux-rel-groups');let count=0;
     for(const kind of ['from','into','similar','works']){
       if(!rel[kind].length)continue;count+=rel[kind].length;
@@ -119,7 +128,8 @@
     const note=make('p','ux-rel-note',(rel.from.length||rel.into.length?'Upgrade paths from the Deadlock Wiki. ':'')+'Similar and Works with are suggestions from item tags.');
     panel.append(body,note);
     const live=make('p','ux-rel-live',name+' selected. '+['from','into','similar','works'].filter(k=>rel[k].length).map(k=>LABEL[k]+': '+rel[k].join(', ')).join('. ')+'.');live.setAttribute('role','status');panel.append(live);
-    document.body.append(panel);document.body.classList.add('ux-rel-open');
+    const count_=make('span','ux-rel-count',count?count+' connected':'No connections');count_.setAttribute('aria-hidden','true');title.after(count_);
+    document.body.append(panel);document.body.classList.add('ux-rel-open');setCollapsed(collapsed);
     requestAnimationFrame(()=>drawLines(rel));
     if(scroll){const t=tiles().find(x=>x.dataset.itemTip===name);t?.scrollIntoView({block:'center',behavior:reduce()?'auto':'smooth'});t?.focus({preventScroll:true})}
   }

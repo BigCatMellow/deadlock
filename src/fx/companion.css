@@ -1146,4 +1146,27 @@ html:not(.companion-reduce-motion) #itemGrid .ux-shop-tile[data-rel="self"]{tran
   .ux-rel-note{display:none}
   #itemGrid .ux-rel{font-size:.5rem;padding:2px 4px}
 }
+/* Connections panel can be tucked away: the highlights and lines stay, only the list hides.
+   Mid-size screens get the compact layout so the panel covers less of the grid. */
+.ux-rel-count{font-size:.75rem;color:var(--muted);white-space:nowrap}
+.ux-rel-hide{min-width:56px}
+.ux-rel-panel.is-collapsed{max-height:none;overflow:visible;padding-block:8px}
+.ux-rel-panel.is-collapsed .ux-rel-head{margin:0}
+.ux-rel-panel.is-collapsed :is(.ux-rel-groups,.ux-rel-note){display:none}
+.ux-rel-panel.is-collapsed .ux-rel-head h3{font-size:.95rem}
+@media(max-width:1180px){
+  .ux-rel-panel{width:min(460px,calc(100vw - 24px));right:12px;bottom:12px;max-height:38vh;padding:10px 12px}
+  .ux-rel-head h3{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .ux-rel-head button{min-height:36px;padding:4px 10px}
+  .ux-rel-groups{gap:5px}
+  .ux-rel-row{grid-template-columns:72px minmax(0,1fr);align-items:center;gap:6px}
+  .ux-rel-label{font-size:.6rem;line-height:1.1}
+  .ux-rel-list{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+  .ux-rel-chip{flex:none;min-height:34px;padding:4px 9px;font-size:.8rem;white-space:nowrap}
+  .ux-rel-note{display:none}
+}
+@media(max-width:760px){
+  .ux-rel-panel{left:8px;right:8px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .ux-rel-count{display:none}
+}
 

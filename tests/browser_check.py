@@ -551,6 +551,14 @@ with sync_playwright() as p:
         panel.get_by_role("button", name="Titanic Magazine").click()
         page.wait_for_function("document.querySelector('#itemGrid .ux-shop-tile[data-rel=self]')?.dataset.itemTip === 'Titanic Magazine'")
         assert page.locator("#itemGrid .ux-shop-tile[data-rel='from']").evaluate_all("ts => ts.map(t => t.dataset.itemTip)") == ["Extended Magazine"]
+        # Hide tucks the list away but keeps the highlights; Show brings it back.
+        panel.locator(".ux-rel-hide").click()
+        assert panel.evaluate("p => p.classList.contains('is-collapsed')")
+        assert not panel.locator(".ux-rel-groups").is_visible()
+        assert page.evaluate("document.getElementById('itemGrid').classList.contains('ux-focus')")
+        assert page.locator("#itemGrid .ux-shop-tile[data-rel='from']").count() == 1
+        panel.locator(".ux-rel-hide").click()
+        assert panel.locator(".ux-rel-groups").is_visible()
         page.keyboard.press("Escape")
         page.wait_for_function("!document.getElementById('itemGrid').classList.contains('ux-focus') && !document.querySelector('.ux-rel-panel')")
         assert not page.locator("#itemDialog").is_visible()
