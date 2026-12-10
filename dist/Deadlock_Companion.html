@@ -5241,7 +5241,8 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       if(Array.isArray(raw[h.id]))saved[h.id]=unique(raw[h.id].filter(n=>typeof n==='string'&&I.has(n)));
     }
   }catch{}
-  let missingOnly=false, liveRoot=null, livePanel=null, liveKey='';
+  let missingOnly=false, liveRoot=null, livePanel=null, liveKey='', settleTimer=null;
+  const SETTLE_MS=1000;
   function persistMatch(){try{localStorage.setItem(STORAGE,JSON.stringify(saved))}catch{}}
   window.companionMatchData={
     get:()=>JSON.parse(JSON.stringify(saved)),
@@ -5268,11 +5269,19 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     const toggle=button('', 'mb-toggle',()=>{
       if(!item)return;
       saved[currentHero.id]=toggleOwned(saved[currentHero.id]||[],name);persistMatch();
-      render(liveRoot,{name,group});
       const nowOwned=(saved[currentHero.id]||[]).includes(name),stagesNow=buildStyle==='hybrid'?currentHero.stages:altBuild(currentHero,buildStyle);
       const m=buildModel(stagesNow,saved[currentHero.id]||[],n=>I.get(n));
-      const card=[...liveRoot.querySelectorAll('[data-match-name]')].find(el=>el.dataset.matchName===name&&el.dataset.matchGroup===group)?.closest('.mb-item');
-      card?.classList.add('mb-just');
+      // Show the new state on every copy of this item right away, then hold the layout
+      // for a moment so the player sees the tick before cards move or hide.
+      for(const t of liveRoot.querySelectorAll('.mb-toggle[data-match-name]')){
+        if(t.dataset.matchName!==name)continue;
+        t.setAttribute('aria-pressed',String(nowOwned));t.setAttribute('aria-label',(nowOwned?'Remove from owned: ':'Mark as owned: ')+name);
+        const c=t.closest('.mb-item');c.classList.toggle('is-owned',nowOwned);c.classList.add('mb-just');
+        const mark=t.querySelector('.mb-check');if(mark)mark.textContent=nowOwned?'✓':'';
+      }
+      const card=toggle.closest('.mb-item'),hero=currentHero.id,root=liveRoot;
+      clearTimeout(settleTimer);
+      settleTimer=setTimeout(()=>{settleTimer=null;if(root.isConnected&&currentHero?.id===hero)render(root,{name,group})},SETTLE_MS);
       const styleName=document.getElementById('profileStyle')?.selectedOptions?.[0]?.textContent||'';
       document.dispatchEvent(new CustomEvent('companion:owned',{detail:{hero:currentHero.id,heroName:currentHero.name,style:styleName,name,owned:nowOwned,done:m.complete.length,total:m.names.length,img:card?.querySelector('img')?.currentSrc||''}}));
     });
@@ -5307,6 +5316,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       .sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).slice(0,count).map(r=>r.name);
   }
   function render(root,focus){
+    clearTimeout(settleTimer);settleTimer=null;
     if(!root||!currentHero||profileTab!=='builds')return;
     const h=currentHero,stages=buildStyle==='hybrid'?h.stages:altBuild(h,buildStyle);
     const marked=saved[h.id]||[],owned=new Set(marked),lookup=n=>I.get(n);
