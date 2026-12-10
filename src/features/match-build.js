@@ -77,13 +77,13 @@
     });
     toggle.dataset.matchName=name;toggle.dataset.matchGroup=group;if(item)toggle.dataset.itemTip=name;toggle.setAttribute('aria-pressed',String(marked));
     toggle.setAttribute('aria-label',(marked?'Remove from owned: ':'Mark as owned: ')+name+(item?', '+(item.tier===5?'Legendary':'Tier '+item.tier)+' '+label:'')+(priority?', best fit':''));
-    const art=make('span','mb-art');art.setAttribute('aria-hidden','true');if(item)art.innerHTML=itemArt(item);else art.textContent='—';
+    const art=make('span','mb-art');art.setAttribute('aria-hidden','true');if(item){art.innerHTML=itemArt(item);art.append(make('span','mb-num',item.tier===5?'L':'T'+item.tier))}else art.textContent='—';
     const title=make('span','mb-name');title.append(make('span','mb-label',name));
     if(kind==='tile'&&item)title.append(make('small','mb-meta',tierText(item)+' · '+label));
     if(brief&&item)title.append(make('small','mb-effect',item.effect));
     const check=make('span','mb-check',marked?'✓':'○');check.setAttribute('aria-hidden','true');
     if(kind==='card'){
-      const tier=make('span','mb-tier'),tag=make('span','mb-tier-tag');tag.append(make('span','mb-tier-n',item?tierText(item):'Unlisted'));if(item)tag.append(make('span','mb-tier-c',' · '+label));tier.append(tag);tier.setAttribute('aria-hidden','true');
+      const tier=make('span','mb-tier');tier.setAttribute('aria-hidden','true');
       toggle.append(tier);
       if(priority){const best=make('span','mb-priority','Best fit');best.setAttribute('aria-hidden','true');toggle.append(best)}
     }

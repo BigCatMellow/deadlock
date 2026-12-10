@@ -977,7 +977,7 @@ html.art-disabled #profile .profile-head.proto-profile>.proto-stamp-base{aspect-
 #profile .mb-root .mb-grid.mb-picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px;margin-top:4px}
 #profile .mb-root .mb-card{--mb-w:5px;--mb-cream:#e9dfcb;position:relative;display:block;min-width:0;border:0;border-radius:0;background:none;overflow:visible}
 #profile .mb-root .mb-card .mb-toggle{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;padding:0 0 2px!important;min-height:0!important;background:none!important;text-align:center;color:inherit;position:relative}
-#profile .mb-root .mb-card .mb-tier{position:relative;z-index:2;display:flex;align-items:center;gap:6px;height:1rem;font:800 .78rem/1 var(--game-head);letter-spacing:.05em;text-transform:uppercase;color:var(--mb-color);white-space:nowrap}
+#profile .mb-root .mb-card .mb-tier{position:relative;z-index:2;display:flex;align-items:center;gap:0;height:1rem;font:800 .78rem/1 var(--game-head);letter-spacing:.05em;text-transform:uppercase;color:var(--mb-color);white-space:nowrap}
 #profile .mb-root .mb-card .mb-tier::before,#profile .mb-root .mb-card .mb-tier::after{content:"";height:var(--mb-w);background:var(--mb-color)}
 #profile .mb-root .mb-card .mb-tier::before{flex:1;min-width:8px}
 #profile .mb-root .mb-card .mb-tier::after{flex:0 0 10px}
@@ -999,8 +999,10 @@ html.art-disabled #profile .profile-head.proto-profile>.proto-stamp-base{aspect-
 #profile .mb-root .item-art:has(img.ready) .art-fallback{visibility:hidden}
 /* Artwork off: no icon, so the mat shrinks to a short framed strip above the name. */
 /* Light theme: the tier text sits on the pale panel, so ink it darker (the frame keeps the shop colour). */
-/* The tier reads as a tag in the shop colour set into the frame line (legible on any panel). */
-#profile .mb-root .mb-card .mb-tier-tag{padding:3px 6px 2px;border-radius:2px;background:var(--mb-color);color:#1b1813}
+/* Tier sits faded in the mat's corner, like the ability cards' numbers. */
+#profile .mb-root .mb-card .mb-art{position:relative}
+#profile .mb-root .mb-num{display:none}
+#profile .mb-root .mb-card .mb-num{display:block;position:absolute;left:10px;bottom:24px;font:800 clamp(1.3rem,2.4vw,2rem)/1 var(--game-head);color:#e9dfcb40;pointer-events:none}
 html.art-disabled #profile .mb-root .mb-card .mb-art{aspect-ratio:auto;min-height:0;height:46px;padding:0}
 #profile .mb-root .mb-next-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px;align-items:start;margin-top:4px}
 #profile .mb-root .mb-next-alt{display:grid;gap:8px;align-content:start}
@@ -1018,8 +1020,6 @@ html.art-disabled #profile .mb-root .mb-card .mb-art{aspect-ratio:auto;min-heigh
 @media(max-width:600px){
   #profile .mb-root .mb-grid.mb-picks{gap:22px 10px}
   #profile .mb-root .mb-card{--mb-w:4px}
-  #profile .mb-root .mb-card .mb-tier{font-size:.72rem}
-  #profile .mb-root .mb-card .mb-tier-c{display:none}
   #profile .mb-root .mb-card .mb-art{padding:10px 6px 22px}
   #profile .mb-root .mb-card .mb-name{margin-inline:-3px;padding:8px 3px;min-height:3.3em}
   #profile .mb-root .mb-card .mb-label{font-size:clamp(.72rem,3.3vw,.86rem)}
@@ -1042,6 +1042,9 @@ html.art-disabled #profile .mb-root .mb-card .mb-art{aspect-ratio:auto;min-heigh
   #profile .mb-root .mb-tile :is(.mb-meta,.mb-effect){display:none}
   #profile .mb-root .mb-tile:not(.is-owned) .mb-check{display:none}
   #profile .mb-root .mb-tile .mb-check{position:absolute;top:4px;left:4px;font-size:.75rem}
+  #profile .mb-root .mb-card .mb-num{left:7px;bottom:20px;font-size:1.05rem}
+  #profile .mb-root .mb-tile .mb-num{display:block;position:absolute;top:5px;left:7px;font:800 .9rem/1 var(--game-head);color:color-mix(in srgb,currentColor 35%,transparent);pointer-events:none}
+  #profile .mb-root .mb-tile.is-owned .mb-num{display:none}
   #profile .mb-root .mb-tile .mb-info{position:absolute;top:0;right:0;width:28px;height:28px;min-height:28px!important;border-left:0!important;background:transparent!important}
 }
 
