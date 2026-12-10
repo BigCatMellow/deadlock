@@ -317,17 +317,18 @@ with sync_playwright() as p:
             assert rows.locator(".proto-ability-detail").evaluate_all("nodes=>nodes.map(n=>n.dataset.abilitySlot)")==["Ability 01","Ability 02","Ability 03","Ability 04"]
             assert rows.locator(".proto-ability-name").all_text_contents()==page.evaluate("currentHero.abilities.map(a=>a.name)")
             assert rows.locator(".proto-ability-copy p").all_text_contents()==page.evaluate("currentHero.abilities.map(a=>a.effect)")
-            # Reference composition: top rule joins left border, right rule starts
-            # below the name, cream banner overlaps the reserved lower frame band.
+            # Reference composition: top rule joins left border, the name sits a short
+            # line in from the corner, the right rule turns down from the corner, and
+            # the cream banner overlaps the reserved lower frame band.
             geometry=rows.evaluate_all("""rows=>rows.map(row=>{
                 const art=row.querySelector('.proto-ability-art-field'),icon=row.querySelector('.proto-ability-detail'),banner=row.querySelector('.proto-ability-copy'),caption=row.querySelector('.proto-ability-caption'),name=row.querySelector('.proto-ability-name');
                 const a=art.getBoundingClientRect(),i=icon.getBoundingClientRect(),b=banner.getBoundingClientRect(),r=row.getBoundingClientRect(),n=name.getBoundingClientRect(),c=caption.getBoundingClientRect();
-                const css=getComputedStyle(art),ink=css.borderLeftColor,band=getComputedStyle(banner),right=getComputedStyle(art,'::after'),top=getComputedStyle(caption,'::before');
+                const css=getComputedStyle(art),ink=css.borderLeftColor,band=getComputedStyle(banner),right=getComputedStyle(art,'::after'),top=getComputedStyle(caption,'::before'),tail=getComputedStyle(caption,'::after');
                 const near=(x,y)=>Math.abs(x-y)<=2;
                 return {check:near(a.left,r.left)&&near(a.right+parseFloat(css.borderLeftWidth),r.right)&&i.width>=44&&near(i.width,i.height)&&Math.abs(i.left+i.width/2-(a.left+parseFloat(css.borderLeftWidth)+(a.width-parseFloat(css.borderLeftWidth))/2))<=2&&
                     near(c.left,a.left)&&near(c.top,a.top)&&parseFloat(top.height)>0&&top.backgroundColor===ink&&
-                    parseFloat(right.top)>parseFloat(top.height)&&right.backgroundColor===ink&&
-                    n.right<=c.right+1&&n.left>=c.left&&n.width>0&&n.bottom<=a.top+parseFloat(right.top)+2&&
+                    parseFloat(right.top)===0&&right.backgroundColor===ink&&tail.backgroundColor===ink&&parseFloat(tail.width)>=8&&
+                    n.right<=c.right-parseFloat(tail.width)+1&&n.left>=c.left&&n.width>0&&
                     i.bottom<=b.top+1&&b.left<a.left&&b.right>a.right&&b.top<a.bottom&&b.bottom>=a.bottom-2&&
                     parseFloat(css.borderLeftWidth)>=6&&band.backgroundColor===ink&&band.color!==ink,
                     art:a.toJSON(),icon:i.toJSON(),banner:b.toJSON(),row:r.toJSON(),name:n.toJSON(),caption:c.toJSON(),rightTop:right.top};
