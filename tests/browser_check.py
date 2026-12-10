@@ -713,6 +713,9 @@ with sync_playwright() as p:
         assert own.inner_text().lower() == "mark as owned"
         own.click()
         page.wait_for_function("n => (companionMatchData.get().wraith || []).includes(n)", arg=name)
+        # Owned items carry the ink stamp across the icon.
+        stamp = page.evaluate("n => { const t = document.querySelector('.mb-picks .mb-toggle[data-match-name=\"' + n + '\"]'); return getComputedStyle(t.closest('.mb-item').querySelector('.mb-art'), '::after').content }", name)
+        assert stamp == '"OWNED"', stamp
         assert not tip.is_visible()
         # The corner circle toggles ownership directly (here: back off).
         circle = page.locator(f'.mb-picks .mb-toggle[data-match-name="{name}"]').first
