@@ -25,6 +25,9 @@
   const itemStats={"Close Quarters":[["+20%","Melee resistance"],["+20%","Weapon damage within 15 m"]],"Extended Magazine":[["+30%","Max ammo"],["+8%","Weapon damage"]],"Extra Health":[["+210","Bonus health"]],"Extra Spirit":[["+10","Spirit power"]],"High-Velocity Rounds":[["+45%","Bullet velocity"],["+8%","Weapon damage"]],"Rapid Rounds":[["+9%","Fire rate"]]};
   let anchor=null,shownName='',timer=null,pointerKind='mouse';
   const target=e=>e instanceof Element?e.closest('button[data-item],button[data-item-tip],button[data-ability-tip]'):null;
+  // data-tip-hover="off": details open on click/tap only (no hover or focus pop-ups), and stay
+  // open until the player clicks elsewhere, presses Escape or clicks the same item again.
+  const clickOnly=b=>b?.dataset.tipHover==='off';
   const itemFor=b=>b&&I.get(b.dataset.itemTip||b.dataset.item);
   const contentFor=b=>b?.dataset.abilityTip?{name:b.dataset.abilityTip,effect:b.dataset.abilityEffect,ability:true}:itemFor(b);
   const node=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n};
@@ -87,7 +90,7 @@
   }
   function activate(b){
     if(!contentFor(b))return;
-    if(pointerKind==='touch'&&anchor===b&&!tip.hidden){hide();return}
+    if((pointerKind==='touch'||clickOnly(b))&&anchor===b&&!tip.hidden){hide();return}
     show(b);
   }
   document.addEventListener('pointerdown',e=>{
@@ -99,7 +102,7 @@
     pointerKind=e.pointerType||'mouse';
     if(tip.contains(e.target)){hover.cancel();clearTimer();return}
     const b=target(e.target);
-    if(!b||!contentFor(b)||b.disabled)return;
+    if(!b||!contentFor(b)||b.disabled||clickOnly(b))return;
     if(anchor===b&&!tip.hidden){clearTimer();return}
     if(anchor)hide();
     hover.start(b);
@@ -112,15 +115,16 @@
     if(e.pointerType==='touch')return;
     const b=target(e.target);
     if(b&&b===hover.target&&!b.contains(e.relatedTarget))hover.cancel();
+    if(clickOnly(anchor))return;
     if(b&&b===anchor&&!b.contains(e.relatedTarget)&&!tip.contains(e.relatedTarget))later();
     else if(tip.contains(e.target)&&!tip.contains(e.relatedTarget)&&!anchor?.contains(e.relatedTarget))later();
   });
   document.addEventListener('focusin',e=>{
     const b=target(e.target);
-    if(b){if(pointerKind==='keyboard')show(b)}
+    if(b){if(pointerKind==='keyboard'&&!clickOnly(b))show(b)}
     else if((anchor||hover.target)&&!tip.contains(e.target))hide();
   });
-  document.addEventListener('focusout',e=>{if(target(e.target)===anchor&&!tip.contains(e.relatedTarget))hide()});
+  document.addEventListener('focusout',e=>{if(target(e.target)===anchor&&!tip.contains(e.relatedTarget)&&!(clickOnly(anchor)&&!e.relatedTarget))hide()});
   document.addEventListener('keydown',e=>{
     pointerKind='keyboard';
     if(e.key==='Escape'){hover.cancel();if(anchor){hide();e.preventDefault();e.stopImmediatePropagation()}}

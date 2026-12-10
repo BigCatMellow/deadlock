@@ -524,25 +524,13 @@ with sync_playwright() as p:
         tile.scroll_into_view_if_needed()
         page.mouse.move(1, 1)
         tip = page.locator("#companion-item-tooltip")
+        # Items tiles have no hover or focus pop-up: clicking selects the item instead.
         tile.hover()
-        page.wait_for_timeout(100)
-        assert not tip.is_visible(), "tooltip opened before hover delay"
-        page.mouse.move(1, 1)
-        page.wait_for_timeout(550)
-        assert not tip.is_visible(), "abandoned hover opened a tooltip"
-        tile.hover()
-        tip.wait_for(state="visible")
-        assert tip.locator("h3").text_content() == tile.get_attribute("data-item-tip"), (tip.locator("h3").text_content(), tile.get_attribute("data-item-tip"))
-        assert "+30%" in tip.locator(".tip-stats").inner_text()
-        assert "+8%" in tip.locator(".tip-stats").inner_text()
-        assert "Hero shortlists" not in tip.inner_text()
-        assert not page.locator("#itemDialog").is_visible()
-        assert tile.get_attribute("aria-describedby") == "companion-item-tooltip"
-        bounds = tip.bounding_box()
-        assert bounds["x"] >= 0 and bounds["x"] + bounds["width"] <= width
-        assert bounds["y"] >= 0 and bounds["y"] + bounds["height"] <= height
-        page.keyboard.press("Escape")
-        assert not tip.is_visible()
+        page.wait_for_timeout(800)
+        assert not tip.is_visible(), "Items tile opened a hover pop-up"
+        tile.focus()
+        page.wait_for_timeout(200)
+        assert not tip.is_visible(), "Items tile opened a focus pop-up"
         # Selecting an item lights up its upgrade path and related items; the rest fade.
         page.mouse.move(1, 1)
         tile.click()
@@ -555,6 +543,13 @@ with sync_playwright() as p:
         panel = page.locator(".ux-rel-panel")
         assert panel.is_visible() and panel.locator("h3").inner_text().lower() == "extended magazine"
         pb = panel.bounding_box(); assert pb["x"] >= 0 and pb["x"] + pb["width"] <= width
+        assert not tip.is_visible()
+        # Details opens the full item window.
+        panel.locator(".ux-rel-details").click()
+        page.locator("#itemDialog").wait_for(state="visible")
+        assert page.locator("#itemDialogTitle").text_content() == "Extended Magazine"
+        page.locator("#itemDialog [data-close='itemDialog']").first.click()
+        page.locator("#itemDialog").wait_for(state="hidden")
         # The panel starts tucked away; Show opens the list. Chips wrap, never scroll sideways.
         assert panel.evaluate("p => p.classList.contains('is-collapsed')")
         panel.locator(".ux-rel-hide").click()
@@ -577,9 +572,9 @@ with sync_playwright() as p:
         tile.focus()
         page.keyboard.press("Tab")
         page.keyboard.press("Shift+Tab")
-        tip.wait_for(state="visible")
+        page.wait_for_timeout(200)
+        assert not tip.is_visible(), "keyboard focus opened a pop-up on an Items tile"
         assert not page.locator("#itemDialog").is_visible()
-        page.keyboard.press("Escape")
         page.evaluate("go('items')")
         assert page.evaluate("artSet(true); artCandidates('item:extendedmagazine').includes('../docs/wiki/art/game/items/extended-magazine.png')")
         page.evaluate("artSet(false)")
@@ -706,15 +701,29 @@ with sync_playwright() as p:
         match_tile.scroll_into_view_if_needed()
         page.mouse.move(1, 1)
         page.wait_for_timeout(150)
+        # Build cards: no hover pop-up; a click opens the details, which stay put while
+        # the mouse moves away, and a second click on the card closes them.
         match_tile.hover()
+        page.wait_for_timeout(800)
+        assert not tip.is_visible(), "build card opened a hover pop-up"
+        match_tile.click()
         tip.wait_for(state="visible")
         assert tip.locator("h3").text_content() == match_tile.get_attribute("data-item")
+        page.mouse.move(1, 1)
+        page.wait_for_timeout(400)
+        assert tip.is_visible(), "details closed when the mouse left the card"
+        match_tile.click()
+        tip.wait_for(state="hidden")
+        match_tile.hover()
+        match_tile.click()
+        tip.wait_for(state="visible")
         # No separate info buttons: tapping the card opens details, which offer Mark as owned.
         assert page.locator(".mb-root .mb-info").count() == 0
         page.mouse.move(1, 1)
         page.wait_for_timeout(300)
         name = match_tile.get_attribute("data-item")
-        match_tile.click()
+        if not tip.is_visible():
+            match_tile.click()
         tip.wait_for(state="visible")
         own = tip.locator(".tip-own")
         assert own.inner_text().lower() == "mark as owned"
