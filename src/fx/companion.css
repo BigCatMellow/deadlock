@@ -1317,12 +1317,25 @@ html.art-disabled #items .ux-shop-tile.is-flipped .ux-shop-back{position:static;
   text-shadow:0 2px 8px #000c;
 }
 #home .home-title-card .home-title-lead{
-  display:block;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(8px,1.6cqi,26px);
   font-size:.43em;
   letter-spacing:.13em;
   margin-bottom:.32em;
   line-height:1.2;
 }
+#home .home-title-card .home-title-lead::before,
+#home .home-title-card .home-title-lead::after{
+  content:"";
+  display:block;
+  flex:0 1 9.5%;
+  height:clamp(3px,.5cqi,8px);
+  background:#c6a168;
+  clip-path:polygon(0 50%,100% 0,100% 100%);
+}
+#home .home-title-card .home-title-lead::after{transform:scaleX(-1)}
 #home .home-title-card .home-title-lead[hidden]{display:none}
 #home .home-title-card .home-title-main{
   display:block;
@@ -1331,13 +1344,13 @@ html.art-disabled #items .ux-shop-tile.is-flipped .ux-shop-back{position:static;
 #home .home-title-card::after{
   content:"";
   display:block;
-  width:min(48%,290px);
-  height:20px;
-  margin:.24em auto 0;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24'%3E%3Cg fill='none' stroke='%23c6a168' stroke-width='1.4'%3E%3Cpath d='M0 12H132M168 12H300M137 12Q150 0 163 12Q150 24 137 12Z'/%3E%3Ccircle cx='150' cy='12' r='4'/%3E%3Cpath d='M150 0V4M150 20V24M141 3L144 6M159 3L156 6M141 21L144 18M159 21L156 18'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  width:46%;
+  max-width:700px;
+  aspect-ratio:700/96;
+  margin:.10em auto 0;
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20700%2096%22%3E%3Cg%20fill%3D%22%23c6a168%22%3E%3Cpath%20d%3D%22M0%2048%20267%2043Q274%2043%20274%2048T267%2053Z%20M700%2048%20433%2043Q426%2043%20426%2048T433%2053Z%22%2F%3E%3Cpath%20d%3D%22M350%200%20355%2021%20350%2017%20345%2021Z%20M350%2096%20345%2075%20350%2079%20355%2075Z%20M298%2048%20322%2043%20318%2048%20322%2053Z%20M402%2048%20378%2053%20382%2048%20378%2043Z%20M312%209%20333%2024%20326%2028Z%20M388%209%20374%2028%20367%2024Z%20M312%2087%20326%2068%20333%2072Z%20M388%2087%20367%2072%20374%2068Z%20M322%200%20340%2020%20334%2023Z%20M378%200%20366%2023%20360%2020Z%20M322%2096%20334%2073%20340%2076Z%20M378%2096%20360%2076%20366%2073Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c6a168%22%20stroke-width%3D%223.5%22%3E%3Ccircle%20cx%3D%22350%22%20cy%3D%2248%22%20r%3D%2230%22%2F%3E%3Cpath%20d%3D%22M308%2048Q350%2012%20392%2048Q350%2084%20308%2048Z%22%2F%3E%3Ccircle%20cx%3D%22350%22%20cy%3D%2248%22%20r%3D%2214%22%2F%3E%3Ccircle%20cx%3D%22350%22%20cy%3D%2248%22%20r%3D%228%22%20fill%3D%22%23c6a168%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;
 }
 @media(max-width:600px){
   #home .hero-banner,
   #home .hero-banner:has(>[data-fx="city-scene"].ready){min-height:250px}
-  #home .home-title-card::after{height:15px}
 }
