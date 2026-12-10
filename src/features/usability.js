@@ -216,10 +216,12 @@
   // The roster exposes its filters only through the existing native dialog.
   // Preserve the entire playstyle line. Decorative rules yield first; only
   // shrink the type when the labels alone exceed the actual available width.
-  const rosterGrid=byId('heroGrid');
-  function fitRosterDeco(){
-    if(!rosterGrid?.clientWidth)return;
-    const rows=[...rosterGrid.querySelectorAll('.ux-decoline')];
+  // The same hero cards appear on Heroes and on Home ("Your heroes"); fit both.
+  const rosterGrid=byId('heroGrid'),cardGrids=[rosterGrid,byId('homeHeroes')].filter(Boolean);
+  function fitRosterDeco(){for(const g of cardGrids)fitDeco(g)}
+  function fitDeco(grid){
+    if(!grid?.clientWidth)return;
+    const rows=[...grid.querySelectorAll('.ux-decoline')];
     for(const row of rows){row.style.removeProperty('font-size');row.removeAttribute('data-deco-compact')}
     const measurements=rows.map(row=>{
       const width=row.clientWidth,style=getComputedStyle(row);
@@ -244,14 +246,14 @@
       }
     }
   }
-  let lastRosterWidth=-1;
-  if(rosterGrid&&typeof ResizeObserver==='function'){
-    const decoObserver=new ResizeObserver(()=>{
-      const width=rosterGrid.clientWidth;
-      if(width!==lastRosterWidth){lastRosterWidth=width;fitRosterDeco()}
+  if(typeof ResizeObserver==='function'){
+    const widths=new Map();
+    const decoObserver=new ResizeObserver(entries=>{
+      for(const e of entries){const g=e.target,width=g.clientWidth;if(width!==widths.get(g)){widths.set(g,width);fitDeco(g)}}
     });
-    decoObserver.observe(rosterGrid);
+    cardGrids.forEach(g=>decoObserver.observe(g));
   }
+  byId('homeHeroes')&&new MutationObserver(()=>fitDeco(byId('homeHeroes'))).observe(byId('homeHeroes'),{childList:true});
   window.addEventListener('resize',fitRosterDeco,{passive:true});
   ux.syncRosterMode=()=>{
     const ids=rosterFilterIds().filter(id=>byId(id).value);

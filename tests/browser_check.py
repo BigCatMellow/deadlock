@@ -190,7 +190,20 @@ with sync_playwright() as p:
         assert card.locator(".star").evaluate("e=>getComputedStyle(e).color") == "rgb(255, 197, 107)"
         page.evaluate("go('home')")
         page.locator('#homeHeroes .ux-hero[data-hero="wraith"]').wait_for()
+        # Home's "Your heroes" cards are the same cards as the roster: same look, piece by piece.
+        STYLE = """e=>{const q=(s)=>e.querySelector(s),c=(n,p)=>n?getComputedStyle(n)[p]:null;return {
+          star:[c(q('.star'),'backgroundColor'),c(q('.star'),'borderTopWidth'),c(q('.star'),'width'),c(q('.star'),'color')],
+          deco:[c(q('.ux-decoline'),'fontFamily'),c(q('.ux-decoline'),'textTransform'),c(q('.ux-decoline'),'height')],
+          stamp:[c(q('.ux-stamp'),'fontFamily'),c(q('.ux-stamp'),'borderTopWidth')],
+          card:[c(e,'borderRadius'),c(e,'paddingTop'),c(q('.ux-card-stage'),'borderRadius')],
+          name:q('.ux-card-name .hero-name-img')?.getBoundingClientRect().height>0}}"""
+        home_card = page.locator('#homeHeroes .ux-hero[data-hero="wraith"]')
+        page.wait_for_function("document.querySelector('#homeHeroes .ux-hero[data-hero=wraith] .hero-name-img.ready')")
+        home_style = home_card.evaluate(STYLE)
         page.evaluate("go('heroes')")
+        page.wait_for_function("document.querySelector('#heroGrid .ux-hero[data-hero=wraith] .hero-name-img.ready')")
+        roster_style = card.evaluate(STYLE)
+        assert home_style == roster_style, (home_style, roster_style)
         card.locator(".ux-hero-open").click()
         page.wait_for_function("location.hash === '#hero/wraith'")
         # Opening a hero lands on Abilities, the first of four tabs in one row.
