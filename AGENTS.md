@@ -82,6 +82,7 @@ rule. Do not change existing file ownership or unrelated authorization boundarie
   #hero/wraith, #items, #draft, #compare, #tracker, #learn) and confirm there are no
   console errors.
 - Build: `python tests\build.py` inlines the fx files into `dist\Deadlock_Companion.html`
+  and writes the hosted web build to `dist\web\` (same page; images and sounds as separate files)
   as a single shareable file.
 
 ## Start here

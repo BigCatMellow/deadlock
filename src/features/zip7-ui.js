@@ -12,7 +12,8 @@
   artCandidates=function(key){
     const fallback=previousArt(key);
     const path=weaponLocal[key]||local[key];
-    return [...new Set([...fallback.filter(v=>v.startsWith('data:')),...(artOn&&path?[path]:[]),...fallback])];
+    // Embedded copies first (data: in the offline file, art/<hash> files in the web build), then the repository copy.
+    return [...new Set([...fallback.filter(v=>v.startsWith('data:')||/^art\/[0-9a-f]{16}\./.test(v)),...(artOn&&path?[path]:[]),...fallback])];
   };
   // Styles are loaded once from fx/companion.css before rendering.
   const icons={home:'<path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M10 19.5v-5h4v5"/>',heroes:'<path d="M12 3c-3.6 0-6 2.6-6 6.2 0 2.4 1.1 4.3 2.6 5.4L9 21h6l.4-6.4c1.5-1.1 2.6-3 2.6-5.4C18 5.6 15.6 3 12 3zM9.2 10.2h1.6M13.2 10.2h1.6"/>',items:'<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',draft:'<rect x="3" y="7" width="7" height="12" rx="1" transform="rotate(-8 6.5 13)"/><rect x="8.5" y="5" width="7" height="12" rx="1"/><rect x="14" y="7" width="7" height="12" rx="1" transform="rotate(8 17.5 13)"/>',compare:'<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>',tracker:'<rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4V3h6v1M8.5 12.5l2.3 2.3 4.7-4.8"/>',learn:'<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5zM12 6v13.5"/>',more:'<path d="M4 7h16M4 12h16M4 17h16"/>'};

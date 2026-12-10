@@ -73,7 +73,7 @@
   }
   function svgData(key) {
     const v = app.artEmbedded()?.[key];
-    return typeof v === 'string' && /^data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+$/.test(v) ? v : null;
+    return typeof v === 'string' && /^(?:data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+|art\/[0-9a-f]{16}\.svg)$/.test(v) ? v : null;
   }
   async function decoded(urls) {
     for (const url of urls.filter(Boolean)) {

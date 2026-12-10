@@ -1,4 +1,5 @@
 """Smoke check for deadlock-companion. Run: python tests/check.py"""
+import json
 import re, shutil, subprocess, sys
 from pathlib import Path
 
@@ -217,6 +218,23 @@ if cm.is_file():
     if node:
         r = subprocess.run([node, "--check", str(cm)], capture_output=True, text=True)
         check(r.returncode == 0, "compare motion parses " + r.stderr.strip()[:200])
+
+# Hosted web build (dist/web): the same page with images and sounds as separate files.
+web = ROOT / "dist" / "web" / "index.html"
+check(web.is_file(), "web build exists (dist/web/index.html)")
+if web.is_file():
+    w = web.read_text(encoding="utf-8")
+    check(len(w.encode()) < 2_000_000 and "data:audio/mpeg;base64" not in w, "web build is light: no inlined sounds, under 2 MB")
+    wm = re.search(r'<script id="art-embedded" type="application/json">(.*?)</script>', w, re.S)
+    wa = json.loads(wm.group(1)) if wm else {}
+    check(wa and all(re.fullmatch(r"art/[0-9a-f]{16}\.(png|jpg|webp|gif|svg)", v) and (web.parent / v).is_file() for v in wa.values()), "web build images all point at art/ files that exist")
+    check('name="companion-offline-file" content="../Deadlock_Companion.html?offline"' in w, "web build offers the complete offline file")
+    for f in sorted((SRC / "features").glob("*.js")):
+        if f'features/{f.name}" data-fx-src' in html:
+            body = f.read_text(encoding="utf-8").replace("</script", "<\\/script")
+            if f.name != "game-sounds-data.js":
+                check(body in w, f"web build includes current {f.name}")
+check((ROOT / "index.html").read_text(encoding="utf-8").count("dist/web/") >= 2, "site root opens the web build")
 
 print(f"\n{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)

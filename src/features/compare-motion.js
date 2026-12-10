@@ -28,7 +28,7 @@
     // Name plates are embedded as SVG, which the general art check does not admit: accept only
     // a plain base64 SVG data URI (shown through <img>, so it cannot run code), else the repo copy.
     const svg = typeof artEmbedded !== 'undefined' ? artEmbedded['intro-name:' + n] : null;
-    const mark = typeof svg === 'string' && /^data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+$/.test(svg) ? svg : (artIsOn() ? cfg.mark : null);
+    const mark = typeof svg === 'string' && /^(?:data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+|art\/[0-9a-f]{16}\.svg)$/.test(svg) ? svg : (artIsOn() ? cfg.mark : null);
     return { cfg, mark, urls: [...new Set([...own('intro:'), cfg.src].filter(Boolean))], scene: [...new Set([...own('intro-scene:'), cfg.scene].filter(Boolean))] };
   }
   async function decode(urls) {

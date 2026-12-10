@@ -14,6 +14,9 @@ follow the [clear-writing standard](docs/clear-writing.md).
 
 - **Easiest:** download `dist/Deadlock_Companion.html` and open it in a browser. It's one
   self-contained file with 400 manifest-verified game images embedded, plus 132 hero-introduction layers (44 heroes × character, background, name logo). Three unresolved item icons and distinct profile artwork retain the existing fallback behavior.
+- **Online:** the hosted site opens `dist/web/`, the same page with each image and sound as its
+  own file, fetched only when shown, so it loads quickly on phones. Its "Save offline copy" button
+  downloads the complete offline file.
 - **From source:** open `src/index.html`. The art and animation layers in `src/fx/` and the gun
   data in `src/features/` load next to it.
 
@@ -21,7 +24,8 @@ follow the [clear-writing standard](docs/clear-writing.md).
 
 ```
 python tests/check.py   # smoke checks: includes, reduced-motion guards, no external calls, gun data covers every hero
-python tests/build.py   # inlines src/fx and src/features into dist/Deadlock_Companion.html
+python tests/build.py   # inlines src/fx and src/features into dist/Deadlock_Companion.html, and writes the web build to dist/web/
+python tests/web_build_check.py   # serves the repo locally and checks the web build (playwright)
 python tests/hero_intro_check.py   # offline browser check of the hero introduction (playwright)
 ```
 
