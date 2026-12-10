@@ -47,14 +47,17 @@ with sync_playwright() as p:
           return {count: document.querySelectorAll('.dc-splash').length, hidden: r.getAttribute('aria-hidden'), fx: r.dataset.fx,
             start: window.__splash.find(d => d.phase === 'start'), scene: !!q('.dc-splash-scene img')?.naturalWidth,
             emblem: !!q('.dc-splash-emblem img')?.naturalWidth, word: !!q('.dc-splash-word img')?.naturalWidth,
-            figure: !!q('.dc-splash-art img')?.naturalWidth, lockIn: inView(box('.dc-splash-lockup')),
+            figure: !!q('.dc-splash-art'), solo: r.classList.contains('is-solo'), lockIn: inView(box('.dc-splash-lockup')),
+            lockW: box('.dc-splash-lockup').width / innerWidth, lockMid: (box('.dc-splash-lockup').left + box('.dc-splash-lockup').right) / 2 - innerWidth / 2,
             tag: q('.dc-splash-tag')?.textContent, z: getComputedStyle(r).zIndex, cover: document.elementFromPoint(innerWidth / 2, innerHeight / 2) === r || r.contains(document.elementFromPoint(innerWidth / 2, innerHeight / 2)),
             dataUrls: [...r.querySelectorAll('img')].every(i => i.src.startsWith('data:image/'))};
         }""")
         tag = f"[{width}]"
         check(info["count"] == 1 and info["hidden"] == "true" and info["fx"] == "startup-splash", f"{tag} one decorative splash, marked for export stripping")
-        check(info["start"] and info["start"]["hero"] in ("seven", "haze"), f"{tag} the character is one of the favorites ({info['start']})")
-        check(info["scene"] and info["emblem"] and info["word"] and info["figure"], f"{tag} scene, emblem, wordmark and character all shown")
+        # The hero layer is switched off for now (SHOW_HERO): title lockup over the scene only.
+        check(info["start"] and info["start"]["hero"] is None and info["solo"] and not info["figure"], f"{tag} no hero layer while it is switched off ({info['start']})")
+        check(info["scene"] and info["emblem"] and info["word"], f"{tag} scene, emblem and wordmark shown")
+        check(abs(info["lockMid"]) < 2 and info["lockW"] > (0.5 if width > 760 else 0.8), f"{tag} lockup centred and large ({info['lockW']:.2f} of the width)")
         check(info["dataUrls"], f"{tag} splash art comes from the embedded copies (offline)")
         check(info["lockIn"] and info["tag"] == "Unofficial companion", f"{tag} lockup fully on screen and labelled unofficial")
         check(info["cover"], f"{tag} splash covers the page while it plays")
@@ -75,7 +78,6 @@ with sync_playwright() as p:
     end = page.evaluate("window.__splash.at(-1)")
     check(end["reason"] == "click" and end["elapsed"] < 1500, f"click skips the splash quickly ({end})")
     check(page.evaluate("location.hash") == "#home", "skip click does not navigate")
-    check(page.evaluate("window.__splash.find(d=>d.phase==='start').hero") is not None, "no favorites: a hero is still shown")
     ctx.close()
 
     # Any key skips too.

@@ -54,5 +54,19 @@
   .dc-splash-tag{font-size:11px;letter-spacing:.26em}
 }
 
+/* Title only (no hero): a larger lockup centred over the scene, as on the title screen. */
+.dc-splash.is-solo .dc-splash-shade{background:
+  radial-gradient(ellipse 62% 58% at 50% 50%,rgba(14,13,12,.78) 0%,rgba(14,13,12,.48) 55%,rgba(14,13,12,.22) 100%),
+  radial-gradient(ellipse 120% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.5) 100%)}
+.dc-splash.is-solo .dc-splash-lockup{left:50%;top:50%;width:min(60vw,820px);transform:translate(-50%,-50%);gap:clamp(16px,3vh,32px)}
+.dc-splash.is-solo .dc-splash-emblem{width:26%}
+.dc-splash.is-solo .dc-splash-tag{font-size:clamp(12px,1.25vw,18px);text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.8)}
+@media (max-width:760px){
+  .dc-splash.is-solo .dc-splash-lockup{left:50%;right:auto;bottom:auto;width:84vw}
+  .dc-splash.is-solo .dc-splash-emblem{width:34%}
+  .dc-splash.is-solo .dc-splash-tag{font-size:12px}
+  .dc-splash.is-solo .dc-splash-scene img{object-position:50% 50%}
+}
+
 html.art-disabled .dc-splash{display:none!important}
 @media print{.dc-splash{display:none!important}}

@@ -139,7 +139,7 @@ Credit: Valve Corporation. Cutouts: game render capture and masking by Lovely, [
 
 ## Startup splash artwork (2026-12-10)
 
-The startup splash ([docs/startup-splash.md](startup-splash.md)) shows one city scene, the Deadlock emblem and wordmark, and one hero. The originals were collected in `docs/wiki/art/startup-splash/` (sources, hashes and permission in its `manifest.json`). `make_web.py` derives the web copies in `startup-splash/web/`; `web/manifest.json` records each copy's key, hash, original file, source URL and credit. The hero reuses the hero introduction's character layer (`intro:<name>`); nothing is duplicated.
+The startup splash ([docs/startup-splash.md](startup-splash.md)) shows one city scene with the Deadlock emblem and wordmark (an optional hero layer is switched off). The originals were collected in `docs/wiki/art/startup-splash/` (sources, hashes and permission in its `manifest.json`). `make_web.py` derives the web copies in `startup-splash/web/`; `web/manifest.json` records each copy's key, hash, original file, source URL and credit. The switched-off hero layer would reuse the hero introduction's character layer (`intro:<name>`); nothing is duplicated.
 
 | Layer | Key | Local path | Source |
 | --- | --- | --- | --- |

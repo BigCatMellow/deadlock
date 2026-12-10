@@ -1,6 +1,6 @@
 /* Startup splash: a short title card shown once when the companion loads, in the spirit
-   of the game's own title screen. A random city scene, the Deadlock emblem and wordmark,
-   and one character: a random favorite, or any hero when there are none.
+   of the game's own title screen: a random city scene with the Deadlock emblem and wordmark.
+   An optional hero layer (a random favorite, or any hero) is switched off; see SHOW_HERO.
    Temporary and additive: it never changes routing, state or the page underneath, and it
    reuses the hero introduction's character layers (no duplicate art).
    Injected nodes carry data-fx so the offline-copy export strips them. */
@@ -13,6 +13,10 @@
   TIMING.total = TIMING.hold + TIMING.exit;
   TIMING.cap = TIMING.wait + TIMING.total + 1500; // absolute backstop
   const STORE = 'deadlock-startup-splash-enabled';
+  // The hero layer is switched off for now: about half the character layers carry their
+  // backdrop shards, which read as pasted-on boxes over a city scene. With it off the card
+  // is the centred title lockup over the scene. Set true to bring the hero back.
+  const SHOW_HERO = false;
   const ART = '../docs/wiki/art/startup-splash/web/';
   // Splash backgrounds (keys embedded in the standalone; repository copies when run from src/).
   const SCENES = ['gothic', 'slums', 'skyline', 'times-square', 'plaza', 'monochrome'];
@@ -41,7 +45,7 @@
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { STEPS, TIMING, SCENES, BOXED, STORE, norm, pickHero, pickScene, decide };
+    module.exports = { STEPS, TIMING, SCENES, BOXED, STORE, SHOW_HERO, norm, pickHero, pickScene, decide };
     return;
   }
 
@@ -134,7 +138,7 @@
       p.fig.append(i);
       p.fit = () => fit(p.fig, i, got.figure, cfg);
       p.fit();
-    } else p.fig.remove();
+    } else { p.fig.remove(); p.r.classList.add('is-solo'); }
   }
   // Size the character to its own picture (contain, anchored like the hero introduction),
   // so its edge fades follow the artwork rather than the box.
@@ -191,12 +195,13 @@
     const heroes = root.CompanionHeroIntro?.HEROES || {};
     const byNorm = new Map(app.heroes().map(h => [norm(h.name), h.id]));
     const available = Object.keys(heroes).map(n => byNorm.get(n)).filter(Boolean);
-    const heroId = pickHero(app.favorites(), available), scene = pickScene();
+    const heroId = SHOW_HERO ? pickHero(app.favorites(), available) : null, scene = pickScene();
     const h = app.heroes().find(x => x.id === heroId), n = h ? norm(h.name) : null, cfg = n ? heroes[n] : null;
     const a = { root: null, anims: [], timers: [], start: performance.now(), leaving: false, hero: heroId, scene };
     last.hero = heroId; last.scene = scene;
     const p = build(a);
     a.root = p.r;
+    p.r.classList.toggle('is-solo', !cfg);
     active = a;
     doc.body.append(p.r);
     a.onResize = () => p.fit?.();
@@ -237,7 +242,7 @@
   }
 
   root.CompanionSplash = {
-    TIMING, SCENES, enabled, set, settingsRow, pickHero, skip: () => skip('api'),
+    TIMING, SCENES, SHOW_HERO, enabled, set, settingsRow, pickHero, skip: () => skip('api'),
     replay: () => { if (active) finish('superseded'); return start(); },
     get active() { return !!active; },
     get last() { return last; }

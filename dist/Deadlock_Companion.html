@@ -1932,6 +1932,20 @@ html.companion-reduce-motion .dc-intro,html.art-disabled .dc-intro{display:none!
   .dc-splash-tag{font-size:11px;letter-spacing:.26em}
 }
 
+/* Title only (no hero): a larger lockup centred over the scene, as on the title screen. */
+.dc-splash.is-solo .dc-splash-shade{background:
+  radial-gradient(ellipse 62% 58% at 50% 50%,rgba(14,13,12,.78) 0%,rgba(14,13,12,.48) 55%,rgba(14,13,12,.22) 100%),
+  radial-gradient(ellipse 120% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.5) 100%)}
+.dc-splash.is-solo .dc-splash-lockup{left:50%;top:50%;width:min(60vw,820px);transform:translate(-50%,-50%);gap:clamp(16px,3vh,32px)}
+.dc-splash.is-solo .dc-splash-emblem{width:26%}
+.dc-splash.is-solo .dc-splash-tag{font-size:clamp(12px,1.25vw,18px);text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.8)}
+@media (max-width:760px){
+  .dc-splash.is-solo .dc-splash-lockup{left:50%;right:auto;bottom:auto;width:84vw}
+  .dc-splash.is-solo .dc-splash-emblem{width:34%}
+  .dc-splash.is-solo .dc-splash-tag{font-size:12px}
+  .dc-splash.is-solo .dc-splash-scene img{object-position:50% 50%}
+}
+
 html.art-disabled .dc-splash{display:none!important}
 @media print{.dc-splash{display:none!important}}
 
@@ -7836,8 +7850,8 @@ window.DeadlockHandbookSources={
 </script>
 <script data-fx-src>
 /* Startup splash: a short title card shown once when the companion loads, in the spirit
-   of the game's own title screen. A random city scene, the Deadlock emblem and wordmark,
-   and one character: a random favorite, or any hero when there are none.
+   of the game's own title screen: a random city scene with the Deadlock emblem and wordmark.
+   An optional hero layer (a random favorite, or any hero) is switched off; see SHOW_HERO.
    Temporary and additive: it never changes routing, state or the page underneath, and it
    reuses the hero introduction's character layers (no duplicate art).
    Injected nodes carry data-fx so the offline-copy export strips them. */
@@ -7850,6 +7864,10 @@ window.DeadlockHandbookSources={
   TIMING.total = TIMING.hold + TIMING.exit;
   TIMING.cap = TIMING.wait + TIMING.total + 1500; // absolute backstop
   const STORE = 'deadlock-startup-splash-enabled';
+  // The hero layer is switched off for now: about half the character layers carry their
+  // backdrop shards, which read as pasted-on boxes over a city scene. With it off the card
+  // is the centred title lockup over the scene. Set true to bring the hero back.
+  const SHOW_HERO = false;
   const ART = '../docs/wiki/art/startup-splash/web/';
   // Splash backgrounds (keys embedded in the standalone; repository copies when run from src/).
   const SCENES = ['gothic', 'slums', 'skyline', 'times-square', 'plaza', 'monochrome'];
@@ -7878,7 +7896,7 @@ window.DeadlockHandbookSources={
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { STEPS, TIMING, SCENES, BOXED, STORE, norm, pickHero, pickScene, decide };
+    module.exports = { STEPS, TIMING, SCENES, BOXED, STORE, SHOW_HERO, norm, pickHero, pickScene, decide };
     return;
   }
 
@@ -7971,7 +7989,7 @@ window.DeadlockHandbookSources={
       p.fig.append(i);
       p.fit = () => fit(p.fig, i, got.figure, cfg);
       p.fit();
-    } else p.fig.remove();
+    } else { p.fig.remove(); p.r.classList.add('is-solo'); }
   }
   // Size the character to its own picture (contain, anchored like the hero introduction),
   // so its edge fades follow the artwork rather than the box.
@@ -8028,12 +8046,13 @@ window.DeadlockHandbookSources={
     const heroes = root.CompanionHeroIntro?.HEROES || {};
     const byNorm = new Map(app.heroes().map(h => [norm(h.name), h.id]));
     const available = Object.keys(heroes).map(n => byNorm.get(n)).filter(Boolean);
-    const heroId = pickHero(app.favorites(), available), scene = pickScene();
+    const heroId = SHOW_HERO ? pickHero(app.favorites(), available) : null, scene = pickScene();
     const h = app.heroes().find(x => x.id === heroId), n = h ? norm(h.name) : null, cfg = n ? heroes[n] : null;
     const a = { root: null, anims: [], timers: [], start: performance.now(), leaving: false, hero: heroId, scene };
     last.hero = heroId; last.scene = scene;
     const p = build(a);
     a.root = p.r;
+    p.r.classList.toggle('is-solo', !cfg);
     active = a;
     doc.body.append(p.r);
     a.onResize = () => p.fit?.();
@@ -8074,7 +8093,7 @@ window.DeadlockHandbookSources={
   }
 
   root.CompanionSplash = {
-    TIMING, SCENES, enabled, set, settingsRow, pickHero, skip: () => skip('api'),
+    TIMING, SCENES, SHOW_HERO, enabled, set, settingsRow, pickHero, skip: () => skip('api'),
     replay: () => { if (active) finish('superseded'); return start(); },
     get active() { return !!active; },
     get last() { return last; }
