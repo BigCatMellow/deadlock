@@ -1627,11 +1627,18 @@ html.art-disabled #items .ux-shop-mat{aspect-ratio:auto;height:40px;padding:0}
   #profile .mb-root .mb-tile .mb-toggle .mb-check{width:18px;height:18px;font-size:.66rem}
   #profile .mb-root .mb-tile .mb-open{padding:28px 4px 8px!important}
   #profile .mb-root .mb-tile .mb-num{top:6px;left:6px;font-size:.55rem}
-  #profile .mb-root .mb-card .mb-toggle{top:calc(1rem - 12px);right:-8px}
+
   #profile .mb-root .mb-card .mb-open .item-art{width:min(52%,118px)}
   #profile .mb-root .mb-card .mb-toggle .mb-check{width:20px;height:20px}
 }
-
+/* Card circle sits snug in the frame's top-right inner corner: 3px inside the side and
+   top lines. The 44px hit box is centred on the circle (--mb-dot is the circle size). */
+#profile .mb-root .mb-card{--mb-dot:22px}
+#profile .mb-root .mb-card .mb-toggle{top:calc(.5rem + var(--mb-w) / 2 + 3px - (44px - var(--mb-dot)) / 2);right:calc(var(--mb-w) + 3px - (44px - var(--mb-dot)) / 2)}
+#profile .mb-root .mb-card .mb-toggle .mb-check{width:var(--mb-dot);height:var(--mb-dot)}
+@media(max-width:600px){#profile .mb-root .mb-card{--mb-dot:20px}}
+/* Centre the circle exactly in its hit box, whatever the button's inherited layout. */
+#profile .mb-root .mb-toggle .mb-check{position:absolute;inset:0;margin:auto}
 
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
