@@ -690,7 +690,13 @@ with sync_playwright() as p:
         circle.click()
         page.wait_for_function("n => !(companionMatchData.get().wraith || []).includes(n)", arg=name)
         assert not page.locator("#itemDialog").is_visible()
+        # Marking owned shows the tick in place first; the list settles about a second later.
+        page.wait_for_timeout(1200)
+        next_name = page.locator(".mb-next .mb-card .mb-toggle").get_attribute("data-match-name")
         page.locator(".mb-toggle").first.click()
+        assert page.locator(".mb-next .mb-card").evaluate("c => c.classList.contains('is-owned')")
+        assert page.locator(".mb-next .mb-card .mb-toggle").get_attribute("data-match-name") == next_name
+        page.wait_for_function("n => document.querySelector('.mb-next .mb-card .mb-toggle')?.dataset.matchName !== n", arg=next_name, timeout=3000)
         backup = page.evaluate("CompanionUX.exportData()")
         assert backup["version"] == 3 and backup["extras"]["matchBuild"]["wraith"]
         assert backup["extras"]["artwork"] is False
