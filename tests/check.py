@@ -85,6 +85,10 @@ if learning.is_file():
     check(dist.is_file() and js.replace("</script", "<\\/script") in dist.read_text(encoding="utf-8"), "built HTML contains current learning feature")
 
 # Handbook: both supplied references and offline reader are embedded.
+sounds, sound_data = SRC / "features" / "game-sounds.js", SRC / "features" / "game-sounds-data.js"
+check(sounds.is_file() and sound_data.is_file() and 'features/game-sounds.js" data-fx-src' in html and html.index('features/game-sounds-data.js') < html.index('features/game-sounds.js'), "game sounds included after their clip map")
+check(not re.search(r"https?://", sound_data.read_text(encoding="utf-8")), "game sounds play local clips only")
+check("=== 'on'" in sounds.read_text(encoding="utf-8"), "game sounds are off unless switched on")
 garnish = SRC / "features" / "garnish.js"
 check(garnish.is_file() and 'features/garnish.js" data-fx-src' in html, "garnish included")
 check("still()" in garnish.read_text(encoding="utf-8"), "garnish respects reduced motion")
