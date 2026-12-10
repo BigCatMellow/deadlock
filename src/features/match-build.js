@@ -56,9 +56,13 @@
   function button(label,cls,handler){
     const b=make('button',cls,label);b.type='button';b.addEventListener('click',handler);return b;
   }
-  function itemCard(name,marked,group,priority=null,brief=false){
-    const item=I.get(name);
-    const card=make('div','mb-item'+(marked?' is-owned':''));
+  const tierText=item=>item.tier===5?'Legend':'T'+item.tier;
+  // Item cards borrow the ability cards' concepts: a framed mat with a big icon, the
+  // name in a solid band, the tier on the frame line. kind 'card' is a build pick,
+  // kind 'tile' is a compact "more options" entry.
+  function itemCard(name,marked,group,{kind='card',priority=null,brief=false}={}){
+    const item=I.get(name),label=item?LABELS[COLORS.indexOf(item.color)]:'';
+    const card=make('div','mb-item mb-'+kind+(marked?' is-owned':'')+(priority?' is-best':''));
     card.style.setProperty('--mb-color',PAINT[COLORS.indexOf(item?.color)]||'var(--line)');
     const toggle=button('', 'mb-toggle',()=>{
       if(!item)return;
@@ -72,13 +76,17 @@
       document.dispatchEvent(new CustomEvent('companion:owned',{detail:{hero:currentHero.id,heroName:currentHero.name,style:styleName,name,owned:nowOwned,done:m.complete.length,total:m.names.length,img:card?.querySelector('img')?.currentSrc||''}}));
     });
     toggle.dataset.matchName=name;toggle.dataset.matchGroup=group;if(item)toggle.dataset.itemTip=name;toggle.setAttribute('aria-pressed',String(marked));
-    toggle.setAttribute('aria-label',(marked?'Remove from owned: ':'Mark as owned: ')+name);
-    const art=make('span');if(item)art.innerHTML=itemArt(item);else art.textContent='—';
-    const title=make('span','mb-name',name);
-    title.append(make('small','',item?(item.tier===5?'Legendary':'Tier '+item.tier)+' · '+LABELS[COLORS.indexOf(item.color)]:'Not listed in item database'));
-    if(priority!==null&&!marked)title.append(make('small',priority?'mb-priority':'mb-alternative',priority?'Priority':'Alternative'));
+    toggle.setAttribute('aria-label',(marked?'Remove from owned: ':'Mark as owned: ')+name+(item?', '+(item.tier===5?'Legendary':'Tier '+item.tier)+' '+label:'')+(priority?', best fit':''));
+    const art=make('span','mb-art');art.setAttribute('aria-hidden','true');if(item)art.innerHTML=itemArt(item);else art.textContent='—';
+    const title=make('span','mb-name');title.append(make('span','mb-label',name));
+    if(kind==='tile'&&item)title.append(make('small','mb-meta',tierText(item)+' · '+label));
     if(brief&&item)title.append(make('small','mb-effect',item.effect));
     const check=make('span','mb-check',marked?'✓':'○');check.setAttribute('aria-hidden','true');
+    if(kind==='card'){
+      const tier=make('span','mb-tier'),tag=make('span','mb-tier-tag');tag.append(make('span','mb-tier-n',item?tierText(item):'Unlisted'));if(item)tag.append(make('span','mb-tier-c',' · '+label));tier.append(tag);tier.setAttribute('aria-hidden','true');
+      toggle.append(tier);
+      if(priority){const best=make('span','mb-priority','Best fit');best.setAttribute('aria-hidden','true');toggle.append(best)}
+    }
     toggle.append(art,title,check);if(!item)toggle.disabled=true;
     card.append(toggle);
     if(item){
@@ -88,10 +96,18 @@
     }
     return card;
   }
-  function itemGrid(names,owned,group,priorities=null,brief=false){
-    const grid=make('div','mb-grid');
-    names.forEach(n=>grid.append(itemCard(n,owned.has(n),group,priorities?priorities.has(n):null,brief)));
+  function itemGrid(names,owned,group,opts={},cls='mb-grid'){
+    const grid=make('div',cls);
+    names.forEach(n=>grid.append(itemCard(n,owned.has(n),group,{...opts,priority:opts.priorities?opts.priorities.has(n):null})));
     return grid;
+  }
+  // More options for new players: the shop holds far more items per tier than a
+  // shortlist, so rank the rest of the stage's tiers for this hero and build.
+  function moreOptions(stageNames,exclude,score,count=6){
+    const tiers=new Set(stageNames.map(n=>I.get(n)?.tier).filter(Boolean));
+    return [...I.values()].filter(i=>tiers.has(i.tier)&&!exclude.has(i.name))
+      .map(i=>({name:i.name,score:score(i)})).filter(r=>Number.isFinite(r.score))
+      .sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).slice(0,count).map(r=>r.name);
   }
   function render(root,focus){
     if(!root||!currentHero||profileTab!=='builds')return;
@@ -101,7 +117,15 @@
     const model=buildModel(stages,marked,lookup,score),target=buildRatio(h,buildStyle);
     root.replaceChildren();
     if(model.next.length){
-      const next=make('section','mb-next');next.append(make('h3','','Look for these first'),make('p','mb-note',model.nextLabel+' · strongest remaining fits for this build'),itemGrid(model.next,owned,'next',null,true));root.append(next);
+      const next=make('section','mb-next'),head=make('div','mb-stage-head');
+      head.append(make('h3','','Buy next'),make('small','',model.nextLabel));
+      // One clear pick, with two fallbacks in case the shop doesn't offer it.
+      const body=make('div','mb-next-body');
+      body.append(itemCard(model.next[0],owned.has(model.next[0]),'next',{brief:true,priority:true}));
+      if(model.next.length>1){
+        const alt=make('div','mb-next-alt');alt.append(make('p','mb-more-head','Not in the shop? Try'),itemGrid(model.next.slice(1),owned,'next',{kind:'tile',brief:true},'mb-grid mb-tiles'));body.append(alt);
+      }
+      next.append(head,body);root.append(next);
     }else if(!model.missing.length){root.append(make('p','mb-empty','All items in this shortlist are marked as owned.'))}
     const summary=make('section','mb-summary');
     const outer=make('div','mb-rings');outer.style.background=ring(target,100);
@@ -119,24 +143,29 @@
       const ask='Clear all marked items for '+h.name+'?';
       const ok=window.dcConfirm?await window.dcConfirm({title:'Reset match?',body:ask+' This cannot be undone.',ok:'Reset match',danger:true}):confirm(ask);
       if(!ok||!root.isConnected||currentHero.id!==h.id)return;delete saved[h.id];persistMatch();render(root,{reset:true});window.dcToast?.({title:'Match reset',sub:h.name+' · all marks cleared'})});reset.dataset.matchReset='';reset.disabled=!marked.length;toolbar.append(filter,reset);root.append(toolbar);
-    const guidance=make('p','mb-note','Priority = strongest heuristic fit within its stage. Alternatives are still useful. Check the actual offer; this is not a fixed purchase order.');
     const counters=button('Situational items','mb-counters',()=>{});counters.dataset.tab='counters';
-    const guide=make('div','mb-guide');guide.append(guidance,counters);root.append(guide);
-    const seen=new Set();
+    toolbar.insertBefore(counters,reset);
+    const seen=new Set(),shown=new Set(stages.flatMap(s=>s.items)),shownMore=new Set();
     stages.forEach((stage,index)=>{
       const names=unique(stage.items).filter(n=>{if(seen.has(n))return false;seen.add(n);return true});
       const ranked=rankStage(names,lookup,score),priority=new Set(ranked.filter(r=>r.priority).map(r=>r.name));
       const visible=ranked.map(r=>r.name).filter(n=>!missingOnly||!owned.has(n));
       if(!visible.length)return;
       const section=make('section','mb-stage'),head=make('div','mb-stage-head');
-      head.append(make('h3','',stage.label),make('small','',names.filter(n=>owned.has(n)).length+'/'+names.length+' owned'));section.append(head,itemGrid(visible,owned,'stage-'+index,priority));root.append(section);
+      head.append(make('h3','',stage.label),make('small','',names.filter(n=>owned.has(n)).length+'/'+names.length+' owned'));section.append(head,itemGrid(visible,owned,'stage-'+index,{priorities:priority},'mb-grid mb-picks'));
+      const more=moreOptions(names,new Set([...shown,...shownMore]),score).filter(n=>!missingOnly||!owned.has(n));
+      if(more.length){
+        more.forEach(n=>shownMore.add(n));
+        const box=make('div','mb-more');box.append(make('p','mb-more-head','More good picks'),itemGrid(more,owned,'more-'+index,{kind:'tile'},'mb-grid mb-tiles'));section.append(box);
+      }
+      root.append(section);
     });
-    if(model.extra.length){
-      const extra=make('details','mb-stage');extra.append(make('summary','',model.extra.length+' owned outside this shortlist'),itemGrid(model.extra,owned,'extra'));root.append(extra);
+    const extraOwned=model.extra.filter(n=>!shownMore.has(n));
+    if(extraOwned.length){
+      const extra=make('details','mb-stage');extra.append(make('summary','',extraOwned.length+' owned outside this build'),itemGrid(extraOwned,owned,'extra',{kind:'tile'},'mb-grid mb-tiles'));root.append(extra);
     }
     root.append(summary);
-    root.append(make('p','mb-note','Click an item to mark or unmark it. Select ⓘ for details. Marks stay on this device until reset.'));
-    root.append(make('p','mb-note','These are suggested items, not a required purchase order. Generated alternatives are not individually playtested. Check available offers and current game tooltips.'));
+    root.append(make('p','mb-note','Tap an item to mark it owned; ⓘ opens details. Marks stay on this device until reset. Best fit and More good picks are ranked from this hero\'s traits and item tags, not a fixed purchase order or playtested. Check the shop offer and live tooltips.'));
     // Keep keyboard focus on the equivalent item after rerender; do not jump the page.
     if(focus){
       let targetNode=focus.filter?input:focus.reset?reset:[...root.querySelectorAll('[data-match-name]')].find(el=>el.dataset.matchName===focus.name&&el.dataset.matchGroup===focus.group);

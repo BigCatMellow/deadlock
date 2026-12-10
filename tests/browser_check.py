@@ -637,11 +637,26 @@ with sync_playwright() as p:
         page.evaluate("go('hero/wraith/builds')")
         page.locator(".mb-next").wait_for()
         assert page.locator(".mb-root").evaluate("e=>e.firstElementChild.classList.contains('mb-next')")
-        assert page.locator(".mb-next h3").inner_text() == "Look for these first"
-        assert page.locator(".mb-next .mb-effect").count() == page.locator(".mb-next .mb-toggle").count()
+        assert page.locator(".mb-next h3").inner_text().lower() == "buy next"
+        # One best-fit card with its effect, plus up to two fallbacks.
+        assert page.locator(".mb-next .mb-card").count() == 1 and page.locator(".mb-next .mb-card .mb-effect").count() == 1
+        assert page.locator(".mb-next .mb-card .mb-priority").count() == 1
+        assert page.locator(".mb-next .mb-tile").count() <= 2
         assert page.locator(".mb-stage .mb-priority").count() >= 1
+        # Item cards show a big icon and the name; picks run three across.
+        card = page.locator(".mb-stage .mb-picks .mb-card").first
+        assert card.locator(".item-art").evaluate("e => document.documentElement.classList.contains('art-disabled') || e.getBoundingClientRect().width >= 48")
+        assert card.locator(".mb-label").is_visible()
+        assert len(set(round(b["y"]) for b in page.locator(".mb-stage").first.locator(".mb-picks .mb-card").evaluate_all("cs => cs.map(c => ({y: c.getBoundingClientRect().top}))"))) == 1
+        # More good picks: extra shop items of the same tiers, ranked for this hero, never repeating a build pick.
+        assert page.locator(".mb-more .mb-tile").count() >= 3
+        assert page.evaluate("""() => {
+            const picks = new Set([...document.querySelectorAll('.mb-picks [data-match-name]')].map(b => b.dataset.matchName));
+            const more = [...document.querySelectorAll('.mb-more [data-match-name]')].map(b => b.dataset.matchName);
+            return more.every(n => !picks.has(n) && I.has(n)) && new Set(more).size === more.length;
+        }""")
         assert page.locator(".mb-stage").evaluate_all("""stages => stages.every(stage => {
-            const names=[...stage.querySelectorAll('.mb-toggle')].map(b=>b.dataset.matchName);
+            const names=[...stage.querySelectorAll('.mb-picks .mb-toggle')].map(b=>b.dataset.matchName);
             const scores=names.map(n=>scoreItem(currentHero,I.get(n),buildStyle,'',[]).score);
             return scores.every((s,i)=>i===0||s<=scores[i-1]);
         })""")
