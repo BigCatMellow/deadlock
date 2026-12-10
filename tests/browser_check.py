@@ -508,12 +508,12 @@ with sync_playwright() as p:
         filters.get_by_role("button", name="Lifesteal", exact=True).click()
         filters.get_by_role("button", name=re.compile(r"^Show \d+ items$")).click()
         assert page.locator(".ux-shop-tile").count() == 6
-        assert page.locator(".ux-shop-tile").evaluate_all("tiles => tiles.every(t => I.get(t.dataset.item).tags.includes('lifesteal'))")
+        assert page.locator(".ux-shop-tile").evaluate_all("tiles => tiles.every(t => I.get(t.dataset.itemTip).tags.includes('lifesteal'))")
         page.locator("#itemFilterToggle").click()
         filters.get_by_role("button", name="Reset", exact=True).click()
         filters.get_by_role("button", name=re.compile(r"^Show \d+ items$")).click()
         assert page.locator(".ux-shop-tile").count() == 173
-        tile = page.locator('.ux-shop-tile[data-item="Extended Magazine"]:visible')
+        tile = page.locator('.ux-shop-tile[data-item-tip="Extended Magazine"]:visible')
         tile.scroll_into_view_if_needed()
         page.mouse.move(1, 1)
         tip = page.locator("#companion-item-tooltip")
@@ -525,7 +525,7 @@ with sync_playwright() as p:
         assert not tip.is_visible(), "abandoned hover opened a tooltip"
         tile.hover()
         tip.wait_for(state="visible")
-        assert tip.locator("h3").text_content() == tile.get_attribute("data-item"), (tip.locator("h3").text_content(), tile.get_attribute("data-item"))
+        assert tip.locator("h3").text_content() == tile.get_attribute("data-item-tip"), (tip.locator("h3").text_content(), tile.get_attribute("data-item-tip"))
         assert "+30%" in tip.locator(".tip-stats").inner_text()
         assert "+8%" in tip.locator(".tip-stats").inner_text()
         assert "Hero shortlists" not in tip.inner_text()
@@ -536,6 +536,24 @@ with sync_playwright() as p:
         assert bounds["y"] >= 0 and bounds["y"] + bounds["height"] <= height
         page.keyboard.press("Escape")
         assert not tip.is_visible()
+        # Selecting an item lights up its upgrade path and related items; the rest fade.
+        page.mouse.move(1, 1)
+        tile.click()
+        page.wait_for_function("document.getElementById('itemGrid').classList.contains('ux-focus')")
+        assert tile.get_attribute("aria-pressed") == "true" and tile.get_attribute("data-rel") == "self"
+        lit = page.locator("#itemGrid .ux-shop-tile[data-rel='into']").evaluate_all("ts => ts.map(t => t.dataset.itemTip).sort()")
+        assert lit == ["Escalating Resilience", "Titanic Magazine"], lit
+        faded = page.locator("#itemGrid .ux-shop-tile:not([data-rel])").first
+        assert float(faded.evaluate("e => getComputedStyle(e).opacity")) < 0.5
+        panel = page.locator(".ux-rel-panel")
+        assert panel.is_visible() and panel.locator("h3").inner_text().lower() == "extended magazine"
+        pb = panel.bounding_box(); assert pb["x"] >= 0 and pb["x"] + pb["width"] <= width
+        panel.get_by_role("button", name="Titanic Magazine").click()
+        page.wait_for_function("document.querySelector('#itemGrid .ux-shop-tile[data-rel=self]')?.dataset.itemTip === 'Titanic Magazine'")
+        assert page.locator("#itemGrid .ux-shop-tile[data-rel='from']").evaluate_all("ts => ts.map(t => t.dataset.itemTip)") == ["Extended Magazine"]
+        page.keyboard.press("Escape")
+        page.wait_for_function("!document.getElementById('itemGrid').classList.contains('ux-focus') && !document.querySelector('.ux-rel-panel')")
+        assert not page.locator("#itemDialog").is_visible()
         tile.focus()
         page.keyboard.press("Tab")
         page.keyboard.press("Shift+Tab")

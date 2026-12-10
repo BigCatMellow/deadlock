@@ -1100,3 +1100,50 @@ html.art-disabled #items .ux-shop-mat{aspect-ratio:auto;height:40px;padding:0}
 @media(max-width:600px){#profile .mb-root .mb-card{--mb-dot:20px}}
 /* Centre the circle exactly in its hit box, whatever the button's inherited layout. */
 #profile .mb-root .mb-toggle .mb-check{position:absolute;inset:0;margin:auto}
+
+/* Items tab connections: the selected item stands out, related items keep full colour
+   with a label, everything else fades. Upgrade paths are drawn as lines. */
+#itemGrid{position:relative}
+#itemGrid.ux-focus .ux-shop-tile{transition:opacity .2s ease,filter .2s ease}
+#itemGrid.ux-focus .ux-shop-tile:not([data-rel]){opacity:.2;filter:grayscale(.7)}
+#itemGrid.ux-focus .ux-shop-tile:not([data-rel]):hover,#itemGrid.ux-focus .ux-shop-tile:not([data-rel]):focus-visible{opacity:.7;filter:none}
+#itemGrid.ux-focus .ux-shop-tile{z-index:1}
+#itemGrid.ux-focus .ux-shop-tile[data-rel]{z-index:2}
+#itemGrid .ux-shop-tile[data-rel="self"]{z-index:3}
+.ux-rel-live{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#itemGrid .ux-shop-tile[data-rel="self"] .ux-shop-mat{box-shadow:0 0 0 3px var(--zip-brass,#bca477),0 0 26px color-mix(in srgb,var(--ux-paint,var(--ux-color)) 55%,transparent)}
+#itemGrid .ux-shop-tile[data-rel="self"] .ux-shop-name{background:var(--ux-paint,var(--ux-color))}
+html:not(.companion-reduce-motion) #itemGrid .ux-shop-tile[data-rel="self"]{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){#itemGrid .ux-shop-tile[data-rel="self"]{transform:none!important}#itemGrid.ux-focus .ux-shop-tile{transition:none}}
+#itemGrid .ux-rel{position:absolute;top:4px;right:4px;max-width:calc(100% - 8px);padding:3px 5px 2px;border-radius:2px;background:#e9dfcb;color:#292622;font:800 .56rem/1.05 var(--game-head);letter-spacing:.05em;text-transform:uppercase;text-align:right;box-shadow:0 2px 6px #0008}
+#itemGrid .ux-shop-tile[data-rel="from"] .ux-rel,#itemGrid .ux-shop-tile[data-rel="into"] .ux-rel{background:var(--ux-paint,var(--ux-color))}
+#itemGrid .ux-links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
+#itemGrid .ux-links path{fill:none;stroke:var(--ux-link,#e9dfcb);stroke-width:3;stroke-dasharray:7 6;stroke-linecap:round;opacity:.85}
+.ux-rel-panel{position:fixed;z-index:60;right:18px;bottom:18px;width:min(380px,calc(100vw - 36px));max-height:min(52vh,460px);overflow:auto;padding:14px 16px 12px;border:1px solid var(--game-frame,var(--line));border-top:4px solid var(--zip-brass,#bca477);border-radius:5px;background:var(--surface);color:var(--fg);box-shadow:0 18px 50px #000b}
+.ux-rel-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ux-rel-head h3{flex:1;margin:0;font:800 1.15rem/1.1 var(--game-head);text-transform:uppercase;letter-spacing:.03em}
+.ux-rel-head button{min-height:40px}
+.ux-rel-close{min-width:40px;padding:0}
+.ux-rel-groups{display:grid;gap:9px}
+.ux-rel-row{display:grid;gap:5px}
+.ux-rel-label{font:800 .7rem/1 var(--game-head);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.ux-rel-list{display:flex;flex-wrap:wrap;gap:6px}
+.ux-rel-chip{min-height:36px;padding:6px 10px;font-size:.85rem;border-radius:3px}
+.ux-rel-row[data-kind="from"] .ux-rel-chip,.ux-rel-row[data-kind="into"] .ux-rel-chip{border-color:var(--zip-brass,#bca477)}
+.ux-rel-note,.ux-rel-none{margin:10px 0 0;font-size:.74rem;color:var(--muted)}
+@media(max-width:760px){
+  /* Phones: a compact sheet so the lit-up items stay visible above it. */
+  .ux-rel-panel{left:8px;right:8px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-height:34vh;padding:8px 10px 8px}
+  .ux-rel-head{margin-bottom:6px}
+  .ux-rel-head h3{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .ux-rel-head button{min-height:36px;padding:4px 10px}
+  .ux-rel-close{min-width:36px}
+  .ux-rel-groups{gap:5px}
+  .ux-rel-row{grid-template-columns:68px minmax(0,1fr);align-items:center;gap:6px}
+  .ux-rel-label{font-size:.6rem;line-height:1.1}
+  .ux-rel-list{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+  .ux-rel-chip{flex:none;min-height:34px;padding:4px 9px;font-size:.78rem;white-space:nowrap}
+  .ux-rel-note{display:none}
+  #itemGrid .ux-rel{font-size:.5rem;padding:2px 4px}
+}
+

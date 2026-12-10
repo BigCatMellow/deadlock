@@ -315,7 +315,7 @@
     for(const group of shopGroups(visible).filter(g=>g.columns.some(column=>column.items.length))){
       const section=el('section','ux-shop-tier');section.append(el('h2','',group.tier===5?'Street Brawl legendary':'Tier '+group.tier));const row=el('div','ux-shop-row');section.append(row);
       for(const column of group.columns){const i=colors.indexOf(column.color),col=el('div','ux-shop-col');col.dataset.color=column.color;col.style.setProperty('--ux-color','var(--'+column.color.toLowerCase()+')');col.append(el('h3','',cats[i]));const tiles=el('div','ux-shop-items');
-        for(const item of column.items){const b=el('button','ux-shop-tile');b.type='button';b.dataset.item=item.name;b.innerHTML='<span class="ux-shop-mat">'+itemArt(item)+'<span class="ux-shop-num" aria-hidden="true">'+(group.tier===5?'L':'T'+group.tier)+'</span></span><span class="ux-shop-name">'+esc(item.name)+'</span>';b.setAttribute('aria-label',item.name+' · '+cats[i]+' · '+(group.tier===5?'Brawl legendary':'Tier '+group.tier));tiles.append(b)}
+        for(const item of column.items){const b=el('button','ux-shop-tile');b.type='button';b.dataset.itemTip=item.name;b.setAttribute('aria-pressed','false');b.innerHTML='<span class="ux-shop-mat">'+itemArt(item)+'<span class="ux-shop-num" aria-hidden="true">'+(group.tier===5?'L':'T'+group.tier)+'</span></span><span class="ux-shop-name">'+esc(item.name)+'</span>';b.setAttribute('aria-label',item.name+' · '+cats[i]+' · '+(group.tier===5?'Brawl legendary':'Tier '+group.tier));tiles.append(b)}
         if(!column.items.length)tiles.append(el('span','muted small','No items'));col.append(tiles);row.append(col)
       }
       grid.append(section)

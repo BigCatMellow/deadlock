@@ -1640,6 +1640,53 @@ html.art-disabled #items .ux-shop-mat{aspect-ratio:auto;height:40px;padding:0}
 /* Centre the circle exactly in its hit box, whatever the button's inherited layout. */
 #profile .mb-root .mb-toggle .mb-check{position:absolute;inset:0;margin:auto}
 
+/* Items tab connections: the selected item stands out, related items keep full colour
+   with a label, everything else fades. Upgrade paths are drawn as lines. */
+#itemGrid{position:relative}
+#itemGrid.ux-focus .ux-shop-tile{transition:opacity .2s ease,filter .2s ease}
+#itemGrid.ux-focus .ux-shop-tile:not([data-rel]){opacity:.2;filter:grayscale(.7)}
+#itemGrid.ux-focus .ux-shop-tile:not([data-rel]):hover,#itemGrid.ux-focus .ux-shop-tile:not([data-rel]):focus-visible{opacity:.7;filter:none}
+#itemGrid.ux-focus .ux-shop-tile{z-index:1}
+#itemGrid.ux-focus .ux-shop-tile[data-rel]{z-index:2}
+#itemGrid .ux-shop-tile[data-rel="self"]{z-index:3}
+.ux-rel-live{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#itemGrid .ux-shop-tile[data-rel="self"] .ux-shop-mat{box-shadow:0 0 0 3px var(--zip-brass,#bca477),0 0 26px color-mix(in srgb,var(--ux-paint,var(--ux-color)) 55%,transparent)}
+#itemGrid .ux-shop-tile[data-rel="self"] .ux-shop-name{background:var(--ux-paint,var(--ux-color))}
+html:not(.companion-reduce-motion) #itemGrid .ux-shop-tile[data-rel="self"]{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){#itemGrid .ux-shop-tile[data-rel="self"]{transform:none!important}#itemGrid.ux-focus .ux-shop-tile{transition:none}}
+#itemGrid .ux-rel{position:absolute;top:4px;right:4px;max-width:calc(100% - 8px);padding:3px 5px 2px;border-radius:2px;background:#e9dfcb;color:#292622;font:800 .56rem/1.05 var(--game-head);letter-spacing:.05em;text-transform:uppercase;text-align:right;box-shadow:0 2px 6px #0008}
+#itemGrid .ux-shop-tile[data-rel="from"] .ux-rel,#itemGrid .ux-shop-tile[data-rel="into"] .ux-rel{background:var(--ux-paint,var(--ux-color))}
+#itemGrid .ux-links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
+#itemGrid .ux-links path{fill:none;stroke:var(--ux-link,#e9dfcb);stroke-width:3;stroke-dasharray:7 6;stroke-linecap:round;opacity:.85}
+.ux-rel-panel{position:fixed;z-index:60;right:18px;bottom:18px;width:min(380px,calc(100vw - 36px));max-height:min(52vh,460px);overflow:auto;padding:14px 16px 12px;border:1px solid var(--game-frame,var(--line));border-top:4px solid var(--zip-brass,#bca477);border-radius:5px;background:var(--surface);color:var(--fg);box-shadow:0 18px 50px #000b}
+.ux-rel-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ux-rel-head h3{flex:1;margin:0;font:800 1.15rem/1.1 var(--game-head);text-transform:uppercase;letter-spacing:.03em}
+.ux-rel-head button{min-height:40px}
+.ux-rel-close{min-width:40px;padding:0}
+.ux-rel-groups{display:grid;gap:9px}
+.ux-rel-row{display:grid;gap:5px}
+.ux-rel-label{font:800 .7rem/1 var(--game-head);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.ux-rel-list{display:flex;flex-wrap:wrap;gap:6px}
+.ux-rel-chip{min-height:36px;padding:6px 10px;font-size:.85rem;border-radius:3px}
+.ux-rel-row[data-kind="from"] .ux-rel-chip,.ux-rel-row[data-kind="into"] .ux-rel-chip{border-color:var(--zip-brass,#bca477)}
+.ux-rel-note,.ux-rel-none{margin:10px 0 0;font-size:.74rem;color:var(--muted)}
+@media(max-width:760px){
+  /* Phones: a compact sheet so the lit-up items stay visible above it. */
+  .ux-rel-panel{left:8px;right:8px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-height:34vh;padding:8px 10px 8px}
+  .ux-rel-head{margin-bottom:6px}
+  .ux-rel-head h3{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .ux-rel-head button{min-height:36px;padding:4px 10px}
+  .ux-rel-close{min-width:36px}
+  .ux-rel-groups{gap:5px}
+  .ux-rel-row{grid-template-columns:68px minmax(0,1fr);align-items:center;gap:6px}
+  .ux-rel-label{font-size:.6rem;line-height:1.1}
+  .ux-rel-list{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+  .ux-rel-chip{flex:none;min-height:34px;padding:4px 9px;font-size:.78rem;white-space:nowrap}
+  .ux-rel-note{display:none}
+  #itemGrid .ux-rel{font-size:.5rem;padding:2px 4px}
+}
+
+
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
    Temporary layer only; nothing here touches the hero page. Motion is driven by
@@ -5837,7 +5884,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     for(const group of shopGroups(visible).filter(g=>g.columns.some(column=>column.items.length))){
       const section=el('section','ux-shop-tier');section.append(el('h2','',group.tier===5?'Street Brawl legendary':'Tier '+group.tier));const row=el('div','ux-shop-row');section.append(row);
       for(const column of group.columns){const i=colors.indexOf(column.color),col=el('div','ux-shop-col');col.dataset.color=column.color;col.style.setProperty('--ux-color','var(--'+column.color.toLowerCase()+')');col.append(el('h3','',cats[i]));const tiles=el('div','ux-shop-items');
-        for(const item of column.items){const b=el('button','ux-shop-tile');b.type='button';b.dataset.item=item.name;b.innerHTML='<span class="ux-shop-mat">'+itemArt(item)+'<span class="ux-shop-num" aria-hidden="true">'+(group.tier===5?'L':'T'+group.tier)+'</span></span><span class="ux-shop-name">'+esc(item.name)+'</span>';b.setAttribute('aria-label',item.name+' · '+cats[i]+' · '+(group.tier===5?'Brawl legendary':'Tier '+group.tier));tiles.append(b)}
+        for(const item of column.items){const b=el('button','ux-shop-tile');b.type='button';b.dataset.itemTip=item.name;b.setAttribute('aria-pressed','false');b.innerHTML='<span class="ux-shop-mat">'+itemArt(item)+'<span class="ux-shop-num" aria-hidden="true">'+(group.tier===5?'L':'T'+group.tier)+'</span></span><span class="ux-shop-name">'+esc(item.name)+'</span>';b.setAttribute('aria-label',item.name+' · '+cats[i]+' · '+(group.tier===5?'Brawl legendary':'Tier '+group.tier));tiles.append(b)}
         if(!column.items.length)tiles.append(el('span','muted small','No items'));col.append(tiles);row.append(col)
       }
       grid.append(section)
@@ -5982,6 +6029,152 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   // Redraw only the active route once, after installing the hooks.
   if(location.hash==='#weapons'){route()}else if(!byId('heroes').hidden)renderHeroes();else if(!byId('items').hidden)renderItems();else if(!byId('compare').hidden)compare();else if(!byId('home').hidden){home();updateHome()}
   if(!byId('heroes').hidden)ux.syncRosterMode();profileStyle();syncMobile();syncReading();artRefresh()
+})();
+
+</script>
+<script data-fx-src>
+/* Items tab connections: select an item to light up its upgrade path, similar items and
+   items it works well with; everything else fades. Additive: it reads the shop grid that
+   usability.js renders and never changes app state, storage or routing. */
+(() => {
+  'use strict';
+  // Upgrade components (item -> the item(s) it is built from). Source: Deadlock Wiki,
+  // Data:ItemData.json "Components" and Category:Items_with_components, checked 2026-12-10.
+  const COMPONENTS={
+    'Arcane Surge':['Extra Stamina'],'Arctic Blast':['Cold Front'],'Armor Piercer':['High-Velocity Rounds'],
+    'Ballistic Enchantment':['Mystic Expansion'],'Boundless Spirit':['Improved Spirit'],'Burst Fire':['Rapid Rounds'],
+    'Capacitor':['Tesla Bullets'],'Colossus':['Extra Health'],'Crippling Headshot':['Weakening Headshot'],
+    'Crushing Fists':['Melee Charge'],'Cultist Sacrifice':['Monster Rounds'],'Disarming Hex':['Rusted Barrel'],
+    'Divine Barrier':['Guardian Ward'],'Enduring Speed':['Sprint Boots'],'Escalating Exposure':['Mystic Vulnerability'],
+    'Escalating Resilience':['Extended Magazine'],'Express Shot':['High-Velocity Rounds'],'Focus Lens':['Spirit Sap'],
+    'Fortitude':['Extra Health'],'Fury Trance':['Bullet Lifesteal'],'Greater Expansion':['Mystic Expansion'],
+    'Guardian Ward':['Grit'],'Headhunter':['Headshot Booster'],'Healing Nova':['Healing Rite'],
+    'Healing Tempo':['Healing Booster'],'Improved Spirit':['Extra Spirit'],'Indomitable':['Reactive Barrier'],
+    'Infuser':['Spirit Lifesteal'],'Juggernaut':['Enduring Speed'],'Kinetic Dash':['Extra Stamina'],
+    'Leech':['Bullet Lifesteal','Spirit Lifesteal'],'Lifestrike':['Melee Lifesteal'],'Lightning Scroll':['Mystic Slow'],
+    'Mercurial Magnum':['Quicksilver Reload'],'Opening Rounds':['High-Velocity Rounds'],'Point Blank':['Close Quarters'],
+    'Radiant Regeneration':['Mystic Regeneration'],'Rapid Recharge':['Extra Charge'],'Reactive Barrier':['Grit'],
+    'Rescue Beam':['Healing Rite'],'Shadow Weave':['Sprint Boots'],'Sharpshooter':['Long Range','High-Velocity Rounds'],
+    'Spellbreaker':['Debuff Reducer'],'Spirit Rend':['Spirit Shredder'],'Spirit Shielding':['Grit'],
+    'Spirit Snatch':['Spirit Strike'],'Spiritual Overflow':['Spirit Lifesteal'],'Stamina Mastery':['Extra Stamina'],
+    'Superior Cooldown':['Compress Cooldown'],'Superior Duration':['Duration Extender'],'Surge of Power':['Extra Spirit'],
+    'Swift Striker':['Rapid Rounds'],'Tankbuster':['Mystic Burst'],'Titanic Magazine':['Extended Magazine'],
+    'Transcendent Cooldown':['Superior Cooldown'],'Trophy Collector':['Sprint Boots'],'Unstoppable':['Debuff Reducer'],
+    'Vampiric Burst':['Bullet Lifesteal'],'Vortex Web':['Slowing Hex'],'Weapon Shielding':['Grit'],
+    'Weighted Shots':['Slowing Bullets']
+  };
+  // Tag words too broad to call two items alike on their own.
+  const BROAD=new Set(['weapon','spirit','damage','ability','legendary','synergy','survival','sustain','support','on','hit','close','range','area','power','resistance','anti']);
+  // Suggested pairings: an item with the first word works with items carrying any listed word.
+  const WORKS={
+    fire:['ammo','magazine','reload','lifesteal'],rate:['ammo','magazine','reload'],
+    ammo:['fire','reload'],magazine:['fire','reload'],reload:['fire','ammo','magazine'],
+    lifesteal:['fire','rate'],headshot:['precision','shred'],precision:['headshot'],
+    cooldown:['charges','duration'],charges:['cooldown','duration'],duration:['cooldown','charges'],
+    healing:['regeneration','support'],regeneration:['healing'],melee:['parry','mobility'],
+    slow:['crowd','control'],shred:['burst','headshot'],stamina:['mobility'],mobility:['stamina']
+  };
+  const words=i=>String(i.tags||'').toLowerCase().split(/\s+/).filter(Boolean);
+  const UPGRADES={};
+  for(const [up,parts] of Object.entries(COMPONENTS))for(const part of parts)(UPGRADES[part]=UPGRADES[part]||[]).push(up);
+  function relations(name,all){
+    const item=all.get(name);if(!item)return null;
+    const from=(COMPONENTS[name]||[]).filter(n=>all.has(n)),into=(UPGRADES[name]||[]).filter(n=>all.has(n));
+    const taken=new Set([name,...from,...into]);
+    const own=words(item),key=own.filter(w=>!BROAD.has(w));
+    const similar=[...all.values()].filter(o=>!taken.has(o.name)).map(o=>{
+      const ow=new Set(words(o));const shared=key.filter(w=>ow.has(w)).length;
+      return {name:o.name,shared,score:shared*10+(o.color===item.color?3:0)-Math.abs((o.tier||0)-(item.tier||0))};
+    }).filter(r=>r.shared>0).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).slice(0,4).map(r=>r.name);
+    similar.forEach(n=>taken.add(n));
+    const wants=new Set(own.flatMap(w=>WORKS[w]||[]));
+    // Debuffs that reduce an enemy stat (e.g. fire rate reduction) are not pairings.
+    const works=wants.size?[...all.values()].filter(o=>!taken.has(o.name)&&!words(o).includes('reduction')).map(o=>{
+      const hits=words(o).filter(w=>wants.has(w)).length;
+      return {name:o.name,hits,score:hits*10-Math.abs((o.tier||0)-(item.tier||0))};
+    }).filter(r=>r.hits>0).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).slice(0,4).map(r=>r.name):[];
+    return {from,into,similar,works};
+  }
+  if(typeof module==='object'&&module.exports){module.exports={COMPONENTS,UPGRADES,relations};return}
+
+  const LABEL={from:'Builds from',into:'Upgrades into',similar:'Similar',works:'Works with'};
+  let selected='',panel=null,lines=null;
+  const grid=()=>document.getElementById('itemGrid');
+  const tiles=()=>[...(grid()?.querySelectorAll('.ux-shop-tile')||[])];
+  const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('companion-reduce-motion');
+  const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
+  function clear(){
+    selected='';const g=grid();if(g){g.classList.remove('ux-focus');}
+    for(const t of tiles()){delete t.dataset.rel;t.setAttribute('aria-pressed','false');t.querySelector('.ux-rel')?.remove()}
+    lines?.remove();lines=null;panel?.remove();panel=null;document.body.classList.remove('ux-rel-open');
+  }
+  function drawLines(rel){
+    lines?.remove();lines=null;const g=grid();if(!g||!rel.from.length&&!rel.into.length)return;
+    const box=g.getBoundingClientRect(),tile=n=>tiles().find(t=>t.dataset.itemTip===n&&t.offsetParent);
+    const pairs=[...rel.from.map(n=>[n,selected]),...rel.into.map(n=>[selected,n])].map(([a,b])=>[tile(a),tile(b)]).filter(([a,b])=>a&&b);
+    if(!pairs.length)return;
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','ux-links');svg.setAttribute('aria-hidden','true');
+    svg.setAttribute('width',box.width);svg.setAttribute('height',g.scrollHeight);
+    for(const [a,b] of pairs){
+      const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+      const x1=ra.left+ra.width/2-box.left,y1=ra.bottom-box.top,x2=rb.left+rb.width/2-box.left,y2=rb.top-box.top;
+      const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+      const my=(y1+y2)/2;p.setAttribute('d',`M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}`);
+      p.style.setProperty('--ux-link',getComputedStyle(b.closest('.ux-shop-col')).getPropertyValue('--ux-paint')||'#e9dfcb');
+      svg.append(p);
+    }
+    g.append(svg);lines=svg;
+  }
+  function chip(name,kind){
+    const b=make('button','ux-rel-chip',name);b.type='button';b.dataset.kind=kind;
+    b.addEventListener('click',()=>{select(name,true)});return b;
+  }
+  function select(name,scroll){
+    const all=typeof I!=='undefined'?I:null;const rel=all&&relations(name,all);if(!rel)return;
+    clear();selected=name;const g=grid();g.classList.add('ux-focus');
+    const kinds=new Map([[name,'self'],...rel.from.map(n=>[n,'from']),...rel.into.map(n=>[n,'into']),...rel.similar.map(n=>[n,'similar']),...rel.works.map(n=>[n,'works'])]);
+    for(const t of tiles()){
+      const k=kinds.get(t.dataset.itemTip);t.setAttribute('aria-pressed',String(k==='self'));
+      if(!k)continue;t.dataset.rel=k;
+      if(k!=='self'){const tag=make('span','ux-rel',LABEL[k]);tag.setAttribute('aria-hidden','true');t.querySelector('.ux-shop-mat')?.append(tag)}
+    }
+    panel=make('section','ux-rel-panel');panel.setAttribute('aria-label','Connections for '+name);
+    const head=make('div','ux-rel-head');
+    const title=make('h3','',name);
+    const details=make('button','ux-rel-details','Details');details.type='button';details.addEventListener('click',()=>{if(typeof openItem==='function')openItem(name)});
+    const close=make('button','ux-rel-close','✕');close.type='button';close.setAttribute('aria-label','Clear selection');close.addEventListener('click',()=>{const t=tiles().find(x=>x.dataset.itemTip===name);clear();t?.focus()});
+    head.append(title,details,close);panel.append(head);
+    const body=make('div','ux-rel-groups');let count=0;
+    for(const kind of ['from','into','similar','works']){
+      if(!rel[kind].length)continue;count+=rel[kind].length;
+      const row=make('div','ux-rel-row');row.dataset.kind=kind;row.append(make('span','ux-rel-label',LABEL[kind]));
+      const list=make('div','ux-rel-list');rel[kind].forEach(n=>list.append(chip(n,kind)));row.append(list);body.append(row);
+    }
+    if(!count)body.append(make('p','ux-rel-none','No upgrade path or close matches for this item.'));
+    const note=make('p','ux-rel-note',(rel.from.length||rel.into.length?'Upgrade paths from the Deadlock Wiki. ':'')+'Similar and Works with are suggestions from item tags.');
+    panel.append(body,note);
+    const live=make('p','ux-rel-live',name+' selected. '+['from','into','similar','works'].filter(k=>rel[k].length).map(k=>LABEL[k]+': '+rel[k].join(', ')).join('. ')+'.');live.setAttribute('role','status');panel.append(live);
+    document.body.append(panel);document.body.classList.add('ux-rel-open');
+    requestAnimationFrame(()=>drawLines(rel));
+    if(scroll){const t=tiles().find(x=>x.dataset.itemTip===name);t?.scrollIntoView({block:'center',behavior:reduce()?'auto':'smooth'});t?.focus({preventScroll:true})}
+  }
+  document.addEventListener('click',e=>{
+    const t=e.target instanceof Element&&e.target.closest('#itemGrid .ux-shop-tile');if(!t)return;
+    const name=t.dataset.itemTip;if(!name)return;
+    if(selected===name){clear();return}
+    select(name,false);
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selected&&!document.querySelector('dialog[open]')){const t=tiles().find(x=>x.dataset.itemTip===selected);clear();t?.focus()}});
+  const leave=()=>{if(selected)clear()};
+  window.addEventListener('hashchange',leave);
+  let resizeTimer=null;window.addEventListener('resize',()=>{if(!selected)return;clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{const all=typeof I!=='undefined'?I:null;const rel=all&&relations(selected,all);if(rel)drawLines(rel)},120)});
+  // Search and filters re-render the grid: keep the selection if the item is still there.
+  const watch=()=>{const g=grid();if(!g)return setTimeout(watch,200);new MutationObserver(m=>{
+    if(!selected||!m.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&n.matches?.('section.ux-shop-tier,.notice'))))return;
+    const name=selected;if(tiles().some(t=>t.dataset.itemTip===name))select(name,false);else clear();
+  }).observe(g,{childList:true})};
+  watch();
+  window.CompanionItemConnections={select,clear,relations:n=>relations(n,I)};
 })();
 
 </script>
