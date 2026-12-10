@@ -1344,26 +1344,44 @@ html.art-disabled #items .ux-shop-tile.is-flipped .ux-shop-back{position:static;
 
 /* Compare motion (compare-motion.js): numbers keep their width while counting up. */
 #compare .ux-compare-table td{font-variant-numeric:tabular-nums}
-/* Compare face-off stage (compare-motion.js): both heroes full-body above the table, on the
-   hero introduction's dark ground (kept dark in both themes). The table's small portraits
-   step aside while the stage is shown; the names stay. */
-#compare .ux-cmp-stage{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:clamp(240px,30vw,400px);margin:-2px -2px 14px;overflow:hidden;border-radius:4px;
+/* Compare face-off (compare-motion.js): both heroes full-body over their own background art,
+   split on a slant, kept dark in both themes. Each name underneath changes that hero; the
+   picker row and the table's hero row step aside while the face-off is shown. */
+#compare .ux-cmp-faceoff{margin:-2px -2px 14px}
+#compare .ux-cmp-stage{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:clamp(250px,32vw,420px);overflow:hidden;border-radius:4px 4px 0 0;
   background:repeating-radial-gradient(circle at 50% 120%,transparent 0 96px,rgba(255,255,255,.035) 97px 98px),radial-gradient(ellipse 120% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.45) 100%),#121211}
-#compare .ux-cmp-stage::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,#121211e6);pointer-events:none}
-#compare .ux-cmp-fig{position:relative;height:100%;min-width:0}
+#compare .ux-cmp-stage::after{content:"";position:absolute;inset:auto 0 0;z-index:2;height:20%;background:linear-gradient(transparent,#121211);pointer-events:none}
+#compare .ux-cmp-bg{position:absolute;top:0;bottom:0;width:55%;overflow:hidden;z-index:0}
+#compare .ux-cmp-bg.is-left{left:0;clip-path:polygon(0 0,100% 0,90% 100%,0 100%)}
+#compare .ux-cmp-bg.is-right{right:0;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%)}
+#compare .ux-cmp-bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:82% 40%;opacity:.9}
+#compare .ux-cmp-fig{position:relative;height:100%;min-width:0;z-index:1}
+#compare .ux-cmp-fig.is-left{grid-column:1;z-index:2}
 #compare .ux-cmp-fig.is-right{grid-column:3}
 #compare .ux-cmp-fig img{position:absolute;display:block;max-width:none;filter:drop-shadow(0 14px 30px rgba(0,0,0,.55));
   -webkit-mask:linear-gradient(180deg,#000 88%,transparent 100%);mask:linear-gradient(180deg,#000 88%,transparent 100%)}
 #compare .ux-cmp-fig.is-boxed img{-webkit-mask:linear-gradient(180deg,transparent 0,#000 20%,#000 88%,transparent 100%),linear-gradient(90deg,#000 82%,transparent 100%);-webkit-mask-composite:source-in;
   mask:linear-gradient(180deg,transparent 0,#000 20%,#000 88%,transparent 100%),linear-gradient(90deg,#000 82%,transparent 100%);mask-composite:intersect}
 #compare .ux-cmp-vs{grid-column:2;position:relative;z-index:3;padding:0 clamp(4px,1.5vw,18px);font:800 clamp(1.6rem,4vw,3.2rem)/1 var(--game-head);letter-spacing:.04em;color:var(--zip-brass,#bca477);text-shadow:0 2px 0 #000,0 0 24px #000}
-#compare .ux-cmp-fig.is-left{z-index:2}
-#compareResult.has-stage .ux-compare-table tr:first-child .hero-art{display:none}
-html.art-disabled #compare .ux-cmp-stage{display:none}
-html.art-disabled #compareResult.has-stage .ux-compare-table tr:first-child .hero-art{display:block}
+/* Names under the pictures: plain text that opens the hero picker. */
+#compare .ux-cmp-names{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:0;padding:2px 0 4px;background:#121211;border-radius:0 0 4px 4px}
+#compare .ux-cmp-names-gap{width:clamp(40px,8vw,110px)}
+#compare .ux-cmp-name{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;padding:6px 10px 8px;border:0!important;border-radius:4px;background:none!important;box-shadow:none!important;color:#f2ede2;cursor:pointer;text-align:center}
+#compare .ux-cmp-name-text{font:800 clamp(1.05rem,2.2vw,1.6rem)/1.05 var(--game-head);letter-spacing:.04em;text-transform:uppercase}
+#compare .ux-cmp-name-hint{display:inline-flex;align-items:center;gap:.4em;font:700 .68rem/1 var(--game-head);letter-spacing:.14em;text-transform:uppercase;color:var(--zip-brass,#bca477)}
+#compare .ux-cmp-name-hint::after{content:"";width:.5em;height:.5em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-.15em) rotate(45deg)}
+@media(hover:hover){#compare .ux-cmp-name:hover .ux-cmp-name-text{text-decoration:underline;text-decoration-color:var(--zip-brass,#bca477);text-underline-offset:.18em}}
+#compare .ux-cmp-name:focus-visible{outline:2px solid var(--zip-brass,#bca477);outline-offset:2px}
+#compare.has-stage>.formgrid{display:none}
+#compareResult.has-stage .ux-compare-table tr:first-child{display:none}
+html.art-disabled #compare .ux-cmp-faceoff{display:none}
+html.art-disabled #compare.has-stage>.formgrid{display:grid}
+html.art-disabled #compareResult.has-stage .ux-compare-table tr:first-child{display:table-row}
 @media(max-width:520px){
-  #compare .ux-cmp-stage{display:block;height:clamp(230px,66vw,320px);margin-bottom:10px}
+  #compare .ux-cmp-stage{display:block;height:clamp(230px,66vw,320px)}
   #compare .ux-cmp-fig{position:absolute;top:0;bottom:0;width:54%}
   #compare .ux-cmp-fig.is-left{left:0}#compare .ux-cmp-fig.is-right{right:0}
   #compare .ux-cmp-vs{position:absolute;left:50%;top:16px;transform:translateX(-50%);padding:0;font-size:1.5rem}
+  #compare .ux-cmp-names-gap{width:8px}
+  #compare .ux-cmp-name-text{font-size:1rem}
 }

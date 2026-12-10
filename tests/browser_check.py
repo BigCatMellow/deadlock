@@ -678,8 +678,27 @@ with sync_playwright() as p:
         assert page.locator(".hb-answer").is_visible()
         assert page.evaluate("companionLearning.search('M1 carry').some(t=>t.name==='M1 carry')")
         assert page.evaluate("document.documentElement.scrollWidth-innerWidth") <= 2
+        art_was = page.evaluate("artOn")
+        page.evaluate("artSet(true)")
         page.evaluate("go('compare')")
-        assert page.locator(".zip-versus").is_visible()
+        # With artwork, the face-off replaces the picker row: each name under its hero changes that hero.
+        page.locator("#compare .ux-cmp-faceoff").wait_for()
+        assert not page.locator(".zip-versus").is_visible() and not page.locator("#compare > .formgrid").is_visible()
+        names = page.locator("#compare .ux-cmp-name")
+        assert names.count() == 2 and all(names.nth(i).bounding_box()["height"] >= 44 for i in range(2))
+        assert names.evaluate_all("bs => bs.map(b => b.querySelector('.ux-cmp-name-text').textContent)") == page.evaluate("[H.get(compareA.value).name, H.get(compareB.value).name]")
+        names.nth(1).click()
+        page.locator("#ux-picker").wait_for(state="visible")
+        page.locator("#ux-picker .ux-pick", has_text="Haze").first.click()
+        page.wait_for_function("compareB.value === 'haze' && document.querySelectorAll('#compare .ux-cmp-name')[1]?.textContent.includes('Haze')")
+        page.wait_for_function("document.activeElement === document.querySelectorAll('#compare .ux-cmp-name')[1]")
+        page.evaluate("compareB.value='paradox';compare()")
+        page.wait_for_function("document.querySelectorAll('#compare .ux-cmp-name')[1]?.textContent.includes('Paradox')")
+        # Without artwork the picker row and the table's hero row come back.
+        page.evaluate("artSet(false)")
+        assert page.locator(".zip-versus").is_visible() and not page.locator("#compare .ux-cmp-faceoff").is_visible()
+        assert page.locator(".ux-compare-table tr:first-child h3").first.is_visible()
+        page.evaluate("v=>artSet(v)", art_was)
         assert page.locator(".zip-compare-stamp").count() == 4
         assert page.locator(".ux-compare-table tr").evaluate_all("""rows => rows.every(row => {
             const [left,label,right]=row.children;
@@ -690,7 +709,7 @@ with sync_playwright() as p:
         for side,edge in [("first-child","right"),("last-child","left")]:
             cells=page.locator(".ux-compare-table td:"+side)
             assert cells.locator("h3").evaluate_all("(nodes)=>nodes.every(e=>getComputedStyle(e).textAlign==='"+edge+"')")
-            assert cells.locator(".ability .avatar, .hero-art.large").evaluate_all("""(nodes,edge)=>nodes.every(e=>{
+            assert cells.locator(".ability .avatar, .hero-art.large").evaluate_all("""(nodes,edge)=>nodes.filter(e=>e.offsetParent).every(e=>{
                 const parent=e.parentElement, p=parent.getBoundingClientRect(), b=e.getBoundingClientRect();
                 const pad=parseFloat(getComputedStyle(parent)[edge==='right'?'paddingRight':'paddingLeft']);
                 return Math.abs(b[edge]-(p[edge]+(edge==='right'?-pad:pad)))<=2;

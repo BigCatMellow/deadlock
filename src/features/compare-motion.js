@@ -1,10 +1,11 @@
 /* Compare: a face-off stage and a little motion when the comparison appears.
-   The stage shows both heroes full-body (the hero introduction's character layers) above the
-   table. On entering Compare or swapping, they cross the stage into their places (the left
+   The stage shows both heroes full-body over their own background art (the hero
+   introduction's layers) above the table, with each name underneath as the way to change
+   that hero (the picker row above is hidden while the stage is shown). On entering Compare or swapping, they cross the stage into their places (the left
    one comes in from the right and the right one from the left); the gun stamps land,
    numbers count up and the bars fill in from the middle.
-   Additive only: the stage is a decorative layer (data-fx, aria-hidden); the table and
-   app state are never changed. Without artwork there is no stage and the table portraits
+   Additive only: the stage is a layer (data-fx; pictures aria-hidden) whose name buttons open
+   the app's own hero picker; the table and app state are never changed directly. Without artwork there is no stage and the table portraits
    cross instead. Reduced motion (system or the app's setting): nothing moves. */
 (() => {
   'use strict';
@@ -23,8 +24,8 @@
   function layer(name) {
     const n = norm(name), cfg = window.CompanionHeroIntro?.HEROES?.[n];
     if (!cfg) return null;
-    const own = typeof artCandidates === 'function' ? artCandidates('intro:' + n) : [];
-    return { cfg, urls: [...new Set([...own, cfg.src].filter(Boolean))] };
+    const own = k => typeof artCandidates === 'function' ? artCandidates(k + n) : [];
+    return { cfg, urls: [...new Set([...own('intro:'), cfg.src].filter(Boolean))], scene: [...new Set([...own('intro-scene:'), cfg.scene].filter(Boolean))] };
   }
   async function decode(urls) {
     for (const url of urls) {
@@ -42,28 +43,46 @@
     const left = box.classList.contains('is-left') ? (b.width - w) * .35 : (b.width - w) * .65;
     Object.assign(img.style, { width: w + 'px', height: h + 'px', left: left + 'px', top: (b.height - h) + 'px' });
   }
+  const make = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const pic = url => { const i = make('img'); i.alt = ''; i.decoding = 'sync'; i.referrerPolicy = 'no-referrer'; i.src = url; return i; };
+  // The face-off: each hero's own background art on their side of a slanted split, the
+  // full-body character over it, and their name underneath as the way to change them.
   function stage(r, now) {
     const panel = r.querySelector('.panel'), table = r.querySelector('.ux-compare-table');
     if (!panel || !table || !artIsOn()) return null;
     const sides = now.map(layer);
     if (!sides[0] || !sides[1]) return null;
-    const st = document.createElement('div');
-    st.className = 'ux-cmp-stage'; st.dataset.fx = 'compare-stage'; st.setAttribute('aria-hidden', 'true');
-    const figs = sides.map((side, i) => {
-      const f = document.createElement('div'); f.className = 'ux-cmp-fig ' + (i ? 'is-right' : 'is-left') + (side.cfg.boxed ? ' is-boxed' : '');
-      return f;
+    const wrap = make('div', 'ux-cmp-faceoff'); wrap.dataset.fx = 'compare-stage';
+    const st = make('div', 'ux-cmp-stage'); st.setAttribute('aria-hidden', 'true');
+    const pos = i => i ? 'is-right' : 'is-left';
+    const bgs = sides.map((side, i) => make('div', 'ux-cmp-bg ' + pos(i)));
+    const figs = sides.map((side, i) => make('div', 'ux-cmp-fig ' + pos(i) + (side.cfg.boxed ? ' is-boxed' : '')));
+    const vs = make('div', 'ux-cmp-vs', 'VS');
+    st.append(bgs[0], bgs[1], figs[0], vs, figs[1]);
+    const names = make('div', 'ux-cmp-names');
+    const ids = ['compareA', 'compareB'];
+    const buttons = now.map((name, i) => {
+      const b = make('button', 'ux-cmp-name ' + pos(i)); b.type = 'button'; b.dataset.compareSide = ids[i];
+      b.setAttribute('aria-label', name + ', change ' + (i ? 'second' : 'first') + ' hero');
+      b.append(make('span', 'ux-cmp-name-text', name), make('span', 'ux-cmp-name-hint', 'Change hero'));
+      b.addEventListener('click', () => window.CompanionUX?.chooseCompare?.(ids[i], b, () => { refocus = ids[i]; }));
+      return b;
     });
-    const vs = document.createElement('div'); vs.className = 'ux-cmp-vs'; vs.textContent = 'VS';
-    st.append(figs[0], vs, figs[1]);
-    panel.prepend(st);
-    const ready = Promise.all(sides.map((side, i) => decode(side.urls).then(got => {
-      if (!got) return false;
-      const img = document.createElement('img'); img.alt = ''; img.decoding = 'sync'; img.referrerPolicy = 'no-referrer'; img.src = got.url;
-      figs[i].append(img); fit(figs[i], img, got); figs[i]._fit = () => fit(figs[i], img, got);
-      return true;
-    })));
-    return { st, figs, vs, ready };
+    names.append(buttons[0], make('span', 'ux-cmp-names-gap'), buttons[1]);
+    wrap.append(st, names);
+    panel.prepend(wrap);
+    if (refocus) { const b = buttons[ids.indexOf(refocus)]; refocus = null; b?.focus({ preventScroll: true }); }
+    const ready = Promise.all(sides.map((side, i) => Promise.all([
+      decode(side.urls).then(got => {
+        if (!got) return false;
+        const img = pic(got.url); figs[i].append(img); fit(figs[i], img, got); figs[i]._fit = () => fit(figs[i], img, got);
+        return true;
+      }),
+      decode(side.scene).then(got => { if (got) bgs[i].append(pic(got.url)); })
+    ])));
+    return { st: wrap, figs, bgs, vs, ready };
   }
+  let refocus = null; // after choosing a hero by name, focus returns to that side's new name
   addEventListener('resize', () => document.querySelectorAll('.ux-cmp-fig').forEach(f => f._fit?.()), { passive: true });
 
   function run(node, frames, opts) { if (!node?.animate) return null; return node.animate(frames, { fill: 'backwards', easing: out, ...opts }); }
@@ -102,6 +121,7 @@
         { transform: `translate3d(${s.from * .45}px,${s.lift}px,0) scale(${s.scale})`, offset: .5 },
         { opacity: 1, transform: 'translate3d(0,0,0) scale(1)' }], { duration: TIMING.stageCross, delay: TIMING.crossDelay, easing: 'cubic-bezier(.45,.05,.25,1)' });
     });
+    sg.bgs.forEach((bg, i) => { if (which[i]) run(bg, [{ opacity: 0, transform: `translate3d(${i ? 4 : -4}%,0,0) scale(1.08)` }, { opacity: 1, transform: 'none' }], { duration: TIMING.stageCross, delay: TIMING.crossDelay + 120 }); });
     run(sg.vs, [{ opacity: 0, scale: '2.2', rotate: '-8deg' }, { opacity: 1, scale: '.92', rotate: '0deg', offset: .7 }, { opacity: 1, scale: '1', rotate: '0deg' }],
       { duration: 320, delay: TIMING.crossDelay + TIMING.stageCross * .72, easing: 'cubic-bezier(.3,0,.5,1)' });
   }
@@ -145,9 +165,9 @@
   function play() {
     queued = false;
     const r = result(), table = r?.querySelector('.ux-compare-table'), now = names(r);
-    if (table && !r.querySelector('.ux-cmp-stage') && now.length === 2) sg = stage(r, now);
+    if (table && !r.querySelector('.ux-cmp-faceoff') && now.length === 2) sg = stage(r, now);
     else if (!table) sg = null;
-    r?.classList.toggle('has-stage', !!r.querySelector('.ux-cmp-stage'));
+    const staged = !!r?.querySelector('.ux-cmp-faceoff'); r?.classList.toggle('has-stage', staged); page()?.classList.toggle('has-stage', staged);
     const prev = last; last = now;
     const enter = entering; entering = false;
     if (!table || page()?.hidden || now.length !== 2 || reduce()) return;
@@ -162,9 +182,9 @@
     const mine = sg && sg.st.isConnected ? sg : null;
     if (mine) {
       // Hold the figures off-stage until their pictures are decoded, then cross.
-      mine.figs.forEach((f, i) => { if (which[i]) f.style.opacity = '0'; });
+      [...mine.figs, ...mine.bgs].forEach((f, i) => { if (which[i % 2]) f.style.opacity = '0'; });
       mine.vs.style.opacity = '0';
-      const go = () => { mine.figs.forEach(f => f.style.removeProperty('opacity')); mine.vs.style.removeProperty('opacity'); if (mine.st.isConnected) crossStage(mine, which); };
+      const go = () => { [...mine.figs, ...mine.bgs].forEach(f => f.style.removeProperty('opacity')); mine.vs.style.removeProperty('opacity'); if (mine.st.isConnected) crossStage(mine, which); };
       Promise.race([mine.ready, new Promise(res => setTimeout(res, 700))]).then(go);
     } else if (cells.length === 2) cross(cells, which);
     details(table);
