@@ -13,10 +13,12 @@ def check(ok, label):
         fails.append(label)
 
 
-def pick(page, name):
-    page.locator("#ux-picker").wait_for(state="visible")
-    page.locator("#ux-picker .ux-pick", has_text=name).first.click()
-    page.locator("#ux-picker").wait_for(state="hidden")
+def team_picker(page, toggles, done=True):
+    page.locator("#ux-team").wait_for(state="visible")
+    for name in toggles:
+        page.locator("#ux-team .ux-team-pick", has_text=name).first.click()
+    page.locator("#ux-team .ux-dialog-footer button", has_text="Done" if done else "Cancel").click()
+    page.locator("#ux-team").wait_for(state="hidden")
 
 
 with sync_playwright() as p:
@@ -35,10 +37,13 @@ with sync_playwright() as p:
         check(page.locator("#profile .tabbar button").evaluate_all("bs => bs.map(b => b.dataset.tab)") == ["abilities", "builds", "overview"], f"{tag} tabs are Abilities, Builds, Overview")
         # Empty team: one + slot and a short hint; the usual Buy next stays.
         check(page.locator(".mb-team .mb-slot").count() == 1 and page.locator(".mb-threat-hint").is_visible() and page.locator(".mb-next").count() == 1, f"{tag} empty team shows one + slot, a hint and Buy next")
-        # Add Seven, Paige and Dynamo with one tap each (picker).
-        for name in ("Seven", "Paige", "Dynamo"):
-            page.locator(".mb-team .mb-slot:not(.is-on)").click()
-            pick(page, name)
+        # Pick the whole team in one go: tap Seven, Paige and Dynamo, then Done.
+        page.locator(".mb-team .mb-slot:not(.is-on)").click()
+        page.locator("#ux-team").wait_for(state="visible")
+        page.locator("#ux-team .ux-team-pick", has_text="Seven").first.click()
+        page.locator("#ux-team .ux-team-pick", has_text="Paige").first.click()
+        check(page.locator("#ux-team .ux-team-count").text_content().startswith("2 / 6") and page.locator("#ux-team .ux-team-pick[aria-pressed='true']").count() == 2, f"{tag} picker counts the picks")
+        team_picker(page, ["Dynamo"])
         page.wait_for_function("document.querySelectorAll('.mb-team .mb-slot.is-on').length === 3")
         check(page.evaluate("JSON.parse(localStorage.getItem('deadlock-enemy-team-v1')).team") == ["seven", "paige", "dynamo"], f"{tag} team is saved")
         # The answer replaces Buy next: biggest threat -> its item, with a short reason.
@@ -70,10 +75,22 @@ with sync_playwright() as p:
         tip.wait_for(state="visible")
         check(tip.locator("h3").text_content() == "Toxic Bullets", f"{tag} tapping the answer shows its details")
         page.keyboard.press("Escape")
-        # Change a hero: tap a face, then remove it from the picker.
+        # Change the team: tap any face, tap Paige off, Done. Cancel changes nothing.
         page.locator(".mb-team .mb-slot.is-on").nth(1).click()
-        page.locator("#ux-picker").wait_for(state="visible")
-        page.locator("#ux-picker button", has_text="Remove from team").click()
+        team_picker(page, ["Paige"])
+        page.wait_for_function("document.querySelectorAll('.mb-team .mb-slot.is-on').length === 2")
+        page.locator(".mb-team .mb-slot.is-on").first.click()
+        team_picker(page, ["Haze", "Wraith"], done=False)
+        check(page.locator(".mb-team .mb-slot.is-on").count() == 2, f"{tag} Cancel leaves the team as it was")
+        # A full team: six picks, then the rest are disabled.
+        page.locator(".mb-team .mb-slot").first.click()
+        page.locator("#ux-team").wait_for(state="visible")
+        for name in ("Haze", "Wraith", "Abrams", "Mina"):
+            page.locator("#ux-team .ux-team-pick", has_text=name).first.click()
+        full = page.evaluate("[document.querySelectorAll('#ux-team .ux-team-pick[aria-pressed=true]').length, [...document.querySelectorAll('#ux-team .ux-team-pick[aria-pressed=false]')].every(b => b.disabled)]")
+        check(full == [6, True], f"{tag} the picker stops at six ({full})")
+        page.locator("#ux-team .ux-dialog-footer button", has_text="Clear").click()
+        team_picker(page, ["Seven", "Dynamo"])
         page.wait_for_function("document.querySelectorAll('.mb-team .mb-slot.is-on').length === 2")
         check(page.evaluate("JSON.parse(localStorage.getItem('deadlock-enemy-team-v1')).team") == ["seven", "dynamo"], f"{tag} a hero can be removed")
         # Reset match clears the enemy team too.

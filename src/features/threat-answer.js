@@ -81,28 +81,29 @@
   // The section at the top of Builds. ctx: { owned:Set, card(name, note), rerender(), next:{name, done, total} }
   function section(ctx) {
     const box = el('section', 'mb-threat');
-    // Enemy team: six slots; tap + to add, tap a face to change or remove it.
+    // Enemy team: tap any face or + to pick the whole team at once (tap heroes on and off).
     const row = el('div', 'mb-team');
     row.setAttribute('role', 'group');
     row.setAttribute('aria-label', 'Enemy team');
-    for (let i = 0; i < TEAM_SIZE; i++) {
-      const id = team[i], b = el('button', 'mb-slot' + (id ? ' is-on' : ''));
-      b.type = 'button';
-      if (id) { b.append(face(id, 'mb-slot-face')); b.setAttribute('aria-label', 'Enemy: ' + H.get(id).name + '. Change'); }
-      else { b.textContent = '+'; b.setAttribute('aria-label', 'Add an enemy hero'); }
-      b.addEventListener('click', () => {
-        if (typeof root.CompanionUX?.pickHero !== 'function') return;
-        root.CompanionUX.pickHero(id || '', b, value => {
-          const next = team.slice();
-          if (!value) next.splice(i, 1);
-          else if (id) next[i] = value;
-          else next.push(value);
-          team = cleanTeam(next, x => H.has(x));
-          save(); ctx.rerender();
-        }, id ? 'Change enemy hero' : 'Add enemy hero', id ? 'Remove from team' : '');
-      });
+    const open = b => {
+      if (typeof root.CompanionUX?.pickTeam !== 'function') return;
+      root.CompanionUX.pickTeam(team, b, value => {
+        team = cleanTeam(value, x => H.has(x));
+        save(); ctx.rerender();
+      }, { max: TEAM_SIZE, title: 'Enemy team' });
+    };
+    team.forEach(id => {
+      const b = el('button', 'mb-slot is-on'); b.type = 'button';
+      b.append(face(id, 'mb-slot-face'));
+      b.setAttribute('aria-label', 'Enemy: ' + H.get(id).name + '. Change enemy team');
+      b.addEventListener('click', () => open(b));
       row.append(b);
-      if (!id) break; // one empty slot at a time keeps the row short
+    });
+    if (team.length < TEAM_SIZE) {
+      const b = el('button', 'mb-slot'); b.type = 'button'; b.textContent = '+';
+      b.setAttribute('aria-label', team.length ? 'Add enemy heroes' : 'Pick the enemy team');
+      b.addEventListener('click', () => open(b));
+      row.append(b);
     }
     const label = el('span', 'mb-team-label', 'Enemy team');
     row.append(label);
