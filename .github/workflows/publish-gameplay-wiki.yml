@@ -1,4 +1,4 @@
-name: Publish Deadlock MOBA fundamentals Wiki
+name: Publish Deadlock learning progression Wiki
 
 on:
   push:
@@ -21,15 +21,15 @@ jobs:
       - name: Check out authorized revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 07e4e2bf5c1cff087d08b4e6d6b59efebfe1cfaa
+          ref: 020a032b9f7cc20c0ab90a8e1477ab0bd3b22ae3
           persist-credentials: false
 
       - name: Verify publisher
         run: |
-          test "$(git rev-parse HEAD)" = "07e4e2bf5c1cff087d08b4e6d6b59efebfe1cfaa"
+          test "$(git rev-parse HEAD)" = "020a032b9f7cc20c0ab90a8e1477ab0bd3b22ae3"
           python3 -m py_compile docs/publish-wiki.py
 
-      - name: Publish fundamentals only and verify remote
+      - name: Publish reviewed learning guide and verify remote
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -43,4 +43,5 @@ jobs:
           export GIT_CONFIG_VALUE_1='github-actions[bot]'
           export GIT_CONFIG_KEY_2='user.email'
           export GIT_CONFIG_VALUE_2='41898282+github-actions[bot]@users.noreply.github.com'
-          python3 docs/publish-wiki.py --fundamentals-only --push
+          test "$(git ls-remote https://github.com/BigCatMellow/deadlock.wiki.git refs/heads/master | cut -f1)" = "bf3630ed01de1a1d6d18f49a2c548471ddc5adef"
+          python3 docs/publish-wiki.py --push
