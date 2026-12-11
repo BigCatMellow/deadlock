@@ -40,8 +40,10 @@ with sync_playwright() as p:
         # Pick the whole team in one go: tap Seven, Paige and Dynamo, then Done.
         page.locator(".mb-team .mb-slot:not(.is-on)").click()
         page.locator("#ux-team").wait_for(state="visible")
+        page.evaluate("window.__imgs = [...document.querySelectorAll('#ux-team .ux-team-pick img')]")
         page.locator("#ux-team .ux-team-pick", has_text="Seven").first.click()
         page.locator("#ux-team .ux-team-pick", has_text="Paige").first.click()
+        check(page.evaluate("window.__imgs.length > 40 && window.__imgs.every(i => i.isConnected)"), f"{tag} tapping heroes keeps the portraits in place (no reload or blink)")
         check(page.locator("#ux-team .ux-team-count").text_content().startswith("2 / 6") and page.locator("#ux-team .ux-team-pick[aria-pressed='true']").count() == 2, f"{tag} picker counts the picks")
         team_picker(page, ["Dynamo"])
         page.wait_for_function("document.querySelectorAll('.mb-team .mb-slot.is-on').length === 3")
