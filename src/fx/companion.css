@@ -1505,3 +1505,59 @@ html.companion-reduce-motion .fav-jolt{animation:none}
 .ux-team-pick:disabled{opacity:.4}
 .ux-team-order{position:absolute;top:4px;right:6px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:#c77f71;color:#1b1a17;font:800 .72rem/20px var(--game-head)}
 @media(max-width:520px){.ux-team-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ux-team-pick .hero-art{width:48px;height:48px}.ux-team-pick{font-size:.66rem}}
+
+/* Team builder (team-builder.js): your team left, enemy right; tall thin hero cards. */
+#team .tb-head h1{margin:0 0 4px}
+#team .tb-sub{margin:0 0 16px;color:var(--muted)}
+#team .tb-board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:start}
+#team .tb-side-head{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:800 .8rem/1 var(--game-head);letter-spacing:.16em;text-transform:uppercase;color:var(--zip-brass,#bca477)}
+#team .tb-side-head .tb-count{margin-left:auto}
+#team .is-enemy .tb-side-head{color:#c77f71}
+#team .tb-clear{min-height:32px;padding:0 4px!important;border:0!important;background:none!important;color:var(--muted);font:700 .7rem/1 var(--game-head);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:.25em}
+#team .tb-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#team .tb-strip{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;min-height:44px;padding:0!important;border:0!important;background:none!important;color:var(--fg);text-align:center;cursor:pointer}
+#team .tb-pic{position:relative;display:block;width:100%;aspect-ratio:9/22;overflow:hidden;border-radius:4px;background:#121110;border:2px solid var(--line);container-type:size}
+#team .is-enemy .tb-pic{border-color:color-mix(in srgb,#c77f71 55%,transparent)}
+#team .tb-strip:hover .tb-pic,#team .tb-strip:focus-visible .tb-pic{border-color:var(--zip-brass,#bca477)}
+#team .tb-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% 40%;opacity:.85}
+/* The figure is zoomed a little and placed so the head sits near the top, centred. */
+#team .tb-fig{--z:1.2;position:absolute;height:calc(var(--z) * 100cqh);width:auto;max-width:none;top:calc(20cqh - var(--hy,.1) * var(--z) * 100cqh);left:calc(50cqw - var(--hx,.5) * var(--ar,1) * var(--z) * 100cqh);filter:drop-shadow(0 8px 14px #000a)}
+#team .tb-pic::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,#121110e0)}
+#team .tb-pic.is-card .hero-art{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0}
+#team .tb-pic.is-card img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+#team .tb-name{position:relative;z-index:2;display:flex;justify-content:center;width:100%;min-height:20px;margin-top:-28px;font:800 .8rem/1 var(--game-head);text-transform:uppercase;color:#f2ede2;text-shadow:0 2px 4px #000}
+#team .tb-plate{height:20px;max-width:100%;object-fit:contain;filter:drop-shadow(0 2px 6px #000)}
+#team .tb-role{margin-top:2px;font:800 .72rem/1 var(--game-head);letter-spacing:.1em;text-transform:uppercase;color:var(--zip-brass,#bca477)}
+#team .tb-what{font:600 .72rem/1.2 system-ui,sans-serif;color:var(--muted)}
+#team .tb-strip.is-empty{justify-content:center;aspect-ratio:9/22;border:2px dashed color-mix(in srgb,var(--zip-brass,#bca477) 55%,transparent)!important;border-radius:4px!important;color:var(--zip-brass,#bca477)}
+#team .tb-add{font:700 1.6rem/1 var(--game-head)}
+#team .tb-add-label{font:700 .66rem/1 var(--game-head);letter-spacing:.12em;text-transform:uppercase}
+#team .tb-vs{align-self:center;margin-top:-50px;font:900 2.6rem/1 var(--game-head);color:var(--zip-brass,#bca477);text-shadow:0 2px 0 #000,0 0 24px #000}
+#team .tb-notes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+#team .tb-card{padding:14px 16px;border:2px solid var(--line);border-radius:8px;background:var(--surface)}
+#team .tb-card h3{margin:0 0 8px;font:800 .78rem/1 var(--game-head);letter-spacing:.14em;text-transform:uppercase;color:var(--zip-brass,#bca477)}
+#team .tb-card.is-enemy h3{color:#c77f71}
+#team .tb-hint{margin:0;color:var(--muted);font-size:.9rem}
+#team .tb-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:44px;padding:6px 0;border-top:1px solid var(--line)}
+#team .tb-line:first-of-type{border-top:0}
+#team .tb-line b{min-width:118px;font:800 .82rem/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+#team .tb-to{color:var(--c);font-weight:800}
+#team .tb-note{font:600 .78rem/1.2 system-ui,sans-serif;color:var(--muted)}
+#team .tb-face{display:inline-block;width:30px;height:30px;border-radius:50%;overflow:hidden;border:2px solid var(--line)}
+#team .tb-face .hero-art{width:100%;height:100%;margin:0;border:0;border-radius:0}
+#team .tb-face img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+#team .tb-item{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px 0 4px!important;border:1px solid var(--line)!important;border-radius:6px!important;background:none!important;color:var(--fg);font:700 .78rem/1 var(--game-head);letter-spacing:.04em;text-transform:uppercase}
+#team .tb-item .item-art{width:28px;height:28px;border:0;background:none;margin:0}
+#team .tb-item img{width:100%;height:100%;object-fit:contain}
+#team .tb-foot{margin:12px 0 0;color:var(--muted);font-size:.78rem}
+.ux-team-busy{font:700 .58rem/1 var(--game-head);letter-spacing:.08em;color:#c77f71}
+@media(max-width:760px){
+  #team .tb-board{grid-template-columns:minmax(0,1fr)}
+  #team .tb-vs{margin:0;justify-self:center;font-size:1.8rem}
+  #team .tb-row{gap:4px}
+  #team .tb-what{display:none}
+  #team .tb-role{font-size:.58rem;letter-spacing:.04em}
+  #team .tb-plate{height:14px}#team .tb-name{margin-top:-22px;font-size:.6rem}
+  #team .tb-notes{grid-template-columns:minmax(0,1fr)}
+  #team .tb-line b{min-width:0}
+}

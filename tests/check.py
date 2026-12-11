@@ -257,5 +257,19 @@ if ta.is_file() and node:
     r = subprocess.run([node, str(ROOT / "tests" / "threat-answer.test.js")], capture_output=True, text=True)
     check(r.returncode == 0, "threat answer model tests " + (r.stdout + r.stderr).strip()[:300])
 
+# Team builder: your team vs theirs.
+tb = SRC / "features" / "team-builder.js"
+check(tb.is_file() and 'features/team-builder.js" data-fx-src' in html and html.index('features/threat-answer.js"') < html.index('features/team-builder.js"'), "team builder included after the threat answer")
+check("['team','Team builder'" in html and 'id="team"' in html, "team builder has a nav entry and a page")
+if tb.is_file():
+    js = tb.read_text(encoding="utf-8")
+    check("reduce()" in js and "prefers-reduced-motion" in js and 'aria-hidden' in js, "team builder respects reduced motion and hides decoration")
+    check(not re.search(r"fetch\s*\(|https?://", js), "team builder makes no requests")
+if tb.is_file() and node:
+    r = subprocess.run([node, "--check", str(tb)], capture_output=True, text=True)
+    check(r.returncode == 0, "team builder parses " + r.stderr.strip()[:200])
+    r = subprocess.run([node, str(ROOT / "tests" / "team-builder.test.js")], capture_output=True, text=True)
+    check(r.returncode == 0, "team builder model tests " + (r.stdout + r.stderr).strip()[:300])
+
 print(f"\n{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)

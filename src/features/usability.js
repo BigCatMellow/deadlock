@@ -459,8 +459,10 @@
   // The Compare face-off stage offers each hero's name as the way to change that hero.
   // The Builds tab's enemy team picks heroes with the same picker; a picked slot can also be emptied.
   // The whole enemy team at once: tap heroes to add or remove them (up to max), then Done.
-  ux.pickTeam=(selected,opener,callback,{max=6,title='Enemy team'}={})=>modal('team',title,(body,footer,d)=>{
-    let picked=[...selected].filter(id=>H.has(id)).slice(0,max);
+  ux.pickTeam=(selected,opener,callback,{max=6,title='Enemy team',taken=[]}={})=>modal('team',title,(body,footer,d)=>{
+    // taken: heroes already on the other team (a hero can only play on one side).
+    const busy=new Set(taken);
+    let picked=[...selected].filter(id=>H.has(id)&&!busy.has(id)).slice(0,max);
     const search=el('input');search.type='search';search.placeholder='Search heroes';search.setAttribute('aria-label','Search heroes');
     const count=el('p','ux-team-count');count.setAttribute('aria-live','polite');
     const grid=el('div','ux-team-grid');grid.setAttribute('role','group');grid.setAttribute('aria-label','Heroes');
@@ -471,7 +473,7 @@
       count.textContent=picked.length+' / '+max+(full?' · team full':'');
       for(const b of grid.querySelectorAll('.ux-team-pick')){
         const on=picked.includes(b.dataset.hero);
-        b.setAttribute('aria-pressed',String(on));b.disabled=!on&&full;
+        b.setAttribute('aria-pressed',String(on));b.disabled=(!on&&full)||busy.has(b.dataset.hero);
         let badge=b.querySelector('.ux-team-order');
         if(on){if(!badge){badge=el('b','ux-team-order');badge.setAttribute('aria-hidden','true');b.append(badge)}badge.textContent=String(picked.indexOf(b.dataset.hero)+1)}
         else badge?.remove();
@@ -482,7 +484,7 @@
       grid.replaceChildren();
       for(const h of heroes.filter(x=>matches(q,heroText(x)))){
         const b=button('',()=>{if(picked.includes(h.id))picked=picked.filter(x=>x!==h.id);else if(picked.length<max)picked.push(h.id);sync()},'ux-team-pick');
-        b.dataset.hero=h.id;b.innerHTML=heroArt(h)+'<span>'+esc(h.name)+'</span>';
+        b.dataset.hero=h.id;b.innerHTML=heroArt(h)+'<span>'+esc(h.name)+'</span>'+(busy.has(h.id)?'<small class="ux-team-busy">Other team</small>':'');
         grid.append(b);
       }
       if(!grid.children.length)grid.append(el('p','muted','No matches.'));
