@@ -8245,9 +8245,10 @@ window.DeadlockHandbookSources={
   // Entrance, ms from the start. Each entry is [start, end]. Tune feel here.
   const STEPS = { scene: [0, 700], emblem: [150, 850], word: [500, 1500], tag: [1350, 1750], figure: [350, 1000] };
   // Exit, ms from the end of the hold: everything leaves the way it came, in reverse order.
-  // The line under the logo goes first, the wordmark erases left to right, the emblem turns
-  // back out, and last the city (with the whole card) fades to the page.
-  const EXIT = { tag: [0, 220], word: [100, 750], emblem: [600, 1100], figure: [600, 1100], card: [900, 1450] };
+  // The line under the logo goes first, the wordmark erases left to right, then the emblem
+  // turns back and swells until it fills the screen as it fades, and last the city (with the
+  // whole card) fades to the page.
+  const EXIT = { tag: [0, 220], word: [100, 750], emblem: [550, 1450], figure: [600, 1100], card: [1000, 1450] };
   const TIMING = { hold: 2750, exit: 1450, wait: 900, skip: 240, still: 2400 };
   TIMING.total = TIMING.hold + TIMING.exit;
   TIMING.cap = TIMING.wait + TIMING.total + 1500; // absolute backstop
@@ -8400,12 +8401,19 @@ window.DeadlockHandbookSources={
       lead = run(p.r, [{ offset: 0, opacity: 1 }, { offset: x(X.card[0]), opacity: 1, easing: 'ease-in' }, { offset: 1, opacity: 0 }]);
       // The city fades up and settles slowly the whole time.
       run(p.scene, [{ offset: 0, opacity: 0, transform: 'scale(1.1)', easing: out }, { offset: k(S.scene[1]), opacity: 1, transform: 'scale(1.06)', easing: 'linear' }, { offset: 1, opacity: 1, transform: 'scale(1)' }]);
-      // The emblem turns into place like a lock's wheel, and turns back out the same way.
+      // The emblem turns into place like a lock's wheel. On the way out it turns back and swells
+      // until it covers the whole screen, fading as it grows.
+      const er = p.emblem.getBoundingClientRect();
+      const cx = er.left + er.width / 2, cy = er.top + er.height / 2;
+      const reach = Math.max(...[[0, 0], [root.innerWidth, 0], [0, root.innerHeight], [root.innerWidth, root.innerHeight]].map(([px, py]) => Math.hypot(px - cx, py - cy)));
+      const fill = er.width > 0 ? 2 * reach / er.width * 1.1 : 12; // wide enough to pass every corner
       const embOff = { opacity: 0, transform: 'scale(1.35) rotate(-75deg)' }, embOn = { opacity: 1, transform: 'scale(1) rotate(0deg)' };
+      const embMid = X.emblem[0] + (X.emblem[1] - X.emblem[0]) * .5;
       run(p.emblem, [
         { offset: 0, ...embOff }, { offset: k(S.emblem[0]), ...embOff, easing: out },
-        { offset: k(S.emblem[1]), ...embOn }, { offset: x(X.emblem[0]), ...embOn, easing: inn },
-        { offset: x(X.emblem[1]), ...embOff }, { offset: 1, ...embOff }]);
+        { offset: k(S.emblem[1]), ...embOn }, { offset: x(X.emblem[0]), ...embOn, easing: 'cubic-bezier(.55,0,.8,.45)' },
+        { offset: x(embMid), opacity: .85, transform: `scale(${(fill * .3).toFixed(2)}) rotate(-45deg)`, easing: 'cubic-bezier(.3,.2,.6,1)' },
+        { offset: x(X.emblem[1]), opacity: 0, transform: `scale(${fill.toFixed(2)}) rotate(-90deg)` }, { offset: 1, opacity: 0, transform: `scale(${fill.toFixed(2)}) rotate(-90deg)` }]);
       // The wordmark wipes in left to right at an even pace (about a second), and later
       // erases left to right: its left edge is cut away first.
       const wordOff = { clipPath: 'inset(-10% 100% -10% 0)', transform: 'translate3d(-18px,0,0)' }, wordOn = { clipPath: 'inset(-10% -2% -10% 0)', transform: 'translate3d(0,0,0)' };

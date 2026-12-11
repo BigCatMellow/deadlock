@@ -69,9 +69,14 @@ with sync_playwright() as p:
           const T = CompanionSplash.TIMING; anims.forEach(a => { a.pause(); a.currentTime = T.hold + 420; });
           const g = (s, p) => getComputedStyle(q(s))[p];
           const out = {tag: +g('.dc-splash-tag', 'opacity'), clip: g('.dc-splash-word', 'clipPath'), emblem: +g('.dc-splash-emblem', 'opacity'), card: +getComputedStyle(r).opacity};
+          // Later in the exit the emblem swells past the edges of the screen as it fades.
+          anims.forEach(a => { a.currentTime = T.hold + 1250; });
+          const eb = q('.dc-splash-emblem').getBoundingClientRect();
+          out.swell = {covers: eb.left < 0 && eb.top < 0 && eb.right > innerWidth && eb.bottom > innerHeight, opacity: +g('.dc-splash-emblem', 'opacity')};
           anims.forEach(a => a.play()); return out; }""")
         left = float(mid["clip"].split("inset(")[1].split(")")[0].split()[3].rstrip("%")) if "inset(" in mid["clip"] else 0
         check(mid["tag"] < 0.05 and left > 5 and mid["emblem"] > 0.95 and mid["card"] > 0.95, f"{tag} exit runs in reverse: tag, then wordmark erasing left to right, emblem and card still in ({mid})")
+        check(mid["swell"]["covers"] and 0.05 < mid["swell"]["opacity"] < 0.9, f"{tag} the emblem fills the screen as it fades ({mid['swell']})")
         ended(page)
         page.wait_for_timeout(100)
         state = page.evaluate("[document.querySelectorAll('.dc-splash').length, window.__splash.at(-1), location.hash]")
