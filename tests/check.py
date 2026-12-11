@@ -236,5 +236,16 @@ if web.is_file():
                 check(body in w, f"web build includes current {f.name}")
 check((ROOT / "index.html").read_text(encoding="utf-8").count("dist/web/") >= 2, "site root opens the web build")
 
+# Favorite stamp: temporary decorative ink stamp on a starred hero's picture.
+fs = SRC / "features" / "favorite-stamp.js"
+check(fs.is_file() and 'features/favorite-stamp.js" data-fx-src' in html, "favorite stamp included")
+if fs.is_file():
+    js = fs.read_text(encoding="utf-8")
+    check("aria-hidden" in js and "dataset.fx" in js and "companion-reduce-motion" in js and "prefers-reduced-motion" in js, "favorite stamp is decorative and honors reduced motion")
+    check(not re.search(r"localStorage|fetch\s*\(|https?://", js), "favorite stamp keeps no state and makes no requests")
+    if node:
+        r = subprocess.run([node, "--check", str(fs)], capture_output=True, text=True)
+        check(r.returncode == 0, "favorite stamp parses " + r.stderr.strip()[:200])
+
 print(f"\n{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)

@@ -1940,6 +1940,31 @@ html.art-disabled #compareResult.has-stage .ux-compare-table tr:first-child{disp
   #compare .ux-cmp-name-text{font-size:1rem}
 }
 
+/* Favorite stamp (favorite-stamp.js): starring a hero stamps FAVORITE on their picture,
+   in the same worn ink as OWNED on Builds, then it fades. */
+.fav-stamp-host{position:relative}
+.fav-stamp{--fav-ink:#f2a93b;position:absolute;z-index:4;left:50%;top:48%;padding:.32em .6em .2em;border:.16em solid var(--fav-ink);border-radius:.2em;color:var(--fav-ink);
+  font:900 var(--fav-size,22px)/1 var(--game-head);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;pointer-events:none;
+  transform:translate(-50%,-50%) rotate(-12deg);text-shadow:0 0 1px var(--fav-ink);background:color-mix(in srgb,var(--fav-ink) 8%,transparent);
+  -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='60'><filter id='r'><feTurbulence baseFrequency='.55' numOctaves='2' seed='9'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.6'/></filter><rect width='100%' height='100%' filter='url(%23r)'/></svg>");
+  mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='60'><filter id='r'><feTurbulence baseFrequency='.55' numOctaves='2' seed='9'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.6'/></filter><rect width='100%' height='100%' filter='url(%23r)'/></svg>");
+  animation:fav-slam .38s cubic-bezier(.2,.7,.3,1) both}
+.fav-stamp.is-leaving{transition:opacity .45s ease;opacity:0}
+.fav-stamp.is-still{animation:fav-fade .25s ease both}
+.fav-jolt{animation:fav-jolt .5s ease both}
+body.light .fav-stamp{filter:brightness(.78) saturate(1.1)}
+@keyframes fav-slam{
+  0%{transform:translate(-50%,-50%) rotate(-4deg) scale(2.1);opacity:0;filter:blur(2px)}
+  55%{transform:translate(-50%,-50%) rotate(-13deg) scale(.9);opacity:1;filter:none}
+  75%{transform:translate(-50%,-50%) rotate(-12deg) scale(1.04)}
+  100%{transform:translate(-50%,-50%) rotate(-12deg) scale(1);opacity:1}}
+@keyframes fav-fade{from{opacity:0}to{opacity:1}}
+@keyframes fav-jolt{0%,48%,100%{transform:none}56%{transform:translateY(2px)}}
+@media (prefers-reduced-motion: reduce){.fav-stamp{animation:fav-fade .25s ease both}.fav-jolt{animation:none}}
+html.companion-reduce-motion .fav-stamp{animation:fav-fade .25s ease both}
+html.companion-reduce-motion .fav-jolt{animation:none}
+@media print{.fav-stamp{display:none}}
+
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
    Temporary layer only; nothing here touches the hero page. Motion is driven by
@@ -5259,7 +5284,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       const on = b.getAttribute('aria-pressed') === 'true';
       const name = (b.getAttribute('aria-label') || '').replace(/^(Remove|Save)\s+/, '').replace(/\s+favorite$/, '');
       const art=b.closest('.tile,.profile-head,.hero-banner')?.querySelector('.hero-art img.ready');
-      if(on)toast({key:'fav',title:name,sub:'Added to favorites',img:art?.currentSrc||'',stamp:{text:'★ Favorite',ink:'var(--orange)'}});
+      if(on)toast({key:'fav',title:name,sub:'Added to favorites',img:art?.currentSrc||''}); // the FAVORITE stamp lands on their picture (favorite-stamp.js)
       else toast({key:'fav',title:name,sub:'Removed from favorites',icon:'☆'});
       if (!still()) {
         b.classList.remove('fx-pop'); void b.offsetWidth; b.classList.add('fx-pop');
@@ -6766,6 +6791,54 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   // layers, and that script loads after this one.
   if (document.readyState === 'complete') watch(); else addEventListener('load', watch, { once: true });
   window.CompanionCompareMotion = { TIMING };
+})();
+
+</script>
+<script data-fx-src>
+/* Favorite stamp: starring a hero slams a worn "FAVORITE" ink stamp onto their picture
+   (hero cards, Home's "Your heroes" and the hero page), in the same ink-stamp style as
+   OWNED on Builds. It holds for a moment, then fades away; the star keeps the state.
+   Additive only: a temporary decorative node (aria-hidden, data-fx). Reduced motion
+   (system or the app's setting): the stamp fades in and out without the slam. */
+(() => {
+  'use strict';
+  const TIMING = { hold: 1500, fade: 450 };
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('companion-reduce-motion');
+  const live = new Map(); // picture -> stamp
+
+  function target(button) {
+    const host = button.closest('.ux-hero,.tile,.profile-head,.hero-banner');
+    return host?.querySelector('.ux-card-stage') || host?.querySelector('.hero-art') || null;
+  }
+  function clear(pic) { const s = live.get(pic); if (s) { clearTimeout(s._t); s.remove(); live.delete(pic); } }
+  function stamp(pic) {
+    clear(pic);
+    const s = document.createElement('span');
+    s.className = 'fav-stamp' + (still() ? ' is-still' : '');
+    s.dataset.fx = 'favorite-stamp';
+    s.setAttribute('aria-hidden', 'true');
+    s.textContent = 'Favorite';
+    const w = pic.getBoundingClientRect().width || 180;
+    s.style.setProperty('--fav-size', Math.round(Math.min(34, Math.max(15, w * .115))) + 'px');
+    if (getComputedStyle(pic).position === 'static') pic.classList.add('fav-stamp-host');
+    pic.append(s);
+    live.set(pic, s);
+    if (!still()) { pic.classList.remove('fav-jolt'); void pic.offsetWidth; pic.classList.add('fav-jolt'); }
+    s._t = setTimeout(() => { s.classList.add('is-leaving'); s._t = setTimeout(() => clear(pic), TIMING.fade); }, TIMING.hold);
+    document.dispatchEvent(new CustomEvent('companion-favorite-stamp', { detail: { hero: s.closest('[data-hero]')?.dataset.hero || '' } }));
+  }
+
+  // After the app's own handler has flipped the star.
+  document.addEventListener('click', e => {
+    const b = e.target.closest?.('button[data-star]');
+    if (!b) return;
+    setTimeout(() => {
+      const pic = b.isConnected ? target(b) : null;
+      if (!pic) return;
+      if (b.getAttribute('aria-pressed') === 'true') stamp(pic); else clear(pic);
+    });
+  });
+  window.CompanionFavoriteStamp = { TIMING };
 })();
 
 </script>
