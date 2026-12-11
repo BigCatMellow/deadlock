@@ -137,9 +137,10 @@
     else if (!g.length) needs.append(el('p', 'tb-hint', 'No obvious gaps. Nice balance.'));
     for (const x of g) {
       const line = el('div', 'tb-line'); line.style.setProperty('--c', x.color);
-      line.append(el('b', '', x.name), el('span', 'tb-to', '→'));
-      x.heroes.forEach(id => line.append(face(id)));
-      line.append(el('span', 'tb-note', x.note));
+      const row = el('div', 'tb-row-line'), faces = el('span', 'tb-faces');
+      x.heroes.forEach(id => faces.append(face(id)));
+      row.append(faces, el('span', 'tb-to', '→'), el('span', 'tb-note', x.note));
+      line.append(el('b', '', x.name), row);
       needs.append(line);
     }
     const against = el('section', 'tb-card is-enemy'); against.append(el('h3', '', 'Against them'));
@@ -149,14 +150,15 @@
     else if (!rows.length) against.append(el('p', 'tb-hint', 'No clear threat from these heroes.'));
     for (const r of rows) {
       const line = el('div', 'tb-line'); line.style.setProperty('--c', r.t.color);
-      line.append(el('b', '', r.t.name));
-      r.from.forEach(id => line.append(face(id)));
-      line.append(el('span', 'tb-to', '→'));
+      const row = el('div', 'tb-row-line'), faces = el('span', 'tb-faces');
+      r.from.forEach(id => faces.append(face(id)));
+      row.append(faces, el('span', 'tb-to', '→'));
+      line.append(el('b', '', r.t.name), row);
       const item = el('button', 'tb-item'); item.type = 'button'; item.dataset.item = r.t.items[0]; item.dataset.tipHover = 'off';
       item.setAttribute('aria-label', r.t.items[0] + ': ' + r.t.why + '. Show details');
       item.innerHTML = itemArt(I.get(r.t.items[0]));
       item.append(el('span', '', r.t.items[0]));
-      line.append(item);
+      row.append(item);
       against.append(line);
     }
     notes.append(needs, against);

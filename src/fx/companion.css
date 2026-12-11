@@ -1534,22 +1534,25 @@ html.companion-reduce-motion .fav-jolt{animation:none}
 #team .tb-add-label{font:700 .66rem/1 var(--game-head);letter-spacing:.12em;text-transform:uppercase}
 #team .tb-vs{align-self:center;margin-top:-50px;font:900 2.6rem/1 var(--game-head);color:var(--zip-brass,#bca477);text-shadow:0 2px 0 #000,0 0 24px #000}
 #team .tb-notes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
-#team .tb-card{padding:14px 16px;border:2px solid var(--line);border-radius:8px;background:var(--surface)}
-#team .tb-card h3{margin:0 0 8px;font:800 .78rem/1 var(--game-head);letter-spacing:.14em;text-transform:uppercase;color:var(--zip-brass,#bca477)}
+#team .tb-card{padding:16px 20px;border:2px solid var(--line);border-radius:8px;background:var(--surface)}
+#team .tb-card h3{margin:0 0 10px;font:800 .9rem/1 var(--game-head);letter-spacing:.14em;text-transform:uppercase;color:var(--zip-brass,#bca477)}
 #team .tb-card.is-enemy h3{color:#c77f71}
-#team .tb-hint{margin:0;color:var(--muted);font-size:.9rem}
-#team .tb-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:44px;padding:6px 0;border-top:1px solid var(--line)}
+#team .tb-hint{margin:0;color:var(--muted);font-size:1rem}
+#team .tb-line{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
 #team .tb-line:first-of-type{border-top:0}
-#team .tb-line b{min-width:118px;font:800 .82rem/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
-#team .tb-to{color:var(--c);font-weight:800}
-#team .tb-note{font:600 .78rem/1.2 system-ui,sans-serif;color:var(--muted)}
-#team .tb-face{display:inline-block;width:30px;height:30px;border-radius:50%;overflow:hidden;border:2px solid var(--line)}
+#team .tb-row-line{display:flex;align-items:center;gap:12px;min-height:56px}
+#team .tb-faces{display:flex;flex:none}
+#team .tb-faces .tb-face+.tb-face{margin-left:-6px}
+#team .tb-line b{font:800 .95rem/1.15 var(--game-head);letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+#team .tb-to{color:var(--c);font-weight:800;font-size:1.2rem}
+#team .tb-note{min-width:0;font:600 .92rem/1.25 system-ui,sans-serif;color:var(--muted)}
+#team .tb-face{display:inline-block;flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;border:2px solid color-mix(in srgb,var(--c,#bca477) 45%,var(--line))}
 #team .tb-face .hero-art{width:100%;height:100%;margin:0;border:0;border-radius:0}
 #team .tb-face img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-#team .tb-item{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px 0 4px!important;border:1px solid var(--line)!important;border-radius:6px!important;background:none!important;color:var(--fg);font:700 .78rem/1 var(--game-head);letter-spacing:.04em;text-transform:uppercase}
-#team .tb-item .item-art{width:28px;height:28px;border:0;background:none;margin:0}
+#team .tb-item{display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:0 14px 0 6px!important;border:1px solid var(--line)!important;border-radius:6px!important;background:none!important;color:var(--fg);font:700 .92rem/1 var(--game-head);letter-spacing:.04em;text-transform:uppercase}
+#team .tb-item .item-art{width:42px;height:42px;border:0;background:none;margin:0}
 #team .tb-item img{width:100%;height:100%;object-fit:contain}
-#team .tb-foot{margin:12px 0 0;color:var(--muted);font-size:.78rem}
+#team .tb-foot{margin:12px 0 0;color:var(--muted);font-size:.85rem}
 .ux-team-busy{font:700 .58rem/1 var(--game-head);letter-spacing:.08em;color:#c77f71}
 @media(max-width:760px){
   #team .tb-board{grid-template-columns:minmax(0,1fr)}
@@ -1559,5 +1562,9 @@ html.companion-reduce-motion .fav-jolt{animation:none}
   #team .tb-role{font-size:.58rem;letter-spacing:.04em}
   #team .tb-plate{height:14px}#team .tb-name{margin-top:-22px;font-size:.6rem}
   #team .tb-notes{grid-template-columns:minmax(0,1fr)}
-  #team .tb-line b{min-width:0}
+  #team .tb-face{width:44px;height:44px}
+  #team .tb-row-line{gap:8px;flex-wrap:wrap}
+  #team .tb-faces .tb-face+.tb-face{margin-left:-12px}
+  #team .tb-item{padding:0 10px 0 4px!important;font-size:.8rem}
+  #team .tb-item .item-art{width:34px;height:34px}
 }
