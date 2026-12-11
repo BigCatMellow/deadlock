@@ -45,18 +45,8 @@ python tests/hero_intro_check.py   # offline browser check of the hero introduct
 | `dist/` | Built single-file version |
 | `.maps/` | Project records (task logs, save points) from the agents that built it |
 
-To update a hero or item record, edit the corresponding JSON and run `python tests/build.py`.
-For an item with verified default stats, update its `stats` pairs and `statsVerifiedOn` date
-after checking the linked item reference and the in-game tooltip where available.
-Keep item and ability IDs fixed when the display name changes. Build stages and upgrade
-components use item IDs. If an item has been renamed before, add its outgoing name to
-`aliases` to keep older name-based backups readable.
+Follow the [game data update procedure](docs/update-game-data.md) to edit, build, and verify a patch.
 New exports use version 4 and store item IDs. The app can still read version 2 and 3 backups.
-Include the regenerated `src/index.html`, both builds, and any updated Wiki reference tables
-in the change. See the
-[game data migration plan](docs/game-data-migration.md) for stats, upgrades, and Wiki references.
-Run `python tests/review_game_patch.py HEAD` before committing a patch to list affected builds
-and authored Wiki guidance.
 
 ## Notes
 

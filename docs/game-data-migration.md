@@ -28,9 +28,7 @@ Item and ability IDs now stay fixed across display name changes. Item records ho
 
 ## Normal patch workflow
 
-1. Verify the change with official patch notes and in-game tooltips where available. An external feed may propose changes later, once its coverage and IDs are verified.
-2. Apply the changed facts to the relevant records and review any flagged guidance. Record the source and verification date for the affected data.
-3. Run `python tests/build.py` to validate the data and regenerate the hosted build, standalone copy, and factual references. Run `python tests/review_game_patch.py HEAD` before committing to see which builds and authored Wiki guidance may need review.
-4. Review the diff and run the existing browser smoke checks. A routine balance pass requires zero edits to UI code. New mechanics may require code when they introduce behavior the companion cannot already represent.
+Follow the [game data update procedure](update-game-data.md) for source verification, edits,
+build commands, and review evidence.
 
 The first implementation should be the baseline and parity extraction. Review it independently before switching consumers. Defer automated feeds and bulk Wiki conversion until the trial patch demonstrates that the manual workflow works end to end.
