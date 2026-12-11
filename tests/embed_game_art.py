@@ -33,6 +33,8 @@ def pack(root, html):
         cat, name = asset["category"], asset["name"]
         if cat == "hero-card":
             key = "hero:" + norm(name)
+        elif cat == "hero-icon":
+            key = "hero-icon:" + norm(name)
         elif cat == "ability":
             key = "ability:" + norm(asset["hero"]) + ":" + norm(name)
         elif cat == "item":
@@ -51,7 +53,8 @@ def pack(root, html):
         assert key not in packed, key
         packed[key] = "data:image/" + mime + ";base64," + base64.b64encode(raw).decode("ascii")
     assert expected - packed.keys() == MISSING, sorted(expected - packed.keys())
-    assert packed.keys() - expected == set(PROMOTIONAL.values()) | {"city:" + k for k in SCENES}
+    icons = {"hero-icon:" + norm(h["name"]) for h in data["heroes"]}
+    assert packed.keys() - expected == set(PROMOTIONAL.values()) | {"city:" + k for k in SCENES} | icons
     return packed
 
 def pack_intro(root, html):
