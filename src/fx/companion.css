@@ -1412,7 +1412,7 @@ html.art-disabled #compareResult.has-stage .ux-compare-table tr:first-child{disp
   animation:fav-slam .38s cubic-bezier(.2,.7,.3,1) both}
 .fav-stamp.is-leaving{transition:opacity .45s ease;opacity:0}
 .fav-stamp.is-still{animation:fav-fade .25s ease both}
-.fav-jolt{animation:fav-jolt .5s ease both}
+.fav-jolt{animation:fav-jolt .5s ease-out both}
 body.light .fav-stamp{filter:brightness(.78) saturate(1.1)}
 @keyframes fav-slam{
   0%{transform:translate(-50%,-50%) rotate(-4deg) scale(2.1);opacity:0;filter:blur(2px)}
@@ -1420,7 +1420,7 @@ body.light .fav-stamp{filter:brightness(.78) saturate(1.1)}
   75%{transform:translate(-50%,-50%) rotate(-12deg) scale(1.04)}
   100%{transform:translate(-50%,-50%) rotate(-12deg) scale(1);opacity:1}}
 @keyframes fav-fade{from{opacity:0}to{opacity:1}}
-@keyframes fav-jolt{0%,48%,100%{transform:none}56%{transform:translateY(2px)}}
+@keyframes fav-jolt{0%,100%{transform:none}10%{transform:translateY(4px) rotate(-1.2deg)}24%{transform:translate(-2px,-1px) rotate(1deg)}38%{transform:translate(2px,1px) rotate(-.7deg)}52%{transform:translate(-1px,0) rotate(.4deg)}68%{transform:rotate(-.2deg)}}
 @media (prefers-reduced-motion: reduce){.fav-stamp{animation:fav-fade .25s ease both}.fav-jolt{animation:none}}
 html.companion-reduce-motion .fav-stamp{animation:fav-fade .25s ease both}
 html.companion-reduce-motion .fav-jolt{animation:none}
@@ -1428,5 +1428,12 @@ html.companion-reduce-motion .fav-jolt{animation:none}
 /* Before landing the real stamp waits unseen; a fixed copy flies down from screen size. */
 .fav-stamp.is-waiting{visibility:hidden;animation:none}
 .fav-stamp.is-flying{position:fixed;z-index:2147483000;animation:none;will-change:transform,opacity}
-.fav-stamp:not(.is-waiting):not(.is-flying):not(.is-still){animation:fav-land .22s ease-out both}
-@keyframes fav-land{from{opacity:.85}to{opacity:1}}
+/* On impact the stamp squashes and wobbles, and the picture shakes. */
+.fav-stamp:not(.is-waiting):not(.is-flying):not(.is-still){animation:fav-land .46s linear both}
+@keyframes fav-land{
+  0%{transform:translate(-50%,-50%) rotate(-12deg) scale(1.16,.84)}
+  18%{transform:translate(-50%,-50%) rotate(-16deg) scale(.9,1.1)}
+  36%{transform:translate(-50%,-50%) rotate(-9deg) scale(1.07,.95)}
+  54%{transform:translate(-50%,-50%) rotate(-14deg) scale(.97,1.03)}
+  72%{transform:translate(-50%,-50%) rotate(-11deg) scale(1.02,.99)}
+  100%{transform:translate(-50%,-50%) rotate(-12deg) scale(1)}}

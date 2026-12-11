@@ -6,7 +6,7 @@
    (system or the app's setting): the stamp fades in and out without the slam. */
 (() => {
   'use strict';
-  const TIMING = { fly: 760, hold: 1500, fade: 450 };
+  const TIMING = { fly: 520, hold: 1500, fade: 450 };
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('companion-reduce-motion');
   const live = new Map(); // picture -> stamp
 
@@ -31,8 +31,8 @@
     const at = (x, y, k, deg) => `translate(-50%,-50%) translate(${x}px,${y}px) rotate(${deg}deg) scale(${k})`;
     const a = f.animate([
       { offset: 0, opacity: 0, transform: at(dx, dy, big * 1.12, -4) },
-      { offset: .18, opacity: 1, transform: at(dx, dy, big, -6), easing: 'cubic-bezier(.3,0,.6,.4)' },
-      { offset: .34, opacity: 1, transform: at(dx, dy, big * .94, -7), easing: 'cubic-bezier(.6,0,.9,.5)' },
+      { offset: .14, opacity: 1, transform: at(dx, dy, big, -6), easing: 'cubic-bezier(.3,0,.6,.4)' },
+      { offset: .26, opacity: 1, transform: at(dx, dy, big * .95, -7), easing: 'cubic-bezier(.7,0,1,.6)' },
       { offset: 1, opacity: 1, transform: at(0, 0, 1, -12) }], { duration: TIMING.fly, fill: 'forwards' });
     const land = () => { if (s._flight === f) { f.remove(); s._flight = null; } done(); };
     a.finished.then(land, land);

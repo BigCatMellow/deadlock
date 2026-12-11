@@ -36,7 +36,7 @@ with sync_playwright() as p:
             check(flight == 0, f"{tag} no flight under reduced motion")
         else:
             check(flight > 0.75, f"{tag} the stamp first fills the screen ({flight:.2f} of the width)")
-        page.wait_for_timeout(900)  # let it land
+        page.wait_for_timeout(1050)  # let it land and settle
         anim = card.evaluate("c => getComputedStyle(c.querySelector('.fav-stamp')).animationName")
         check(page.locator(".fav-stamp.is-flying").count() == 0, f"{tag} the flying copy is gone after landing")
         info = card.evaluate("""c => { const s = c.querySelector('.fav-stamp'), st = c.querySelector('.ux-card-stage');
