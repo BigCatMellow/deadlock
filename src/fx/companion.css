@@ -1425,3 +1425,8 @@ body.light .fav-stamp{filter:brightness(.78) saturate(1.1)}
 html.companion-reduce-motion .fav-stamp{animation:fav-fade .25s ease both}
 html.companion-reduce-motion .fav-jolt{animation:none}
 @media print{.fav-stamp{display:none}}
+/* Before landing the real stamp waits unseen; a fixed copy flies down from screen size. */
+.fav-stamp.is-waiting{visibility:hidden;animation:none}
+.fav-stamp.is-flying{position:fixed;z-index:2147483000;animation:none;will-change:transform,opacity}
+.fav-stamp:not(.is-waiting):not(.is-flying):not(.is-still){animation:fav-land .22s ease-out both}
+@keyframes fav-land{from{opacity:.85}to{opacity:1}}

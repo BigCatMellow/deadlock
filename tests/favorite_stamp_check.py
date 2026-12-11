@@ -1,4 +1,4 @@
-"""Favorite stamp: starring a hero stamps FAVORITE on their picture, then it fades away.
+"""Favorite stamp: starring a hero brings FAVORITE down from screen size onto their picture, then it fades away.
 Run: python tests/favorite_stamp_check.py  (needs playwright + chromium)"""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -30,19 +30,27 @@ with sync_playwright() as p:
         star = card.locator("[data-star]")
         star.click()
         page.wait_for_function("document.querySelector('#heroGrid .ux-hero[data-hero=haze] .ux-card-stage .fav-stamp')")
+        # First it fills the screen (a flying copy), then lands on the portrait.
+        flight = page.evaluate("(() => { const f = document.querySelector('.fav-stamp.is-flying'); return f ? f.getBoundingClientRect().width / innerWidth : 0; })()")
+        if motion == "reduce":
+            check(flight == 0, f"{tag} no flight under reduced motion")
+        else:
+            check(flight > 0.75, f"{tag} the stamp first fills the screen ({flight:.2f} of the width)")
+        page.wait_for_timeout(900)  # let it land
         anim = card.evaluate("c => getComputedStyle(c.querySelector('.fav-stamp')).animationName")
-        page.wait_for_timeout(450)  # let it land
+        check(page.locator(".fav-stamp.is-flying").count() == 0, f"{tag} the flying copy is gone after landing")
         info = card.evaluate("""c => { const s = c.querySelector('.fav-stamp'), st = c.querySelector('.ux-card-stage');
           const b = s.getBoundingClientRect(), a = st.getBoundingClientRect(), cs = getComputedStyle(s);
-          return {text: s.textContent, hidden: s.getAttribute('aria-hidden'), anim: cs.animationName, inside: b.left >= a.left - 2 && b.right <= a.right + 2 && b.top >= a.top && b.bottom <= a.bottom,
+          return {text: s.textContent, hidden: s.getAttribute('aria-hidden'), visible: cs.visibility === 'visible' && +cs.opacity > .9,
+                  inside: b.left >= a.left - 2 && b.right <= a.right + 2 && b.top >= a.top && b.bottom <= a.bottom,
                   centre: Math.abs((b.left + b.right) / 2 - (a.left + a.right) / 2) < 4}; }""")
-        check(info["text"] == "Favorite" and info["hidden"] == "true", f"{tag} FAVORITE stamp lands on the picture, decorative")
+        check(info["text"] == "Favorite" and info["hidden"] == "true" and info["visible"], f"{tag} FAVORITE stamp has landed on the picture, decorative")
         check(info["inside"] and info["centre"], f"{tag} stamp sits centred on the portrait")
-        ok = anim in ("fav-fade", "none") if motion == "reduce" else anim == "fav-slam"
-        check(ok, f"{tag} {'no slam under reduced motion' if motion == 'reduce' else 'slams down'} ({anim})")
+        ok = anim in ("fav-fade", "none") if motion == "reduce" else anim == "fav-land"
+        check(ok, f"{tag} {'no movement under reduced motion' if motion == 'reduce' else 'settles after landing'} ({anim})")
         toast = page.locator(".fx-toast[data-key='fav']")
         check(toast.is_visible() and toast.locator(".fx-stamp").count() == 0, f"{tag} toast still shows, without its own stamp")
-        page.wait_for_timeout(1900)
+        page.wait_for_timeout(2100)
         check(card.locator(".fav-stamp").count() == 0 and star.get_attribute("aria-pressed") == "true", f"{tag} stamp fades away; the star keeps the favorite")
         # Un-starring never stamps; starring again and quickly un-starring clears it at once.
         star.click()
@@ -52,12 +60,12 @@ with sync_playwright() as p:
         page.wait_for_timeout(150)
         star.click()
         page.wait_for_timeout(100)
-        check(card.locator(".fav-stamp").count() == 0, f"{tag} un-starring clears a stamp in progress")
+        check(card.locator(".fav-stamp").count() == 0 and page.locator(".fav-stamp.is-flying").count() == 0, f"{tag} un-starring clears a stamp in progress, mid-flight included")
         # The hero page stamps its portrait.
         page.evaluate("go('hero/haze')")
         page.wait_for_timeout(3600)
         page.locator("#profile [data-star]").click()
-        page.wait_for_timeout(200)
+        page.wait_for_timeout(1000)
         check(page.evaluate("Boolean(document.querySelector('#profile .profile-head .hero-art .fav-stamp'))"), f"{tag} hero page stamps the portrait")
         check(not errors, f"{tag} no page errors {errors[:2]}")
         ctx.close()
