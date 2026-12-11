@@ -10,10 +10,10 @@ Build purpose: Support the combat goal below. Adjust purchases for the threats i
 <!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Barrage | Land projectiles to build damage amplification |
-| 2 — Flying Cloak | Send a cloak and teleport to it |
-| 3 — Enchanter's Satchel | Hide in a suitcase and burst on exit |
-| 4 — Affliction | Apply nonlethal damage over time |
+| 1 — Barrage | Land projectiles to build damage amplification. |
+| 2 — Flying Cloak | Send a cloak and teleport to it. |
+| 3 — Enchanter's Satchel | Hide in a suitcase and burst on exit. |
+| 4 — Affliction | Apply nonlethal damage over time. |
 <!-- game-data-reference:end -->
 
 **Combat:** Burst at close range and use escape tools to reset for the next engagement.

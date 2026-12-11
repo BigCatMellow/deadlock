@@ -10,10 +10,10 @@ Build purpose: Support the combat goal below. Adjust purchases for the threats i
 <!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Call Bell | Throw a bell that can be shot to detonate |
-| 2 — Doorway | Link two positions with portals |
-| 3 — Luggage Cart | Push or carry targets along a path |
-| 4 — Hotel Guest | Temporarily send an enemy to the hotel |
+| 1 — Call Bell | Throw a bell that can be shot to detonate. |
+| 2 — Doorway | Link two positions with portals. |
+| 3 — Luggage Cart | Push or carry targets along a path. |
+| 4 — Hotel Guest | Temporarily send an enemy to the hotel. |
 <!-- game-data-reference:end -->
 
 **Combat:** Set up routes and displacement opportunities, then exploit enemies' positioning mistakes.

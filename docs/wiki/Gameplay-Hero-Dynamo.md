@@ -10,10 +10,10 @@ Build purpose: Support the combat goal below. Adjust purchases for the threats i
 <!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Kinetic Pulse | Ground wave knocks targets upward |
-| 2 — Quantum Entanglement | Teleport yourself or nearby allies |
-| 3 — Rejuvenating Aurora | Channel group healing |
-| 4 — Singularity | Pull and stun enemies in a black hole |
+| 1 — Kinetic Pulse | Ground wave knocks targets upward. |
+| 2 — Quantum Entanglement | Teleport yourself or nearby allies. |
+| 3 — Rejuvenating Aurora | Channel group healing. |
+| 4 — Singularity | Pull and stun enemies in a black hole. |
 <!-- game-data-reference:end -->
 
 **Combat:** Keep healing and relocation available. Save major control for grouped opponents.

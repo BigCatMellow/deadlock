@@ -10,10 +10,10 @@ Build purpose: Support the combat goal below. Adjust purchases for the threats i
 <!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Card Trick | Generate suit-dependent cards through weapon damage |
-| 2 — Project Mind | Teleport to a chosen position |
-| 3 — Full Auto | Boost fire rate and add Spirit damage |
-| 4 — Telekinesis | Lift and slam an enemy at a chosen location |
+| 1 — Card Trick | Generate suit-dependent cards through weapon damage. |
+| 2 — Project Mind | Teleport to a chosen position. |
+| 3 — Full Auto | Boost fire rate and add Spirit damage. |
+| 4 — Telekinesis | Lift and slam an enemy at a chosen location. |
 <!-- game-data-reference:end -->
 
 **Combat:** Shoot to generate cards, spend cards for pressure and keep teleport for escape.

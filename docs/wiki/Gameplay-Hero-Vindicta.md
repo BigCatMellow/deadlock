@@ -10,10 +10,10 @@ Build purpose: Support the combat goal below. Adjust purchases for the threats i
 <!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Stake | Tether foes to an area |
-| 2 — Flight | Fly and enhance gunfire |
-| 3 — Crow Familiar | Bleed enemies and reduce bullet resistance |
-| 4 — Assassinate | Charge a scoped finishing shot |
+| 1 — Stake | Tether foes to an area. |
+| 2 — Flight | Fly and enhance gunfire. |
+| 3 — Crow Familiar | Bleed enemies and reduce bullet resistance. |
+| 4 — Assassinate | Charge a scoped finishing shot. |
 <!-- game-data-reference:end -->
 
 **Combat:** Find safe long sightlines and exploit precision shot opportunities.

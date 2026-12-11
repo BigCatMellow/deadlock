@@ -10,10 +10,10 @@ Build purpose: Support the combat goal below. Adjust purchases for the threats i
 <!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Slam Fire | Reload and temporarily accelerate gunfire |
-| 2 — Boot Kick | Kick targets; check current tooltip for details |
-| 3 — Entangling Bola | Restrict enemy movement |
-| 4 — Lycan Curse | Transform into a werewolf with a different kit |
+| 1 — Slam Fire | Reload and temporarily accelerate gunfire. |
+| 2 — Boot Kick | Kick targets; check current tooltip for details. |
+| 3 — Entangling Bola | Restrict enemy movement. |
+| 4 — Lycan Curse | Transform into a werewolf with a different kit. |
 <!-- game-data-reference:end -->
 
 **Combat:** Use the gun and transformation windows to change how you pressure enemies.

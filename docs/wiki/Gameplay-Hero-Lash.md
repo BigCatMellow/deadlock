@@ -10,10 +10,10 @@ Build purpose: Support the combat goal below. Adjust purchases for the threats i
 <!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Ground Strike | Dive from above for area damage |
-| 2 — Grapple | Swing toward a target and regain air movement |
-| 3 — Flog | Whip enemies to recover health |
-| 4 — Death Slam | Gather and throw enemies into a landing zone |
+| 1 — Ground Strike | Dive from above for area damage. |
+| 2 — Grapple | Swing toward a target and regain air movement. |
+| 3 — Flog | Whip enemies to recover health. |
+| 4 — Death Slam | Gather and throw enemies into a landing zone. |
 <!-- game-data-reference:end -->
 
 **Combat:** Use aerial movement to initiate on advantageous terrain, then leave before retaliation.

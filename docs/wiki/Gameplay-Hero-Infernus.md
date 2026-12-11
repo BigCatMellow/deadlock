@@ -10,10 +10,10 @@ Build purpose: Support the combat goal below. Adjust purchases for the threats i
 <!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Napalm | Coat enemies and slow them |
-| 2 — Flame Dash | Leave a burning trail while dashing |
-| 3 — Afterburn | Sustained shooting ignites targets |
-| 4 — Concussive Combustion | Delayed area explosion and stun |
+| 1 — Napalm | Coat enemies and slow them. |
+| 2 — Flame Dash | Leave a burning trail while dashing. |
+| 3 — Afterburn | Sustained shooting ignites targets. |
+| 4 — Concussive Combustion | Delayed area explosion and stun. |
 <!-- game-data-reference:end -->
 
 **Combat:** Maintain weapon contact to apply burning effects. Sustain while it ticks.

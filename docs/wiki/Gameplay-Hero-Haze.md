@@ -10,10 +10,10 @@ Build purpose: Support the combat goal below. Adjust purchases for the threats i
 <!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Sleep Dagger | Put an enemy to sleep |
-| 2 — Smoke Bomb | Enter stealth |
-| 3 — Fixation | Repeated shots build damage |
-| 4 — Bullet Dance | Fire rapidly at enemies around you |
+| 1 — Sleep Dagger | Put an enemy to sleep. |
+| 2 — Smoke Bomb | Enter stealth. |
+| 3 — Fixation | Repeated shots build damage. |
+| 4 — Bullet Dance | Fire rapidly at enemies around you. |
 <!-- game-data-reference:end -->
 
 **Combat:** Track targets with sustained fire, exploit openings and disengage before being pinned.

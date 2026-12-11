@@ -10,10 +10,10 @@ Build purpose: Support the combat goal below. Adjust purchases for the threats i
 <!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Disengaging Sigil | Retreat behind a slowing explosion |
-| 2 — Riposte | Deflect attacks and counter with a dash |
-| 3 — Flawless Advance | Time successive lunging sword strikes |
-| 4 — Itani Lo Sahn | Disable and slash targets in a delayed attack |
+| 1 — Disengaging Sigil | Retreat behind a slowing explosion. |
+| 2 — Riposte | Deflect attacks and counter with a dash. |
+| 3 — Flawless Advance | Time successive lunging sword strikes. |
+| 4 — Itani Lo Sahn | Disable and slash targets in a delayed attack. |
 <!-- game-data-reference:end -->
 
 **Combat:** Use ability pressure and continue the attack with close-range weapon shots.

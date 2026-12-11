@@ -10,10 +10,10 @@ Build purpose: Support the combat goal below. Adjust purchases for the threats i
 <!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Rend | Slash nearby enemies |
-| 2 — Stalker's Mark | Mark a target and teleport behind them |
-| 3 — Bloodscent | Track nearby heroes |
-| 4 — Eternal Night | Darken opponents' vision and isolate them |
+| 1 — Rend | Slash nearby enemies. |
+| 2 — Stalker's Mark | Mark a target and teleport behind them. |
+| 3 — Bloodscent | Track nearby heroes. |
+| 4 — Eternal Night | Darken opponents' vision and isolate them. |
 <!-- game-data-reference:end -->
 
 **Combat:** Use close-range spread fire and pick engagements you can finish.

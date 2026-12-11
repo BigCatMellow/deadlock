@@ -10,10 +10,10 @@ Build purpose: Support the combat goal below. Adjust purchases for the threats i
 <!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Splatter | Throw goo to damage and slow enemies |
-| 2 — The Cube | Protect and regenerate an ally or yourself |
-| 3 — Puddle Punch | Launch targets with a summoned fist |
-| 4 — Goo Ball | Bounce around in a resistant stunning ball |
+| 1 — Splatter | Throw goo to damage and slow enemies. |
+| 2 — The Cube | Protect and regenerate an ally or yourself. |
+| 3 — Puddle Punch | Launch targets with a summoned fist. |
+| 4 — Goo Ball | Bounce around in a resistant stunning ball. |
 <!-- game-data-reference:end -->
 
 **Combat:** Disrupt movement, save allies with protective tools and improvise with physics.

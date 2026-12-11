@@ -10,10 +10,10 @@ Build purpose: Support the combat goal below. Adjust purchases for the threats i
 <!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Siphon Life | Drain nearby foes to recover health |
-| 2 — Shoulder Charge | Drive foes into walls to stun them |
-| 3 — Infernal Resilience | Recover a portion of damage taken |
-| 4 — Seismic Impact | Leap and slam to stun a group |
+| 1 — Siphon Life | Drain nearby foes to recover health. |
+| 2 — Shoulder Charge | Drive foes into walls to stun them. |
+| 3 — Infernal Resilience | Recover a portion of damage taken. |
+| 4 — Seismic Impact | Leap and slam to stun a group. |
 <!-- game-data-reference:end -->
 
 **Combat:** Fight in close range, attack, then recover health during combat.

@@ -10,10 +10,10 @@ Build purpose: Support the combat goal below. Adjust purchases for the threats i
 <!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Frost Grenade | Slow enemies and heal allies with upgrades |
-| 2 — Ice Path | Create an elevated route |
-| 3 — Arctic Beam | Track enemies with slowing ice |
-| 4 — Frozen Shelter | Enclose an area and heal protected allies |
+| 1 — Frost Grenade | Slow enemies and heal allies with upgrades. |
+| 2 — Ice Path | Create an elevated route. |
+| 3 — Arctic Beam | Track enemies with slowing ice. |
+| 4 — Frozen Shelter | Enclose an area and heal protected allies. |
 <!-- game-data-reference:end -->
 
 **Combat:** Slow pursuit, heal allies and use shelter to divide fights.

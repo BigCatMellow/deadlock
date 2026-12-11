@@ -10,10 +10,10 @@ Build purpose: Support the combat goal below. Adjust purchases for the threats i
 <!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Bookwyrm | Send a dragon along a burning path |
-| 2 — Plot Armor | Shield an ally and empower their gun |
-| 3 — Captivating Read | Delayed area immobilization |
-| 4 — Rallying Charge | Send a long-range wave that heals friends and damages foes |
+| 1 — Bookwyrm | Send a dragon along a burning path. |
+| 2 — Plot Armor | Shield an ally and empower their gun. |
+| 3 — Captivating Read | Delayed area immobilization. |
+| 4 — Rallying Charge | Send a long-range wave that heals friends and damages foes. |
 <!-- game-data-reference:end -->
 
 **Combat:** Shield or empower allies and restrict enemy movement before they can finish attacks.

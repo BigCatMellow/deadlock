@@ -10,10 +10,10 @@ Build purpose: Support the combat goal below. Adjust purchases for the threats i
 <!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Essence Bomb | Spend health on an explosive area attack |
-| 2 — Life Drain | Transfer health through a tether |
-| 3 — Malice | Trade health for stacking damage vulnerability |
-| 4 — Soul Exchange | Swap health with an opponent |
+| 1 — Essence Bomb | Spend health on an explosive area attack. |
+| 2 — Life Drain | Transfer health through a tether. |
+| 3 — Malice | Trade health for stacking damage vulnerability. |
+| 4 — Soul Exchange | Swap health with an opponent. |
 <!-- game-data-reference:end -->
 
 **Combat:** Apply ability damage while managing health and using weapon shots between casts.

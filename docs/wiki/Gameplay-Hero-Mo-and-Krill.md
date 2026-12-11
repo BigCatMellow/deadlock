@@ -10,10 +10,10 @@ Build purpose: Support the combat goal below. Adjust purchases for the threats i
 <!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Scorn | Damage nearby targets and heal |
-| 2 — Burrow | Move underground then erupt |
-| 3 — Sand Blast | Disarm enemies with sand |
-| 4 — Combo | Hold and damage a single opponent |
+| 1 — Scorn | Damage nearby targets and heal. |
+| 2 — Burrow | Move underground then erupt. |
+| 3 — Sand Blast | Disarm enemies with sand. |
+| 4 — Combo | Hold and damage a single opponent. |
 <!-- game-data-reference:end -->
 
 **Combat:** Close the distance, disrupt enemies and remain durable while controlling them.

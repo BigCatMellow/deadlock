@@ -14,11 +14,17 @@ def cell(value):
     return str(value).replace("|", r"\|").replace("\n", " ")
 
 
+def sentence(value):
+    """One consistent style: every generated description ends with a full stop."""
+    text = cell(value).strip()
+    return text if text.endswith((".", "!", "?")) else text + "."
+
+
 def ability_table(hero):
     yield "| Ability | Function |"
     yield "|---|---|"
     for slot, ability in enumerate(hero["abilities"], 1):
-        yield f"| {slot} — {cell(ability['name'])} | {cell(ability['effect'])} |"
+        yield f"| {slot} — {cell(ability['name'])} | {sentence(ability['effect'])} |"
 
 
 def item_table(items):
@@ -26,7 +32,7 @@ def item_table(items):
     yield "|---|---|---|---|"
     for item in sorted(items, key=lambda item: (item["color"], item["tier"], item["name"].casefold())):
         label = f"[{cell(item['name'])}]({item['url']})"
-        effect = cell(item["effect"])
+        effect = sentence(item["effect"])
         if "stats" in item:
             stats = "; ".join(f"{cell(label)} {cell(value)}" for value, label in item["stats"])
             effect += f" Default stats ({item['statsVerifiedOn']}): {stats}."

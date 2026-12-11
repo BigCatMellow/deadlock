@@ -10,10 +10,10 @@ Build purpose: Support the combat goal below. Adjust purchases for the threats i
 <!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Powder Keg | Deploy explosive barrels for trick shots |
-| 2 — Bounce Pad | Launch players upward |
-| 3 — Crackshot | Reward precise headshots |
-| 4 — Spirit Lasso | Capture and reposition an opponent |
+| 1 — Powder Keg | Deploy explosive barrels for trick shots. |
+| 2 — Bounce Pad | Launch players upward. |
+| 3 — Crackshot | Reward precise headshots. |
+| 4 — Spirit Lasso | Capture and reposition an opponent. |
 <!-- game-data-reference:end -->
 
 **Combat:** Create trick-shot opportunities with barrels, movement and precision fire.

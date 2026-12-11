@@ -10,10 +10,10 @@ Build purpose: Support the combat goal below. Adjust purchases for the threats i
 <!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Pain Battery | Convert accumulated damage into shocking bolts |
-| 2 — Jumpstart | Spend health for regeneration and speed |
-| 3 — Aura of Suffering | Damage yourself and nearby enemies |
-| 4 — Shocking Reanimation | Revive after lethal damage with an area stun |
+| 1 — Pain Battery | Convert accumulated damage into shocking bolts. |
+| 2 — Jumpstart | Spend health for regeneration and speed. |
+| 3 — Aura of Suffering | Damage yourself and nearby enemies. |
+| 4 — Shocking Reanimation | Revive after lethal damage with an area stun. |
 <!-- game-data-reference:end -->
 
 **Combat:** Combine durable close-range combat and ability pressure. Avoid getting isolated.
