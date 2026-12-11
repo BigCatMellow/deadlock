@@ -171,7 +171,7 @@
     if(labels?.classList.contains('bar-label')){labels.querySelectorAll(':scope > span').forEach(n=>n.remove());buildPanel.append(labels);}
     const numbers=make('div','zip-numbers');
     hero.ratio.forEach((v,i)=>{const n=make('span','color-'+colors[i].toLowerCase(),cats[i]);n.prepend(make('strong','',v+'%'));numbers.append(n)});
-    buildPanel.append(numbers,make('p','zip-build-note','Suggested item emphasis, not a damage breakdown.'),see);pair.append(gunPanel,buildPanel);
+    buildPanel.append(numbers,see);pair.append(gunPanel,buildPanel);
 
     const quick=make('section','zip-dossier-abilities');
     quick.append(make('h2','','Ability quick reference'));
@@ -187,6 +187,13 @@
     const mistake=make('section','zip-dossier-mistake');
     mistake.append(make('h3','zip-deco','Common mistake'),make('p','',hero.tags.includes('Support')?'Do not spend every defensive ability before the enemy commits.':hero.tags.includes('Mobility')?'Do not exhaust movement tools just to enter a fight; keep an exit available.':hero.tags.includes('Tank / brawler')?'Do not mistake durability for invulnerability. Retreat before being surrounded.':'Avoid forcing fights while your key abilities are unavailable.'));
     p.replaceChildren(intro,pair,quick,mistake);
+    // The dossier shows the common mistake; drop the core panel's duplicate and its Builds pointer.
+    for(const panel of profile.querySelectorAll('.panel')){
+      if(panel.querySelector(':scope > h2')?.textContent!=='Against opponents')continue;
+      const h3=[...panel.children].find(n=>n.tagName==='H3'&&/common mistake/i.test(n.textContent));
+      if(h3){h3.nextElementSibling?.tagName==='P'&&h3.nextElementSibling.remove();h3.remove()}
+      panel.querySelector(':scope > p.muted.small')?.remove();
+    }
     artRefresh();
   }
   new MutationObserver(()=>queueMicrotask(profilePanels)).observe(profile,{childList:true});profilePanels();

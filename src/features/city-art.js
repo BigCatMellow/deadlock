@@ -90,12 +90,7 @@
       const caption=host.querySelector('.section-art-label');
       if(caption&&caption.textContent!==spec.label)caption.textContent=spec.label;
     }
-    let credit=page.querySelector(':scope > [data-fx="city-credit"]');
-    if(!credit){
-      credit=make('p','credit');const link=document.createElement('a');
-      link.href='https://store.steampowered.com/app/1422450/Deadlock/';link.target='_blank';link.rel='noopener noreferrer';
-      link.textContent='Environment screenshots © Valve · official game page';credit.append(link);page.append(credit);
-    }
+    // Valve art credit lives in the global footer.
     artRefresh();
   }
   let queued=false;

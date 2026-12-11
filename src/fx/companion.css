@@ -1562,7 +1562,6 @@ html.companion-reduce-motion .fav-jolt{animation:none}
 #team .tb-item{display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:0 14px 0 6px!important;border:1px solid var(--line)!important;border-radius:6px!important;background:none!important;color:var(--fg);font:700 .92rem/1 var(--game-head);letter-spacing:.04em;text-transform:uppercase}
 #team .tb-item .item-art{width:42px;height:42px;border:0;background:none;margin:0}
 #team .tb-item img{width:100%;height:100%;object-fit:contain}
-#team .tb-foot{margin:12px 0 0;color:var(--muted);font-size:.85rem}
 /* Team picker: suggested heroes (framed, tagged along the top), favorite stars, and how your
    recent playtests of the hero went (bar along the bottom). */
 .ux-team-pick{overflow:hidden}

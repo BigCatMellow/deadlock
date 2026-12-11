@@ -158,7 +158,7 @@
     if (mine.length !== before) saveMine();
     p.replaceChildren();
     // Heading straight under the page, so it gets the shared page-title style.
-    const head = [el('h1', '', 'Team builder'), el('p', 'tb-sub', 'Pick both teams. See what yours is missing and what to buy against theirs.')];
+    const head = [el('h1', '', 'Team builder'), el('p', 'tb-sub', 'See what your team lacks and what to buy against theirs.')];
     // Bans: tap + to mark the heroes banned this match.
     const banRow = el('section', 'tb-bans'); banRow.setAttribute('aria-label', 'Banned heroes');
     const banHead = el('h2', 'tb-side-head');
@@ -180,7 +180,7 @@
       plus.addEventListener('click', () => openBans(plus));
       banList.append(plus);
     }
-    if (!bans.length) banList.append(el('span', 'tb-ban-hint', 'Mark heroes banned this match. They won\u2019t be suggested.'));
+    if (!bans.length) banList.append(el('span', 'tb-ban-hint', 'Banned heroes won\u2019t be suggested.'));
     else {
       const clear = el('button', 'tb-clear', 'Clear'); clear.type = 'button'; clear.setAttribute('aria-label', 'Clear bans');
       clear.addEventListener('click', () => { bans = []; saveBans(); render(); });
@@ -283,7 +283,7 @@
       against.append(line);
     }
     notes.append(needs, against);
-    p.append(...head, banRow, board, notes, el('p', 'tb-foot', 'Roles and suggestions are rules of thumb from hero tags, not matchup data. The enemy team is shared with Builds.'));
+    p.append(...head, banRow, board, notes);
     if (typeof artRefresh === 'function') artRefresh();
     jump(p, entering);
     shown = { mine: mine.slice(), theirs: enemy.slice() };
