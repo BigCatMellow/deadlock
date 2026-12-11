@@ -1,0 +1,41 @@
+// Model tests for the Team builder (team-builder.js): roles, gaps, head table.
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const T = require('../src/features/team-builder.js');
+
+const html = fs.readFileSync(path.join(__dirname, '../src/index.html'), 'utf8');
+const data = JSON.parse(html.match(/<script[^>]*id="data"[^>]*>([\s\S]*?)<\/script>/)[1]);
+const heroes = data.heroes, H = new Map(heroes.map(h => [h.id, h]));
+
+// Every hero has a head position, inside the picture.
+for (const h of heroes) {
+  const at = T.HEADS[T.norm(h.name)];
+  assert.ok(at, 'no head position for ' + h.name);
+  assert.ok(at[0] > 0 && at[0] < 1 && at[1] > 0 && at[1] < .5, 'head off the picture for ' + h.name);
+}
+// Every hero gets a role and a short line.
+for (const h of heroes) { const [r, w] = T.role(h); assert.ok(r && w && w.length <= 24, h.name); }
+assert.strictEqual(T.role(H.get('abrams'))[0], 'Tank');
+
+// Fewer than two heroes: no gaps yet.
+assert.deepStrictEqual(T.gaps([H.get('haze')], heroes, new Set(['haze'])), []);
+// An all-gun team with no healer, control or tank gets those gaps; suggestions are not taken.
+const gunTeam = heroes.filter(h => (h.ratio?.[0] || 0) >= 35 && (h.ratio?.[2] || 0) < 45 && !h.tags.some(t => ['Healing', 'Control', 'Tank / brawler'].includes(t))).slice(0, 3);
+assert.strictEqual(gunTeam.length, 3, 'need three plain gun heroes for the test');
+const taken = new Set(gunTeam.map(h => h.id));
+const g = T.gaps(gunTeam, heroes, taken);
+const ids = g.map(x => x.id);
+for (const want of ['heal', 'spirit', 'stun', 'tank']) assert.ok(ids.includes(want), 'missing gap ' + want + ' in ' + ids);
+for (const x of g) {
+  assert.ok(x.heroes.length >= 1 && x.heroes.length <= 3);
+  for (const id of x.heroes) assert.ok(!taken.has(id), 'suggested a picked hero');
+}
+assert.ok(g.find(x => x.id === 'heal').heroes.every(id => H.get(id).tags.includes('Healing')));
+// A team with a healer has no healing gap.
+const healer = heroes.find(h => h.tags.includes('Healing'));
+assert.ok(!T.gaps([healer, gunTeam[0]], heroes, new Set([healer.id, gunTeam[0].id])).some(x => x.id === 'heal'));
+// clean(): unique, valid, at most six.
+assert.deepStrictEqual(T.clean(['haze', 'haze', 'nobody', 7], id => H.has(id)), ['haze']);
+assert.strictEqual(T.clean(heroes.map(h => h.id), () => true).length, 6);
+console.log('team builder model tests passed');

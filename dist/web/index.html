@@ -2045,6 +2045,62 @@ html.companion-reduce-motion .fav-jolt{animation:none}
 .ux-team-order{position:absolute;top:4px;right:6px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:#c77f71;color:#1b1a17;font:800 .72rem/20px var(--game-head)}
 @media(max-width:520px){.ux-team-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ux-team-pick .hero-art{width:48px;height:48px}.ux-team-pick{font-size:.66rem}}
 
+/* Team builder (team-builder.js): your team left, enemy right; tall thin hero cards. */
+#team .tb-head h1{margin:0 0 4px}
+#team .tb-sub{margin:0 0 16px;color:var(--muted)}
+#team .tb-board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:start}
+#team .tb-side-head{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:800 .8rem/1 var(--game-head);letter-spacing:.16em;text-transform:uppercase;color:var(--zip-brass,#bca477)}
+#team .tb-side-head .tb-count{margin-left:auto}
+#team .is-enemy .tb-side-head{color:#c77f71}
+#team .tb-clear{min-height:32px;padding:0 4px!important;border:0!important;background:none!important;color:var(--muted);font:700 .7rem/1 var(--game-head);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:.25em}
+#team .tb-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#team .tb-strip{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;min-height:44px;padding:0!important;border:0!important;background:none!important;color:var(--fg);text-align:center;cursor:pointer}
+#team .tb-pic{position:relative;display:block;width:100%;aspect-ratio:9/22;overflow:hidden;border-radius:4px;background:#121110;border:2px solid var(--line);container-type:size}
+#team .is-enemy .tb-pic{border-color:color-mix(in srgb,#c77f71 55%,transparent)}
+#team .tb-strip:hover .tb-pic,#team .tb-strip:focus-visible .tb-pic{border-color:var(--zip-brass,#bca477)}
+#team .tb-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% 40%;opacity:.85}
+/* The figure is zoomed a little and placed so the head sits near the top, centred. */
+#team .tb-fig{--z:1.2;position:absolute;height:calc(var(--z) * 100cqh);width:auto;max-width:none;top:calc(20cqh - var(--hy,.1) * var(--z) * 100cqh);left:calc(50cqw - var(--hx,.5) * var(--ar,1) * var(--z) * 100cqh);filter:drop-shadow(0 8px 14px #000a)}
+#team .tb-pic::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,#121110e0)}
+#team .tb-pic.is-card .hero-art{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0}
+#team .tb-pic.is-card img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+#team .tb-name{position:relative;z-index:2;display:flex;justify-content:center;width:100%;min-height:20px;margin-top:-28px;font:800 .8rem/1 var(--game-head);text-transform:uppercase;color:#f2ede2;text-shadow:0 2px 4px #000}
+#team .tb-plate{height:20px;max-width:100%;object-fit:contain;filter:drop-shadow(0 2px 6px #000)}
+#team .tb-role{margin-top:2px;font:800 .72rem/1 var(--game-head);letter-spacing:.1em;text-transform:uppercase;color:var(--zip-brass,#bca477)}
+#team .tb-what{font:600 .72rem/1.2 system-ui,sans-serif;color:var(--muted)}
+#team .tb-strip.is-empty{justify-content:center;aspect-ratio:9/22;border:2px dashed color-mix(in srgb,var(--zip-brass,#bca477) 55%,transparent)!important;border-radius:4px!important;color:var(--zip-brass,#bca477)}
+#team .tb-add{font:700 1.6rem/1 var(--game-head)}
+#team .tb-add-label{font:700 .66rem/1 var(--game-head);letter-spacing:.12em;text-transform:uppercase}
+#team .tb-vs{align-self:center;margin-top:-50px;font:900 2.6rem/1 var(--game-head);color:var(--zip-brass,#bca477);text-shadow:0 2px 0 #000,0 0 24px #000}
+#team .tb-notes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+#team .tb-card{padding:14px 16px;border:2px solid var(--line);border-radius:8px;background:var(--surface)}
+#team .tb-card h3{margin:0 0 8px;font:800 .78rem/1 var(--game-head);letter-spacing:.14em;text-transform:uppercase;color:var(--zip-brass,#bca477)}
+#team .tb-card.is-enemy h3{color:#c77f71}
+#team .tb-hint{margin:0;color:var(--muted);font-size:.9rem}
+#team .tb-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:44px;padding:6px 0;border-top:1px solid var(--line)}
+#team .tb-line:first-of-type{border-top:0}
+#team .tb-line b{min-width:118px;font:800 .82rem/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+#team .tb-to{color:var(--c);font-weight:800}
+#team .tb-note{font:600 .78rem/1.2 system-ui,sans-serif;color:var(--muted)}
+#team .tb-face{display:inline-block;width:30px;height:30px;border-radius:50%;overflow:hidden;border:2px solid var(--line)}
+#team .tb-face .hero-art{width:100%;height:100%;margin:0;border:0;border-radius:0}
+#team .tb-face img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+#team .tb-item{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px 0 4px!important;border:1px solid var(--line)!important;border-radius:6px!important;background:none!important;color:var(--fg);font:700 .78rem/1 var(--game-head);letter-spacing:.04em;text-transform:uppercase}
+#team .tb-item .item-art{width:28px;height:28px;border:0;background:none;margin:0}
+#team .tb-item img{width:100%;height:100%;object-fit:contain}
+#team .tb-foot{margin:12px 0 0;color:var(--muted);font-size:.78rem}
+.ux-team-busy{font:700 .58rem/1 var(--game-head);letter-spacing:.08em;color:#c77f71}
+@media(max-width:760px){
+  #team .tb-board{grid-template-columns:minmax(0,1fr)}
+  #team .tb-vs{margin:0;justify-self:center;font-size:1.8rem}
+  #team .tb-row{gap:4px}
+  #team .tb-what{display:none}
+  #team .tb-role{font-size:.58rem;letter-spacing:.04em}
+  #team .tb-plate{height:14px}#team .tb-name{margin-top:-22px;font-size:.6rem}
+  #team .tb-notes{grid-template-columns:minmax(0,1fr)}
+  #team .tb-line b{min-width:0}
+}
+
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
    Temporary layer only; nothing here touches the hero page. Motion is driven by
@@ -2191,7 +2247,7 @@ html.art-disabled .dc-splash{display:none!important}
 <section class="page" hidden="" id="items"><div aria-hidden="true" class="section-art"><img alt="" class="section-scene" data-art="header" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><div class="mast-cards"><span class="mast-card item" title="Rapid Rounds"><img alt="" class="" data-art="item:rapidrounds" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Rapid Rounds</span></span><span class="mast-card item" title="Extra Health"><img alt="" class="" data-art="item:extrahealth" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Extra Health</span></span><span class="mast-card item" title="Extra Spirit"><img alt="" class="" data-art="item:extraspirit" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Extra Spirit</span></span></div><span class="section-art-label">THE CURSED APPLE / ITEMS</span></div><div class="page-title"><div><div class="eyebrow">Upgrade reference</div><h1>Items</h1><p>Search names or effects. Click an item to see its upgrades and related items.</p></div><span class="count" id="itemCount" role="status"></span></div><div class="stickyfilters"><div class="filters"><input aria-label="Search items" id="itemSearch" placeholder="e.g. anti-heal, escape, fire rate" type="search"/><select aria-label="Item color" id="itemColor"><option value="">All colors</option><option>Orange</option><option>Green</option><option>Purple</option></select><select aria-label="Item tier" id="itemTier"><option value="">All tiers</option><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option><option value="4">Tier 4</option><option value="5">Brawl legendary</option></select><button id="clearItems">Reset</button></div></div><div class="tilegrid roster" id="itemGrid"></div></section>
 <section class="page" hidden="" id="draft"><div aria-hidden="true" class="section-art"><img alt="" class="section-scene" data-art="hero-capsule" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><div class="mast-cards"><span class="mast-card item" title="Infinite Rounds"><img alt="" class="" data-art="item:infiniterounds" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Infinite Rounds</span></span><span class="mast-card item" title="Electric Slippers"><img alt="" class="" data-art="item:electricslippers" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Electric Slippers</span></span><span class="mast-card item" title="Omnicharge Signet"><img alt="" class="" data-art="item:omnichargesignet" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Omnicharge Signet</span></span></div><span class="section-art-label">THE CURSED APPLE / DRAFT</span></div><div class="eyebrow">Street Brawl / decision support</div><h1>Draft assistant</h1><p>Enter the actual choices from your game. Recommendations are transparent heuristics, not simulated win rates.</p><div class="panel"><div class="formgrid"><label>Hero<select id="draftHero"></select></label><div class="selection-art" id="draftHeroArt"></div><label>Build<select id="draftStyle"><option value="hybrid">Hero's suggested build</option><option value="weapon">Weapon-focused</option><option value="spirit">Spirit-focused</option><option value="vitality">Defensive / vitality</option></select></label><label>Round<select id="draftRound"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Biggest problem<select id="draftNeed"><option value="">No particular weakness</option><option value="anti heal">Enemy healing</option><option value="bullet resistance">Enemy gun damage</option><option value="spirit resistance">Enemy ability damage</option><option value="crowd control cleanse debuff">Disables / stuns</option><option value="mobility escape">Can't escape</option><option value="ammo reload">Ammo / reload</option><option value="healing survival">Dying too quickly</option><option value="knockdown anti air">Airborne enemies</option><option value="resistance shred">Durable enemies</option></select></label></div><h3>Offered items</h3><div class="formgrid" id="offers"></div><div class="actions"><button class="primary" id="rankDraft">Compare choices</button><button id="resetOffers">Clear offers</button></div></div><div aria-live="polite" id="draftResults"></div><div class="panel"><h3>Already drafted</h3><p class="muted">Add your existing items for redundancy and synergy checks. Changing hero starts a new draft.</p><div class="actions"><select aria-label="Add owned item" id="ownedSelect"></select><button id="addOwned">Add</button><button id="resetOwned">Clear owned</button></div><div class="actions" id="ownedList"></div></div></section>
 <section class="page" hidden="" id="compare"><div aria-hidden="true" class="section-art"><img alt="" class="section-scene" data-art="main-capsule" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><div class="mast-cards"><span class="mast-card hero" title="Seven"><img alt="" class="" data-art="hero:seven" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Seven</span></span><span class="mast-card hero" title="Paradox"><img alt="" class="" data-art="hero:paradox" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Paradox</span></span><span class="mast-card hero" title="Wraith"><img alt="" class="" data-art="hero:wraith" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Wraith</span></span></div><span class="section-art-label">THE CURSED APPLE / COMPARE</span></div><div class="eyebrow">Side-by-side reference</div><h1>Compare heroes</h1><div class="formgrid"><label>First hero<select id="compareA"></select></label><label>Second hero<select id="compareB"></select></label></div><div id="compareResult"></div></section>
-<section class="page" hidden="" id="tracker"><div aria-hidden="true" class="section-art"><img alt="" class="section-scene" data-art="capsule" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><div class="mast-cards"><span class="mast-card hero" title="Ivy"><img alt="" class="" data-art="hero:ivy" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Ivy</span></span><span class="mast-card hero" title="Kelvin"><img alt="" class="" data-art="hero:kelvin" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Kelvin</span></span><span class="mast-card hero" title="Wraith"><img alt="" class="" data-art="hero:wraith" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Wraith</span></span></div><span class="section-art-label">THE CURSED APPLE / TRACKER</span></div><div class="eyebrow">Personal playtesting</div><h1>Find your favorite</h1><p>Record enjoyment rather than win rate. Your own experience beats an inferred personality match.</p><div class="panel"><label>Hero<select id="trackHero"></select></label><div class="selection-art" id="trackHeroArt"></div><div id="ratings"></div><label>Match notes<textarea id="notes" placeholder="What felt good? What was frustrating?" rows="3"></textarea></label><button class="primary" id="saveTrial">Save playtest</button><p id="saveMessage" role="status"></p></div><h2>Your playtests</h2><div id="recommendations"></div><div id="history"></div><div class="panel"><h3>Backup and portability</h3><p>Favorites, playtests and preferences are stored in this browser when local storage is available.</p><div class="actions"><button id="exportData">Export preferences</button><label class="filelabel">Import preferences<input accept="application/json,.json" id="importData" type="file"/></label></div><p id="storageStatus" role="status"></p></div></section>
+<section class="page" hidden="" id="team" aria-label="Team builder"></section><section class="page" hidden="" id="tracker"><div aria-hidden="true" class="section-art"><img alt="" class="section-scene" data-art="capsule" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><div class="mast-cards"><span class="mast-card hero" title="Ivy"><img alt="" class="" data-art="hero:ivy" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Ivy</span></span><span class="mast-card hero" title="Kelvin"><img alt="" class="" data-art="hero:kelvin" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Kelvin</span></span><span class="mast-card hero" title="Wraith"><img alt="" class="" data-art="hero:wraith" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Wraith</span></span></div><span class="section-art-label">THE CURSED APPLE / TRACKER</span></div><div class="eyebrow">Personal playtesting</div><h1>Find your favorite</h1><p>Record enjoyment rather than win rate. Your own experience beats an inferred personality match.</p><div class="panel"><label>Hero<select id="trackHero"></select></label><div class="selection-art" id="trackHeroArt"></div><div id="ratings"></div><label>Match notes<textarea id="notes" placeholder="What felt good? What was frustrating?" rows="3"></textarea></label><button class="primary" id="saveTrial">Save playtest</button><p id="saveMessage" role="status"></p></div><h2>Your playtests</h2><div id="recommendations"></div><div id="history"></div><div class="panel"><h3>Backup and portability</h3><p>Favorites, playtests and preferences are stored in this browser when local storage is available.</p><div class="actions"><button id="exportData">Export preferences</button><label class="filelabel">Import preferences<input accept="application/json,.json" id="importData" type="file"/></label></div><p id="storageStatus" role="status"></p></div></section>
 <section class="page" hidden="" id="weapons"><div class="page-title"><div><div class="eyebrow">Find your gun</div><h1>Weapon feel</h1><p>How each hero's gun works, in plain words. Tap labels to narrow it down; mix gun and playstyle.</p></div><span class="count" id="weaponCount" role="status"></span></div><div class="gun-panel" id="gunPanel"></div><div id="weaponActive"></div><div id="weaponGroups"></div><p class="notice">Fires and magazine come from the weapon data. Range, aiming and rhythm are our judgement from the weapon notes; check live tooltips after patches.</p></section>
 <section class="page" hidden="" id="learn"><div aria-hidden="true" class="section-art"><img alt="" class="section-scene" data-art="banner" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><div class="mast-cards"><span class="mast-card hero" title="Wraith"><img alt="" class="" data-art="hero:wraith" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Wraith</span></span><span class="mast-card hero" title="Seven"><img alt="" class="" data-art="hero:seven" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Seven</span></span><span class="mast-card hero" title="Kelvin"><img alt="" class="" data-art="hero:kelvin" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Kelvin</span></span></div><span class="section-art-label">THE CURSED APPLE / LEARN</span></div><div class="eyebrow">Original guide / archived reference</div><h1>Learn Deadlock</h1><p>All 18 original sections, including the interview, historical tier lists, strategy and sources.</p><div class="actions"><input aria-label="Search guide" id="learnSearch" placeholder="Find a topic…" type="search"/><button id="openChapters">Expand shown</button><button id="closeChapters">Collapse all</button></div><div id="chapters"><details class="chapter" id="section-1"><summary><span class="chapter-num">01</span><span aria-hidden="true" class="chapter-thumb"><img alt="" class="" data-art="hero:wraith" decoding="async" loading="lazy" referrerpolicy="no-referrer"/></span><span>Quick-start recommendations</span></summary><div class="chapter-body"><div class="chapter-illustration"><img alt="" class="section-scene" data-art="banner" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><div class="chapter-art-cards"><button class="chapter-art-card hero" data-go="hero/wraith"><img alt="" class="" data-art="hero:wraith" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Wraith</span></button><button class="chapter-art-card hero" data-go="hero/seven"><img alt="" class="" data-art="hero:seven" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Seven</span></button><button class="chapter-art-card hero" data-go="hero/paradox"><img alt="" class="" data-art="hero:paradox" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Paradox</span></button></div></div><p>The most important finding was not the personality assessment: <strong>you actually played Wraith and enjoyed her shooting and card attacks.</strong> That is stronger evidence of your preferences than an inferred personality match.</p>
 <p>You also specifically enjoy Halo's Battle Rifle. Combined with your interest in tactical counterplay and protecting teammates, that creates three complementary ways to play.</p>
@@ -4678,7 +4734,7 @@ const defaultState=()=>({version:2,favorites:['wraith','seven','paradox'],recent
 function validated(v){if(!v||v.version!==2||!Array.isArray(v.favorites)||!Array.isArray(v.recent)||!Array.isArray(v.trials))throw Error('Invalid companion backup');return {version:2,readChapters:Array.isArray(v.readChapters)?[...new Set(v.readChapters.filter(x=>typeof x==='string'&&/^section-(?:[1-9]|1[0-8])$/.test(x)))]:[],reduceMotion:v.reduceMotion===true,lastChapter:typeof v.lastChapter==='string'&&/^section-\d+$/.test(v.lastChapter)?v.lastChapter:'',recentSearches:Array.isArray(v.recentSearches)?[...new Set(v.recentSearches.filter(x=>typeof x==='string').map(x=>x.slice(0,120)))].slice(0,6):[],favorites:[...new Set(v.favorites.filter(x=>H.has(x)))],recent:[...new Set(v.recent.filter(x=>H.has(x)))].slice(0,8),theme:v.theme==='light'?'light':'dark',trials:v.trials.filter(t=>t&&H.has(t.hero)&&Array.isArray(t.ratings)&&t.ratings.length===5&&t.ratings.every(n=>Number.isInteger(n)&&n>=1&&n<=10)&&typeof t.notes==='string'&&typeof t.date==='string').slice(0,2000).map(t=>({hero:t.hero,ratings:t.ratings,notes:t.notes.slice(0,5000),date:t.date.slice(0,40),id:String(t.id??Math.random()).slice(0,80)}))}}
 try{let old=localStorage.getItem('deadlock-companion-v2');if(old)state=validated(JSON.parse(old));else {let f=JSON.parse(localStorage.getItem('deadlock-saved-v1')||'null');if(Array.isArray(f))state.favorites=[...new Set([...state.favorites,...f.filter(x=>H.has(x))])]}localStorage.setItem('deadlock-companion-v2',JSON.stringify(state))}catch(e){storage=false}
 function persist(){try{localStorage.setItem('deadlock-companion-v2',JSON.stringify(state));storage=true}catch(e){storage=false}$('#storageStatus').textContent=storage?'Saved locally in this browser.':'Storage unavailable. Changes are session-only; export to keep them.';}
-const nav=[['home','Home','⌂'],['heroes','Heroes','◈'],['draft','Draft assistant','▤'],['compare','Compare','⇄'],['weapons','Weapon feel','⌖'],['items','Items','▦'],['tracker','Playtests','✓'],['learn','Learn','≡']];
+const nav=[['home','Home','⌂'],['heroes','Heroes','◈'],['draft','Draft assistant','▤'],['compare','Compare','⇄'],['team','Team builder','⚔'],['weapons','Weapon feel','⌖'],['items','Items','▦'],['tracker','Playtests','✓'],['learn','Learn','≡']];
 $('#nav').innerHTML=nav.map(([id,n,icon])=>`<a href="#${id}" data-nav="${id}"><span aria-hidden="true">${icon}</span>${n}</a>`).join('');
 const options=(list,initial)=> (initial?`<option value="">${esc(initial)}</option>`:'')+list.map(x=>typeof x==='string'?`<option>${esc(x)}</option>`:`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
 const heroOpts=options(heroes),itemOpts=options(items.map(x=>x.name).sort(),'Choose item…');
@@ -5845,6 +5901,195 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
 
 </script>
 <script data-fx-src>
+/* Team builder (Tools > Team builder): your team on the left, the enemy on the right.
+   Each hero is a tall, thin card (full-body character over their background art, name
+   plate, role and a few words on what they do). They all jump in at once, a little
+   staggered. Underneath: what your team is missing (with heroes who fill the gap) and what
+   to buy against theirs (the same threat rules as Builds).
+
+   Roles, gaps and threats are rules of thumb from this guide's hero tags and build mix, not
+   matchup data; see docs/team-builder.md. The enemy team is shared with Builds. */
+(function (root) {
+  'use strict';
+  const SIZE = 6;
+  const STORE = 'deadlock-your-team-v1';
+  // Where each hero's head sits in their character picture (x, y as fractions), so the
+  // thin cards always show the face.
+  const HEADS = { abrams: [.5, .1], apollo: [.4, .06], baba: [.55, .22], bebop: [.5, .06], billy: [.58, .1], calico: [.39, .07], celeste: [.55, .1], deadmandanny: [.38, .12], drifter: [.53, .1], dynamo: [.32, .12], graves: [.47, .12], greytalon: [.39, .08], haze: [.45, .08], holliday: [.47, .14], infernus: [.76, .12], ivy: [.52, .14], kelvin: [.25, .12], ladygeist: [.45, .08], lash: [.53, .12], mcginnis: [.4, .1], mina: [.45, .27], mirage: [.51, .08], mokrill: [.4, .07], nurseharrow: [.62, .1], paige: [.32, .12], paradox: [.55, .07], pocket: [.58, .08], ratking: [.52, .12], rem: [.38, .32], seven: [.48, .33], shiv: [.65, .1], silver: [.58, .15], sinclair: [.67, .12], solomon: [.5, .12], thedoorman: [.55, .14], venator: [.58, .1], victor: [.43, .1], vindicta: [.68, .07], violet: [.65, .1], viscous: [.56, .06], vyper: [.45, .12], warden: [.47, .1], wraith: [.48, .15], yamato: [.38, .06] };
+  const norm = x => String(x ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  // One role per hero, by the first tag that defines it.
+  function role(h) {
+    const t = h?.tags || [];
+    if (t.includes('Healing')) return ['Healer', 'Keeps allies alive'];
+    if (t.includes('Tank / brawler')) return ['Tank', 'Soaks damage up front'];
+    if (t.includes('Assassin')) return ['Diver', 'Jumps the backline'];
+    if (t.includes('Control')) return ['Control', 'Stuns and locks down'];
+    if (t.includes('Gunplay')) return ['Gunner', 'Steady gun damage'];
+    return ['Spirit', 'Burst from abilities'];
+  }
+  const gunny = h => (h.ratio?.[0] || 0) >= 35, spirity = h => (h.ratio?.[2] || 0) >= 45;
+  // What your team lacks. Each gap names up to three heroes (not already picked) who fill it.
+  function gaps(team, all, taken) {
+    if (team.length < 2) return [];
+    const free = all.filter(h => !taken.has(h.id));
+    const pick = test => free.filter(test).slice(0, 3).map(h => h.id);
+    const out = [];
+    const has = tag => team.some(h => h.tags.includes(tag));
+    if (!has('Healing')) out.push({ id: 'heal', name: 'No healing', color: '#82d5a0', note: 'Someone to keep you alive', heroes: pick(h => h.tags.includes('Healing')) });
+    const guns = team.filter(gunny).length, spirit = team.filter(spirity).length;
+    if (guns >= team.length - 1 && spirit <= 1) out.push({ id: 'spirit', name: 'Mostly gun damage', color: '#b495ed', note: 'Add spirit damage', heroes: pick(h => (h.ratio?.[2] || 0) >= 60) });
+    else if (spirit >= team.length - 1 && guns <= 1) out.push({ id: 'gun', name: 'Mostly spirit damage', color: '#efa64a', note: 'Add gun damage', heroes: pick(h => (h.ratio?.[0] || 0) >= 50) });
+    if (!has('Control')) out.push({ id: 'stun', name: 'Little control', color: '#8fb6e8', note: 'Someone to stun and hold', heroes: pick(h => h.tags.includes('Control')) });
+    if (!has('Tank / brawler')) out.push({ id: 'tank', name: 'No front line', color: '#cdbb94', note: 'Someone to take the hits', heroes: pick(h => h.tags.includes('Tank / brawler')) });
+    return out.filter(g => g.heroes.length);
+  }
+  function clean(value, valid) {
+    return [...new Set((Array.isArray(value) ? value : []).filter(id => typeof id === 'string' && valid(id)))].slice(0, SIZE);
+  }
+
+  if (typeof module === 'object' && module.exports) {
+    module.exports = { SIZE, STORE, HEADS, norm, role, gaps, clean };
+    return;
+  }
+
+  const doc = root.document;
+  const reduce = () => root.matchMedia('(prefers-reduced-motion: reduce)').matches || doc.documentElement.classList.contains('companion-reduce-motion');
+  let mine = [];
+  try { mine = clean(JSON.parse(root.localStorage.getItem(STORE) || '[]'), id => H.has(id)); } catch {}
+  const saveMine = () => { try { root.localStorage.setItem(STORE, JSON.stringify(mine)); } catch {} };
+  const theirs = () => root.CompanionThreats ? root.CompanionThreats.team : [];
+  const setTheirs = ids => root.CompanionThreats?.setTeam(ids);
+  const page = () => doc.getElementById('team');
+  function el(tag, cls, text) { const n = doc.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+  const art = (key, fallback) => { const u = typeof artCandidates === 'function' ? artCandidates(key) : []; return u[0] || fallback || ''; };
+  const plate = n => { const v = typeof artEmbedded !== 'undefined' ? artEmbedded['intro-name:' + n] : null; return typeof v === 'string' && /^(?:data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+|art\/[0-9a-f]{16}\.svg)$/.test(v) ? v : ''; };
+
+  function strip(id, i, side, open) {
+    const b = el('button', 'tb-strip' + (id ? '' : ' is-empty'));
+    b.type = 'button';
+    b.style.setProperty('--i', String(i));
+    b.addEventListener('click', () => open(b));
+    if (!id) {
+      b.append(el('span', 'tb-add', '+'), el('small', 'tb-add-label', 'Add hero'));
+      b.setAttribute('aria-label', 'Add heroes to ' + (side === 'enemy' ? 'the enemy team' : 'your team'));
+      return b;
+    }
+    const h = H.get(id), n = norm(h.name), [r, what] = role(h), cfg = root.CompanionHeroIntro?.HEROES?.[n];
+    b.dataset.hero = id;
+    b.setAttribute('aria-label', h.name + ', ' + r + ': ' + what + '. Change ' + (side === 'enemy' ? 'the enemy team' : 'your team'));
+    const pic = el('span', 'tb-pic'); pic.setAttribute('aria-hidden', 'true');
+    const scene = art('intro-scene:' + n, cfg?.scene), fig = art('intro:' + n, cfg?.src);
+    if (scene) { const s = el('img', 'tb-scene'); s.alt = ''; s.decoding = 'async'; s.src = scene; pic.append(s); }
+    if (fig) {
+      const f = el('img', 'tb-fig'); f.alt = ''; f.decoding = 'async';
+      const [hx, hy] = HEADS[n] || [.5, .1];
+      pic.style.setProperty('--hx', hx); pic.style.setProperty('--hy', hy);
+      f.addEventListener('load', () => { if (f.naturalHeight) pic.style.setProperty('--ar', (f.naturalWidth / f.naturalHeight).toFixed(3)); }, { once: true });
+      f.src = fig; pic.append(f);
+    } else {
+      pic.classList.add('is-card');
+      pic.insertAdjacentHTML('beforeend', heroArt(h));
+    }
+    const mark = plate(n), name = el('span', 'tb-name');
+    if (mark) { const im = el('img', 'tb-plate'); im.alt = ''; im.src = mark; im.addEventListener('error', () => { name.textContent = h.name; im.remove(); }, { once: true }); name.append(im); }
+    else name.textContent = h.name;
+    b.append(pic, name, el('b', 'tb-role', r), el('small', 'tb-what', what));
+    return b;
+  }
+
+  let shown = { mine: [], theirs: [] }, wasVisible = false;
+  function render() {
+    const p = page();
+    if (!p || p.hidden) { wasVisible = false; return; }
+    const entering = !wasVisible; wasVisible = true;
+    const enemy = theirs().filter(id => H.has(id));
+    mine = mine.filter(id => !enemy.includes(id));
+    p.replaceChildren();
+    const head = el('div', 'tb-head');
+    head.append(el('h1', '', 'Team builder'), el('p', 'tb-sub', 'Pick both teams. See what yours is missing and what to buy against theirs.'));
+    const board = el('div', 'tb-board');
+    const side = (label, ids, key) => {
+      const box = el('section', 'tb-side' + (key === 'enemy' ? ' is-enemy' : ''));
+      box.setAttribute('aria-label', label);
+      const h = el('h2', 'tb-side-head');
+      h.append(el('span', '', label), el('span', 'tb-count', ids.length + ' / ' + SIZE));
+      if (ids.length) {
+        const clear = el('button', 'tb-clear', 'Clear'); clear.type = 'button';
+        clear.setAttribute('aria-label', 'Clear ' + label.toLowerCase());
+        clear.addEventListener('click', () => { if (key === 'enemy') setTheirs([]); else { mine = []; saveMine(); } render(); });
+        h.append(clear);
+      }
+      const row = el('div', 'tb-row');
+      const open = b => root.CompanionUX?.pickTeam?.(ids, b, value => {
+        if (key === 'enemy') setTheirs(value); else { mine = clean(value, x => H.has(x)); saveMine(); }
+        render();
+      }, { max: SIZE, title: label, taken: key === 'enemy' ? mine : enemy });
+      for (let i = 0; i < SIZE; i++) row.append(strip(ids[i], i, key, open));
+      box.append(h, row);
+      return box;
+    };
+    const vs = el('div', 'tb-vs', 'VS'); vs.setAttribute('aria-hidden', 'true');
+    board.append(side('Your team', mine, 'mine'), vs, side('Enemy team', enemy, 'enemy'));
+    // Notes: your gaps, and what to buy against them.
+    const notes = el('div', 'tb-notes');
+    const face = id => { const f = el('span', 'tb-face'); f.innerHTML = heroArt(H.get(id)); return f; };
+    const needs = el('section', 'tb-card'); needs.append(el('h3', '', 'Your team needs'));
+    const taken = new Set([...mine, ...enemy]);
+    const g = gaps(mine.map(id => H.get(id)), heroes, taken);
+    if (mine.length < 2) needs.append(el('p', 'tb-hint', 'Add at least two of your heroes to see what the team is missing.'));
+    else if (!g.length) needs.append(el('p', 'tb-hint', 'No obvious gaps. Nice balance.'));
+    for (const x of g) {
+      const line = el('div', 'tb-line'); line.style.setProperty('--c', x.color);
+      line.append(el('b', '', x.name), el('span', 'tb-to', '→'));
+      x.heroes.forEach(id => line.append(face(id)));
+      line.append(el('span', 'tb-note', x.note));
+      needs.append(line);
+    }
+    const against = el('section', 'tb-card is-enemy'); against.append(el('h3', '', 'Against them'));
+    const T = root.CompanionThreats;
+    const rows = T ? T.THREATS.map(t => ({ t, from: enemy.filter(id => T.heroThreats(H.get(id)).includes(t.id)) })).filter(r => r.from.length).sort((a, b) => b.from.length - a.from.length).slice(0, 3) : [];
+    if (!enemy.length) against.append(el('p', 'tb-hint', 'Add the enemy heroes to see what to buy against them.'));
+    else if (!rows.length) against.append(el('p', 'tb-hint', 'No clear threat from these heroes.'));
+    for (const r of rows) {
+      const line = el('div', 'tb-line'); line.style.setProperty('--c', r.t.color);
+      line.append(el('b', '', r.t.name));
+      r.from.forEach(id => line.append(face(id)));
+      line.append(el('span', 'tb-to', '→'));
+      const item = el('button', 'tb-item'); item.type = 'button'; item.dataset.item = r.t.items[0]; item.dataset.tipHover = 'off';
+      item.setAttribute('aria-label', r.t.items[0] + ': ' + r.t.why + '. Show details');
+      item.innerHTML = itemArt(I.get(r.t.items[0]));
+      item.append(el('span', '', r.t.items[0]));
+      line.append(item);
+      against.append(line);
+    }
+    notes.append(needs, against);
+    p.append(head, board, notes, el('p', 'tb-foot', 'Roles and suggestions are rules of thumb from hero tags, not matchup data. The enemy team is shared with Builds.'));
+    if (typeof artRefresh === 'function') artRefresh();
+    jump(p, entering);
+    shown = { mine: mine.slice(), theirs: enemy.slice() };
+  }
+  // Everyone jumps in at once, a little staggered: yours from the left, theirs from the
+  // right. On a change only the new heroes jump.
+  function jump(p, all) {
+    if (reduce()) return;
+    p.querySelectorAll('.tb-strip[data-hero]').forEach(s => {
+      const enemy = !!s.closest('.is-enemy'), id = s.dataset.hero, k = Number(s.style.getPropertyValue('--i')) || 0;
+      if (!all && (enemy ? shown.theirs : shown.mine).includes(id)) return;
+      const delay = k * 55 + (enemy ? 30 : 0) + (k % 2) * 25;
+      s.animate([
+        { opacity: 0, transform: `translate(${enemy ? 60 : -60}px,${-30 - (k % 3) * 12}px) rotate(${enemy ? 6 : -6}deg) scale(.9)` },
+        { opacity: 1, transform: 'translate(0,6px) rotate(0deg) scale(1.02)', offset: .75 },
+        { opacity: 1, transform: 'none' }], { duration: 520, delay, easing: 'cubic-bezier(.2,.8,.3,1.2)', fill: 'backwards' });
+    });
+  }
+  const go = () => render();
+  root.addEventListener('hashchange', go);
+  if (doc.readyState === 'complete') go(); else root.addEventListener('load', go, { once: true });
+  root.CompanionTeamBuilder = { role, gaps, render, get mine() { return mine.slice(); } };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script data-fx-src>
 /* Match build tracker. Additive UI; existing build lists remain the source of truth. */
 (() => {
   'use strict';
@@ -6642,8 +6887,10 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   // The Compare face-off stage offers each hero's name as the way to change that hero.
   // The Builds tab's enemy team picks heroes with the same picker; a picked slot can also be emptied.
   // The whole enemy team at once: tap heroes to add or remove them (up to max), then Done.
-  ux.pickTeam=(selected,opener,callback,{max=6,title='Enemy team'}={})=>modal('team',title,(body,footer,d)=>{
-    let picked=[...selected].filter(id=>H.has(id)).slice(0,max);
+  ux.pickTeam=(selected,opener,callback,{max=6,title='Enemy team',taken=[]}={})=>modal('team',title,(body,footer,d)=>{
+    // taken: heroes already on the other team (a hero can only play on one side).
+    const busy=new Set(taken);
+    let picked=[...selected].filter(id=>H.has(id)&&!busy.has(id)).slice(0,max);
     const search=el('input');search.type='search';search.placeholder='Search heroes';search.setAttribute('aria-label','Search heroes');
     const count=el('p','ux-team-count');count.setAttribute('aria-live','polite');
     const grid=el('div','ux-team-grid');grid.setAttribute('role','group');grid.setAttribute('aria-label','Heroes');
@@ -6654,7 +6901,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       count.textContent=picked.length+' / '+max+(full?' · team full':'');
       for(const b of grid.querySelectorAll('.ux-team-pick')){
         const on=picked.includes(b.dataset.hero);
-        b.setAttribute('aria-pressed',String(on));b.disabled=!on&&full;
+        b.setAttribute('aria-pressed',String(on));b.disabled=(!on&&full)||busy.has(b.dataset.hero);
         let badge=b.querySelector('.ux-team-order');
         if(on){if(!badge){badge=el('b','ux-team-order');badge.setAttribute('aria-hidden','true');b.append(badge)}badge.textContent=String(picked.indexOf(b.dataset.hero)+1)}
         else badge?.remove();
@@ -6665,7 +6912,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       grid.replaceChildren();
       for(const h of heroes.filter(x=>matches(q,heroText(x)))){
         const b=button('',()=>{if(picked.includes(h.id))picked=picked.filter(x=>x!==h.id);else if(picked.length<max)picked.push(h.id);sync()},'ux-team-pick');
-        b.dataset.hero=h.id;b.innerHTML=heroArt(h)+'<span>'+esc(h.name)+'</span>';
+        b.dataset.hero=h.id;b.innerHTML=heroArt(h)+'<span>'+esc(h.name)+'</span>'+(busy.has(h.id)?'<small class="ux-team-busy">Other team</small>':'');
         grid.append(b);
       }
       if(!grid.children.length)grid.append(el('p','muted','No matches.'));
@@ -7482,7 +7729,7 @@ window.CompanionSoundData={
   // Styles are loaded once from fx/companion.css before rendering.
   const nav=document.getElementById('nav');
   if(nav){
-    for(const [label,ids] of [['Browse',['home','heroes','items']],['Tools',['compare','tracker']],['Guide',['learn']]]){
+    for(const [label,ids] of [['Browse',['home','heroes','items']],['Tools',['compare','team','tracker']],['Guide',['learn']]]){
       const g=make('div','proto-group',label);g.setAttribute('aria-hidden','true');nav.append(g);
       for(const id of ids){const a=nav.querySelector('[data-nav="'+id+'"]');if(a)nav.append(a)}
     }
@@ -7844,7 +8091,7 @@ window.DeadlockHandbookSources={
     return [...new Set([...fallback.filter(v=>v.startsWith('data:')||/^art\/[0-9a-f]{16}\./.test(v)),...(artOn&&path?[path]:[]),...fallback])];
   };
   // Styles are loaded once from fx/companion.css before rendering.
-  const icons={home:'<path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M10 19.5v-5h4v5"/>',heroes:'<path d="M12 3c-3.6 0-6 2.6-6 6.2 0 2.4 1.1 4.3 2.6 5.4L9 21h6l.4-6.4c1.5-1.1 2.6-3 2.6-5.4C18 5.6 15.6 3 12 3zM9.2 10.2h1.6M13.2 10.2h1.6"/>',items:'<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',draft:'<rect x="3" y="7" width="7" height="12" rx="1" transform="rotate(-8 6.5 13)"/><rect x="8.5" y="5" width="7" height="12" rx="1"/><rect x="14" y="7" width="7" height="12" rx="1" transform="rotate(8 17.5 13)"/>',compare:'<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>',tracker:'<rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4V3h6v1M8.5 12.5l2.3 2.3 4.7-4.8"/>',learn:'<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5zM12 6v13.5"/>',more:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
+  const icons={team:'<path d="M4 5l5 1.5v6.2c0 3-2.1 5.3-5 6.3M20 5l-5 1.5v6.2c0 3 2.1 5.3 5 6.3M9 6.5 12 5l3 1.5M12 5v14"/>',home:'<path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M10 19.5v-5h4v5"/>',heroes:'<path d="M12 3c-3.6 0-6 2.6-6 6.2 0 2.4 1.1 4.3 2.6 5.4L9 21h6l.4-6.4c1.5-1.1 2.6-3 2.6-5.4C18 5.6 15.6 3 12 3zM9.2 10.2h1.6M13.2 10.2h1.6"/>',items:'<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',draft:'<rect x="3" y="7" width="7" height="12" rx="1" transform="rotate(-8 6.5 13)"/><rect x="8.5" y="5" width="7" height="12" rx="1"/><rect x="14" y="7" width="7" height="12" rx="1" transform="rotate(8 17.5 13)"/>',compare:'<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>',tracker:'<rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4V3h6v1M8.5 12.5l2.3 2.3 4.7-4.8"/>',learn:'<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5zM12 6v13.5"/>',more:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
   for(const a of document.querySelectorAll('#nav a,.ux-mobile-nav a,.ux-mobile-nav button')){
     const key=a.dataset.nav||'more',label=key==='draft'?'Draft':a.textContent.replace(a.querySelector('span')?.textContent||'','').trim();
     if(icons[key])a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[key]+'</svg>'+esc(label||'More');

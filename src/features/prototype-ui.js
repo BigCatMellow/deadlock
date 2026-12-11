@@ -58,7 +58,7 @@
   // Styles are loaded once from fx/companion.css before rendering.
   const nav=document.getElementById('nav');
   if(nav){
-    for(const [label,ids] of [['Browse',['home','heroes','items']],['Tools',['compare','tracker']],['Guide',['learn']]]){
+    for(const [label,ids] of [['Browse',['home','heroes','items']],['Tools',['compare','team','tracker']],['Guide',['learn']]]){
       const g=make('div','proto-group',label);g.setAttribute('aria-hidden','true');nav.append(g);
       for(const id of ids){const a=nav.querySelector('[data-nav="'+id+'"]');if(a)nav.append(a)}
     }
