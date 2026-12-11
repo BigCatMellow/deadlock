@@ -2026,6 +2026,13 @@ html.companion-reduce-motion .fav-jolt{animation:none}
   #profile .mb-root .mb-answer .mb-card .mb-effect{display:block;font-size:.72rem}
 }
 
+/* Ability cards: the icon sits below the frame's top line and name, never over them; the
+   frame lines are drawn above the icon in case a pose still reaches them. */
+#profile .proto-ability-art-field{padding-top:calc(var(--ab-w) + var(--ab-name)*.62 + 8px)}
+#profile .proto-ability-detail{position:relative;z-index:1;width:max(44px,min(56%,190px,calc(75cqw - var(--ab-band) - var(--ab-w) - var(--ab-name)*.62 - 16px)))}
+#profile .proto-ability-caption,#profile .proto-ability-art-field::after{z-index:2}
+@media(max-width:760px){#profile .proto-ability-detail{width:max(44px,min(56%,190px,calc(62.5cqw - var(--ab-band) - var(--ab-w) - var(--ab-name)*.62 - 22px)))}}
+
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
    Temporary layer only; nothing here touches the hero page. Motion is driven by
