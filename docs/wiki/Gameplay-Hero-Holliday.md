@@ -5,7 +5,7 @@
 
 Weapon: Revolver. Magazine: 8 rounds (historical).
 
-Build target: 40% orange, 20% green, 40% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -18,6 +18,15 @@ Build target: 40% orange, 20% green, 40% purple.
 
 **Counterplay:** If dives overwhelm you, add stamina or Warp Stone.
 
+### Learn in stages
+
+- **First goal:** Practice precision shots and basic movement separately before combining them.
+- **Common mistake:** Attempt a movement combination during a fight before learning the inputs.
+- **Add next:** Add one movement-and-attack sequence from a position with a clear exit.
+- **Readiness check:** You can repeat the chosen movement in practice without searching for the inputs.
+
+Repeat the first goal across matches. Keep advanced combinations optional while you learn.
+
 | Item group | Items to consider |
 |---|---|
 | Early | Headshot Booster, Extra Charge, Mystic Burst |
@@ -28,6 +37,6 @@ Build target: 40% orange, 20% green, 40% purple.
 
 ---
 
-Reference revision: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
+Learning guidance revised: December 11, 2026. Game-data reference: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
 
 [All hero builds](Gameplay-19-Individual-hero-builds.md) · [Guide contents](Gameplay-Guide.md) · [Items](Gameplay-20-Item-reference.md)

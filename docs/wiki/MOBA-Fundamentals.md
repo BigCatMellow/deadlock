@@ -7,6 +7,16 @@ This guide uses the writing principles of ASD-STE100, Issue 9. It uses short sen
 
 [Gameplay guide](Gameplay-Guide) · [Definitions](Gameplay-21-Definitions) · [Sources and verification](Gameplay-22-Sources-and-verification)
 
+## Choose what to practice first
+
+You do not need to read all 75 sections before playing. Use this page as a reference while you build the basic skills.
+
+Start with [the six-stage learning path](Start-here#12-learn-the-game). Use [practice goals and readiness checks](Practice-and-evaluation#151-progress-by-readiness) to choose one task for your next match.
+
+Learn the reason for an advanced play before copying its execution. Check that the required allies, information, and escape options exist in your match.
+
+For example, a coordinated team can follow a catch with damage. If your allies are elsewhere, the same catch may leave you fighting alone.
+
 ## Contents
 
 | Part | Subject |
@@ -641,6 +651,8 @@ Target priority is the order of importance of enemy targets. A vulnerable high-d
 3. Complete the most valuable safe objective.
 4. Withdraw before the enemy recovers.
 
+If allies leave or chase, recalculate with the players who remain. If no objective is practical, collect safe resources, buy, or regroup.
+
 Possible objectives include a Walker, the base, Mid-Boss, or territory. **Conversion** is the process of changing a temporary advantage into a more permanent advantage.
 
 ### 65. After you lose a fight
@@ -696,9 +708,9 @@ Do not move without a purpose. After each action, examine the new conditions. Se
 1. Clear a wave in the left lane.
 2. Your wave advances toward the enemy Walker.
 3. Check the minimap. Two allies fight one enemy in mid.
-4. Rotate to mid. Help eliminate the enemy.
+4. Check whether your help is needed and whether you can arrive in time. If the allies already control the fight, keep collecting resources or pressure a safe lane instead.
 5. Check the nearby Walker. It has low health.
-6. Destroy the Walker with allies.
+6. If allies join and the approach is safe, attack the Walker. Otherwise reassess before committing.
 7. Collect a nearby camp and purchase an item.
 8. Check the map. An enemy wave approaches your right Walker.
 9. Move to defend the right Walker.
@@ -752,7 +764,7 @@ See also [Definitions](Gameplay-21-Definitions).
 
 ### 74. Learning curriculum
 
-Learn one primary skill at a time.
+Learn one primary skill at a time. Start with [practice goals and readiness checks](Practice-and-evaluation). Add complexity when the current task becomes manageable, rather than at a particular rank.
 
 - [ ] Economy: Collect souls, confirm and deny orbs, and avoid unnecessary deaths.
 - [ ] Laning: Learn trades, position, sustain, and pressure.
@@ -782,6 +794,8 @@ Practice in Standard mode against bots when possible. Use Street Brawl to practi
 **The fundamental change:** Instead of asking how to kill an enemy, ask which action gives your team the greatest advantage at this time. Sometimes it is combat. Sometimes it is farming, movement, defense, purchasing an item, protecting an ally, or withdrawal.
 
 [Practice and evaluation](Gameplay-15-Practice-and-evaluation) · [Complete gameplay guide](Gameplay-Guide)
+
+Learning guidance revised: December 11, 2026. Game-data snapshot unchanged.
 
 ## References and limitations
 

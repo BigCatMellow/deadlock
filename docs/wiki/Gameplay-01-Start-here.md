@@ -20,19 +20,28 @@ You enjoyed Wraith's gun and Card Trick ability. This direct experience is more 
 | Vyper | You can shoot enemies during slides. |
 | Lash or Deadman Danny | You can attack from the air. |
 
-Try Wraith, Seven, Paradox, Ivy, Kelvin, and Holliday in this order. Change the order if you prefer a different hero.
+These are optional heroes to explore. Start with one you enjoy; you do not need to test the whole list before learning match tasks.
 
 ### 1.2 Learn the game
 
-1. Learn the four abilities of your hero.
-2. Practice the weapon in the practice area.
-3. Play Street Brawl to learn combat and items.
-4. Play Standard mode against bots to learn the economy.
-5. Learn to collect souls before you try complex tactics.
-6. Learn when to move to a different lane.
-7. Attack structures when your team has an advantage.
+Select one hero you enjoy. Keep that hero while you learn the basic match tasks. You can explore other heroes later.
 
-Do not try to learn all heroes and items at the same time.
+| Stage | Main task | Read next |
+| --- | --- | --- |
+| 1. Control your hero | Shoot, use abilities, and keep an escape available. | [Movement and controls](Gameplay-05-Movement-and-controls.md) |
+| 2. Collect and spend | Collect available souls and purchase useful items. | [Souls and the economy](Gameplay-03-Souls-and-the-economy.md) |
+| 3. Recognize danger | Check nearby allies, missing enemies, and your escape route. | [Practice and evaluation](Gameplay-15-Practice-and-evaluation.md) |
+| 4. Choose useful fights | Check numbers, distance, health, and what the fight can achieve. | [Lane movement and map control](Gameplay-04-Lane-movement-and-map-control.md) |
+| 5. Use an advantage | After a fight, check for a reachable objective. | [Game modes and objectives](Gameplay-02-Game-modes-and-objectives.md) |
+| 6. Prepare with allies | Prepare waves and coordinate an attack or defense. | [MOBA Fundamentals](MOBA-Fundamentals) |
+
+Start at the first task that needs your attention. Repeat it across matches. Add another task when the current one becomes manageable.
+
+Use the practice area for controls. Use bot matches for Standard-mode tasks. Street Brawl can help with combat, but does not teach the Standard economy.
+
+The stages overlap. Continue to notice other tasks, but select only one main practice goal. Advanced explanations remain available at every stage.
+
+See [Practice and evaluation](Gameplay-15-Practice-and-evaluation.md) for examples, common mistakes, and readiness checks.
 
 ### 1.3 Make a decision during a match
 
@@ -51,6 +60,6 @@ Do not try to learn all heroes and items at the same time.
 
 ---
 
-Reference revision: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
+Learning guidance revised: December 11, 2026. Game-data reference: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
 
 [Guide contents](Gameplay-Guide.md) · [Next: Game modes and objectives](Gameplay-02-Game-modes-and-objectives.md)

@@ -33,7 +33,17 @@ Use Paige for shields, buffs, and control. A shield prevents damage. Healing res
 
 Use Viscous to protect an ally with The Cube. Use Puddle Punch to move enemies away from an injured ally.
 
-### 11.5 Support item selection
+### 11.5 Start with reliable support actions
+
+First practice protecting an ally who is already nearby. Use control to interrupt a pursuer, or heal from a position you can leave.
+
+Before starting a fight with a control ability, check whether allies can reach and damage the target. If they cannot, save it for protection or wait.
+
+Do not follow an ally into a fight you cannot change. Support also includes collecting neglected waves and protecting structures when safe.
+
+Later, coordinate ability sequences and planned attacks. Confirm that allies are ready before using an ability that needs their follow-up.
+
+### 11.6 Support item selection
 
 Select purple items for ability availability and useful scaling. Select green items to survive while you protect allies. Select orange items if they improve a necessary weapon or support interaction.
 
@@ -41,6 +51,6 @@ Give priority to cooldown reduction, range, charges, healing amplification, heal
 
 ---
 
-Reference revision: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
+Learning guidance revised: December 11, 2026. Game-data reference: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
 
 [Previous: Recommended heroes](Gameplay-10-Recommended-heroes.md) · [Guide contents](Gameplay-Guide.md) · [Next: Spirit heroes and fun mechanics](Gameplay-12-Spirit-heroes-and-fun-mechanics.md)

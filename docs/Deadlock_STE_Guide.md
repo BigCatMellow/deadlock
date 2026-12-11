@@ -1,6 +1,6 @@
 # Deadlock — Gameplay and Hero Reference
 
-**Revision:** December 8, 2026  
+**Revision:** December 11, 2026 (learning guidance; game-data snapshot unchanged)
 **Language:** Simplified Technical English (STE) style  
 **Data date:** December 7, 2026, unless a different date is shown.
 
@@ -56,19 +56,28 @@ You enjoyed Wraith's gun and Card Trick ability. This direct experience is more 
 | Vyper | You can shoot enemies during slides. |
 | Lash or Deadman Danny | You can attack from the air. |
 
-Try Wraith, Seven, Paradox, Ivy, Kelvin, and Holliday in this order. Change the order if you prefer a different hero.
+These are optional heroes to explore. Start with one you enjoy; you do not need to test the whole list before learning match tasks.
 
 ### 1.2 Learn the game
 
-1. Learn the four abilities of your hero.
-2. Practice the weapon in the practice area.
-3. Play Street Brawl to learn combat and items.
-4. Play Standard mode against bots to learn the economy.
-5. Learn to collect souls before you try complex tactics.
-6. Learn when to move to a different lane.
-7. Attack structures when your team has an advantage.
+Select one hero you enjoy. Keep that hero while you learn the basic match tasks. You can explore other heroes later.
 
-Do not try to learn all heroes and items at the same time.
+| Stage | Main task | Read next |
+| --- | --- | --- |
+| 1. Control your hero | Shoot, use abilities, and keep an escape available. | [Movement and controls](#5-movement-and-controls) |
+| 2. Collect and spend | Collect available souls and purchase useful items. | [Souls and the economy](#3-souls-and-the-economy) |
+| 3. Recognize danger | Check nearby allies, missing enemies, and your escape route. | [Practice and evaluation](#15-practice-and-evaluation) |
+| 4. Choose useful fights | Check numbers, distance, health, and what the fight can achieve. | [Lane movement and map control](#4-lane-movement-and-map-control) |
+| 5. Use an advantage | After a fight, check for a reachable objective. | [Game modes and objectives](#2-game-modes-and-objectives) |
+| 6. Prepare with allies | Prepare waves and coordinate an attack or defense. | [MOBA Fundamentals](https://github.com/BigCatMellow/deadlock/wiki/MOBA-Fundamentals) |
+
+Start at the first task that needs your attention. Repeat it across matches. Add another task when the current one becomes manageable.
+
+Use the practice area for controls. Use bot matches for Standard-mode tasks. Street Brawl can help with combat, but does not teach the Standard economy.
+
+The stages overlap. Continue to notice other tasks, but select only one main practice goal. Advanced explanations remain available at every stage.
+
+See [Practice and evaluation](#15-practice-and-evaluation) for examples, common mistakes, and readiness checks.
 
 ### 1.3 Make a decision during a match
 
@@ -134,7 +143,20 @@ The usual sequence is Guardian, Walker, Base Guardians, Shrines, Patron, then We
 
 Attack a structure when friendly troopers are near it and the attack is safe. Do not continue an attack if enemy players can easily kill you.
 
-### 2.5 Street Brawl
+### 2.5 Use a fight advantage
+
+Start with the nearest useful objective. Add comparisons between objectives as you become more comfortable.
+
+1. Check which enemies are dead and how soon they return.
+2. Check friendly troopers, nearby allies, health, and remaining defenders.
+3. Attack only if you can make useful progress and leave before the danger increases.
+4. Recheck the map while attacking. Withdraw when the opportunity ends.
+
+If teammates chase or leave, reassess the objective with the players who remain. Do not start Mid-Boss alone because a coordinated team could take it.
+
+If no objective is practical, collect a safe wave, purchase an item, or regroup. Winning a fight does not require an immediate risky attack.
+
+### 2.6 Street Brawl
 
 Street Brawl has four players on each team. It uses rounds and random item selections. It does not use the normal Standard-mode soul economy.
 
@@ -164,7 +186,15 @@ Do not risk death to collect one orb. An enemy can parry a heavy melee attack. N
 
 Some neutral activities give haunted souls. Death can cause you to lose these souls until you secure or spend them. Check the current rules.
 
-### 3.3 Compare resources before combat
+### 3.3 First farming habit
+
+Collect a reachable lane wave before taking a nearby camp when the wave would otherwise be lost. Then check the map again.
+
+This is a starting habit, not an order to ignore urgent fights or objectives. Leave when you can meaningfully help with a more valuable task.
+
+Keep collecting resources throughout the match. Do not use farming as a reason to avoid every fight.
+
+### 3.4 Compare resources before combat
 
 | Example | Player A | Player B |
 |---|---:|---:|
@@ -234,6 +264,10 @@ Before you rotate, clear the enemy wave if it is safe. This gives your team time
 
 ### 4.5 Rotation procedure
 
+**Match reminder:** Check your lane. Identify a useful destination. Check whether you can arrive in time.
+
+Use the full procedure below while learning or reviewing a match. You do not need to memorize nine steps before playing.
+
 1. Check the minimap.
 2. Check the position of the enemy troopers in your lane.
 3. Check the health of your lane partner and your structure.
@@ -246,7 +280,20 @@ Before you rotate, clear the enemy wave if it is safe. This gives your team time
 
 If the enemy attacks your structure, defend it when you can do so safely. If your lane partner cannot survive alone, stay or arrange help. Do not leave because you see combat in another lane.
 
-### 4.6 Conditions for rotation
+### 4.6 Recognize a safe opportunity
+
+Before advancing, check these conditions:
+
+- **Help:** Allies are close enough to affect the fight, not just somewhere on the map.
+- **Threats:** Check visible enemies and routes that missing enemies could use.
+- **Readiness:** Check health, stamina, and the abilities you need to fight or escape.
+- **Exit:** Identify cover or a route back before you commit.
+
+These checks reduce risk. They do not guarantee safety. If information is missing, stay closer to protection and reassess.
+
+If allies do not follow a rotation, reassess before entering. Ping the task, but confirm help through their movement. A plan that requires absent allies is not ready.
+
+### 4.7 Conditions for rotation
 
 | Condition | Recommended action |
 |---|---|
@@ -259,7 +306,7 @@ If the enemy attacks your structure, defend it when you can do so safely. If you
 | You cannot reach a fight in time. | Collect resources or apply safe pressure elsewhere. |
 | Several enemies are missing. | Avoid an exposed route. |
 
-### 4.7 Practice scenarios
+### 4.8 Practice scenarios
 
 | Situation | Recommended decision |
 |---|---|
@@ -268,7 +315,7 @@ If the enemy attacks your structure, defend it when you can do so safely. If you
 | Five allies fight five enemies in the middle lane. You are on the right. | Clear the right wave if safe. Join if you can change the fight in time. |
 | An unattended Walker is under attack. | Move to defend it if you can arrive safely. Ask for help if necessary. |
 
-### 4.8 Common errors
+### 4.9 Common errors
 
 | Error | Possible result |
 |---|---|
@@ -277,9 +324,11 @@ If the enemy attacks your structure, defend it when you can do so safely. If you
 | Chase an enemy into enemy territory. | Additional enemies can kill you. |
 | Stay in one lane for the complete match. | Your team can lose objectives elsewhere. |
 | Ignore the minimap. | You can enter an unfavorable fight. |
-| Farm while your team loses an important objective. | Your team can lose permanent map control. |
+| Farm instead of joining an objective you could meaningfully defend. | Your team can lose permanent map control. |
 
-### 4.9 Comparison with Counter-Strike
+If you cannot reach an objective or influence its defense, do not add a late death. Collect safe resources or defend the next reachable position.
+
+### 4.10 Comparison with Counter-Strike
 
 A Counter-Strike player does not always leave the B bombsite when combat starts at A. The player checks the information and decides if a rotation is necessary.
 
@@ -362,7 +411,23 @@ Some items require other items. Check the price of the upgrade in the shop.
 
 Do not save all your early souls for one expensive item. Do not follow a build without consideration of the enemy team.
 
-### 6.3 Select effects to correct a problem
+### 6.3 Diagnose the problem first
+
+An item can improve a capability. It cannot make every position or fight sensible.
+
+| What you observe | First check | Possible adjustment |
+| --- | --- | --- |
+| You die alone against several enemies. | Were allies close enough to help? | Change your route or wait for help before buying a solution. |
+| You die after using your escape to enter. | Did you leave a usable exit? | Keep the escape available or choose a safer opening. |
+| An enemy survives your attacks. | Are you behind in souls, missing shots, or attacking through healing? | Improve income or aim; consider healing reduction when healing is the problem. |
+| The same damage type repeatedly kills you in otherwise reasonable fights. | Check the damage information and current item effects. | Consider the corresponding resistance or protection. |
+| You own a useful active item but do not use it. | Can you reach its key during combat? | Practice using that one item before adding more active items. |
+
+Start with a current build for your hero. Learn what its early purchases do. Then change one purchase to address a problem you can identify.
+
+For a counter-item, check its effect, target, range, timing, and activation requirement. Owning the item is not the same as applying its effect.
+
+### 6.4 Select effects to correct a problem
 
 | Problem | Item effect to select |
 |---|---|
@@ -426,33 +491,33 @@ Check the current item description. These examples do not give exact numerical e
 | Eternal Gift | Gives cumulative stat increases. | Many heroes |
 | Mystic Conduit | Improves abilities and healing. | Ivy, Kelvin, Dynamo |
 
-### 7.5 Build proportions
+### 7.5 Build purposes
 
-Use the percentages as initial targets. They are not required proportions. Select useful effects before you select a color.
+Select useful effects rather than a fixed item-color ratio. The same hero can need different purchases in different matches.
 
-| Hero | Orange | Green | Purple | Focus |
-|---|---:|---:|---:|---|
-| Wraith | 40% | 20% | 40% | Shooting and cards |
-| Seven | 35% | 15% | 50% | Electrified gunfire and abilities |
-| Paradox | 40% | 20% | 40% | Rifle and Carbine burst |
-| Ivy | 25% | 30% | 45% | Hybrid gun/support. Adapt to build |
-| Kelvin | 5% | 30% | 65% | Control, healing, cooldowns |
-| Vyper | 50% | 35% | 15% | Sliding, fire rate and sustain |
-| Haze | 60% | 30% | 10% | Continuous automatic damage |
-| Infernus | 35% | 25% | 40% | On-hit burning and sustain |
-| Calico | 20% | 30% | 50% | Mobility and ability burst |
-| Holliday | 40% | 20% | 40% | Precision, charges, trick shots |
-| Lash | 10% | 25% | 65% | Movement and ability damage |
-| Deadman Danny | 20% | 25% | 55% | Explosives, aerial attacks |
-| Viscous | 15% | 30% | 55% | Goo, disruption and rescue |
-| Celeste | 10% | 25% | 65% | Bouncing magic, mobility |
-| Pocket | 10% | 25% | 65% | Burst and escape tricks |
-| Solomon | 5% | 20% | 75% | Control and ability combinations |
-| Sinclair | 15% | 20% | 65% | Spell utility and tricks |
-| Dynamo | 5% | 35% | 60% | Healing, rescue, teamfight control |
-| Nurse Harrow | 20% | 25% | 55% | Combat healing |
-| Rem | 5% | 40% | 55% | Support and survivability |
-| Paige | 5% | 25% | 70% | Protective utility |
+| Hero | Starting purpose |
+| --- | --- |
+| Wraith | Shooting and cards |
+| Seven | Electrified gunfire and abilities |
+| Paradox | Rifle and Carbine burst |
+| Ivy | Hybrid gun/support. Adapt to build |
+| Kelvin | Control, healing, cooldowns |
+| Vyper | Sliding, fire rate and sustain |
+| Haze | Continuous automatic damage |
+| Infernus | On-hit burning and sustain |
+| Calico | Mobility and ability burst |
+| Holliday | Precision, charges, trick shots |
+| Lash | Movement and ability damage |
+| Deadman Danny | Explosives, aerial attacks |
+| Viscous | Goo, disruption and rescue |
+| Celeste | Bouncing magic, mobility |
+| Pocket | Burst and escape tricks |
+| Solomon | Control and ability combinations |
+| Sinclair | Spell utility and tricks |
+| Dynamo | Healing, rescue, teamfight control |
+| Nurse Harrow | Combat healing |
+| Rem | Support and survivability |
+| Paige | Protective utility |
 
 ## 8. Hero selection
 
@@ -584,7 +649,7 @@ Wraith is your confirmed favorite. Shooting generates cards. The cards give dama
 
 Keep Project Mind available for escape until you can select safe attack positions. Aim for headshots when possible. The earlier reference reported a 50% increase in card generation per headshot. Check the current rule before you use this figure.
 
-**Build:** Start with 40% orange, 20% green, and 40% purple. Select fire rate, magazine capacity, Spirit power, charges, lifesteal, and useful cooldown effects. Try weapon builds and Spirit builds if the random items support them.
+**Build purpose:** Improve the shooting and card cycle. Learn what each early purchase changes. Add survival when it addresses a specific threat. In Street Brawl, adapt to the offered items.
 
 ### 10.2 Seven
 
@@ -597,7 +662,7 @@ Seven has a three-round burst rifle. Power Surge adds electrical effects to gunf
 | Power Surge | Adds electrical damage to gunfire. |
 | Storm Cloud | Causes damage in a large area. |
 
-Try Power Surge with weapon and Spirit items. Start with 35% orange, 15% green, and 50% purple. Use the burst rifle to test the similarity to the Halo Battle Rifle.
+Try Power Surge with weapon and Spirit items. Choose effects that improve the gun-and-ability interaction. Use the burst rifle to test the similarity to the Halo Battle Rifle.
 
 ### 10.3 Paradox
 
@@ -620,7 +685,7 @@ Paradox combines burst fire with changes to enemy movement and position. This is
 
 A swap can put you in danger. Do not use a complex combination if a simple attack gives a better result.
 
-Start with 40% orange, 20% green, and 40% purple. Kinetic Carbine can use weapon scaling to cause Spirit damage. The damage type and the scaling stat are not the same. Read the ability description to identify the correct stat.
+Choose purchases for rifle damage, Carbine, or survival as needed. Kinetic Carbine can use weapon scaling to cause Spirit damage. The damage type and the scaling stat are not the same. Read the ability description to identify the correct stat.
 
 Play several matches before you decide if Paradox is too difficult or not enjoyable.
 
@@ -649,13 +714,13 @@ Use Ice Path to create a route for an attack or retreat. Use Arctic Beam to redu
 
 Check the positions of all players before you use Frozen Shelter. The shelter can protect an enemy or prevent an ally from getting help.
 
-Start with 5% orange, 30% green, and 65% purple. Select cooldown reduction, range, charges, Spirit power, healing, and resistance. Enemies can use healing reduction and resistance to decrease the effect of your abilities.
+Choose purchases for control, protection, and survival. Select cooldown reduction, range, charges, Spirit power, healing, and resistance. Enemies can use healing reduction and resistance to decrease the effect of your abilities.
 
 ### 10.5 Ivy
 
 Ivy has a fast automatic weapon and several support abilities. The vines control areas. The teammate link gives combat and healing effects. Stone Form protects Ivy and can stun enemies. The flight ability can move an ally.
 
-Use Ivy if you want to shoot enemies and protect allies in the same match. Start with 25% orange, 30% green, and 45% purple. Try a more balanced 35/30/35 build if the items support it.
+Use Ivy if you want to shoot enemies and protect allies in the same match. Choose purchases that support your current shooting or protection task. Check the scaling of the ability you want to improve.
 
 ### 10.6 Other heroes with gun-related abilities
 
@@ -701,7 +766,17 @@ Use Paige for shields, buffs, and control. A shield prevents damage. Healing res
 
 Use Viscous to protect an ally with The Cube. Use Puddle Punch to move enemies away from an injured ally.
 
-### 11.5 Support item selection
+### 11.5 Start with reliable support actions
+
+First practice protecting an ally who is already nearby. Use control to interrupt a pursuer, or heal from a position you can leave.
+
+Before starting a fight with a control ability, check whether allies can reach and damage the target. If they cannot, save it for protection or wait.
+
+Do not follow an ally into a fight you cannot change. Support also includes collecting neglected waves and protecting structures when safe.
+
+Later, coordinate ability sequences and planned attacks. Confirm that allies are ready before using an ability that needs their follow-up.
+
+### 11.6 Support item selection
 
 Select purple items for ability availability and useful scaling. Select green items to survive while you protect allies. Select orange items if they improve a necessary weapon or support interaction.
 
@@ -886,20 +961,47 @@ These are historical figures from a separate game mode. They are not live statis
 
 ## 15. Practice and evaluation
 
-### 15.1 First five Standard-mode matches
+### 15.1 Progress by readiness
 
-| Match | Task |
-|---|---|
-| Practice area | Learn Wraith's abilities, dash jump, slide, and parry. |
-| 1 | Collect souls. |
-| 2 | Practice denies, final hits, and item purchases. |
-| 3 | Check the minimap and survive combat. |
-| 4 | Learn when to rotate and when to stay in a lane. |
-| 5 | Destroy structures after successful fights. |
+Choose one main goal before a match. Repeat a stage as needed. These stages are not rank requirements or a fixed match schedule.
 
-Use bot matches if you need more time to learn these tasks.
+| Stage | Practice goal | Sign you can add the next task |
+| --- | --- | --- |
+| 1. Control your hero | Use your weapon and basic abilities. Keep an escape available. | You can perform the basic combat sequence without searching for each input. |
+| 2. Collect and spend | Collect lane souls and buy useful early items. | You notice missed waves and unspent souls without a reminder. |
+| 3. Recognize danger | Check the minimap before advancing or chasing. | You can identify a missing-enemy threat and an exit before committing. |
+| 4. Choose useful fights | Check nearby players and whether you can arrive in time. | You can explain why you joined or declined a fight. |
+| 5. Use an advantage | Check a reachable objective after winning a fight. | You can name an objective you could take, or explain why you withdrew. |
+| 6. Prepare with allies | Clear a relevant wave and signal the next task. | You check actual ally movement and change the plan when help does not arrive. |
 
-### 15.2 Street Brawl tests
+A readiness check is a practice aid, not proof of mastery. You do not need perfect execution to add another task.
+
+| Stage | Example to practice | Common mistake |
+| --- | --- | --- |
+| 1 | With Wraith, shoot and use cards while keeping teleport available. | Spend the escape to enter a fight without a way out. |
+| 2 | Collect a reachable wave before chasing a distant enemy. | Lose waves while wandering between fights. |
+| 3 | Move back when enemies disappear and you have no nearby help. | Assume an unseen enemy cannot reach you. |
+| 4 | Help a nearby ally when your arrival can change the result. | Cross the map toward a fight that will finish before you arrive. |
+| 5 | Check a nearby Walker after a win. Check troopers, defenders, health, and exits before attacking. | Chase a survivor until the objective opportunity ends. |
+| 6 | Signal an objective, then check whether allies actually approach. | Start a team objective alone because the team should be there. |
+
+Use bot matches when you need more time. Practice complex movement and combinations separately from your main match goal.
+
+### 15.2 Learn from the match you have
+
+Good team play depends on people being close enough, ready, and willing to act. A ping communicates a plan. It does not confirm help.
+
+| What happens | Useful response |
+| --- | --- |
+| You signal an objective, but allies stay elsewhere. | Recheck whether you can complete it and leave safely. Otherwise collect safe resources or regroup. |
+| Allies chase after a fight. | Take a nearby objective only if the remaining defenders cannot punish you. Do not follow an unsafe chase automatically. |
+| An ally starts a fight you cannot reach in time. | Signal danger. Defend, collect a safe wave, or apply safe pressure elsewhere. |
+| An ally retreats while you prepare to attack. | Recount nearby players and reconsider the attack. |
+| Enemies repeatedly ignore your side lane. | Take available resources or structure damage. Keep checking the map; the next push may be contested. |
+
+Adapt to the players in the match. Do not assume the same opening will remain safe against different opponents.
+
+### 15.3 Street Brawl tests
 
 | Hero | Test objective |
 |---|---|
@@ -910,7 +1012,21 @@ Use bot matches if you need more time to learn these tasks.
 | Kelvin | Test battlefield control and rescue abilities. |
 | Holliday | Test precision and unusual movement. |
 
-### 15.3 Record your results
+### 15.4 Review one decision
+
+After a match, answer these three questions:
+
+1. What was my main practice goal?
+2. Which decision helped or hurt that goal?
+3. What will I try differently in the next match?
+
+For one avoidable death, check the information available before you committed. Look for a missed enemy, an absent ally, or an unavailable escape.
+
+Judge the decision as well as the result. A risky chase can succeed once and still be a poor habit. A sensible retreat can be correct even when the team loses.
+
+Do not judge progress by wins or kills alone. Look for repeated improvement across several matches.
+
+### 15.5 Record hero enjoyment
 
 Copy this template after you test a hero.
 
@@ -927,6 +1043,9 @@ Copy this template after you test a hero.
 - Most useful items:
 - Best event:
 - Primary problem:
+- Practice goal:
+- One decision to review:
+- One change for the next match:
 - Do I want to play again? Yes / No
 ```
 
@@ -1043,7 +1162,7 @@ The following table contains all 44 heroes from the earlier guide. Magazine capa
 
 Use these profiles as reference cards. The profiles come from the earlier Companion data. They contain suggested items, ability functions, and combat advice. The item names are technical names from the game.
 
-The percentages are orange, green, and purple, in that order. The earlier Companion uses a default ratio for each hero. Alternative ratios in Section 7 can also be useful. These are not verified optimal builds.
+Use the combat goal to understand the item suggestions. Do not target a fixed ratio of item colors. Select effects that help your hero perform a useful job in the current match.
 
 The early, core, and late item groups describe general priorities. In Street Brawl, select from the items that the game offers. Do not wait for an item that may not appear. Check exact effects and item availability in the game.
 
@@ -1051,7 +1170,7 @@ The early, core, and late item groups describe general priorities. In Street Bra
 
 Weapon: Shotgun. Magazine: 9 rounds (historical).
 
-Build target: 30% orange, 55% green, 15% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1076,7 +1195,7 @@ Build target: 30% orange, 55% green, 15% purple.
 
 Weapon: Projectile / spreadshot. Magazine: 15 rounds (historical).
 
-Build target: 15% orange, 30% green, 55% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1101,7 +1220,7 @@ Build target: 15% orange, 30% green, 55% purple.
 
 Weapon: Heavy multi-projectile weapon. Magazine: 15 rounds (historical).
 
-Build target: 15% orange, 30% green, 55% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1126,7 +1245,7 @@ Build target: 15% orange, 30% green, 55% purple.
 
 Weapon: Beam. Magazine: 66 rounds (historical).
 
-Build target: 15% orange, 30% green, 55% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1151,7 +1270,7 @@ Build target: 15% orange, 30% green, 55% purple.
 
 Weapon: Close-range automatic. Magazine: 30 rounds (historical).
 
-Build target: 30% orange, 55% green, 15% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1176,7 +1295,7 @@ Build target: 30% orange, 55% green, 15% purple.
 
 Weapon: Rapid spreadshot. Magazine: 12 rounds (historical).
 
-Build target: 20% orange, 30% green, 50% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1201,7 +1320,7 @@ Build target: 20% orange, 30% green, 50% purple.
 
 Weapon: Burst / energy projectile. Magazine: 8 rounds (historical).
 
-Build target: 10% orange, 25% green, 65% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1226,7 +1345,7 @@ Build target: 10% orange, 25% green, 65% purple.
 
 Weapon: Rocket-style launcher. Magazine: 14 rounds (historical).
 
-Build target: 20% orange, 25% green, 55% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1251,7 +1370,7 @@ Build target: 20% orange, 25% green, 55% purple.
 
 Weapon: Spreadshot. Magazine: 12 rounds (historical).
 
-Build target: 55% orange, 30% green, 15% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1276,7 +1395,7 @@ Build target: 55% orange, 30% green, 15% purple.
 
 Weapon: Energy pistol. Magazine: 20 rounds (historical).
 
-Build target: 5% orange, 35% green, 60% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1301,7 +1420,7 @@ Build target: 5% orange, 35% green, 60% purple.
 
 Weapon: Short-range energy weapon. Magazine: 40 rounds (historical).
 
-Build target: 30% orange, 15% green, 55% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1326,7 +1445,7 @@ Build target: 30% orange, 15% green, 55% purple.
 
 Weapon: Bow / marksman. Magazine: 17 rounds (historical).
 
-Build target: 15% orange, 30% green, 55% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1351,7 +1470,7 @@ Build target: 15% orange, 30% green, 55% purple.
 
 Weapon: Dual SMGs. Magazine: 25 rounds (historical).
 
-Build target: 60% orange, 30% green, 10% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1376,7 +1495,7 @@ Build target: 60% orange, 30% green, 10% purple.
 
 Weapon: Revolver. Magazine: 8 rounds (historical).
 
-Build target: 40% orange, 20% green, 40% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1388,6 +1507,15 @@ Build target: 40% orange, 20% green, 40% purple.
 **Combat:** Create trick-shot opportunities with barrels, movement and precision fire.
 
 **Counterplay:** If dives overwhelm you, add stamina or Warp Stone.
+
+#### Learn in stages
+
+- **First goal:** Practice precision shots and basic movement separately before combining them.
+- **Common mistake:** Attempt a movement combination during a fight before learning the inputs.
+- **Add next:** Add one movement-and-attack sequence from a position with a clear exit.
+- **Readiness check:** You can repeat the chosen movement in practice without searching for the inputs.
+
+Repeat the first goal across matches. Keep advanced combinations optional while you learn.
 
 | Item group | Items to consider |
 |---|---|
@@ -1401,7 +1529,7 @@ Build target: 40% orange, 20% green, 40% purple.
 
 Weapon: SMG / rapid automatic. Magazine: 27 rounds (historical).
 
-Build target: 35% orange, 25% green, 40% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1426,7 +1554,7 @@ Build target: 35% orange, 25% green, 40% purple.
 
 Weapon: SMG / automatic carbine. Magazine: 33 rounds (historical).
 
-Build target: 25% orange, 30% green, 45% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1438,6 +1566,15 @@ Build target: 25% orange, 30% green, 45% purple.
 **Combat:** Shoot while supporting allies. Alternate between area pressure, protection and movement.
 
 **Counterplay:** If teammates need help, take protective utility. If you need damage, lean weapon.
+
+#### Learn in stages
+
+- **First goal:** Shoot from cover and use a protective ability for a nearby ally.
+- **Common mistake:** Follow an ally into an unwinnable fight to keep supporting them.
+- **Add next:** Coordinate movement or protection with an ally who is ready to act.
+- **Readiness check:** You can help an ally while maintaining your own route to safety.
+
+Repeat the first goal across matches. Keep advanced combinations optional while you learn.
 
 | Item group | Items to consider |
 |---|---|
@@ -1451,7 +1588,7 @@ Build target: 25% orange, 30% green, 45% purple.
 
 Weapon: Heavy projectile carbine. Magazine: 14 rounds (historical).
 
-Build target: 5% orange, 30% green, 65% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1463,6 +1600,15 @@ Build target: 5% orange, 30% green, 65% purple.
 **Combat:** Slow pursuit, heal allies and use shelter to divide fights.
 
 **Counterplay:** Anti-heal and control reduce your value: buy resistance and use shelter for positioning too.
+
+#### Learn in stages
+
+- **First goal:** Use Arctic Beam to limit enemy pressure while staying near help.
+- **Common mistake:** Use Frozen Shelter without checking which players it traps or protects.
+- **Add next:** Use Shelter for a deliberate rescue or separation after checking player positions.
+- **Readiness check:** You can identify who benefits from the Shelter before using it.
+
+Repeat the first goal across matches. Keep advanced combinations optional while you learn.
 
 | Item group | Items to consider |
 |---|---|
@@ -1476,7 +1622,7 @@ Build target: 5% orange, 30% green, 65% purple.
 
 Weapon: Heavy pistol. Magazine: 9 rounds (historical).
 
-Build target: 15% orange, 30% green, 55% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1501,7 +1647,7 @@ Build target: 15% orange, 30% green, 55% purple.
 
 Weapon: Burst rifle. Magazine: 29 rounds (historical).
 
-Build target: 10% orange, 25% green, 65% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1526,7 +1672,7 @@ Build target: 10% orange, 25% green, 65% purple.
 
 Weapon: Minigun / LMG. Magazine: 66 rounds (historical).
 
-Build target: 15% orange, 30% green, 55% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1551,7 +1697,7 @@ Build target: 15% orange, 30% green, 55% purple.
 
 Weapon: Light pistol. Magazine: 12 rounds (historical).
 
-Build target: 15% orange, 30% green, 55% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1576,7 +1722,7 @@ Build target: 15% orange, 30% green, 55% purple.
 
 Weapon: Pistol / marksman sidearm. Magazine: 16 rounds (historical).
 
-Build target: 55% orange, 15% green, 30% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1601,7 +1747,7 @@ Build target: 55% orange, 15% green, 30% purple.
 
 Weapon: Automatic spreadshot. Magazine: 25 rounds (historical).
 
-Build target: 15% orange, 30% green, 55% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1626,7 +1772,7 @@ Build target: 15% orange, 30% green, 55% purple.
 
 Weapon: Syringe projectile rifle. Magazine: 11 rounds (historical).
 
-Build target: 20% orange, 25% green, 55% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1651,7 +1797,7 @@ Build target: 20% orange, 25% green, 55% purple.
 
 Weapon: Projectile launcher. Magazine: 14 rounds (historical).
 
-Build target: 5% orange, 25% green, 70% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1676,7 +1822,7 @@ Build target: 5% orange, 25% green, 70% purple.
 
 Weapon: Burst rifle. Magazine: 40 rounds (historical).
 
-Build target: 40% orange, 20% green, 40% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1688,6 +1834,15 @@ Build target: 40% orange, 20% green, 40% purple.
 **Combat:** Land controlled bursts, use Carbine and walls, then swap only into safe situations.
 
 **Counterplay:** If swaps expose you, pick Warp Stone or a defensive active. Don't assume Spirit boosts Carbine's weapon scaling.
+
+#### Learn in stages
+
+- **First goal:** Land normal bursts and Carbine shots from a position you can leave.
+- **Common mistake:** Swap into several enemies while allies are too far away to help.
+- **Add next:** Check your destination and ally positions before attempting a swap.
+- **Readiness check:** You can aim Carbine while still checking where a swap would place you.
+
+Repeat the first goal across matches. Keep advanced combinations optional while you learn.
 
 | Item group | Items to consider |
 |---|---|
@@ -1701,7 +1856,7 @@ Build target: 40% orange, 20% green, 40% purple.
 
 Weapon: Shotgun. Magazine: 11 rounds (historical).
 
-Build target: 10% orange, 25% green, 65% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1726,7 +1881,7 @@ Build target: 10% orange, 25% green, 65% purple.
 
 Weapon: Spread-fire heavy weapon. Magazine: 26 rounds (historical).
 
-Build target: 30% orange, 55% green, 15% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1751,7 +1906,7 @@ Build target: 30% orange, 55% green, 15% purple.
 
 Weapon: Unconventional projectile. Magazine: 13 rounds (historical).
 
-Build target: 5% orange, 40% green, 55% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1776,7 +1931,7 @@ Build target: 5% orange, 40% green, 55% purple.
 
 Weapon: Burst rifle. Magazine: 29 rounds (historical).
 
-Build target: 35% orange, 15% green, 50% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1788,6 +1943,15 @@ Build target: 35% orange, 15% green, 50% purple.
 **Combat:** Apply electrical area pressure and use enhanced burst gunfire between casts.
 
 **Counterplay:** If interrupted during major abilities, use cover or defensive utility. Don't force a channel.
+
+#### Learn in stages
+
+- **First goal:** Practice controlled burst fire and using Power Surge during useful shooting opportunities.
+- **Common mistake:** Continue attacking from an exposed position because a damage ability is active.
+- **Add next:** Use control when nearby allies can follow with damage.
+- **Readiness check:** You can use gunfire and Power Surge without losing track of cover and nearby enemies.
+
+Repeat the first goal across matches. Keep advanced combinations optional while you learn.
 
 | Item group | Items to consider |
 |---|---|
@@ -1801,7 +1965,7 @@ Build target: 35% orange, 15% green, 50% purple.
 
 Weapon: Shotgun. Magazine: 10 rounds (historical).
 
-Build target: 15% orange, 30% green, 55% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1826,7 +1990,7 @@ Build target: 15% orange, 30% green, 55% purple.
 
 Weapon: Tight spread / long range. Magazine: 7 rounds (historical).
 
-Build target: 30% orange, 55% green, 15% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1851,7 +2015,7 @@ Build target: 30% orange, 55% green, 15% purple.
 
 Weapon: Burst projectile rifle. Magazine: 16 rounds (historical).
 
-Build target: 15% orange, 20% green, 65% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1876,7 +2040,7 @@ Build target: 15% orange, 20% green, 65% purple.
 
 Weapon: Projectile launcher. Magazine: 8 rounds (historical).
 
-Build target: 5% orange, 20% green, 75% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1901,7 +2065,7 @@ Build target: 5% orange, 20% green, 75% purple.
 
 Weapon: Precision sidearm. Magazine: 8 rounds (historical).
 
-Build target: 15% orange, 30% green, 55% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1926,7 +2090,7 @@ Build target: 15% orange, 30% green, 55% purple.
 
 Weapon: Automatic crossbow / carbine. Magazine: 33 rounds (historical).
 
-Build target: 55% orange, 30% green, 15% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1951,7 +2115,7 @@ Build target: 55% orange, 30% green, 15% purple.
 
 Weapon: Automatic staple gun / pistol. Magazine: 24 rounds (historical).
 
-Build target: 15% orange, 30% green, 55% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -1976,7 +2140,7 @@ Build target: 15% orange, 30% green, 55% purple.
 
 Weapon: DMR / sniper-like. Magazine: 19 rounds (historical).
 
-Build target: 55% orange, 30% green, 15% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -2001,7 +2165,7 @@ Build target: 55% orange, 30% green, 15% purple.
 
 Weapon: Precision projectile. Magazine: 15 rounds (historical).
 
-Build target: 15% orange, 30% green, 55% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -2026,7 +2190,7 @@ Build target: 15% orange, 30% green, 55% purple.
 
 Weapon: Goo projectile carbine. Magazine: 20 rounds (historical).
 
-Build target: 15% orange, 30% green, 55% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -2051,7 +2215,7 @@ Build target: 15% orange, 30% green, 55% purple.
 
 Weapon: SMG. Magazine: 24 rounds (historical).
 
-Build target: 50% orange, 35% green, 15% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -2076,7 +2240,7 @@ Build target: 50% orange, 35% green, 15% purple.
 
 Weapon: Heavy automatic carbine. Magazine: 17 rounds (historical).
 
-Build target: 55% orange, 30% green, 15% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -2101,7 +2265,7 @@ Build target: 55% orange, 30% green, 15% purple.
 
 Weapon: SMG / automatic carbine. Magazine: 52 rounds (historical).
 
-Build target: 40% orange, 20% green, 40% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -2113,6 +2277,15 @@ Build target: 40% orange, 20% green, 40% purple.
 **Combat:** Shoot to generate cards, spend cards for pressure and keep teleport for escape.
 
 **Counterplay:** If burst or disables stop your loop, take Reactive Barrier, Dispel Magic or resistance.
+
+#### Learn in stages
+
+- **First goal:** Shoot and use cards while keeping Project Mind available for escape.
+- **Common mistake:** Teleport into an enemy group before checking whether allies can help.
+- **Add next:** Use Telekinesis on a target that you and a nearby ally can damage.
+- **Readiness check:** You can complete the basic shooting-and-card cycle while noticing your escape route.
+
+Repeat the first goal across matches. Keep advanced combinations optional while you learn.
 
 | Item group | Items to consider |
 |---|---|
@@ -2126,7 +2299,7 @@ Build target: 40% orange, 20% green, 40% purple.
 
 Weapon: Shuriken spreadshot. Magazine: 12 rounds (historical).
 
-Build target: 15% orange, 30% green, 55% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|

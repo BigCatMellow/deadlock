@@ -5,7 +5,7 @@
 
 Use these profiles as reference cards. The profiles come from the earlier Companion data. They contain suggested items, ability functions, and combat advice. The item names are technical names from the game.
 
-The percentages are orange, green, and purple, in that order. The earlier Companion uses a default ratio for each hero. Alternative ratios in Section 7 can also be useful. These are not verified optimal builds.
+Use the combat goal to understand the item suggestions. Do not target a fixed ratio of item colors. Select effects that help your hero perform a useful job in the current match.
 
 The early, core, and late item groups describe general priorities. In Street Brawl, select from the items that the game offers. Do not wait for an item that may not appear. Check exact effects and item availability in the game.
 
@@ -58,6 +58,6 @@ The early, core, and late item groups describe general priorities. In Street Bra
 
 ---
 
-Reference revision: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
+Learning guidance revised: December 11, 2026. Game-data reference: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
 
 [Previous: Complete hero reference](Gameplay-18-Complete-hero-reference.md) · [Guide contents](Gameplay-Guide.md) · [Next: Item reference](Gameplay-20-Item-reference.md)

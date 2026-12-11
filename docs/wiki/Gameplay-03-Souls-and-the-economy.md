@@ -25,7 +25,15 @@ Do not risk death to collect one orb. An enemy can parry a heavy melee attack. N
 
 Some neutral activities give haunted souls. Death can cause you to lose these souls until you secure or spend them. Check the current rules.
 
-### 3.3 Compare resources before combat
+### 3.3 First farming habit
+
+Collect a reachable lane wave before taking a nearby camp when the wave would otherwise be lost. Then check the map again.
+
+This is a starting habit, not an order to ignore urgent fights or objectives. Leave when you can meaningfully help with a more valuable task.
+
+Keep collecting resources throughout the match. Do not use farming as a reason to avoid every fight.
+
+### 3.4 Compare resources before combat
 
 | Example | Player A | Player B |
 |---|---:|---:|
@@ -41,6 +49,6 @@ If an enemy has a large soul advantage, avoid a fight without a compensating adv
 
 ---
 
-Reference revision: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
+Learning guidance revised: December 11, 2026. Game-data reference: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
 
 [Previous: Game modes and objectives](Gameplay-02-Game-modes-and-objectives.md) · [Guide contents](Gameplay-Guide.md) · [Next: Lane movement and map control](Gameplay-04-Lane-movement-and-map-control.md)

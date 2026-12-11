@@ -5,7 +5,7 @@
 
 Weapon: SMG / automatic carbine. Magazine: 33 rounds (historical).
 
-Build target: 25% orange, 30% green, 45% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -18,6 +18,15 @@ Build target: 25% orange, 30% green, 45% purple.
 
 **Counterplay:** If teammates need help, take protective utility. If you need damage, lean weapon.
 
+### Learn in stages
+
+- **First goal:** Shoot from cover and use a protective ability for a nearby ally.
+- **Common mistake:** Follow an ally into an unwinnable fight to keep supporting them.
+- **Add next:** Coordinate movement or protection with an ally who is ready to act.
+- **Readiness check:** You can help an ally while maintaining your own route to safety.
+
+Repeat the first goal across matches. Keep advanced combinations optional while you learn.
+
 | Item group | Items to consider |
 |---|---|
 | Early | Rapid Rounds, Mystic Expansion, Extra Spirit |
@@ -28,6 +37,6 @@ Build target: 25% orange, 30% green, 45% purple.
 
 ---
 
-Reference revision: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
+Learning guidance revised: December 11, 2026. Game-data reference: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
 
 [All hero builds](Gameplay-19-Individual-hero-builds.md) · [Guide contents](Gameplay-Guide.md) · [Items](Gameplay-20-Item-reference.md)

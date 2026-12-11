@@ -25,7 +25,7 @@ Wraith is your confirmed favorite. Shooting generates cards. The cards give dama
 
 Keep Project Mind available for escape until you can select safe attack positions. Aim for headshots when possible. The earlier reference reported a 50% increase in card generation per headshot. Check the current rule before you use this figure.
 
-**Build:** Start with 40% orange, 20% green, and 40% purple. Select fire rate, magazine capacity, Spirit power, charges, lifesteal, and useful cooldown effects. Try weapon builds and Spirit builds if the random items support them.
+**Build purpose:** Improve the shooting and card cycle. Learn what each early purchase changes. Add survival when it addresses a specific threat. In Street Brawl, adapt to the offered items.
 
 ### 10.2 Seven
 
@@ -38,7 +38,7 @@ Seven has a three-round burst rifle. Power Surge adds electrical effects to gunf
 | Power Surge | Adds electrical damage to gunfire. |
 | Storm Cloud | Causes damage in a large area. |
 
-Try Power Surge with weapon and Spirit items. Start with 35% orange, 15% green, and 50% purple. Use the burst rifle to test the similarity to the Halo Battle Rifle.
+Try Power Surge with weapon and Spirit items. Choose effects that improve the gun-and-ability interaction. Use the burst rifle to test the similarity to the Halo Battle Rifle.
 
 ### 10.3 Paradox
 
@@ -61,7 +61,7 @@ Paradox combines burst fire with changes to enemy movement and position. This is
 
 A swap can put you in danger. Do not use a complex combination if a simple attack gives a better result.
 
-Start with 40% orange, 20% green, and 40% purple. Kinetic Carbine can use weapon scaling to cause Spirit damage. The damage type and the scaling stat are not the same. Read the ability description to identify the correct stat.
+Choose purchases for rifle damage, Carbine, or survival as needed. Kinetic Carbine can use weapon scaling to cause Spirit damage. The damage type and the scaling stat are not the same. Read the ability description to identify the correct stat.
 
 Play several matches before you decide if Paradox is too difficult or not enjoyable.
 
@@ -90,13 +90,13 @@ Use Ice Path to create a route for an attack or retreat. Use Arctic Beam to redu
 
 Check the positions of all players before you use Frozen Shelter. The shelter can protect an enemy or prevent an ally from getting help.
 
-Start with 5% orange, 30% green, and 65% purple. Select cooldown reduction, range, charges, Spirit power, healing, and resistance. Enemies can use healing reduction and resistance to decrease the effect of your abilities.
+Choose purchases for control, protection, and survival. Select cooldown reduction, range, charges, Spirit power, healing, and resistance. Enemies can use healing reduction and resistance to decrease the effect of your abilities.
 
 ### 10.5 Ivy
 
 Ivy has a fast automatic weapon and several support abilities. The vines control areas. The teammate link gives combat and healing effects. Stone Form protects Ivy and can stun enemies. The flight ability can move an ally.
 
-Use Ivy if you want to shoot enemies and protect allies in the same match. Start with 25% orange, 30% green, and 45% purple. Try a more balanced 35/30/35 build if the items support it.
+Use Ivy if you want to shoot enemies and protect allies in the same match. Choose purchases that support your current shooting or protection task. Check the scaling of the ability you want to improve.
 
 ### 10.6 Other heroes with gun-related abilities
 
@@ -112,6 +112,6 @@ Use Ivy if you want to shoot enemies and protect allies in the same match. Start
 
 ---
 
-Reference revision: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
+Learning guidance revised: December 11, 2026. Game-data reference: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
 
 [Previous: Weapon types](Gameplay-09-Weapon-types.md) · [Guide contents](Gameplay-Guide.md) · [Next: Healers and support heroes](Gameplay-11-Healers-and-support-heroes.md)
