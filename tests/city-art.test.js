@@ -19,7 +19,7 @@ for(const page of Object.keys(routes)){
   assert.notEqual(d.feature,d.wallpaper);
   assert.equal(d.mode,page==='home'?'immersive':page==='draft'?'functional':'atmospheric');
 }
-for(const h of data.heroes)for(const tab of ['overview','abilities','builds','counters']){
+for(const h of data.heroes)for(const tab of ['overview','abilities','builds']){
   const d=design('profile',h.id,tab);
   assert.ok(assets[d.feature]&&assets[d.wallpaper]);
   assert.notEqual(d.feature,d.wallpaper);

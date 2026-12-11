@@ -34,3 +34,4 @@ jobs:
       - run: python tests/compare_motion_check.py
       - run: python tests/web_build_check.py
       - run: python tests/favorite_stamp_check.py
+      - run: python tests/threat_answer_check.py

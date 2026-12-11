@@ -61,7 +61,7 @@
   // Item cards borrow the ability cards' concepts: a framed mat with a big icon, the
   // name in a solid band, the tier on the frame line. kind 'card' is a build pick,
   // kind 'tile' is a compact "more options" entry.
-  function itemCard(name,marked,group,{kind='card',priority=null,brief=false}={}){
+  function itemCard(name,marked,group,{kind='card',priority=null,brief=false,note=''}={}){
     const item=I.get(name),label=item?LABELS[COLORS.indexOf(item.color)]:'';
     const card=make('div','mb-item mb-'+kind+(marked?' is-owned':'')+(priority?' is-best':''));
     card.style.setProperty('--mb-color',PAINT[COLORS.indexOf(item?.color)]||'var(--line)');
@@ -94,7 +94,8 @@
     const art=make('span','mb-art');art.setAttribute('aria-hidden','true');if(item){art.innerHTML=itemArt(item);art.append(make('span','mb-num',item.tier===5?'L':'T'+item.tier))}else art.textContent='—';
     const title=make('span','mb-name');title.append(make('span','mb-label',name));
     if(kind==='tile'&&item)title.append(make('small','mb-meta',tierText(item)+' · '+label));
-    if(brief&&item)title.append(make('small','mb-effect',item.effect));
+    if(note&&item)title.append(make('small','mb-effect',note));
+    else if(brief&&item)title.append(make('small','mb-effect',item.effect));
     if(kind==='card'){
       const tier=make('span','mb-tier');tier.setAttribute('aria-hidden','true');open.append(tier);
       if(priority){const best=make('span','mb-priority','Best fit');best.setAttribute('aria-hidden','true');open.append(best)}
@@ -124,7 +125,20 @@
     const score=item=>scoreItem(h,item,buildStyle,'',[]).score;
     const model=buildModel(stages,marked,lookup,score),target=buildRatio(h,buildStyle);
     root.replaceChildren();
-    if(model.next.length){
+    // Against the enemy team (threat-answer.js): the biggest threat and the item for it.
+    // When it has an answer, it takes Buy next's place and the build shrinks to one line.
+    const threats=window.CompanionThreats?.section?.({owned,card:(name,note)=>itemCard(name,owned.has(name),'threat',{note}),rerender:()=>render(root)});
+    if(threats)root.append(threats.node);
+    if(threats?.answered){
+      const line=make('p','mb-build-line');
+      line.append(make('span','mb-build-count','Your build · '+model.complete.length+' / '+model.names.length));
+      if(model.next[0]&&I.get(model.next[0])){
+        const n=model.next[0],b=button('', 'mb-build-next',()=>{});b.dataset.item=n;b.dataset.tipHover='off';b.setAttribute('aria-label','Next in your build: '+n+'. Show details');
+        const art=make('span','mb-build-art');art.setAttribute('aria-hidden','true');art.innerHTML=itemArt(I.get(n));
+        b.append(make('span','mb-build-then','Next'),art,make('span','',n));line.append(b);
+      }
+      root.append(line);
+    }else if(model.next.length){
       const next=make('section','mb-next'),head=make('div','mb-stage-head');
       head.append(make('h3','','Buy next'),make('small','',model.nextLabel));
       // One clear pick, with two fallbacks in case the shop doesn't offer it.
@@ -147,12 +161,11 @@
       legend.append(key,make('span','mb-number',target[i]+'%'),make('span','mb-number',String(model.counts[i])));
     });stats.append(legend);summary.append(outer,stats);
     const toolbar=make('div','mb-toolbar'),filter=make('label'),input=make('input');input.type='checkbox';input.checked=missingOnly;input.addEventListener('change',()=>{missingOnly=input.checked;render(root,{filter:true})});filter.append(input,document.createTextNode('Hide owned items'));
-    const reset=button('Reset match','',async()=>{if(!marked.length)return;
-      const ask='Clear all marked items for '+h.name+'?';
+    const enemies=window.CompanionThreats?.team?.length||0;
+    const reset=button('Reset match','',async()=>{if(!marked.length&&!enemies)return;
+      const ask='Clear all marked items'+(enemies?' and the enemy team':'')+' for '+h.name+'?';
       const ok=window.dcConfirm?await window.dcConfirm({title:'Reset match?',body:ask+' This cannot be undone.',ok:'Reset match',danger:true}):confirm(ask);
-      if(!ok||!root.isConnected||currentHero.id!==h.id)return;delete saved[h.id];persistMatch();render(root,{reset:true});window.dcToast?.({title:'Match reset',sub:h.name+' · all marks cleared'})});reset.dataset.matchReset='';reset.disabled=!marked.length;toolbar.append(filter,reset);root.append(toolbar);
-    const counters=button('Situational items','mb-counters',()=>{});counters.dataset.tab='counters';
-    toolbar.insertBefore(counters,reset);
+      if(!ok||!root.isConnected||currentHero.id!==h.id)return;delete saved[h.id];persistMatch();window.CompanionThreats?.clear();render(root,{reset:true});window.dcToast?.({title:'Match reset',sub:h.name+' · all marks cleared'})});reset.dataset.matchReset='';reset.disabled=!marked.length&&!enemies;toolbar.append(filter,reset);root.append(toolbar);
     const seen=new Set(),shown=new Set(stages.flatMap(s=>s.items)),shownMore=new Set();
     stages.forEach((stage,index)=>{
       const names=unique(stage.items).filter(n=>{if(seen.has(n))return false;seen.add(n);return true});

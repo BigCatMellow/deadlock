@@ -85,7 +85,7 @@ def run(width, height, browser):
 
     # 2. Subpages and the current hero never replay it.
     n = starts()
-    for tab in ("abilities", "builds", "counters", "overview"):
+    for tab in ("abilities", "builds", "overview"):
         page.locator(f'[data-tab="{tab}"]').first.click()
         page.wait_for_timeout(60)
     page.evaluate("""() => { const b = document.querySelector('#profile [data-go^="hero/warden"]');
