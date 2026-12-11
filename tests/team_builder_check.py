@@ -26,6 +26,10 @@ with sync_playwright() as p:
     for width in (1280, 390):
         ctx = browser.new_context(viewport={"width": width, "height": 860}, reduced_motion="reduce")
         ctx.add_init_script("window.CompanionSplash={settingsRow(){},stub:true}")
+        # A favorite and a couple of playtests, so the picker shows stars and how heroes felt.
+        ctx.add_init_script("""if(!sessionStorage.getItem('tb-seeded')){sessionStorage.setItem('tb-seeded','1');
+          const t=(hero,r,i)=>({id:'t'+i,hero,ratings:[r,r,r,r,r],notes:'',date:'x'});
+          localStorage.setItem('deadlock-companion-v2',JSON.stringify({version:2,favorites:['dynamo'],recent:[],trials:[t('dynamo',8,1),t('kelvin',4,2)]}))}""")
         ctx.route("http**://**/*", lambda r: r.abort())
         page = ctx.new_page()
         errors = []
@@ -43,6 +47,28 @@ with sync_playwright() as p:
         check(mine.first.locator(".tb-fig").count() == 1 and mine.first.locator(".tb-role").inner_text().strip().lower() == "diver", f"{tag} strip shows the figure and role")
         needs = page.locator("#team .tb-card").first.inner_text().lower()
         check("no healing" in needs and "mostly gun" in needs, f"{tag} gaps: no healing, mostly gun")
+        # Picker: suggestions for your team, favorites starred, recent playtests along the bottom.
+        page.locator("#team .tb-side").first.locator(".tb-strip").first.click()
+        page.locator("#ux-team").wait_for(state="visible")
+        sug = page.locator("#ux-team .ux-team-pick.is-suggested")
+        check(1 <= sug.count() <= 6 and sug.first.locator(".ux-team-suggest").inner_text().strip().lower() == "suggested", f"{tag} picker frames suggested heroes")
+        tiles = page.locator("#ux-team .ux-team-pick").evaluate_all("bs => bs.map(b => b.classList.contains('is-suggested'))")
+        check(tiles[:sug.count()] == [True] * sug.count(), f"{tag} suggested heroes come first")
+        check(page.locator('#ux-team .ux-team-pick[data-hero="dynamo"] .ux-team-star').count() == 1, f"{tag} favorites carry a star")
+        check(page.locator('#ux-team .ux-team-pick[data-hero="dynamo"] .ux-team-feel').inner_text().strip() == "8.0" and page.locator('#ux-team .ux-team-pick[data-hero="kelvin"] .ux-team-feel.is-bad').count() == 1, f"{tag} recent playtests show along the bottom")
+        check("suggested" in (page.locator("#ux-team .ux-team-pick.is-suggested").first.get_attribute("aria-label") or ""), f"{tag} suggestion is in the label")
+        page.locator("#ux-team .ux-dialog-footer button", has_text="Cancel").click()
+        page.locator("#ux-team").wait_for(state="hidden")
+        # Tap a face under Your team needs to add that hero.
+        face = page.locator("#team .tb-card").first.locator(".tb-add-face").first
+        fid = face.get_attribute("data-hero")
+        face.click()
+        check(page.locator("#team .tb-side").first.locator(f'.tb-strip[data-hero="{fid}"]').count() == 1, f"{tag} tapping a suggested face adds that hero")
+        page.locator("#team .tb-side").first.locator(f'.tb-strip[data-hero="{fid}"]').click()
+        page.locator("#ux-team").wait_for(state="visible")
+        page.locator(f'#ux-team .ux-team-pick[data-hero="{fid}"]').click()
+        page.locator("#ux-team .ux-dialog-footer button", has_text="Done").click()
+        page.locator("#ux-team").wait_for(state="hidden")
         # Enemy: Haze is taken by your team.
         page.locator("#team .tb-side.is-enemy .tb-strip").first.click()
         page.locator("#ux-team").wait_for(state="visible")
@@ -54,6 +80,7 @@ with sync_playwright() as p:
         page.locator("#ux-team").wait_for(state="hidden")
         against = page.locator("#team .tb-card.is-enemy")
         check(against.locator(".tb-line").count() >= 1 and against.locator(".tb-item").count() >= 1, f"{tag} Against them names threats and an item")
+        check(against.locator(".tb-bring .tb-add-face").count() >= 1, f"{tag} Against them offers heroes to bring")
         # Shared with Builds.
         page.goto(HTML + "#hero/haze/builds")
         page.locator(".mb-root").wait_for()

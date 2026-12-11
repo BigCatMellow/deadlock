@@ -459,7 +459,10 @@
   // The Compare face-off stage offers each hero's name as the way to change that hero.
   // The Builds tab's enemy team picks heroes with the same picker; a picked slot can also be emptied.
   // The whole enemy team at once: tap heroes to add or remove them (up to max), then Done.
-  ux.pickTeam=(selected,opener,callback,{max=6,title='Enemy team',taken=[]}={})=>modal('team',title,(body,footer,d)=>{
+  ux.pickTeam=(selected,opener,callback,{max=6,title='Enemy team',taken=[],suggest=null,feel=null}={})=>modal('team',title,(body,footer,d)=>{
+    // suggest(picked) -> Map(id -> reasons): heroes who would fit, framed and tagged "Suggested".
+    // feel(id) -> {score,count}|null: how your recent playtests of that hero went, along the bottom.
+    // Favorites carry a star.
     // taken: heroes already on the other team (a hero can only play on one side).
     const busy=new Set(taken);
     let picked=[...selected].filter(id=>H.has(id)&&!busy.has(id)).slice(0,max);
@@ -468,8 +471,11 @@
     const grid=el('div','ux-team-grid');grid.setAttribute('role','group');grid.setAttribute('aria-label','Heroes');
     // Tapping a hero only updates the buttons in place (no rebuild), so the portraits never
     // reload or blink; the grid is rebuilt only when the search changes.
+    const favs=new Set(typeof state!=='undefined'&&Array.isArray(state.favorites)?state.favorites:[]);
+    let hints=new Map();
     function sync(){
       const full=picked.length>=max;
+      hints=suggest?suggest(picked.slice()):new Map();
       count.textContent=picked.length+' / '+max+(full?' · team full':'');
       for(const b of grid.querySelectorAll('.ux-team-pick')){
         const on=picked.includes(b.dataset.hero);
@@ -477,14 +483,24 @@
         let badge=b.querySelector('.ux-team-order');
         if(on){if(!badge){badge=el('b','ux-team-order');badge.setAttribute('aria-hidden','true');b.append(badge)}badge.textContent=String(picked.indexOf(b.dataset.hero)+1)}
         else badge?.remove();
+        const why=hints.get(b.dataset.hero),tag=b.querySelector('.ux-team-suggest');
+        b.classList.toggle('is-suggested',!!why&&!on);
+        if(why&&!on){if(!tag){const t=el('span','ux-team-suggest');t.textContent='Suggested';t.setAttribute('aria-hidden','true');b.prepend(t)}b.title=why.join(' · ')}
+        else{tag?.remove();b.removeAttribute('title')}
+        b.setAttribute('aria-label',b.dataset.name+(why&&!on?', suggested: '+why.join(', ').toLowerCase():'')+(favs.has(b.dataset.hero)?', favorite':'')+(b.dataset.feel?', '+b.dataset.feel:'')+(busy.has(b.dataset.hero)?', on the other team':''));
       }
     }
     function draw(){
       const q=search.value.trim();
       grid.replaceChildren();
-      for(const h of heroes.filter(x=>matches(q,heroText(x)))){
+      // Suggested heroes first, then favorites (ordered once per draw, so tiles never jump while picking).
+      const first=suggest?suggest(picked.slice()):new Map(),rank=h=>first.has(h.id)?0:favs.has(h.id)?1:2;
+      for(const h of heroes.filter(x=>matches(q,heroText(x))).map((h,i)=>[h,i]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(x=>x[0])){
         const b=button('',()=>{if(picked.includes(h.id))picked=picked.filter(x=>x!==h.id);else if(picked.length<max)picked.push(h.id);sync()},'ux-team-pick');
-        b.dataset.hero=h.id;b.innerHTML=heroArt(h)+'<span>'+esc(h.name)+'</span>'+(busy.has(h.id)?'<small class="ux-team-busy">Other team</small>':'');
+        b.dataset.hero=h.id;b.dataset.name=h.name;b.innerHTML=heroArt(h)+'<span>'+esc(h.name)+'</span>'+(busy.has(h.id)?'<small class="ux-team-busy">Other team</small>':'');
+        if(favs.has(h.id)){const st=el('span','ux-team-star');st.textContent='★';st.setAttribute('aria-hidden','true');b.append(st)}
+        const f=feel?feel(h.id):null;
+        if(f){const m=el('span','ux-team-feel'+(f.score>=7?' is-good':f.score<5?' is-bad':''));m.setAttribute('aria-hidden','true');m.style.setProperty('--v',String(f.score/10));m.textContent=f.score.toFixed(1);b.append(m);b.dataset.feel='you rated '+f.score.toFixed(1)+' out of 10 lately'}
         grid.append(b);
       }
       if(!grid.children.length)grid.append(el('p','muted','No matches.'));

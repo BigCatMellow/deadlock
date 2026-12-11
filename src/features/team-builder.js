@@ -25,27 +25,56 @@
     return ['Spirit', 'Burst from abilities'];
   }
   const gunny = h => (h.ratio?.[0] || 0) >= 35, spirity = h => (h.ratio?.[2] || 0) >= 45;
-  // What your team lacks. Each gap names up to three heroes (not already picked) who fill it.
-  function gaps(team, all, taken) {
+  // What your team lacks. Each gap names up to `limit` heroes (not already picked) who fill it.
+  function gaps(team, all, taken, limit = 3) {
     if (team.length < 2) return [];
     const free = all.filter(h => !taken.has(h.id));
-    const pick = test => free.filter(test).slice(0, 3).map(h => h.id);
     const out = [];
+    const add = (g, test) => { g.test = test; g.heroes = free.filter(test).slice(0, limit).map(h => h.id); out.push(g); };
     const has = tag => team.some(h => h.tags.includes(tag));
-    if (!has('Healing')) out.push({ id: 'heal', name: 'No healing', color: '#82d5a0', note: 'Someone to keep you alive', heroes: pick(h => h.tags.includes('Healing')) });
+    if (!has('Healing')) add({ id: 'heal', name: 'No healing', color: '#82d5a0', note: 'Someone to keep you alive', fix: 'Adds healing' }, h => h.tags.includes('Healing'));
     const guns = team.filter(gunny).length, spirit = team.filter(spirity).length;
-    if (guns >= team.length - 1 && spirit <= 1) out.push({ id: 'spirit', name: 'Mostly gun damage', color: '#b495ed', note: 'Add spirit damage', heroes: pick(h => (h.ratio?.[2] || 0) >= 60) });
-    else if (spirit >= team.length - 1 && guns <= 1) out.push({ id: 'gun', name: 'Mostly spirit damage', color: '#efa64a', note: 'Add gun damage', heroes: pick(h => (h.ratio?.[0] || 0) >= 50) });
-    if (!has('Control')) out.push({ id: 'stun', name: 'Little control', color: '#8fb6e8', note: 'Someone to stun and hold', heroes: pick(h => h.tags.includes('Control')) });
-    if (!has('Tank / brawler')) out.push({ id: 'tank', name: 'No front line', color: '#cdbb94', note: 'Someone to take the hits', heroes: pick(h => h.tags.includes('Tank / brawler')) });
+    if (guns >= team.length - 1 && spirit <= 1) add({ id: 'spirit', name: 'Mostly gun damage', color: '#b495ed', note: 'Add spirit damage', fix: 'Adds spirit damage' }, h => (h.ratio?.[2] || 0) >= 60);
+    else if (spirit >= team.length - 1 && guns <= 1) add({ id: 'gun', name: 'Mostly spirit damage', color: '#efa64a', note: 'Add gun damage', fix: 'Adds gun damage' }, h => (h.ratio?.[0] || 0) >= 50);
+    if (!has('Control')) add({ id: 'stun', name: 'Little control', color: '#8fb6e8', note: 'Someone to stun and hold', fix: 'Adds control' }, h => h.tags.includes('Control'));
+    if (!has('Tank / brawler')) add({ id: 'tank', name: 'No front line', color: '#cdbb94', note: 'Someone to take the hits', fix: 'Adds a front line' }, h => h.tags.includes('Tank / brawler'));
     return out.filter(g => g.heroes.length);
+  }
+  // Heroes who handle what the enemy brings (rule of thumb, by tag).
+  const ANSWERS = {
+    dive: { why: 'Locks down their divers', test: h => h.tags.includes('Control') },
+    heal: { why: 'Bursts through their healing', test: h => h.tags.includes('Assassin') },
+    gun: { why: 'Soaks their gunfire', test: h => h.tags.includes('Tank / brawler') },
+    spirit: { why: 'Soaks their spirit burst', test: h => h.tags.includes('Tank / brawler') }
+  };
+  // Suggested heroes for your team: anyone who fills a gap or answers one of the enemy's two
+  // biggest threats. Heroes who do more of these rank first; at most `max`. Map id -> reasons.
+  function suggestions(team, enemy, all, taken, threatsOf, max = 6) {
+    const reasons = new Map();
+    const note = (h, why) => { if (taken.has(h.id)) return; const r = reasons.get(h.id) || []; if (!r.includes(why)) r.push(why); reasons.set(h.id, r); };
+    for (const g of gaps(team, all, taken, Infinity)) all.filter(g.test).forEach(h => note(h, g.fix));
+    if (enemy.length && threatsOf) {
+      const count = new Map();
+      for (const e of enemy) for (const t of threatsOf(e)) count.set(t, (count.get(t) || 0) + 1);
+      const top = [...count].filter(([t]) => ANSWERS[t]).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([t]) => ANSWERS[t]);
+      for (const a of top) all.filter(a.test).forEach(h => note(h, a.why));
+    }
+    const order = new Map(all.map((h, i) => [h.id, i]));
+    return new Map([...reasons].sort((a, b) => b[1].length - a[1].length || order.get(a[0]) - order.get(b[0])).slice(0, max));
+  }
+  // How you have felt about a hero lately: the average of your last `n` playtests (1-10).
+  function feel(trials, id, n = 3) {
+    const last = (Array.isArray(trials) ? trials : []).filter(t => t && t.hero === id && Array.isArray(t.ratings) && t.ratings.length).slice(-n);
+    if (!last.length) return null;
+    const avg = last.reduce((a, t) => a + t.ratings.reduce((x, y) => x + y, 0) / t.ratings.length, 0) / last.length;
+    return { score: Math.round(avg * 10) / 10, count: last.length };
   }
   function clean(value, valid) {
     return [...new Set((Array.isArray(value) ? value : []).filter(id => typeof id === 'string' && valid(id)))].slice(0, SIZE);
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { SIZE, STORE, HEADS, norm, role, gaps, clean };
+    module.exports = { SIZE, STORE, HEADS, ANSWERS, norm, role, gaps, suggestions, feel, clean };
     return;
   }
 
@@ -120,7 +149,11 @@
       const open = b => root.CompanionUX?.pickTeam?.(ids, b, value => {
         if (key === 'enemy') setTheirs(value); else { mine = clean(value, x => H.has(x)); saveMine(); }
         render();
-      }, { max: SIZE, title: label, taken: key === 'enemy' ? mine : enemy });
+      }, key === 'enemy' ? { max: SIZE, title: label, taken: mine } : {
+        max: SIZE, title: label, taken: enemy, feel: id => feel(typeof state !== 'undefined' ? state.trials : [], id),
+        // Suggestions follow your picks as you make them.
+        suggest: picked => suggestions(picked.map(x => H.get(x)), enemy.map(x => H.get(x)), heroes, new Set([...picked, ...enemy]), threatsOf)
+      });
       for (let i = 0; i < SIZE; i++) row.append(strip(ids[i], i, key, open));
       box.append(h, row);
       return box;
@@ -130,6 +163,17 @@
     // Notes: your gaps, and what to buy against them.
     const notes = el('div', 'tb-notes');
     const face = id => { const f = el('span', 'tb-face'); f.innerHTML = heroArt(H.get(id)); return f; };
+    // A suggested hero's face adds them to your team.
+    const add = (id, why) => {
+      const b = el('button', 'tb-face tb-add-face'); b.type = 'button'; b.dataset.hero = id;
+      b.innerHTML = heroArt(H.get(id)) + '<span class="tb-plus" aria-hidden="true">+</span>';
+      const full = mine.length >= SIZE;
+      b.disabled = full;
+      b.title = H.get(id).name + ' · ' + why;
+      b.setAttribute('aria-label', (full ? 'Your team is full. ' : 'Add ') + H.get(id).name + (full ? '' : ' to your team') + ': ' + why.toLowerCase());
+      b.addEventListener('click', () => { if (mine.length < SIZE && !mine.includes(id)) { mine.push(id); saveMine(); render(); } });
+      return b;
+    };
     const needs = el('section', 'tb-card'); needs.append(el('h3', '', 'Your team needs'));
     const taken = new Set([...mine, ...enemy]);
     const g = gaps(mine.map(id => H.get(id)), heroes, taken);
@@ -138,13 +182,14 @@
     for (const x of g) {
       const line = el('div', 'tb-line'); line.style.setProperty('--c', x.color);
       const row = el('div', 'tb-row-line'), faces = el('span', 'tb-faces');
-      x.heroes.forEach(id => faces.append(face(id)));
+      x.heroes.forEach(id => faces.append(add(id, x.fix)));
       row.append(faces, el('span', 'tb-to', '→'), el('span', 'tb-note', x.note));
       line.append(el('b', '', x.name), row);
       needs.append(line);
     }
     const against = el('section', 'tb-card is-enemy'); against.append(el('h3', '', 'Against them'));
     const T = root.CompanionThreats;
+    const threatsOf = h => T ? T.heroThreats(h) : [];
     const rows = T ? T.THREATS.map(t => ({ t, from: enemy.filter(id => T.heroThreats(H.get(id)).includes(t.id)) })).filter(r => r.from.length).sort((a, b) => b.from.length - a.from.length).slice(0, 3) : [];
     if (!enemy.length) against.append(el('p', 'tb-hint', 'Add the enemy heroes to see what to buy against them.'));
     else if (!rows.length) against.append(el('p', 'tb-hint', 'No clear threat from these heroes.'));
@@ -159,6 +204,15 @@
       item.innerHTML = itemArt(I.get(r.t.items[0]));
       item.append(el('span', '', r.t.items[0]));
       row.append(item);
+      // Or bring a hero who handles it.
+      const answer = ANSWERS[r.t.id];
+      const bring = answer ? heroes.filter(h => !taken.has(h.id) && answer.test(h)).slice(0, 3) : [];
+      if (bring.length) {
+        const or = el('div', 'tb-row-line tb-bring'), faces = el('span', 'tb-faces');
+        bring.forEach(h => faces.append(add(h.id, answer.why)));
+        or.append(el('span', 'tb-or', 'or bring'), faces, el('span', 'tb-note', answer.why));
+        line.append(or);
+      }
       against.append(line);
     }
     notes.append(needs, against);

@@ -1553,6 +1553,26 @@ html.companion-reduce-motion .fav-jolt{animation:none}
 #team .tb-item .item-art{width:42px;height:42px;border:0;background:none;margin:0}
 #team .tb-item img{width:100%;height:100%;object-fit:contain}
 #team .tb-foot{margin:12px 0 0;color:var(--muted);font-size:.85rem}
+/* Team picker: suggested heroes (framed, tagged along the top), favorite stars, and how your
+   recent playtests of the hero went (bar along the bottom). */
+.ux-team-pick{overflow:hidden}
+.ux-team-pick.is-suggested{border-color:var(--zip-brass,#bca477)!important;box-shadow:0 0 0 1px var(--zip-brass,#bca477),0 0 14px color-mix(in srgb,var(--zip-brass,#bca477) 35%,transparent);padding-top:20px!important}
+.ux-team-suggest{position:absolute;top:0;left:0;right:0;height:16px;background:var(--zip-brass,#bca477);color:#1b1a17;font:800 .56rem/16px var(--game-head);letter-spacing:.14em;text-transform:uppercase}
+.ux-team-star{position:absolute;top:22px;left:calc(50% - 34px);color:#f0c75e;font-size:1rem;line-height:1;text-shadow:0 1px 2px #000}
+.ux-team-pick:not(.is-suggested) .ux-team-star{top:4px}
+.ux-team-feel{position:relative;display:block;width:100%;height:14px;margin-top:1px;border-radius:3px;background:color-mix(in srgb,var(--fg) 10%,transparent);font:800 .6rem/14px var(--game-head);color:var(--fg);overflow:hidden;z-index:0}
+.ux-team-feel::before{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--v) * 100%);background:color-mix(in srgb,#cdbb94 45%,transparent);z-index:-1}
+.ux-team-feel.is-good::before{background:color-mix(in srgb,#82d5a0 50%,transparent)}
+.ux-team-feel.is-bad::before{background:color-mix(in srgb,#c77f71 55%,transparent)}
+#team .tb-add-face{position:relative;overflow:visible;padding:0!important;cursor:pointer;background:none!important}
+#team .tb-add-face .hero-art{border-radius:50%!important;overflow:hidden}
+#team .tb-add-face:hover,#team .tb-add-face:focus-visible{z-index:1;transform:translateY(-2px);border-color:var(--c,#bca477)}
+#team .tb-add-face:disabled{cursor:default;opacity:.55;transform:none}
+#team .tb-plus{position:absolute;right:-2px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:var(--c,#bca477);color:#1b1a17;font:900 .8rem/18px var(--game-head);text-align:center}
+#team .tb-add-face:disabled .tb-plus{display:none}
+#team .tb-bring{min-height:48px}
+#team .tb-or{font:700 .72rem/1 var(--game-head);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+#team .tb-bring .tb-face{width:44px;height:44px}
 .ux-team-busy{font:700 .58rem/1 var(--game-head);letter-spacing:.08em;color:#c77f71}
 @media(max-width:760px){
   #team .tb-board{grid-template-columns:minmax(0,1fr)}

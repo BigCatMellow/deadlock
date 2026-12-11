@@ -38,4 +38,25 @@ assert.ok(!T.gaps([healer, gunTeam[0]], heroes, new Set([healer.id, gunTeam[0].i
 // clean(): unique, valid, at most six.
 assert.deepStrictEqual(T.clean(['haze', 'haze', 'nobody', 7], id => H.has(id)), ['haze']);
 assert.strictEqual(T.clean(heroes.map(h => h.id), () => true).length, 6);
+
+// Suggestions: gap fillers and answers to the enemy's biggest threats; never taken heroes; at most six.
+const TA = require('../src/features/threat-answer.js');
+const enemy = ['infernus', 'lady-geist', 'shiv'].map(id => H.get(id));
+const takenAll = new Set([...gunTeam.map(h => h.id), ...enemy.map(h => h.id)]);
+const sug = T.suggestions(gunTeam, enemy, heroes, takenAll, TA.heroThreats);
+assert.ok(sug.size >= 1 && sug.size <= 6, 'suggestion count ' + sug.size);
+for (const [id, why] of sug) { assert.ok(!takenAll.has(id), 'suggested a taken hero'); assert.ok(why.length >= 1); }
+const counts = [...sug.values()].map(r => r.length);
+assert.deepStrictEqual(counts, counts.slice().sort((a, b) => b - a), 'heroes who do more come first');
+// Enemy only (your team empty): answers to their threats still come through.
+const onlyEnemy = T.suggestions([], enemy, heroes, new Set(enemy.map(h => h.id)), TA.heroThreats);
+assert.ok(onlyEnemy.size >= 1, 'enemy-only suggestions');
+assert.ok([...onlyEnemy.values()].every(r => r.every(w => Object.values(T.ANSWERS).some(a => a.why === w))));
+// Nothing entered: no suggestions.
+assert.strictEqual(T.suggestions([], [], heroes, new Set(), TA.heroThreats).size, 0);
+// Feel: average of your last three playtests of that hero.
+const trials = [7, 3, 9, 6].map((r, i) => ({ hero: 'haze', ratings: [r, r, r, r, r] })).concat([{ hero: 'wraith', ratings: [2, 2, 2, 2, 2] }]);
+assert.deepStrictEqual(T.feel(trials, 'haze'), { score: 6, count: 3 });
+assert.strictEqual(T.feel(trials, 'abrams'), null);
+assert.strictEqual(T.feel(null, 'haze'), null);
 console.log('team builder model tests passed');
