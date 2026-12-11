@@ -42,6 +42,8 @@ assert.ok(S.TIMING.hold - settled >= 900, 'hold after everything is in');
 // It leaves in reverse order: tag, then wordmark, then emblem, then the card.
 assert.ok(S.EXIT.tag[0] <= S.EXIT.word[0] && S.EXIT.word[0] < S.EXIT.emblem[0] && S.EXIT.emblem[0] < S.EXIT.card[0]);
 assert.ok(Object.values(S.EXIT).every(([a, b]) => a < b && b <= S.TIMING.exit));
-// The whole card is gone within about four and a half seconds.
-assert.ok(S.TIMING.total <= 4500 && S.TIMING.still <= 2600);
+// The whole card is gone within about four and three-quarter seconds.
+// The site only starts to show once the logo is gone.
+assert.ok(S.EXIT.card[0] >= S.EXIT.emblem[1] && S.EXIT.scene[1] <= S.EXIT.card[0]);
+assert.ok(S.TIMING.total <= 4800 && S.TIMING.still <= 2600);
 console.log('startup splash model ok');

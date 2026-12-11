@@ -73,9 +73,15 @@ with sync_playwright() as p:
           anims.forEach(a => { a.currentTime = T.hold + 1250; });
           const eb = q('.dc-splash-emblem').getBoundingClientRect();
           out.swell = {covers: eb.left < 0 && eb.top < 0 && eb.right > innerWidth && eb.bottom > innerHeight, opacity: +g('.dc-splash-emblem', 'opacity')};
+          // When the logo is gone the card is still fully up (plain dark); then the site fades in.
+          anims.forEach(a => { a.currentTime = T.hold + 1455; });
+          out.gone = {emblem: +g('.dc-splash-emblem', 'opacity'), scene: +g('.dc-splash-scene', 'opacity'), card: +getComputedStyle(r).opacity};
+          anims.forEach(a => { a.currentTime = T.hold + 1700; });
+          out.reveal = +getComputedStyle(r).opacity;
           anims.forEach(a => a.play()); return out; }""")
         left = float(mid["clip"].split("inset(")[1].split(")")[0].split()[3].rstrip("%")) if "inset(" in mid["clip"] else 0
         check(mid["tag"] < 0.05 and left > 5 and mid["emblem"] > 0.95 and mid["card"] > 0.95, f"{tag} exit runs in reverse: tag, then wordmark erasing left to right, emblem and card still in ({mid})")
+        check(mid["gone"]["emblem"] < 0.02 and mid["gone"]["scene"] < 0.02 and mid["gone"]["card"] > 0.98 and 0.1 < mid["reveal"] < 0.9, f"{tag} the site fades in only after the logo is gone ({mid['gone']}, {mid['reveal']:.2f})")
         check(mid["swell"]["covers"] and 0.05 < mid["swell"]["opacity"] < 0.9, f"{tag} the emblem fills the screen as it fades ({mid['swell']})")
         ended(page)
         page.wait_for_timeout(100)

@@ -11,10 +11,10 @@
   const STEPS = { scene: [0, 700], emblem: [150, 850], word: [500, 1500], tag: [1350, 1750], figure: [350, 1000] };
   // Exit, ms from the end of the hold: everything leaves the way it came, in reverse order.
   // The line under the logo goes first, the wordmark erases left to right, then the emblem
-  // turns back and swells until it fills the screen as it fades, and last the city (with the
-  // whole card) fades to the page.
-  const EXIT = { tag: [0, 220], word: [100, 750], emblem: [550, 1450], figure: [600, 1100], card: [1000, 1450] };
-  const TIMING = { hold: 2750, exit: 1450, wait: 900, skip: 240, still: 2400 };
+  // turns back and swells until it fills the screen as it fades while the city dims to the
+  // dark card. Only once the logo is gone does the card lift and the site fade in (card).
+  const EXIT = { tag: [0, 220], word: [100, 750], emblem: [550, 1450], figure: [600, 1100], scene: [850, 1400], card: [1450, 1900] };
+  const TIMING = { hold: 2750, exit: 1900, wait: 900, skip: 240, still: 2400 };
   TIMING.total = TIMING.hold + TIMING.exit;
   TIMING.cap = TIMING.wait + TIMING.total + 1500; // absolute backstop
   const STORE = 'deadlock-startup-splash-enabled';
@@ -163,9 +163,12 @@
     } else {
       const x = ms => k(TIMING.hold + ms), X = EXIT;
       // Last out: the whole card (the city with it) fades to the page underneath.
-      lead = run(p.r, [{ offset: 0, opacity: 1 }, { offset: x(X.card[0]), opacity: 1, easing: 'ease-in' }, { offset: 1, opacity: 0 }]);
+      // Last out: once the logo is gone, the dark card lifts and the site fades in under it.
+      lead = run(p.r, [{ offset: 0, opacity: 1 }, { offset: x(X.card[0]), opacity: 1, easing: 'cubic-bezier(.4,0,.6,1)' }, { offset: 1, opacity: 0 }]);
       // The city fades up and settles slowly the whole time.
-      run(p.scene, [{ offset: 0, opacity: 0, transform: 'scale(1.1)', easing: out }, { offset: k(S.scene[1]), opacity: 1, transform: 'scale(1.06)', easing: 'linear' }, { offset: 1, opacity: 1, transform: 'scale(1)' }]);
+      // It dims to the dark card behind the swelling emblem on the way out.
+      run(p.scene, [{ offset: 0, opacity: 0, transform: 'scale(1.1)', easing: out }, { offset: k(S.scene[1]), opacity: 1, transform: 'scale(1.06)', easing: 'linear' },
+        { offset: x(X.scene[0]), opacity: 1, transform: 'scale(1.01)', easing: 'ease-in' }, { offset: x(X.scene[1]), opacity: 0, transform: 'scale(1)' }, { offset: 1, opacity: 0, transform: 'scale(1)' }]);
       // The emblem turns into place like a lock's wheel. On the way out it turns back and swells
       // until it covers the whole screen, fading as it grows.
       const er = p.emblem.getBoundingClientRect();
