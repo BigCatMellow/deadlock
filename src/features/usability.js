@@ -459,12 +459,12 @@
   // The Compare face-off stage offers each hero's name as the way to change that hero.
   // The Builds tab's enemy team picks heroes with the same picker; a picked slot can also be emptied.
   // The whole enemy team at once: tap heroes to add or remove them (up to max), then Done.
-  ux.pickTeam=(selected,opener,callback,{max=6,title='Enemy team',taken=[],suggest=null,feel=null}={})=>modal('team',title,(body,footer,d)=>{
+  ux.pickTeam=(selected,opener,callback,{max=6,title='Enemy team',taken=[],banned=[],suggest=null,feel=null}={})=>modal('team',title,(body,footer,d)=>{
     // suggest(picked) -> Map(id -> reasons): heroes who would fit, framed and tagged "Suggested".
     // feel(id) -> {score,count}|null: how your recent playtests of that hero went, along the bottom.
     // Favorites carry a star.
     // taken: heroes already on the other team (a hero can only play on one side).
-    const busy=new Set(taken);
+    const out=new Set(banned),busy=new Set([...taken,...banned]);
     let picked=[...selected].filter(id=>H.has(id)&&!busy.has(id)).slice(0,max);
     const search=el('input');search.type='search';search.placeholder='Search heroes';search.setAttribute('aria-label','Search heroes');
     const count=el('p','ux-team-count');count.setAttribute('aria-live','polite');
@@ -487,7 +487,7 @@
         b.classList.toggle('is-suggested',!!why&&!on);
         if(why&&!on){if(!tag){const t=el('span','ux-team-suggest');t.textContent='Suggested';t.setAttribute('aria-hidden','true');b.prepend(t)}b.title=why.join(' · ')}
         else{tag?.remove();b.removeAttribute('title')}
-        b.setAttribute('aria-label',b.dataset.name+(why&&!on?', suggested: '+why.join(', ').toLowerCase():'')+(favs.has(b.dataset.hero)?', favorite':'')+(b.dataset.feel?', '+b.dataset.feel:'')+(busy.has(b.dataset.hero)?', on the other team':''));
+        b.setAttribute('aria-label',b.dataset.name+(why&&!on?', suggested: '+why.join(', ').toLowerCase():'')+(favs.has(b.dataset.hero)?', favorite':'')+(b.dataset.feel?', '+b.dataset.feel:'')+(out.has(b.dataset.hero)?', banned':busy.has(b.dataset.hero)?', on the other team':''));
       }
     }
     function draw(){
@@ -497,7 +497,7 @@
       const first=suggest?suggest(picked.slice()):new Map(),rank=h=>first.has(h.id)?0:favs.has(h.id)?1:2;
       for(const h of heroes.filter(x=>matches(q,heroText(x))).map((h,i)=>[h,i]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(x=>x[0])){
         const b=button('',()=>{if(picked.includes(h.id))picked=picked.filter(x=>x!==h.id);else if(picked.length<max)picked.push(h.id);sync()},'ux-team-pick');
-        b.dataset.hero=h.id;b.dataset.name=h.name;b.innerHTML=heroArt(h)+'<span>'+esc(h.name)+'</span>'+(busy.has(h.id)?'<small class="ux-team-busy">Other team</small>':'');
+        b.dataset.hero=h.id;b.dataset.name=h.name;b.innerHTML=heroArt(h)+'<span>'+esc(h.name)+'</span>'+(out.has(h.id)?'<small class="ux-team-busy">Banned</small>':busy.has(h.id)?'<small class="ux-team-busy">Other team</small>':'');
         if(favs.has(h.id)){const st=el('span','ux-team-star');st.textContent='★';st.setAttribute('aria-hidden','true');b.append(st)}
         const f=feel?feel(h.id):null;
         if(f){const m=el('span','ux-team-feel'+(f.score>=7?' is-good':f.score<5?' is-bad':''));m.setAttribute('aria-hidden','true');m.style.setProperty('--v',String(f.score/10));m.textContent=f.score.toFixed(1);b.append(m);b.dataset.feel='you rated '+f.score.toFixed(1)+' out of 10 lately'}
