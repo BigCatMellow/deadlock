@@ -7,12 +7,14 @@ Weapon: Shotgun. Magazine: 10 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
 | 1 — Serrated Knives | Stack bleeding with thrown knives. |
 | 2 — Slice and Dice | Dash through targets and reduce Spirit resistance. |
 | 3 — Bloodletting | Defer incoming damage and clear some of it. |
 | 4 — Killing Blow | Execute weakened enemies and chain kills. |
+<!-- game-data-reference:end -->
 
 **Combat:** Trade with abilities, survive the brawl and capitalize on weakened targets.
 

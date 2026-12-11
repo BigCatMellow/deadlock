@@ -22,11 +22,12 @@ jobs:
         with:
           node-version: '22'
       - run: python tests/build.py
-      - run: git diff --exit-code -- dist/Deadlock_Companion.html
+      - run: git diff --exit-code -- src/index.html dist/Deadlock_Companion.html docs/wiki
       - run: python tests/check.py
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser_check.py
+      - run: python tests/game_patch_check.py
       - run: python tests/offline_art_check.py
       - run: python tests/hero_intro_check.py
       - run: python tests/game_sounds_check.py

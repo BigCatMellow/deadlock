@@ -7,12 +7,14 @@ Weapon: Heavy multi-projectile weapon. Magazine: 15 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
 | 1 — Threadsap | Steal Spirit and empower bullets. |
 | 2 — Granny Long Legs | Extend bench legs for movement and kicks. |
 | 3 — Baba's Brew | Cycle between barriers, silence and burning tea. |
 | 4 — Feed The Birds | Slow targets then transform them into pigeons. |
+<!-- game-data-reference:end -->
 
 **Combat:** Apply area pressure from a safe position. Use heavy shots between casts.
 

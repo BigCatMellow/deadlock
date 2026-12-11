@@ -16,10 +16,10 @@
     }
     return out;
   };
-  function backupEnvelope(core,extras){return {version:3,core,extras}}
+  function backupEnvelope(core,extras){return {version:4,core,extras}}
   function backupCore(raw,validate,heroExists,itemExists){
     if(raw?.version===2)return validate(raw);
-    if(raw?.version!==3)throw Error('Unsupported backup version');
+    if(raw?.version!==3&&raw?.version!==4)throw Error('Unsupported backup version');
     cleanExtras(raw.extras,heroExists,itemExists);
     return validate(raw.core);
   }
@@ -85,11 +85,12 @@
     return d;
   }
   const ux={};
-  ux.exportData=()=>backupEnvelope(state,{matchBuild:window.companionMatchData?.get()||{},artwork:artOn,learning:window.companionLearning?.get()||'standard'});
-  ux.validateBackup=raw=>backupCore(raw,validated,h=>H.has(h),n=>I.has(n));
+  ux.exportData=()=>backupEnvelope(state,{matchBuild:window.companionMatchData?.backup()||{},artwork:artOn,learning:window.companionLearning?.get()||'standard'});
+  const knownItem=ref=>Boolean(findItem(ref));
+  ux.validateBackup=raw=>backupCore(raw,validated,h=>H.has(h),knownItem);
   ux.restoreExtras=raw=>{
     if(raw.version===2)return;
-    const x=cleanExtras(raw.extras,h=>H.has(h),n=>I.has(n));
+    const x=cleanExtras(raw.extras,h=>H.has(h),knownItem);
     window.companionMatchData?.set(x.matchBuild);artSet(x.artwork);window.companionLearning?.set(x.learning);
   };
   function settings(opener){
@@ -108,7 +109,7 @@
       body.append(el('h3','','Artwork and offline use'));
       const art=el('div','ux-setting-actions');art.append(button('Reload artwork',()=>byId('artRetry').click()),button('Save offline copy',()=>byId('artPack').click()));body.append(art);
       const artStatus=el('p','muted small',byId('artStatus').textContent);body.append(artStatus);
-      body.append(el('h3','','Your saved data'),el('p','muted small','Backup includes favorites, playtests, theme, match ownership, artwork and explanations. Older version 2 backups remain supported.'));
+      body.append(el('h3','','Your saved data'),el('p','muted small','Backup includes favorites, playtests, theme, match ownership, artwork and explanations. Older backups remain supported.'));
       const data=el('div','ux-setting-actions');data.append(button('Export backup',()=>byId('exportData').click()),button('Import backup',()=>byId('importData').click()));body.append(data);
       const status=el('p','muted small',byId('storageStatus').textContent);status.setAttribute('role','status');body.append(status);
       const obs=new MutationObserver(()=>{artStatus.textContent=byId('artStatus').textContent;status.textContent=byId('storageStatus').textContent});

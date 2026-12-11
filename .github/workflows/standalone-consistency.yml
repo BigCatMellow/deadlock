@@ -5,7 +5,7 @@ on:
     paths: [".github/workflows/standalone-consistency.yml", "src/**", "tests/**"]
   pull_request:
     branches: [main]
-    paths: ["src/**", "dist/**", "tests/**", "docs/wiki/art/**", ".github/workflows/standalone-consistency.yml"]
+    paths: ["src/**", "dist/**", "tests/**", "docs/wiki/**", ".github/workflows/standalone-consistency.yml"]
 permissions:
   contents: read
 jobs:
@@ -44,10 +44,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tests/build.py
-      - name: Reject stale standalone HTML
+      - name: Reject stale game snapshot or app builds
         run: |
-          if [ -n "$(git status --porcelain -- dist/Deadlock_Companion.html dist/web)" ]; then
-            git status --short -- dist | head -20
-            echo "::error::Standalone HTML or the web build (dist/web) is stale against the merged source. Rebuild after integrating main before merging."
+          if [ -n "$(git status --porcelain -- src/index.html dist/Deadlock_Companion.html dist/web docs/wiki)" ]; then
+            git status --short -- src/index.html dist docs/wiki | head -20
+            echo "::error::The game snapshot, app builds, or Wiki references are stale. Run python tests/build.py after integrating main."
             exit 1
           fi

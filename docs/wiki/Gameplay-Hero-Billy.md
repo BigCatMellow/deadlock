@@ -7,12 +7,14 @@ Weapon: Close-range automatic. Magazine: 30 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
 | 1 — Bashdown | Bat slam and knockup. |
 | 2 — Rising Ram | Charge and launch a target. |
 | 3 — Blasted | Melee replenishes ammunition and applies wrecked. |
 | 4 — Chain Gang | Chain enemies and pull them inward. |
+<!-- game-data-reference:end -->
 
 **Combat:** Close distance, pressure with gunfire and survive the return damage.
 

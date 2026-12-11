@@ -92,6 +92,10 @@ rule. Do not change existing file ownership or unrelated authorization boundarie
   images and sounds as separate files).
 
 ## Start here
+For balance changes, renames, or other game data updates, follow the
+[game data update procedure](docs/update-game-data.md). It identifies the source files, commands,
+and evidence to include in the PR.
+
 Run `maps resume` first. It shows `.maps\CURRENT.md`, your work and the latest save
 points. Then read `.maps\MISSION.md` and `.maps\roadmap.md`.
 

@@ -7,12 +7,14 @@ Weapon: Precision projectile. Magazine: 15 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Living Ink | Refresh Flow State by casting other abilities. See tooltip for active details. |
-| 2 — Flow State | Paint a trail that aids allies and damages enemies. |
+| 1 — Living Ink | Refresh Flow State by casting other abilities; see tooltip for active details. |
+| 2 — Flow State | Paint a trail that aids allies and damages foes. |
 | 3 — Still Life | Sketch enemies to stun and earn permanent stats. |
 | 4 — Abstract Landscape | Create an obscuring zone that punishes exiting enemies. |
+<!-- game-data-reference:end -->
 
 **Combat:** Play deliberate precision shots alongside ability pressure.
 

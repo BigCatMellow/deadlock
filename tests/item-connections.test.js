@@ -1,6 +1,7 @@
 // Unit checks for item connections: upgrade data integrity and relation shapes.
 const assert = require('assert');
-const { COMPONENTS, UPGRADES, relations } = require('../src/features/item-connections.js');
+const {createRelations} = require('../src/features/item-connections.js');
+const {COMPONENTS, UPGRADES, relations} = createRelations(require('../src/data/items.json'));
 const item = (name, color, tier, tags) => [name, { name, color, tier, tags }];
 const all = new Map([
   item('Extended Magazine', 'Orange', 1, 'ammo magazine'),

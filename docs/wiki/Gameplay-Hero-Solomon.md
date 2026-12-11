@@ -7,12 +7,14 @@ Weapon: Projectile launcher. Magazine: 8 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
 | 1 — Setup Bishop | Place and move diagonal damage zones. |
 | 2 — Kingside Knight | Shield and reposition an ally or yourself. |
 | 3 — Rook Battery | Send bouncing rooks that immobilize. |
 | 4 — Develop Queen | Deploy the queen to control and damage enemies in its area. |
+<!-- game-data-reference:end -->
 
 **Combat:** Use chess-themed control to establish favorable positioning and compound ability pressure.
 

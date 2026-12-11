@@ -7,12 +7,14 @@ Weapon: Burst rifle. Magazine: 29 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
 | 1 — Lightning Ball | Send a moving area-damage orb. |
 | 2 — Static Charge | Apply a delayed area stun. |
 | 3 — Power Surge | Add bouncing electrical damage to weapon bursts. |
 | 4 — Storm Cloud | Channel a large electrical storm. |
+<!-- game-data-reference:end -->
 
 **Combat:** Apply electrical area pressure and use enhanced burst gunfire between casts.
 

@@ -3,31 +3,6 @@
    usability.js renders and never changes app state, storage or routing. */
 (() => {
   'use strict';
-  // Upgrade components (item -> the item(s) it is built from). Source: Deadlock Wiki,
-  // Data:ItemData.json "Components" and Category:Items_with_components, checked 2026-12-10.
-  const COMPONENTS={
-    'Arcane Surge':['Extra Stamina'],'Arctic Blast':['Cold Front'],'Armor Piercer':['High-Velocity Rounds'],
-    'Ballistic Enchantment':['Mystic Expansion'],'Boundless Spirit':['Improved Spirit'],'Burst Fire':['Rapid Rounds'],
-    'Capacitor':['Tesla Bullets'],'Colossus':['Extra Health'],'Crippling Headshot':['Weakening Headshot'],
-    'Crushing Fists':['Melee Charge'],'Cultist Sacrifice':['Monster Rounds'],'Disarming Hex':['Rusted Barrel'],
-    'Divine Barrier':['Guardian Ward'],'Enduring Speed':['Sprint Boots'],'Escalating Exposure':['Mystic Vulnerability'],
-    'Escalating Resilience':['Extended Magazine'],'Express Shot':['High-Velocity Rounds'],'Focus Lens':['Spirit Sap'],
-    'Fortitude':['Extra Health'],'Fury Trance':['Bullet Lifesteal'],'Greater Expansion':['Mystic Expansion'],
-    'Guardian Ward':['Grit'],'Headhunter':['Headshot Booster'],'Healing Nova':['Healing Rite'],
-    'Healing Tempo':['Healing Booster'],'Improved Spirit':['Extra Spirit'],'Indomitable':['Reactive Barrier'],
-    'Infuser':['Spirit Lifesteal'],'Juggernaut':['Enduring Speed'],'Kinetic Dash':['Extra Stamina'],
-    'Leech':['Bullet Lifesteal','Spirit Lifesteal'],'Lifestrike':['Melee Lifesteal'],'Lightning Scroll':['Mystic Slow'],
-    'Mercurial Magnum':['Quicksilver Reload'],'Opening Rounds':['High-Velocity Rounds'],'Point Blank':['Close Quarters'],
-    'Radiant Regeneration':['Mystic Regeneration'],'Rapid Recharge':['Extra Charge'],'Reactive Barrier':['Grit'],
-    'Rescue Beam':['Healing Rite'],'Shadow Weave':['Sprint Boots'],'Sharpshooter':['Long Range','High-Velocity Rounds'],
-    'Spellbreaker':['Debuff Reducer'],'Spirit Rend':['Spirit Shredder'],'Spirit Shielding':['Grit'],
-    'Spirit Snatch':['Spirit Strike'],'Spiritual Overflow':['Spirit Lifesteal'],'Stamina Mastery':['Extra Stamina'],
-    'Superior Cooldown':['Compress Cooldown'],'Superior Duration':['Duration Extender'],'Surge of Power':['Extra Spirit'],
-    'Swift Striker':['Rapid Rounds'],'Tankbuster':['Mystic Burst'],'Titanic Magazine':['Extended Magazine'],
-    'Transcendent Cooldown':['Superior Cooldown'],'Trophy Collector':['Sprint Boots'],'Unstoppable':['Debuff Reducer'],
-    'Vampiric Burst':['Bullet Lifesteal'],'Vortex Web':['Slowing Hex'],'Weapon Shielding':['Grit'],
-    'Weighted Shots':['Slowing Bullets']
-  };
   // Tag words too broad to call two items alike on their own.
   const BROAD=new Set(['weapon','spirit','damage','ability','legendary','synergy','survival','sustain','support','on','hit','close','range','area','power','resistance','anti']);
   // Suggested pairings: an item with the first word works with items carrying any listed word.
@@ -40,27 +15,36 @@
     slow:['crowd','control'],shred:['burst','headshot'],stamina:['mobility'],mobility:['stamina']
   };
   const words=i=>String(i.tags||'').toLowerCase().split(/\s+/).filter(Boolean);
-  const UPGRADES={};
-  for(const [up,parts] of Object.entries(COMPONENTS))for(const part of parts)(UPGRADES[part]=UPGRADES[part]||[]).push(up);
-  function relations(name,all){
-    const item=all.get(name);if(!item)return null;
-    const from=(COMPONENTS[name]||[]).filter(n=>all.has(n)),into=(UPGRADES[name]||[]).filter(n=>all.has(n));
-    const taken=new Set([name,...from,...into]);
-    const own=words(item),key=own.filter(w=>!BROAD.has(w));
-    const similar=[...all.values()].filter(o=>!taken.has(o.name)).map(o=>{
-      const ow=new Set(words(o));const shared=key.filter(w=>ow.has(w)).length;
-      return {name:o.name,shared,score:shared*10+(o.color===item.color?3:0)-Math.abs((o.tier||0)-(item.tier||0))};
-    }).filter(r=>r.shared>0).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).slice(0,4).map(r=>r.name);
-    similar.forEach(n=>taken.add(n));
-    const wants=new Set(own.flatMap(w=>WORKS[w]||[]));
-    // Debuffs that reduce an enemy stat (e.g. fire rate reduction) are not pairings.
-    const works=wants.size?[...all.values()].filter(o=>!taken.has(o.name)&&!words(o).includes('reduction')).map(o=>{
-      const hits=words(o).filter(w=>wants.has(w)).length;
-      return {name:o.name,hits,score:hits*10-Math.abs((o.tier||0)-(item.tier||0))};
-    }).filter(r=>r.hits>0).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).slice(0,4).map(r=>r.name):[];
-    return {from,into,similar,works};
+  function createRelations(catalog){
+    // Upgrade components use stable item IDs in the shared snapshot.
+    const names=new Map(catalog.map(item=>[item.id,item.name]));
+    const COMPONENTS=Object.fromEntries(catalog.filter(item=>item.components?.length).map(
+      item=>[item.name,item.components.map(id=>names.get(id))]
+    ));
+    const UPGRADES={};
+    for(const [up,parts] of Object.entries(COMPONENTS))for(const part of parts)(UPGRADES[part]=UPGRADES[part]||[]).push(up);
+    function relations(name,all){
+      const item=all.get(name);if(!item)return null;
+      const from=(COMPONENTS[name]||[]).filter(n=>all.has(n)),into=(UPGRADES[name]||[]).filter(n=>all.has(n));
+      const taken=new Set([name,...from,...into]);
+      const own=words(item),key=own.filter(w=>!BROAD.has(w));
+      const similar=[...all.values()].filter(o=>!taken.has(o.name)).map(o=>{
+        const ow=new Set(words(o));const shared=key.filter(w=>ow.has(w)).length;
+        return {name:o.name,shared,score:shared*10+(o.color===item.color?3:0)-Math.abs((o.tier||0)-(item.tier||0))};
+      }).filter(r=>r.shared>0).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).slice(0,4).map(r=>r.name);
+      similar.forEach(n=>taken.add(n));
+      const wants=new Set(own.flatMap(w=>WORKS[w]||[]));
+      // Debuffs that reduce an enemy stat (e.g. fire rate reduction) are not pairings.
+      const works=wants.size?[...all.values()].filter(o=>!taken.has(o.name)&&!words(o).includes('reduction')).map(o=>{
+        const hits=words(o).filter(w=>wants.has(w)).length;
+        return {name:o.name,hits,score:hits*10-Math.abs((o.tier||0)-(item.tier||0))};
+      }).filter(r=>r.hits>0).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).slice(0,4).map(r=>r.name):[];
+      return {from,into,similar,works};
+    }
+    return {COMPONENTS,UPGRADES,relations};
   }
-  if(typeof module==='object'&&module.exports){module.exports={COMPONENTS,UPGRADES,relations};return}
+  if(typeof module==='object'&&module.exports){module.exports={createRelations};return}
+  const {relations}=createRelations(items);
 
   const LABEL={from:'Builds from',into:'Upgrades into',similar:'Similar',works:'Works with'};
   // collapsed: the panel is tucked into a small bar; the highlights stay. Kept while browsing.

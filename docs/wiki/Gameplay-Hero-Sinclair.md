@@ -7,12 +7,14 @@ Weapon: Burst projectile rifle. Magazine: 16 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
 | 1 — Vexing Bolt | Guide a magical bolt. |
 | 2 — Spectral Assistant | Deploy a shooting decoy and swap with it. |
 | 3 — Rabbit Hex | Transform enemies and restrict actions. |
 | 4 — Audience Participation | Copy an enemy ultimate. |
+<!-- game-data-reference:end -->
 
 **Combat:** Use spells and copied abilities creatively. Keep enough cooldown and safety to adapt.
 

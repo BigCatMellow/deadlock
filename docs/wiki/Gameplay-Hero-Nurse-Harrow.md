@@ -7,12 +7,14 @@ Weapon: Syringe projectile rifle. Magazine: 11 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
 | 1 — Leech Therapy | Apply damaging leeches that shorten buffs. |
 | 2 — Wretched Vapors | Accelerate an ally while delaying incoming damage. |
-| 3 — Healing Needles | Shoot healing syringes. Damage replenishes charges. |
+| 3 — Healing Needles | Shoot healing syringes; damage replenishes charges. |
 | 4 — Lurking Terrors | Channel fear and restrict movement. |
+<!-- game-data-reference:end -->
 
 **Combat:** Alternate damaging enemies with healing allies. Position for both lines of fire.
 

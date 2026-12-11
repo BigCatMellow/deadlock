@@ -7,12 +7,14 @@ Weapon: Energy pistol. Magazine: 20 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
 | 1 — Kinetic Pulse | Ground wave knocks targets upward. |
 | 2 — Quantum Entanglement | Teleport yourself or nearby allies. |
 | 3 — Rejuvenating Aurora | Channel group healing. |
 | 4 — Singularity | Pull and stun enemies in a black hole. |
+<!-- game-data-reference:end -->
 
 **Combat:** Keep healing and relocation available. Save major control for grouped opponents.
 

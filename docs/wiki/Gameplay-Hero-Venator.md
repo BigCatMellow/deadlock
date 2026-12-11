@@ -7,12 +7,14 @@ Weapon: Automatic crossbow / carbine. Magazine: 33 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
 | 1 — Consecrating Grenade | Burn enemies and cut healing. |
 | 2 — Gutshot | Knock enemies back with a shotgun. |
 | 3 — Hex-Lined Snap Trap | Immobilize and reveal a target. |
 | 4 — Ira Domini | Load three powerful stakes with a finishing shot. |
+<!-- game-data-reference:end -->
 
 **Combat:** Use consistent carbine fire and combat tools to maintain pressure.
 

@@ -2,6 +2,8 @@
 import json
 import re, shutil, subprocess, sys
 from pathlib import Path
+from game_data import load, render
+from game_wiki import render_pages
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
@@ -11,6 +13,14 @@ def check(ok, msg):
     if not ok: fails.append(msg)
 
 html = (SRC / "index.html").read_text(encoding="utf-8")
+snapshot = None
+try:
+    snapshot = load()
+    check(html == render(html, snapshot), "app snapshot matches src/data (rebuild with python tests/build.py)")
+    stale = [path.name for path, _ in render_pages(snapshot)]
+    check(not stale, f"Wiki references match src/data (stale: {', '.join(stale) or 'none'})")
+except ValueError as error:
+    check(False, str(error))
 companion_css = (SRC / "fx" / "companion.css").read_text(encoding="utf-8")
 check(html.index('fx/companion.css"') < html.index("</head>"), "final stylesheet is loaded before body render")
 check("companion-booting" in html, "first-paint initialization guard")
@@ -25,8 +35,8 @@ for name in ("scene.css", "scene.js", "motion.css", "motion.js"):
 
 wf = SRC / "features" / "weapon-feel.js"
 check(wf.is_file() and 'features/weapon-feel.js"' in html, "weapon-feel data exists and loads before the app")
-if wf.is_file():
-    ids = set(re.findall(r'"id": "([a-z-]+)"', html))
+if wf.is_file() and snapshot is not None:
+    ids = {hero["id"] for hero in snapshot["heroes"]}
     keys = set(re.findall(r"^\s+'([a-z-]+)':\s+F\(", wf.read_text(encoding="utf-8"), re.M))
     check(not re.search(r'Team Fortress|Apex|Call of Duty|Halo|Overwatch|Quake|DOOM|Counter-Strike', wf.read_text(encoding='utf-8')), 'gun profiles reference no other games')
     check(ids and ids == keys, f"every hero has a weapon-feel entry (missing {sorted(ids-keys)}, extra {sorted(keys-ids)})")

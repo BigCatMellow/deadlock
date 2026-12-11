@@ -20,15 +20,13 @@
   if(supportsPopover)tip.setAttribute('popover','manual');
   document.body.append(tip);
   // Styles are loaded once from fx/companion.css before rendering.
-  // Default item stat snapshot, checked 2026-12-08 against each item's existing Deadlock Wiki URL.
-  // Unverified items use the existing qualitative effect; never infer numbers from category or tier.
-  const itemStats={"Close Quarters":[["+20%","Melee resistance"],["+20%","Weapon damage within 15 m"]],"Extended Magazine":[["+30%","Max ammo"],["+8%","Weapon damage"]],"Extra Health":[["+210","Bonus health"]],"Extra Spirit":[["+10","Spirit power"]],"High-Velocity Rounds":[["+45%","Bullet velocity"],["+8%","Weapon damage"]],"Rapid Rounds":[["+9%","Fire rate"]]};
+  const statDate = new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
   let anchor=null,shownName='',timer=null,pointerKind='mouse';
   const target=e=>e instanceof Element?e.closest('button[data-item],button[data-item-tip],button[data-ability-tip]'):null;
   // data-tip-hover="off": details open on click/tap only (no hover or focus pop-ups), and stay
   // open until the player clicks elsewhere, presses Escape or clicks the same item again.
   const clickOnly=b=>b?.dataset.tipHover==='off';
-  const itemFor=b=>b&&I.get(b.dataset.itemTip||b.dataset.item);
+  const itemFor=b=>b&&findItem(b.dataset.itemTip||b.dataset.item);
   const contentFor=b=>b?.dataset.abilityTip?{name:b.dataset.abilityTip,effect:b.dataset.abilityEffect,ability:true}:itemFor(b);
   const node=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n};
   function clearTimer(){if(timer!==null){clearTimeout(timer);timer=null}}
@@ -68,12 +66,13 @@
         pairing.append(node('strong','','Pairs with '+b.dataset.pairingAbility),node('p','',b.dataset.pairingReason));
         tip.append(pairing);
       }
-      const stats=itemStats[item.name];
+      const stats=item.stats;
       if(stats){
         const list=node('dl','tip-stats');
         for(const [value,label] of stats){list.append(node('dt','',label),node('dd','',value))}
         tip.append(list);
-        tip.append(node('p','tip-note','Default stats · Dec 8, 2026 snapshot'));
+        const verified = new Date(item.statsVerifiedOn + 'T00:00:00Z');
+        tip.append(node('p','tip-note','Default stats · '+statDate.format(verified)+' snapshot'));
       }else tip.append(node('p','tip-note',item.limited?'Exact effect or trigger not verified.':'Exact numerical stats not yet verified.'));
       // Same way to the full item details as the Items page's flipped card: a Details button.
       if(!modal&&typeof openItem==='function'){
