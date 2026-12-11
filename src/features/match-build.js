@@ -193,7 +193,7 @@
       const extra=make('details','mb-stage');extra.append(make('summary','',extraOwned.length+' owned outside this build'),itemGrid(extraOwned,owned,'extra',{kind:'tile'},'mb-grid mb-tiles'));root.append(extra);
     }
     root.append(summary);
-    root.append(make('p','mb-note','Tap an item for its details; tap the circle to mark it owned. Marks stay on this device until reset. Best fit and More good picks are ranked from this hero\'s traits and item tags, not a fixed purchase order or playtested. Check the shop offer and live tooltips.'));
+    root.append(make('p','mb-note','Tap an item for details. Tap the circle to mark it owned.'));
     // Keep keyboard focus on the equivalent item after rerender; do not jump the page.
     if(focus){
       let targetNode=focus.filter?input:focus.reset?reset:[...root.querySelectorAll('[data-match-name]')].find(el=>el.dataset.matchName===focus.name&&el.dataset.matchGroup===focus.group);
