@@ -14,6 +14,7 @@ PAGE_DIR = ROOT / "wiki"
 LINK = re.compile(r"\]\((Gameplay-[A-Za-z0-9-]+)(?:\.md)?(#[^)]*)?\)")
 START = "<!-- deadlock-companion: homepage start -->"
 END = "<!-- deadlock-companion: homepage end -->"
+SUPPLEMENTAL = ("MOBA-Fundamentals", "Rotation-practice")
 
 
 def git(*args, cwd):
@@ -142,12 +143,13 @@ def main():
     source_home = rewrite((PAGE_DIR / "Home.md").read_text(encoding="utf-8"), names)
 
     supplemental = "MOBA-Fundamentals"
-    supplement_text = rewrite((PAGE_DIR / (supplemental + ".md")).read_text(encoding="utf-8"), names)
-    assert supplement_text.startswith(MARKER)
-    projected[supplemental] = supplement_text
+    for name in SUPPLEMENTAL:
+        supplement_text = rewrite((PAGE_DIR / (name + ".md")).read_text(encoding="utf-8"), names)
+        assert supplement_text.startswith(MARKER)
+        projected[name] = supplement_text
     if args.fundamentals_only:
         assert not args.sidebar_only and not args.art_only
-        publish_fundamentals(supplemental, supplement_text, args.push)
+        publish_fundamentals(supplemental, projected[supplemental], args.push)
         return
 
     baseline = dict(projected)
@@ -200,7 +202,7 @@ def main():
         old = set(pages) & set(before)
         new = set(projected) & set(before)
         assert not old or old == set(pages), "Partial legacy Wiki"
-        assert not new or new == set(projected) or new == set(projected) - {supplemental}, "Partial concise Wiki or name collision"
+        assert not new or set(names.values()) <= new <= set(projected), "Partial concise Wiki or name collision"
         assert not (old and new), "Both naming schemes exist"
         targets = set(projected)
         for n, p in before.items():
@@ -246,14 +248,14 @@ def main():
             for target in re.findall(r"\]\(([A-Za-z0-9-]+)(?:#[^)]*)?\)", content):
                 assert target in existing, f"Broken link: {n} -> {target}"
         assert not set(pages) & existing
-        assert len(targets & existing) == 68
+        assert len(targets & existing) == len(projected)
         publish_sidebar(repo, names)
         publish_footer(repo, names)
         paths = {n + ".md" for n in old | targets | {"Home", "_Sidebar", "_Footer"}}
         git("add", "-A", "--", *sorted(paths), cwd=repo)
         changed = set(git("diff", "--cached", "--no-renames", "--name-only", cwd=repo).splitlines())
         assert changed <= paths
-        print(f"Verified 68 concise pages, 44 hero pages, all managed navigation links; migrated {len(old)} legacy pages.")
+        print(f"Verified {len(projected)} concise pages, 44 hero pages, all managed navigation links; migrated {len(old)} legacy pages.")
         print(git("diff", "--cached", "--stat", cwd=repo) or "No changes.")
         if not args.push or not changed:
             return

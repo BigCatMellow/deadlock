@@ -42,7 +42,7 @@ def main():
     _, pages = projection()
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        for name in ['Home', 'Wraith', 'Paradox', 'Practice-and-evaluation', 'Item-reference']:
+        for name in ['Home', 'Wraith', 'Paradox', 'Practice-and-evaluation', 'Item-reference', 'Rotation-practice']:
             for theme in ['light', 'dark']:
                 for width in [1200, 390]:
                     page = browser.new_page(viewport={'width': width, 'height': 1000})
@@ -58,8 +58,17 @@ def main():
         page.locator('a[href="#part-11--team-fights"]').click()
         page.locator('#part-11--team-fights + details > summary').click()
         assert page.locator('#part-11--team-fights + details').get_attribute('open') is not None
+        page.goto(preview('Rotation-practice', pages['Rotation-practice'], 'light').as_uri())
+        assert page.locator('details[open]').count() == 0
+        explanation = page.get_by_text('With these facts, stay for the immediate wave and help protect the right lane.', exact=True)
+        assert not explanation.is_visible()
+        page.get_by_text('Hint 1 — One diagnostic question', exact=True).click()
+        assert page.get_by_text('What happens in the right lane immediately after you leave?', exact=True).is_visible()
+        assert not explanation.is_visible()
+        page.get_by_text('Worked explanation — Open after your attempt', exact=True).click()
+        assert explanation.is_visible()
         browser.close()
-    print('PASS: 20 rendered layouts; images load, pages fit both widths, and section disclosures work.')
+    print('PASS: 24 rendered layouts; images load, pages fit both widths, and section disclosures work.')
 
 
 if __name__ == '__main__':

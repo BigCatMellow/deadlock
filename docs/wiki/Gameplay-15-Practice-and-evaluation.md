@@ -29,6 +29,8 @@ A readiness check is a practice aid, not proof of mastery. You do not need perfe
 
 Use bot matches when you need more time. Practice complex movement and combinations separately from your main match goal.
 
+[Practice a rotation decision](Rotation-practice): attempt a situation, use optional help, then try changed cases.
+
 ### 15.2 Learn from the match you have
 
 Good team play depends on people being close enough, ready, and willing to act. A ping communicates a plan. It does not confirm help.

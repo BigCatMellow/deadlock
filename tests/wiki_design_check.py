@@ -20,7 +20,8 @@ def projection():
     raw = {p.stem: p.read_text() for p in pub.PAGE_DIR.glob('Gameplay-*.md')}
     names = {n: pub.name_for(n) for n in raw}
     baseline = {names[n]: pub.rewrite(t, names) for n, t in raw.items()}
-    baseline['MOBA-Fundamentals'] = pub.rewrite((pub.PAGE_DIR / 'MOBA-Fundamentals.md').read_text(), names)
+    for name in pub.SUPPLEMENTAL:
+        baseline[name] = pub.rewrite((pub.PAGE_DIR / (name + '.md')).read_text(), names)
     pages, home = pub.Artwork().project(baseline, pub.rewrite((pub.PAGE_DIR / 'Home.md').read_text(), names))
     pages['Home'] = home
     pages['_Sidebar'] = pub.rewrite((pub.PAGE_DIR / '_Sidebar.md').read_text(), names).replace('](Home.md)', '](Home)')
@@ -34,7 +35,7 @@ def slug(text):
 
 def main():
     baseline, pages = projection()
-    assert len(pages) == 71
+    assert len(pages) == 72
     for name, text in pages.items():
         assert text.count('<details>') == text.count('</details>'), name
         assert not re.search(r'<script|<style|\sstyle=|\son\w+=', text, re.I), name
@@ -88,7 +89,7 @@ def main():
             pass
         else:
             raise AssertionError('Unmanaged footer was overwritten')
-    print('PASS: 71 pages, all local links/anchors, retained lesson text, 44 hero headers, 176 unchanged embedded ability icons, and footer collision protection.')
+    print('PASS: 72 pages, all local links/anchors, retained lesson text, 44 hero headers, unchanged embedded icons, and footer collision protection.')
 
 
 if __name__ == '__main__':
