@@ -148,7 +148,7 @@
       const on = b.getAttribute('aria-pressed') === 'true';
       const name = (b.getAttribute('aria-label') || '').replace(/^(Remove|Save)\s+/, '').replace(/\s+favorite$/, '');
       const art=b.closest('.tile,.profile-head,.hero-banner')?.querySelector('.hero-art img.ready');
-      if(on)toast({key:'fav',title:name,sub:'Added to favorites',img:art?.currentSrc||'',stamp:{text:'★ Favorite',ink:'var(--orange)'}});
+      if(on)toast({key:'fav',title:name,sub:'Added to favorites',img:art?.currentSrc||''}); // the FAVORITE stamp lands on their picture (favorite-stamp.js)
       else toast({key:'fav',title:name,sub:'Removed from favorites',icon:'☆'});
       if (!still()) {
         b.classList.remove('fx-pop'); void b.offsetWidth; b.classList.add('fx-pop');
