@@ -212,6 +212,10 @@ with sync_playwright() as p:
         assert page.locator("#profile .tabbar button").evaluate_all("bs => bs.map(b => b.dataset.tab)") == ["abilities","builds","overview"]
         assert page.locator("#profile .tabbar button[aria-pressed='true']").get_attribute("data-tab") == "abilities"
         assert len(set(round(b["y"]) for b in [page.locator("#profile .tabbar button").nth(i).bounding_box() for i in range(3)])) == 1
+        # The three tabs share the full width equally.
+        bar = page.locator("#profile .tabbar").bounding_box()
+        widths = [page.locator("#profile .tabbar button").nth(i).bounding_box()["width"] for i in range(3)]
+        assert max(widths) - min(widths) < 1.5 and sum(widths) > bar["width"] - 8, (widths, bar)
         page.evaluate("go('heroes')")
         card.locator('[data-go="hero/wraith/builds"]').click()
         page.locator(".mb-root").wait_for()
