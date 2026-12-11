@@ -66,6 +66,21 @@ def push_changes(repo, message):
     print(f"Verified remote Wiki revision: {local}")
 
 
+def publish_footer(repo, names):
+    marker = "<!-- deadlock-companion: managed footer -->"
+    path = repo / "_Footer.md"
+    source = (PAGE_DIR / "_Footer.md").read_text(encoding="utf-8")
+    assert source.startswith(marker)
+    assert not path.is_symlink(), "Symlink footer: reconcile before replacing"
+    if path.exists():
+        assert not path.is_symlink() and path.read_text(encoding="utf-8").startswith(marker), "Unmanaged footer: reconcile before replacing"
+    content = rewrite(source, names)
+    existing = {p.stem for p in repo.glob("*.md")}
+    targets = set(re.findall(r"\]\(([A-Za-z0-9-]+)\)", content))
+    assert targets <= existing, f"Broken footer links: {targets - existing}"
+    path.write_text(content, encoding="utf-8")
+
+
 def publish_fundamentals(name, content, push):
     """Add one beginner guide and two links without replacing existing live pages."""
     with tempfile.TemporaryDirectory(prefix="deadlock-fundamentals-") as tmp:
@@ -233,7 +248,8 @@ def main():
         assert not set(pages) & existing
         assert len(targets & existing) == 68
         publish_sidebar(repo, names)
-        paths = {n + ".md" for n in old | targets | {"Home", "_Sidebar"}}
+        publish_footer(repo, names)
+        paths = {n + ".md" for n in old | targets | {"Home", "_Sidebar", "_Footer"}}
         git("add", "-A", "--", *sorted(paths), cwd=repo)
         changed = set(git("diff", "--cached", "--no-renames", "--name-only", cwd=repo).splitlines())
         assert changed <= paths

@@ -1,0 +1,2206 @@
+{
+  "purpose": "Wiki nameplates and ability icons readable in both GitHub themes",
+  "permission": "Owner-approved noncommercial fan work; Valve artwork remains Valve property. See AGENTS.md and original asset manifests.",
+  "assets": [
+    {
+      "key": "nameplate:Apollo",
+      "path": "docs/wiki/art/field-guide/nameplates/apollo.svg",
+      "sha256": "1ef7890b05361e9cb50c40af86616d317457fa641d7f797e0af3c55eaceebb92",
+      "source_path": "docs/wiki/art/hero-wordmarks/apollo/name.svg",
+      "source_sha256": "946bfda4dcadf42628654baab7603229d3ad21e9107f264ad81b1d9ed052f2bb",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/fencer.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Billy",
+      "path": "docs/wiki/art/field-guide/nameplates/billy.svg",
+      "sha256": "fffd9729346d03ef7dfdd7b7092f13955357bc154d13c2159a101dc0d9b51574",
+      "source_path": "docs/wiki/art/hero-wordmarks/billy/name.svg",
+      "source_sha256": "cddf7450222fb2202c121ffadbb38171a8a76419822794e22888859905e0c74e",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/billy.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Calico",
+      "path": "docs/wiki/art/field-guide/nameplates/calico.svg",
+      "sha256": "46ee329e17f49f0a3d2285ccc53547eae316ad8420e66c9f1500a7f47f6d16f0",
+      "source_path": "docs/wiki/art/hero-wordmarks/calico/name.svg",
+      "source_sha256": "ee38e97e143712f131647f45d9c99aed8cbf6fcb5f70252db6395e19a1cc6b46",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/calico.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Drifter",
+      "path": "docs/wiki/art/field-guide/nameplates/drifter.svg",
+      "sha256": "8586d21a6a00c4984681e532f102fb2f128f8e0b6319159cbca7a8cb771eb116",
+      "source_path": "docs/wiki/art/hero-wordmarks/drifter/name.svg",
+      "source_sha256": "f0f9d9a4184564da652316f59bbd6fe6443dbb190e8ca85ec1bb3de61a3ede46",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/drifter.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Dynamo",
+      "path": "docs/wiki/art/field-guide/nameplates/dynamo.svg",
+      "sha256": "7b941ba29a47e33d8c613fdff7b0236eb660a0148989f19cfc4ae8e118f0027e",
+      "source_path": "docs/wiki/art/hero-wordmarks/dynamo/name.svg",
+      "source_sha256": "91f7db4b56bde49dfdf9421912fe6fde978f2957035afd237df21249f8d6377f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/dynamo.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Grey Talon",
+      "path": "docs/wiki/art/field-guide/nameplates/grey-talon.svg",
+      "sha256": "8a1bbba8767fdf125a23694c5ac1ba23127271ef1d6072e95925f16b6f14df43",
+      "source_path": "docs/wiki/art/hero-wordmarks/grey-talon/name.svg",
+      "source_sha256": "536350c3cff990bcf34105e76ee35bddf4e8b55a7d517d9e5e16bc72d24135ee",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/grey_talon.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Haze",
+      "path": "docs/wiki/art/field-guide/nameplates/haze.svg",
+      "sha256": "50af06d6ec356700c8eccb4c7153a0712f3a8e4355be1690cc74af4be347e633",
+      "source_path": "docs/wiki/art/hero-wordmarks/haze/name.svg",
+      "source_sha256": "f6f916f3d8de972c21e47249d8d142456c2633caab7fdfab44a3ce9b9841d4a1",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/haze.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Ivy",
+      "path": "docs/wiki/art/field-guide/nameplates/ivy.svg",
+      "sha256": "b97eee688993c7d3957d2cae06dd1d719caa81920b7105d4e54aa4e5f39c7eba",
+      "source_path": "docs/wiki/art/hero-wordmarks/ivy/name.svg",
+      "source_sha256": "117f5e03113cc9626a8290cddaea823a209e65aa87cf426774bb95162c8fed85",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/ivy.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Kelvin",
+      "path": "docs/wiki/art/field-guide/nameplates/kelvin.svg",
+      "sha256": "815d85e38c734e7475443d94acf9ed84d7cff4b75608846bd454e02bcb49ffaf",
+      "source_path": "docs/wiki/art/hero-wordmarks/kelvin/name.svg",
+      "source_sha256": "8ca8c45b8dccba0f34f578877d72646d17a5bf2df933a01b35bdb405df0cd801",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/kelvin.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Lash",
+      "path": "docs/wiki/art/field-guide/nameplates/lash.svg",
+      "sha256": "dfc96af91eed90a5d77e3545d2dec9ab283f548e3bc35965a6cdb493f49785aa",
+      "source_path": "docs/wiki/art/hero-wordmarks/lash/name.svg",
+      "source_sha256": "686ce4e996b218ec915f74e438cd6432cd2054fcf80ade6361b8d2797e8b7ffc",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/lash.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Mina",
+      "path": "docs/wiki/art/field-guide/nameplates/mina.svg",
+      "sha256": "0365e9206c897388e45685c1dabeaba1a7f18f70d234cba93436eb1983aef500",
+      "source_path": "docs/wiki/art/hero-wordmarks/mina/name.svg",
+      "source_sha256": "5008bf28938b32c99eb16acb9d95e1fa1f01c565ee02236f71829c4862de7939",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/mina.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Mirage",
+      "path": "docs/wiki/art/field-guide/nameplates/mirage.svg",
+      "sha256": "d0dbcbaa6ace805c4f64e99d617ef794ac52ff9c8edf70f96e1d1bae5f2f5981",
+      "source_path": "docs/wiki/art/hero-wordmarks/mirage/name.svg",
+      "source_sha256": "50a659cc796992a4ea8523019da2060e7545c4c9b47b2d46224087d1b9990fdb",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/mirage.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Mo & Krill",
+      "path": "docs/wiki/art/field-guide/nameplates/mo-krill.svg",
+      "sha256": "378c1461963d74634b9b6ef1ee0457e6c26fe820fcd4b3338c02618cd67da581",
+      "source_path": "docs/wiki/art/hero-wordmarks/mo-krill/name.svg",
+      "source_sha256": "108ad158dfc5f0d37156aa9b3b0f0ef3587aabcbc667b6e5f757ba2ad5989548",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/mo_krill.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Paradox",
+      "path": "docs/wiki/art/field-guide/nameplates/paradox.svg",
+      "sha256": "e274db423d401832c1f68eb2e49f89c05595264d08b124d17f893cc39dbe8c95",
+      "source_path": "docs/wiki/art/hero-wordmarks/paradox/name.svg",
+      "source_sha256": "af015f4a0311c82c0805f58a10e033074e9ca651036b819cc851175a5a245295",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/paradox.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Pocket",
+      "path": "docs/wiki/art/field-guide/nameplates/pocket.svg",
+      "sha256": "5e9c9d8668b7366ad0aef83f9f1bdf85ca7be47770e59b4779e229b10c07d9b7",
+      "source_path": "docs/wiki/art/hero-wordmarks/pocket/name.svg",
+      "source_sha256": "848646d9ef056712209a1acfd57ba438ed6290ca978182a79b9958d43a895656",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/pocket.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Rem",
+      "path": "docs/wiki/art/field-guide/nameplates/rem.svg",
+      "sha256": "b94885cfad4f5d10829cdaddbde8a315d1a9472d0102fe8ad4a277074dfe566d",
+      "source_path": "docs/wiki/art/hero-wordmarks/rem/name.svg",
+      "source_sha256": "9896e32b694363e512a1a98a1d1aa880cae30fe032043eebca090ec8b3f2e197",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/familiar.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Seven",
+      "path": "docs/wiki/art/field-guide/nameplates/seven.svg",
+      "sha256": "a1417a95221061db11beb034f53ebed04c013ede29e5c485781f5333b1b84d56",
+      "source_path": "docs/wiki/art/hero-wordmarks/seven/name.svg",
+      "source_sha256": "4f2d40c888184b3bbfda4609333e7c6e4ff40df3effa740ff7984136c6d3519e",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/seven.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Sinclair",
+      "path": "docs/wiki/art/field-guide/nameplates/sinclair.svg",
+      "sha256": "6e0336c9ab453beea2466adbcd37df36437238754f3c4dd6bf1345ab7c5f5445",
+      "source_path": "docs/wiki/art/hero-wordmarks/sinclair/name.svg",
+      "source_sha256": "7f7aa66c7c05558fc7faf425deef62d1332630970f584b8030815f8b4bbc0993",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/sinclair.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:The Doorman",
+      "path": "docs/wiki/art/field-guide/nameplates/the-doorman.svg",
+      "sha256": "ffa8d1c486678ed6729c94bf198a57210580f72e72107dd20ae73f069b79b944",
+      "source_path": "docs/wiki/art/hero-wordmarks/the-doorman/name.svg",
+      "source_sha256": "878325e4517179116cb2556311e8c0356e88c8850c8867d2b947673ad8a7ba54",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/doorman.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Vindicta",
+      "path": "docs/wiki/art/field-guide/nameplates/vindicta.svg",
+      "sha256": "c76138543e04a2dae82a6315498daeea97c3530bff7bb26deef94d45d42d1ef6",
+      "source_path": "docs/wiki/art/hero-wordmarks/vindicta/name.svg",
+      "source_sha256": "d7cc0ae8c27ddf1f40bcd3beeea6ce46da81507cf7a41b6f38153e89cedcd68c",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/vindicta.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Viscous",
+      "path": "docs/wiki/art/field-guide/nameplates/viscous.svg",
+      "sha256": "17bed1f2896ff46e0537bdf0f43f8feb80359e01b245a897e9c4c591fd51a780",
+      "source_path": "docs/wiki/art/hero-wordmarks/viscous/name.svg",
+      "source_sha256": "87ab2ca964bd0648760e67a6898a2529e32435ada8fc11228d085a3c77902ad3",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/viscous.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Vyper",
+      "path": "docs/wiki/art/field-guide/nameplates/vyper.svg",
+      "sha256": "b75eec3294d0df663d055b215044961b8d1e7946daeaca2e1f90ee0175b3ec5b",
+      "source_path": "docs/wiki/art/hero-wordmarks/vyper/name.svg",
+      "source_sha256": "4627765a074556b64880dd7b4915c15d8569cb063c40a7c56d0fb97656362d67",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/vyper.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Warden",
+      "path": "docs/wiki/art/field-guide/nameplates/warden.svg",
+      "sha256": "c35986b86041c63afecefe9e13594f168e352ddbdf693f8e1a09b841dcd62909",
+      "source_path": "docs/wiki/art/hero-wordmarks/warden/name.svg",
+      "source_sha256": "b141380280b7ec6b077e2b32184f73a02a0410bd1c4305f22929a9b636859da6",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/warden.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Abrams",
+      "path": "docs/wiki/art/field-guide/nameplates/abrams.svg",
+      "sha256": "3452e737e09cd1a60bb23b1429d219cb46a20d30d6e0cf0896f0352d87d06b17",
+      "source_path": "docs/wiki/art/hero-wordmarks/abrams/name.svg",
+      "source_sha256": "31314bef2fd6b5e008d0ad3d52f63376e014aeb4bd928912fe747d9b5a34a9f0",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/abrams.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Baba",
+      "path": "docs/wiki/art/field-guide/nameplates/baba.svg",
+      "sha256": "ad949bc3b2b2d96f32dba94df30616d6a58b35324cd902dc5019a7b0a1c344df",
+      "source_path": "docs/wiki/art/hero-wordmarks/baba/name.svg",
+      "source_sha256": "0cb75ffe2ff24976a9e746176a6bbae693bf5294d039a64fa6f06cfaf403e422",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/baba.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Bebop",
+      "path": "docs/wiki/art/field-guide/nameplates/bebop.svg",
+      "sha256": "2c7cc6470e6a68580dff24f5de074f8fab7253bf1c33d6fe7c6d00c67f970de0",
+      "source_path": "docs/wiki/art/hero-wordmarks/bebop/name.svg",
+      "source_sha256": "6b8928603b08b1681e4d9cea1daf2e2512d0e008de7136cee3c04351b7c920c1",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/bebop.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Celeste",
+      "path": "docs/wiki/art/field-guide/nameplates/celeste.svg",
+      "sha256": "feff24e224bb718de094c4ae6427481984574209d9c8ca7a80b0af74050affc9",
+      "source_path": "docs/wiki/art/hero-wordmarks/celeste/name.svg",
+      "source_sha256": "f22621a77494dc3be5942f82f444d4a17d0dc7aeeb059497af34cd5c749e8721",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/unicorn.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Deadman Danny",
+      "path": "docs/wiki/art/field-guide/nameplates/deadman-danny.svg",
+      "sha256": "f934e7a9db4417ea4e0da017d0709ac1dbffa60bde8ebcb461c121dafea2b5af",
+      "source_path": "docs/wiki/art/hero-wordmarks/deadman-danny/name.svg",
+      "source_sha256": "09a98632a7cda08d2ee1563b0206be3a86850582eded332e4eab4b56f9ec9f67",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/deadpack.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Graves",
+      "path": "docs/wiki/art/field-guide/nameplates/graves.svg",
+      "sha256": "3d8301235bad7ca974e27a0e4f7d62101571c21ed7eadada8aabbf0cd2382376",
+      "source_path": "docs/wiki/art/hero-wordmarks/graves/name.svg",
+      "source_sha256": "5ce87aee5848f98dfb469da36d1d9ec5e0e983848d242ec35cf20c03d8b7bd0e",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/necro.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Holliday",
+      "path": "docs/wiki/art/field-guide/nameplates/holliday.svg",
+      "sha256": "1aaeaa4ee6ea48cc7f00f8621619fa687e9f782631dd2a2fbdf08ecd2fc10dba",
+      "source_path": "docs/wiki/art/hero-wordmarks/holliday/name.svg",
+      "source_sha256": "c9916a88cf198958a4ca2792d8881decf6306bb1f66cd82a8f66a7f002db74ff",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/holliday.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Infernus",
+      "path": "docs/wiki/art/field-guide/nameplates/infernus.svg",
+      "sha256": "1db0877009a61a01f327ffb98a09917cf9ca63bfec2cb63cea34b1a44e93fd29",
+      "source_path": "docs/wiki/art/hero-wordmarks/infernus/name.svg",
+      "source_sha256": "f6a40b98260d07c274e0e52d7c8d058098e14e0eb8e7f005a4095fdf91c2cff1",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/infernus.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Lady Geist",
+      "path": "docs/wiki/art/field-guide/nameplates/lady-geist.svg",
+      "sha256": "2745bbf4bf6d3d47e3fa3bf9e87df190b9cde7262bd7df3774bf7b7621cf6f55",
+      "source_path": "docs/wiki/art/hero-wordmarks/lady-geist/name.svg",
+      "source_sha256": "15c5bc06b68d4591197ef8a91ce25adac3ba911af6121cf833676674d2b889b9",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/lady_geist.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:McGinnis",
+      "path": "docs/wiki/art/field-guide/nameplates/mcginnis.svg",
+      "sha256": "b5e0df0826c037bd9600d6347d29e3a7b67b24c2e14cc81110f2a87b87a74a89",
+      "source_path": "docs/wiki/art/hero-wordmarks/mcginnis/name.svg",
+      "source_sha256": "51821afe406e77f7a41ffd1682c161e8f478d05aa3d9a892314f093eef6c158a",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/mcginnis.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Nurse Harrow",
+      "path": "docs/wiki/art/field-guide/nameplates/nurse-harrow.svg",
+      "sha256": "8aeae95005ddd4b8291d8c3be184ce14641cfd3fb142e151fc647102f79358b3",
+      "source_path": "docs/wiki/art/hero-wordmarks/nurse-harrow/name.svg",
+      "source_sha256": "238138dd14ccc1d815982399e733da6e5e2705437f60e337f283cd102561555a",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/nurse.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Paige",
+      "path": "docs/wiki/art/field-guide/nameplates/paige.svg",
+      "sha256": "ab1dc8b30ae738e51171416d5747bae0144133d11952a6c70b1a9dbbc50322f2",
+      "source_path": "docs/wiki/art/hero-wordmarks/paige/name.svg",
+      "source_sha256": "591b4c295fa15ea69a503b24a94ea70179aafa475d921b5ef360f948d55f8c68",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/paige.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Rat King",
+      "path": "docs/wiki/art/field-guide/nameplates/rat-king.svg",
+      "sha256": "e52309263575adec3bf8f3c172a14f439c8b1012e38f514dcd1f9fd68236abc4",
+      "source_path": "docs/wiki/art/hero-wordmarks/rat-king/name.svg",
+      "source_sha256": "1b8c24898b73d3448dc951137256ed2761cc43064258a6e308f300b55694a152",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/ratking.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Shiv",
+      "path": "docs/wiki/art/field-guide/nameplates/shiv.svg",
+      "sha256": "a9dde77c3747b2c9d2a62b146e94c026806571016654cb2647e6e24807f2aa98",
+      "source_path": "docs/wiki/art/hero-wordmarks/shiv/name.svg",
+      "source_sha256": "78ec92b232afb6e56cb70d7be3bbfbd16ef61fdaad44559f3b5dfcdc32f129fe",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/shiv.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Silver",
+      "path": "docs/wiki/art/field-guide/nameplates/silver.svg",
+      "sha256": "2a70c310f9b1066040be8521a123e04cfcd1d2cd3020f59b662768c8cf70ff7f",
+      "source_path": "docs/wiki/art/hero-wordmarks/silver/name.svg",
+      "source_sha256": "23c310fcf02f293051350a3fbbd05206cb63c2f4f3a6a412240005df7f6c56de",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/werewolf.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Solomon",
+      "path": "docs/wiki/art/field-guide/nameplates/solomon.svg",
+      "sha256": "b57ee3c5634ff090632a130b56e230608cdedb667587fa1fdc360bb577600952",
+      "source_path": "docs/wiki/art/hero-wordmarks/solomon/name.svg",
+      "source_sha256": "98b8abb1ee73718cf53faa21257f1c998cd44d4cca8eefef5ade72583462ec68",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/solomon.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Venator",
+      "path": "docs/wiki/art/field-guide/nameplates/venator.svg",
+      "sha256": "12782ef3e56255a8b2647ae2a9f2a97bad57beb7975dc4dfd6b26dbe84668e0f",
+      "source_path": "docs/wiki/art/hero-wordmarks/venator/name.svg",
+      "source_sha256": "a538b73adc9d6857d46464f7599c08f135e0724c06d984f4f702bb7f828d83fb",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/priest.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Victor",
+      "path": "docs/wiki/art/field-guide/nameplates/victor.svg",
+      "sha256": "efce63bd44d97a7f53cb4b2df5dcfddce2955428566a1a93921d5ff2da5adce4",
+      "source_path": "docs/wiki/art/hero-wordmarks/victor/name.svg",
+      "source_sha256": "a1e987fd043cfd79b5413a590ce18fb1a05bf09ac5864e54ab0e2eedbbf10db7",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/victor.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Violet",
+      "path": "docs/wiki/art/field-guide/nameplates/violet.svg",
+      "sha256": "454505a03f1f3306357b82bf5598fdaae0d34a02132f0abf0a0aa2417153c15d",
+      "source_path": "docs/wiki/art/hero-wordmarks/violet/name.svg",
+      "source_sha256": "1326a306282214b4133df8ed56862a1c41e6bccd059da6a220ac33926b2b74f8",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/violet.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Wraith",
+      "path": "docs/wiki/art/field-guide/nameplates/wraith.svg",
+      "sha256": "c21a37126625fd17e71089db9f9958f21093a905779d328beb9f27a2020b4a38",
+      "source_path": "docs/wiki/art/hero-wordmarks/wraith/name.svg",
+      "source_sha256": "748ecd08d8ae632f5e7ff228c3a0c58eb2ff8ec8dba868cd31417068dbcd15a8",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/wraith.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "nameplate:Yamato",
+      "path": "docs/wiki/art/field-guide/nameplates/yamato.svg",
+      "sha256": "4c60e696bbedd17a35849ec3786060270f19c62b23416573d6b03495aedfd9d9",
+      "source_path": "docs/wiki/art/hero-wordmarks/yamato/name.svg",
+      "source_sha256": "b6f7b1bdf417f0c60f336f5a7ed26c42eb0079599d091e337835342b27f92101",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/heroes/hero_names/yamato.svg",
+      "credit": "Valve Corporation",
+      "derivation": "Original name SVG fitted to a dark 640x180 panel with padding; lettering and paths unchanged."
+    },
+    {
+      "key": "ability:Abrams:Siphon Life",
+      "path": "docs/wiki/art/field-guide/abilities/abrams/1-siphon-life.svg",
+      "sha256": "785d6cd9f5a70c1893a3ae6864006de4cdad58cee3b488ffe35065ffd672eae9",
+      "source_path": "docs/wiki/art/game/abilities/abrams/1-siphon-life.png",
+      "source_sha256": "9c48470e6c73c4eb4fd208ffcf2ab2aa9354b7ded8819b87cefe525ae2655d5b",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bull_drain.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Abrams:Shoulder Charge",
+      "path": "docs/wiki/art/field-guide/abilities/abrams/2-shoulder-charge.svg",
+      "sha256": "2f2ccca5fd838c970a71a2c7309d60845e87194293216852111b2dc20dfce548",
+      "source_path": "docs/wiki/art/game/abilities/abrams/2-shoulder-charge.png",
+      "source_sha256": "5a7d7627d67ede6d0583209527bf42cbefcdb49789f6405af1b75e8613a2854f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bull_charge.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Abrams:Infernal Resilience",
+      "path": "docs/wiki/art/field-guide/abilities/abrams/3-infernal-resilience.svg",
+      "sha256": "89322003812a9aeb641b6bd3635d85a7968d451fd2875c072b4955277f567b58",
+      "source_path": "docs/wiki/art/game/abilities/abrams/3-infernal-resilience.png",
+      "source_sha256": "d571c867044166291988d5e761fa3ba894a22425104f93afc67adef69126d7dc",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bull_beef.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Abrams:Seismic Impact",
+      "path": "docs/wiki/art/field-guide/abilities/abrams/4-seismic-impact.svg",
+      "sha256": "88500f0338e7e1ced4b905488f60b9690bf1d14291e754d5226c7b5dac9d1efb",
+      "source_path": "docs/wiki/art/game/abilities/abrams/4-seismic-impact.png",
+      "source_sha256": "df1b2c93539436b3abea32d3ce556827ec78948867aa1a208afc19bee40fda4c",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bull_jump.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Apollo:Disengaging Sigil",
+      "path": "docs/wiki/art/field-guide/abilities/apollo/1-disengaging-sigil.svg",
+      "sha256": "4373927079c654da1c3dfa4b1be5f87272f816b9c9b93aec841390c5ef8b2ca7",
+      "source_path": "docs/wiki/art/game/abilities/apollo/1-disengaging-sigil.png",
+      "source_sha256": "b690513c10cbad81b4f6b3bd14416f48d5e5c50e80618f4b3c82538887cd46f4",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/fencer/fencer_sigil.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Apollo:Riposte",
+      "path": "docs/wiki/art/field-guide/abilities/apollo/2-riposte.svg",
+      "sha256": "3dd9a4dd407d497de5c82f043a959cd9f2b1ea0e3937364ffa1d3beb346b5175",
+      "source_path": "docs/wiki/art/game/abilities/apollo/2-riposte.png",
+      "source_sha256": "9924663d69775c20d31df450ff48d9ff2150840e3ad22c171bfe3276e66f3b5a",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/fencer/fencer_riposte.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Apollo:Flawless Advance",
+      "path": "docs/wiki/art/field-guide/abilities/apollo/3-flawless-advance.svg",
+      "sha256": "02dc1021791938087bce6ee2c2d3f5c89f8ca7565e4e672c555cadca9102a6d4",
+      "source_path": "docs/wiki/art/game/abilities/apollo/3-flawless-advance.png",
+      "source_sha256": "42284ea0a1941a77e2a49b30c15f3aabd37f90d2c29415801dbfa2dec1685645",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/fencer/fencer_lungingstab.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Apollo:Itani Lo Sahn",
+      "path": "docs/wiki/art/field-guide/abilities/apollo/4-itani-lo-sahn.svg",
+      "sha256": "0881d3ee97be3e2ecce8523d9f43c53b3d2aab5bc530df22d0679b16a35bf4e6",
+      "source_path": "docs/wiki/art/game/abilities/apollo/4-itani-lo-sahn.png",
+      "source_sha256": "b7cc71304fc688a4a1c8a5f7da78d63455e0e54bdc3429024b5448733ef3599b",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/fencer/fencer_ult.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Baba:Threadsap",
+      "path": "docs/wiki/art/field-guide/abilities/baba/1-threadsap.svg",
+      "sha256": "852c9a9841e3c6d49b9608cfe35e42326af12d4948c742283c89a0d7f03d532d",
+      "source_path": "docs/wiki/art/game/abilities/baba/1-threadsap.png",
+      "source_sha256": "2a5e1972d87bd5e75f076190828b4699c68c05a52ed3eb83e4bb19fa86ef7d9c",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/baba/threadsap.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Baba:Granny Long Legs",
+      "path": "docs/wiki/art/field-guide/abilities/baba/2-granny-long-legs.svg",
+      "sha256": "2a435cfca19d21f262280e73a3bb7f0643570205501ad29491e5e2bc479b4ec5",
+      "source_path": "docs/wiki/art/game/abilities/baba/2-granny-long-legs.png",
+      "source_sha256": "31ea04c053ada55dad8469194fcb926413f8f022b10f8dc5706d4312865dea93",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/baba/strafing_run.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Baba:Baba's Brew",
+      "path": "docs/wiki/art/field-guide/abilities/baba/3-baba-s-brew.svg",
+      "sha256": "d633b2939484c6db749ab71954f6517c18aec1b9918e77481dabf35452ce1fab",
+      "source_path": "docs/wiki/art/game/abilities/baba/3-baba-s-brew.png",
+      "source_sha256": "e9172293a2e14af91a89cd2b76fe742c8117bc6b27308f9ff5beb58bdfcce936",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/baba/teapot_brew.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Baba:Feed The Birds",
+      "path": "docs/wiki/art/field-guide/abilities/baba/4-feed-the-birds.svg",
+      "sha256": "b924e6c20b9e319a77b436ac19b25c6885132c040cdcfa433a0e9e2dd74b47b5",
+      "source_path": "docs/wiki/art/game/abilities/baba/4-feed-the-birds.png",
+      "source_sha256": "5839625044b693684b88c095a423b4e2091b6907cfaa7a5d43a2808cbaac27ad",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/baba/pigeon_launcher.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Bebop:Exploding Uppercut",
+      "path": "docs/wiki/art/field-guide/abilities/bebop/1-exploding-uppercut.svg",
+      "sha256": "4f2bfe79bc77089fcf632bc5589ce7eb5b747e668dfa31c0373b76ca9f26db3b",
+      "source_path": "docs/wiki/art/game/abilities/bebop/1-exploding-uppercut.png",
+      "source_sha256": "2e2e921f29f70f8ea81f5d078bfd0495c7dee1241e1c4edab5205a8d56f64fcc",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bebop/bebop_uppercut.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Bebop:Sticky Bomb",
+      "path": "docs/wiki/art/field-guide/abilities/bebop/2-sticky-bomb.svg",
+      "sha256": "5cabc307fa36c2aaf1bba1f0ac71a2d0c447f9b49781c768cb059f6b69a471bb",
+      "source_path": "docs/wiki/art/game/abilities/bebop/2-sticky-bomb.png",
+      "source_sha256": "96516a5319edfad628ad99226c575216d8c9b69f44886f60b2843facff11f04c",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bebop/bebop_sticky_bomb.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Bebop:Grapple Arm",
+      "path": "docs/wiki/art/field-guide/abilities/bebop/3-grapple-arm.svg",
+      "sha256": "7998232676fddb647e8d0399fbcf0bd5b46a97713bd8b75f6b79d2ef9db58a17",
+      "source_path": "docs/wiki/art/game/abilities/bebop/3-grapple-arm.png",
+      "source_sha256": "c3d9d7d9a8480cc2b934746686df3dfbde164cf1ccd7f5c47eb134691d5887b3",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bebop/bebop_hook.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Bebop:Hyper Beam",
+      "path": "docs/wiki/art/field-guide/abilities/bebop/4-hyper-beam.svg",
+      "sha256": "4d69219e373eba6a11b43f4568b14c87d2cb95769f6cede581bd365b44e0d331",
+      "source_path": "docs/wiki/art/game/abilities/bebop/4-hyper-beam.png",
+      "source_sha256": "e7b566b366dc7ef33d0052ff28681b111ac0b03e2b2f3548a80c49573650e48f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bebop/bebop_hyper_beam.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Billy:Bashdown",
+      "path": "docs/wiki/art/field-guide/abilities/billy/1-bashdown.svg",
+      "sha256": "959fcfbc4fae205650d7835fa3edbbc53d2a059a4c7231973942576cfcc66d1c",
+      "source_path": "docs/wiki/art/game/abilities/billy/1-bashdown.png",
+      "source_sha256": "198f2d773ff177bdeaebf1a865d8200336294235018e69da4fb128ada373213d",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/punkgoat/goat_sigilslam.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Billy:Rising Ram",
+      "path": "docs/wiki/art/field-guide/abilities/billy/2-rising-ram.svg",
+      "sha256": "1deaf92cfa15a657be1db1896b29df0b887bd82c006bff794d4939e570d0a25c",
+      "source_path": "docs/wiki/art/game/abilities/billy/2-rising-ram.png",
+      "source_sha256": "4a4ebbbac20c9ed042c8316b8cf3369a5c845d12433d1652f25573d830c6474b",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/punkgoat/goat_risingram.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Billy:Blasted",
+      "path": "docs/wiki/art/field-guide/abilities/billy/3-blasted.svg",
+      "sha256": "1862be4bd89913fb2809f0026a9cfe056ce7b92b35c336bc434b4be39699d5d7",
+      "source_path": "docs/wiki/art/game/abilities/billy/3-blasted.png",
+      "source_sha256": "3ffc1675fe694c8e7099d0eeb0f1c072a0685800588cdcd6b98d21f25625cd78",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/punkgoat/goat_blasted.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Billy:Chain Gang",
+      "path": "docs/wiki/art/field-guide/abilities/billy/4-chain-gang.svg",
+      "sha256": "d3cfed614c8813b266c9a01e26947b2b0d1e6479d308ff2aae5b9233e4ca5066",
+      "source_path": "docs/wiki/art/game/abilities/billy/4-chain-gang.png",
+      "source_sha256": "b1e6aa41f4fc1e580727bbacbfe2c59051a87ac2eb686a03bf04094fd61435a9",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/punkgoat/goat_chaingang.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Calico:Gloom Bombs",
+      "path": "docs/wiki/art/field-guide/abilities/calico/1-gloom-bombs.svg",
+      "sha256": "578b3fdcd0325669093c4a7493bf188a2024ccc64edbb56fa285c39a9f34f289",
+      "source_path": "docs/wiki/art/game/abilities/calico/1-gloom-bombs.png",
+      "source_sha256": "bebcd34a672a2fa826af41ae350b4b7436267a779e9a6aaba8282ec4b47536c5",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/nano/nano_clustergrenade.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Calico:Leaping Slash",
+      "path": "docs/wiki/art/field-guide/abilities/calico/2-leaping-slash.svg",
+      "sha256": "6c7800d9dbd9e9f84857323b57392cd45ce4348b8fab571ba380601920d350b7",
+      "source_path": "docs/wiki/art/game/abilities/calico/2-leaping-slash.png",
+      "source_sha256": "3ce20ca01a00137be0a3d68216da5fa8ab12acf1e4fa9ff66f0c22c47ec2c496",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/nano/nano_dash.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Calico:Ava",
+      "path": "docs/wiki/art/field-guide/abilities/calico/3-ava.svg",
+      "sha256": "776d91e46b2df1b8d77935ff1b1dfcf245e3c9aa184a3c5220a6bda71ce000ee",
+      "source_path": "docs/wiki/art/game/abilities/calico/3-ava.png",
+      "source_sha256": "baa79be27926008d8b59bd7ed882fd1c8fb532daf3b944753c0ef255c8808324",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/nano/nano_catform.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Calico:Return to Shadows",
+      "path": "docs/wiki/art/field-guide/abilities/calico/4-return-to-shadows.svg",
+      "sha256": "d895dafd153591a400e3edf11aa71d07f5f5188369a9839b44720313ed7e7cce",
+      "source_path": "docs/wiki/art/game/abilities/calico/4-return-to-shadows.png",
+      "source_sha256": "f04c7b936afa390804c26b7ce2c937e3e8986e2c5b5e25eb02ef1c07451a924c",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/nano/nano_shadow_pulse.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Celeste:Light Eater",
+      "path": "docs/wiki/art/field-guide/abilities/celeste/1-light-eater.svg",
+      "sha256": "0d61ec498827cfc96140be576db6f84b0be726a99d5215a10cad76ffdac30625",
+      "source_path": "docs/wiki/art/game/abilities/celeste/1-light-eater.png",
+      "source_sha256": "0353990a959ad0817979cb080066998eda1347b5a3962e0ab970c11ec9257487",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/unicorn/unicorn_flare.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Celeste:Dazzling Trick",
+      "path": "docs/wiki/art/field-guide/abilities/celeste/2-dazzling-trick.svg",
+      "sha256": "e3c9488d08fd200f32767eb22b9b22f7167d0bff2c0360137ce0efa50a5fa454",
+      "source_path": "docs/wiki/art/game/abilities/celeste/2-dazzling-trick.png",
+      "source_sha256": "71a31f6e740c46f9bbed5f0ebea7f236b23391653253ea1d81e59ff3db94c7aa",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/unicorn/unicorn_shield.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Celeste:Radiant Daggers",
+      "path": "docs/wiki/art/field-guide/abilities/celeste/3-radiant-daggers.svg",
+      "sha256": "9c62e0f84bf45eda4dbff2e90940cbfccbe2e8d07ad8911d71ed26a417ae7dd5",
+      "source_path": "docs/wiki/art/game/abilities/celeste/3-radiant-daggers.png",
+      "source_sha256": "741d91ab829adb5feb6ec3964e06b4bc9ed866ddefe7b58e18e097e116d003bc",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/unicorn/unicorn_luminousflux.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Celeste:Shining Wonder",
+      "path": "docs/wiki/art/field-guide/abilities/celeste/4-shining-wonder.svg",
+      "sha256": "1fa890dc9c5ad3cdfe3509105739b914c6c58a42c19b124564e91ab885996b40",
+      "source_path": "docs/wiki/art/game/abilities/celeste/4-shining-wonder.png",
+      "source_sha256": "c665cab7f6efe90f518295f795c27c723a58c3ef279a94ae38c9b05eda1b543a",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/unicorn/unicorn_orb.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Deadman Danny:Strix Salvo",
+      "path": "docs/wiki/art/field-guide/abilities/deadman-danny/1-strix-salvo.svg",
+      "sha256": "cb4368c4ba3a0528fa69a06b01e9686700ccb9638bd12ada71a52995d26ef127",
+      "source_path": "docs/wiki/art/game/abilities/deadman-danny/1-strix-salvo.png",
+      "source_sha256": "fd6cfa260266c9f29633e290a20d87471debff2a19612034eca403db7bb2a508",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/deadpack/deadpack_salvo.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Deadman Danny:Chimera Mk1",
+      "path": "docs/wiki/art/field-guide/abilities/deadman-danny/2-chimera-mk1.svg",
+      "sha256": "9bf5b7344b2d365d771a0a2a03f2fd79ff63c8221f960b6969abb8e896570d09",
+      "source_path": "docs/wiki/art/game/abilities/deadman-danny/2-chimera-mk1.png",
+      "source_sha256": "ca73847b2407fa2cf0eefcb78422f7e38d2e33397fb17c2764b71db3fff7486b",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/deadpack/deadpack_chimera.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Deadman Danny:Jettison Fuel",
+      "path": "docs/wiki/art/field-guide/abilities/deadman-danny/3-jettison-fuel.svg",
+      "sha256": "bf3a64bd23cdc7de0bff3bf19c8c0f4ba6a213a5fc65b2cf8f049ef089241001",
+      "source_path": "docs/wiki/art/game/abilities/deadman-danny/3-jettison-fuel.png",
+      "source_sha256": "c163c008c195faff2093e49f61583b6c53052dbb60c64991bfe8ef6157ae5a9c",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/deadpack/deadpack_thermalmass.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Deadman Danny:Close The Deal",
+      "path": "docs/wiki/art/field-guide/abilities/deadman-danny/4-close-the-deal.svg",
+      "sha256": "8c7baaae352f40c22c060e154d1dbe32f263bdc3d9ca1708686d60ecabe71661",
+      "source_path": "docs/wiki/art/game/abilities/deadman-danny/4-close-the-deal.png",
+      "source_sha256": "c51db1032545f9cc0e3a50385cd5a50ea6c01302279a42b1861f8af3913e6524",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/deadpack/deadpack_flight.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Drifter:Rend",
+      "path": "docs/wiki/art/field-guide/abilities/drifter/1-rend.svg",
+      "sha256": "31c4485ad6a9e537a3b2d27dbc01d552c8ba35b675db0815b9759a964e16d932",
+      "source_path": "docs/wiki/art/game/abilities/drifter/1-rend.png",
+      "source_sha256": "bdfad9e713a36276265f0266e77d6e6ff93c016465d6f1ceb9d5c39ed2b1fa32",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/drifter/drifter_claw.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Drifter:Stalker's Mark",
+      "path": "docs/wiki/art/field-guide/abilities/drifter/2-stalker-s-mark.svg",
+      "sha256": "f900dd7930bf25c024f4fd61830188107eec5b51c1dd4d2312d4b0d78a6663c3",
+      "source_path": "docs/wiki/art/game/abilities/drifter/2-stalker-s-mark.png",
+      "source_sha256": "c6bad5dc3add520b3a367329896d9be61cd22e49fd759ffc6bcac2a4fb53ed40",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/drifter/drifter_stalkersmark.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Drifter:Bloodscent",
+      "path": "docs/wiki/art/field-guide/abilities/drifter/3-bloodscent.svg",
+      "sha256": "19d54edb8222adf43cabe25d60dee6956963ae70a9fb5783b33699775ea2f3f7",
+      "source_path": "docs/wiki/art/game/abilities/drifter/3-bloodscent.png",
+      "source_sha256": "7186845652ab326d453b41ac16a161c42db246a790b991cb497cc6d2ef8810d3",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/drifter/drifter_thehunger.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Drifter:Eternal Night",
+      "path": "docs/wiki/art/field-guide/abilities/drifter/4-eternal-night.svg",
+      "sha256": "2c8a766eace386e3762cdb88823869d93611411736297f3ccc58022f512f29d3",
+      "source_path": "docs/wiki/art/game/abilities/drifter/4-eternal-night.png",
+      "source_sha256": "8c4ade843e8209b3c791484da54effc08acfb4b35d9ba2f427ea86ac42529955",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/drifter/darkness.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Dynamo:Kinetic Pulse",
+      "path": "docs/wiki/art/field-guide/abilities/dynamo/1-kinetic-pulse.svg",
+      "sha256": "3d0877388b30e2beabdb8dc4afcb3da0c9a2a41cff4266afffd2adbd98b244a4",
+      "source_path": "docs/wiki/art/game/abilities/dynamo/1-kinetic-pulse.png",
+      "source_sha256": "5a1cff2ed4a38e5ae6a298a99486025c9d412fa2e451b4e6c64b57f92264b4ea",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/sumo/sumo_stomp.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Dynamo:Quantum Entanglement",
+      "path": "docs/wiki/art/field-guide/abilities/dynamo/2-quantum-entanglement.svg",
+      "sha256": "a8223e35df2cfbedbbc6324880e5fdff81ea0f9ceceff13dc8917332e364d526",
+      "source_path": "docs/wiki/art/game/abilities/dynamo/2-quantum-entanglement.png",
+      "source_sha256": "9cea6901b02d3606225255af87f83049947a612cc80b12b34b07cc4257c1ff14",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/sumo/sumo_quantum.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Dynamo:Rejuvenating Aurora",
+      "path": "docs/wiki/art/field-guide/abilities/dynamo/3-rejuvenating-aurora.svg",
+      "sha256": "d1aa51f6326f65479e8d9db9cca278b717e92154cb4ea0ddd6b828979edbf9e3",
+      "source_path": "docs/wiki/art/game/abilities/dynamo/3-rejuvenating-aurora.png",
+      "source_sha256": "480894c70d9c920b88f42ae7d432944ecca01473a2f38dbaf392184273df47a4",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/sumo/sumo_pork_bun.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Dynamo:Singularity",
+      "path": "docs/wiki/art/field-guide/abilities/dynamo/4-singularity.svg",
+      "sha256": "cfb22f1503627f2637da335f4478a4eed2af9e68f6812b6bf727b2f18c4d199b",
+      "source_path": "docs/wiki/art/game/abilities/dynamo/4-singularity.png",
+      "source_sha256": "c0c5345cd9b9f05405199a84cee192b5ae38eb5bd879da7134042f64b258e022",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/sumo/sumo_vacuum.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Graves:Jar of Dead",
+      "path": "docs/wiki/art/field-guide/abilities/graves/1-jar-of-dead.svg",
+      "sha256": "4a9f562d3b9375e2381e7120a7239b88b37908373471bd8411c320447ddebc62",
+      "source_path": "docs/wiki/art/game/abilities/graves/1-jar-of-dead.png",
+      "source_sha256": "38bfaa788d06a7347f30bf51d6b30411700f3d78d736a60114abeda994cc5e3f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/necro/necro_skull.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Graves:Grasping Hands",
+      "path": "docs/wiki/art/field-guide/abilities/graves/2-grasping-hands.svg",
+      "sha256": "720b907d814ac442b41bc00eca03f23d8e96fa0ff9cb18adc81ebc0b690aa451",
+      "source_path": "docs/wiki/art/game/abilities/graves/2-grasping-hands.png",
+      "source_sha256": "cfa420ce50fa956e11e9a362ada972d1620ccc88c10894d4660599bc3ffd7f84",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/necro/necro_hands.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Graves:Essence Theft",
+      "path": "docs/wiki/art/field-guide/abilities/graves/3-essence-theft.svg",
+      "sha256": "48648bf0e8f03c7eda4a493cada9fb0f73ed2863290b6cff629bfe9b9e0c4552",
+      "source_path": "docs/wiki/art/game/abilities/graves/3-essence-theft.png",
+      "source_sha256": "f613bd4051222532b5465d2a9be6da27e129828a30dfb83338c8232ad5cdb6c7",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/necro/necro_siphon.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Graves:Borrowed Decree",
+      "path": "docs/wiki/art/field-guide/abilities/graves/4-borrowed-decree.svg",
+      "sha256": "dd37cd5ee54e5e943bb394c510c579dabf8ae072ba27df140f141e6de1e7f923",
+      "source_path": "docs/wiki/art/game/abilities/graves/4-borrowed-decree.png",
+      "source_sha256": "eca978bce195ce88767c8b12311fa9a4abe38b200d0596ca2802c3519a6fd08e",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/necro/necro_gravestone.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Grey Talon:Charged Shot",
+      "path": "docs/wiki/art/field-guide/abilities/grey-talon/1-charged-shot.svg",
+      "sha256": "d023a5180cf147de6e9273e745e4aa250f17ded6400b471bcea3a9bd0fb4f552",
+      "source_path": "docs/wiki/art/game/abilities/grey-talon/1-charged-shot.png",
+      "source_sha256": "9e5620e734df2e9df5d6b249411f8de17ecd55e2046046e994a29c51b052d903",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/archer/archer_charged_shot.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Grey Talon:Rain of Arrows",
+      "path": "docs/wiki/art/field-guide/abilities/grey-talon/2-rain-of-arrows.svg",
+      "sha256": "75f10158dd98c7cde927a52cbdb26850c0f28a2538ed40c8f1ca0094fe3dddd4",
+      "source_path": "docs/wiki/art/game/abilities/grey-talon/2-rain-of-arrows.png",
+      "source_sha256": "605c5cd15e9a19510a0886b39456a52faa3978a745d3046a36fb92d9b3c68a4f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/archer/archer_power_jump.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Grey Talon:Spirit Snare",
+      "path": "docs/wiki/art/field-guide/abilities/grey-talon/3-spirit-snare.svg",
+      "sha256": "7d550900d1e01668c7921f7c1cb743ff50434dc160ce46b7f0531a05a9b3ac8b",
+      "source_path": "docs/wiki/art/game/abilities/grey-talon/3-spirit-snare.png",
+      "source_sha256": "54d7baf63bb0ff14f524c0b8de36d28d252331953f84308a2ad2ba69938afb28",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/archer/imobolize_trap.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Grey Talon:Guided Owl",
+      "path": "docs/wiki/art/field-guide/abilities/grey-talon/4-guided-owl.svg",
+      "sha256": "0e587b07c94512c47c68fa958c352b5b733f4fb1408c9015816db7c906517e66",
+      "source_path": "docs/wiki/art/game/abilities/grey-talon/4-guided-owl.png",
+      "source_sha256": "4c7363c5e16a30f6f1dfcbedc7bf318c10865bd29fcf5cba0336447e479d38a1",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/archer/archer_guided_arrow.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Haze:Sleep Dagger",
+      "path": "docs/wiki/art/field-guide/abilities/haze/1-sleep-dagger.svg",
+      "sha256": "1a86bdaf1a86c7ed7e5a8b172851b9da145c15f02af0dc0334038686a28e8fa8",
+      "source_path": "docs/wiki/art/game/abilities/haze/1-sleep-dagger.png",
+      "source_sha256": "c7e3ea24f5aaa4fce5117decda39bad028ee55a746f8af3cb96dc6d4bea371ea",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/haze/haze_sleep_dagger.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Haze:Smoke Bomb",
+      "path": "docs/wiki/art/field-guide/abilities/haze/2-smoke-bomb.svg",
+      "sha256": "bc1d91393cd404ce3c051e0d3bbe90a73041a5a79e9df2294bf83cea06676700",
+      "source_path": "docs/wiki/art/game/abilities/haze/2-smoke-bomb.png",
+      "source_sha256": "3b52054a8b325b62e4ba6fc57f660368a1f6fce9d12cfed3a1d5e5954bf5ca04",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/haze/haze_smoke_bomb.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Haze:Fixation",
+      "path": "docs/wiki/art/field-guide/abilities/haze/3-fixation.svg",
+      "sha256": "8e4e18443806fcfd0099bf6b3457a5b013fd413a758af47035cbdd3ee0ba3487",
+      "source_path": "docs/wiki/art/game/abilities/haze/3-fixation.png",
+      "source_sha256": "a02ab1b95e676f2ceedeabeb677f359d1b0998916d6b27fb59c0bac043b09d33",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/haze/haze_fixation.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Haze:Bullet Dance",
+      "path": "docs/wiki/art/field-guide/abilities/haze/4-bullet-dance.svg",
+      "sha256": "86c58bb056bf1d0d66d98aa1385c06e5eee6e662919a1ffe275092b0e03574c6",
+      "source_path": "docs/wiki/art/game/abilities/haze/4-bullet-dance.png",
+      "source_sha256": "f223cc5ba76c334b0074d1a7086d52563eff9d2998163a9b0d8aaff64c0a61a7",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/haze/haze_bullet_flurry.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Holliday:Powder Keg",
+      "path": "docs/wiki/art/field-guide/abilities/holliday/1-powder-keg.svg",
+      "sha256": "fbb9059c1e99f145429f298df391daf67c070956531c6757ec6502ad7e967281",
+      "source_path": "docs/wiki/art/game/abilities/holliday/1-powder-keg.png",
+      "source_sha256": "1d286128c4b209406afebc0bb8dc42500bfc9f0acd25c34a848fcaa0ecffb442",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/astro/holliday_powder_keg.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Holliday:Bounce Pad",
+      "path": "docs/wiki/art/field-guide/abilities/holliday/2-bounce-pad.svg",
+      "sha256": "aa042f0691969665dfb936279b3107a4b45bcdac408361c23e0b6a88959abead",
+      "source_path": "docs/wiki/art/game/abilities/holliday/2-bounce-pad.png",
+      "source_sha256": "8e2b0fb00df51e4b535ca204069b27c8b245d8452ef42b514a3a1958d793c341",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/astro/holliday_bounce_pad.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Holliday:Crackshot",
+      "path": "docs/wiki/art/field-guide/abilities/holliday/3-crackshot.svg",
+      "sha256": "c0938d41c16d9743f427a8c1207963a6f4b22284ee628119987770847ca5018c",
+      "source_path": "docs/wiki/art/game/abilities/holliday/3-crackshot.png",
+      "source_sha256": "7435f7e7f9038dec5c8a3f11c5a93a8488b8169684c7adfb13966c8f6f6ed571",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/astro/holliday_crackshot.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Holliday:Spirit Lasso",
+      "path": "docs/wiki/art/field-guide/abilities/holliday/4-spirit-lasso.svg",
+      "sha256": "0b12c9ff8cf32308846884288c8f24ca707e85f4dfc4120ec32ee126e1361b4b",
+      "source_path": "docs/wiki/art/game/abilities/holliday/4-spirit-lasso.png",
+      "source_sha256": "885d4b8d677b5ea176e34f36bd26262b22a2bb8df2bd3de5e91b4189ec5beabf",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/astro/holliday_spirit_lasso.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Infernus:Napalm",
+      "path": "docs/wiki/art/field-guide/abilities/infernus/1-napalm.svg",
+      "sha256": "dcfce02e520d69d0d470f2e0223bbb337d8fe1212f47b876b219fbe2df56f136",
+      "source_path": "docs/wiki/art/game/abilities/infernus/1-napalm.png",
+      "source_sha256": "625a9d06024d76cc3a4fb8ddd3e5744fad692770da59146e3221ff62a751cb02",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/inferno_molotov.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Infernus:Flame Dash",
+      "path": "docs/wiki/art/field-guide/abilities/infernus/2-flame-dash.svg",
+      "sha256": "9b540aa2976db3fee05f4260e0afff79bca356c427f823937d17af6b11d63b6c",
+      "source_path": "docs/wiki/art/game/abilities/infernus/2-flame-dash.png",
+      "source_sha256": "0826cb1754660ff6410bc2e94cd4ab989c2bd90ef8196aed539001f9e904e334",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/inferno_dash.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Infernus:Afterburn",
+      "path": "docs/wiki/art/field-guide/abilities/infernus/3-afterburn.svg",
+      "sha256": "214e5fe02369e90d3247d2d32ecf648e2eefe465cb4f5ba0fed59bac5856c319",
+      "source_path": "docs/wiki/art/game/abilities/infernus/3-afterburn.png",
+      "source_sha256": "4575b5101cbe9471896c3d99e7a8f3f80f4c8727453d27dbbbbedb4c1812691c",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/inferno_deflect.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Infernus:Concussive Combustion",
+      "path": "docs/wiki/art/field-guide/abilities/infernus/4-concussive-combustion.svg",
+      "sha256": "86e707da7822ebb8d753164cba4576018151d90f8c7c38650857c5495854e102",
+      "source_path": "docs/wiki/art/game/abilities/infernus/4-concussive-combustion.png",
+      "source_sha256": "40e1e4466fb83aa060518aa0bf85cbb3dbbe9700f8060f529fe270ef779f5fb9",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/inferno_bomb.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Ivy:Entangling Thorns",
+      "path": "docs/wiki/art/field-guide/abilities/ivy/1-entangling-thorns.svg",
+      "sha256": "f2e47b23ed9a5bd8533691f40b9fe773beaf63fae1f2543953ae3487ba9d6f1a",
+      "source_path": "docs/wiki/art/game/abilities/ivy/1-entangling-thorns.png",
+      "source_sha256": "9991caf334bee6cb3b2213f98aca1f3c032612a98a5c287c1915fba4156ea4ca",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/tengu/tengu_storm_flask.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Ivy:Kudzu Connection",
+      "path": "docs/wiki/art/field-guide/abilities/ivy/2-kudzu-connection.svg",
+      "sha256": "79dca4d1aabd0be79cf7ecf543dcde74d202db2ccfd61c634863e7ccca103919",
+      "source_path": "docs/wiki/art/game/abilities/ivy/2-kudzu-connection.png",
+      "source_sha256": "d6fda4b2220baa39fb3d722ab523e8af0420ec06b3e383df9cb19530888c1a58",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/tengu/tengu_tether.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Ivy:Stone Form",
+      "path": "docs/wiki/art/field-guide/abilities/ivy/3-stone-form.svg",
+      "sha256": "518854f7f9a5edb361dce73e1e7bfac6d4e3824cbc7ea2dadb3e6c875c2ec8cf",
+      "source_path": "docs/wiki/art/game/abilities/ivy/3-stone-form.png",
+      "source_sha256": "d98bc41efd5685f7a5ecb46555f4286ff2192deccf55fd590af9201741ad3fe4",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/tengu/tengu_stone_form.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Ivy:Air Drop",
+      "path": "docs/wiki/art/field-guide/abilities/ivy/4-air-drop.svg",
+      "sha256": "516e92f41de20279847cde15b6eadbfcdfa7ac6d63a1e1ca52039f310a286b96",
+      "source_path": "docs/wiki/art/game/abilities/ivy/4-air-drop.png",
+      "source_sha256": "f1fb1e8b3e649abc279278a0a604c2a2503eb17c512089427f2b2eef1ea5782f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/tengu/tengu_lightning_crash.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Kelvin:Frost Grenade",
+      "path": "docs/wiki/art/field-guide/abilities/kelvin/1-frost-grenade.svg",
+      "sha256": "e700873aedf02b57db1e954cffb35b0a559ce4d811b664dac0adfebdad86c12b",
+      "source_path": "docs/wiki/art/game/abilities/kelvin/1-frost-grenade.png",
+      "source_sha256": "928d79e0d8565a1b1b6e8f14732633a8c52fca7f9944d1ee4a763cb02588d8c5",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/kelvin/freezing_grenade.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Kelvin:Ice Path",
+      "path": "docs/wiki/art/field-guide/abilities/kelvin/2-ice-path.svg",
+      "sha256": "e743090a6e4a246793e28eb255b968c326a81ef32bb0b879367c38f3ce08d0f6",
+      "source_path": "docs/wiki/art/game/abilities/kelvin/2-ice-path.png",
+      "source_sha256": "e975a26497fbb20634ce721d30503afbd9dc5a7baf3da55b913539caf504a43f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/kelvin/ice_path.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Kelvin:Arctic Beam",
+      "path": "docs/wiki/art/field-guide/abilities/kelvin/3-arctic-beam.svg",
+      "sha256": "019ebadb31f90929d6601150efcc012072241ef83425ba421a38ef3813fb15d7",
+      "source_path": "docs/wiki/art/game/abilities/kelvin/3-arctic-beam.png",
+      "source_sha256": "ef3293063a1536a8fc83435c9d72909462b6e2902c8d442ba5900f420ca870b8",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/kelvin/ice_beam.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Kelvin:Frozen Shelter",
+      "path": "docs/wiki/art/field-guide/abilities/kelvin/4-frozen-shelter.svg",
+      "sha256": "fde2c9e309d45894a77f1b4ad8633a4a588205b355542f7f922a2a1c21f8a5d5",
+      "source_path": "docs/wiki/art/game/abilities/kelvin/4-frozen-shelter.png",
+      "source_sha256": "799e8e212c8652367238a8db3b366358de3b3933dd31379728eb2c5619af51a8",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/kelvin/frozen_shelter.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Lady Geist:Essence Bomb",
+      "path": "docs/wiki/art/field-guide/abilities/lady-geist/1-essence-bomb.svg",
+      "sha256": "096a42d1d9c07d7f88fa1f92c4871291c562520d11c15124e6084195731dbd5c",
+      "source_path": "docs/wiki/art/game/abilities/lady-geist/1-essence-bomb.png",
+      "source_sha256": "0432fdcefce0269f8a97aa811a6e5487631e98acfd8d674ea6fe9cdb08413aa9",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/spectre/blood_bomb.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Lady Geist:Life Drain",
+      "path": "docs/wiki/art/field-guide/abilities/lady-geist/2-life-drain.svg",
+      "sha256": "ca0d61f290cb9060fa1a889a19c6313483526affc6bb391f9158c1b277f207a2",
+      "source_path": "docs/wiki/art/game/abilities/lady-geist/2-life-drain.png",
+      "source_sha256": "d3c42e23f86535c3248b9e2e1e38181126f8c38e2646bf6a91cd8740dbe97407",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/spectre/life_drain.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Lady Geist:Malice",
+      "path": "docs/wiki/art/field-guide/abilities/lady-geist/3-malice.svg",
+      "sha256": "6c764d084edeb0ff15015edb511dd6b649feb692665342ba94c7af5fd7caab1c",
+      "source_path": "docs/wiki/art/game/abilities/lady-geist/3-malice.png",
+      "source_sha256": "e0a086c7d6b5f5147704035b4e4fe5e47929f362b72ed393eabf8b1406721ed3",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/spectre/geist_dagger.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Lady Geist:Soul Exchange",
+      "path": "docs/wiki/art/field-guide/abilities/lady-geist/4-soul-exchange.svg",
+      "sha256": "d416829951733efcd76eca7bf14d98764396fbbbc33a45749ed6e30e73700e0b",
+      "source_path": "docs/wiki/art/game/abilities/lady-geist/4-soul-exchange.png",
+      "source_sha256": "6b7c59d5b8a5846d739cd2447f57d32d5494706090bf2a1b6e245a780b1bdd16",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/spectre/blood_exchange.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Lash:Ground Strike",
+      "path": "docs/wiki/art/field-guide/abilities/lash/1-ground-strike.svg",
+      "sha256": "16eca7b44123a035504a489457a94547d5bb726edeb45347c7f55916c9c754d5",
+      "source_path": "docs/wiki/art/game/abilities/lash/1-ground-strike.png",
+      "source_sha256": "9e7c3dfa21891c55e97f1bbb0d386a39565e7e01d85f0511a8607fcb5f243781",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/lash/lash_death_slam.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Lash:Grapple",
+      "path": "docs/wiki/art/field-guide/abilities/lash/2-grapple.svg",
+      "sha256": "72f57922f0d8e09d93a541ea40ac3f9273a0d43038d4810b7b05902264d8213a",
+      "source_path": "docs/wiki/art/game/abilities/lash/2-grapple.png",
+      "source_sha256": "79fe24cf85536657237cd3c8e6c2953774ca38921b530eebdf94004867621730",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/lash/lash_lash.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Lash:Flog",
+      "path": "docs/wiki/art/field-guide/abilities/lash/3-flog.svg",
+      "sha256": "b840555dc373549aaca0043967edbd73af9e1b509728ef124590982e1be34cc9",
+      "source_path": "docs/wiki/art/game/abilities/lash/3-flog.png",
+      "source_sha256": "d693850b7370697a92c4abb2c152fd5a19699e537534c5f9278773181bcefdcc",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/lash/lash_flog.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Lash:Death Slam",
+      "path": "docs/wiki/art/field-guide/abilities/lash/4-death-slam.svg",
+      "sha256": "b066012ae08dfb2c13ab6359f4b9f067c130167e324eb2ada8fc5a43f11a0194",
+      "source_path": "docs/wiki/art/game/abilities/lash/4-death-slam.png",
+      "source_sha256": "c538dface4efe89bec6e7240f73280e6d02f1ce08ed092975a1d77f9b0bcc2ed",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/lash/lash_counter_lash.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:McGinnis:Mini Turret",
+      "path": "docs/wiki/art/field-guide/abilities/mcginnis/1-mini-turret.svg",
+      "sha256": "1f0f82a113bf48002f9c0a80f1172d0cf3aa316d21901fd9132ac7c2e421c282",
+      "source_path": "docs/wiki/art/game/abilities/mcginnis/1-mini-turret.png",
+      "source_sha256": "da12e4e020c5a7070993531a0aa98cfdba7bc88755b85cf8056b47ea9eb45b3d",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/engineer_turret.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:McGinnis:Medicinal Specter",
+      "path": "docs/wiki/art/field-guide/abilities/mcginnis/2-medicinal-specter.svg",
+      "sha256": "c0f93c94add1ab4734403dff0d5dab833535a17d1204a9d8e163c2cc37438a71",
+      "source_path": "docs/wiki/art/game/abilities/mcginnis/2-medicinal-specter.png",
+      "source_sha256": "5c205a417fe7751d0a6cd4291c183e274120a8d1f1afb2dc118e1b97afe85e01",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/engineer_resupply.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:McGinnis:Spectral Wall",
+      "path": "docs/wiki/art/field-guide/abilities/mcginnis/3-spectral-wall.svg",
+      "sha256": "91ffd06521d9518d1a688623954cbfaac605fe93d77f8f20e0744639e396e8e5",
+      "source_path": "docs/wiki/art/game/abilities/mcginnis/3-spectral-wall.png",
+      "source_sha256": "b80d276dd5f988081c8b42e95a4d266cb10fead7bee8f5806ce7fab60ccacb32",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/engineer_fissure_2.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:McGinnis:Heavy Barrage",
+      "path": "docs/wiki/art/field-guide/abilities/mcginnis/4-heavy-barrage.svg",
+      "sha256": "aafda82ee17a4a70ff6555ced7178c1c7fdf55d50c8d6b7098299cdac5d04e9b",
+      "source_path": "docs/wiki/art/game/abilities/mcginnis/4-heavy-barrage.png",
+      "source_sha256": "1b1d1c1bc0114aa942883f3222873f9d2d17edc5a201eae04f17c8e9671e2619",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/engineer_rockets.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Mina:Rake",
+      "path": "docs/wiki/art/field-guide/abilities/mina/1-rake.svg",
+      "sha256": "363462637b3c5ccad43651de5996ada489cd91699ef7d816498889adfc18e0a8",
+      "source_path": "docs/wiki/art/game/abilities/mina/1-rake.png",
+      "source_sha256": "3f14e958ba965833053fb458d760ab699ef9de22f4923b8941310b1f34ed2c5f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/vampirebat/vampirebat_rake.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Mina:Sanguine Retreat",
+      "path": "docs/wiki/art/field-guide/abilities/mina/2-sanguine-retreat.svg",
+      "sha256": "e98a1e750f85ac8186461737f624ef34a974d3bc7d76a75dcde6122cb2b8debe",
+      "source_path": "docs/wiki/art/game/abilities/mina/2-sanguine-retreat.png",
+      "source_sha256": "6859387d1ddc822852382748db9d444ca70cbf1719d1c37b7dea1a0926c06aab",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/vampirebat/vampirebat_sanguine_retreat.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Mina:Love Bites",
+      "path": "docs/wiki/art/field-guide/abilities/mina/3-love-bites.svg",
+      "sha256": "f989468242211791367ebfae1d9b57bf2d9855cf3a82292f24676337c1ef19f0",
+      "source_path": "docs/wiki/art/game/abilities/mina/3-love-bites.png",
+      "source_sha256": "724ec6d22bb183c38f59b9d60005af09f7cbc8ca46c2c44793e5d1c449663ca3",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/vampirebat/vampirebat_love_bites.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Mina:Nox Nostra",
+      "path": "docs/wiki/art/field-guide/abilities/mina/4-nox-nostra.svg",
+      "sha256": "23a8ba231a65a121c9d495c42a6b7f591a7bdc1d85c68895bb70bd3b15676b56",
+      "source_path": "docs/wiki/art/game/abilities/mina/4-nox-nostra.png",
+      "source_sha256": "0e9bce6f6aa5c14c49db2ea0aff1f8251743a19537ff0c2df2486f70a648bc9b",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/vampirebat/vampirebat_nox_nostra.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Mirage:Fire Scarabs",
+      "path": "docs/wiki/art/field-guide/abilities/mirage/1-fire-scarabs.svg",
+      "sha256": "e5eb5d3d470fbb20ca6aa781e4cafa240e04f0b5b41c5312674113176848d103",
+      "source_path": "docs/wiki/art/game/abilities/mirage/1-fire-scarabs.png",
+      "source_sha256": "d9428327d40c34da42acca1aace7779d41c30a95ef1249a3f59e7e473bc148c0",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/mirage/mirage_fire_beetles.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Mirage:Dust Devil",
+      "path": "docs/wiki/art/field-guide/abilities/mirage/2-dust-devil.svg",
+      "sha256": "638d7dd5943deb2da620aabd2a0d884c66076f3ed2e178275e3261d04b708105",
+      "source_path": "docs/wiki/art/game/abilities/mirage/2-dust-devil.png",
+      "source_sha256": "9d56bf51e6a15a921efbe1ce744ac8e8ee26b500245238f4c10eab2bf9be4fd2",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/mirage/mirage_tornado.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Mirage:Djinn's Mark",
+      "path": "docs/wiki/art/field-guide/abilities/mirage/3-djinn-s-mark.svg",
+      "sha256": "ec332773fd87e4f9a159108b5b8724659f43304eb5442c329cc8ea5f9c2e673a",
+      "source_path": "docs/wiki/art/game/abilities/mirage/3-djinn-s-mark.png",
+      "source_sha256": "35732a90591970f32ed48767b7dfc986d6cd93ad44a811795342ecfc0a966007",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/mirage/mirage_sand_phantom.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Mirage:Traveler",
+      "path": "docs/wiki/art/field-guide/abilities/mirage/4-traveler.svg",
+      "sha256": "1dadec37821ab42750f67b1acd19515980d630ff0f422d81fc7db109a6f90d23",
+      "source_path": "docs/wiki/art/game/abilities/mirage/4-traveler.png",
+      "source_sha256": "52f5963da498d8739c810d8c381ee008701438991683f78c8893d206e712b663",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/mirage/mirage_teleport.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Mo & Krill:Scorn",
+      "path": "docs/wiki/art/field-guide/abilities/mo-krill/1-scorn.svg",
+      "sha256": "779ff0b7cdd6e52422adfd8c0830071c93150a6648d464fc9a2b1b2ed76e0ca5",
+      "source_path": "docs/wiki/art/game/abilities/mo-krill/1-scorn.png",
+      "source_sha256": "256dd63f361f83bbb148e1ca82680e7cce845174cc437434270213d5ae640133",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/grappler/grappler_regen.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Mo & Krill:Burrow",
+      "path": "docs/wiki/art/field-guide/abilities/mo-krill/2-burrow.svg",
+      "sha256": "4fa2e56127d9e40e714836e20adcdf2169f1f63e49160627433e805d2a05ffad",
+      "source_path": "docs/wiki/art/game/abilities/mo-krill/2-burrow.png",
+      "source_sha256": "943247c57ec36cd4083cfab90ef449142a83aa627c78a6608bd5c1cd08c475d2",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/grappler/grappler_spin.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Mo & Krill:Sand Blast",
+      "path": "docs/wiki/art/field-guide/abilities/mo-krill/3-sand-blast.svg",
+      "sha256": "91dfb17b2e9165c969799ba60d6b0672a2a5c38a5e0dd2591184881957435e15",
+      "source_path": "docs/wiki/art/game/abilities/mo-krill/3-sand-blast.png",
+      "source_sha256": "467f3b04f6af20a738e7b420c6be210cf37670b726f98301e4cf327c117d4cc2",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/grappler/grappler_throw_sand.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Mo & Krill:Combo",
+      "path": "docs/wiki/art/field-guide/abilities/mo-krill/4-combo.svg",
+      "sha256": "2368233e4a2b4a59ffc4b58445580306e70684ccafce0ecd451685b1ca4d6058",
+      "source_path": "docs/wiki/art/game/abilities/mo-krill/4-combo.png",
+      "source_sha256": "95c08b93da9c0a66eb8fe5c8c828b0b55a75c4b0b24d5b853d749a47f45fc22f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/grappler/grappler_combo.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Nurse Harrow:Leech Therapy",
+      "path": "docs/wiki/art/field-guide/abilities/nurse-harrow/1-leech-therapy.svg",
+      "sha256": "99f7f116ef111aab1344ebf00a977608cdfe84af001cf6a31e5c6475ef73a60d",
+      "source_path": "docs/wiki/art/game/abilities/nurse-harrow/1-leech-therapy.png",
+      "source_sha256": "a74f996bb514fd940c8ab64f1fd1558f5ba44af0c4a29df7ce495dce5329a338",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/nurse/leech.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Nurse Harrow:Wretched Vapors",
+      "path": "docs/wiki/art/field-guide/abilities/nurse-harrow/2-wretched-vapors.svg",
+      "sha256": "1ed3db7b5fc85e86dcf9e3cc9de649e48ef1d04b1c6becd03f089ab519d5dc44",
+      "source_path": "docs/wiki/art/game/abilities/nurse-harrow/2-wretched-vapors.png",
+      "source_sha256": "644a73c95d6e7038489ef1d8fa1f81c73d4479a60397954e9f2ae4f2efe47ad9",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/nurse/nurse_vapors.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Nurse Harrow:Healing Needles",
+      "path": "docs/wiki/art/field-guide/abilities/nurse-harrow/3-healing-needles.svg",
+      "sha256": "4cfc00c32f863ea5a9579fd660f04cc79362a3d842a5880709e21c692d7433e1",
+      "source_path": "docs/wiki/art/game/abilities/nurse-harrow/3-healing-needles.png",
+      "source_sha256": "008330cd5524b7754b5992480469dd734c1450069e2e11e2e0c5c35d97beac9b",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/nurse/needle.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Nurse Harrow:Lurking Terrors",
+      "path": "docs/wiki/art/field-guide/abilities/nurse-harrow/4-lurking-terrors.svg",
+      "sha256": "9abdc83a8ee253f56147a88500f9cf8f634eb44095f5525d4ef135a05791f012",
+      "source_path": "docs/wiki/art/game/abilities/nurse-harrow/4-lurking-terrors.png",
+      "source_sha256": "0c472e6d839d694625598f6a6af2b56828ddac0c373d070a9769b64b898fdf7b",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/nurse/medicine_bag.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Paige:Bookwyrm",
+      "path": "docs/wiki/art/field-guide/abilities/paige/1-bookwyrm.svg",
+      "sha256": "fa487a9a035af231053a6bcdae896c433cdfa14617d505e5c64347721e01275d",
+      "source_path": "docs/wiki/art/game/abilities/paige/1-bookwyrm.png",
+      "source_sha256": "26b2a01f7385e666604d8df8f078402cd7e38fe0c7a9382e5a91e07a44c6d444",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bookworm/bookworm_dragon.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Paige:Plot Armor",
+      "path": "docs/wiki/art/field-guide/abilities/paige/2-plot-armor.svg",
+      "sha256": "4e4bf9c338cbf2f4f81b44c044a85567b1d439841fbacfbc958718bb7ba7201d",
+      "source_path": "docs/wiki/art/game/abilities/paige/2-plot-armor.png",
+      "source_sha256": "33883618120d89ed9db3bf326275f4020ca6021410b4cf79f45bb8116f90ff6d",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bookworm/bookworm_defendandfight.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Paige:Captivating Read",
+      "path": "docs/wiki/art/field-guide/abilities/paige/3-captivating-read.svg",
+      "sha256": "34bbe2a9523b9fba6a66b047db5af59cf74be9edcc1c195ee70ed51ceff460d4",
+      "source_path": "docs/wiki/art/game/abilities/paige/3-captivating-read.png",
+      "source_sha256": "307ac0cbffc29b1b49dbb2ccac9f3819042f46899932a32bcdefc0e84a6122d7",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bookworm/bookworm_blindinglight.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Paige:Rallying Charge",
+      "path": "docs/wiki/art/field-guide/abilities/paige/4-rallying-charge.svg",
+      "sha256": "4031d77f28d03d2704d21d0581a6eed31499796ff930a7f4744e9e7115aed512",
+      "source_path": "docs/wiki/art/game/abilities/paige/4-rallying-charge.png",
+      "source_sha256": "2f4c39066339b615ac5e9667a47d94d36fa3ddce5692e2a13c3095004061734c",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bookworm/bookworm_charge.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Paradox:Pulse Grenade",
+      "path": "docs/wiki/art/field-guide/abilities/paradox/1-pulse-grenade.svg",
+      "sha256": "c2809879276473e0c771fac7596b692c458689cd0b3a9af88a32f8765d3f6580",
+      "source_path": "docs/wiki/art/game/abilities/paradox/1-pulse-grenade.png",
+      "source_sha256": "a9b2d0e3b2f00f46053d87b5f3f6aedbc7d2234dd43c9d169a15d67aa79221b2",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/chrono/chrono_time_bomb.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Paradox:Time Wall",
+      "path": "docs/wiki/art/field-guide/abilities/paradox/2-time-wall.svg",
+      "sha256": "1e77250a7e23e3d3d3efffaf716b26e6d8ae045a9e83943025ce71551ec41b61",
+      "source_path": "docs/wiki/art/game/abilities/paradox/2-time-wall.png",
+      "source_sha256": "dff3050020d583830cbc4b5b1b954099ad92ddf4b505ac90eb6fed6bd653e81d",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/chrono/chrono_time_wall.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Paradox:Kinetic Carbine",
+      "path": "docs/wiki/art/field-guide/abilities/paradox/3-kinetic-carbine.svg",
+      "sha256": "3aa262761b990ebbcc4a56f2d53a286e14ad856eb9dd3dc8577619d283df4079",
+      "source_path": "docs/wiki/art/game/abilities/paradox/3-kinetic-carbine.png",
+      "source_sha256": "835be343051947dadd554fb6105c1ea9da98d38fd1e01d07a045e839f6ec34e3",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/duo/duo_attack.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Paradox:Paradoxical Swap",
+      "path": "docs/wiki/art/field-guide/abilities/paradox/4-paradoxical-swap.svg",
+      "sha256": "09143462a1ac7002bebf3b7b68b19fdbe3e5da8c76f8de7ba6975d4ab97ae7aa",
+      "source_path": "docs/wiki/art/game/abilities/paradox/4-paradoxical-swap.png",
+      "source_sha256": "2c47b1f4d70af4d857cd7fafeadaa1eed6c5e3acb13578a29705f9377aae99be",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/chrono/chrono_swap.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Pocket:Barrage",
+      "path": "docs/wiki/art/field-guide/abilities/pocket/1-barrage.svg",
+      "sha256": "30a1dbc60343da8a700ccb45ba44d488c4801af4ad65a34cb068f470af7460e0",
+      "source_path": "docs/wiki/art/game/abilities/pocket/1-barrage.png",
+      "source_sha256": "ce37641ed1e3e379350311ad74f6d1b20e7eca92db78086370e4b5b7c6a74ba9",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/synth/synth_barrage.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Pocket:Flying Cloak",
+      "path": "docs/wiki/art/field-guide/abilities/pocket/2-flying-cloak.svg",
+      "sha256": "4de26de13d7ce6c4fbd81e47c66273fc96d353d05e0126155adf2d6cee143a31",
+      "source_path": "docs/wiki/art/game/abilities/pocket/2-flying-cloak.png",
+      "source_sha256": "5dae6513032fea54932c58dedc580fe0a9ef8fe445352f134b336ea779fb5274",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/synth/synth_plasma_flux.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Pocket:Enchanter's Satchel",
+      "path": "docs/wiki/art/field-guide/abilities/pocket/3-enchanter-s-satchel.svg",
+      "sha256": "084f1c91735cec941b656eac0be23af883f3bcd9a47ca1cbcc99feb073d325da",
+      "source_path": "docs/wiki/art/game/abilities/pocket/3-enchanter-s-satchel.png",
+      "source_sha256": "3e827e0503b8a6fc186ac83194c48341d4f82bddbe9696f9990e6bc06c09fef2",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/synth/synth_pulse.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Pocket:Affliction",
+      "path": "docs/wiki/art/field-guide/abilities/pocket/4-affliction.svg",
+      "sha256": "2868d4d84e8a44bedfa393b30f70d8d7a0b4a78dd042460fb2333a81dd99438b",
+      "source_path": "docs/wiki/art/game/abilities/pocket/4-affliction.png",
+      "source_sha256": "fe732a12ffaa4d88406d5be38ed3bc6a5681888dfaf0c6f8084ee49baed46d7f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/synth/synth_affliction.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Rat King:Scrap Grenade",
+      "path": "docs/wiki/art/field-guide/abilities/rat-king/1-scrap-grenade.svg",
+      "sha256": "0ca451c0310103aef46f06543d952d18258c8c7896f0a7914daa76e8669580ad",
+      "source_path": "docs/wiki/art/game/abilities/rat-king/1-scrap-grenade.png",
+      "source_sha256": "e5c57e3d54b36ec6ca77576ba7c85e3cd8f54e3fece132bc05fc32ebbf4d3552",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/ratking/ratking_grenade.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Rat King:Rat Swarm",
+      "path": "docs/wiki/art/field-guide/abilities/rat-king/2-rat-swarm.svg",
+      "sha256": "a95931c3c72ea8bbe74452a73ac945874ab7f3520468904fa97c620ef9d3ae3c",
+      "source_path": "docs/wiki/art/game/abilities/rat-king/2-rat-swarm.png",
+      "source_sha256": "40259ad6fddb25c9b83a6068bc3c30ae4c36d0030027a9e684b7752ff155ce9e",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/ratking/ratking_swarm.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Rat King:Royal Pestments",
+      "path": "docs/wiki/art/field-guide/abilities/rat-king/3-royal-pestments.svg",
+      "sha256": "2c753850aa33f53658a1a0ebc366faa1de6a98acd3f81656e9b3b6873111e82e",
+      "source_path": "docs/wiki/art/game/abilities/rat-king/3-royal-pestments.png",
+      "source_sha256": "fe33530b1e298e5a6d30325e143da2b6a40d9e13bb3399e3a52773b38e5b88d1",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/ratking/ratking_shield.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Rat King:Rule, Ratannia!",
+      "path": "docs/wiki/art/field-guide/abilities/rat-king/4-rule-ratannia.svg",
+      "sha256": "e604d7e4a43635270372151d4d604cfd6999182008128b6c5e30cb3dbaeb630f",
+      "source_path": "docs/wiki/art/game/abilities/rat-king/4-rule-ratannia.png",
+      "source_sha256": "7f03901bf71d390b643562dfc06fa5d6edb55ab7a77826ee11c621c6aa9a5b5b",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/ratking/ratking_flag.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Rem:Pillow Toss",
+      "path": "docs/wiki/art/field-guide/abilities/rem/1-pillow-toss.svg",
+      "sha256": "57d9b80981253830329dbf9e85f85ba923426b678c2a47e921f4c2cc572e928f",
+      "source_path": "docs/wiki/art/game/abilities/rem/1-pillow-toss.png",
+      "source_sha256": "d34fc4d220469bf160c19ae7d3deec7584fc3f23b409fa9b89e25d05ac7f3df9",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/familiar/familiar_pillow.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Rem:Tag Along",
+      "path": "docs/wiki/art/field-guide/abilities/rem/2-tag-along.svg",
+      "sha256": "2ef52ce73a534405adbc039355e2aee1d487df8ec491aa46bfc976279f1d146e",
+      "source_path": "docs/wiki/art/game/abilities/rem/2-tag-along.png",
+      "source_sha256": "4ef97a0f921a3d4ffdf811c10c8b878a9ce5c19d3dfe9869afe101e45364fedb",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/familiar/familiar_tag_along.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Rem:Lil Helpers",
+      "path": "docs/wiki/art/field-guide/abilities/rem/3-lil-helpers.svg",
+      "sha256": "29301d36e0e1214fda42b580408dc7cec466ba36824baaf1100ab5a8f98d40d7",
+      "source_path": "docs/wiki/art/game/abilities/rem/3-lil-helpers.png",
+      "source_sha256": "6bf1f72be91e2a59f13627a62f7c32a4396e529d5b427e9aa84281fbc041bb7a",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/familiar/familiar_helpers.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Rem:Naptime",
+      "path": "docs/wiki/art/field-guide/abilities/rem/4-naptime.svg",
+      "sha256": "54ecc05a8b757143ce93ce5bff2df939495dbbca2d85eceb0e05bb4b8d84b6c2",
+      "source_path": "docs/wiki/art/game/abilities/rem/4-naptime.png",
+      "source_sha256": "e5c1e31ab08be155404eb44cd9d534daf2894f93837bc0d8a5c25d2806d465dd",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/familiar/familiar_sleep.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Seven:Lightning Ball",
+      "path": "docs/wiki/art/field-guide/abilities/seven/1-lightning-ball.svg",
+      "sha256": "813091160095e5be9ee9d70fb36d952abacc37f41ea10358de708deb080c1f1b",
+      "source_path": "docs/wiki/art/game/abilities/seven/1-lightning-ball.png",
+      "source_sha256": "41d0490951c3e8fa7c018908f690d6e3d4a1fe0ce3e09b53519aaf493166d80f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/giga_ball.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Seven:Static Charge",
+      "path": "docs/wiki/art/field-guide/abilities/seven/2-static-charge.svg",
+      "sha256": "96967c9a2ee99ae8566adfc64e3777a3feeb23002ef85e2be24309f2e078df54",
+      "source_path": "docs/wiki/art/game/abilities/seven/2-static-charge.png",
+      "source_sha256": "48900ac9d10369783cd1cc4de1aac1d69b1a3919009f21e316d3d131b82359a6",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/giga_static.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Seven:Power Surge",
+      "path": "docs/wiki/art/field-guide/abilities/seven/3-power-surge.svg",
+      "sha256": "950f0b2deef137df1e6f5d313c52363d724c4196cca844a37609cb4c2bd83037",
+      "source_path": "docs/wiki/art/game/abilities/seven/3-power-surge.png",
+      "source_sha256": "92c6ff8b904a471549d8e0ea99a9cebdba3598adf71880b53a5c69373e762a75",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/giga_chain.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Seven:Storm Cloud",
+      "path": "docs/wiki/art/field-guide/abilities/seven/4-storm-cloud.svg",
+      "sha256": "121f26ceca915de18fe23cc5751e408cba8552c71a0fa4810c3d711d3aa5e489",
+      "source_path": "docs/wiki/art/game/abilities/seven/4-storm-cloud.png",
+      "source_sha256": "2acc4a2f91ad3f2414e9ff27e23962bfac3a1f7747cfed455abcd7f0a94005af",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/giga_storm.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Shiv:Serrated Knives",
+      "path": "docs/wiki/art/field-guide/abilities/shiv/1-serrated-knives.svg",
+      "sha256": "47c190798cba5d16d4bb4d4be61054b19fa3ddb51b69b8ef95b5129f970754a5",
+      "source_path": "docs/wiki/art/game/abilities/shiv/1-serrated-knives.png",
+      "source_sha256": "21e763979e34801acff2c36b879a34c207d388c48d6e8b84d6c64e59111a238b",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/shiv/shiv_toss.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Shiv:Slice and Dice",
+      "path": "docs/wiki/art/field-guide/abilities/shiv/2-slice-and-dice.svg",
+      "sha256": "9f7a0898ac5a58cffc30a1f616d657acda42c4a206ce59afd1b430128794eef0",
+      "source_path": "docs/wiki/art/game/abilities/shiv/2-slice-and-dice.png",
+      "source_sha256": "f50ecfde5c178471be791c3a31258ea69332ec256e5f7c45fb473da034e4972f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/shiv/shiv_flash.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Shiv:Bloodletting",
+      "path": "docs/wiki/art/field-guide/abilities/shiv/3-bloodletting.svg",
+      "sha256": "da148ee4e1ce029d0686341f811c170a9bf96a336ea32372a09711ecf666215d",
+      "source_path": "docs/wiki/art/game/abilities/shiv/3-bloodletting.png",
+      "source_sha256": "343f17a0e6283a5fc9937e74f4e487e84a7c690e05b26ab3a9a8f76e13b3cbfe",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/shiv/shiv_bloodletting.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Shiv:Killing Blow",
+      "path": "docs/wiki/art/field-guide/abilities/shiv/4-killing-blow.svg",
+      "sha256": "202a65b5eede305545b6517b6190cf14ea14a63b11c234e6a69de62bfb2699ac",
+      "source_path": "docs/wiki/art/game/abilities/shiv/4-killing-blow.png",
+      "source_sha256": "de8c46eb00e6489fb748f3a41d4db3b6774fe8907ac77d8d74863314f1b620cf",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/shiv/shiv_killing_blow.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Silver:Slam Fire",
+      "path": "docs/wiki/art/field-guide/abilities/silver/1-slam-fire.svg",
+      "sha256": "fe9a939b7362f8794529d8d9836ca0f2cbbf34c18daf37d8d9aa8406d210dcf5",
+      "source_path": "docs/wiki/art/game/abilities/silver/1-slam-fire.png",
+      "source_sha256": "d4a818e3313af099db8633d38078a583015a3d4a0aeef6855fe5b89990a835b8",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/werewolf/werewolf_slamfire.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Silver:Boot Kick",
+      "path": "docs/wiki/art/field-guide/abilities/silver/2-boot-kick.svg",
+      "sha256": "08f83ebcf23eb860d0043c57b5c4bb40bfe39a72bfab23812e3037d775ce4830",
+      "source_path": "docs/wiki/art/game/abilities/silver/2-boot-kick.png",
+      "source_sha256": "69a1979d29ee039d589523526d287f82d4246ca6f1a713cddce6f1a9e068b4db",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/werewolf/werewolf_jumpback.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Silver:Entangling Bola",
+      "path": "docs/wiki/art/field-guide/abilities/silver/3-entangling-bola.svg",
+      "sha256": "c614be5156ff2fc30bd798259eade3a9402e8655bc47f59e81032bb661d92375",
+      "source_path": "docs/wiki/art/game/abilities/silver/3-entangling-bola.png",
+      "source_sha256": "85a66394bd1510f806ccb12a0998b5fadd109545bc45c2f27529c3325a2f2725",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/werewolf/werewolf_bola.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Silver:Lycan Curse",
+      "path": "docs/wiki/art/field-guide/abilities/silver/4-lycan-curse.svg",
+      "sha256": "05003323691ab279485281921ff14d49628a5e75145755e531099fc4f951a149",
+      "source_path": "docs/wiki/art/game/abilities/silver/4-lycan-curse.png",
+      "source_sha256": "b1ba10c8d43a957c203f7bb9eb083f2aaf4240d281fdfeb3822d561703fd351e",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/werewolf/werewolf_lycancurse.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Sinclair:Vexing Bolt",
+      "path": "docs/wiki/art/field-guide/abilities/sinclair/1-vexing-bolt.svg",
+      "sha256": "bcce106bed092b2159c0ee077e860fbb465ec17881c32492116358efe0c88cbf",
+      "source_path": "docs/wiki/art/game/abilities/sinclair/1-vexing-bolt.png",
+      "source_sha256": "3af4c15aee69ea10d26d0b9def44187106200169b9ebd05a7d68c8c6bcd5f248",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/magician/magician_magicbolt.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Sinclair:Spectral Assistant",
+      "path": "docs/wiki/art/field-guide/abilities/sinclair/2-spectral-assistant.svg",
+      "sha256": "f01fba4c08737e57ea4b5549ca3852e8807cc54b8b7c9e6b63e7cd8fea809c8e",
+      "source_path": "docs/wiki/art/game/abilities/sinclair/2-spectral-assistant.png",
+      "source_sha256": "7e7e2a0f7f8b4cfd4087bfaac40c552267c9535d8a18c72b71631d21be9bef27",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/magician/magician_cloneturret.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Sinclair:Rabbit Hex",
+      "path": "docs/wiki/art/field-guide/abilities/sinclair/3-rabbit-hex.svg",
+      "sha256": "f10dac3859ae8f61ac751f3eca6d73ffb9ad92a98c0a2f0fee4894b067c0c289",
+      "source_path": "docs/wiki/art/game/abilities/sinclair/3-rabbit-hex.png",
+      "source_sha256": "bf3a0bf66ab37e58325b531ed6de6e99fbc65b66aa0fc16943157375aaa490a0",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/magician/magician_animalcurse.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Sinclair:Audience Participation",
+      "path": "docs/wiki/art/field-guide/abilities/sinclair/4-audience-participation.svg",
+      "sha256": "4b5e4632564907dc5bb9f7d296ba9f285c08e789f31867e32edfe82f90d29aae",
+      "source_path": "docs/wiki/art/game/abilities/sinclair/4-audience-participation.png",
+      "source_sha256": "d8c946d45ce3843421675a55f454efdbac3eb318f492f1374383a67b578e55a6",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/magician/magician_copyult.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Solomon:Setup Bishop",
+      "path": "docs/wiki/art/field-guide/abilities/solomon/1-setup-bishop.svg",
+      "sha256": "df1fecf70e1c58e92a160c09219d4e1b4878f6989affa147579eaec2c645205f",
+      "source_path": "docs/wiki/art/game/abilities/solomon/1-setup-bishop.png",
+      "source_sha256": "e0ed46d02f6b6a7dbb749be2c56cdbfaf44226faf8a9e868b85e15d27b80ae3e",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/chess/chessmaster_bishop.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Solomon:Kingside Knight",
+      "path": "docs/wiki/art/field-guide/abilities/solomon/2-kingside-knight.svg",
+      "sha256": "8647c4b3b05dcc792dea45d08262ae1b8a8feb6b9a6c1c4a13615fd1f58d40ec",
+      "source_path": "docs/wiki/art/game/abilities/solomon/2-kingside-knight.png",
+      "source_sha256": "12a5dae09de6b16982c059eea9ee1cf1ed3fabd66802c7316f0e8898b87e0e8e",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/chess/chessmaster_knight.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Solomon:Rook Battery",
+      "path": "docs/wiki/art/field-guide/abilities/solomon/3-rook-battery.svg",
+      "sha256": "bea4509645c4a09ae06c85761c87131e830b1ef7d1808cae870125699a7e3afd",
+      "source_path": "docs/wiki/art/game/abilities/solomon/3-rook-battery.png",
+      "source_sha256": "7f7d866bc466012c8a1dd157c7842dcbdb176582fdd7e7951b813708dcea423f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/chess/chessmaster_rook.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Solomon:Develop Queen",
+      "path": "docs/wiki/art/field-guide/abilities/solomon/4-develop-queen.svg",
+      "sha256": "2c762ab7e39dd860f97ba9e71747ae972257e3e53e02651c6821c3d94bb277a2",
+      "source_path": "docs/wiki/art/game/abilities/solomon/4-develop-queen.png",
+      "source_sha256": "3bedcbcba3637c750675e30e6e0873a4a412ef6d04e04dab75ea22e48c96485a",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/chess/chessmaster_queen.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:The Doorman:Call Bell",
+      "path": "docs/wiki/art/field-guide/abilities/the-doorman/1-call-bell.svg",
+      "sha256": "831fa38878e94514ddac99025919100cc23e0687f679ff4492a552ba1d76b635",
+      "source_path": "docs/wiki/art/game/abilities/the-doorman/1-call-bell.png",
+      "source_sha256": "c5a074735710a88d574a8d59e56b5111ed50e5c7cb925946db4e1f50850becab",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/doorman/doorman_bell.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:The Doorman:Doorway",
+      "path": "docs/wiki/art/field-guide/abilities/the-doorman/2-doorway.svg",
+      "sha256": "5cbb5e614a4beba4894cd2ed7c995d9faa4f1a21a222a230814ea8e470b740dd",
+      "source_path": "docs/wiki/art/game/abilities/the-doorman/2-doorway.png",
+      "source_sha256": "0166aae92bedaa43fbed013c1b054470ccd7b5ce9dadae45297e1d189a7f77af",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/doorman/doorman_doorway.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:The Doorman:Luggage Cart",
+      "path": "docs/wiki/art/field-guide/abilities/the-doorman/3-luggage-cart.svg",
+      "sha256": "2bba74ae4c45f1951c28a4951e3008e26ded1efeaac9a2ca2066d95cba46ff4c",
+      "source_path": "docs/wiki/art/game/abilities/the-doorman/3-luggage-cart.png",
+      "source_sha256": "377f0fc579a3fa5c65ac8f9c140710aa58f265cdbc0e3de7a5b67412d8f4ee44",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/doorman/doorman_luggagetrolley.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:The Doorman:Hotel Guest",
+      "path": "docs/wiki/art/field-guide/abilities/the-doorman/4-hotel-guest.svg",
+      "sha256": "f069688e0f3244aa7ef77d67bc270baaa97f38c4075925796caec28745bda3e0",
+      "source_path": "docs/wiki/art/game/abilities/the-doorman/4-hotel-guest.png",
+      "source_sha256": "af97ce3c651889ea5d5bbac471513c3feb3f9ac141435d4f91b1a3a3e4321731",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/doorman/doorman_elevator.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Venator:Consecrating Grenade",
+      "path": "docs/wiki/art/field-guide/abilities/venator/1-consecrating-grenade.svg",
+      "sha256": "12a254353cf8ee21b6c979140f0bc8f8e94dd5b5d52461234a2c585bd5f40352",
+      "source_path": "docs/wiki/art/game/abilities/venator/1-consecrating-grenade.png",
+      "source_sha256": "6847b664af75f3a6a97bbba790909ed621c3bfedc058f5d87055d0d200c7a7dd",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/priest/priest_grenade.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Venator:Gutshot",
+      "path": "docs/wiki/art/field-guide/abilities/venator/2-gutshot.svg",
+      "sha256": "abfdbf966a312cc5a00719da3277a26378216ff2f891bf00319d5999255ef967",
+      "source_path": "docs/wiki/art/game/abilities/venator/2-gutshot.png",
+      "source_sha256": "8d095f2f87aef8776f8ca5774a8d2307a9e155792602837e07180e2c30a81d6c",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/priest/priest_shotgun.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Venator:Hex-Lined Snap Trap",
+      "path": "docs/wiki/art/field-guide/abilities/venator/3-hex-lined-snap-trap.svg",
+      "sha256": "73e2ef1c56d5a6970495733439e457f13f7dd5622534f78b4d11e542ca908f63",
+      "source_path": "docs/wiki/art/game/abilities/venator/3-hex-lined-snap-trap.png",
+      "source_sha256": "a1404e5a9e4c76bef9a7b52a9df2c5345f25c1e2e144a010a431f7c1bf6b6c25",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/priest/priest_trap.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Venator:Ira Domini",
+      "path": "docs/wiki/art/field-guide/abilities/venator/4-ira-domini.svg",
+      "sha256": "1e0b4e81b8462e8e9b2e4a30220281254978e9b45c7828108810963e216ac7e2",
+      "source_path": "docs/wiki/art/game/abilities/venator/4-ira-domini.png",
+      "source_sha256": "ba480e62dbc7ae331be1e4d1090dc26ce42c0a23efad7b2ec0c4dbd09113539d",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/priest/priest_crossbow.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Victor:Pain Battery",
+      "path": "docs/wiki/art/field-guide/abilities/victor/1-pain-battery.svg",
+      "sha256": "7407a6891d9f1afcd8d2366df77f9a1106ca32d124e8a082cd4995eab14fab9a",
+      "source_path": "docs/wiki/art/game/abilities/victor/1-pain-battery.png",
+      "source_sha256": "0651d5058bb961eb5d80e156bae5729deb750ef38b0605361c1ec7f5b5b21253",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/frank/frank_pain_battery.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Victor:Jumpstart",
+      "path": "docs/wiki/art/field-guide/abilities/victor/2-jumpstart.svg",
+      "sha256": "8e4881b2de6f73359ec5df8c77c5e8fd482daae5cf1504081adbe3b99670dcd7",
+      "source_path": "docs/wiki/art/game/abilities/victor/2-jumpstart.png",
+      "source_sha256": "0c8f690ba55926cfe7d7b058765d940c41bba8a7ea42fb6635d13b6f3262decf",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/frank/frank_jump_start.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Victor:Aura of Suffering",
+      "path": "docs/wiki/art/field-guide/abilities/victor/3-aura-of-suffering.svg",
+      "sha256": "d7050fb01a85015cece579579fadabc9b6fc9a48f9cf0fc2a7e54e791c7911c1",
+      "source_path": "docs/wiki/art/game/abilities/victor/3-aura-of-suffering.png",
+      "source_sha256": "f5bde08625403fe761a34ab2b221ea92c6fc82797f3ab9cc58c602f464b77c64",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/frank/frank_aura_of_suffering.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Victor:Shocking Reanimation",
+      "path": "docs/wiki/art/field-guide/abilities/victor/4-shocking-reanimation.svg",
+      "sha256": "9698d04a882572a1b5d6e3306a86a7709f96a418ca1081dffb886afa334fd254",
+      "source_path": "docs/wiki/art/game/abilities/victor/4-shocking-reanimation.png",
+      "source_sha256": "e218486d0b6abe9b19a0be054701df8fa13c750c800e6fc809e4bfa4928ef18c",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/frank/frank_shocking_reanimation.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Vindicta:Stake",
+      "path": "docs/wiki/art/field-guide/abilities/vindicta/1-stake.svg",
+      "sha256": "930f87b0e35d9ffb68ff68eeb239a7baa5ce50f295dfbd81b887c3c341f643c9",
+      "source_path": "docs/wiki/art/game/abilities/vindicta/1-stake.png",
+      "source_sha256": "dcd57eddd6b3faac479a2500137da95c79b3d7f56448e03f915e9f35108d7e37",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/hornet/vindicta_stake.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Vindicta:Flight",
+      "path": "docs/wiki/art/field-guide/abilities/vindicta/2-flight.svg",
+      "sha256": "1584be56da7bb5109c2dd3aa32a606c7dd54355a57e1a22c571ec72ba73e8283",
+      "source_path": "docs/wiki/art/game/abilities/vindicta/2-flight.png",
+      "source_sha256": "7b60f78343f0d84d5b174006c68e4e51deeceb94fb4706ab782e4d782da6d704",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/hornet/vindicta_flight.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Vindicta:Crow Familiar",
+      "path": "docs/wiki/art/field-guide/abilities/vindicta/3-crow-familiar.svg",
+      "sha256": "4b281476cd31215b42bf53be0314cb0c3755fa1a559fbe0972aa20733f912cf1",
+      "source_path": "docs/wiki/art/game/abilities/vindicta/3-crow-familiar.png",
+      "source_sha256": "41e2e711f68fc848aae885441e14cfae2951e9415247a2716a43ef1bdb507e56",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/hornet/hornet_crow.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Vindicta:Assassinate",
+      "path": "docs/wiki/art/field-guide/abilities/vindicta/4-assassinate.svg",
+      "sha256": "a5db279db0df069432f691f5e8474046c14c7b9e1db5716d6e5e950acd2539a8",
+      "source_path": "docs/wiki/art/game/abilities/vindicta/4-assassinate.png",
+      "source_sha256": "34029f8977bcdd41c919f7b4ff8127562debb2eddf5dea8dc27464d6dc98b3dc",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/hornet/hornet_assassinate.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Violet:Living Ink",
+      "path": "docs/wiki/art/field-guide/abilities/violet/1-living-ink.svg",
+      "sha256": "24a7f4582afc651ca83f9fbf21a19422905291731b5c3c6d40387cbbf2c5bd88",
+      "source_path": "docs/wiki/art/game/abilities/violet/1-living-ink.png",
+      "source_sha256": "5497bba76dd3ce5d5e669a3210d73aa18cc760f926e4d3043ae0c8241bfa46fa",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/artist/artist_livingink.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Violet:Flow State",
+      "path": "docs/wiki/art/field-guide/abilities/violet/2-flow-state.svg",
+      "sha256": "b3de9b3a6241758051fc53b2901ef1741ef0dbb47ec77b351aaf0e29b7b6c3f4",
+      "source_path": "docs/wiki/art/game/abilities/violet/2-flow-state.png",
+      "source_sha256": "da3b9b4149dc7696cf8784bbdbd8e15515fb232a0daaeb3eff69cfc8053c6d95",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/artist/artist_brush.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Violet:Still Life",
+      "path": "docs/wiki/art/field-guide/abilities/violet/3-still-life.svg",
+      "sha256": "e2c5070f43cd4cc1ce52acba0917cccdfd83716a2cf9bb4657898cfd3cb8aa34",
+      "source_path": "docs/wiki/art/game/abilities/violet/3-still-life.png",
+      "source_sha256": "a2afe848cd7a8e8edd410144b79a3392394b4090d5948fe60639894325310fb5",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/artist/artist_portrait.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Violet:Abstract Landscape",
+      "path": "docs/wiki/art/field-guide/abilities/violet/4-abstract-landscape.svg",
+      "sha256": "6f4f2487bfcaa62e6abce01019fab7ca63def72ea9db89760e4efb16f02bcc59",
+      "source_path": "docs/wiki/art/game/abilities/violet/4-abstract-landscape.png",
+      "source_sha256": "2b20202b53dd1a3464c9547105c84e6aef4e90409983b573b6b8c0d0c3e5fd7d",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/artist/artist_landscape.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Viscous:Splatter",
+      "path": "docs/wiki/art/field-guide/abilities/viscous/1-splatter.svg",
+      "sha256": "7eedee5539f6765b18ab3510948a439198c29a7e00243b26eb119ccb0c19a382",
+      "source_path": "docs/wiki/art/game/abilities/viscous/1-splatter.png",
+      "source_sha256": "ffc8d01f79e1150695559bfe7e1bfbdf95adce36f242284983bc9e471c39f6c2",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/viscous/viscous_goo_ball.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Viscous:The Cube",
+      "path": "docs/wiki/art/field-guide/abilities/viscous/2-the-cube.svg",
+      "sha256": "424c2c7b30c5fcd6c5e111ac634014a6c5ebdd2463e23af3e2f3b8ea4f07523b",
+      "source_path": "docs/wiki/art/game/abilities/viscous/2-the-cube.png",
+      "source_sha256": "94d61c7fd557c47118b4b4c501f24eabff4022d2ba3ddd2b309cc3d5e39c3084",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/viscous/viscous_restorative_goo.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Viscous:Puddle Punch",
+      "path": "docs/wiki/art/field-guide/abilities/viscous/3-puddle-punch.svg",
+      "sha256": "ca786d5f42f185283c5d9e5b03a3dbcc8ff208caa7fbe832ae6773b2d69c02a0",
+      "source_path": "docs/wiki/art/game/abilities/viscous/3-puddle-punch.png",
+      "source_sha256": "7fb115a5bb4872b866592c8748629fe726e5e3b36727ff1971953a9b59c491b4",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/viscous/viscous_goo_punch.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Viscous:Goo Ball",
+      "path": "docs/wiki/art/field-guide/abilities/viscous/4-goo-ball.svg",
+      "sha256": "1a1b698aa343af0be64fc7e35cfd518c9f4f8f03627d9d198307964d7dd8729e",
+      "source_path": "docs/wiki/art/game/abilities/viscous/4-goo-ball.png",
+      "source_sha256": "c12db3ee341ebc8c13cea167a0ed66572de7cc0030fe93f25b5d31104dd18c89",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/viscous/viscous_goo_sphere.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Vyper:Screwjab Dagger",
+      "path": "docs/wiki/art/field-guide/abilities/vyper/1-screwjab-dagger.svg",
+      "sha256": "de2636dfcb3f7aaec2662d6096b09ad6affe5dab03380c54e0f7b1640daa05ae",
+      "source_path": "docs/wiki/art/game/abilities/vyper/1-screwjab-dagger.png",
+      "source_sha256": "ca4b6f328d9ca43167fe89b58ceeb39c8066cfd380491ba19476d99b8fae6722",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/viper/viper_debuffdagger.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Vyper:Lethal Venom",
+      "path": "docs/wiki/art/field-guide/abilities/vyper/2-lethal-venom.svg",
+      "sha256": "56167fd29808aee42e56334020b8f257885b57a08e53e806e657fefb76f5ae22",
+      "source_path": "docs/wiki/art/game/abilities/vyper/2-lethal-venom.png",
+      "source_sha256": "c11d0610fc8f62a5ed136a59530773e2398a4037da7a28a5ab2486f899febaf7",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/viper/viper_venom.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Vyper:Slither",
+      "path": "docs/wiki/art/field-guide/abilities/vyper/3-slither.svg",
+      "sha256": "a42c4c0b931beb7b672c627e6e6462c4062e47ecc1f00e9ca51d87569a8aa0f6",
+      "source_path": "docs/wiki/art/game/abilities/vyper/3-slither.png",
+      "source_sha256": "9f6dfda1a0ebb31bbb2d0f409933e33ed48b38974333e3e3d1458d443d41f6fa",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/viper/viper_snakedash.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Vyper:Petrifying Bola",
+      "path": "docs/wiki/art/field-guide/abilities/vyper/4-petrifying-bola.svg",
+      "sha256": "83b6dfcbba00dcdb7780da7483ab7dae90be03680b5e09f9cb43fb63c9af7360",
+      "source_path": "docs/wiki/art/game/abilities/vyper/4-petrifying-bola.png",
+      "source_sha256": "b9f3f6bbd3d3aedc431e76f2f5213ea168cfcdbd050566a1d3b119cc8e29a5c8",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/viper/viper_petrifybola.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Warden:Alchemical Flask",
+      "path": "docs/wiki/art/field-guide/abilities/warden/1-alchemical-flask.svg",
+      "sha256": "f3ad39048b39c109127d23e61297a0a4f79e76bf105d9d9097702f78b5c80304",
+      "source_path": "docs/wiki/art/game/abilities/warden/1-alchemical-flask.png",
+      "source_sha256": "092febebf0e8bd488d2ec3536844af5858627f3c958605f745221fd00b3de723",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/warden/warden_crowd_control.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Warden:Willpower",
+      "path": "docs/wiki/art/field-guide/abilities/warden/2-willpower.svg",
+      "sha256": "d44eae85758bff6929a9424277ee016343676e65ae2dea1441b2d7f601389264",
+      "source_path": "docs/wiki/art/game/abilities/warden/2-willpower.png",
+      "source_sha256": "a2d2ea50965c33405d406135954e1aaa9292483c0e10be1393cdac2d52a2e985",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/warden/warden_high_alert.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Warden:Binding Word",
+      "path": "docs/wiki/art/field-guide/abilities/warden/3-binding-word.svg",
+      "sha256": "dba05da8afccc82eb35f45ee5db31b94667ceb0b9f8924df0590cf2ee77e93eb",
+      "source_path": "docs/wiki/art/game/abilities/warden/3-binding-word.png",
+      "source_sha256": "18effe669d16ca4e2d8d81816b7695dd38abde9318fa6b1dd9cdb2069ac6a47e",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/warden/warden_lock_down.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Warden:Last Stand",
+      "path": "docs/wiki/art/field-guide/abilities/warden/4-last-stand.svg",
+      "sha256": "58e1486ff8efacc7f9bca743fd987a1e447cab43a14a8bae3a3446c6165049e1",
+      "source_path": "docs/wiki/art/game/abilities/warden/4-last-stand.png",
+      "source_sha256": "259cdd737a0a0482324473f910f202ab22cd47bd8882a329870088f6cd0fc495",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/warden/warden_riot_protocol.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Wraith:Card Trick",
+      "path": "docs/wiki/art/field-guide/abilities/wraith/1-card-trick.svg",
+      "sha256": "9e4aad82e25722d8bcc0e1a7b2f7bc2af7391363579d82f8ec1160f6bdf3c41c",
+      "source_path": "docs/wiki/art/game/abilities/wraith/1-card-trick.png",
+      "source_sha256": "6bbf30d2ffc50f3904b358139e5658691e4e6d06a2b6024c3a97306508c063a7",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/wraith_card_trick.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Wraith:Project Mind",
+      "path": "docs/wiki/art/field-guide/abilities/wraith/2-project-mind.svg",
+      "sha256": "dd86ffc8f7016c916ce5e147216e46613868ccc4448cdeb40dcfc3883df93d95",
+      "source_path": "docs/wiki/art/game/abilities/wraith/2-project-mind.png",
+      "source_sha256": "ab69e2dda76c81ae2b058f30d76628288e6f60b2711715017599ba7610778b90",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/wraith_teleport.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Wraith:Full Auto",
+      "path": "docs/wiki/art/field-guide/abilities/wraith/3-full-auto.svg",
+      "sha256": "e0fe6c14b18bb6828d49fcedd8bcfb4179d0b07189840633bcb4ffab1f2c1295",
+      "source_path": "docs/wiki/art/game/abilities/wraith/3-full-auto.png",
+      "source_sha256": "9c56fc586ba57546276b2d53a3f56493d65ed4dc53aa4247ed109b8c465f49ef",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/wraith_aura.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Wraith:Telekinesis",
+      "path": "docs/wiki/art/field-guide/abilities/wraith/4-telekinesis.svg",
+      "sha256": "55e73792bc1336b4658f10f2c73c771bd9f0e5c08eaeb27c57d48c64001382aa",
+      "source_path": "docs/wiki/art/game/abilities/wraith/4-telekinesis.png",
+      "source_sha256": "705b2707340b9950373430d90ad19d5264b6975275a7347b34c04a247020c83f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/wraith_lift.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Yamato:Power Slash",
+      "path": "docs/wiki/art/field-guide/abilities/yamato/1-power-slash.svg",
+      "sha256": "e011336f3ec9766564ced6bdd3baf54a1a5c65dc15bfcd6024a4c49e65c4a5d5",
+      "source_path": "docs/wiki/art/game/abilities/yamato/1-power-slash.png",
+      "source_sha256": "a5fb6ac783778205f422bb1047a9649dc3e7260f074b7128543bef720b5fa54d",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/yamato/yamato_power_slash.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Yamato:Flying Slash",
+      "path": "docs/wiki/art/field-guide/abilities/yamato/2-flying-slash.svg",
+      "sha256": "13e4974330e3385003e64be6164cd470c80af1b3dd29f60469183982d74eaad3",
+      "source_path": "docs/wiki/art/game/abilities/yamato/2-flying-slash.png",
+      "source_sha256": "7782729027c60afbc3e7e2b3b8d8fedaa9d8cd08a9753382099791fe5f1afeee",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/yamato/yamato_flying_strike.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Yamato:Crimson Slash",
+      "path": "docs/wiki/art/field-guide/abilities/yamato/3-crimson-slash.svg",
+      "sha256": "0b4a435714354f39dfe477491694306893fc073c0d392365115d2b26356203cb",
+      "source_path": "docs/wiki/art/game/abilities/yamato/3-crimson-slash.png",
+      "source_sha256": "e16888de17603c3b067df999e301c9be55f9ced2aa8e911645ea9130f96aa188",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/yamato/yamato_crimson_slash.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "ability:Yamato:Shadow Transformation",
+      "path": "docs/wiki/art/field-guide/abilities/yamato/4-shadow-transformation.svg",
+      "sha256": "483e4323f90b94de415b508b06b18f939082f03fe9f353977572cc25ca87fe45",
+      "source_path": "docs/wiki/art/game/abilities/yamato/4-shadow-transformation.png",
+      "source_sha256": "50000721fc177b4bd8fe55bbaafb0779de078993ebc3b29f4e5a41559bdb3b6b",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/yamato/yamato_blinding_steel.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    }
+  ]
+}

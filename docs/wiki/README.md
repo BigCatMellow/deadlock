@@ -33,3 +33,23 @@ The full source guide and staged chapter/hero pages contain matching teaching co
 The supplemental MOBA Fundamentals guide links to this path and remains a reference.
 Revise the full source and corresponding staged pages together. Review the projected
 Wiki diff before publishing; confirm that only intended pages change.
+
+## Field-guide presentation
+
+`docs/wiki_design.py` supplies GitHub-compatible visual navigation, hero headers,
+compact covers and optional reference sections. `docs/wiki_art.py` applies this
+presentation during normal publication. Teaching source files stay readable Markdown.
+
+`art/field-guide/manifest.json` records derived nameplate and ability panels;
+original lettering and ability PNG bytes remain unchanged. Publish these assets to
+`main` before publishing the Wiki because the new image URLs use `main`.
+The normal publisher also manages `_Footer.md` and refuses unmanaged footer content.
+
+Check structure, retained content, image provenance and navigation with:
+
+```sh
+python tests/wiki_design_check.py
+```
+
+The Wiki design CI check also renders light/dark desktop/phone previews. Those
+previews approximate GitHub layout; verify live GitHub rendering after publication.

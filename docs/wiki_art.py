@@ -4,6 +4,7 @@ import html
 import json
 import re
 from pathlib import Path
+from wiki_design import Design
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://raw.githubusercontent.com/BigCatMellow/deadlock/99e5b0096c0642ca743162c21f57c43649cc851e/"
@@ -14,6 +15,7 @@ def slug(text):
 
 class Artwork:
     def __init__(self):
+        self.design = Design()
         manifest = json.loads((ROOT / "docs/wiki/art/game/manifest.json").read_text(encoding="utf-8"))
         self.assets = {a["key"]: a for a in manifest["assets"]}
         assert len(self.assets) == len(manifest["assets"])
@@ -55,10 +57,11 @@ class Artwork:
 
     def profile(self, text):
         name = re.search(r"(?m)^# (.+) — Build and abilities$", text)[1]
-        text = self.header(text, self.hero(name))
+        text = self.header(text, self.design.hero_panel(self, name))
         def ability(m):
             key = self.abilities[(name,m[2])]
-            return "| "+self.image(key,m[2],36)+" "+m[1]+m[2]+" |"
+            self.used.add(key)
+            return "| "+self.design.ability(name,m[2])+" "+m[1]+m[2]+" |"
         text, n = re.subn(r"(?m)^\| ([1-4] — )([^|]+?) \|", ability, text)
         assert n == 4, name
         return text
@@ -114,6 +117,7 @@ class Artwork:
         ]:
             out[page]=self.header(pages[page],self.image(key,alt,840))
         illustrated_home=self.home(home)
+        out, illustrated_home = self.design.project(out, illustrated_home, self)
         print(f"Verified local image hashes; illustrated {sum(out[k]!=pages[k] for k in pages)} guide pages plus Home with {len(self.used)} distinct repository images.")
         assert len(self.used)>=440, len(self.used)
         return out,illustrated_home
