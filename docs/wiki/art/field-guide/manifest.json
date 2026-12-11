@@ -1,5 +1,5 @@
 {
-  "purpose": "Wiki nameplates and ability icons readable in both GitHub themes",
+  "purpose": "Wiki nameplates and icons readable in both GitHub themes",
   "permission": "Owner-approved noncommercial fan work; Valve artwork remains Valve property. See AGENTS.md and original asset manifests.",
   "assets": [
     {
@@ -2203,8 +2203,318 @@
       "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
     },
     {
-      "key": "navigation:items/divine-barrier",
-      "path": "docs/wiki/art/field-guide/navigation/divine-barrier.svg",
+      "key": "item:items/active-reload",
+      "path": "docs/wiki/art/field-guide/items/active-reload.svg",
+      "sha256": "d7b124e1c7009b8eaca8b5def4665f750eb87b38bff441aa3df630e57dda7ccb",
+      "source_path": "docs/wiki/art/game/items/active-reload.png",
+      "source_sha256": "54a853d0498c0cc1562dcfcbfee652a4f7871ae1b7976bb12d45f3611ad6da8f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_utility/deployable_bullet_shield.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/alchemical-fire",
+      "path": "docs/wiki/art/field-guide/items/alchemical-fire.svg",
+      "sha256": "35182a754924f3ee98dae3e99d3db369d4409e3c320af72384ee85ca4536b10e",
+      "source_path": "docs/wiki/art/game/items/alchemical-fire.png",
+      "source_sha256": "d16b16aa8ecbcfc4ed0ea97e642c3da28618d509abc9ecb4163152e7c4860d3c",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/thermal_detonator.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/arcane-surge",
+      "path": "docs/wiki/art/field-guide/items/arcane-surge.svg",
+      "sha256": "8a0c5e60fdc54253a9ba387cae211826f609b8fe4f7852c721728d435a39b88e",
+      "source_path": "docs/wiki/art/game/items/arcane-surge.png",
+      "source_sha256": "8f94db8387aec6e319902e4ce8bf7d70464a3674ee57ba9ea32c11b85ae6062c",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/arcane_surge.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/arctic-blast",
+      "path": "docs/wiki/art/field-guide/items/arctic-blast.svg",
+      "sha256": "8ec84e916d7dadd0cc0c7257257795825b3f0f8135e99e9d98270712d86b7843",
+      "source_path": "docs/wiki/art/game/items/arctic-blast.png",
+      "source_sha256": "b5a8ab5af04b18ffad7f4e4e668b2fd5edb86beeb5ab5fda304acb3146b6c3ce",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_utility/ice_blast.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/armor-piercer",
+      "path": "docs/wiki/art/field-guide/items/armor-piercer.svg",
+      "sha256": "bc075a2177995dda170d6ba2401cad5586772e6b81485633b1bf777074da480c",
+      "source_path": "docs/wiki/art/game/items/armor-piercer.png",
+      "source_sha256": "18b559ffd6e73431cecfee24d18f01616c276666b5da7282b23c1679eca1aa61",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/armor_breaking_bullets.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/ballistic-enchantment",
+      "path": "docs/wiki/art/field-guide/items/ballistic-enchantment.svg",
+      "sha256": "ff3d9ebc634383a25aa76a3180aa509af726f0b5c7ff848a557ecc24c667e251",
+      "source_path": "docs/wiki/art/game/items/ballistic-enchantment.png",
+      "source_sha256": "e5eda244cf816d3f4113a77a0401bd5c301f2e196e8761fb1407543211ca68de",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/fire_rate_plus.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/battle-vest",
+      "path": "docs/wiki/art/field-guide/items/battle-vest.svg",
+      "sha256": "40b539dee842f906f27b1f17f44edc8ef826a9291f800cb6e881a43b4bc5dd2f",
+      "source_path": "docs/wiki/art/game/items/battle-vest.png",
+      "source_sha256": "95317df7455f4812f3de612febe266532d830226e9f5e4947a01356d0aa5f7a5",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/bullet_shield.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/berserker",
+      "path": "docs/wiki/art/field-guide/items/berserker.svg",
+      "sha256": "c4747207734821112e9a63567506b5aea69edca5d85ec44d5e17115811c74cef",
+      "source_path": "docs/wiki/art/game/items/berserker.png",
+      "source_sha256": "37c77ac1f15e4e7d063959a17f64826f8d9a83c0cbf9a72fc1df9448e12b2ec3",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/berserker.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/blood-tribute",
+      "path": "docs/wiki/art/field-guide/items/blood-tribute.svg",
+      "sha256": "f2f0356ae3be51789aacd14fd2bb143db10b6d59bb7cad288de0b8a1fac9beb5",
+      "source_path": "docs/wiki/art/game/items/blood-tribute.png",
+      "source_sha256": "14886b01bb859387ff627c9a7eb9df535291a0864f7b92db1a82e4dc6d2ab0ab",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/weapon/blood_tribute.png",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/boundless-spirit",
+      "path": "docs/wiki/art/field-guide/items/boundless-spirit.svg",
+      "sha256": "a8c4fe7be36030273f7947c46400208c0e7bcce9b6640e09507392a2c5685f18",
+      "source_path": "docs/wiki/art/game/items/boundless-spirit.png",
+      "source_sha256": "ded112b6bfa41bd4d31d200299877aa25ea505062749a3e02c2b54054c8bc447",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/boundless_spirit.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/bullet-lifesteal",
+      "path": "docs/wiki/art/field-guide/items/bullet-lifesteal.svg",
+      "sha256": "b2ed18c57dd4ee450ec8c5a26c33bf3a53faa3d82296152041ec0aed611e122f",
+      "source_path": "docs/wiki/art/game/items/bullet-lifesteal.png",
+      "source_sha256": "540f65c09534c727581d3505bb530843f60b6f0bf2c84947dc632b023a8218c5",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/health_stealing_bullets.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/bullet-resilience",
+      "path": "docs/wiki/art/field-guide/items/bullet-resilience.svg",
+      "sha256": "8b18c16e4c99b6f1249118fd99f08ec81aed2685bbc1a7382bdd3620350a5b17",
+      "source_path": "docs/wiki/art/game/items/bullet-resilience.png",
+      "source_sha256": "51e9c2ee8b9c6263cf6e007674558366350167bb84c80c4b226fd2409d4d0c1b",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/improved_bullet_armor.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/bullet-resist-shredder",
+      "path": "docs/wiki/art/field-guide/items/bullet-resist-shredder.svg",
+      "sha256": "900de12a54aa1e8c946d69098ac97007390a09b19ecc52b4a59c02074ec9e822",
+      "source_path": "docs/wiki/art/game/items/bullet-resist-shredder.png",
+      "source_sha256": "569cbf528a5f30c42fb5fd42c03a82060775b8564a242a85203a8df7ae129a30",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/bullet_resist_shredder.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/burst-fire",
+      "path": "docs/wiki/art/field-guide/items/burst-fire.svg",
+      "sha256": "ce8da89e8b7d4ac904bcd3275ca0229923d160bfd6a27acdfafc647157851182",
+      "source_path": "docs/wiki/art/game/items/burst-fire.png",
+      "source_sha256": "73f1e5ad4741134d9f0b0edbb2136c910543717d2558b892290bb651ce876318",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/fire_rate_plus_plus.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/capacitor",
+      "path": "docs/wiki/art/field-guide/items/capacitor.svg",
+      "sha256": "fe4ef4e795c22d56ace0fc32e3840c36f5755eb1066c822b751a8136b70550b6",
+      "source_path": "docs/wiki/art/game/items/capacitor.png",
+      "source_sha256": "96fb68a30a4f55ad02da1d3ecfa8915679168b6f2ef6bb6b4c8b74ca458f73b9",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/electrified_bullets.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/celestial-blessing",
+      "path": "docs/wiki/art/field-guide/items/celestial-blessing.svg",
+      "sha256": "de857b96e9cec35d103d5decf0d0c9de83bee07a961c24b4dd76b2b8df4969e8",
+      "source_path": "docs/wiki/art/game/items/celestial-blessing.png",
+      "source_sha256": "2fa1df9cd4eff4c5e60654c25f97df41c82c186907db208b89e8f6317b3ffd25",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/debuff_reducer.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/cheat-death",
+      "path": "docs/wiki/art/field-guide/items/cheat-death.svg",
+      "sha256": "a8abbb9171d759393375514e41f4f6cb39a50cf832a2b08bd6cd808fbf42904b",
+      "source_path": "docs/wiki/art/game/items/cheat-death.png",
+      "source_sha256": "9a71800604b54119060caa82097773ca588b52682d0b235271e4e1e92d4f0286",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/torment_aura.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/cloak-of-opportunity",
+      "path": "docs/wiki/art/field-guide/items/cloak-of-opportunity.svg",
+      "sha256": "bda3d7f66d06563198122056731d104c904f914477b68a99d5b3222d55eee659",
+      "source_path": "docs/wiki/art/game/items/cloak-of-opportunity.png",
+      "source_sha256": "6034462748f2b599f75a6be1efad4545778e28ad4e6e0a41d01ca79a332fffdc",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/brawl/cloak_of_opportunity.png",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/close-quarters",
+      "path": "docs/wiki/art/field-guide/items/close-quarters.svg",
+      "sha256": "42dd9ad52ee98c8c7b0be5d6a2e609f547dc560f71625e160b9f38032d74b577",
+      "source_path": "docs/wiki/art/game/items/close-quarters.png",
+      "source_sha256": "46aaed1fcd6b5bcd072c3c30d17b05eb54fb37beef5095b0a7c0d005273b6c10",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/close_range.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/cold-front",
+      "path": "docs/wiki/art/field-guide/items/cold-front.svg",
+      "sha256": "8ec84e916d7dadd0cc0c7257257795825b3f0f8135e99e9d98270712d86b7843",
+      "source_path": "docs/wiki/art/game/items/cold-front.png",
+      "source_sha256": "b5a8ab5af04b18ffad7f4e4e668b2fd5edb86beeb5ab5fda304acb3146b6c3ce",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_utility/ice_blast.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/colossus",
+      "path": "docs/wiki/art/field-guide/items/colossus.svg",
+      "sha256": "aa747c2015ad94699afd0b6c6e6970fb69a11208113e99d3fdfd44dfe3559106",
+      "source_path": "docs/wiki/art/game/items/colossus.png",
+      "source_sha256": "fa8cee6161e403611039c1f49011f3cb433db434d38ee6b62a1ab6a5b1b3080f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/colossus.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/compress-cooldown",
+      "path": "docs/wiki/art/field-guide/items/compress-cooldown.svg",
+      "sha256": "45d56d6e576561d439717390f9de3174f093b296fb1087b00beb06dd92c006cf",
+      "source_path": "docs/wiki/art/game/items/compress-cooldown.png",
+      "source_sha256": "9c65d06ed24d9992bba1ea0a59e1b156a528cd0355d81d5bc1e3cfcaa7ff567a",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_utility/advanced_recharge.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/counterspell",
+      "path": "docs/wiki/art/field-guide/items/counterspell.svg",
+      "sha256": "9695f02be25e9502df1eed725b18f8a42ee56467d1c7ff7f694cb56203173f6b",
+      "source_path": "docs/wiki/art/game/items/counterspell.png",
+      "source_sha256": "8044c2d03bf531158c898947e5eff66a0c4961e4b38c67b9ab66fc7657959cb9",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/vitality/counterspell.png",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/crippling-headshot",
+      "path": "docs/wiki/art/field-guide/items/crippling-headshot.svg",
+      "sha256": "3c85a9b938de0418563c22fe07c474dae43a311824d140e87de068369a613f13",
+      "source_path": "docs/wiki/art/game/items/crippling-headshot.png",
+      "source_sha256": "05d8b812114b57f98e30a7ef6e1066289e09dbc1e952aca2148126545e614ce8",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/banshee_slugs.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/crushing-fists",
+      "path": "docs/wiki/art/field-guide/items/crushing-fists.svg",
+      "sha256": "140308044723be45791b94939150a05a881da3127859d3395a3cf597fd5cf1af",
+      "source_path": "docs/wiki/art/game/items/crushing-fists.png",
+      "source_sha256": "77bb9c1ab6211c64c43cc94266c583008f5a23e834996bca3ab057c0cf948556",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/melee_charge.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/cultist-sacrifice",
+      "path": "docs/wiki/art/field-guide/items/cultist-sacrifice.svg",
+      "sha256": "5d3de8e9aee51d130fffa2530000c895629edfd2af2ef68a26fdb154c4d5fe08",
+      "source_path": "docs/wiki/art/game/items/cultist-sacrifice.png",
+      "source_sha256": "d2892fd2b8451bf0581030395f8c464b8ead888ab380c86301da10221e99fea1",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/weapon/cultist_sacrifice.png",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/cursed-relic",
+      "path": "docs/wiki/art/field-guide/items/cursed-relic.svg",
+      "sha256": "257e84d630a5e1e74bcc08afe9b5e460ab0df9c452c7c00ec662b3fa9dbe9154",
+      "source_path": "docs/wiki/art/game/items/cursed-relic.png",
+      "source_sha256": "592abc83287a8ad074e8ceb0396955f1d719578877e2964decac4e631680e1f7",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/glitch.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/debuff-reducer",
+      "path": "docs/wiki/art/field-guide/items/debuff-reducer.svg",
+      "sha256": "de857b96e9cec35d103d5decf0d0c9de83bee07a961c24b4dd76b2b8df4969e8",
+      "source_path": "docs/wiki/art/game/items/debuff-reducer.png",
+      "source_sha256": "2fa1df9cd4eff4c5e60654c25f97df41c82c186907db208b89e8f6317b3ffd25",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/debuff_reducer.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/decay",
+      "path": "docs/wiki/art/field-guide/items/decay.svg",
+      "sha256": "1bb37f293dd54d03b4c79e3451566266b8f08076ee3bd1e66892c9e4e9abdee0",
+      "source_path": "docs/wiki/art/game/items/decay.png",
+      "source_sha256": "976a2b21c05fdccff91134c6de9fa2bb8c3c59769f13dcf5593cf24397e5b12d",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/rupture.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/disarming-hex",
+      "path": "docs/wiki/art/field-guide/items/disarming-hex.svg",
+      "sha256": "953c54fb7de15dd65d37f605846b85eb18f5523c70567c659f7e7863df343361",
+      "source_path": "docs/wiki/art/game/items/disarming-hex.png",
+      "source_sha256": "103690ed0188d1265955f05b2fa37f7fadef05da0964074c97b52df71ff2d8fd",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/disarm.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/dispel-magic",
+      "path": "docs/wiki/art/field-guide/items/dispel-magic.svg",
+      "sha256": "60c5c8102f1e60fb76f44d555428d3b9218b3593ff498251e97e5473e265ad87",
+      "source_path": "docs/wiki/art/game/items/dispel-magic.png",
+      "source_sha256": "fbb74e0272184b4d196443bca834147608c8fad8b9c108c4d0658df3021c946e",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/debuff_remover.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/divine-barrier",
+      "path": "docs/wiki/art/field-guide/items/divine-barrier.svg",
       "sha256": "ec152aa0450c099d127ce86ec26b83797ad1c2b928ab564358ad81824aa40f19",
       "source_path": "docs/wiki/art/game/items/divine-barrier.png",
       "source_sha256": "8c96a9acd8e062e83ee41bd10032baec4867e3bb8c77fd8bb3f49d4d8fd25bbb",
@@ -2213,8 +2523,118 @@
       "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
     },
     {
-      "key": "navigation:items/extended-magazine",
-      "path": "docs/wiki/art/field-guide/navigation/extended-magazine.svg",
+      "key": "item:items/diviner-s-kevlar",
+      "path": "docs/wiki/art/field-guide/items/diviner-s-kevlar.svg",
+      "sha256": "40b539dee842f906f27b1f17f44edc8ef826a9291f800cb6e881a43b4bc5dd2f",
+      "source_path": "docs/wiki/art/game/items/diviner-s-kevlar.png",
+      "source_sha256": "95317df7455f4812f3de612febe266532d830226e9f5e4947a01356d0aa5f7a5",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/bullet_shield.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/duration-extender",
+      "path": "docs/wiki/art/field-guide/items/duration-extender.svg",
+      "sha256": "ac0cf6028b07e2b632714b84ab39fcf2261d96dee6ae580c2dab4998c670ebd9",
+      "source_path": "docs/wiki/art/game/items/duration-extender.png",
+      "source_sha256": "b1d8c9d2924827af1007c1d8827215fbac031bd2e6e4d3ee1d3ac2ae7a6876fe",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/duration_extender.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/echo-shard",
+      "path": "docs/wiki/art/field-guide/items/echo-shard.svg",
+      "sha256": "0051ad7ce3954eceb1a783e706db1051b4dfbe4fe618c22461eaaf99a0ad4acb",
+      "source_path": "docs/wiki/art/game/items/echo-shard.png",
+      "source_sha256": "d4e15a7a387641e4d2abc2d6e0a6b19a7b9c570873371bfd1806bbcc04941818",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/echo_shard.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/electric-slippers",
+      "path": "docs/wiki/art/field-guide/items/electric-slippers.svg",
+      "sha256": "c938bebf6da12c27bc91bb9852a652cb1618f8f19e3f5d5673361761d70bf91d",
+      "source_path": "docs/wiki/art/game/items/electric-slippers.png",
+      "source_sha256": "26bb38fec8ee63468bc61c3c0d125b68ca967b1736f4880f457b7d2abc4b2ab6",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/brawl/electric_slippers.png",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/enchanter-s-emblem",
+      "path": "docs/wiki/art/field-guide/items/enchanter-s-emblem.svg",
+      "sha256": "7190c81b36aafaccfd2d1c1c88c95f36b88c0e14bac425dda3ef3c9a460d90ff",
+      "source_path": "docs/wiki/art/game/items/enchanter-s-emblem.png",
+      "source_sha256": "1a92dc5c3edfd434594805507346ead6c8ef915c4a1e48270e23bbe3e3316d20",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/tech_shield_pulse.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/enduring-speed",
+      "path": "docs/wiki/art/field-guide/items/enduring-speed.svg",
+      "sha256": "fa06c5b3a21bd5d1a3fa8ef0fec4ea3eb9450308d9ce6eab1b6e0a31210492aa",
+      "source_path": "docs/wiki/art/game/items/enduring-speed.png",
+      "source_sha256": "56c01ebc9cd0153417b9a6f75277bf7b8089e95c7372e8f9ca4d18590eea2323",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/cardio_calibrator.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/escalating-exposure",
+      "path": "docs/wiki/art/field-guide/items/escalating-exposure.svg",
+      "sha256": "a6efff3a8fc6d7b1e75ae2899d0e907e634364b44e8464124291248c153e9fc3",
+      "source_path": "docs/wiki/art/game/items/escalating-exposure.png",
+      "source_sha256": "d6360f035e61869b0117e567d7d52130a3f6db85488014318094c9b01ce3688f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/escalating_exposure.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/escalating-resilience",
+      "path": "docs/wiki/art/field-guide/items/escalating-resilience.svg",
+      "sha256": "24b52fca858bb0408b8da49d36d7aa2594792184cefe8a50da9d85ca6ad90a74",
+      "source_path": "docs/wiki/art/game/items/escalating-resilience.png",
+      "source_sha256": "30bff8b1ab41b660fbb7a49c14214405dd10f17e77371de1f9036ed84583dd20",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/bullet_armor_plus.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/eternal-gift",
+      "path": "docs/wiki/art/field-guide/items/eternal-gift.svg",
+      "sha256": "c47a7ebe2d878e583438e0c73ed97131e233f701028b5b416c3f5bd799479936",
+      "source_path": "docs/wiki/art/game/items/eternal-gift.png",
+      "source_sha256": "8d015a5441a5e07039cb994e95c047f21f2290c30a92df085ecc76f462cefc4f",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/brawl/eternal_gift.png",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/ethereal-shift",
+      "path": "docs/wiki/art/field-guide/items/ethereal-shift.svg",
+      "sha256": "989094c1d37a254921ea3dddbfca13356ef1ac478e067e8b4b35e470f27aa587",
+      "source_path": "docs/wiki/art/game/items/ethereal-shift.png",
+      "source_sha256": "7e962f2643460d4b2982f646b627317c32bae00501b519b9a03fb118a54b41c0",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/shifting_shroud.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/express-shot",
+      "path": "docs/wiki/art/field-guide/items/express-shot.svg",
+      "sha256": "fa1d973c6f299a53e0a197d7145838d4ff97e488a5d9a7107d7ef3f76f56bea8",
+      "source_path": "docs/wiki/art/game/items/express-shot.png",
+      "source_sha256": "257f1397421999fab87046ad3d75384cd4355fe8eb84e0a7727794901ba0f5a3",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/weapon/express_shot.png",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/extended-magazine",
+      "path": "docs/wiki/art/field-guide/items/extended-magazine.svg",
       "sha256": "baa50df7b64cf2c19306a895dec63d375b22a1325685870dddaea44df534993b",
       "source_path": "docs/wiki/art/game/items/extended-magazine.png",
       "source_sha256": "4fcac7ccd40e1afafa0fa973ea86bf1fb85d10a20857192c652c58b958aceab8",
@@ -2223,8 +2643,8 @@
       "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
     },
     {
-      "key": "navigation:items/extra-charge",
-      "path": "docs/wiki/art/field-guide/navigation/extra-charge.svg",
+      "key": "item:items/extra-charge",
+      "path": "docs/wiki/art/field-guide/items/extra-charge.svg",
       "sha256": "79f84f5d4e9733fbbca65f239de904be93aedeea3e7dd3a42f4d6f9fb18f45d1",
       "source_path": "docs/wiki/art/game/items/extra-charge.png",
       "source_sha256": "49af1a5bad012a7d7fdcb0f1363dcb58493ac6fd69a490f77654cb8f87b5923c",
@@ -2233,8 +2653,8 @@
       "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
     },
     {
-      "key": "navigation:items/extra-health",
-      "path": "docs/wiki/art/field-guide/navigation/extra-health.svg",
+      "key": "item:items/extra-health",
+      "path": "docs/wiki/art/field-guide/items/extra-health.svg",
       "sha256": "c8bd2fc8beac4e0638c3fe07227fe4d6419d50529e978c6e1bd2cd2acdcf2245",
       "source_path": "docs/wiki/art/game/items/extra-health.png",
       "source_sha256": "c1f231493f195b77099b5fdbdf68ced8d59a8db935bfd916fc486f93d22187b6",
@@ -2243,8 +2663,28 @@
       "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
     },
     {
-      "key": "navigation:items/extra-stamina",
-      "path": "docs/wiki/art/field-guide/navigation/extra-stamina.svg",
+      "key": "item:items/extra-regen",
+      "path": "docs/wiki/art/field-guide/items/extra-regen.svg",
+      "sha256": "4b48de8b635f91358db591570214e40d946d0149156aeb9929092cd27f11e968",
+      "source_path": "docs/wiki/art/game/items/extra-regen.png",
+      "source_sha256": "c0ceea1b2f1e12e923a598c3c86afb0df45603d8d7eee4a980bc9becc46e3400",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/endurance.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/extra-spirit",
+      "path": "docs/wiki/art/field-guide/items/extra-spirit.svg",
+      "sha256": "be4d866f52b3aeff48210730220712f3587511ae19d873ff744233b024900399",
+      "source_path": "docs/wiki/art/game/items/extra-spirit.png",
+      "source_sha256": "70e81d33af26f4d7f561c26faba5dab8c54b4669c825be6f01c18bac8f5d4f25",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/tech_damage.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/extra-stamina",
+      "path": "docs/wiki/art/field-guide/items/extra-stamina.svg",
       "sha256": "e37d8b6ce5d1e1b4586a4fdeaf3e531919edecd4d8be3dc9ff3fa9c7f6b311c1",
       "source_path": "docs/wiki/art/game/items/extra-stamina.png",
       "source_sha256": "28531e3418e2ad5fa09f8587885e5b1d0c8a988ef0cce08a7dce73f1faf5ab43",
@@ -2253,12 +2693,1212 @@
       "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
     },
     {
-      "key": "navigation:items/reactive-barrier",
-      "path": "docs/wiki/art/field-guide/navigation/reactive-barrier.svg",
+      "key": "item:items/fleetfoot",
+      "path": "docs/wiki/art/field-guide/items/fleetfoot.svg",
+      "sha256": "1bf3077803e47bde0fffacdbb00901ea5ff27bb062dd9812f934b753fa09ae3e",
+      "source_path": "docs/wiki/art/game/items/fleetfoot.png",
+      "source_sha256": "5a9139714b535b598cbde205bf0c62fe489aabefe2dd9f33007de7f359b7f6f6",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/fleetfoot_boots.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/focus-lens",
+      "path": "docs/wiki/art/field-guide/items/focus-lens.svg",
+      "sha256": "040e7c2c37480ef83ef1ee8d902791a4b0e9a92b017725975e3b7af28d0de45c",
+      "source_path": "docs/wiki/art/game/items/focus-lens.png",
+      "source_sha256": "f1467bed460aba82e038b085a5e45a30027f9641b6412e73f9a3c5e253500ca0",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/focused_silence.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/fortitude",
+      "path": "docs/wiki/art/field-guide/items/fortitude.svg",
+      "sha256": "67628eb22eb20d33cb5abe18a9bbfded047292e322815703e1b3ecc0bb500b60",
+      "source_path": "docs/wiki/art/game/items/fortitude.png",
+      "source_sha256": "155d372cf7ce81aee1b2f6422a9394766b1fb2649b8ebda25e3eeea7c3aa51ab",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/revitalizer.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/frenzy",
+      "path": "docs/wiki/art/field-guide/items/frenzy.svg",
+      "sha256": "f907653079e8ff199a975bde91225816449fd1b3bb6ee7595fa2a3676f312dda",
+      "source_path": "docs/wiki/art/game/items/frenzy.png",
+      "source_sha256": "c1a2a2da6ca9be2c38d9d8c7272efd7e0c8aa68a570859dff07580955fec8dbf",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/fervor.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/fury-trance",
+      "path": "docs/wiki/art/field-guide/items/fury-trance.svg",
+      "sha256": "e509f99692e2edd2f75a95ec1700303440f24fe97e26b7cda677b0b15d5a216e",
+      "source_path": "docs/wiki/art/game/items/fury-trance.png",
+      "source_sha256": "d10a38776c23ac1486ff21fb8f9acf23214fbdf184ab84ed6a7c2b783a4af64e",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/vampiric_burst.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/glass-cannon",
+      "path": "docs/wiki/art/field-guide/items/glass-cannon.svg",
+      "sha256": "6a164beb5d5ef2269253d6633a37c926c714d61816f2a3d197fe318a98f31dd5",
+      "source_path": "docs/wiki/art/game/items/glass-cannon.png",
+      "source_sha256": "ffaff59583f20c74124f9aefabf135ee6ebdd946908e7b51c6d28d7ae3fa1593",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/glass_cannon.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/golden-goose-egg",
+      "path": "docs/wiki/art/field-guide/items/golden-goose-egg.svg",
+      "sha256": "be4d866f52b3aeff48210730220712f3587511ae19d873ff744233b024900399",
+      "source_path": "docs/wiki/art/game/items/golden-goose-egg.png",
+      "source_sha256": "70e81d33af26f4d7f561c26faba5dab8c54b4669c825be6f01c18bac8f5d4f25",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/tech_damage.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/greater-expansion",
+      "path": "docs/wiki/art/field-guide/items/greater-expansion.svg",
+      "sha256": "d35fadf974782af4f761bf316fa84985d719d214a4c5f18ce5c5281d6dd09a65",
+      "source_path": "docs/wiki/art/game/items/greater-expansion.png",
+      "source_sha256": "301887b28adf2d75f9ad4f231656a4f7f6648c6a8534ab308348dafe09b6cdbb",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/spiritual_dominion.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/grit",
+      "path": "docs/wiki/art/field-guide/items/grit.svg",
+      "sha256": "40b539dee842f906f27b1f17f44edc8ef826a9291f800cb6e881a43b4bc5dd2f",
+      "source_path": "docs/wiki/art/game/items/grit.png",
+      "source_sha256": "95317df7455f4812f3de612febe266532d830226e9f5e4947a01356d0aa5f7a5",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/bullet_shield.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/guardian-ward",
+      "path": "docs/wiki/art/field-guide/items/guardian-ward.svg",
+      "sha256": "ec152aa0450c099d127ce86ec26b83797ad1c2b928ab564358ad81824aa40f19",
+      "source_path": "docs/wiki/art/game/items/guardian-ward.png",
+      "source_sha256": "8c96a9acd8e062e83ee41bd10032baec4867e3bb8c77fd8bb3f49d4d8fd25bbb",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/savior.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/haunting-shot",
+      "path": "docs/wiki/art/field-guide/items/haunting-shot.svg",
+      "sha256": "8e41fffd76a446b971520b3c1f83e5e50327f09cf547e5f368c617b31251f523",
+      "source_path": "docs/wiki/art/game/items/haunting-shot.png",
+      "source_sha256": "a232e63d405eb1e451d1fb9442e9d4c647ff67a4c1884e5b8ed484841b6c3f7a",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/explosive_bullets.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/headhunter",
+      "path": "docs/wiki/art/field-guide/items/headhunter.svg",
+      "sha256": "f80dfb9d3acb399a00d535d4e8d7bb3278bf573a3fe65721c61d3345fc63d124",
+      "source_path": "docs/wiki/art/game/items/headhunter.png",
+      "source_sha256": "9d00ec035773fcd2e74f116eaa28db72f9f49ef4b00cd3380a83d12f9378cfe6",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/headhunter.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/headshot-booster",
+      "path": "docs/wiki/art/field-guide/items/headshot-booster.svg",
+      "sha256": "dd14bd18c8db6acafa14a2de5d0edfb8396a31aa2979e494d28ca7522b1f6225",
+      "source_path": "docs/wiki/art/game/items/headshot-booster.png",
+      "source_sha256": "c91e666ecc34b1ad275e94e00747828e719619c521a956fef57f2070bde99ba5",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/headshot_booster.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/healbane",
+      "path": "docs/wiki/art/field-guide/items/healbane.svg",
+      "sha256": "c4a057874125a2e2784ec6c4da6ed88a16bcc547ff4eeb23b31db062830a4e89",
+      "source_path": "docs/wiki/art/game/items/healbane.png",
+      "source_sha256": "36b1bd9353340d41bbc826aa113e8fecabed0c2ae5d86a40ffad773ba32c96da",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/healbane.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/healing-booster",
+      "path": "docs/wiki/art/field-guide/items/healing-booster.svg",
+      "sha256": "2b82f748b4b7c284304f171051dbb94e59543b06dc22b8b0c5279952e0aba6db",
+      "source_path": "docs/wiki/art/game/items/healing-booster.png",
+      "source_sha256": "1240d73e079786af3839578e3a5fefca4e16ec978d0f5d4384e153bdfd4f66f5",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/healing_booster.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/healing-nova",
+      "path": "docs/wiki/art/field-guide/items/healing-nova.svg",
+      "sha256": "d3d8dae2608d9a1425aebeb31c656706823408f8e1b5f57ec537f04b9a373d89",
+      "source_path": "docs/wiki/art/game/items/healing-nova.png",
+      "source_sha256": "91fe0e1b3b5e93a6545eca5118ae9f013ad508327fc8ec253a110bb7eb18f438",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_utility/health_nova.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/healing-rite",
+      "path": "docs/wiki/art/field-guide/items/healing-rite.svg",
+      "sha256": "f446bfc417631bf9433e4f151876a54a06d4e50c3f30723bcfc4efc5982a0381",
+      "source_path": "docs/wiki/art/game/items/healing-rite.png",
+      "source_sha256": "92b58a6b7c995ea5c52275a7c5deb28ef6ee5c116965f8d2373456e3ef067368",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/stimpak.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/healing-tempo",
+      "path": "docs/wiki/art/field-guide/items/healing-tempo.svg",
+      "sha256": "c71368c769f671a1cbe106baa4e64c8e8e7965d45144f022725b33681c5144c7",
+      "source_path": "docs/wiki/art/game/items/healing-tempo.png",
+      "source_sha256": "29142c2c7fec8eedbf7938184359c6a1aa87005728862ddb5ae536359d0ef20c",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/aura_icon.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/heroic-aura",
+      "path": "docs/wiki/art/field-guide/items/heroic-aura.svg",
+      "sha256": "fc115dd65b4ec6c73ae40a21fc15f4044607f7bd5e7b86b0eb299e6de421c043",
+      "source_path": "docs/wiki/art/game/items/heroic-aura.png",
+      "source_sha256": "e2d19fc65731e7b18d8bfb24c044ef17fee49c1952f21c4cf4825d9852a49700",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/bullet_damage_aura.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/high-velocity-rounds",
+      "path": "docs/wiki/art/field-guide/items/high-velocity-rounds.svg",
+      "sha256": "c027f590a06a49fa8f216627539e9838d37db56dc2a762b4b96eb93c42e70fca",
+      "source_path": "docs/wiki/art/game/items/high-velocity-rounds.png",
+      "source_sha256": "c75e22a2d4da6a1b21ad7807c94b5a096b1f81bc617f4d6203c7d210150791f3",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/high_velocity_mag.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/hollow-point",
+      "path": "docs/wiki/art/field-guide/items/hollow-point.svg",
+      "sha256": "8f5a2c1bacc2f85ca9b37c47c4227e3040d98a784dec29f92fd369e044277218",
+      "source_path": "docs/wiki/art/game/items/hollow-point.png",
+      "source_sha256": "5954991434df44b3e6a8bb2f2d76ead6f29153447d1ecc9b01b0781a60dae94c",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/hollow_point.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/hunter-s-aura",
+      "path": "docs/wiki/art/field-guide/items/hunter-s-aura.svg",
+      "sha256": "e82299e63c2b13d850421e8fcc32a8702cdff53771cdd7a9498ba344555399dc",
+      "source_path": "docs/wiki/art/game/items/hunter-s-aura.png",
+      "source_sha256": "b0b2a641a1a509b4027446aac61980c26a877b963f28279a56a522d01399bb6c",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/bullet_armor_reduction_aura.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/improved-spirit",
+      "path": "docs/wiki/art/field-guide/items/improved-spirit.svg",
+      "sha256": "08c47e9da481f6d2bc095bbd9f0a5256b51fa8855d49a5b2d126b92279376f37",
+      "source_path": "docs/wiki/art/game/items/improved-spirit.png",
+      "source_sha256": "6dba58240476ca5484ed08c97c76ef9ca06f4527182e0b95922f9a8e2dcbc48d",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/soaring_spirit.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/indomitable",
+      "path": "docs/wiki/art/field-guide/items/indomitable.svg",
+      "sha256": "43a73bb7b9e3d27ed33c46c34b897db229ea1ca835fbf7bec18ddca91e06cff3",
+      "source_path": "docs/wiki/art/game/items/indomitable.png",
+      "source_sha256": "33f41377198c8baf62e86938d83b32e901f34fb6600d6d3b437421aefa78ded8",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/indomitable.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/infinite-rounds",
+      "path": "docs/wiki/art/field-guide/items/infinite-rounds.svg",
+      "sha256": "bc075a2177995dda170d6ba2401cad5586772e6b81485633b1bf777074da480c",
+      "source_path": "docs/wiki/art/game/items/infinite-rounds.png",
+      "source_sha256": "18b559ffd6e73431cecfee24d18f01616c276666b5da7282b23c1679eca1aa61",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/armor_breaking_bullets.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/infuser",
+      "path": "docs/wiki/art/field-guide/items/infuser.svg",
+      "sha256": "49bcfd66a29afe14592e5ba7864b0941b4526c4db5e5f214370bbe725b71560b",
+      "source_path": "docs/wiki/art/game/items/infuser.png",
+      "source_sha256": "f91966328184307c0ba4349886363d56bde7aebb67c16687c6905e3c8aa388a5",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/infuser.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/inhibitor",
+      "path": "docs/wiki/art/field-guide/items/inhibitor.svg",
+      "sha256": "1c8de86a36d078bc1374ebd3cb7d268ccb31c517193753fe40b3485d2312cae4",
+      "source_path": "docs/wiki/art/game/items/inhibitor.png",
+      "source_sha256": "789c9c387afac9653d7285123b6dd2edb9c7303cf8bbcf1f5c017d0a20ce41ce",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/inhibitor.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/intensifying-magazine",
+      "path": "docs/wiki/art/field-guide/items/intensifying-magazine.svg",
+      "sha256": "34e70dc0f136c251a63bc95d934fef7cef59100da7a01ef7fc6ef13c7d899ad0",
+      "source_path": "docs/wiki/art/game/items/intensifying-magazine.png",
+      "source_sha256": "3603168e6ed48400950b2465fe267290d014c357ef9f2704033b603f0282e051",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/auto_reloader.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/juggernaut",
+      "path": "docs/wiki/art/field-guide/items/juggernaut.svg",
+      "sha256": "d3bbda976435925e5376524579ad06bbfef5434fed11737d57764b4f0d0d47e6",
+      "source_path": "docs/wiki/art/game/items/juggernaut.png",
+      "source_sha256": "e1fe143087ec34eb915afe6b5f5e83a551c4fde38a9ed079719122856c952f74",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/juggernaut.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/kinetic-dash",
+      "path": "docs/wiki/art/field-guide/items/kinetic-dash.svg",
+      "sha256": "13820fb4ddbd9c32d22317f959d1638560d51de922a73e2537ee06170599e34e",
+      "source_path": "docs/wiki/art/game/items/kinetic-dash.png",
+      "source_sha256": "2438b0511893c59a7faec30d6da2cd322a65b3becbe84ae4e6ebc216a98f3539",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/kinetic_sash.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/knockdown",
+      "path": "docs/wiki/art/field-guide/items/knockdown.svg",
+      "sha256": "090985c6c09dac3a5cc4b5d82bc08ff9bd379737fcd274b00ff1ea3b72a4c0c5",
+      "source_path": "docs/wiki/art/game/items/knockdown.png",
+      "source_sha256": "95fb0187e0ad5afc5ea62bb9c5ca5044d7b21c641c8981dc87319d21395d0ff6",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/knockdown.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/leech",
+      "path": "docs/wiki/art/field-guide/items/leech.svg",
+      "sha256": "00f9494d65d47e31ccf1deafb3294f2d83d2f9de728ac072b0837cd30ba24d25",
+      "source_path": "docs/wiki/art/game/items/leech.png",
+      "source_sha256": "de3482493c5267d75cf378433439700487aca7a5183f1aac33bfafe1d2583d53",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/leech.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/lifestrike",
+      "path": "docs/wiki/art/field-guide/items/lifestrike.svg",
+      "sha256": "8e77bffb3b7663db71499995c33acaab23cd715b74b41d9ff2c6401745e3574b",
+      "source_path": "docs/wiki/art/game/items/lifestrike.png",
+      "source_sha256": "06eaa15726f803024844b1755b201079ee5b568e8470fc64fc36b8c2a983436f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/boxing_glove.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/lightning-scroll",
+      "path": "docs/wiki/art/field-guide/items/lightning-scroll.svg",
+      "sha256": "21871bf9ddaf03e758d8f1937bd7ecf9c8dc0146044d7b3840ce334daea214f0",
+      "source_path": "docs/wiki/art/game/items/lightning-scroll.png",
+      "source_sha256": "110d1003eb2576bec6bd5b1ccb0e8689c9938e0afdf5e237a219996c3f83981a",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/adrenaline_rush.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/long-range",
+      "path": "docs/wiki/art/field-guide/items/long-range.svg",
+      "sha256": "d58432e422f107cd7358301cc67ec0ba9eda38292cc28e9b9843255261792ed0",
+      "source_path": "docs/wiki/art/game/items/long-range.png",
+      "source_sha256": "f02955fac4eb685f4a6c85112c5ad80cb3658eea98e01f8fcd954fd467cbfff0",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/long_range.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/lucky-shot",
+      "path": "docs/wiki/art/field-guide/items/lucky-shot.svg",
+      "sha256": "b56e649baa605056938c48fd7de88c556abff5082ad5b82069fd1a6c26b3e930",
+      "source_path": "docs/wiki/art/game/items/lucky-shot.png",
+      "source_sha256": "0b76e9550ccd76bae17f4c607c02cb51a0a53b60b7ea100096704ad38f5aa429",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/crit_damage.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/magic-carpet",
+      "path": "docs/wiki/art/field-guide/items/magic-carpet.svg",
+      "sha256": "e743090a6e4a246793e28eb255b968c326a81ef32bb0b879367c38f3ce08d0f6",
+      "source_path": "docs/wiki/art/game/items/magic-carpet.png",
+      "source_sha256": "e975a26497fbb20634ce721d30503afbd9dc5a7baf3da55b913539caf504a43f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/kelvin/ice_path.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/majestic-leap",
+      "path": "docs/wiki/art/field-guide/items/majestic-leap.svg",
+      "sha256": "16eca7b44123a035504a489457a94547d5bb726edeb45347c7f55916c9c754d5",
+      "source_path": "docs/wiki/art/game/items/majestic-leap.png",
+      "source_sha256": "9e7c3dfa21891c55e97f1bbb0d386a39565e7e01d85f0511a8607fcb5f243781",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/lash/lash_death_slam.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/melee-charge",
+      "path": "docs/wiki/art/field-guide/items/melee-charge.svg",
+      "sha256": "140308044723be45791b94939150a05a881da3127859d3395a3cf597fd5cf1af",
+      "source_path": "docs/wiki/art/game/items/melee-charge.png",
+      "source_sha256": "77bb9c1ab6211c64c43cc94266c583008f5a23e834996bca3ab057c0cf948556",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/melee_charge.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/melee-lifesteal",
+      "path": "docs/wiki/art/field-guide/items/melee-lifesteal.svg",
+      "sha256": "e2195ac4c3f9b2f49b7d713587e91514dd9cef114265402c84ea20662e044db2",
+      "source_path": "docs/wiki/art/game/items/melee-lifesteal.png",
+      "source_sha256": "0acb64cf240afb49470086519cb11c91d2a0f23465e427c7475f94ae9ca63200",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/lifestrike_gauntlets.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/mercurial-magnum",
+      "path": "docs/wiki/art/field-guide/items/mercurial-magnum.svg",
+      "sha256": "ff3d9ebc634383a25aa76a3180aa509af726f0b5c7ff848a557ecc24c667e251",
+      "source_path": "docs/wiki/art/game/items/mercurial-magnum.png",
+      "source_sha256": "e5eda244cf816d3f4113a77a0401bd5c301f2e196e8761fb1407543211ca68de",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/fire_rate_plus.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/metal-skin",
+      "path": "docs/wiki/art/field-guide/items/metal-skin.svg",
+      "sha256": "886f88bdd25421dca1b6c76d5c2cf7572e1a314e961b82d9d30acd4b43d3a4bc",
+      "source_path": "docs/wiki/art/game/items/metal-skin.png",
+      "source_sha256": "49ce4cbcab79194f1a3e430f0a9f7b1be3ded5240ed3a5fc7d01b42874178b5c",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/metal_skin.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/monster-rounds",
+      "path": "docs/wiki/art/field-guide/items/monster-rounds.svg",
+      "sha256": "fc4c433bbc19f97c68f0d27a5cb658a957e899308d9b4c4c0e2ffb7dfb0e1731",
+      "source_path": "docs/wiki/art/game/items/monster-rounds.png",
+      "source_sha256": "9529f2d743672e74b65fb2ff5a87bb4ad7c735c85726a2fc025408b7818cf6b8",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/reaper_rounds.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/mystic-burst",
+      "path": "docs/wiki/art/field-guide/items/mystic-burst.svg",
+      "sha256": "5fb964b121ddfd4aa616c47399ad2ac00f79c96acb8811ed3409beea93778e0c",
+      "source_path": "docs/wiki/art/game/items/mystic-burst.png",
+      "source_sha256": "2893d3498ff5860c33e931c49259a3190b1aa52af3301400eece480bd59810f4",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/magic_burst.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/mystic-expansion",
+      "path": "docs/wiki/art/field-guide/items/mystic-expansion.svg",
+      "sha256": "ce6a924e998725c5da2902807a61d3ea7e08ec2b5123d8e655a86776e5def54a",
+      "source_path": "docs/wiki/art/game/items/mystic-expansion.png",
+      "source_sha256": "a401419c6e5c09c62338e9562384a3d8eca427d68cfd4e4bb3f2bd54561d1c68",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/tech_range.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/mystic-regeneration",
+      "path": "docs/wiki/art/field-guide/items/mystic-regeneration.svg",
+      "sha256": "4b48de8b635f91358db591570214e40d946d0149156aeb9929092cd27f11e968",
+      "source_path": "docs/wiki/art/game/items/mystic-regeneration.png",
+      "source_sha256": "c0ceea1b2f1e12e923a598c3c86afb0df45603d8d7eee4a980bc9becc46e3400",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/endurance.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/mystic-reverb",
+      "path": "docs/wiki/art/field-guide/items/mystic-reverb.svg",
+      "sha256": "b011229fb576c479933737b7d6a415ea35185bfa5c3fe3df54ba85a8ade17325",
+      "source_path": "docs/wiki/art/game/items/mystic-reverb.png",
+      "source_sha256": "d2b00dbf3f23ba4e185399b1023d13095513fd17ec3f9b34c98a4beb7d7d80ae",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/magic_reverb.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/mystic-shot",
+      "path": "docs/wiki/art/field-guide/items/mystic-shot.svg",
+      "sha256": "8e41fffd76a446b971520b3c1f83e5e50327f09cf547e5f368c617b31251f523",
+      "source_path": "docs/wiki/art/game/items/mystic-shot.png",
+      "source_sha256": "a232e63d405eb1e451d1fb9442e9d4c647ff67a4c1884e5b8ed484841b6c3f7a",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/explosive_bullets.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/mystic-slow",
+      "path": "docs/wiki/art/field-guide/items/mystic-slow.svg",
+      "sha256": "71eddbd5002764a8191fa82eb23db4a3dd677e6d76cf1f0e2b5fc7c0621c4fce",
+      "source_path": "docs/wiki/art/game/items/mystic-slow.png",
+      "source_sha256": "aa58f343db376f1ba39fbf214d3f877beb71ca686e9e8b5630c1b4e9af222932",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/slowing_tech.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/mystic-vulnerability",
+      "path": "docs/wiki/art/field-guide/items/mystic-vulnerability.svg",
+      "sha256": "6e915b2f829b382b23506dba380143b62a0d7c98212c6439dcc0e958b987459a",
+      "source_path": "docs/wiki/art/game/items/mystic-vulnerability.png",
+      "source_sha256": "d8b9fedaa896f0be1621d5d01a524e62d96ec007b7302a6932fe61ba66266e75",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/tech_vulnerability.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/mystical-piano",
+      "path": "docs/wiki/art/field-guide/items/mystical-piano.svg",
+      "sha256": "090985c6c09dac3a5cc4b5d82bc08ff9bd379737fcd274b00ff1ea3b72a4c0c5",
+      "source_path": "docs/wiki/art/game/items/mystical-piano.png",
+      "source_sha256": "95fb0187e0ad5afc5ea62bb9c5ca5044d7b21c641c8981dc87319d21395d0ff6",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/knockdown.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/nullification-burst",
+      "path": "docs/wiki/art/field-guide/items/nullification-burst.svg",
+      "sha256": "e82299e63c2b13d850421e8fcc32a8702cdff53771cdd7a9498ba344555399dc",
+      "source_path": "docs/wiki/art/game/items/nullification-burst.png",
+      "source_sha256": "b0b2a641a1a509b4027446aac61980c26a877b963f28279a56a522d01399bb6c",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/bullet_armor_reduction_aura.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/omnicharge-signet",
+      "path": "docs/wiki/art/field-guide/items/omnicharge-signet.svg",
+      "sha256": "2c58ab48a4a14a9dfcf5bac6d479fb97b75f41faee3b318dce5d680130957ebe",
+      "source_path": "docs/wiki/art/game/items/omnicharge-signet.png",
+      "source_sha256": "d0a0a04ec181f5bffa142ca6abf2c81d61d5106f263a0c9bcbf5a3b9d4dc44a0",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/rapid_recharge.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/opening-rounds",
+      "path": "docs/wiki/art/field-guide/items/opening-rounds.svg",
+      "sha256": "a0700aacab4757bcaafbdcc9ec5eb5e81185f57c742e98006bbdf367a47cf0fa",
+      "source_path": "docs/wiki/art/game/items/opening-rounds.png",
+      "source_sha256": "a866b30dfadeeb0905f417c87b1013cfb4bbf0fbd36aba3b386e613b76efcbd8",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/pristine_emblem.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/phantom-strike",
+      "path": "docs/wiki/art/field-guide/items/phantom-strike.svg",
+      "sha256": "ab84330ab49e372f3ad97e7b046f87fb5756921e0faf60e0215a8b1f8e86021d",
+      "source_path": "docs/wiki/art/game/items/phantom-strike.png",
+      "source_sha256": "370939cf6a07a02e7e0d02ed77ceebace796a47360946bc232eed7b8f617e9a1",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/phantom_strike.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/plated-armor",
+      "path": "docs/wiki/art/field-guide/items/plated-armor.svg",
+      "sha256": "1dd21b634914638f17001b267df4e5766d1c1970b6f3c1ebfdc2d8fee52b1729",
+      "source_path": "docs/wiki/art/game/items/plated-armor.png",
+      "source_sha256": "c578af604396094147b491f608efa5828b1cb44a5033de98b44ca0706672991a",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/arcane_medallion.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/point-blank",
+      "path": "docs/wiki/art/field-guide/items/point-blank.svg",
+      "sha256": "9f7ac60dc22acc8a0f6ab2b49274d19f0c0ff4fd9786b2753aaaa9ec7aa49264",
+      "source_path": "docs/wiki/art/game/items/point-blank.png",
+      "source_sha256": "fe4d002befaad85c2916fa3bf62276f9f68e6fc2c0ee8d851b45ea91556b7e84",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/point_blank.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/prism-blast",
+      "path": "docs/wiki/art/field-guide/items/prism-blast.svg",
+      "sha256": "989094c1d37a254921ea3dddbfca13356ef1ac478e067e8b4b35e470f27aa587",
+      "source_path": "docs/wiki/art/game/items/prism-blast.png",
+      "source_sha256": "7e962f2643460d4b2982f646b627317c32bae00501b519b9a03fb118a54b41c0",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/shifting_shroud.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/quicksilver-reload",
+      "path": "docs/wiki/art/field-guide/items/quicksilver-reload.svg",
+      "sha256": "ff3d9ebc634383a25aa76a3180aa509af726f0b5c7ff848a557ecc24c667e251",
+      "source_path": "docs/wiki/art/game/items/quicksilver-reload.png",
+      "source_sha256": "e5eda244cf816d3f4113a77a0401bd5c301f2e196e8761fb1407543211ca68de",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/fire_rate_plus.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/radiant-regeneration",
+      "path": "docs/wiki/art/field-guide/items/radiant-regeneration.svg",
+      "sha256": "a8c4fe7be36030273f7947c46400208c0e7bcce9b6640e09507392a2c5685f18",
+      "source_path": "docs/wiki/art/game/items/radiant-regeneration.png",
+      "source_sha256": "ded112b6bfa41bd4d31d200299877aa25ea505062749a3e02c2b54054c8bc447",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/boundless_spirit.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/rapid-recharge",
+      "path": "docs/wiki/art/field-guide/items/rapid-recharge.svg",
+      "sha256": "2c58ab48a4a14a9dfcf5bac6d479fb97b75f41faee3b318dce5d680130957ebe",
+      "source_path": "docs/wiki/art/game/items/rapid-recharge.png",
+      "source_sha256": "d0a0a04ec181f5bffa142ca6abf2c81d61d5106f263a0c9bcbf5a3b9d4dc44a0",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/rapid_recharge.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/rapid-rounds",
+      "path": "docs/wiki/art/field-guide/items/rapid-rounds.svg",
+      "sha256": "df01e04d2bfe0299eb1be77c98cbed9c9bc63f700e93f1f247564024c07e2c7b",
+      "source_path": "docs/wiki/art/game/items/rapid-rounds.png",
+      "source_sha256": "6c96b34d04677914649f9f64d0c932574832286731609ca33ca7664fcd4b65dc",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/rapid_rounds.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/reactive-barrier",
+      "path": "docs/wiki/art/field-guide/items/reactive-barrier.svg",
       "sha256": "b508ddf47e4e617439cb71d60f6023dca04cedb1c1efdb45c524c641943c82db",
       "source_path": "docs/wiki/art/game/items/reactive-barrier.png",
       "source_sha256": "27cefd1da0f8bccc5b0b0f30473529ed230741cc13493932b24cc53036512731",
       "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/last_stand.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/rebuttal",
+      "path": "docs/wiki/art/field-guide/items/rebuttal.svg",
+      "sha256": "ff007f0a5daaed27db2867d81b62fdb3a88eaf9df0b2ea85701ef6579b56df9d",
+      "source_path": "docs/wiki/art/game/items/rebuttal.png",
+      "source_sha256": "8646cb4e48d35245de4a5d2fc75bcf534f99a766124cf1cc89590a6d63517e36",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/vitality/rebuttal.png",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/recharging-rush",
+      "path": "docs/wiki/art/field-guide/items/recharging-rush.svg",
+      "sha256": "1dd21b634914638f17001b267df4e5766d1c1970b6f3c1ebfdc2d8fee52b1729",
+      "source_path": "docs/wiki/art/game/items/recharging-rush.png",
+      "source_sha256": "c578af604396094147b491f608efa5828b1cb44a5033de98b44ca0706672991a",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/arcane_medallion.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/refresher",
+      "path": "docs/wiki/art/field-guide/items/refresher.svg",
+      "sha256": "0cc5da8fe78832ae0ac1fee9d0657c4450e5b15a28c8d54a926539aacb84648b",
+      "source_path": "docs/wiki/art/game/items/refresher.png",
+      "source_sha256": "64d18097c15794dc4cda06f88d7e5b1e4d0b9a20428b83c4b6070139f645cea2",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/refresher_module.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/rescue-beam",
+      "path": "docs/wiki/art/field-guide/items/rescue-beam.svg",
+      "sha256": "fd058e0ba79db07468a9d04903feb3998325de39aaa0fbd3a7bf16a8d2c36a82",
+      "source_path": "docs/wiki/art/game/items/rescue-beam.png",
+      "source_sha256": "439bcab2ed97a184c6736e9e8661bc85ad343cacd0abc43af1e1a8a73f10739f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/medic_beam.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/restorative-locket",
+      "path": "docs/wiki/art/field-guide/items/restorative-locket.svg",
+      "sha256": "fbff45fdcfd7e2d5c2cdffe0b051f775c85ba051caae43a8cab7c4251a18f9b9",
+      "source_path": "docs/wiki/art/game/items/restorative-locket.png",
+      "source_sha256": "8779e361eb5518b81a0f5ab79d95813ee89932a8f33d988b8dd7d358f7000b31",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/restorative_locket.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/restorative-shot",
+      "path": "docs/wiki/art/field-guide/items/restorative-shot.svg",
+      "sha256": "598892a3eb5e6f673048d941da907b54c39869afc6a1e51c7686de2383ddf882",
+      "source_path": "docs/wiki/art/game/items/restorative-shot.png",
+      "source_sha256": "ef30b92c08de5c88411bf41a51b2f502c474fbaa5df0ac727826c18b88996584",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/medic_bullets.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/return-fire",
+      "path": "docs/wiki/art/field-guide/items/return-fire.svg",
+      "sha256": "c4de6080208cb258e6d9dac84093bc342d93e5ebcafbd9d91415a12650fd2607",
+      "source_path": "docs/wiki/art/game/items/return-fire.png",
+      "source_sha256": "9fb9ed118200b322db624236f2dcc46e4d3b6f1c545f95c2cbef13d9cb30b2ce",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/return_fire.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/ricochet",
+      "path": "docs/wiki/art/field-guide/items/ricochet.svg",
+      "sha256": "eccbef6bfa533dff28b5f78544644405e03928f3cd54ad9b8c8936d524b2bd95",
+      "source_path": "docs/wiki/art/game/items/ricochet.png",
+      "source_sha256": "a47d83e159da78785556f1caed22eaf9e95ac505ac181e8f3d04bfebebeb182c",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/ricochet.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/runed-gauntlets",
+      "path": "docs/wiki/art/field-guide/items/runed-gauntlets.svg",
+      "sha256": "56367acce90d7965c7dd1a2d8768b0540da3257187d922f18145f12f5f51d268",
+      "source_path": "docs/wiki/art/game/items/runed-gauntlets.png",
+      "source_sha256": "e4061937feac1c6eb4705064463d92b326fb07f9e0085ae15b0f2221251ce194",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/brawl/runed_gauntlets.png",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/rusted-barrel",
+      "path": "docs/wiki/art/field-guide/items/rusted-barrel.svg",
+      "sha256": "71eddbd5002764a8191fa82eb23db4a3dd677e6d76cf1f0e2b5fc7c0621c4fce",
+      "source_path": "docs/wiki/art/game/items/rusted-barrel.png",
+      "source_sha256": "aa58f343db376f1ba39fbf214d3f877beb71ca686e9e8b5630c1b4e9af222932",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/slowing_tech.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/scourge",
+      "path": "docs/wiki/art/field-guide/items/scourge.svg",
+      "sha256": "1bb37f293dd54d03b4c79e3451566266b8f08076ee3bd1e66892c9e4e9abdee0",
+      "source_path": "docs/wiki/art/game/items/scourge.png",
+      "source_sha256": "976a2b21c05fdccff91134c6de9fa2bb8c3c59769f13dcf5593cf24397e5b12d",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/rupture.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/seraphim-wings",
+      "path": "docs/wiki/art/field-guide/items/seraphim-wings.svg",
+      "sha256": "c14a8c61fe06d413c6fb6723cd9922f866140b47ef0c134e1491ad0a36adfa55",
+      "source_path": "docs/wiki/art/game/items/seraphim-wings.png",
+      "source_sha256": "990ded5d8194135d14087158960cabd05eba26d26d68caf625e600b71ebb46c6",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_utility/sprint_booster.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/shadow-strike",
+      "path": "docs/wiki/art/field-guide/items/shadow-strike.svg",
+      "sha256": "dc0b861249e851a0b8182494cfd37cea3e917a4dee97bb0235ec0884a08bf5a9",
+      "source_path": "docs/wiki/art/game/items/shadow-strike.png",
+      "source_sha256": "f9b457f9b87f1d720f4c9a431b284b161a99ff7ff22307a1f5fdc26ca3e48934",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/brawl/shadow_strike.png",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/shadow-weave",
+      "path": "docs/wiki/art/field-guide/items/shadow-weave.svg",
+      "sha256": "f45f0855aa6e96bb7aa7662cde7c9e3afc3dc9b6e5bad687fd89098f3041beac",
+      "source_path": "docs/wiki/art/game/items/shadow-weave.png",
+      "source_sha256": "b16098f0e61419d1553b4cd2c30b5fcae775cd3ad7f9935e6a54b13b59c85142",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_utility/cloaking_device.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/sharpshooter",
+      "path": "docs/wiki/art/field-guide/items/sharpshooter.svg",
+      "sha256": "f85f5b8be6805c61591ea5f4c3733ea766491c4d1ca0dd6d7712b919d9665166",
+      "source_path": "docs/wiki/art/game/items/sharpshooter.png",
+      "source_sha256": "6ddd5ffcfb77c6f53f3ea664b89c76a2d2801520830d9c7763788bf17f33453f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/longshot.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/shrink-ray",
+      "path": "docs/wiki/art/field-guide/items/shrink-ray.svg",
+      "sha256": "f446bfc417631bf9433e4f151876a54a06d4e50c3f30723bcfc4efc5982a0381",
+      "source_path": "docs/wiki/art/game/items/shrink-ray.png",
+      "source_sha256": "92b58a6b7c995ea5c52275a7c5deb28ef6ee5c116965f8d2373456e3ef067368",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/stimpak.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/silence-wave",
+      "path": "docs/wiki/art/field-guide/items/silence-wave.svg",
+      "sha256": "86fd2887cb55c30897b369d5a4478dcffc5068547dcc6a624d803d85095a5366",
+      "source_path": "docs/wiki/art/game/items/silence-wave.png",
+      "source_sha256": "b25ec5a5ebd9d7b8e896da603e8b1b593217bb188147ded9ca849780dc6bb01b",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/targeted_silence.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/silencer",
+      "path": "docs/wiki/art/field-guide/items/silencer.svg",
+      "sha256": "580e0e0df41ef08751d177cec7477f5eda9820362d86748b75f6730321d0d48e",
+      "source_path": "docs/wiki/art/game/items/silencer.png",
+      "source_sha256": "ca8d69e957d8ad2ecf29b0a4289c157efea8ce7b0595ccc8ae8b49612d215afc",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/emp_bullets.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/siphon-bullets",
+      "path": "docs/wiki/art/field-guide/items/siphon-bullets.svg",
+      "sha256": "945aa94ab14c7a6c41ad456700ef8c09dd78a2b088721a790b25391e519738e2",
+      "source_path": "docs/wiki/art/game/items/siphon-bullets.png",
+      "source_sha256": "07770471aa4dccd5af9ae41d2f4633cb4af29635d193d528100ce1346f6a25e7",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/siphon_bullets.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/slowing-bullets",
+      "path": "docs/wiki/art/field-guide/items/slowing-bullets.svg",
+      "sha256": "5f6e8fe5f39029cc6bbf9905d10adefa1f16500d0fd0ed7b5d793fde81fcba46",
+      "source_path": "docs/wiki/art/game/items/slowing-bullets.png",
+      "source_sha256": "1578cc48ff3e91579349236afef21c63657c9b65ff02c877e9de6759eb5e80b3",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/slowing_bullets.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/slowing-hex",
+      "path": "docs/wiki/art/field-guide/items/slowing-hex.svg",
+      "sha256": "8b826998084453b195a6af1863e72b45ab31f628f72c8ad069b54fbf02a71b2c",
+      "source_path": "docs/wiki/art/game/items/slowing-hex.png",
+      "source_sha256": "996dc6ba13962d3751be03fee8b630c9db25c0d7bc21a3d11c588ce7cbcf148e",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/immobilize.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/spellbreaker",
+      "path": "docs/wiki/art/field-guide/items/spellbreaker.svg",
+      "sha256": "5119caddadd897369b9e78586f6fdf64cfa849bf83c2023f5d903e2204195333",
+      "source_path": "docs/wiki/art/game/items/spellbreaker.png",
+      "source_sha256": "17e0b1d9e5fd1a74120d184fe5745ba7f11865735d644c1747e9aaa278d5886b",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/vitality/spellbreaker.png",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/spellslinger",
+      "path": "docs/wiki/art/field-guide/items/spellslinger.svg",
+      "sha256": "93aad9b36fa897316bd5593e52dee251244bec7a6cd9f07f9692d268ffe562b2",
+      "source_path": "docs/wiki/art/game/items/spellslinger.png",
+      "source_sha256": "e57ea6fd1466b3cf65c2f62e9018b320a26d5170d58bc7c1f4f89a804f6fe80b",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/weapon/spellslinger_headshots.png",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/spirit-burn",
+      "path": "docs/wiki/art/field-guide/items/spirit-burn.svg",
+      "sha256": "a6efff3a8fc6d7b1e75ae2899d0e907e634364b44e8464124291248c153e9fc3",
+      "source_path": "docs/wiki/art/game/items/spirit-burn.png",
+      "source_sha256": "d6360f035e61869b0117e567d7d52130a3f6db85488014318094c9b01ce3688f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/escalating_exposure.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/spirit-lifesteal",
+      "path": "docs/wiki/art/field-guide/items/spirit-lifesteal.svg",
+      "sha256": "0e029b05af403803580b2199ba801c191b8d255d8c10154a6feb3877270e5bdb",
+      "source_path": "docs/wiki/art/game/items/spirit-lifesteal.png",
+      "source_sha256": "ea2e7fe070826e93e04d3178e9c1c7ed76c1ab0e207cdb1e3456a367b69254f9",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/health_stealing_tech.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/spirit-rend",
+      "path": "docs/wiki/art/field-guide/items/spirit-rend.svg",
+      "sha256": "a988e7b19808b1b5da089e199e5173710ef37141845f906ee76a408c594d2616",
+      "source_path": "docs/wiki/art/game/items/spirit-rend.png",
+      "source_sha256": "1ccefdabf1ae4958a62f73ee1670e7093acacd573d7eafff7ef9b3d3441433cf",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/spellslinger_headshots.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/spirit-resilience",
+      "path": "docs/wiki/art/field-guide/items/spirit-resilience.svg",
+      "sha256": "56d45b8dddb632d05a6aa57bcbf8186e86d9e68759885c99fc5124bf25ec7806",
+      "source_path": "docs/wiki/art/game/items/spirit-resilience.png",
+      "source_sha256": "843c1d923e3e282819764a53aa631a7f26bfe36977c5ca5c46767bdfd44e2912",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/tech_purge.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/spirit-sap",
+      "path": "docs/wiki/art/field-guide/items/spirit-sap.svg",
+      "sha256": "040e7c2c37480ef83ef1ee8d902791a4b0e9a92b017725975e3b7af28d0de45c",
+      "source_path": "docs/wiki/art/game/items/spirit-sap.png",
+      "source_sha256": "f1467bed460aba82e038b085a5e45a30027f9641b6412e73f9a3c5e253500ca0",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/focused_silence.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/spirit-shielding",
+      "path": "docs/wiki/art/field-guide/items/spirit-shielding.svg",
+      "sha256": "40b539dee842f906f27b1f17f44edc8ef826a9291f800cb6e881a43b4bc5dd2f",
+      "source_path": "docs/wiki/art/game/items/spirit-shielding.png",
+      "source_sha256": "95317df7455f4812f3de612febe266532d830226e9f5e4947a01356d0aa5f7a5",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/bullet_shield.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/spirit-shredder",
+      "path": "docs/wiki/art/field-guide/items/spirit-shredder.svg",
+      "sha256": "f995b2e8f55516384c114075b2109e2cc2ddebb07320386c85b7c285f4ba1992",
+      "source_path": "docs/wiki/art/game/items/spirit-shredder.png",
+      "source_sha256": "c0c55b6ff1bb44cd78936f009c5f8f2fe28e200efda66bda02fbca7b1769a0c7",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/tech_resist_shredder.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/spirit-snatch",
+      "path": "docs/wiki/art/field-guide/items/spirit-snatch.svg",
+      "sha256": "b3d893969c267d3dd42add4578beec768d4571920792aa69f810ad3875214419",
+      "source_path": "docs/wiki/art/game/items/spirit-snatch.png",
+      "source_sha256": "14b4adfc5374a998cf9c7e6ee8613edc90f5b319bd36efb0a27f4a0fbedf2993",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/spirit_snatch.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/spirit-strike",
+      "path": "docs/wiki/art/field-guide/items/spirit-strike.svg",
+      "sha256": "b391829c9fdb2c7800f47c904e2a825d7b472488790bbbb616b690282a71bf65",
+      "source_path": "docs/wiki/art/game/items/spirit-strike.png",
+      "source_sha256": "cf23ca54706863bfaede03dd8193155dd15694bd603e71c67f29eea8cad420f9",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/acolytes_glove.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/spiritual-overflow",
+      "path": "docs/wiki/art/field-guide/items/spiritual-overflow.svg",
+      "sha256": "9339831f8d7584b5aaa4337daad0cc0735b0922bfadd13258e82a9f3d91cb0e6",
+      "source_path": "docs/wiki/art/game/items/spiritual-overflow.png",
+      "source_sha256": "891f28a4424ebf9824d1f76b75678a98bc80676349ff3f892ce4a1f8281aa9f6",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/magic_overflow.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/split-shot",
+      "path": "docs/wiki/art/field-guide/items/split-shot.svg",
+      "sha256": "090017accb2565e17c7c36d37159045e36b9ee34d80c6a6071dfd9405a05ac6a",
+      "source_path": "docs/wiki/art/game/items/split-shot.png",
+      "source_sha256": "f22531d6c15aa6e51d81e4a97510e743fe3dd9f252998c46846c718bd03f0487",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/titanic_magazine.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/sprint-boots",
+      "path": "docs/wiki/art/field-guide/items/sprint-boots.svg",
+      "sha256": "eb97a09ac201d7a15bc5d406f2172c49d7961c2356e892d127688adc4656be9a",
+      "source_path": "docs/wiki/art/game/items/sprint-boots.png",
+      "source_sha256": "49534feed3da51b8d7aec1dbfc016af2883e7fd2b8508a0d56ccb0884626165a",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/sprint_booster.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/stamina-mastery",
+      "path": "docs/wiki/art/field-guide/items/stamina-mastery.svg",
+      "sha256": "d921af11b2dce7fd534e74383ebab43f53932e8fb1aaaeaeebf9889163ab4b9d",
+      "source_path": "docs/wiki/art/game/items/stamina-mastery.png",
+      "source_sha256": "cdaff13153dcdd7b58bea66c449adbab2a2bdff0b0b59dce30a8e439bd68d42e",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/superior_stamina.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/superior-cooldown",
+      "path": "docs/wiki/art/field-guide/items/superior-cooldown.svg",
+      "sha256": "ac55d8fd93cb3cd6bf6e1923a65bb87bd517acaffeb43f966595261ab79fb40d",
+      "source_path": "docs/wiki/art/game/items/superior-cooldown.png",
+      "source_sha256": "e81abdcabd8b0a3e0376c880dc191175ab424d9c1efc9039f88f61449734bef9",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/spiritual_flow.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/superior-duration",
+      "path": "docs/wiki/art/field-guide/items/superior-duration.svg",
+      "sha256": "108df19330da8c4623b4684f523a648cc7382c6eede39bd195268ab639727702",
+      "source_path": "docs/wiki/art/game/items/superior-duration.png",
+      "source_sha256": "7846538cbb893a69034bb1122458a39798ef1bff8c97ff7a1cbb1962b3d9959a",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/arcane_persistance.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/suppressor",
+      "path": "docs/wiki/art/field-guide/items/suppressor.svg",
+      "sha256": "11d3daf9bd5596a384121c5dae067f758688a1893b383a411ccdd834e341d822",
+      "source_path": "docs/wiki/art/game/items/suppressor.png",
+      "source_sha256": "2ba2442dd838ad3c0a2c57d1a48839328c0d107162bd4dc475e61d45d7c27d9f",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/weapon_jammer.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/surge-of-power",
+      "path": "docs/wiki/art/field-guide/items/surge-of-power.svg",
+      "sha256": "b182fabaec2e1b70515708257e6625585b6575f89078faa1bfe2aa398acb53b0",
+      "source_path": "docs/wiki/art/game/items/surge-of-power.png",
+      "source_sha256": "c860e56fe763ab96cdadfedf65dde78ecfd8401f82b14d5ed2212ce2cfabf85c",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/magic_storm.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/swift-striker",
+      "path": "docs/wiki/art/field-guide/items/swift-striker.svg",
+      "sha256": "ff3d9ebc634383a25aa76a3180aa509af726f0b5c7ff848a557ecc24c667e251",
+      "source_path": "docs/wiki/art/game/items/swift-striker.png",
+      "source_sha256": "e5eda244cf816d3f4113a77a0401bd5c301f2e196e8761fb1407543211ca68de",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/fire_rate_plus.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/tankbuster",
+      "path": "docs/wiki/art/field-guide/items/tankbuster.svg",
+      "sha256": "3bd68a7892f91983a4a4782fdf5d9b0e5b7f7a3a6909fe041705b817466530f9",
+      "source_path": "docs/wiki/art/game/items/tankbuster.png",
+      "source_sha256": "f0b6726062e3dbf82b30a476ed9da975b0d2d57b5643e79a6dd5e0f0b954dcda",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/magic_shock.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/tesla-bullets",
+      "path": "docs/wiki/art/field-guide/items/tesla-bullets.svg",
+      "sha256": "fe4ef4e795c22d56ace0fc32e3840c36f5755eb1066c822b751a8136b70550b6",
+      "source_path": "docs/wiki/art/game/items/tesla-bullets.png",
+      "source_sha256": "96fb68a30a4f55ad02da1d3ecfa8915679168b6f2ef6bb6b4c8b74ca458f73b9",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/electrified_bullets.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/titanic-magazine",
+      "path": "docs/wiki/art/field-guide/items/titanic-magazine.svg",
+      "sha256": "090017accb2565e17c7c36d37159045e36b9ee34d80c6a6071dfd9405a05ac6a",
+      "source_path": "docs/wiki/art/game/items/titanic-magazine.png",
+      "source_sha256": "f22531d6c15aa6e51d81e4a97510e743fe3dd9f252998c46846c718bd03f0487",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/titanic_magazine.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/torment-pulse",
+      "path": "docs/wiki/art/field-guide/items/torment-pulse.svg",
+      "sha256": "a8abbb9171d759393375514e41f4f6cb39a50cf832a2b08bd6cd808fbf42904b",
+      "source_path": "docs/wiki/art/game/items/torment-pulse.png",
+      "source_sha256": "9a71800604b54119060caa82097773ca588b52682d0b235271e4e1e92d4f0286",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/torment_aura.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/toxic-bullets",
+      "path": "docs/wiki/art/field-guide/items/toxic-bullets.svg",
+      "sha256": "2e7a358a20270a8b69701772c764f92c7f5ca7c3d4d30611da07fcd3cb9efb87",
+      "source_path": "docs/wiki/art/game/items/toxic-bullets.png",
+      "source_sha256": "60c1721bea7897eb9cbe7d87d238366654c04cd59106abb5a14a37d303e9fe01",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/toxic_bullets.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/transcendent-cooldown",
+      "path": "docs/wiki/art/field-guide/items/transcendent-cooldown.svg",
+      "sha256": "70799c840e757f7e66d270900310fa13110b005e985521109dcdd6f780ad6f11",
+      "source_path": "docs/wiki/art/game/items/transcendent-cooldown.png",
+      "source_sha256": "877bc587e1fd34be1051e9fd5bda67f5a62bc03366acf53a7bc9779be527eadc",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/spirit/transcendent_cooldown.png",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/trophy-collector",
+      "path": "docs/wiki/art/field-guide/items/trophy-collector.svg",
+      "sha256": "eb97a09ac201d7a15bc5d406f2172c49d7961c2356e892d127688adc4656be9a",
+      "source_path": "docs/wiki/art/game/items/trophy-collector.png",
+      "source_sha256": "49534feed3da51b8d7aec1dbfc016af2883e7fd2b8508a0d56ccb0884626165a",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/sprint_booster.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/unstable-concoction",
+      "path": "docs/wiki/art/field-guide/items/unstable-concoction.svg",
+      "sha256": "8196fe2251d659ca0b59c4536e70e062afbe2254915fb0203d1f8451c80717dd",
+      "source_path": "docs/wiki/art/game/items/unstable-concoction.png",
+      "source_sha256": "b574d0faedb492b8b310c2c529a03974a71b93a2ba498373971fb623c98a394d",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/brawl/unstable_concoction.png",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/unstoppable",
+      "path": "docs/wiki/art/field-guide/items/unstoppable.svg",
+      "sha256": "f8cc3f7e6f01244ca1559ac4655d805c90a7bf83bb150c74933809b984fcd4e7",
+      "source_path": "docs/wiki/art/game/items/unstoppable.png",
+      "source_sha256": "fd2273161cf4cda8e8c517a0c2b10fa0504e4f49a527f99607d4c2667a709f94",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/unstoppable.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/vampiric-burst",
+      "path": "docs/wiki/art/field-guide/items/vampiric-burst.svg",
+      "sha256": "e509f99692e2edd2f75a95ec1700303440f24fe97e26b7cda677b0b15d5a216e",
+      "source_path": "docs/wiki/art/game/items/vampiric-burst.png",
+      "source_sha256": "d10a38776c23ac1486ff21fb8f9acf23214fbdf184ab84ed6a7c2b783a4af64e",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/vampiric_burst.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/veil-walker",
+      "path": "docs/wiki/art/field-guide/items/veil-walker.svg",
+      "sha256": "990fe61179e50869d6adc020c4c0c448b0bed6ab3b50feaa4e6a681ff8e5a213",
+      "source_path": "docs/wiki/art/game/items/veil-walker.png",
+      "source_sha256": "39f0cfa14c28bd16f2834813fa1cb0860efb84415095e99b8ea3ca2d6c40685d",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_utility/veil_walker.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/vortex-web",
+      "path": "docs/wiki/art/field-guide/items/vortex-web.svg",
+      "sha256": "d948ff76d8b1fbb2e10ff8de7a35b79be3d08bb7ef0db5e4c3101de1e13014b4",
+      "source_path": "docs/wiki/art/game/items/vortex-web.png",
+      "source_sha256": "46de225bf888a98bb72c2c68791d36c0524ced1e58442620d73abb9c92822d8b",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/area_immobilize.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/warp-stone",
+      "path": "docs/wiki/art/field-guide/items/warp-stone.svg",
+      "sha256": "5102b479200e78539d00db5d07166647402b6ccf1e2b0b359eb01d6d5d7efa57",
+      "source_path": "docs/wiki/art/game/items/warp-stone.png",
+      "source_sha256": "8155fd4769f6408bbfff722c1ccdfd3e22c62d5a0af66d9b80563111cb65d7bb",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/warp_stone.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/weakening-headshot",
+      "path": "docs/wiki/art/field-guide/items/weakening-headshot.svg",
+      "sha256": "dd14bd18c8db6acafa14a2de5d0edfb8396a31aa2979e494d28ca7522b1f6225",
+      "source_path": "docs/wiki/art/game/items/weakening-headshot.png",
+      "source_sha256": "c91e666ecc34b1ad275e94e00747828e719619c521a956fef57f2070bde99ba5",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/headshot_booster.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/weapon-shielding",
+      "path": "docs/wiki/art/field-guide/items/weapon-shielding.svg",
+      "sha256": "40b539dee842f906f27b1f17f44edc8ef826a9291f800cb6e881a43b4bc5dd2f",
+      "source_path": "docs/wiki/art/game/items/weapon-shielding.png",
+      "source_sha256": "95317df7455f4812f3de612febe266532d830226e9f5e4947a01356d0aa5f7a5",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/bullet_shield.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/weighted-shots",
+      "path": "docs/wiki/art/field-guide/items/weighted-shots.svg",
+      "sha256": "42dd9ad52ee98c8c7b0be5d6a2e609f547dc560f71625e160b9f38032d74b577",
+      "source_path": "docs/wiki/art/game/items/weighted-shots.png",
+      "source_sha256": "46aaed1fcd6b5bcd072c3c30d17b05eb54fb37beef5095b0a7c0d005273b6c10",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/close_range.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "item:items/witchmail",
+      "path": "docs/wiki/art/field-guide/items/witchmail.svg",
+      "sha256": "1dd21b634914638f17001b267df4e5766d1c1970b6f3c1ebfdc2d8fee52b1729",
+      "source_path": "docs/wiki/art/game/items/witchmail.png",
+      "source_sha256": "c578af604396094147b491f608efa5828b1cb44a5033de98b44ca0706672991a",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/arcane_medallion.webp",
       "credit": "Valve Corporation",
       "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
     }

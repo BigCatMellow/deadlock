@@ -91,7 +91,8 @@ class Artwork:
             if name not in self.items:
                 missing.append(name)
                 return m[0]
-            return "| "+self.image(self.items[name],name,32)+" "+m[0][2:]
+            self.used.add(self.items[name])
+            return "| "+self.design.image("item:"+self.items[name],name,32)+" "+m[0][2:]
         text,n=re.subn(r"(?m)^\| \[([^\]]+)\]\(https://deadlock\.wiki/[^)]+\)",row,text)
         assert n==173 and set(missing)=={"Frostbite Charm","Mystic Conduit","Stalker"}
         return text+CREDIT+"\n"

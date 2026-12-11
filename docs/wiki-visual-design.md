@@ -8,7 +8,7 @@ Deadlock assets, while keeping the learning path and short instructions readable
 - Existing city panorama as a shallow cover; illustrated six-stage learning links.
 - Two-column featured-hero grid using official portraits and nameplates.
 - Consistent portrait/nameplate header for all 44 hero pages.
-- Dark backing for white name lettering and 176 transparent ability icons.
+- Dark backing for white name lettering, 176 ability icons and 170 item icons.
 - Smaller environment images above learning chapters.
 - Optional sections for longer Fundamentals reference material and practice examples.
 - A conceptual positioning diagram, explicitly identified as an example rather
@@ -39,3 +39,6 @@ Those six icons now use the same dark backing. The structural check requires all
 six backed navigation images, and checks their embedded source bytes as well.
 Phone screenshots showed readable hero headers/cards without horizontal page overflow.
 GitHub's own SVG preview rendered an embedded ability PNG correctly.
+
+The same contrast correction covers the item reference. Learning navigation reuses
+those backed item icons. The browser matrix includes the item reference as well.

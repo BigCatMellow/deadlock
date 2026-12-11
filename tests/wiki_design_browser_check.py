@@ -42,7 +42,7 @@ def main():
     _, pages = projection()
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        for name in ['Home', 'Wraith', 'Paradox', 'Practice-and-evaluation']:
+        for name in ['Home', 'Wraith', 'Paradox', 'Practice-and-evaluation', 'Item-reference']:
             for theme in ['light', 'dark']:
                 for width in [1200, 390]:
                     page = browser.new_page(viewport={'width': width, 'height': 1000})
@@ -51,7 +51,7 @@ def main():
                     page.wait_for_function('Array.from(document.images).every(i=>i.complete)')
                     assert not page.evaluate('Array.from(document.images).filter(i=>!i.naturalWidth).map(i=>i.src)'), (name, theme, width)
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (name, theme, width)
-                    page.screenshot(path=str(OUT / f'{name}-{theme}-{width}.png'), full_page=True)
+                    page.screenshot(path=str(OUT / f'{name}-{theme}-{width}.png'), full_page=name != 'Item-reference')
                     page.close()
         page = browser.new_page()
         page.goto(preview('MOBA-Fundamentals', pages['MOBA-Fundamentals'], 'light').as_uri())
@@ -59,7 +59,7 @@ def main():
         page.locator('#part-11--team-fights + details > summary').click()
         assert page.locator('#part-11--team-fights + details').get_attribute('open') is not None
         browser.close()
-    print('PASS: 16 rendered layouts; images load, pages fit both widths, and section disclosures work.')
+    print('PASS: 20 rendered layouts; images load, pages fit both widths, and section disclosures work.')
 
 
 if __name__ == '__main__':
