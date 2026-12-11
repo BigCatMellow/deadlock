@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="470" viewBox="0 0 420 470">
+<title>Check nearby help and keep an exit</title>
+<desc>Two conceptual positioning examples. Nearby allies may help with a fight. A distant ally cannot provide immediate help. Both examples keep a route back to cover.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#e2d8bf"/></marker></defs>
+<rect width="420" height="470" rx="12" fill="#171d1c"/>
+<g font-family="Arial,sans-serif" fill="#f1e7ce">
+<text x="22" y="34" font-size="22" font-weight="bold">CHECK HELP + YOUR EXIT</text>
+<text x="22" y="60" font-size="15">Conceptual example · not a map location</text>
+<rect x="16" y="80" width="388" height="174" rx="8" fill="#23332f" stroke="#53665a"/>
+<text x="30" y="108" font-size="18" font-weight="bold">HELP NEARBY</text>
+<rect x="30" y="151" width="62" height="74" rx="4" fill="#4c554c"/>
+<text x="32" y="142" font-size="15">COVER</text>
+<circle cx="168" cy="173" r="16" fill="#e2d8bf"/>
+<text x="148" y="151" font-size="16">YOU</text>
+<circle cx="260" cy="185" r="16" fill="#91bc9e"/>
+<text x="239" y="220" font-size="16">ALLY</text>
+<circle cx="350" cy="139" r="16" fill="#cf867b"/>
+<text x="318" y="117" font-size="16">ENEMY</text>
+<path d="M238 182L191 177" fill="none" stroke="#91bc9e" stroke-width="3" stroke-dasharray="5 4"/>
+<path d="M153 187Q128 221 104 211" fill="none" stroke="#e2d8bf" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="118" y="241" font-size="15">Keep a route back.</text>
+<rect x="16" y="270" width="388" height="174" rx="8" fill="#352a29" stroke="#79605b"/>
+<text x="30" y="299" font-size="18" font-weight="bold">HELP TOO FAR</text>
+<rect x="30" y="331" width="62" height="74" rx="4" fill="#4c554c"/>
+<circle cx="168" cy="353" r="16" fill="#e2d8bf"/>
+<text x="148" y="331" font-size="16">YOU</text>
+<circle cx="278" cy="335" r="16" fill="#cf867b"/>
+<circle cx="323" cy="355" r="16" fill="#cf867b"/>
+<text x="266" y="313" font-size="16">ENEMIES</text>
+<circle cx="360" cy="412" r="12" fill="#91bc9e"/>
+<text x="271" y="419" font-size="15">ALLY</text>
+<path d="M153 367Q128 402 104 391" fill="none" stroke="#e2d8bf" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="118" y="433" font-size="15">Reassess before entering.</text>
+</g></svg>

@@ -1,0 +1,28 @@
+name: Wiki design checks
+
+on:
+  pull_request:
+    paths: [docs/wiki/**, docs/wiki_art.py, docs/wiki_design.py, docs/publish-wiki.py, docs/make-wiki-panels.py, tests/wiki_design_check.py, tests/wiki_design_browser_check.py, .github/workflows/wiki-design-check.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  wiki-design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/wiki_design_check.py
+      - run: pip install playwright markdown-it-py
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/wiki_design_browser_check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wiki-design-previews
+          path: tests/output/wiki-design/*.png
+          if-no-files-found: ignore
