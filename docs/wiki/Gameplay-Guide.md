@@ -17,6 +17,7 @@ Choose one task from [the learning path](Gameplay-01-Start-here.md#12-learn-the-
 
 - [1. Start here](Gameplay-01-Start-here.md)
 - [Practice goals and readiness checks](Gameplay-15-Practice-and-evaluation.md)
+- [Rotation lesson: should you leave your lane?](Rotation-practice)
 - [2. Game modes and objectives](Gameplay-02-Game-modes-and-objectives.md)
 - [3. Souls and the economy](Gameplay-03-Souls-and-the-economy.md)
 - [4. Lane movement and map control](Gameplay-04-Lane-movement-and-map-control.md)
@@ -99,4 +100,4 @@ Choose one task from [the learning path](Gameplay-01-Start-here.md#12-learn-the-
 
 ---
 
-[Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md). Source blob: `8b106790e033e332e78843cf68638ae6c465e905`.
+[Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md). Source blob: `2d42b7ffa08315708669084f2d6fe2f35e2258d5`.

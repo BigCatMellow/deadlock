@@ -53,3 +53,15 @@ python tests/wiki_design_check.py
 
 The Wiki design CI check also renders light/dark desktop/phone previews. Those
 previews approximate GitHub layout; verify live GitHub rendering after publication.
+
+## Rung practice pilot
+
+[Rotation practice](Rotation-practice.md) is a supplemental, between-match lesson.
+It follows the Rung attempt/help/reattempt/transfer approach. Closed disclosures
+keep the worked answer out of the first attempt. Written success is not a claim
+of match execution or mastery. Its learning-path links are separate from the
+existing rotation reference, which stays available for immediate lookup.
+
+`SUPPLEMENTAL` in the publisher lists the two supplemental pages. The normal
+publisher adds a missing managed supplement while preserving the original
+67-page source-derived set and rejecting unmanaged page collisions.

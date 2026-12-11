@@ -12,6 +12,7 @@
 
 - [Start here](Gameplay-01-Start-here.md)
 - [Practice goals and readiness checks](Gameplay-15-Practice-and-evaluation.md)
+- [Rotation lesson](Rotation-practice)
 - [Game modes and objectives](Gameplay-02-Game-modes-and-objectives.md)
 - [Souls and the economy](Gameplay-03-Souls-and-the-economy.md)
 - [Lane movement and map control](Gameplay-04-Lane-movement-and-map-control.md)

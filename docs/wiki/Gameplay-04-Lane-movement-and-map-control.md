@@ -3,6 +3,8 @@
 
 [Previous: Souls and the economy](Gameplay-03-Souls-and-the-economy.md) · [Guide contents](Gameplay-Guide.md) · [Next: Movement and controls](Gameplay-05-Movement-and-controls.md)
 
+**Practice first:** [Should you leave your lane?](Rotation-practice) offers optional hints and changed situations. Use this reference whenever you need an explanation.
+
 ### 4.1 Function of a lane
 
 Your starting lane is not your permanent position. Players move between lanes to help the team. This movement is a **rotation**.

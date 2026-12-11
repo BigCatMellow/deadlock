@@ -210,6 +210,8 @@ If an enemy has a large soul advantage, avoid a fight without a compensating adv
 
 ## 4. Lane movement and map control
 
+**Practice first:** [Should you leave your lane?](https://github.com/BigCatMellow/deadlock/wiki/Rotation-practice) offers optional hints and changed situations. Use this reference whenever you need an explanation.
+
 ### 4.1 Function of a lane
 
 Your starting lane is not your permanent position. Players move between lanes to help the team. This movement is a **rotation**.
@@ -986,6 +988,8 @@ A readiness check is a practice aid, not proof of mastery. You do not need perfe
 | 6 | Signal an objective, then check whether allies actually approach. | Start a team objective alone because the team should be there. |
 
 Use bot matches when you need more time. Practice complex movement and combinations separately from your main match goal.
+
+[Practice a rotation decision](https://github.com/BigCatMellow/deadlock/wiki/Rotation-practice): attempt a situation, use optional help, then try changed cases.
 
 ### 15.2 Learn from the match you have
 

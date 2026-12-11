@@ -12,6 +12,8 @@
 
 New to MOBAs? Start with [one skill at a time](Gameplay-01-Start-here.md#12-learn-the-game). Use [practice goals and readiness checks](Gameplay-15-Practice-and-evaluation.md#151-progress-by-readiness) to choose your next task. Keep [MOBA Fundamentals](MOBA-Fundamentals) available as a reference. You do not need to read everything before playing.
 
+**Between matches:** [Try the rotation lesson](Rotation-practice) before reading its explanation.
+
 | Step | Read | What you learn |
 | --- | --- | --- |
 | 1 | [Start here](Gameplay-01-Start-here) | Select a hero and learn the basic tasks. |
