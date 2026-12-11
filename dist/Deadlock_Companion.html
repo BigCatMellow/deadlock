@@ -2136,6 +2136,11 @@ html.companion-reduce-motion .fav-jolt{animation:none}
   #team .tb-item .item-art{width:34px;height:34px}
 }
 
+/* Profile favourite star: the same corner notch as the hero cards on Heroes and Home. */
+#profile .profile-head>.star,#profile .profile-head[data-scene-kind]>.star{top:0!important;right:0!important;width:44px;height:44px;min-width:44px;min-height:44px;border:0!important;border-radius:0 5px 0 10px!important;background:var(--surface)!important;box-shadow:none!important;color:#e9dfcb;font-size:1.1rem}
+#profile .profile-head>.star[aria-pressed="true"]{color:#ffc56b}
+@media(hover:hover){#profile .profile-head>.star:hover{background:var(--surface2)!important}}
+
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
    Temporary layer only; nothing here touches the hero page. Motion is driven by
