@@ -59,4 +59,21 @@ const trials = [7, 3, 9, 6].map((r, i) => ({ hero: 'haze', ratings: [r, r, r, r,
 assert.deepStrictEqual(T.feel(trials, 'haze'), { score: 6, count: 3 });
 assert.strictEqual(T.feel(trials, 'abrams'), null);
 assert.strictEqual(T.feel(null, 'haze'), null);
+
+// A balanced team with open slots still gets suggestions: heroes who bring a role it lacks.
+const balanced = ['abrams', 'dynamo', 'haze', 'seven'].map(id => H.get(id));
+const bTaken = new Set(balanced.map(h => h.id));
+assert.deepStrictEqual(T.gaps(balanced, heroes, bTaken), [], 'test team should have no gaps');
+const fill = T.suggestions(balanced, [], heroes, bTaken, TA.heroThreats);
+assert.strictEqual(fill.size, 6, 'fills up to six');
+const haveRoles = new Set(balanced.map(h => T.role(h)[0]));
+for (const [id, why] of fill) { assert.ok(!haveRoles.has(T.role(H.get(id))[0]), 'filler repeats a role'); assert.ok(Object.values(T.BRINGS).includes(why[0])); }
+// prefer() breaks ties: a preferred hero comes first among equals.
+const last = [...fill.keys()].pop();
+assert.strictEqual([...T.suggestions(balanced, [], heroes, bTaken, TA.heroThreats, 6, id => id === last ? 1 : 0).keys()][0], last);
+// A full team gets no fillers; banned (taken) heroes are never suggested.
+const full6 = heroes.slice(0, 6);
+assert.ok([...T.suggestions(full6, [], heroes, new Set(full6.map(h => h.id)), TA.heroThreats).values()].every(r => !r.some(w => Object.values(T.BRINGS).includes(w))));
+const banned = new Set([...bTaken, ...fill.keys()]);
+for (const id of T.suggestions(balanced, [], heroes, banned, TA.heroThreats).keys()) assert.ok(!banned.has(id), 'suggested a banned hero');
 console.log('team builder model tests passed');

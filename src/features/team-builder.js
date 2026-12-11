@@ -10,6 +10,8 @@
   'use strict';
   const SIZE = 6;
   const STORE = 'deadlock-your-team-v1';
+  // Heroes banned this match (Deadlock's ranked bans). Nobody can play them.
+  const BAN_STORE = 'deadlock-banned-v1';
   // Where each hero's head sits in their character picture (x, y as fractions), so the
   // thin cards always show the face.
   const HEADS = { abrams: [.5, .1], apollo: [.4, .06], baba: [.55, .22], bebop: [.5, .06], billy: [.58, .1], calico: [.39, .07], celeste: [.55, .1], deadmandanny: [.38, .12], drifter: [.53, .1], dynamo: [.32, .12], graves: [.47, .12], greytalon: [.39, .08], haze: [.45, .08], holliday: [.47, .14], infernus: [.76, .12], ivy: [.52, .14], kelvin: [.25, .12], ladygeist: [.45, .08], lash: [.53, .12], mcginnis: [.4, .1], mina: [.45, .27], mirage: [.51, .08], mokrill: [.4, .07], nurseharrow: [.62, .1], paige: [.32, .12], paradox: [.55, .07], pocket: [.58, .08], ratking: [.52, .12], rem: [.38, .32], seven: [.48, .33], shiv: [.65, .1], silver: [.58, .15], sinclair: [.67, .12], solomon: [.5, .12], thedoorman: [.55, .14], venator: [.58, .1], victor: [.43, .1], vindicta: [.68, .07], violet: [.65, .1], viscous: [.56, .06], vyper: [.45, .12], warden: [.47, .1], wraith: [.48, .15], yamato: [.38, .06] };
@@ -47,9 +49,14 @@
     gun: { why: 'Soaks their gunfire', test: h => h.tags.includes('Tank / brawler') },
     spirit: { why: 'Soaks their spirit burst', test: h => h.tags.includes('Tank / brawler') }
   };
+  // Bringing a role your team does not have yet: what that adds.
+  const BRINGS = { Healer: 'Brings a healer', Tank: 'Brings a tank', Diver: 'Brings a diver', Control: 'Brings control', Gunner: 'Brings a gunner', Spirit: 'Brings spirit burst' };
   // Suggested heroes for your team: anyone who fills a gap or answers one of the enemy's two
-  // biggest threats. Heroes who do more of these rank first; at most `max`. Map id -> reasons.
-  function suggestions(team, enemy, all, taken, threatsOf, max = 6) {
+  // biggest threats; heroes who do more of these rank first. While the team has open slots
+  // and that leaves room, heroes who bring a role you don't have yet fill the rest, so a
+  // balanced team still gets suggestions. `prefer(id)` (favorites, playtests) breaks ties.
+  // taken: picked, enemy and banned heroes. At most `max`. Map id -> reasons.
+  function suggestions(team, enemy, all, taken, threatsOf, max = 6, prefer = () => 0) {
     const reasons = new Map();
     const note = (h, why) => { if (taken.has(h.id)) return; const r = reasons.get(h.id) || []; if (!r.includes(why)) r.push(why); reasons.set(h.id, r); };
     for (const g of gaps(team, all, taken, Infinity)) all.filter(g.test).forEach(h => note(h, g.fix));
@@ -60,7 +67,14 @@
       for (const a of top) all.filter(a.test).forEach(h => note(h, a.why));
     }
     const order = new Map(all.map((h, i) => [h.id, i]));
-    return new Map([...reasons].sort((a, b) => b[1].length - a[1].length || order.get(a[0]) - order.get(b[0])).slice(0, max));
+    const rank = list => list.sort((a, b) => b[1].length - a[1].length || prefer(b[0]) - prefer(a[0]) || order.get(a[0]) - order.get(b[0]));
+    const out = rank([...reasons]).slice(0, max);
+    if (out.length < max && team.length && team.length < SIZE) {
+      const have = new Set(team.map(h => role(h)[0])), seen = new Set(out.map(x => x[0]));
+      const fill = all.filter(h => !taken.has(h.id) && !seen.has(h.id) && !have.has(role(h)[0])).map(h => [h.id, [BRINGS[role(h)[0]]]]);
+      out.push(...rank(fill).slice(0, max - out.length));
+    }
+    return new Map(out);
   }
   // How you have felt about a hero lately: the average of your last `n` playtests (1-10).
   function feel(trials, id, n = 3) {
@@ -74,7 +88,7 @@
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { SIZE, STORE, HEADS, ANSWERS, norm, role, gaps, suggestions, feel, clean };
+    module.exports = { SIZE, STORE, BAN_STORE, HEADS, ANSWERS, BRINGS, norm, role, gaps, suggestions, feel, clean };
     return;
   }
 
@@ -83,6 +97,14 @@
   let mine = [];
   try { mine = clean(JSON.parse(root.localStorage.getItem(STORE) || '[]'), id => H.has(id)); } catch {}
   const saveMine = () => { try { root.localStorage.setItem(STORE, JSON.stringify(mine)); } catch {} };
+  let bans = [];
+  try { bans = clean(JSON.parse(root.localStorage.getItem(BAN_STORE) || '[]'), id => H.has(id)); } catch {}
+  const saveBans = () => { try { root.localStorage.setItem(BAN_STORE, JSON.stringify(bans)); } catch {} };
+  // Favorites and heroes you enjoyed lately win ties between suggestions.
+  const prefer = id => {
+    const st = typeof state !== 'undefined' ? state : null, f = feel(st?.trials, id);
+    return (st?.favorites?.includes(id) ? 1 : 0) + (f ? (f.score - 5) / 5 : 0);
+  };
   const theirs = () => root.CompanionThreats ? root.CompanionThreats.team : [];
   const setTheirs = ids => root.CompanionThreats?.setTeam(ids);
   const page = () => doc.getElementById('team');
@@ -128,11 +150,43 @@
     const p = page();
     if (!p || p.hidden) { wasVisible = false; return; }
     const entering = !wasVisible; wasVisible = true;
+    // A banned hero can't be on either team.
+    if (theirs().some(id => bans.includes(id))) setTheirs(theirs().filter(id => !bans.includes(id)));
     const enemy = theirs().filter(id => H.has(id));
-    mine = mine.filter(id => !enemy.includes(id));
+    const before = mine.length;
+    mine = mine.filter(id => !enemy.includes(id) && !bans.includes(id));
+    if (mine.length !== before) saveMine();
     p.replaceChildren();
     const head = el('div', 'tb-head');
     head.append(el('h1', '', 'Team builder'), el('p', 'tb-sub', 'Pick both teams. See what yours is missing and what to buy against theirs.'));
+    // Bans: tap + to mark the heroes banned this match.
+    const banRow = el('section', 'tb-bans'); banRow.setAttribute('aria-label', 'Banned heroes');
+    const banHead = el('h2', 'tb-side-head');
+    banHead.append(el('span', '', 'Banned'));
+    const openBans = b => root.CompanionUX?.pickTeam?.(bans, b, value => { bans = clean(value, x => H.has(x)); saveBans(); render(); }, { max: SIZE, title: 'Banned heroes' });
+    const banList = el('div', 'tb-ban-list');
+    for (const id of bans) {
+      const b = el('button', 'tb-ban'); b.type = 'button'; b.dataset.hero = id;
+      b.innerHTML = heroArt(H.get(id)) + '<span class="tb-ban-x" aria-hidden="true"></span>';
+      b.title = H.get(id).name + ' (banned)';
+      b.setAttribute('aria-label', H.get(id).name + ' is banned. Change bans');
+      b.addEventListener('click', () => openBans(b));
+      banList.append(b);
+    }
+    if (bans.length < SIZE) {
+      const plus = el('button', 'tb-ban is-empty'); plus.type = 'button';
+      plus.append(el('span', 'tb-add', '+'));
+      plus.setAttribute('aria-label', bans.length ? 'Change bans' : 'Add banned heroes');
+      plus.addEventListener('click', () => openBans(plus));
+      banList.append(plus);
+    }
+    if (!bans.length) banList.append(el('span', 'tb-ban-hint', 'Mark heroes banned this match. They won\u2019t be suggested.'));
+    else {
+      const clear = el('button', 'tb-clear', 'Clear'); clear.type = 'button'; clear.setAttribute('aria-label', 'Clear bans');
+      clear.addEventListener('click', () => { bans = []; saveBans(); render(); });
+      banList.append(clear);
+    }
+    banRow.append(banHead, banList);
     const board = el('div', 'tb-board');
     const side = (label, ids, key) => {
       const box = el('section', 'tb-side' + (key === 'enemy' ? ' is-enemy' : ''));
@@ -149,10 +203,10 @@
       const open = b => root.CompanionUX?.pickTeam?.(ids, b, value => {
         if (key === 'enemy') setTheirs(value); else { mine = clean(value, x => H.has(x)); saveMine(); }
         render();
-      }, key === 'enemy' ? { max: SIZE, title: label, taken: mine } : {
-        max: SIZE, title: label, taken: enemy, feel: id => feel(typeof state !== 'undefined' ? state.trials : [], id),
+      }, key === 'enemy' ? { max: SIZE, title: label, taken: mine, banned: bans } : {
+        max: SIZE, title: label, taken: enemy, banned: bans, feel: id => feel(typeof state !== 'undefined' ? state.trials : [], id),
         // Suggestions follow your picks as you make them.
-        suggest: picked => suggestions(picked.map(x => H.get(x)), enemy.map(x => H.get(x)), heroes, new Set([...picked, ...enemy]), threatsOf)
+        suggest: picked => suggestions(picked.map(x => H.get(x)), enemy.map(x => H.get(x)), heroes, new Set([...picked, ...enemy, ...bans]), threatsOf, SIZE, prefer)
       });
       for (let i = 0; i < SIZE; i++) row.append(strip(ids[i], i, key, open));
       box.append(h, row);
@@ -174,11 +228,12 @@
       b.addEventListener('click', () => { if (mine.length < SIZE && !mine.includes(id)) { mine.push(id); saveMine(); render(); } });
       return b;
     };
+    const threatsOf = h => root.CompanionThreats ? root.CompanionThreats.heroThreats(h) : [];
     const needs = el('section', 'tb-card'); needs.append(el('h3', '', 'Your team needs'));
-    const taken = new Set([...mine, ...enemy]);
+    const taken = new Set([...mine, ...enemy, ...bans]);
     const g = gaps(mine.map(id => H.get(id)), heroes, taken);
-    if (mine.length < 2) needs.append(el('p', 'tb-hint', 'Add at least two of your heroes to see what the team is missing.'));
-    else if (!g.length) needs.append(el('p', 'tb-hint', 'No obvious gaps. Nice balance.'));
+    if (!mine.length) needs.append(el('p', 'tb-hint', 'Add your heroes to see what the team is missing.'));
+    else if (mine.length >= SIZE && !g.length) needs.append(el('p', 'tb-hint', 'Team full. No obvious gaps.'));
     for (const x of g) {
       const line = el('div', 'tb-line'); line.style.setProperty('--c', x.color);
       const row = el('div', 'tb-row-line'), faces = el('span', 'tb-faces');
@@ -187,9 +242,21 @@
       line.append(el('b', '', x.name), row);
       needs.append(line);
     }
+    // No gaps (or fewer than two picks) but open slots: still suggest who to fill them with.
+    if (mine.length && mine.length < SIZE && !g.length) {
+      const fill = [...suggestions(mine.map(id => H.get(id)), enemy.map(id => H.get(id)), heroes, taken, threatsOf, 4, prefer)];
+      if (fill.length) {
+        const open = SIZE - mine.length;
+        const line = el('div', 'tb-line'); line.style.setProperty('--c', '#bca477');
+        const row = el('div', 'tb-row-line'), faces = el('span', 'tb-faces');
+        fill.forEach(([id, why]) => faces.append(add(id, why[0])));
+        row.append(faces, el('span', 'tb-to', '\u2192'), el('span', 'tb-note', open + ' more to pick'));
+        line.append(el('b', '', mine.length >= 2 ? 'Balanced so far' : 'Fill the team'), row);
+        needs.append(line);
+      }
+    }
     const against = el('section', 'tb-card is-enemy'); against.append(el('h3', '', 'Against them'));
     const T = root.CompanionThreats;
-    const threatsOf = h => T ? T.heroThreats(h) : [];
     const rows = T ? T.THREATS.map(t => ({ t, from: enemy.filter(id => T.heroThreats(H.get(id)).includes(t.id)) })).filter(r => r.from.length).sort((a, b) => b.from.length - a.from.length).slice(0, 3) : [];
     if (!enemy.length) against.append(el('p', 'tb-hint', 'Add the enemy heroes to see what to buy against them.'));
     else if (!rows.length) against.append(el('p', 'tb-hint', 'No clear threat from these heroes.'));
@@ -206,7 +273,7 @@
       row.append(item);
       // Or bring a hero who handles it.
       const answer = ANSWERS[r.t.id];
-      const bring = answer ? heroes.filter(h => !taken.has(h.id) && answer.test(h)).slice(0, 3) : [];
+      const bring = answer ? heroes.filter(h => !taken.has(h.id) && answer.test(h)).sort((a, b) => prefer(b.id) - prefer(a.id)).slice(0, 3) : [];
       if (bring.length) {
         const or = el('div', 'tb-row-line tb-bring'), faces = el('span', 'tb-faces');
         bring.forEach(h => faces.append(add(h.id, answer.why)));
@@ -216,7 +283,7 @@
       against.append(line);
     }
     notes.append(needs, against);
-    p.append(head, board, notes, el('p', 'tb-foot', 'Roles and suggestions are rules of thumb from hero tags, not matchup data. The enemy team is shared with Builds.'));
+    p.append(head, banRow, board, notes, el('p', 'tb-foot', 'Roles and suggestions are rules of thumb from hero tags, not matchup data. The enemy team is shared with Builds.'));
     if (typeof artRefresh === 'function') artRefresh();
     jump(p, entering);
     shown = { mine: mine.slice(), theirs: enemy.slice() };

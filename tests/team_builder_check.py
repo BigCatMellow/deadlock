@@ -90,6 +90,26 @@ with sync_playwright() as p:
         check(page.locator("#team .tb-side").first.locator(".tb-strip[data-hero]").count() == 3, f"{tag} your team survives a reload")
         page.locator("#team .tb-side").first.locator(".tb-clear").click()
         check(page.locator("#team .tb-side").first.locator(".tb-strip.is-empty").count() == 6, f"{tag} Clear empties your team")
+        # Balanced so far, with open slots: still suggests heroes to fill them.
+        page.locator("#team .tb-side").first.locator(".tb-strip").first.click()
+        team_picker(page, ["Abrams", "Kelvin", "Haze", "Warden"])
+        needs = page.locator("#team .tb-card").first
+        check("balanced so far" in needs.inner_text().lower() and "2 more to pick" in needs.inner_text().lower() and needs.locator(".tb-add-face").count() >= 1, f"{tag} balanced team still gets suggestions to fill it")
+        # Bans: ban Haze (on your team) and Graves; Haze leaves your team, both are locked in pickers and never suggested.
+        page.locator("#team .tb-bans .tb-ban.is-empty").click()
+        team_picker(page, ["Haze", "Graves"])
+        check(page.locator("#team .tb-bans .tb-ban[data-hero]").count() == 2, f"{tag} bans show as crossed-out faces")
+        check(page.locator('#team .tb-side').first.locator('.tb-strip[data-hero="haze"]').count() == 0, f"{tag} banning a picked hero takes them off the team")
+        check(page.locator('#team .tb-add-face[data-hero="graves"], #team .tb-add-face[data-hero="haze"]').count() == 0, f"{tag} banned heroes are never suggested")
+        page.locator("#team .tb-side.is-enemy .tb-strip").first.click()
+        page.locator("#ux-team").wait_for(state="visible")
+        g = page.locator('#ux-team .ux-team-pick[data-hero="graves"]')
+        check(g.is_disabled() and "banned" in g.inner_text().lower(), f"{tag} banned heroes are locked in the team picker")
+        page.locator("#ux-team .ux-dialog-footer button", has_text="Cancel").click()
+        page.locator("#ux-team").wait_for(state="hidden")
+        page.locator("#team .tb-bans .tb-clear").click()
+        check(page.locator("#team .tb-bans .tb-ban[data-hero]").count() == 0, f"{tag} Clear empties the bans")
+        page.locator("#team .tb-side").first.locator(".tb-clear").click()
         # Phone: stacked; desktop: side by side.
         sides = page.locator("#team .tb-side")
         a, b = sides.nth(0).bounding_box(), sides.nth(1).bounding_box()

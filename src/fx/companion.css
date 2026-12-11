@@ -1509,6 +1509,16 @@ html.companion-reduce-motion .fav-jolt{animation:none}
 /* Team builder (team-builder.js): your team left, enemy right; tall thin hero cards. */
 #team .tb-head h1{margin:0 0 4px}
 #team .tb-sub{margin:0 0 16px;color:var(--muted)}
+#team .tb-bans{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 16px}
+#team .tb-bans .tb-side-head{margin:0;color:var(--muted)}
+#team .tb-ban-list{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#team .tb-ban{position:relative;width:48px;height:48px;padding:0!important;border:2px solid color-mix(in srgb,#c77f71 60%,var(--line))!important;border-radius:50%!important;background:#121110!important;overflow:hidden;cursor:pointer}
+#team .tb-ban .hero-art{width:100%;height:100%;margin:0;border:0;border-radius:0;filter:grayscale(1) brightness(.7)}
+#team .tb-ban img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+#team .tb-ban-x{position:absolute;inset:0;background:linear-gradient(135deg,transparent calc(50% - 2px),#c77f71 calc(50% - 2px),#c77f71 calc(50% + 2px),transparent calc(50% + 2px))}
+#team .tb-ban.is-empty{display:grid;place-items:center;border-style:dashed!important;color:#c77f71}
+#team .tb-ban.is-empty .tb-add{font-size:1.3rem}
+#team .tb-ban-hint{color:var(--muted);font-size:.85rem}
 #team .tb-board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:start}
 #team .tb-side-head{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:800 .8rem/1 var(--game-head);letter-spacing:.16em;text-transform:uppercase;color:var(--zip-brass,#bca477)}
 #team .tb-side-head .tb-count{margin-left:auto}
