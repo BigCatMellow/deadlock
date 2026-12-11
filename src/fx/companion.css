@@ -1500,14 +1500,15 @@ html.companion-reduce-motion .fav-jolt{animation:none}
 .ux-team-pick{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:44px;padding:6px 4px 7px!important;border:2px solid var(--line)!important;border-radius:6px!important;background:var(--surface)!important;color:var(--fg);font:700 .74rem/1.1 var(--game-head);text-align:center;text-transform:uppercase;letter-spacing:.02em}
 .ux-team-pick .hero-art{width:56px;height:56px;margin:0;border-radius:50%;overflow:hidden;border:0}
 .ux-team-pick .hero-art img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-.ux-team-pick[aria-pressed="true"]{border-color:#c77f71!important;background:color-mix(in srgb,#c77f71 14%,var(--surface))!important}
-.ux-team-pick[aria-pressed="true"] .hero-art{box-shadow:0 0 0 2px #c77f71}
+.ux-team-pick[aria-pressed="true"]{border-color:var(--game-active)!important;background:color-mix(in srgb,var(--game-active) 12%,var(--surface))!important}
+.ux-team-pick[aria-pressed="true"] .hero-art{box-shadow:0 0 0 2px var(--game-active)}
+.ux-team-grid.is-enemy .ux-team-pick[aria-pressed="true"]{border-color:#c77f71!important;background:color-mix(in srgb,#c77f71 14%,var(--surface))!important}
+.ux-team-grid.is-enemy .ux-team-pick[aria-pressed="true"] .hero-art{box-shadow:0 0 0 2px #c77f71}
 .ux-team-pick:disabled{opacity:.4}
-.ux-team-order{position:absolute;top:4px;right:6px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:#c77f71;color:#1b1a17;font:800 .72rem/20px var(--game-head)}
+.ux-team-order{position:absolute;top:4px;right:6px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:var(--game-active);color:#1b1a17;font:800 .72rem/20px var(--game-head)}
 @media(max-width:520px){.ux-team-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ux-team-pick .hero-art{width:48px;height:48px}.ux-team-pick{font-size:.66rem}}
 
 /* Team builder (team-builder.js): your team left, enemy right; tall thin hero cards. */
-#team .tb-head h1{margin:0 0 4px}
 #team .tb-sub{margin:0 0 16px;color:var(--muted)}
 #team .tb-bans{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 16px}
 #team .tb-bans .tb-side-head{margin:0;color:var(--muted)}
@@ -1601,3 +1602,15 @@ html.companion-reduce-motion .fav-jolt{animation:none}
 #profile .profile-head>.star,#profile .profile-head[data-scene-kind]>.star{top:0!important;right:0!important;width:44px;height:44px;min-width:44px;min-height:44px;border:0!important;border-radius:0 5px 0 10px!important;background:var(--surface)!important;box-shadow:none!important;color:#e9dfcb;font-size:1.1rem}
 #profile .profile-head>.star[aria-pressed="true"]{color:#ffc56b}
 @media(hover:hover){#profile .profile-head>.star:hover{background:var(--surface2)!important}}
+
+.ux-team-grid.is-enemy .ux-team-order{background:#c77f71}
+/* Single hero picker (Compare and others): same tiles as the team picker. */
+.ux-hero-picker .ux-team-pick{min-height:96px}
+/* Item details card: Details opens the full item dialog, like the Items page's flipped card. */
+#companion-item-tooltip .tip-details{display:block;width:100%;margin-top:11px;min-height:44px;font:800 .9rem/1 var(--game-head);letter-spacing:.05em;text-transform:uppercase;border-radius:3px;background:transparent;color:#e9dfcb;border:1px solid #e9dfcb66}
+#companion-item-tooltip .tip-details:hover{border-color:#e9dfcb}
+#companion-item-tooltip .tip-details+.tip-own{margin-top:8px}
+/* Learn level tabs: same treatment as the hero tabs (active cream, inactive underlined). */
+#learn .hb-groups{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px}
+#learn .hb-group:not([aria-pressed="true"]){background:transparent!important;border-color:transparent!important;border-bottom:2px solid var(--game-frame,#3a3631)!important;color:var(--muted)!important}
+#learn .hb-group:not([aria-pressed="true"]):hover{color:var(--fg)!important;border-bottom-color:var(--zip-brass,#bca477)!important}

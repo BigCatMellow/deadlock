@@ -2039,14 +2039,15 @@ html.companion-reduce-motion .fav-jolt{animation:none}
 .ux-team-pick{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:44px;padding:6px 4px 7px!important;border:2px solid var(--line)!important;border-radius:6px!important;background:var(--surface)!important;color:var(--fg);font:700 .74rem/1.1 var(--game-head);text-align:center;text-transform:uppercase;letter-spacing:.02em}
 .ux-team-pick .hero-art{width:56px;height:56px;margin:0;border-radius:50%;overflow:hidden;border:0}
 .ux-team-pick .hero-art img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-.ux-team-pick[aria-pressed="true"]{border-color:#c77f71!important;background:color-mix(in srgb,#c77f71 14%,var(--surface))!important}
-.ux-team-pick[aria-pressed="true"] .hero-art{box-shadow:0 0 0 2px #c77f71}
+.ux-team-pick[aria-pressed="true"]{border-color:var(--game-active)!important;background:color-mix(in srgb,var(--game-active) 12%,var(--surface))!important}
+.ux-team-pick[aria-pressed="true"] .hero-art{box-shadow:0 0 0 2px var(--game-active)}
+.ux-team-grid.is-enemy .ux-team-pick[aria-pressed="true"]{border-color:#c77f71!important;background:color-mix(in srgb,#c77f71 14%,var(--surface))!important}
+.ux-team-grid.is-enemy .ux-team-pick[aria-pressed="true"] .hero-art{box-shadow:0 0 0 2px #c77f71}
 .ux-team-pick:disabled{opacity:.4}
-.ux-team-order{position:absolute;top:4px;right:6px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:#c77f71;color:#1b1a17;font:800 .72rem/20px var(--game-head)}
+.ux-team-order{position:absolute;top:4px;right:6px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:var(--game-active);color:#1b1a17;font:800 .72rem/20px var(--game-head)}
 @media(max-width:520px){.ux-team-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ux-team-pick .hero-art{width:48px;height:48px}.ux-team-pick{font-size:.66rem}}
 
 /* Team builder (team-builder.js): your team left, enemy right; tall thin hero cards. */
-#team .tb-head h1{margin:0 0 4px}
 #team .tb-sub{margin:0 0 16px;color:var(--muted)}
 #team .tb-bans{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 16px}
 #team .tb-bans .tb-side-head{margin:0;color:var(--muted)}
@@ -2140,6 +2141,18 @@ html.companion-reduce-motion .fav-jolt{animation:none}
 #profile .profile-head>.star,#profile .profile-head[data-scene-kind]>.star{top:0!important;right:0!important;width:44px;height:44px;min-width:44px;min-height:44px;border:0!important;border-radius:0 5px 0 10px!important;background:var(--surface)!important;box-shadow:none!important;color:#e9dfcb;font-size:1.1rem}
 #profile .profile-head>.star[aria-pressed="true"]{color:#ffc56b}
 @media(hover:hover){#profile .profile-head>.star:hover{background:var(--surface2)!important}}
+
+.ux-team-grid.is-enemy .ux-team-order{background:#c77f71}
+/* Single hero picker (Compare and others): same tiles as the team picker. */
+.ux-hero-picker .ux-team-pick{min-height:96px}
+/* Item details card: Details opens the full item dialog, like the Items page's flipped card. */
+#companion-item-tooltip .tip-details{display:block;width:100%;margin-top:11px;min-height:44px;font:800 .9rem/1 var(--game-head);letter-spacing:.05em;text-transform:uppercase;border-radius:3px;background:transparent;color:#e9dfcb;border:1px solid #e9dfcb66}
+#companion-item-tooltip .tip-details:hover{border-color:#e9dfcb}
+#companion-item-tooltip .tip-details+.tip-own{margin-top:8px}
+/* Learn level tabs: same treatment as the hero tabs (active cream, inactive underlined). */
+#learn .hb-groups{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px}
+#learn .hb-group:not([aria-pressed="true"]){background:transparent!important;border-color:transparent!important;border-bottom:2px solid var(--game-frame,#3a3631)!important;color:var(--muted)!important}
+#learn .hb-group:not([aria-pressed="true"]):hover{color:var(--fg)!important;border-bottom-color:var(--zip-brass,#bca477)!important}
 
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
@@ -5863,12 +5876,14 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     const row = el('div', 'mb-team');
     row.setAttribute('role', 'group');
     row.setAttribute('aria-label', 'Enemy team');
+    // Heroes marked banned in the Team builder can't be on the enemy team.
+    const banned = () => { try { const v = JSON.parse(root.localStorage.getItem('deadlock-banned-v1') || '[]'); return Array.isArray(v) ? v.filter(id => H.has(id)) : []; } catch { return []; } };
     const open = b => {
       if (typeof root.CompanionUX?.pickTeam !== 'function') return;
       root.CompanionUX.pickTeam(team, b, value => {
         team = cleanTeam(value, x => H.has(x));
         save(); ctx.rerender();
-      }, { max: TEAM_SIZE, title: 'Enemy team' });
+      }, { max: TEAM_SIZE, title: 'Enemy team', tone: 'enemy', banned: banned() });
     };
     team.forEach(id => {
       const b = el('button', 'mb-slot is-on'); b.type = 'button';
@@ -6100,13 +6115,13 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     mine = mine.filter(id => !enemy.includes(id) && !bans.includes(id));
     if (mine.length !== before) saveMine();
     p.replaceChildren();
-    const head = el('div', 'tb-head');
-    head.append(el('h1', '', 'Team builder'), el('p', 'tb-sub', 'Pick both teams. See what yours is missing and what to buy against theirs.'));
+    // Heading straight under the page, so it gets the shared page-title style.
+    const head = [el('h1', '', 'Team builder'), el('p', 'tb-sub', 'Pick both teams. See what yours is missing and what to buy against theirs.')];
     // Bans: tap + to mark the heroes banned this match.
     const banRow = el('section', 'tb-bans'); banRow.setAttribute('aria-label', 'Banned heroes');
     const banHead = el('h2', 'tb-side-head');
     banHead.append(el('span', '', 'Banned'));
-    const openBans = b => root.CompanionUX?.pickTeam?.(bans, b, value => { bans = clean(value, x => H.has(x)); saveBans(); render(); }, { max: SIZE, title: 'Banned heroes' });
+    const openBans = b => root.CompanionUX?.pickTeam?.(bans, b, value => { bans = clean(value, x => H.has(x)); saveBans(); render(); }, { max: SIZE, title: 'Banned heroes', tone: 'enemy' });
     const banList = el('div', 'tb-ban-list');
     for (const id of bans) {
       const b = el('button', 'tb-ban'); b.type = 'button'; b.dataset.hero = id;
@@ -6146,7 +6161,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       const open = b => root.CompanionUX?.pickTeam?.(ids, b, value => {
         if (key === 'enemy') setTheirs(value); else { mine = clean(value, x => H.has(x)); saveMine(); }
         render();
-      }, key === 'enemy' ? { max: SIZE, title: label, taken: mine, banned: bans } : {
+      }, key === 'enemy' ? { max: SIZE, title: label, taken: mine, banned: bans, tone: 'enemy' } : {
         max: SIZE, title: label, taken: enemy, banned: bans, feel: id => feel(typeof state !== 'undefined' ? state.trials : [], id),
         // Suggestions follow your picks as you make them.
         suggest: picked => suggestions(picked.map(x => H.get(x)), enemy.map(x => H.get(x)), heroes, new Set([...picked, ...enemy, ...bans]), threatsOf, SIZE, prefer)
@@ -6226,7 +6241,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       against.append(line);
     }
     notes.append(needs, against);
-    p.append(head, banRow, board, notes, el('p', 'tb-foot', 'Roles and suggestions are rules of thumb from hero tags, not matchup data. The enemy team is shared with Builds.'));
+    p.append(...head, banRow, board, notes, el('p', 'tb-foot', 'Roles and suggestions are rules of thumb from hero tags, not matchup data. The enemy team is shared with Builds.'));
     if (typeof artRefresh === 'function') artRefresh();
     jump(p, entering);
     shown = { mine: mine.slice(), theirs: enemy.slice() };
@@ -6717,11 +6732,18 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     modal('picker',title||('Choose '+kind),(body,footer,d)=>{
       const search=el('input');search.type='search';search.placeholder=kind==='hero'?'Search heroes':'Search items or effects';search.setAttribute('aria-label',search.placeholder);
       const grid=el('div','ux-picker-grid');let category='',tier='';body.append(search);if(kind==='item'){grid.classList.add('zip-item-picker');const group=(name,entries,change)=>{const row=el('div','ux-segments');row.setAttribute('role','group');row.setAttribute('aria-label',name);for(const [value,label] of entries){const b=button(label,()=>{change(value);for(const x of row.children)x.setAttribute('aria-pressed',String(x===b));draw()});b.setAttribute('aria-pressed',String(value===''));row.append(b)}body.append(row)};group('Item color',[['','All'],['Orange','Weapon'],['Green','Vitality'],['Purple','Spirit']],v=>category=v);group('Item tier',[['','All'],['1','T1'],['2','T2'],['3','T3'],['4','T4'],['5','Brawl']],v=>tier=v)}body.append(grid);
+      // Heroes use the same tiles as the team picker: round portrait, name, a star on favorites,
+      // favorites first.
+      const favs=new Set(typeof state!=='undefined'&&Array.isArray(state.favorites)?state.favorites:[]);
+      if(kind==='hero'){grid.className='ux-team-grid ux-hero-picker'}
       function draw(){
-        const q=search.value.trim(),list=(kind==='hero'?heroes:items).filter(x=>matches(q,kind==='hero'?heroText(x):itemText(x)));
+        let q=search.value.trim(),list=(kind==='hero'?heroes:items).filter(x=>matches(q,kind==='hero'?heroText(x):itemText(x)));
+        if(kind==='hero')list=list.map((h,i)=>[h,i]).sort((a,b)=>(favs.has(b[0].id)-favs.has(a[0].id))||a[1]-b[1]).map(x=>x[0]);
         grid.replaceChildren();
         for(const x of list.filter(x=>kind!=='item'||((!category||x.color===category)&&(!tier||x.tier===Number(tier))))){const value=kind==='hero'?x.id:x.name,b=button('',()=>{d.close();callback(value)},'ux-pick');b.setAttribute('aria-pressed',String(value===selected));
-          b.dataset.kind=kind;if(kind==='item'){b.dataset.color=x.color;b.dataset.itemTip=x.name;}b.innerHTML=(kind==='hero'?heroArt(x):itemArt(x))+'<span><strong>'+esc(x.name)+'</strong><small>'+esc(kind==='hero'?x.weaponClass:cats[colors.indexOf(x.color)]+' · '+(x.tier===5?'Brawl':'Tier '+x.tier))+'</small></span>';grid.append(b)}
+          b.dataset.kind=kind;if(kind==='item'){b.dataset.color=x.color;b.dataset.itemTip=x.name;}
+          if(kind==='hero'){b.classList.add('ux-team-pick');b.dataset.hero=x.id;b.innerHTML=heroArt(x)+'<span>'+esc(x.name)+'</span>'+(favs.has(x.id)?'<span class="ux-team-star" aria-hidden="true">★</span>':'');b.setAttribute('aria-label',x.name+', '+x.weaponClass+(favs.has(x.id)?', favorite':''))}
+          else b.innerHTML=itemArt(x)+'<span><strong>'+esc(x.name)+'</strong><small>'+esc(cats[colors.indexOf(x.color)]+' · '+(x.tier===5?'Brawl':'Tier '+x.tier))+'</small></span>';grid.append(b)}
         if(!grid.children.length)grid.append(el('p','muted','No matches.'));artRefresh()
       }
       search.oninput=draw;draw();
@@ -6872,7 +6894,8 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     window.CompanionItemTips?.hide();
     modal('item-filters','Item filters',(body,footer,d)=>{
       let color=itemColor.value,tier=itemTier.value,purpose=itemPurpose;
-      const apply=button('',()=>{itemColor.value=color;itemTier.value=tier;itemPurpose=purpose;renderItems();d.close()},'primary');
+      // Like the hero filters: each choice applies at once; the button just closes.
+      const apply=button('',()=>d.close(),'primary');
       const updateCount=()=>{apply.textContent='Show '+itemResults({color,tier,purpose}).length+' items'};
       const tierAvailable=v=>!v||shopAvailable(items,{color,tier:v});
       const purposeAvailable=v=>!v||shopAvailable(items,{color,tier,purpose:v});
@@ -6895,8 +6918,9 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
         if(!tierAvailable(tier))tier='';
         if(!purposeAvailable(purpose))purpose='';
         syncColor();syncTier();syncPurpose();updateCount();
+        if(itemColor.value!==color||itemTier.value!==tier||itemPurpose!==purpose){itemColor.value=color;itemTier.value=tier;itemPurpose=purpose;renderItems()}
       }
-      footer.append(button('Reset',()=>{color='';tier='';purpose='';syncFilters()}),button('Cancel',()=>d.close()),apply);
+      footer.append(button('Reset',()=>{color='';tier='';purpose='';syncFilters()}),apply);
       syncFilters();
     },itemFilter)
   }
@@ -7050,7 +7074,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   // The Compare face-off stage offers each hero's name as the way to change that hero.
   // The Builds tab's enemy team picks heroes with the same picker; a picked slot can also be emptied.
   // The whole enemy team at once: tap heroes to add or remove them (up to max), then Done.
-  ux.pickTeam=(selected,opener,callback,{max=6,title='Enemy team',taken=[],banned=[],suggest=null,feel=null}={})=>modal('team',title,(body,footer,d)=>{
+  ux.pickTeam=(selected,opener,callback,{max=6,title='Enemy team',taken=[],banned=[],suggest=null,feel=null,tone='ally'}={})=>modal('team',title,(body,footer,d)=>{
     // suggest(picked) -> Map(id -> reasons): heroes who would fit, framed and tagged "Suggested".
     // feel(id) -> {score,count}|null: how your recent playtests of that hero went, along the bottom.
     // Favorites carry a star.
@@ -7059,7 +7083,8 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     let picked=[...selected].filter(id=>H.has(id)&&!busy.has(id)).slice(0,max);
     const search=el('input');search.type='search';search.placeholder='Search heroes';search.setAttribute('aria-label','Search heroes');
     const count=el('p','ux-team-count');count.setAttribute('aria-live','polite');
-    const grid=el('div','ux-team-grid');grid.setAttribute('role','group');grid.setAttribute('aria-label','Heroes');
+    // tone: 'enemy' (enemy team, bans) marks picks in red; your own picks use the usual cream.
+    const grid=el('div','ux-team-grid'+(tone==='enemy'?' is-enemy':''));grid.setAttribute('role','group');grid.setAttribute('aria-label','Heroes');
     // Tapping a hero only updates the buttons in place (no rebuild), so the portraits never
     // reload or blink; the grid is rebuilt only when the search changes.
     const favs=new Set(typeof state!=='undefined'&&Array.isArray(state.favorites)?state.favorites:[]);
@@ -8501,6 +8526,12 @@ window.DeadlockHandbookSources={
         tip.append(list);
         tip.append(node('p','tip-note','Default stats · Dec 8, 2026 snapshot'));
       }else tip.append(node('p','tip-note',item.limited?'Exact effect or trigger not verified.':'Exact numerical stats not yet verified.'));
+      // Same way to the full item details as the Items page's flipped card: a Details button.
+      if(!modal&&typeof openItem==='function'){
+        const more=node('button','tip-details','Details');more.type='button';
+        more.addEventListener('click',()=>{hide();openItem(item.name)});
+        tip.append(more);
+      }
       // A build card pairs its details with an ownership toggle; offer it here too.
       const own=b.closest('[data-tip-owner]')?.querySelector('[data-tip-own]');
       if(own&&!own.disabled){

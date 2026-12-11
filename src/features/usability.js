@@ -126,11 +126,18 @@
     modal('picker',title||('Choose '+kind),(body,footer,d)=>{
       const search=el('input');search.type='search';search.placeholder=kind==='hero'?'Search heroes':'Search items or effects';search.setAttribute('aria-label',search.placeholder);
       const grid=el('div','ux-picker-grid');let category='',tier='';body.append(search);if(kind==='item'){grid.classList.add('zip-item-picker');const group=(name,entries,change)=>{const row=el('div','ux-segments');row.setAttribute('role','group');row.setAttribute('aria-label',name);for(const [value,label] of entries){const b=button(label,()=>{change(value);for(const x of row.children)x.setAttribute('aria-pressed',String(x===b));draw()});b.setAttribute('aria-pressed',String(value===''));row.append(b)}body.append(row)};group('Item color',[['','All'],['Orange','Weapon'],['Green','Vitality'],['Purple','Spirit']],v=>category=v);group('Item tier',[['','All'],['1','T1'],['2','T2'],['3','T3'],['4','T4'],['5','Brawl']],v=>tier=v)}body.append(grid);
+      // Heroes use the same tiles as the team picker: round portrait, name, a star on favorites,
+      // favorites first.
+      const favs=new Set(typeof state!=='undefined'&&Array.isArray(state.favorites)?state.favorites:[]);
+      if(kind==='hero'){grid.className='ux-team-grid ux-hero-picker'}
       function draw(){
-        const q=search.value.trim(),list=(kind==='hero'?heroes:items).filter(x=>matches(q,kind==='hero'?heroText(x):itemText(x)));
+        let q=search.value.trim(),list=(kind==='hero'?heroes:items).filter(x=>matches(q,kind==='hero'?heroText(x):itemText(x)));
+        if(kind==='hero')list=list.map((h,i)=>[h,i]).sort((a,b)=>(favs.has(b[0].id)-favs.has(a[0].id))||a[1]-b[1]).map(x=>x[0]);
         grid.replaceChildren();
         for(const x of list.filter(x=>kind!=='item'||((!category||x.color===category)&&(!tier||x.tier===Number(tier))))){const value=kind==='hero'?x.id:x.name,b=button('',()=>{d.close();callback(value)},'ux-pick');b.setAttribute('aria-pressed',String(value===selected));
-          b.dataset.kind=kind;if(kind==='item'){b.dataset.color=x.color;b.dataset.itemTip=x.name;}b.innerHTML=(kind==='hero'?heroArt(x):itemArt(x))+'<span><strong>'+esc(x.name)+'</strong><small>'+esc(kind==='hero'?x.weaponClass:cats[colors.indexOf(x.color)]+' · '+(x.tier===5?'Brawl':'Tier '+x.tier))+'</small></span>';grid.append(b)}
+          b.dataset.kind=kind;if(kind==='item'){b.dataset.color=x.color;b.dataset.itemTip=x.name;}
+          if(kind==='hero'){b.classList.add('ux-team-pick');b.dataset.hero=x.id;b.innerHTML=heroArt(x)+'<span>'+esc(x.name)+'</span>'+(favs.has(x.id)?'<span class="ux-team-star" aria-hidden="true">★</span>':'');b.setAttribute('aria-label',x.name+', '+x.weaponClass+(favs.has(x.id)?', favorite':''))}
+          else b.innerHTML=itemArt(x)+'<span><strong>'+esc(x.name)+'</strong><small>'+esc(cats[colors.indexOf(x.color)]+' · '+(x.tier===5?'Brawl':'Tier '+x.tier))+'</small></span>';grid.append(b)}
         if(!grid.children.length)grid.append(el('p','muted','No matches.'));artRefresh()
       }
       search.oninput=draw;draw();
@@ -281,7 +288,8 @@
     window.CompanionItemTips?.hide();
     modal('item-filters','Item filters',(body,footer,d)=>{
       let color=itemColor.value,tier=itemTier.value,purpose=itemPurpose;
-      const apply=button('',()=>{itemColor.value=color;itemTier.value=tier;itemPurpose=purpose;renderItems();d.close()},'primary');
+      // Like the hero filters: each choice applies at once; the button just closes.
+      const apply=button('',()=>d.close(),'primary');
       const updateCount=()=>{apply.textContent='Show '+itemResults({color,tier,purpose}).length+' items'};
       const tierAvailable=v=>!v||shopAvailable(items,{color,tier:v});
       const purposeAvailable=v=>!v||shopAvailable(items,{color,tier,purpose:v});
@@ -304,8 +312,9 @@
         if(!tierAvailable(tier))tier='';
         if(!purposeAvailable(purpose))purpose='';
         syncColor();syncTier();syncPurpose();updateCount();
+        if(itemColor.value!==color||itemTier.value!==tier||itemPurpose!==purpose){itemColor.value=color;itemTier.value=tier;itemPurpose=purpose;renderItems()}
       }
-      footer.append(button('Reset',()=>{color='';tier='';purpose='';syncFilters()}),button('Cancel',()=>d.close()),apply);
+      footer.append(button('Reset',()=>{color='';tier='';purpose='';syncFilters()}),apply);
       syncFilters();
     },itemFilter)
   }
@@ -459,7 +468,7 @@
   // The Compare face-off stage offers each hero's name as the way to change that hero.
   // The Builds tab's enemy team picks heroes with the same picker; a picked slot can also be emptied.
   // The whole enemy team at once: tap heroes to add or remove them (up to max), then Done.
-  ux.pickTeam=(selected,opener,callback,{max=6,title='Enemy team',taken=[],banned=[],suggest=null,feel=null}={})=>modal('team',title,(body,footer,d)=>{
+  ux.pickTeam=(selected,opener,callback,{max=6,title='Enemy team',taken=[],banned=[],suggest=null,feel=null,tone='ally'}={})=>modal('team',title,(body,footer,d)=>{
     // suggest(picked) -> Map(id -> reasons): heroes who would fit, framed and tagged "Suggested".
     // feel(id) -> {score,count}|null: how your recent playtests of that hero went, along the bottom.
     // Favorites carry a star.
@@ -468,7 +477,8 @@
     let picked=[...selected].filter(id=>H.has(id)&&!busy.has(id)).slice(0,max);
     const search=el('input');search.type='search';search.placeholder='Search heroes';search.setAttribute('aria-label','Search heroes');
     const count=el('p','ux-team-count');count.setAttribute('aria-live','polite');
-    const grid=el('div','ux-team-grid');grid.setAttribute('role','group');grid.setAttribute('aria-label','Heroes');
+    // tone: 'enemy' (enemy team, bans) marks picks in red; your own picks use the usual cream.
+    const grid=el('div','ux-team-grid'+(tone==='enemy'?' is-enemy':''));grid.setAttribute('role','group');grid.setAttribute('aria-label','Heroes');
     // Tapping a hero only updates the buttons in place (no rebuild), so the portraits never
     // reload or blink; the grid is rebuilt only when the search changes.
     const favs=new Set(typeof state!=='undefined'&&Array.isArray(state.favorites)?state.favorites:[]);
