@@ -62,6 +62,7 @@ def main():
     for stage in range(1, 7):
         assert len(re.findall(rf'\*\*\[0{stage} · ', home)) == 1
     assert home.count('/field-guide/nameplates/') == 6
+    assert home.count('/field-guide/navigation/') == 6
     assert pages['MOBA-Fundamentals'].count('<details>') == 11
     assert pages['Practice-and-evaluation'].index('Sign you can add the next task') < pages['Practice-and-evaluation'].index('<details>')
     manifest = json.loads((pub.PAGE_DIR / 'art/field-guide/manifest.json').read_text())
@@ -69,7 +70,7 @@ def main():
         panel = ET.parse(ROOT / a['path']).getroot()
         assert not panel.findall('.//{http://www.w3.org/2000/svg}script')
         assert panel.find('{http://www.w3.org/2000/svg}rect').get('fill') == '#171d1c'
-        if a['key'].startswith('ability:'):
+        if a['key'].startswith(('ability:', 'navigation:')):
             embedded = panel.find('{http://www.w3.org/2000/svg}image').get('href').split(',', 1)[1]
             assert hashlib.sha256(base64.b64decode(embedded)).hexdigest() == a['source_sha256']
     # Existing user-authored footers are an explicit collision, not overwrite targets.

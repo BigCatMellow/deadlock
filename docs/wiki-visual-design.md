@@ -31,3 +31,11 @@ uses GitHub-compatible Markdown and permitted HTML; no custom CSS or JavaScript.
 The local environment had no working browser binary, and browser download was
 blocked. Browser rendering is therefore assigned to CI and final live inspection.
 This is a presentation revision, not a full game-data audit.
+
+## Preview correction
+
+The first CI screenshots exposed white navigation icons on the light background.
+Those six icons now use the same dark backing. The structural check requires all
+six backed navigation images, and checks their embedded source bytes as well.
+Phone screenshots showed readable hero headers/cards without horizontal page overflow.
+GitHub's own SVG preview rendered an embedded ability PNG correctly.

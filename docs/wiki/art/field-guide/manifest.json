@@ -2201,6 +2201,66 @@
       "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/yamato/yamato_blinding_steel.webp",
       "credit": "Valve Corporation",
       "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "navigation:items/divine-barrier",
+      "path": "docs/wiki/art/field-guide/navigation/divine-barrier.svg",
+      "sha256": "ec152aa0450c099d127ce86ec26b83797ad1c2b928ab564358ad81824aa40f19",
+      "source_path": "docs/wiki/art/game/items/divine-barrier.png",
+      "source_sha256": "8c96a9acd8e062e83ee41bd10032baec4867e3bb8c77fd8bb3f49d4d8fd25bbb",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/savior.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "navigation:items/extended-magazine",
+      "path": "docs/wiki/art/field-guide/navigation/extended-magazine.svg",
+      "sha256": "baa50df7b64cf2c19306a895dec63d375b22a1325685870dddaea44df534993b",
+      "source_path": "docs/wiki/art/game/items/extended-magazine.png",
+      "source_sha256": "4fcac7ccd40e1afafa0fa973ea86bf1fb85d10a20857192c652c58b958aceab8",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/clip_size.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "navigation:items/extra-charge",
+      "path": "docs/wiki/art/field-guide/navigation/extra-charge.svg",
+      "sha256": "79f84f5d4e9733fbbca65f239de904be93aedeea3e7dd3a42f4d6f9fb18f45d1",
+      "source_path": "docs/wiki/art/game/items/extra-charge.png",
+      "source_sha256": "49af1a5bad012a7d7fdcb0f1363dcb58493ac6fd69a490f77654cb8f87b5923c",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/extra_charge.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "navigation:items/extra-health",
+      "path": "docs/wiki/art/field-guide/navigation/extra-health.svg",
+      "sha256": "c8bd2fc8beac4e0638c3fe07227fe4d6419d50529e978c6e1bd2cd2acdcf2245",
+      "source_path": "docs/wiki/art/game/items/extra-health.png",
+      "source_sha256": "c1f231493f195b77099b5fdbdf68ced8d59a8db935bfd916fc486f93d22187b6",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/health.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "navigation:items/extra-stamina",
+      "path": "docs/wiki/art/field-guide/navigation/extra-stamina.svg",
+      "sha256": "e37d8b6ce5d1e1b4586a4fdeaf3e531919edecd4d8be3dc9ff3fa9c7f6b311c1",
+      "source_path": "docs/wiki/art/game/items/extra-stamina.png",
+      "source_sha256": "28531e3418e2ad5fa09f8587885e5b1d0c8a988ef0cce08a7dce73f1faf5ab43",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/improved_stamina.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
+    },
+    {
+      "key": "navigation:items/reactive-barrier",
+      "path": "docs/wiki/art/field-guide/navigation/reactive-barrier.svg",
+      "sha256": "b508ddf47e4e617439cb71d60f6023dca04cedb1c1efdb45c524c641943c82db",
+      "source_path": "docs/wiki/art/game/items/reactive-barrier.png",
+      "source_sha256": "27cefd1da0f8bccc5b0b0f30473529ed230741cc13493932b24cc53036512731",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/last_stand.webp",
+      "credit": "Valve Corporation",
+      "derivation": "Unchanged PNG embedded in a dark SVG panel with padding."
     }
   ]
 }

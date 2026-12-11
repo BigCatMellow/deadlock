@@ -6,6 +6,8 @@ The Wiki reuses existing repository art. Original files remain unchanged.
   backing keeps white lettering readable in GitHub's light and dark themes.
 - `abilities/`: the 176 existing ability PNGs embedded unchanged inside small
   dark SVG panels, for the same contrast requirement.
+- `navigation/`: six existing item icons backed by the same dark panel. These
+  illustrate learning links and are not purchase recommendations.
 - `positioning.svg`: original conceptual teaching diagram. It does not depict
   an actual map location, guarantee a safe fight, or add a game mechanic.
 

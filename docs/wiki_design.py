@@ -24,7 +24,7 @@ class Design:
     def __init__(self):
         manifest = json.loads((ROOT / 'docs/wiki/art/field-guide/manifest.json').read_text())
         self.panels = {a['key']: a for a in manifest['assets']}
-        assert len(self.panels) == 220
+        assert len(self.panels) == 226
         for a in self.panels.values():
             for path, checksum in [(a['path'], a['sha256']), (a['source_path'], a['source_sha256'])]:
                 p = ROOT / path
@@ -53,7 +53,7 @@ class Design:
     def stages(self, art):
         cells = []
         for number, title, instruction, target, icon in STAGES:
-            cells.append(f'[{art.image(icon, title + " navigation icon", 36)}]({target})<br>**[{number} · {title}]({target})**<br>{instruction}')
+            cells.append(f'[{self.image("navigation:" + icon, title + " navigation icon", 36)}]({target})<br>**[{number} · {title}]({target})**<br>{instruction}')
         return '| Practice | Add next |\n| :--- | :--- |\n' + '\n'.join('| ' + ' | '.join(cells[i:i+2]) + ' |' for i in range(0, 6, 2))
 
     def home(self, text, art):
