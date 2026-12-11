@@ -1493,3 +1493,15 @@ html.companion-reduce-motion .fav-jolt{animation:none}
 #profile .proto-ability-detail{position:relative;z-index:1;width:max(44px,min(56%,190px,calc(75cqw - var(--ab-band) - var(--ab-w) - var(--ab-name)*.62 - 16px)))}
 #profile .proto-ability-caption,#profile .proto-ability-art-field::after{z-index:2}
 @media(max-width:760px){#profile .proto-ability-detail{width:max(44px,min(56%,190px,calc(62.5cqw - var(--ab-band) - var(--ab-w) - var(--ab-name)*.62 - 22px)))}}
+
+/* Enemy team picker (usability.js ux.pickTeam): faces to tap on and off, up to six. */
+.ux-team-count{margin:0 auto 0 0;font:800 .8rem/1 var(--game-head);letter-spacing:.1em;text-transform:uppercase;color:var(--zip-brass,#bca477)}
+.ux-team-grid{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.ux-team-pick{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:44px;padding:6px 4px 7px!important;border:2px solid var(--line)!important;border-radius:6px!important;background:var(--surface)!important;color:var(--fg);font:700 .74rem/1.1 var(--game-head);text-align:center;text-transform:uppercase;letter-spacing:.02em}
+.ux-team-pick .hero-art{width:56px;height:56px;margin:0;border-radius:50%;overflow:hidden;border:0}
+.ux-team-pick .hero-art img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.ux-team-pick[aria-pressed="true"]{border-color:#c77f71!important;background:color-mix(in srgb,#c77f71 14%,var(--surface))!important}
+.ux-team-pick[aria-pressed="true"] .hero-art{box-shadow:0 0 0 2px #c77f71}
+.ux-team-pick:disabled{opacity:.4}
+.ux-team-order{position:absolute;top:4px;right:6px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:#c77f71;color:#1b1a17;font:800 .72rem/20px var(--game-head)}
+@media(max-width:520px){.ux-team-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ux-team-pick .hero-art{width:48px;height:48px}.ux-team-pick{font-size:.66rem}}
