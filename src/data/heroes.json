@@ -1,0 +1,3075 @@
+[
+  {
+    "id": "abrams",
+    "name": "Abrams",
+    "weapon": "Shotgun",
+    "weaponClass": "Shotgun / spread",
+    "mag": 9,
+    "ratio": [
+      30,
+      55,
+      15
+    ],
+    "role": "Durable close-range brawler",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Tank / brawler"
+    ],
+    "abilities": [
+      {
+        "name": "Siphon Life",
+        "effect": "Drain nearby foes to recover health"
+      },
+      {
+        "name": "Shoulder Charge",
+        "effect": "Drive foes into walls to stun them"
+      },
+      {
+        "name": "Infernal Resilience",
+        "effect": "Recover a portion of damage taken"
+      },
+      {
+        "name": "Seismic Impact",
+        "effect": "Leap and slam to stun a group"
+      }
+    ],
+    "loop": "Fight in close quarters, engage then sustain through the brawl.",
+    "counter": "Parries and kiting: take mobility or resistance; avoid predictable heavy melee.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Close Quarters",
+          "Extra Health",
+          "Melee Lifesteal"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Melee Charge",
+          "Lifestrike",
+          "Bullet Resilience"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Colossus",
+          "Crushing Fists",
+          "Unstoppable"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Abrams",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "apollo",
+    "name": "Apollo",
+    "weapon": "Projectile / spreadshot",
+    "weaponClass": "Shotgun / spread",
+    "mag": 15,
+    "ratio": [
+      15,
+      30,
+      55
+    ],
+    "role": "Ability-oriented combat",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Mobility",
+      "Assassin"
+    ],
+    "abilities": [
+      {
+        "name": "Disengaging Sigil",
+        "effect": "Retreat behind a slowing explosion"
+      },
+      {
+        "name": "Riposte",
+        "effect": "Deflect attacks and counter with a dash"
+      },
+      {
+        "name": "Flawless Advance",
+        "effect": "Time successive lunging sword strikes"
+      },
+      {
+        "name": "Itani Lo Sahn",
+        "effect": "Disable and slash targets in a delayed attack"
+      }
+    ],
+    "loop": "Use ability pressure and follow up with close-range weapon shots.",
+    "counter": "If the enemy escapes your pressure, prioritize range or movement.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Extra Spirit",
+          "Mystic Burst",
+          "Extra Stamina"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Compress Cooldown",
+          "Mystic Vulnerability",
+          "Spirit Lifesteal"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Superior Cooldown",
+          "Tankbuster",
+          "Boundless Spirit"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Apollo",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "baba",
+    "name": "Baba",
+    "weapon": "Heavy multi-projectile weapon",
+    "weaponClass": "Projectile / launcher",
+    "mag": 15,
+    "ratio": [
+      15,
+      30,
+      55
+    ],
+    "role": "Heavy artillery",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Support",
+      "Control",
+      "Area damage"
+    ],
+    "abilities": [
+      {
+        "name": "Threadsap",
+        "effect": "Steal Spirit and empower bullets"
+      },
+      {
+        "name": "Granny Long Legs",
+        "effect": "Extend bench legs for movement and kicks"
+      },
+      {
+        "name": "Baba's Brew",
+        "effect": "Cycle between barriers, silence and burning tea"
+      },
+      {
+        "name": "Feed The Birds",
+        "effect": "Slow targets then transform them into pigeons"
+      }
+    ],
+    "loop": "Apply area pressure from a safe position; use heavy shots between casts.",
+    "counter": "If rushed, add Warp Stone or defensive resistance.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Extra Spirit",
+          "Mystic Expansion",
+          "Extra Health"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Improved Spirit",
+          "Greater Expansion",
+          "Compress Cooldown"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Tankbuster",
+          "Boundless Spirit",
+          "Transcendent Cooldown"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Baba",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "bebop",
+    "name": "Bebop",
+    "weapon": "Beam",
+    "weaponClass": "Beam / energy",
+    "mag": 66,
+    "ratio": [
+      15,
+      30,
+      55
+    ],
+    "role": "Hooks, bombs and displacement",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Control",
+      "Area damage"
+    ],
+    "abilities": [
+      {
+        "name": "Exploding Uppercut",
+        "effect": "Launch enemies or allies"
+      },
+      {
+        "name": "Sticky Bomb",
+        "effect": "Attach a delayed explosive that grows with hits"
+      },
+      {
+        "name": "Grapple Arm",
+        "effect": "Pull a target toward you"
+      },
+      {
+        "name": "Hyper Beam",
+        "effect": "Channel a damaging slowing beam"
+      }
+    ],
+    "loop": "Create picks with displacement, then layer bombs and beam damage.",
+    "counter": "If enemies counter your initiation, use range and defensive utility instead.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Extra Spirit",
+          "Extra Charge",
+          "Mystic Burst"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Rapid Recharge",
+          "Mystic Vulnerability",
+          "Superior Cooldown"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Boundless Spirit",
+          "Echo Shard",
+          "Refresher"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Bebop",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "billy",
+    "name": "Billy",
+    "weapon": "Close-range automatic",
+    "weaponClass": "SMG",
+    "mag": 30,
+    "ratio": [
+      30,
+      55,
+      15
+    ],
+    "role": "Aggressive brawler",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Gunplay",
+      "Tank / brawler"
+    ],
+    "abilities": [
+      {
+        "name": "Bashdown",
+        "effect": "Bat slam and knockup"
+      },
+      {
+        "name": "Rising Ram",
+        "effect": "Charge and launch a target"
+      },
+      {
+        "name": "Blasted",
+        "effect": "Melee replenishes ammunition and applies wrecked"
+      },
+      {
+        "name": "Chain Gang",
+        "effect": "Chain enemies and pull them inward"
+      }
+    ],
+    "loop": "Close distance, pressure with gunfire and survive the return damage.",
+    "counter": "Kiting or control: take Enduring Speed or Dispel Magic.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Close Quarters",
+          "Extra Health",
+          "Rapid Rounds"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Bullet Lifesteal",
+          "Point Blank",
+          "Stamina Mastery"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Frenzy",
+          "Leech",
+          "Unstoppable"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Billy",
+    "extra": "",
+    "rpm": 706,
+    "burst": null
+  },
+  {
+    "id": "calico",
+    "name": "Calico",
+    "weapon": "Rapid spreadshot",
+    "weaponClass": "Shotgun / spread",
+    "mag": 12,
+    "ratio": [
+      20,
+      30,
+      50
+    ],
+    "role": "Mobile assassin",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Mobility",
+      "Assassin"
+    ],
+    "abilities": [
+      {
+        "name": "Gloom Bombs",
+        "effect": "Scatter delayed explosives"
+      },
+      {
+        "name": "Leaping Slash",
+        "effect": "Dash and slash to heal on hero hits"
+      },
+      {
+        "name": "Ava",
+        "effect": "Scout and travel as a cat"
+      },
+      {
+        "name": "Return to Shadows",
+        "effect": "Become untargetable and damage nearby foes twice"
+      }
+    ],
+    "loop": "Enter with a burst of abilities, reposition and repeat rather than overstay.",
+    "counter": "Against burst, buy Spirit Resilience or a defensive active.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Extra Spirit",
+          "Mystic Burst",
+          "Extra Stamina"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Cold Front",
+          "Spirit Lifesteal",
+          "Compress Cooldown"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Superior Cooldown",
+          "Mystic Reverb",
+          "Ethereal Shift"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Calico",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "celeste",
+    "name": "Celeste",
+    "weapon": "Burst / energy projectile",
+    "weaponClass": "Projectile / launcher",
+    "mag": 8,
+    "ratio": [
+      10,
+      25,
+      65
+    ],
+    "role": "Bouncing attacks and aerial play",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Mobility",
+      "Trick shots"
+    ],
+    "abilities": [
+      {
+        "name": "Light Eater",
+        "effect": "Mark foes for damage and lifesteal"
+      },
+      {
+        "name": "Dazzling Trick",
+        "effect": "Barrier that punishes attackers when broken"
+      },
+      {
+        "name": "Radiant Daggers",
+        "effect": "Delayed light strike that builds Spirit damage"
+      },
+      {
+        "name": "Shining Wonder",
+        "effect": "Bouncing orb that slows enemies"
+      }
+    ],
+    "loop": "Use movement and bouncing projectiles to pressure from unusual angles.",
+    "counter": "If caught mid-air or grounded, prioritize survivability and stamina.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Extra Spirit",
+          "Mystic Expansion",
+          "Extra Stamina"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Improved Spirit",
+          "Greater Expansion",
+          "Compress Cooldown"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Mystic Reverb",
+          "Boundless Spirit",
+          "Seraphim Wings"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Celeste",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "deadman-danny",
+    "name": "Deadman Danny",
+    "weapon": "Rocket-style launcher",
+    "weaponClass": "Projectile / launcher",
+    "mag": 14,
+    "ratio": [
+      20,
+      25,
+      55
+    ],
+    "role": "Aerial explosive combat",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Mobility",
+      "Trick shots",
+      "Area damage"
+    ],
+    "abilities": [
+      {
+        "name": "Strix Salvo",
+        "effect": "Lay missile marks for charged shots"
+      },
+      {
+        "name": "Chimera Mk1",
+        "effect": "Fly with a heat-limited jetpack and dive"
+      },
+      {
+        "name": "Jettison Fuel",
+        "effect": "Spray fuel and propel backward"
+      },
+      {
+        "name": "Close The Deal",
+        "effect": "Grab a foe and crash down together"
+      }
+    ],
+    "loop": "Use aerial angles and explosives, then reposition before being focused.",
+    "counter": "Against ranged focus, take Bullet Resilience or Warp Stone.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Extra Spirit",
+          "Extra Stamina",
+          "Mystic Burst"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Compress Cooldown",
+          "Improved Spirit",
+          "Stamina Mastery"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Superior Cooldown",
+          "Boundless Spirit",
+          "Seraphim Wings"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Deadman_Danny",
+    "extra": "<details class=\"sub\"><summary>Additional ability and playstyle notes</summary><div class=\"subbody\"><p>Rocket propulsion, flight and explosive attacks. A plausible Titanfall-style wildcard, especially for players who enjoy spatial awareness. Jetpack management and aerial positioning are considerations.</p>\n</div></details>",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "drifter",
+    "name": "Drifter",
+    "weapon": "Spreadshot",
+    "weaponClass": "Shotgun / spread",
+    "mag": 12,
+    "ratio": [
+      55,
+      30,
+      15
+    ],
+    "role": "Close-range pressure",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Mobility",
+      "Assassin"
+    ],
+    "abilities": [
+      {
+        "name": "Rend",
+        "effect": "Slash nearby enemies"
+      },
+      {
+        "name": "Stalker's Mark",
+        "effect": "Mark a target and teleport behind them"
+      },
+      {
+        "name": "Bloodscent",
+        "effect": "Track nearby heroes"
+      },
+      {
+        "name": "Eternal Night",
+        "effect": "Darken opponents' vision and isolate them"
+      }
+    ],
+    "loop": "Use close-range spread fire and pick engagements you can finish.",
+    "counter": "If enemies kite, invest in stamina and Slowing Bullets.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Close Quarters",
+          "Rapid Rounds",
+          "Extra Health"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Point Blank",
+          "Bullet Lifesteal",
+          "Swift Striker"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Frenzy",
+          "Lucky Shot",
+          "Leech"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Drifter",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "dynamo",
+    "name": "Dynamo",
+    "weapon": "Energy pistol",
+    "weaponClass": "Pistol / revolver",
+    "mag": 20,
+    "ratio": [
+      5,
+      35,
+      60
+    ],
+    "role": "Healing, teleportation and control",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Support",
+      "Healing",
+      "Control"
+    ],
+    "abilities": [
+      {
+        "name": "Kinetic Pulse",
+        "effect": "Ground wave knocks targets upward"
+      },
+      {
+        "name": "Quantum Entanglement",
+        "effect": "Teleport yourself or nearby allies"
+      },
+      {
+        "name": "Rejuvenating Aurora",
+        "effect": "Channel group healing"
+      },
+      {
+        "name": "Singularity",
+        "effect": "Pull and stun enemies in a black hole"
+      }
+    ],
+    "loop": "Keep healing and relocation available; save major control for grouped opponents.",
+    "counter": "Against interruption, add protection or Dispel Magic; don't overcommit to an ultimate.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Mystic Expansion",
+          "Extra Spirit",
+          "Extra Health"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Compress Cooldown",
+          "Healing Booster",
+          "Healing Nova"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Superior Cooldown",
+          "Rescue Beam",
+          "Refresher"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Dynamo",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "graves",
+    "name": "Graves",
+    "weapon": "Short-range energy weapon",
+    "weaponClass": "Beam / energy",
+    "mag": 40,
+    "ratio": [
+      30,
+      15,
+      55
+    ],
+    "role": "Ability-driven damage",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Control",
+      "Gunplay",
+      "Area damage"
+    ],
+    "abilities": [
+      {
+        "name": "Jar of Dead",
+        "effect": "Gather deaths to summon attacking Deadheads"
+      },
+      {
+        "name": "Grasping Hands",
+        "effect": "Create an immobilizing rift and ghoul"
+      },
+      {
+        "name": "Essence Theft",
+        "effect": "Steal weapon damage and Spirit resistance through shots"
+      },
+      {
+        "name": "Borrowed Decree",
+        "effect": "Summoning ultimate; consult current tooltip for exact behavior"
+      }
+    ],
+    "loop": "Pressure with Spirit abilities and follow up with energy fire.",
+    "counter": "If enemies outrange you, take range or mobility.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Extra Spirit",
+          "Mystic Expansion",
+          "Rapid Rounds"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Improved Spirit",
+          "Mystic Slow",
+          "Spirit Lifesteal"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Escalating Exposure",
+          "Boundless Spirit",
+          "Spiritual Overflow"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Graves",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "grey-talon",
+    "name": "Grey Talon",
+    "weapon": "Bow / marksman",
+    "weaponClass": "Marksman / sniper",
+    "mag": 17,
+    "ratio": [
+      15,
+      30,
+      55
+    ],
+    "role": "Ranged precision",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Control",
+      "Precision"
+    ],
+    "abilities": [
+      {
+        "name": "Charged Shot",
+        "effect": "Release a charged long-range projectile"
+      },
+      {
+        "name": "Rain of Arrows",
+        "effect": "Jump and fire enhanced arrows"
+      },
+      {
+        "name": "Spirit Snare",
+        "effect": "Place a movement-restricting trap"
+      },
+      {
+        "name": "Guided Owl",
+        "effect": "Steer an explosive spirit owl"
+      }
+    ],
+    "loop": "Play ranged precision, layering charged abilities and weapon shots.",
+    "counter": "If dived, prioritize Warp Stone or Spirit Resilience.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Extra Charge",
+          "Extra Spirit",
+          "High-Velocity Rounds"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Rapid Recharge",
+          "Long Range",
+          "Improved Spirit"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Boundless Spirit",
+          "Mystic Reverb",
+          "Omnicharge Signet"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Grey_Talon",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "haze",
+    "name": "Haze",
+    "weapon": "Dual SMGs",
+    "weaponClass": "SMG",
+    "mag": 25,
+    "ratio": [
+      60,
+      30,
+      10
+    ],
+    "role": "Stealth and automatic gunfire",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Gunplay",
+      "Assassin"
+    ],
+    "abilities": [
+      {
+        "name": "Sleep Dagger",
+        "effect": "Put an enemy to sleep"
+      },
+      {
+        "name": "Smoke Bomb",
+        "effect": "Enter stealth"
+      },
+      {
+        "name": "Fixation",
+        "effect": "Repeated shots build damage"
+      },
+      {
+        "name": "Bullet Dance",
+        "effect": "Fire rapidly at enemies around you"
+      }
+    ],
+    "loop": "Track targets with sustained fire, exploit openings and disengage before being pinned.",
+    "counter": "If disabled, take Debuff Reducer or Unstoppable; anti-heal can also matter.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Rapid Rounds",
+          "Extended Magazine",
+          "Extra Health"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Swift Striker",
+          "Bullet Lifesteal",
+          "Burst Fire"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Ricochet",
+          "Lucky Shot",
+          "Infinite Rounds"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Haze",
+    "extra": "",
+    "rpm": 571,
+    "burst": null
+  },
+  {
+    "id": "holliday",
+    "name": "Holliday",
+    "weapon": "Revolver",
+    "weaponClass": "Pistol / revolver",
+    "mag": 8,
+    "ratio": [
+      40,
+      20,
+      40
+    ],
+    "role": "Trick shots and displacement",
+    "shortlist": true,
+    "label": "Fun wildcard",
+    "tags": [
+      "Mobility",
+      "Gunplay",
+      "Trick shots",
+      "Precision"
+    ],
+    "abilities": [
+      {
+        "name": "Powder Keg",
+        "effect": "Deploy explosive barrels for trick shots"
+      },
+      {
+        "name": "Bounce Pad",
+        "effect": "Launch players upward"
+      },
+      {
+        "name": "Crackshot",
+        "effect": "Reward precise headshots"
+      },
+      {
+        "name": "Spirit Lasso",
+        "effect": "Capture and reposition an opponent"
+      }
+    ],
+    "loop": "Create trick-shot opportunities with barrels, movement and precision fire.",
+    "counter": "If dives overwhelm you, add stamina or Warp Stone.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Headshot Booster",
+          "Extra Charge",
+          "Mystic Burst"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Rapid Recharge",
+          "Headhunter",
+          "Compress Cooldown"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Omnicharge Signet",
+          "Mystic Reverb",
+          "Lucky Shot"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Holliday",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "infernus",
+    "name": "Infernus",
+    "weapon": "SMG / rapid automatic",
+    "weaponClass": "SMG",
+    "mag": 27,
+    "ratio": [
+      35,
+      25,
+      40
+    ],
+    "role": "Burn damage through shooting",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Gunplay",
+      "Area damage"
+    ],
+    "abilities": [
+      {
+        "name": "Napalm",
+        "effect": "Coat enemies and slow them"
+      },
+      {
+        "name": "Flame Dash",
+        "effect": "Leave a burning trail while dashing"
+      },
+      {
+        "name": "Afterburn",
+        "effect": "Sustained shooting ignites targets"
+      },
+      {
+        "name": "Concussive Combustion",
+        "effect": "Delayed area explosion and stun"
+      }
+    ],
+    "loop": "Maintain weapon contact to apply burning effects; sustain while it ticks.",
+    "counter": "If healing is the problem, consider Healbane or Toxic Bullets.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Rapid Rounds",
+          "Extra Spirit",
+          "Extended Magazine"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Spirit Lifesteal",
+          "Spirit Shredder",
+          "Mystic Vulnerability"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Escalating Exposure",
+          "Ricochet",
+          "Spirit Burn"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Infernus",
+    "extra": "",
+    "rpm": 571,
+    "burst": null
+  },
+  {
+    "id": "ivy",
+    "name": "Ivy",
+    "weapon": "SMG / automatic carbine",
+    "weaponClass": "SMG",
+    "mag": 33,
+    "ratio": [
+      25,
+      30,
+      45
+    ],
+    "role": "Flexible gunplay and support",
+    "shortlist": true,
+    "label": "Hybrid support",
+    "tags": [
+      "Support",
+      "Healing",
+      "Mobility",
+      "Gunplay"
+    ],
+    "abilities": [
+      {
+        "name": "Entangling Thorns",
+        "effect": "Create a damaging control zone"
+      },
+      {
+        "name": "Kudzu Connection",
+        "effect": "Link with allies to share combat benefits"
+      },
+      {
+        "name": "Stone Form",
+        "effect": "Become stone and stun on landing"
+      },
+      {
+        "name": "Air Drop",
+        "effect": "Fly and transport an ally or offensive payload"
+      }
+    ],
+    "loop": "Shoot while supporting allies; alternate between area pressure, protection and movement.",
+    "counter": "If teammates need help, take protective utility; if you need damage, lean weapon.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Rapid Rounds",
+          "Mystic Expansion",
+          "Extra Spirit"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Healing Booster",
+          "Burst Fire",
+          "Compress Cooldown"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Rescue Beam",
+          "Superior Cooldown",
+          "Mystic Conduit"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Ivy",
+    "extra": "<details class=\"sub\"><summary>Additional ability and playstyle notes</summary><div class=\"subbody\"><p>Fast automatic gun, area-control vines, teammate-linked buffs/healing, Stone Form for defense and disruption, and flight with teammate transport. Her varied abilities can be used aggressively or defensively. Try a balanced 35/30/35 or Spirit-leaning 25/30/45 build. Gun-focused builds are also possible. She is a strong bridge between the proven Wraith preference and the interview's protective playstyle.</p>\n</div></details>",
+    "rpm": 817,
+    "burst": null
+  },
+  {
+    "id": "kelvin",
+    "name": "Kelvin",
+    "weapon": "Heavy projectile carbine",
+    "weaponClass": "Projectile / launcher",
+    "mag": 14,
+    "ratio": [
+      5,
+      30,
+      65
+    ],
+    "role": "Healing and battlefield control",
+    "shortlist": true,
+    "label": "Counterplay",
+    "tags": [
+      "Support",
+      "Healing",
+      "Control",
+      "Mobility"
+    ],
+    "abilities": [
+      {
+        "name": "Frost Grenade",
+        "effect": "Slow enemies and heal allies with upgrades"
+      },
+      {
+        "name": "Ice Path",
+        "effect": "Create an elevated route"
+      },
+      {
+        "name": "Arctic Beam",
+        "effect": "Track enemies with slowing ice"
+      },
+      {
+        "name": "Frozen Shelter",
+        "effect": "Enclose an area and heal protected allies"
+      }
+    ],
+    "loop": "Slow pursuit, heal allies and use shelter to divide fights.",
+    "counter": "Anti-heal and control reduce your value: buy resistance and use shelter for positioning too.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Extra Charge",
+          "Mystic Expansion",
+          "Extra Spirit"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Healing Booster",
+          "Compress Cooldown",
+          "Mystic Slow"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Superior Cooldown",
+          "Greater Expansion",
+          "Mystic Conduit"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Kelvin",
+    "extra": "<details class=\"sub\"><summary>Additional ability and playstyle notes</summary><div class=\"subbody\"><div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Ability</th>\n<th>Tactical use</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1 — Frost Grenade</td>\n<td>Damage and slow enemies; upgraded healing for allies</td>\n</tr>\n<tr>\n<td>2 — Ice Path</td>\n<td>Create routes in the air for positioning, retreat and pursuit</td>\n</tr>\n<tr>\n<td>3 — Arctic Beam</td>\n<td>Sustained pressure and movement restriction; verify exact debuffs in current tooltip</td>\n</tr>\n<tr>\n<td>4 — Frozen Shelter</td>\n<td>Create a protective barrier, sustain allies and control who can participate in a fight</td>\n</tr>\n</tbody>\n</table></div>\n<p>Build for frequent interventions: cooldown reduction, charges, range, healing, Spirit power and enough durability. Approximate 5/30/65. The shelter can unintentionally protect an enemy or isolate an ally from help. Anti-healing, resistance and disruption can limit him. He offers tactical alternatives, not an answer to every enemy.</p>\n</div></details>",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "lady-geist",
+    "name": "Lady Geist",
+    "weapon": "Heavy pistol",
+    "weaponClass": "Pistol / revolver",
+    "mag": 9,
+    "ratio": [
+      15,
+      30,
+      55
+    ],
+    "role": "Ability-oriented combat",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Healing"
+    ],
+    "abilities": [
+      {
+        "name": "Essence Bomb",
+        "effect": "Spend health on an explosive area attack"
+      },
+      {
+        "name": "Life Drain",
+        "effect": "Transfer health through a tether"
+      },
+      {
+        "name": "Malice",
+        "effect": "Trade health for stacking damage vulnerability"
+      },
+      {
+        "name": "Soul Exchange",
+        "effect": "Swap health with an opponent"
+      }
+    ],
+    "loop": "Apply ability damage while managing health and using weapon shots between casts.",
+    "counter": "Against anti-heal or burst, prefer health and resistance over more raw damage.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Extra Spirit",
+          "Mystic Burst",
+          "Extra Health"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Spirit Lifesteal",
+          "Improved Spirit",
+          "Compress Cooldown"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Boundless Spirit",
+          "Tankbuster",
+          "Leech"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Lady_Geist",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "lash",
+    "name": "Lash",
+    "weapon": "Burst rifle",
+    "weaponClass": "Burst rifle",
+    "mag": 29,
+    "ratio": [
+      10,
+      25,
+      65
+    ],
+    "role": "Aerial movement and disruption",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Mobility",
+      "Precision"
+    ],
+    "abilities": [
+      {
+        "name": "Ground Strike",
+        "effect": "Dive from above for area damage"
+      },
+      {
+        "name": "Grapple",
+        "effect": "Swing toward a target and regain air movement"
+      },
+      {
+        "name": "Flog",
+        "effect": "Whip enemies to recover health"
+      },
+      {
+        "name": "Death Slam",
+        "effect": "Gather and throw enemies into a landing zone"
+      }
+    ],
+    "loop": "Use aerial movement to initiate on advantageous terrain, then leave before retaliation.",
+    "counter": "Against disruption, buy Dispel Magic or resistance; don't spend all stamina engaging.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Extra Spirit",
+          "Mystic Burst",
+          "Extra Stamina"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Compress Cooldown",
+          "Stamina Mastery",
+          "Mystic Expansion"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Superior Cooldown",
+          "Mystic Reverb",
+          "Seraphim Wings"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Lash",
+    "extra": "",
+    "rpm": null,
+    "burst": 3
+  },
+  {
+    "id": "mcginnis",
+    "name": "McGinnis",
+    "weapon": "Minigun / LMG",
+    "weaponClass": "LMG / heavy",
+    "mag": 66,
+    "ratio": [
+      15,
+      30,
+      55
+    ],
+    "role": "Turrets, walls and sustained fire",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Support",
+      "Healing",
+      "Control",
+      "Gunplay",
+      "Area damage"
+    ],
+    "abilities": [
+      {
+        "name": "Mini Turret",
+        "effect": "Deploy a Spirit-damage turret"
+      },
+      {
+        "name": "Medicinal Specter",
+        "effect": "Place an allied healing zone"
+      },
+      {
+        "name": "Spectral Wall",
+        "effect": "Divide terrain with a wall"
+      },
+      {
+        "name": "Heavy Barrage",
+        "effect": "Target an area with a rocket volley"
+      }
+    ],
+    "loop": "Establish territory with deployables and sustained fire; make enemies fight into your setup.",
+    "counter": "If opponents bypass your setup, add mobility or pivot toward weapon damage.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Extra Spirit",
+          "Mystic Expansion",
+          "Extended Magazine"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Rapid Recharge",
+          "Greater Expansion",
+          "Compress Cooldown"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Superior Cooldown",
+          "Boundless Spirit",
+          "Ricochet"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/McGinnis",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "mina",
+    "name": "Mina",
+    "weapon": "Light pistol",
+    "weaponClass": "Pistol / revolver",
+    "mag": 12,
+    "ratio": [
+      15,
+      30,
+      55
+    ],
+    "role": "Hit-driven Spirit damage",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Mobility",
+      "Gunplay",
+      "Assassin"
+    ],
+    "abilities": [
+      {
+        "name": "Rake",
+        "effect": "Close-range offensive ability; check current tooltip"
+      },
+      {
+        "name": "Sanguine Retreat",
+        "effect": "Briefly become untargetable and reposition"
+      },
+      {
+        "name": "Love Bites",
+        "effect": "Ability hits build a Spirit burst while bullets add Spirit damage"
+      },
+      {
+        "name": "Nox Nostra",
+        "effect": "Release silencing bats; bites grow the swarm"
+      }
+    ],
+    "loop": "Use repeated shots and ability pressure together rather than treating them separately.",
+    "counter": "If burst kills you before the payoff, invest in health and defensive actives.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Rapid Rounds",
+          "Extra Spirit",
+          "Mystic Burst"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Mystic Vulnerability",
+          "Swift Striker",
+          "Spirit Lifesteal"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Spiritual Overflow",
+          "Boundless Spirit",
+          "Mystic Reverb"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Mina",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "mirage",
+    "name": "Mirage",
+    "weapon": "Pistol / marksman sidearm",
+    "weaponClass": "Pistol / revolver",
+    "mag": 16,
+    "ratio": [
+      55,
+      15,
+      30
+    ],
+    "role": "Marks, movement and burst",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Mobility",
+      "Gunplay",
+      "Precision"
+    ],
+    "abilities": [
+      {
+        "name": "Fire Scarabs",
+        "effect": "Steal health and weaken enemy damage"
+      },
+      {
+        "name": "Dust Devil",
+        "effect": "Whirl through enemies and gain bullet evasion"
+      },
+      {
+        "name": "Djinn's Mark",
+        "effect": "Accumulate marks and trigger their damage"
+      },
+      {
+        "name": "Traveler",
+        "effect": "Teleport to a map location with a barrier"
+      }
+    ],
+    "loop": "Build marks through shooting, use burst opportunities and move to favorable fights.",
+    "counter": "If opponents deny line of sight, choose mobility or utility rather than more damage.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Rapid Rounds",
+          "Headshot Booster",
+          "Extra Spirit"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Active Reload",
+          "Mystic Vulnerability",
+          "Headhunter"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Lucky Shot",
+          "Spiritual Overflow",
+          "Boundless Spirit"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Mirage",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "mo-krill",
+    "name": "Mo & Krill",
+    "weapon": "Automatic spreadshot",
+    "weaponClass": "Shotgun / spread",
+    "mag": 25,
+    "ratio": [
+      15,
+      30,
+      55
+    ],
+    "role": "Close-range control",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Control",
+      "Tank / brawler"
+    ],
+    "abilities": [
+      {
+        "name": "Scorn",
+        "effect": "Damage nearby targets and heal"
+      },
+      {
+        "name": "Burrow",
+        "effect": "Move underground then erupt"
+      },
+      {
+        "name": "Sand Blast",
+        "effect": "Disarm enemies with sand"
+      },
+      {
+        "name": "Combo",
+        "effect": "Hold and damage a single opponent"
+      }
+    ],
+    "loop": "Close the distance, disrupt enemies and remain durable while controlling them.",
+    "counter": "Avoid being kited: stamina, movement and debuff removal can matter more than damage.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Extra Health",
+          "Extra Spirit",
+          "Mystic Expansion"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Torment Pulse",
+          "Spirit Lifesteal",
+          "Compress Cooldown"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Colossus",
+          "Superior Cooldown",
+          "Unstoppable"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Mo_%26_Krill",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "nurse-harrow",
+    "name": "Nurse Harrow",
+    "weapon": "Syringe projectile rifle",
+    "weaponClass": "Projectile / launcher",
+    "mag": 11,
+    "ratio": [
+      20,
+      25,
+      55
+    ],
+    "role": "Combat medic",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Support",
+      "Healing"
+    ],
+    "abilities": [
+      {
+        "name": "Leech Therapy",
+        "effect": "Apply damaging leeches that shorten buffs"
+      },
+      {
+        "name": "Wretched Vapors",
+        "effect": "Accelerate an ally while delaying incoming damage"
+      },
+      {
+        "name": "Healing Needles",
+        "effect": "Shoot healing syringes; damage replenishes charges"
+      },
+      {
+        "name": "Lurking Terrors",
+        "effect": "Channel fear and restrict movement"
+      }
+    ],
+    "loop": "Alternate damaging enemies with healing allies; position for both lines of fire.",
+    "counter": "If healing is suppressed, lean into protection, range and safe positioning.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Extra Spirit",
+          "Mystic Expansion",
+          "Restorative Shot"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Healing Booster",
+          "Compress Cooldown",
+          "Healing Nova"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Rescue Beam",
+          "Superior Cooldown",
+          "Mystic Conduit"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Nurse_Harrow",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "paige",
+    "name": "Paige",
+    "weapon": "Projectile launcher",
+    "weaponClass": "Projectile / launcher",
+    "mag": 14,
+    "ratio": [
+      5,
+      25,
+      70
+    ],
+    "role": "Shields, buffs and control",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Support",
+      "Healing",
+      "Control",
+      "Area damage"
+    ],
+    "abilities": [
+      {
+        "name": "Bookwyrm",
+        "effect": "Send a dragon along a burning path"
+      },
+      {
+        "name": "Plot Armor",
+        "effect": "Shield an ally and empower their gun"
+      },
+      {
+        "name": "Captivating Read",
+        "effect": "Delayed area immobilization"
+      },
+      {
+        "name": "Rallying Charge",
+        "effect": "Send a long-range wave that heals friends and damages foes"
+      }
+    ],
+    "loop": "Shield or empower allies and restrict enemy movement before they can finish attacks.",
+    "counter": "If allies die through protection, add Rescue Beam or resistance; check shield scaling.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Mystic Expansion",
+          "Extra Spirit",
+          "Extra Health"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Compress Cooldown",
+          "Greater Expansion",
+          "Healing Booster"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Superior Cooldown",
+          "Divine Barrier",
+          "Refresher"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Paige",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "paradox",
+    "name": "Paradox",
+    "weapon": "Burst rifle",
+    "weaponClass": "Burst rifle",
+    "mag": 40,
+    "ratio": [
+      40,
+      20,
+      40
+    ],
+    "role": "Time and positioning manipulation",
+    "shortlist": true,
+    "label": "Long-term candidate",
+    "tags": [
+      "Control",
+      "Gunplay",
+      "Trick shots",
+      "Precision"
+    ],
+    "abilities": [
+      {
+        "name": "Pulse Grenade",
+        "effect": "Pulse damage and slow in a growing area"
+      },
+      {
+        "name": "Time Wall",
+        "effect": "Pause hostile projectiles and empower friendly shots"
+      },
+      {
+        "name": "Kinetic Carbine",
+        "effect": "Charge a weapon-scaled Spirit shot that stops time"
+      },
+      {
+        "name": "Paradoxical Swap",
+        "effect": "Trade positions with a target enemy"
+      }
+    ],
+    "loop": "Land controlled bursts, use Carbine and walls, then swap only into safe situations.",
+    "counter": "If swaps expose you, pick Warp Stone or a defensive active; don't assume Spirit boosts Carbine's weapon scaling.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Headshot Booster",
+          "Mystic Burst",
+          "Extra Spirit"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Long Range",
+          "Compress Cooldown",
+          "Headhunter"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Sharpshooter",
+          "Superior Cooldown",
+          "Mystic Reverb"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Paradox",
+    "extra": "<details class=\"sub\"><summary>Additional ability and playstyle notes</summary><div class=\"subbody\"><div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Ability</th>\n<th>Tactical use</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1 — Pulse Grenade</td>\n<td>Pressure or deny an area</td>\n</tr>\n<tr>\n<td>2 — Time Wall</td>\n<td>Delay incoming projectiles and improve allied shots passing through; disrupt enemies crossing</td>\n</tr>\n<tr>\n<td>3 — Kinetic Carbine</td>\n<td>Charged precision shot that interrupts enemy movement; weapon scaling can produce Spirit damage</td>\n</tr>\n<tr>\n<td>4 — Paradoxical Swap</td>\n<td>Trade positions with an enemy to create a favorable engagement</td>\n</tr>\n</tbody>\n</table></div>\n<p>The rifle is a five-round burst in our snapshot. The reason she keeps appearing is not her tier: she connects the burst shooting you like with anticipation and enemy displacement.</p>\n<p><strong>Practice:</strong> first enjoy the normal rifle; learn to hit Carbine reliably; then experiment with wall placement; finally practice swaps where your destination is safe. A swap can expose you as well as the enemy. Avoid forcing a complicated combo every fight.</p>\n<p><strong>Draft:</strong> orange/purple hybrid (roughly 40/20/40), adapting to useful defensive items. Weapon scaling and Spirit damage are not identical, so consult individual tooltips rather than assuming raw Spirit power boosts every ability equally.</p>\n<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Trait</th>\n<th>Wraith</th>\n<th>Paradox</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Weapon</td>\n<td>Rapid automatic</td>\n<td>Burst rifle</td>\n</tr>\n<tr>\n<td>Sustained shooting</td>\n<td>Strong</td>\n<td>More deliberate</td>\n</tr>\n<tr>\n<td>Burst / precision</td>\n<td>Good</td>\n<td>Strong</td>\n</tr>\n<tr>\n<td>Escape</td>\n<td>Direct teleport</td>\n<td>More dependent on movement and positioning</td>\n</tr>\n<tr>\n<td>Control</td>\n<td>Single-target disable</td>\n<td>Wall, charged shot, displacement</td>\n</tr>\n<tr>\n<td>Forgiveness</td>\n<td>Higher</td>\n<td>Lower</td>\n</tr>\n<tr>\n<td>Appeal</td>\n<td>Immediate combat satisfaction</td>\n<td>Anticipation and trick shots</td>\n</tr>\n</tbody>\n</table></div>\n<p>Give Paradox several matches, not because you must like her, but to separate unfamiliarity from genuine frustration.</p>\n</div></details>",
+    "rpm": null,
+    "burst": 5
+  },
+  {
+    "id": "pocket",
+    "name": "Pocket",
+    "weapon": "Shotgun",
+    "weaponClass": "Shotgun / spread",
+    "mag": 11,
+    "ratio": [
+      10,
+      25,
+      65
+    ],
+    "role": "Burst damage and escapes",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Mobility",
+      "Assassin",
+      "Area damage"
+    ],
+    "abilities": [
+      {
+        "name": "Barrage",
+        "effect": "Land projectiles to build damage amplification"
+      },
+      {
+        "name": "Flying Cloak",
+        "effect": "Send a cloak and teleport to it"
+      },
+      {
+        "name": "Enchanter's Satchel",
+        "effect": "Hide in a suitcase and burst on exit"
+      },
+      {
+        "name": "Affliction",
+        "effect": "Apply nonlethal damage over time"
+      }
+    ],
+    "loop": "Burst at close range and use escape tools to reset for the next engagement.",
+    "counter": "Against silence or control, prioritize Dispel Magic and resistance.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Mystic Burst",
+          "Extra Spirit",
+          "Extra Stamina"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Cold Front",
+          "Compress Cooldown",
+          "Spirit Lifesteal"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Superior Cooldown",
+          "Boundless Spirit",
+          "Ethereal Shift"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Pocket",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "rat-king",
+    "name": "Rat King",
+    "weapon": "Spread-fire heavy weapon",
+    "weaponClass": "LMG / heavy",
+    "mag": 26,
+    "ratio": [
+      30,
+      55,
+      15
+    ],
+    "role": "Close-range pressure",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Support",
+      "Control",
+      "Gunplay",
+      "Tank / brawler"
+    ],
+    "abilities": [
+      {
+        "name": "Scrap Grenade",
+        "effect": "Throw a repeatedly exploding grenade"
+      },
+      {
+        "name": "Rat Swarm",
+        "effect": "Attach rats that erode bullet resistance"
+      },
+      {
+        "name": "Royal Pestments",
+        "effect": "Improve durability and return some incoming bullet pressure."
+      },
+      {
+        "name": "Rule, Ratannia!",
+        "effect": "Plant a banner that strengthens allies and knocks up enemies with a sewer eruption."
+      }
+    ],
+    "loop": "Maintain close-range pressure with a durable build that lets you stay engaged.",
+    "counter": "Against ranged kiting, choose movement and stamina before raw damage.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Extra Health",
+          "Close Quarters",
+          "Rapid Rounds"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Bullet Lifesteal",
+          "Point Blank",
+          "Bullet Resilience"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Colossus",
+          "Frenzy",
+          "Leech"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Rat_King",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "rem",
+    "name": "Rem",
+    "weapon": "Unconventional projectile",
+    "weaponClass": "Projectile / launcher",
+    "mag": 13,
+    "ratio": [
+      5,
+      40,
+      55
+    ],
+    "role": "Attached support and utility",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Support",
+      "Healing"
+    ],
+    "abilities": [
+      {
+        "name": "Pillow Toss",
+        "effect": "Throw a pillow to disrupt enemies"
+      },
+      {
+        "name": "Tag Along",
+        "effect": "Attach to and support an ally"
+      },
+      {
+        "name": "Lil Helpers",
+        "effect": "Summon helpful companions"
+      },
+      {
+        "name": "Naptime",
+        "effect": "Channel a gaze that eventually puts enemies to sleep"
+      }
+    ],
+    "loop": "Stay close enough to support allies and keep protective or disruptive tools available.",
+    "counter": "If the ally you're supporting is focused, prioritize protection and a safe escape.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Mystic Expansion",
+          "Extra Spirit",
+          "Extra Health"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Healing Booster",
+          "Compress Cooldown",
+          "Spirit Shielding"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Superior Cooldown",
+          "Rescue Beam",
+          "Mystic Conduit"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Rem",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "seven",
+    "name": "Seven",
+    "weapon": "Burst rifle",
+    "weaponClass": "Burst rifle",
+    "mag": 29,
+    "ratio": [
+      35,
+      15,
+      50
+    ],
+    "role": "Electrified gunfire and AoE",
+    "shortlist": true,
+    "label": "Halo BR trial",
+    "tags": [
+      "Control",
+      "Gunplay",
+      "Area damage",
+      "Precision"
+    ],
+    "abilities": [
+      {
+        "name": "Lightning Ball",
+        "effect": "Send a moving area-damage orb"
+      },
+      {
+        "name": "Static Charge",
+        "effect": "Apply a delayed area stun"
+      },
+      {
+        "name": "Power Surge",
+        "effect": "Add bouncing electrical damage to weapon bursts"
+      },
+      {
+        "name": "Storm Cloud",
+        "effect": "Channel a large electrical storm"
+      }
+    ],
+    "loop": "Apply electrical area pressure and use enhanced burst gunfire between casts.",
+    "counter": "If interrupted during major abilities, use cover or defensive utility; don't force a channel.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Rapid Rounds",
+          "Extra Spirit",
+          "Mystic Burst"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Spirit Shredder",
+          "Improved Spirit",
+          "Burst Fire"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Escalating Exposure",
+          "Spiritual Overflow",
+          "Boundless Spirit"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Seven",
+    "extra": "<details class=\"sub\"><summary>Additional ability and playstyle notes</summary><div class=\"subbody\"><p>Three-round burst rifle, Lightning Ball for area damage, Static Charge for a stun, Power Surge for electrically enhanced gunfire, and Storm Cloud for large area pressure. Try Power Surge alongside a hybrid weapon/Spirit build. The attractive similarity to Wraith is that shooting and abilities reinforce one another. Simple initial execution doesn't eliminate strategic depth.</p>\n</div></details>",
+    "rpm": null,
+    "burst": 3
+  },
+  {
+    "id": "shiv",
+    "name": "Shiv",
+    "weapon": "Shotgun",
+    "weaponClass": "Shotgun / spread",
+    "mag": 10,
+    "ratio": [
+      15,
+      30,
+      55
+    ],
+    "role": "Brawling and executions",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Mobility",
+      "Tank / brawler",
+      "Assassin"
+    ],
+    "abilities": [
+      {
+        "name": "Serrated Knives",
+        "effect": "Stack bleeding with thrown knives"
+      },
+      {
+        "name": "Slice and Dice",
+        "effect": "Dash through targets and reduce Spirit resistance"
+      },
+      {
+        "name": "Bloodletting",
+        "effect": "Defer incoming damage and clear some of it"
+      },
+      {
+        "name": "Killing Blow",
+        "effect": "Execute weakened enemies and chain kills"
+      }
+    ],
+    "loop": "Trade with abilities, survive the brawl and capitalize on weakened targets.",
+    "counter": "If enemies kite or prevent healing, buy mobility or resistance.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Extra Charge",
+          "Extra Spirit",
+          "Extra Health"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Rapid Recharge",
+          "Spirit Lifesteal",
+          "Cold Front"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Superior Cooldown",
+          "Leech",
+          "Unstoppable"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Shiv",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "silver",
+    "name": "Silver",
+    "weapon": "Tight spread / long range",
+    "weaponClass": "Shotgun / spread",
+    "mag": 7,
+    "ratio": [
+      30,
+      55,
+      15
+    ],
+    "role": "Transformation and mixed combat",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Mobility",
+      "Gunplay",
+      "Tank / brawler"
+    ],
+    "abilities": [
+      {
+        "name": "Slam Fire",
+        "effect": "Reload and temporarily accelerate gunfire"
+      },
+      {
+        "name": "Boot Kick",
+        "effect": "Kick targets; check current tooltip for details"
+      },
+      {
+        "name": "Entangling Bola",
+        "effect": "Restrict enemy movement"
+      },
+      {
+        "name": "Lycan Curse",
+        "effect": "Transform into a werewolf with a different kit"
+      }
+    ],
+    "loop": "Use the gun and transformation windows to change how you pressure enemies.",
+    "counter": "If the enemy disengages during your power window, add movement and control.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Close Quarters",
+          "Extra Health",
+          "Headshot Booster"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Bullet Lifesteal",
+          "Stamina Mastery",
+          "Point Blank"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Frenzy",
+          "Colossus",
+          "Lucky Shot"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Silver",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "sinclair",
+    "name": "Sinclair",
+    "weapon": "Burst projectile rifle",
+    "weaponClass": "Burst rifle",
+    "mag": 16,
+    "ratio": [
+      15,
+      20,
+      65
+    ],
+    "role": "Tricks, transformations, copied ults",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Control",
+      "Mobility",
+      "Trick shots"
+    ],
+    "abilities": [
+      {
+        "name": "Vexing Bolt",
+        "effect": "Guide a magical bolt"
+      },
+      {
+        "name": "Spectral Assistant",
+        "effect": "Deploy a shooting decoy and swap with it"
+      },
+      {
+        "name": "Rabbit Hex",
+        "effect": "Transform enemies and restrict actions"
+      },
+      {
+        "name": "Audience Participation",
+        "effect": "Copy an enemy ultimate"
+      }
+    ],
+    "loop": "Use spells and copied abilities creatively; keep enough cooldown and safety to adapt.",
+    "counter": "Adapt to the copied ultimate and enemy composition; don't buy pure damage blindly.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Extra Spirit",
+          "Mystic Expansion",
+          "Mystic Burst"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Compress Cooldown",
+          "Improved Spirit",
+          "Greater Expansion"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Superior Cooldown",
+          "Refresher",
+          "Boundless Spirit"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Sinclair",
+    "extra": "",
+    "rpm": null,
+    "burst": 2
+  },
+  {
+    "id": "solomon",
+    "name": "Solomon",
+    "weapon": "Projectile launcher",
+    "weaponClass": "Projectile / launcher",
+    "mag": 8,
+    "ratio": [
+      5,
+      20,
+      75
+    ],
+    "role": "Chess-inspired control",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Support",
+      "Control",
+      "Trick shots",
+      "Area damage"
+    ],
+    "abilities": [
+      {
+        "name": "Setup Bishop",
+        "effect": "Place and move diagonal damage zones"
+      },
+      {
+        "name": "Kingside Knight",
+        "effect": "Shield and reposition an ally or yourself"
+      },
+      {
+        "name": "Rook Battery",
+        "effect": "Send bouncing rooks that immobilize"
+      },
+      {
+        "name": "Develop Queen",
+        "effect": "Deploy the queen to control and damage enemies in its area."
+      }
+    ],
+    "loop": "Use chess-themed control to establish favorable positioning and compound ability pressure.",
+    "counter": "If enemies escape your control, invest in range, slow effects or defensive mobility.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Extra Spirit",
+          "Mystic Expansion",
+          "Mystic Burst"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Compress Cooldown",
+          "Greater Expansion",
+          "Improved Spirit"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Superior Cooldown",
+          "Boundless Spirit",
+          "Refresher"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Solomon",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "the-doorman",
+    "name": "The Doorman",
+    "weapon": "Precision sidearm",
+    "weaponClass": "Pistol / revolver",
+    "mag": 8,
+    "ratio": [
+      15,
+      30,
+      55
+    ],
+    "role": "Portals, displacements and traps",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Control",
+      "Trick shots",
+      "Precision"
+    ],
+    "abilities": [
+      {
+        "name": "Call Bell",
+        "effect": "Throw a bell that can be shot to detonate"
+      },
+      {
+        "name": "Doorway",
+        "effect": "Link two positions with portals"
+      },
+      {
+        "name": "Luggage Cart",
+        "effect": "Push or carry targets along a path"
+      },
+      {
+        "name": "Hotel Guest",
+        "effect": "Temporarily send an enemy to the hotel"
+      }
+    ],
+    "loop": "Set up routes and displacement opportunities, then exploit enemies' positioning mistakes.",
+    "counter": "If a portal play exposes you, take protection; don't rely on an elaborate setup every fight.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Mystic Expansion",
+          "Extra Spirit",
+          "Mystic Burst"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Greater Expansion",
+          "Compress Cooldown",
+          "Mystic Slow"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Superior Cooldown",
+          "Refresher",
+          "Vortex Web"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/The_Doorman",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "venator",
+    "name": "Venator",
+    "weapon": "Automatic crossbow / carbine",
+    "weaponClass": "Assault / carbine",
+    "mag": 33,
+    "ratio": [
+      55,
+      30,
+      15
+    ],
+    "role": "Weapon-focused combat",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Control",
+      "Gunplay",
+      "Precision"
+    ],
+    "abilities": [
+      {
+        "name": "Consecrating Grenade",
+        "effect": "Burn enemies and cut healing"
+      },
+      {
+        "name": "Gutshot",
+        "effect": "Knock enemies back with a shotgun"
+      },
+      {
+        "name": "Hex-Lined Snap Trap",
+        "effect": "Immobilize and reveal a target"
+      },
+      {
+        "name": "Ira Domini",
+        "effect": "Load three powerful stakes with a finishing shot"
+      }
+    ],
+    "loop": "Use consistent carbine fire and combat tools to maintain pressure.",
+    "counter": "If forced out by control, add stamina, Dispel Magic or a resistance item.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Rapid Rounds",
+          "Extended Magazine",
+          "Headshot Booster"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Active Reload",
+          "Burst Fire",
+          "Bullet Lifesteal"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Lucky Shot",
+          "Ricochet",
+          "Armor Piercer"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Venator",
+    "extra": "",
+    "rpm": 476,
+    "burst": null
+  },
+  {
+    "id": "victor",
+    "name": "Victor",
+    "weapon": "Automatic staple gun / pistol",
+    "weaponClass": "Assault / carbine",
+    "mag": 24,
+    "ratio": [
+      15,
+      30,
+      55
+    ],
+    "role": "Durable combat",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Gunplay",
+      "Tank / brawler",
+      "Area damage"
+    ],
+    "abilities": [
+      {
+        "name": "Pain Battery",
+        "effect": "Convert accumulated damage into shocking bolts"
+      },
+      {
+        "name": "Jumpstart",
+        "effect": "Spend health for regeneration and speed"
+      },
+      {
+        "name": "Aura of Suffering",
+        "effect": "Damage yourself and nearby enemies"
+      },
+      {
+        "name": "Shocking Reanimation",
+        "effect": "Revive after lethal damage with an area stun"
+      }
+    ],
+    "loop": "Combine durable close-range combat and ability pressure; avoid getting isolated.",
+    "counter": "If enemies refuse to engage, choose movement and range over extra durability.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Extra Health",
+          "Extra Spirit",
+          "Mystic Burst"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Spirit Lifesteal",
+          "Torment Pulse",
+          "Compress Cooldown"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Colossus",
+          "Leech",
+          "Boundless Spirit"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Victor",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "vindicta",
+    "name": "Vindicta",
+    "weapon": "DMR / sniper-like",
+    "weaponClass": "Marksman / sniper",
+    "mag": 19,
+    "ratio": [
+      55,
+      30,
+      15
+    ],
+    "role": "Ranged precision and flight",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Mobility",
+      "Gunplay",
+      "Precision"
+    ],
+    "abilities": [
+      {
+        "name": "Stake",
+        "effect": "Tether foes to an area"
+      },
+      {
+        "name": "Flight",
+        "effect": "Fly and enhance gunfire"
+      },
+      {
+        "name": "Crow Familiar",
+        "effect": "Bleed enemies and reduce bullet resistance"
+      },
+      {
+        "name": "Assassinate",
+        "effect": "Charge a scoped finishing shot"
+      }
+    ],
+    "loop": "Find safe long sightlines and exploit precision shot opportunities.",
+    "counter": "Against dives, take Warp Stone or Stamina Mastery and reposition early.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "High-Velocity Rounds",
+          "Headshot Booster",
+          "Extra Stamina"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Long Range",
+          "Headhunter",
+          "Sharpshooter"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Lucky Shot",
+          "Crippling Headshot",
+          "Armor Piercer"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Vindicta",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "violet",
+    "name": "Violet",
+    "weapon": "Precision projectile",
+    "weaponClass": "Marksman / sniper",
+    "mag": 15,
+    "ratio": [
+      15,
+      30,
+      55
+    ],
+    "role": "Ability-oriented combat",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Control",
+      "Area damage",
+      "Precision"
+    ],
+    "abilities": [
+      {
+        "name": "Living Ink",
+        "effect": "Refresh Flow State by casting other abilities; see tooltip for active details"
+      },
+      {
+        "name": "Flow State",
+        "effect": "Paint a trail that aids allies and damages foes"
+      },
+      {
+        "name": "Still Life",
+        "effect": "Sketch enemies to stun and earn permanent stats"
+      },
+      {
+        "name": "Abstract Landscape",
+        "effect": "Create an obscuring zone that punishes exiting enemies"
+      }
+    ],
+    "loop": "Play deliberate precision shots alongside ability pressure.",
+    "counter": "If rushdown denies your range, add stamina and defensive utility.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Headshot Booster",
+          "Extra Spirit",
+          "Mystic Burst"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Long Range",
+          "Improved Spirit",
+          "Compress Cooldown"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Boundless Spirit",
+          "Mystic Reverb",
+          "Sharpshooter"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Violet",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "viscous",
+    "name": "Viscous",
+    "weapon": "Goo projectile carbine",
+    "weaponClass": "Projectile / launcher",
+    "mag": 20,
+    "ratio": [
+      15,
+      30,
+      55
+    ],
+    "role": "Physics, rescue and disruption",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Support",
+      "Healing",
+      "Control",
+      "Mobility",
+      "Trick shots"
+    ],
+    "abilities": [
+      {
+        "name": "Splatter",
+        "effect": "Throw goo to damage and slow enemies"
+      },
+      {
+        "name": "The Cube",
+        "effect": "Protect and regenerate an ally or yourself"
+      },
+      {
+        "name": "Puddle Punch",
+        "effect": "Launch targets with a summoned fist"
+      },
+      {
+        "name": "Goo Ball",
+        "effect": "Bounce around in a resistant stunning ball"
+      }
+    ],
+    "loop": "Disrupt movement, save allies with protective tools and improvise with physics.",
+    "counter": "If your movement becomes predictable, use protection and cooldowns rather than forcing tricks.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Extra Charge",
+          "Extra Spirit",
+          "Mystic Expansion"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Rapid Recharge",
+          "Compress Cooldown",
+          "Mystic Slow"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Superior Cooldown",
+          "Omnicharge Signet",
+          "Refresher"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Viscous",
+    "extra": "<details class=\"sub\"><summary>Additional ability and playstyle notes</summary><div class=\"subbody\"><ul>\n<li>Splatter: goo damage and slowing.</li>\n<li>The Cube: protect yourself or an ally.</li>\n<li>Puddle Punch: knock players around, with creative self-movement opportunities.</li>\n<li>Goo Ball: roll and bounce around, disrupting enemies.</li>\n</ul>\n<p>The appeal is physics, rescue and unpredictable movement; the drawback is mechanical demands. A long-term creative mastery project.</p>\n</div></details>",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "vyper",
+    "name": "Vyper",
+    "weapon": "SMG",
+    "weaponClass": "SMG",
+    "mag": 24,
+    "ratio": [
+      50,
+      35,
+      15
+    ],
+    "role": "Sliding, automatic fire and poison",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Mobility",
+      "Gunplay",
+      "Assassin"
+    ],
+    "abilities": [
+      {
+        "name": "Screwjab Dagger",
+        "effect": "Stack damage and slowing daggers"
+      },
+      {
+        "name": "Lethal Venom",
+        "effect": "Apply delayed missing-health damage"
+      },
+      {
+        "name": "Slither",
+        "effect": "Slide farther and steer more freely"
+      },
+      {
+        "name": "Petrifying Bola",
+        "effect": "Disable a direct-hit target while blocking most damage"
+      }
+    ],
+    "loop": "Maintain slide-and-shoot pressure with fire rate and sustain.",
+    "counter": "If crowd control stops the slide, prioritize Debuff Reducer or Dispel Magic.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Rapid Rounds",
+          "Extended Magazine",
+          "Extra Stamina"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Burst Fire",
+          "Bullet Lifesteal",
+          "Stamina Mastery"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Electric Slippers",
+          "Infinite Rounds",
+          "Lucky Shot"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Vyper",
+    "extra": "",
+    "rpm": 857,
+    "burst": null
+  },
+  {
+    "id": "warden",
+    "name": "Warden",
+    "weapon": "Heavy automatic carbine",
+    "weaponClass": "Assault / carbine",
+    "mag": 17,
+    "ratio": [
+      55,
+      30,
+      15
+    ],
+    "role": "Aggressive all-rounder",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Control",
+      "Gunplay",
+      "Tank / brawler"
+    ],
+    "abilities": [
+      {
+        "name": "Alchemical Flask",
+        "effect": "Weaken and slow opponents"
+      },
+      {
+        "name": "Willpower",
+        "effect": "Gain a barrier and speed"
+      },
+      {
+        "name": "Binding Word",
+        "effect": "Trap an enemy who fails to escape an area"
+      },
+      {
+        "name": "Last Stand",
+        "effect": "Channel damage pulses and self-healing"
+      }
+    ],
+    "loop": "Apply steady automatic pressure and use control to keep opponents in your threat range.",
+    "counter": "If targets kite, add movement or control; if focused, add resistance.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Rapid Rounds",
+          "Extended Magazine",
+          "Extra Health"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Burst Fire",
+          "Bullet Lifesteal",
+          "Slowing Bullets"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Lucky Shot",
+          "Frenzy",
+          "Leech"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Warden",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  },
+  {
+    "id": "wraith",
+    "name": "Wraith",
+    "weapon": "SMG / automatic carbine",
+    "weaponClass": "SMG",
+    "mag": 52,
+    "ratio": [
+      40,
+      20,
+      40
+    ],
+    "role": "Gunfire generates cards",
+    "shortlist": true,
+    "label": "Proven favorite",
+    "tags": [
+      "Mobility",
+      "Gunplay"
+    ],
+    "abilities": [
+      {
+        "name": "Card Trick",
+        "effect": "Generate suit-dependent cards through weapon damage"
+      },
+      {
+        "name": "Project Mind",
+        "effect": "Teleport to a chosen position"
+      },
+      {
+        "name": "Full Auto",
+        "effect": "Boost fire rate and add Spirit damage"
+      },
+      {
+        "name": "Telekinesis",
+        "effect": "Lift and slam an enemy at a chosen location"
+      }
+    ],
+    "loop": "Shoot to generate cards, spend cards for pressure and keep teleport for escape.",
+    "counter": "If burst or disables stop your loop, take Reactive Barrier, Dispel Magic or resistance.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Rapid Rounds",
+          "Extended Magazine",
+          "Extra Charge"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Burst Fire",
+          "Rapid Recharge",
+          "Bullet Lifesteal"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Infinite Rounds",
+          "Spiritual Overflow",
+          "Boundless Spirit"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Wraith",
+    "extra": "<details class=\"sub\"><summary>Additional ability and playstyle notes</summary><div class=\"subbody\"><div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>Ability</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1 — Card Trick</td>\n<td>Weapon damage generates magical cards with suit-dependent effects</td>\n</tr>\n<tr>\n<td>2 — Project Mind</td>\n<td>Teleport / reposition / escape</td>\n</tr>\n<tr>\n<td>3 — Full Auto</td>\n<td>Enhance gunfire</td>\n</tr>\n<tr>\n<td>4 — Telekinesis</td>\n<td>Disable and expose a target</td>\n</tr>\n</tbody>\n</table></div>\n<p><strong>Loop:</strong> shoot → generate cards → use cards to damage or gain other effects → exploit the opening with more gunfire. The random suits add variety. A favorable engagement can start with Telekinesis and Full Auto, followed by gunfire and cards; retain teleport for escape while learning.</p>\n<p><strong>Draft priorities:</strong> fire rate, magazine size, Spirit power, ability charges, lifesteal and useful cooldown effects. The 40/20/40 orange/green/purple hybrid is a sensible experiment. Headshots reward card generation; the earlier 50% faster figure is a historical detail, not a guarantee for the current patch. Check the <a href=\"https://deadlock.wiki/Wraith\" rel=\"noopener\" target=\"_blank\">Wraith wiki</a> for actual card-generation rules and individual suit effects.</p>\n</div></details>",
+    "rpm": 635,
+    "burst": null
+  },
+  {
+    "id": "yamato",
+    "name": "Yamato",
+    "weapon": "Shuriken spreadshot",
+    "weaponClass": "Shotgun / spread",
+    "mag": 12,
+    "ratio": [
+      15,
+      30,
+      55
+    ],
+    "role": "Mobile sword-based combat",
+    "shortlist": false,
+    "label": "",
+    "tags": [
+      "Mobility",
+      "Assassin"
+    ],
+    "abilities": [
+      {
+        "name": "Power Slash",
+        "effect": "Charge a sword strike"
+      },
+      {
+        "name": "Flying Slash",
+        "effect": "Grapple toward an enemy"
+      },
+      {
+        "name": "Crimson Slash",
+        "effect": "Slash and heal from hero hits"
+      },
+      {
+        "name": "Shadow Transformation",
+        "effect": "Refresh abilities and gain defensive power"
+      }
+    ],
+    "loop": "Use mobility to enter, land ability burst and reset or disengage.",
+    "counter": "Against control, prioritize Dispel Magic, resistance or a defensive active.",
+    "stages": [
+      {
+        "label": "Early foundations",
+        "items": [
+          "Extra Spirit",
+          "Mystic Burst",
+          "Extra Stamina"
+        ]
+      },
+      {
+        "label": "Core synergies",
+        "items": [
+          "Cold Front",
+          "Spirit Lifesteal",
+          "Compress Cooldown"
+        ]
+      },
+      {
+        "label": "Late / high-impact",
+        "items": [
+          "Superior Cooldown",
+          "Mystic Reverb",
+          "Boundless Spirit"
+        ]
+      }
+    ],
+    "url": "https://deadlock.wiki/Yamato",
+    "extra": "",
+    "rpm": null,
+    "burst": null
+  }
+]

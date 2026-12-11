@@ -13,11 +13,16 @@ import json
 import re
 from pathlib import Path
 from embed_game_art import embed
+from game_data import render
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC, DIST = ROOT / "src", ROOT / "dist"
 WEB = DIST / "web"
-html = (SRC / "index.html").read_text(encoding="utf-8")
+source_page = SRC / "index.html"
+original = source_page.read_text(encoding="utf-8")
+html = render(original)
+if html != original:
+    source_page.write_text(html, encoding="utf-8")
 EXT = {"png": "png", "jpeg": "jpg", "webp": "webp", "gif": "gif", "svg+xml": "svg"}
 
 

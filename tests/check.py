@@ -2,6 +2,7 @@
 import json
 import re, shutil, subprocess, sys
 from pathlib import Path
+from game_data import render
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
@@ -11,6 +12,10 @@ def check(ok, msg):
     if not ok: fails.append(msg)
 
 html = (SRC / "index.html").read_text(encoding="utf-8")
+try:
+    check(html == render(html), "app snapshot matches src/data (rebuild with python tests/build.py)")
+except ValueError as error:
+    check(False, str(error))
 companion_css = (SRC / "fx" / "companion.css").read_text(encoding="utf-8")
 check(html.index('fx/companion.css"') < html.index("</head>"), "final stylesheet is loaded before body render")
 check("companion-booting" in html, "first-paint initialization guard")

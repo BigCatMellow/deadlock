@@ -44,10 +44,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tests/build.py
-      - name: Reject stale standalone HTML
+      - name: Reject stale game snapshot or app builds
         run: |
-          if [ -n "$(git status --porcelain -- dist/Deadlock_Companion.html dist/web)" ]; then
-            git status --short -- dist | head -20
-            echo "::error::Standalone HTML or the web build (dist/web) is stale against the merged source. Rebuild after integrating main before merging."
+          if [ -n "$(git status --porcelain -- src/index.html dist/Deadlock_Companion.html dist/web)" ]; then
+            git status --short -- src/index.html dist | head -20
+            echo "::error::The embedded game snapshot or an app build is stale. Run python tests/build.py after integrating main."
             exit 1
           fi

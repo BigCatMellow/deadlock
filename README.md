@@ -33,7 +33,8 @@ python tests/hero_intro_check.py   # offline browser check of the hero introduct
 
 | Path | What |
 |---|---|
-| `src/index.html` | The app (data, pages, logic) |
+| `src/index.html` | The app (pages, logic, generated game snapshot for direct opening) |
+| `src/data/heroes.json`, `src/data/items.json` | Editable hero, ability, build, and item reference records |
 | `src/fx/companion.css` | Static companion UI styles |
 | `src/fx/scene.*` | Original ambient art: banner scene, atmosphere, role cues, hero-page backdrop |
 | `src/fx/motion.*` | Animation: page transitions, card entrance, hover tilt, count-ups, toasts |
@@ -43,6 +44,10 @@ python tests/hero_intro_check.py   # offline browser check of the hero introduct
 | `docs/clear-writing.md` | STE-inspired writing rules and browser acceptance checklist |
 | `dist/` | Built single-file version |
 | `.maps/` | Project records (task logs, save points) from the agents that built it |
+
+To update a hero or item record, edit the corresponding JSON and run `python tests/build.py`.
+Include the regenerated `src/index.html` and both builds in the change. See the
+[game data migration plan](docs/game-data-migration.md) for stats, upgrades, and Wiki references.
 
 ## Notes
 
