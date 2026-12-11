@@ -1,4 +1,4 @@
-name: Publish Deadlock learning progression Wiki
+name: Publish Deadlock visual field guide Wiki
 
 on:
   push:
@@ -21,15 +21,15 @@ jobs:
       - name: Check out authorized revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 020a032b9f7cc20c0ab90a8e1477ab0bd3b22ae3
+          ref: b3a278bb7ae30188460fcc02140a16964e1ed8fb
           persist-credentials: false
 
       - name: Verify publisher
         run: |
-          test "$(git rev-parse HEAD)" = "020a032b9f7cc20c0ab90a8e1477ab0bd3b22ae3"
+          test "$(git rev-parse HEAD)" = "b3a278bb7ae30188460fcc02140a16964e1ed8fb"
           python3 -m py_compile docs/publish-wiki.py
 
-      - name: Publish reviewed learning guide and verify remote
+      - name: Publish reviewed visual guide and verify remote
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -43,5 +43,5 @@ jobs:
           export GIT_CONFIG_VALUE_1='github-actions[bot]'
           export GIT_CONFIG_KEY_2='user.email'
           export GIT_CONFIG_VALUE_2='41898282+github-actions[bot]@users.noreply.github.com'
-          test "$(git ls-remote https://github.com/BigCatMellow/deadlock.wiki.git refs/heads/master | cut -f1)" = "bf3630ed01de1a1d6d18f49a2c548471ddc5adef"
+          test "$(git ls-remote https://github.com/BigCatMellow/deadlock.wiki.git refs/heads/master | cut -f1)" = "fcfc6d017cd25f77c496d2fc69b31dbdc9bbae9b"
           python3 docs/publish-wiki.py --push
