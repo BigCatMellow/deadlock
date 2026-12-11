@@ -464,22 +464,32 @@
     const search=el('input');search.type='search';search.placeholder='Search heroes';search.setAttribute('aria-label','Search heroes');
     const count=el('p','ux-team-count');count.setAttribute('aria-live','polite');
     const grid=el('div','ux-team-grid');grid.setAttribute('role','group');grid.setAttribute('aria-label','Heroes');
-    function draw(focusId){
-      const full=picked.length>=max,q=search.value.trim();
+    // Tapping a hero only updates the buttons in place (no rebuild), so the portraits never
+    // reload or blink; the grid is rebuilt only when the search changes.
+    function sync(){
+      const full=picked.length>=max;
       count.textContent=picked.length+' / '+max+(full?' · team full':'');
+      for(const b of grid.querySelectorAll('.ux-team-pick')){
+        const on=picked.includes(b.dataset.hero);
+        b.setAttribute('aria-pressed',String(on));b.disabled=!on&&full;
+        let badge=b.querySelector('.ux-team-order');
+        if(on){if(!badge){badge=el('b','ux-team-order');badge.setAttribute('aria-hidden','true');b.append(badge)}badge.textContent=String(picked.indexOf(b.dataset.hero)+1)}
+        else badge?.remove();
+      }
+    }
+    function draw(){
+      const q=search.value.trim();
       grid.replaceChildren();
       for(const h of heroes.filter(x=>matches(q,heroText(x)))){
-        const on=picked.includes(h.id),b=button('',()=>{if(on)picked=picked.filter(x=>x!==h.id);else if(!full)picked.push(h.id);draw(h.id)},'ux-team-pick');
-        b.dataset.hero=h.id;b.setAttribute('aria-pressed',String(on));b.disabled=!on&&full;
-        b.innerHTML=heroArt(h)+'<span>'+esc(h.name)+'</span>'+(on?'<b class="ux-team-order" aria-hidden="true">'+(picked.indexOf(h.id)+1)+'</b>':'');
+        const b=button('',()=>{if(picked.includes(h.id))picked=picked.filter(x=>x!==h.id);else if(picked.length<max)picked.push(h.id);sync()},'ux-team-pick');
+        b.dataset.hero=h.id;b.innerHTML=heroArt(h)+'<span>'+esc(h.name)+'</span>';
         grid.append(b);
       }
       if(!grid.children.length)grid.append(el('p','muted','No matches.'));
-      artRefresh();
-      if(focusId)grid.querySelector('[data-hero="'+focusId+'"]')?.focus({preventScroll:true});
+      sync();artRefresh();
     }
     search.oninput=()=>draw();body.append(search,grid);draw();
-    footer.append(count,button('Clear',()=>{picked=[];draw()}),button('Cancel',()=>d.close()),button('Done',()=>{d.close();callback(picked.slice())},'primary'));
+    footer.append(count,button('Clear',()=>{picked=[];sync()}),button('Cancel',()=>d.close()),button('Done',()=>{d.close();callback(picked.slice())},'primary'));
   },opener);
   ux.pickHero=(selected,opener,callback,title,clearLabel)=>picker('hero',selected||'',callback,opener,title||'Choose hero',clearLabel);
   ux.chooseCompare=(id,opener,after)=>{const select=byId(id);if(!select)return;picker('hero',select.value,v=>{after?.(v);setSelect(select,v);syncPickers()},opener,id==='compareA'?'Choose first hero':'Choose second hero')};
