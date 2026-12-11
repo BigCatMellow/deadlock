@@ -13,6 +13,12 @@ helper, compare, playtest tracker, learn guide). The starting point is bigboss's
 to make it look and feel like a real companion app: more art, animation and polish,
 without breaking any existing feature.
 
+## Overarching UI acceptance criterion (owner-approved)
+
+**If the player has to stop paying attention to the game to understand the companion, the interface has failed.**
+
+Apply this criterion to all UI design and review, especially in-match workflows.
+
 ## Permission envelope
 - Agents may, without asking: edit files in this folder, run local builds
   and tests, create branches and worktrees, commit locally.
