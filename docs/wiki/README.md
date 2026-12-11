@@ -2,7 +2,7 @@
 
 [Open the gameplay guide](Gameplay-Guide.md).
 
-These 67 Markdown pages derive from the [complete source guide](../Deadlock_STE_Guide.md). They contain the 22 chapters and 44 individual hero build pages. The source revision is December 8, 2026. The source is STE-inspired, not formally certified.
+These 67 Markdown pages derive from the [complete source guide](../Deadlock_STE_Guide.md). They contain the 22 chapters and 44 individual hero build pages. Learning guidance was revised December 11, 2026. The game-data snapshot remains December 8, 2026. The source is STE-inspired, not formally certified.
 
 The files in this folder are staged content, not proof of live Wiki publication. The existing GitHub Wiki uses a separate Git repository. Use the publisher from a local clone with existing GitHub write access.
 
@@ -27,3 +27,9 @@ The custom navigation sidebar groups chapters and keeps all 44 hero links in fou
 The Wiki publisher illustrates the staged guide using `docs/wiki_art.py`. Image URLs point to the verified repository revision, not the original external asset servers. Use `python docs/publish-wiki.py --art-only --push` to publish illustrations without changing the sidebar or unrelated pages.
 
 The supplemental [MOBA Fundamentals](MOBA-Fundamentals.md) guide is separate from the 67 original source-derived pages. To publish only this guide and its two navigation links, use `python docs/publish-wiki.py --fundamentals-only --push`. The publisher preserves all other live Wiki pages.
+
+The learning path begins in Start here and links to readiness-based practice.
+The full source guide and staged chapter/hero pages contain matching teaching content.
+The supplemental MOBA Fundamentals guide links to this path and remains a reference.
+Revise the full source and corresponding staged pages together. Review the projected
+Wiki diff before publishing; confirm that only intended pages change.

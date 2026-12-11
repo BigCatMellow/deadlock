@@ -57,6 +57,10 @@ Before you rotate, clear the enemy wave if it is safe. This gives your team time
 
 ### 4.5 Rotation procedure
 
+**Match reminder:** Check your lane. Identify a useful destination. Check whether you can arrive in time.
+
+Use the full procedure below while learning or reviewing a match. You do not need to memorize nine steps before playing.
+
 1. Check the minimap.
 2. Check the position of the enemy troopers in your lane.
 3. Check the health of your lane partner and your structure.
@@ -69,7 +73,20 @@ Before you rotate, clear the enemy wave if it is safe. This gives your team time
 
 If the enemy attacks your structure, defend it when you can do so safely. If your lane partner cannot survive alone, stay or arrange help. Do not leave because you see combat in another lane.
 
-### 4.6 Conditions for rotation
+### 4.6 Recognize a safe opportunity
+
+Before advancing, check these conditions:
+
+- **Help:** Allies are close enough to affect the fight, not just somewhere on the map.
+- **Threats:** Check visible enemies and routes that missing enemies could use.
+- **Readiness:** Check health, stamina, and the abilities you need to fight or escape.
+- **Exit:** Identify cover or a route back before you commit.
+
+These checks reduce risk. They do not guarantee safety. If information is missing, stay closer to protection and reassess.
+
+If allies do not follow a rotation, reassess before entering. Ping the task, but confirm help through their movement. A plan that requires absent allies is not ready.
+
+### 4.7 Conditions for rotation
 
 | Condition | Recommended action |
 |---|---|
@@ -82,7 +99,7 @@ If the enemy attacks your structure, defend it when you can do so safely. If you
 | You cannot reach a fight in time. | Collect resources or apply safe pressure elsewhere. |
 | Several enemies are missing. | Avoid an exposed route. |
 
-### 4.7 Practice scenarios
+### 4.8 Practice scenarios
 
 | Situation | Recommended decision |
 |---|---|
@@ -91,7 +108,7 @@ If the enemy attacks your structure, defend it when you can do so safely. If you
 | Five allies fight five enemies in the middle lane. You are on the right. | Clear the right wave if safe. Join if you can change the fight in time. |
 | An unattended Walker is under attack. | Move to defend it if you can arrive safely. Ask for help if necessary. |
 
-### 4.8 Common errors
+### 4.9 Common errors
 
 | Error | Possible result |
 |---|---|
@@ -100,9 +117,11 @@ If the enemy attacks your structure, defend it when you can do so safely. If you
 | Chase an enemy into enemy territory. | Additional enemies can kill you. |
 | Stay in one lane for the complete match. | Your team can lose objectives elsewhere. |
 | Ignore the minimap. | You can enter an unfavorable fight. |
-| Farm while your team loses an important objective. | Your team can lose permanent map control. |
+| Farm instead of joining an objective you could meaningfully defend. | Your team can lose permanent map control. |
 
-### 4.9 Comparison with Counter-Strike
+If you cannot reach an objective or influence its defense, do not add a late death. Collect safe resources or defend the next reachable position.
+
+### 4.10 Comparison with Counter-Strike
 
 A Counter-Strike player does not always leave the B bombsite when combat starts at A. The player checks the information and decides if a rotation is necessary.
 
@@ -110,6 +129,6 @@ Use the same principle in Deadlock. The difference is that troopers continuously
 
 ---
 
-Reference revision: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
+Learning guidance revised: December 11, 2026. Game-data reference: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
 
 [Previous: Souls and the economy](Gameplay-03-Souls-and-the-economy.md) · [Guide contents](Gameplay-Guide.md) · [Next: Movement and controls](Gameplay-05-Movement-and-controls.md)

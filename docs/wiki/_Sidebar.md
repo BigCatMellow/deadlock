@@ -11,11 +11,11 @@
 <summary><strong>Learn the game</strong></summary>
 
 - [Start here](Gameplay-01-Start-here.md)
+- [Practice goals and readiness checks](Gameplay-15-Practice-and-evaluation.md)
 - [Game modes and objectives](Gameplay-02-Game-modes-and-objectives.md)
 - [Souls and the economy](Gameplay-03-Souls-and-the-economy.md)
 - [Lane movement and map control](Gameplay-04-Lane-movement-and-map-control.md)
 - [Movement and controls](Gameplay-05-Movement-and-controls.md)
-- [Practice and evaluation](Gameplay-15-Practice-and-evaluation.md)
 
 </details>
 

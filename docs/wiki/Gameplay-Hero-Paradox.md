@@ -5,7 +5,7 @@
 
 Weapon: Burst rifle. Magazine: 40 rounds (historical).
 
-Build target: 40% orange, 20% green, 40% purple.
+Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
 | Ability | Function |
 |---|---|
@@ -18,6 +18,15 @@ Build target: 40% orange, 20% green, 40% purple.
 
 **Counterplay:** If swaps expose you, pick Warp Stone or a defensive active. Don't assume Spirit boosts Carbine's weapon scaling.
 
+### Learn in stages
+
+- **First goal:** Land normal bursts and Carbine shots from a position you can leave.
+- **Common mistake:** Swap into several enemies while allies are too far away to help.
+- **Add next:** Check your destination and ally positions before attempting a swap.
+- **Readiness check:** You can aim Carbine while still checking where a swap would place you.
+
+Repeat the first goal across matches. Keep advanced combinations optional while you learn.
+
 | Item group | Items to consider |
 |---|---|
 | Early | Headshot Booster, Mystic Burst, Extra Spirit |
@@ -28,6 +37,6 @@ Build target: 40% orange, 20% green, 40% purple.
 
 ---
 
-Reference revision: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
+Learning guidance revised: December 11, 2026. Game-data reference: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
 
 [All hero builds](Gameplay-19-Individual-hero-builds.md) · [Guide contents](Gameplay-Guide.md) · [Items](Gameplay-20-Item-reference.md)

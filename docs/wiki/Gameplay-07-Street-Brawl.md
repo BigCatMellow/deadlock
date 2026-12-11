@@ -51,36 +51,36 @@ Check the current item description. These examples do not give exact numerical e
 | Eternal Gift | Gives cumulative stat increases. | Many heroes |
 | Mystic Conduit | Improves abilities and healing. | Ivy, Kelvin, Dynamo |
 
-### 7.5 Build proportions
+### 7.5 Build purposes
 
-Use the percentages as initial targets. They are not required proportions. Select useful effects before you select a color.
+Select useful effects rather than a fixed item-color ratio. The same hero can need different purchases in different matches.
 
-| Hero | Orange | Green | Purple | Focus |
-|---|---:|---:|---:|---|
-| Wraith | 40% | 20% | 40% | Shooting and cards |
-| Seven | 35% | 15% | 50% | Electrified gunfire and abilities |
-| Paradox | 40% | 20% | 40% | Rifle and Carbine burst |
-| Ivy | 25% | 30% | 45% | Hybrid gun/support. Adapt to build |
-| Kelvin | 5% | 30% | 65% | Control, healing, cooldowns |
-| Vyper | 50% | 35% | 15% | Sliding, fire rate and sustain |
-| Haze | 60% | 30% | 10% | Continuous automatic damage |
-| Infernus | 35% | 25% | 40% | On-hit burning and sustain |
-| Calico | 20% | 30% | 50% | Mobility and ability burst |
-| Holliday | 40% | 20% | 40% | Precision, charges, trick shots |
-| Lash | 10% | 25% | 65% | Movement and ability damage |
-| Deadman Danny | 20% | 25% | 55% | Explosives, aerial attacks |
-| Viscous | 15% | 30% | 55% | Goo, disruption and rescue |
-| Celeste | 10% | 25% | 65% | Bouncing magic, mobility |
-| Pocket | 10% | 25% | 65% | Burst and escape tricks |
-| Solomon | 5% | 20% | 75% | Control and ability combinations |
-| Sinclair | 15% | 20% | 65% | Spell utility and tricks |
-| Dynamo | 5% | 35% | 60% | Healing, rescue, teamfight control |
-| Nurse Harrow | 20% | 25% | 55% | Combat healing |
-| Rem | 5% | 40% | 55% | Support and survivability |
-| Paige | 5% | 25% | 70% | Protective utility |
+| Hero | Starting purpose |
+| --- | --- |
+| Wraith | Shooting and cards |
+| Seven | Electrified gunfire and abilities |
+| Paradox | Rifle and Carbine burst |
+| Ivy | Hybrid gun/support. Adapt to build |
+| Kelvin | Control, healing, cooldowns |
+| Vyper | Sliding, fire rate and sustain |
+| Haze | Continuous automatic damage |
+| Infernus | On-hit burning and sustain |
+| Calico | Mobility and ability burst |
+| Holliday | Precision, charges, trick shots |
+| Lash | Movement and ability damage |
+| Deadman Danny | Explosives, aerial attacks |
+| Viscous | Goo, disruption and rescue |
+| Celeste | Bouncing magic, mobility |
+| Pocket | Burst and escape tricks |
+| Solomon | Control and ability combinations |
+| Sinclair | Spell utility and tricks |
+| Dynamo | Healing, rescue, teamfight control |
+| Nurse Harrow | Combat healing |
+| Rem | Support and survivability |
+| Paige | Protective utility |
 
 ---
 
-Reference revision: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
+Learning guidance revised: December 11, 2026. Game-data reference: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
 
 [Previous: Items and build colors](Gameplay-06-Items-and-build-colors.md) · [Guide contents](Gameplay-Guide.md) · [Next: Hero selection](Gameplay-08-Hero-selection.md)

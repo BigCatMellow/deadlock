@@ -10,15 +10,15 @@
 
 ## Start here
 
-New to MOBAs? Begin with [MOBA Fundamentals](MOBA-Fundamentals). Then read these pages in order. You do not need to know every hero or item to start.
+New to MOBAs? Start with [one skill at a time](Gameplay-01-Start-here.md#12-learn-the-game). Use [practice goals and readiness checks](Gameplay-15-Practice-and-evaluation.md#151-progress-by-readiness) to choose your next task. Keep [MOBA Fundamentals](MOBA-Fundamentals) available as a reference. You do not need to read everything before playing.
 
 | Step | Read | What you learn |
 | --- | --- | --- |
 | 1 | [Start here](Gameplay-01-Start-here) | Select a hero and learn the basic tasks. |
 | 2 | [Game modes and objectives](Gameplay-02-Game-modes-and-objectives) | Learn how a team wins. |
 | 3 | [Souls and the economy](Gameplay-03-Souls-and-the-economy) | Collect resources and buy upgrades. |
-| 4 | [Lane movement and map control](Gameplay-04-Lane-movement-and-map-control) | Learn when to stay in a lane and when to move. |
-| 5 | [Movement and controls](Gameplay-05-Movement-and-controls) | Practice movement, shooting, and escape. |
+| 4 | [Movement and controls](Gameplay-05-Movement-and-controls) | Practice movement, shooting, and escape. |
+| 5 | [Lane movement and map control](Gameplay-04-Lane-movement-and-map-control) | Learn when to stay in a lane and when to move. |
 
 > **Basic rule:** Collect souls, protect friendly structures, and check the minimap. Move to another lane for a specific purpose.
 

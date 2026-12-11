@@ -50,7 +50,20 @@ The usual sequence is Guardian, Walker, Base Guardians, Shrines, Patron, then We
 
 Attack a structure when friendly troopers are near it and the attack is safe. Do not continue an attack if enemy players can easily kill you.
 
-### 2.5 Street Brawl
+### 2.5 Use a fight advantage
+
+Start with the nearest useful objective. Add comparisons between objectives as you become more comfortable.
+
+1. Check which enemies are dead and how soon they return.
+2. Check friendly troopers, nearby allies, health, and remaining defenders.
+3. Attack only if you can make useful progress and leave before the danger increases.
+4. Recheck the map while attacking. Withdraw when the opportunity ends.
+
+If teammates chase or leave, reassess the objective with the players who remain. Do not start Mid-Boss alone because a coordinated team could take it.
+
+If no objective is practical, collect a safe wave, purchase an item, or regroup. Winning a fight does not require an immediate risky attack.
+
+### 2.6 Street Brawl
 
 Street Brawl has four players on each team. It uses rounds and random item selections. It does not use the normal Standard-mode soul economy.
 
@@ -58,6 +71,6 @@ Use Street Brawl to learn weapons, abilities, and item combinations. Use Standar
 
 ---
 
-Reference revision: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
+Learning guidance revised: December 11, 2026. Game-data reference: December 8, 2026. Historical game data. Check current game tooltips. [Complete source guide](https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md).
 
 [Previous: Start here](Gameplay-01-Start-here.md) · [Guide contents](Gameplay-Guide.md) · [Next: Souls and the economy](Gameplay-03-Souls-and-the-economy.md)
