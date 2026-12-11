@@ -55,6 +55,7 @@
     return;
   }
 
+  for (const threat of THREATS) threat.items = threat.items.map(ref => findItem(ref)?.name).filter(Boolean);
   const doc = root.document;
   let team = [], pin = '';
   try {

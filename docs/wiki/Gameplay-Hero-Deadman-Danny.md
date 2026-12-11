@@ -7,12 +7,14 @@ Weapon: Rocket-style launcher. Magazine: 14 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Strix Salvo | Lay missile marks for charged shots. |
-| 2 — Chimera Mk1 | Fly with a heat-limited jetpack and dive. |
-| 3 — Jettison Fuel | Spray fuel and propel backward. |
-| 4 — Close The Deal | Grab a foe and crash down together. |
+| 1 — Strix Salvo | Lay missile marks for charged shots |
+| 2 — Chimera Mk1 | Fly with a heat-limited jetpack and dive |
+| 3 — Jettison Fuel | Spray fuel and propel backward |
+| 4 — Close The Deal | Grab a foe and crash down together |
+<!-- game-data-reference:end -->
 
 **Combat:** Use aerial angles and explosives, then reposition before being focused.
 

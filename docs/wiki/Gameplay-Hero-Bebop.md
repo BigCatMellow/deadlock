@@ -7,12 +7,14 @@ Weapon: Beam. Magazine: 66 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Exploding Uppercut | Launch enemies or allies. |
-| 2 — Sticky Bomb | Attach a delayed explosive that grows with hits. |
-| 3 — Grapple Arm | Pull a target toward you. |
-| 4 — Hyper Beam | Channel a damaging slowing beam. |
+| 1 — Exploding Uppercut | Launch enemies or allies |
+| 2 — Sticky Bomb | Attach a delayed explosive that grows with hits |
+| 3 — Grapple Arm | Pull a target toward you |
+| 4 — Hyper Beam | Channel a damaging slowing beam |
+<!-- game-data-reference:end -->
 
 **Combat:** Create picks with displacement, then layer bombs and beam damage.
 

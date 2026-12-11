@@ -25,8 +25,8 @@ def pack(root, html):
     data = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', html, re.S)[1])
     expected = (
         {"hero:" + norm(h["name"]) for h in data["heroes"]}
-        | {"ability:" + norm(h["name"]) + ":" + norm(a["name"]) for h in data["heroes"] for a in h["abilities"]}
-        | {"item:" + norm(i["name"]) for i in data["items"]}
+        | {"ability:" + norm(h["name"]) + ":" + norm(a["id"]) for h in data["heroes"] for a in h["abilities"]}
+        | {"item:" + norm(i["id"]) for i in data["items"]}
     )
     packed = {}
     for asset in manifest["assets"]:

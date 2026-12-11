@@ -1,5 +1,6 @@
 [
   {
+    "id": "active-reload",
     "name": "Active Reload",
     "color": "Orange",
     "tier": 2,
@@ -9,6 +10,7 @@
     "limited": false
   },
   {
+    "id": "alchemical-fire",
     "name": "Alchemical Fire",
     "color": "Orange",
     "tier": 3,
@@ -18,42 +20,59 @@
     "limited": false
   },
   {
+    "id": "arcane-surge",
     "name": "Arcane Surge",
     "color": "Purple",
     "tier": 2,
     "url": "https://deadlock.wiki/Arcane_Surge",
     "tags": "range duration mobility ability",
     "effect": "Enhance ability effects after movement; check trigger.",
-    "limited": true
+    "limited": true,
+    "components": [
+      "extra-stamina"
+    ]
   },
   {
+    "id": "arctic-blast",
     "name": "Arctic Blast",
     "color": "Purple",
     "tier": 4,
     "url": "https://deadlock.wiki/Arctic_Blast",
     "tags": "slow area damage spirit",
     "effect": "Area Spirit attack with strong movement control.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "cold-front"
+    ]
   },
   {
+    "id": "armor-piercer",
     "name": "Armor Piercer",
     "color": "Orange",
     "tier": 4,
     "url": "https://deadlock.wiki/Armor_Piercer",
     "tags": "bullet damage resistance shred",
     "effect": "Improve weapon damage against armored targets.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "high-velocity-rounds"
+    ]
   },
   {
+    "id": "ballistic-enchantment",
     "name": "Ballistic Enchantment",
     "color": "Orange",
     "tier": 3,
     "url": "https://deadlock.wiki/Ballistic_Enchantment",
     "tags": "weapon damage ability synergy",
     "effect": "Weapon and ability synergy; check trigger on tooltip.",
-    "limited": true
+    "limited": true,
+    "components": [
+      "mystic-expansion"
+    ]
   },
   {
+    "id": "battle-vest",
     "name": "Battle Vest",
     "color": "Green",
     "tier": 2,
@@ -63,6 +82,7 @@
     "limited": false
   },
   {
+    "id": "berserker",
     "name": "Berserker",
     "color": "Orange",
     "tier": 3,
@@ -72,6 +92,7 @@
     "limited": false
   },
   {
+    "id": "blood-tribute",
     "name": "Blood Tribute",
     "color": "Orange",
     "tier": 3,
@@ -81,15 +102,20 @@
     "limited": false
   },
   {
+    "id": "boundless-spirit",
     "name": "Boundless Spirit",
     "color": "Purple",
     "tier": 4,
     "url": "https://deadlock.wiki/Boundless_Spirit",
     "tags": "spirit power damage",
     "effect": "Large Spirit power upgrade.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "improved-spirit"
+    ]
   },
   {
+    "id": "bullet-lifesteal",
     "name": "Bullet Lifesteal",
     "color": "Green",
     "tier": 2,
@@ -99,6 +125,7 @@
     "limited": false
   },
   {
+    "id": "bullet-resilience",
     "name": "Bullet Resilience",
     "color": "Green",
     "tier": 3,
@@ -108,6 +135,7 @@
     "limited": false
   },
   {
+    "id": "bullet-resist-shredder",
     "name": "Bullet Resist Shredder",
     "color": "Purple",
     "tier": 2,
@@ -117,24 +145,33 @@
     "limited": false
   },
   {
+    "id": "burst-fire",
     "name": "Burst Fire",
     "color": "Orange",
     "tier": 3,
     "url": "https://deadlock.wiki/Burst_Fire",
     "tags": "fire rate mobility",
     "effect": "Increase firing speed during combat.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "rapid-rounds"
+    ]
   },
   {
+    "id": "capacitor",
     "name": "Capacitor",
     "color": "Orange",
     "tier": 4,
     "url": "https://deadlock.wiki/Capacitor",
     "tags": "weapon damage dispel",
     "effect": "Offensive utility against enemy buffs; check active trigger.",
-    "limited": true
+    "limited": true,
+    "components": [
+      "tesla-bullets"
+    ]
   },
   {
+    "id": "celestial-blessing",
     "name": "Celestial Blessing",
     "color": "Green",
     "tier": 5,
@@ -144,6 +181,7 @@
     "limited": true
   },
   {
+    "id": "cheat-death",
     "name": "Cheat Death",
     "color": "Green",
     "tier": 4,
@@ -153,6 +191,7 @@
     "limited": false
   },
   {
+    "id": "cloak-of-opportunity",
     "name": "Cloak of Opportunity",
     "color": "Green",
     "tier": 5,
@@ -162,15 +201,28 @@
     "limited": true
   },
   {
+    "id": "close-quarters",
     "name": "Close Quarters",
     "color": "Orange",
     "tier": 1,
     "url": "https://deadlock.wiki/Close_Quarters",
     "tags": "weapon damage close range",
     "effect": "Improve damage at close range.",
-    "limited": false
+    "limited": false,
+    "stats": [
+      [
+        "+20%",
+        "Melee resistance"
+      ],
+      [
+        "+20%",
+        "Weapon damage within 15 m"
+      ]
+    ],
+    "statsVerifiedOn": "2026-12-08"
   },
   {
+    "id": "cold-front",
     "name": "Cold Front",
     "color": "Purple",
     "tier": 2,
@@ -180,15 +232,20 @@
     "limited": false
   },
   {
+    "id": "colossus",
     "name": "Colossus",
     "color": "Green",
     "tier": 4,
     "url": "https://deadlock.wiki/Colossus",
     "tags": "health resistance close range",
     "effect": "Become tougher for close-range engagements.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "extra-health"
+    ]
   },
   {
+    "id": "compress-cooldown",
     "name": "Compress Cooldown",
     "color": "Purple",
     "tier": 2,
@@ -198,6 +255,7 @@
     "limited": true
   },
   {
+    "id": "counterspell",
     "name": "Counterspell",
     "color": "Green",
     "tier": 3,
@@ -207,33 +265,46 @@
     "limited": false
   },
   {
+    "id": "crippling-headshot",
     "name": "Crippling Headshot",
     "color": "Orange",
     "tier": 4,
     "url": "https://deadlock.wiki/Crippling_Headshot",
     "tags": "headshot resistance shred",
     "effect": "Precision hits weaken enemy defenses.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "weakening-headshot"
+    ]
   },
   {
+    "id": "crushing-fists",
     "name": "Crushing Fists",
     "color": "Orange",
     "tier": 4,
     "url": "https://deadlock.wiki/Crushing_Fists",
     "tags": "melee resistance shred",
     "effect": "Enhance melee attacks and their debuffs.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "melee-charge"
+    ]
   },
   {
+    "id": "cultist-sacrifice",
     "name": "Cultist Sacrifice",
     "color": "Orange",
     "tier": 3,
     "url": "https://deadlock.wiki/Cultist_Sacrifice",
     "tags": "farm economy weapon",
     "effect": "Neutral-camp economy and combat benefits; mode-dependent value.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "monster-rounds"
+    ]
   },
   {
+    "id": "cursed-relic",
     "name": "Cursed Relic",
     "color": "Purple",
     "tier": 4,
@@ -243,6 +314,7 @@
     "limited": true
   },
   {
+    "id": "debuff-reducer",
     "name": "Debuff Reducer",
     "color": "Green",
     "tier": 2,
@@ -252,6 +324,7 @@
     "limited": false
   },
   {
+    "id": "decay",
     "name": "Decay",
     "color": "Purple",
     "tier": 3,
@@ -261,15 +334,20 @@
     "limited": false
   },
   {
+    "id": "disarming-hex",
     "name": "Disarming Hex",
     "color": "Purple",
     "tier": 3,
     "url": "https://deadlock.wiki/Disarming_Hex",
     "tags": "disarm crowd control",
     "effect": "Prevent a target from shooting temporarily.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "rusted-barrel"
+    ]
   },
   {
+    "id": "dispel-magic",
     "name": "Dispel Magic",
     "color": "Green",
     "tier": 3,
@@ -279,15 +357,20 @@
     "limited": false
   },
   {
+    "id": "divine-barrier",
     "name": "Divine Barrier",
     "color": "Green",
     "tier": 4,
     "url": "https://deadlock.wiki/Divine_Barrier",
     "tags": "barrier support survival",
     "effect": "Grant protective shielding and utility.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "guardian-ward"
+    ]
   },
   {
+    "id": "diviner-s-kevlar",
     "name": "Diviner's Kevlar",
     "color": "Green",
     "tier": 4,
@@ -297,6 +380,7 @@
     "limited": false
   },
   {
+    "id": "duration-extender",
     "name": "Duration Extender",
     "color": "Purple",
     "tier": 2,
@@ -306,6 +390,7 @@
     "limited": false
   },
   {
+    "id": "echo-shard",
     "name": "Echo Shard",
     "color": "Purple",
     "tier": 4,
@@ -315,6 +400,7 @@
     "limited": false
   },
   {
+    "id": "electric-slippers",
     "name": "Electric Slippers",
     "color": "Green",
     "tier": 5,
@@ -324,6 +410,7 @@
     "limited": false
   },
   {
+    "id": "enchanter-s-emblem",
     "name": "Enchanter's Emblem",
     "color": "Green",
     "tier": 2,
@@ -333,33 +420,46 @@
     "limited": false
   },
   {
+    "id": "enduring-speed",
     "name": "Enduring Speed",
     "color": "Green",
     "tier": 2,
     "url": "https://deadlock.wiki/Enduring_Speed",
     "tags": "mobility slow resistance",
     "effect": "Improve movement and resist slowing effects.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "sprint-boots"
+    ]
   },
   {
+    "id": "escalating-exposure",
     "name": "Escalating Exposure",
     "color": "Purple",
     "tier": 4,
     "url": "https://deadlock.wiki/Escalating_Exposure",
     "tags": "spirit resistance shred damage",
     "effect": "Repeated Spirit pressure increases vulnerability.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "mystic-vulnerability"
+    ]
   },
   {
+    "id": "escalating-resilience",
     "name": "Escalating Resilience",
     "color": "Orange",
     "tier": 3,
     "url": "https://deadlock.wiki/Escalating_Resilience",
     "tags": "bullet resistance sustain",
     "effect": "Build protection through sustained combat.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "extended-magazine"
+    ]
   },
   {
+    "id": "eternal-gift",
     "name": "Eternal Gift",
     "color": "Green",
     "tier": 5,
@@ -369,6 +469,7 @@
     "limited": true
   },
   {
+    "id": "ethereal-shift",
     "name": "Ethereal Shift",
     "color": "Purple",
     "tier": 4,
@@ -378,24 +479,41 @@
     "limited": false
   },
   {
+    "id": "express-shot",
     "name": "Express Shot",
     "color": "Orange",
     "tier": 3,
     "url": "https://deadlock.wiki/Express_Shot",
     "tags": "burst weapon damage",
     "effect": "Increase short-burst weapon pressure; check firing trigger.",
-    "limited": true
+    "limited": true,
+    "components": [
+      "high-velocity-rounds"
+    ]
   },
   {
+    "id": "extended-magazine",
     "name": "Extended Magazine",
     "color": "Orange",
     "tier": 1,
     "url": "https://deadlock.wiki/Extended_Magazine",
     "tags": "ammo magazine",
     "effect": "Increase magazine capacity.",
-    "limited": false
+    "limited": false,
+    "stats": [
+      [
+        "+30%",
+        "Max ammo"
+      ],
+      [
+        "+8%",
+        "Weapon damage"
+      ]
+    ],
+    "statsVerifiedOn": "2026-12-08"
   },
   {
+    "id": "extra-charge",
     "name": "Extra Charge",
     "color": "Purple",
     "tier": 1,
@@ -405,15 +523,24 @@
     "limited": false
   },
   {
+    "id": "extra-health",
     "name": "Extra Health",
     "color": "Green",
     "tier": 1,
     "url": "https://deadlock.wiki/Extra_Health",
     "tags": "health survival",
     "effect": "Increase maximum health.",
-    "limited": false
+    "limited": false,
+    "stats": [
+      [
+        "+210",
+        "Bonus health"
+      ]
+    ],
+    "statsVerifiedOn": "2026-12-08"
   },
   {
+    "id": "extra-regen",
     "name": "Extra Regen",
     "color": "Green",
     "tier": 1,
@@ -423,15 +550,24 @@
     "limited": false
   },
   {
+    "id": "extra-spirit",
     "name": "Extra Spirit",
     "color": "Purple",
     "tier": 1,
     "url": "https://deadlock.wiki/Extra_Spirit",
     "tags": "spirit power damage",
     "effect": "Increase Spirit power.",
-    "limited": false
+    "limited": false,
+    "stats": [
+      [
+        "+10",
+        "Spirit power"
+      ]
+    ],
+    "statsVerifiedOn": "2026-12-08"
   },
   {
+    "id": "extra-stamina",
     "name": "Extra Stamina",
     "color": "Green",
     "tier": 1,
@@ -441,6 +577,7 @@
     "limited": false
   },
   {
+    "id": "fleetfoot",
     "name": "Fleetfoot",
     "color": "Orange",
     "tier": 2,
@@ -450,24 +587,33 @@
     "limited": false
   },
   {
+    "id": "focus-lens",
     "name": "Focus Lens",
     "color": "Purple",
     "tier": 4,
     "url": "https://deadlock.wiki/Focus_Lens",
     "tags": "spirit damage burst",
     "effect": "Concentrated Spirit damage utility; check exact trigger.",
-    "limited": true
+    "limited": true,
+    "components": [
+      "spirit-sap"
+    ]
   },
   {
+    "id": "fortitude",
     "name": "Fortitude",
     "color": "Green",
     "tier": 3,
     "url": "https://deadlock.wiki/Fortitude",
     "tags": "health regeneration survival",
     "effect": "Improve durability and recovery between fights.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "extra-health"
+    ]
   },
   {
+    "id": "frenzy",
     "name": "Frenzy",
     "color": "Orange",
     "tier": 4,
@@ -477,6 +623,7 @@
     "limited": false
   },
   {
+    "id": "frostbite-charm",
     "name": "Frostbite Charm",
     "color": "Purple",
     "tier": 5,
@@ -486,15 +633,20 @@
     "limited": true
   },
   {
+    "id": "fury-trance",
     "name": "Fury Trance",
     "color": "Green",
     "tier": 3,
     "url": "https://deadlock.wiki/Fury_Trance",
     "tags": "fire rate lifesteal tradeoff",
     "effect": "Temporary offensive sustain; read restrictions.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "bullet-lifesteal"
+    ]
   },
   {
+    "id": "glass-cannon",
     "name": "Glass Cannon",
     "color": "Orange",
     "tier": 4,
@@ -504,6 +656,7 @@
     "limited": false
   },
   {
+    "id": "golden-goose-egg",
     "name": "Golden Goose Egg",
     "color": "Purple",
     "tier": 1,
@@ -513,15 +666,20 @@
     "limited": true
   },
   {
+    "id": "greater-expansion",
     "name": "Greater Expansion",
     "color": "Purple",
     "tier": 3,
     "url": "https://deadlock.wiki/Greater_Expansion",
     "tags": "range area ability",
     "effect": "Increase eligible ability range and radius.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "mystic-expansion"
+    ]
   },
   {
+    "id": "grit",
     "name": "Grit",
     "color": "Green",
     "tier": 1,
@@ -531,15 +689,20 @@
     "limited": true
   },
   {
+    "id": "guardian-ward",
     "name": "Guardian Ward",
     "color": "Green",
     "tier": 2,
     "url": "https://deadlock.wiki/Guardian_Ward",
     "tags": "barrier support",
     "effect": "Protective ward for an ally or yourself; check target rules.",
-    "limited": true
+    "limited": true,
+    "components": [
+      "grit"
+    ]
   },
   {
+    "id": "haunting-shot",
     "name": "Haunting Shot",
     "color": "Orange",
     "tier": 5,
@@ -549,15 +712,20 @@
     "limited": true
   },
   {
+    "id": "headhunter",
     "name": "Headhunter",
     "color": "Orange",
     "tier": 3,
     "url": "https://deadlock.wiki/Headhunter",
     "tags": "headshot healing",
     "effect": "Reward headshots with damage and sustain.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "headshot-booster"
+    ]
   },
   {
+    "id": "headshot-booster",
     "name": "Headshot Booster",
     "color": "Orange",
     "tier": 1,
@@ -567,6 +735,7 @@
     "limited": false
   },
   {
+    "id": "healbane",
     "name": "Healbane",
     "color": "Green",
     "tier": 2,
@@ -576,6 +745,7 @@
     "limited": false
   },
   {
+    "id": "healing-booster",
     "name": "Healing Booster",
     "color": "Green",
     "tier": 2,
@@ -585,15 +755,20 @@
     "limited": false
   },
   {
+    "id": "healing-nova",
     "name": "Healing Nova",
     "color": "Green",
     "tier": 3,
     "url": "https://deadlock.wiki/Healing_Nova",
     "tags": "healing support",
     "effect": "Restore health to nearby allies.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "healing-rite"
+    ]
   },
   {
+    "id": "healing-rite",
     "name": "Healing Rite",
     "color": "Green",
     "tier": 1,
@@ -603,15 +778,20 @@
     "limited": false
   },
   {
+    "id": "healing-tempo",
     "name": "Healing Tempo",
     "color": "Green",
     "tier": 4,
     "url": "https://deadlock.wiki/Healing_Tempo",
     "tags": "healing support fire rate",
     "effect": "Healing-driven combat speed benefits.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "healing-booster"
+    ]
   },
   {
+    "id": "heroic-aura",
     "name": "Heroic Aura",
     "color": "Orange",
     "tier": 3,
@@ -621,15 +801,28 @@
     "limited": false
   },
   {
+    "id": "high-velocity-rounds",
     "name": "High-Velocity Rounds",
     "color": "Orange",
     "tier": 1,
     "url": "https://deadlock.wiki/High-Velocity_Rounds",
     "tags": "projectile speed weapon damage",
     "effect": "Improve bullet travel speed.",
-    "limited": false
+    "limited": false,
+    "stats": [
+      [
+        "+45%",
+        "Bullet velocity"
+      ],
+      [
+        "+8%",
+        "Weapon damage"
+      ]
+    ],
+    "statsVerifiedOn": "2026-12-08"
   },
   {
+    "id": "hollow-point",
     "name": "Hollow Point",
     "color": "Orange",
     "tier": 3,
@@ -639,6 +832,7 @@
     "limited": true
   },
   {
+    "id": "hunter-s-aura",
     "name": "Hunter's Aura",
     "color": "Orange",
     "tier": 3,
@@ -648,24 +842,33 @@
     "limited": false
   },
   {
+    "id": "improved-spirit",
     "name": "Improved Spirit",
     "color": "Purple",
     "tier": 2,
     "url": "https://deadlock.wiki/Improved_Spirit",
     "tags": "spirit power damage",
     "effect": "Increase Spirit power.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "extra-spirit"
+    ]
   },
   {
+    "id": "indomitable",
     "name": "Indomitable",
     "color": "Green",
     "tier": 4,
     "url": "https://deadlock.wiki/Indomitable",
     "tags": "crowd control survival",
     "effect": "Defensive protection against disabling effects; read conditions.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "reactive-barrier"
+    ]
   },
   {
+    "id": "infinite-rounds",
     "name": "Infinite Rounds",
     "color": "Orange",
     "tier": 5,
@@ -675,15 +878,20 @@
     "limited": true
   },
   {
+    "id": "infuser",
     "name": "Infuser",
     "color": "Green",
     "tier": 4,
     "url": "https://deadlock.wiki/Infuser",
     "tags": "spirit lifesteal sustain",
     "effect": "Enhance Spirit-based combat sustain.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "spirit-lifesteal"
+    ]
   },
   {
+    "id": "inhibitor",
     "name": "Inhibitor",
     "color": "Green",
     "tier": 4,
@@ -693,6 +901,7 @@
     "limited": false
   },
   {
+    "id": "intensifying-magazine",
     "name": "Intensifying Magazine",
     "color": "Orange",
     "tier": 2,
@@ -702,24 +911,33 @@
     "limited": false
   },
   {
+    "id": "juggernaut",
     "name": "Juggernaut",
     "color": "Green",
     "tier": 4,
     "url": "https://deadlock.wiki/Juggernaut",
     "tags": "survival mobility",
     "effect": "Defensive movement and combat resilience.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "enduring-speed"
+    ]
   },
   {
+    "id": "kinetic-dash",
     "name": "Kinetic Dash",
     "color": "Orange",
     "tier": 2,
     "url": "https://deadlock.wiki/Kinetic_Dash",
     "tags": "mobility fire rate stamina",
     "effect": "Reward dash movement with weapon benefits.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "extra-stamina"
+    ]
   },
   {
+    "id": "knockdown",
     "name": "Knockdown",
     "color": "Purple",
     "tier": 3,
@@ -729,33 +947,47 @@
     "limited": false
   },
   {
+    "id": "leech",
     "name": "Leech",
     "color": "Green",
     "tier": 4,
     "url": "https://deadlock.wiki/Leech",
     "tags": "lifesteal healing sustain",
     "effect": "Recover health through both weapon and Spirit damage.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "bullet-lifesteal",
+      "spirit-lifesteal"
+    ]
   },
   {
+    "id": "lifestrike",
     "name": "Lifestrike",
     "color": "Green",
     "tier": 3,
     "url": "https://deadlock.wiki/Lifestrike",
     "tags": "melee healing",
     "effect": "Improve health recovery through melee hits.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "melee-lifesteal"
+    ]
   },
   {
+    "id": "lightning-scroll",
     "name": "Lightning Scroll",
     "color": "Purple",
     "tier": 4,
     "url": "https://deadlock.wiki/Lightning_Scroll",
     "tags": "ultimate crowd control spirit",
     "effect": "Enhance ultimate-related electrical control.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "mystic-slow"
+    ]
   },
   {
+    "id": "long-range",
     "name": "Long Range",
     "color": "Orange",
     "tier": 2,
@@ -765,6 +997,7 @@
     "limited": false
   },
   {
+    "id": "lucky-shot",
     "name": "Lucky Shot",
     "color": "Orange",
     "tier": 4,
@@ -774,6 +1007,7 @@
     "limited": false
   },
   {
+    "id": "magic-carpet",
     "name": "Magic Carpet",
     "color": "Purple",
     "tier": 4,
@@ -783,6 +1017,7 @@
     "limited": false
   },
   {
+    "id": "majestic-leap",
     "name": "Majestic Leap",
     "color": "Green",
     "tier": 3,
@@ -792,6 +1027,7 @@
     "limited": false
   },
   {
+    "id": "melee-charge",
     "name": "Melee Charge",
     "color": "Orange",
     "tier": 2,
@@ -801,6 +1037,7 @@
     "limited": false
   },
   {
+    "id": "melee-lifesteal",
     "name": "Melee Lifesteal",
     "color": "Green",
     "tier": 1,
@@ -810,15 +1047,20 @@
     "limited": false
   },
   {
+    "id": "mercurial-magnum",
     "name": "Mercurial Magnum",
     "color": "Purple",
     "tier": 4,
     "url": "https://deadlock.wiki/Mercurial_Magnum",
     "tags": "weapon ability synergy spirit",
     "effect": "Blend weapon hits with Spirit damage; check trigger.",
-    "limited": true
+    "limited": true,
+    "components": [
+      "quicksilver-reload"
+    ]
   },
   {
+    "id": "metal-skin",
     "name": "Metal Skin",
     "color": "Green",
     "tier": 3,
@@ -828,6 +1070,7 @@
     "limited": false
   },
   {
+    "id": "monster-rounds",
     "name": "Monster Rounds",
     "color": "Orange",
     "tier": 1,
@@ -837,6 +1080,7 @@
     "limited": false
   },
   {
+    "id": "mystic-burst",
     "name": "Mystic Burst",
     "color": "Purple",
     "tier": 1,
@@ -846,6 +1090,7 @@
     "limited": false
   },
   {
+    "id": "mystic-conduit",
     "name": "Mystic Conduit",
     "color": "Purple",
     "tier": 5,
@@ -855,6 +1100,7 @@
     "limited": true
   },
   {
+    "id": "mystic-expansion",
     "name": "Mystic Expansion",
     "color": "Purple",
     "tier": 1,
@@ -864,6 +1110,7 @@
     "limited": false
   },
   {
+    "id": "mystic-regeneration",
     "name": "Mystic Regeneration",
     "color": "Purple",
     "tier": 1,
@@ -873,6 +1120,7 @@
     "limited": false
   },
   {
+    "id": "mystic-reverb",
     "name": "Mystic Reverb",
     "color": "Purple",
     "tier": 4,
@@ -882,6 +1130,7 @@
     "limited": false
   },
   {
+    "id": "mystic-shot",
     "name": "Mystic Shot",
     "color": "Orange",
     "tier": 2,
@@ -891,6 +1140,7 @@
     "limited": false
   },
   {
+    "id": "mystic-slow",
     "name": "Mystic Slow",
     "color": "Purple",
     "tier": 2,
@@ -900,6 +1150,7 @@
     "limited": false
   },
   {
+    "id": "mystic-vulnerability",
     "name": "Mystic Vulnerability",
     "color": "Purple",
     "tier": 2,
@@ -909,6 +1160,7 @@
     "limited": false
   },
   {
+    "id": "mystical-piano",
     "name": "Mystical Piano",
     "color": "Purple",
     "tier": 5,
@@ -918,6 +1170,7 @@
     "limited": true
   },
   {
+    "id": "nullification-burst",
     "name": "Nullification Burst",
     "color": "Green",
     "tier": 5,
@@ -927,6 +1180,7 @@
     "limited": true
   },
   {
+    "id": "omnicharge-signet",
     "name": "Omnicharge Signet",
     "color": "Purple",
     "tier": 5,
@@ -936,15 +1190,20 @@
     "limited": false
   },
   {
+    "id": "opening-rounds",
     "name": "Opening Rounds",
     "color": "Orange",
     "tier": 2,
     "url": "https://deadlock.wiki/Opening_Rounds",
     "tags": "burst weapon damage",
     "effect": "Front-loaded gun pressure; read exact condition.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "high-velocity-rounds"
+    ]
   },
   {
+    "id": "phantom-strike",
     "name": "Phantom Strike",
     "color": "Green",
     "tier": 4,
@@ -954,6 +1213,7 @@
     "limited": false
   },
   {
+    "id": "plated-armor",
     "name": "Plated Armor",
     "color": "Green",
     "tier": 4,
@@ -963,15 +1223,20 @@
     "limited": true
   },
   {
+    "id": "point-blank",
     "name": "Point Blank",
     "color": "Orange",
     "tier": 3,
     "url": "https://deadlock.wiki/Point_Blank",
     "tags": "weapon damage close range slow",
     "effect": "Improve close-range weapon pressure and control.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "close-quarters"
+    ]
   },
   {
+    "id": "prism-blast",
     "name": "Prism Blast",
     "color": "Purple",
     "tier": 5,
@@ -981,6 +1246,7 @@
     "limited": true
   },
   {
+    "id": "quicksilver-reload",
     "name": "Quicksilver Reload",
     "color": "Purple",
     "tier": 2,
@@ -990,42 +1256,63 @@
     "limited": false
   },
   {
+    "id": "radiant-regeneration",
     "name": "Radiant Regeneration",
     "color": "Purple",
     "tier": 3,
     "url": "https://deadlock.wiki/Radiant_Regeneration",
     "tags": "healing ability sustain",
     "effect": "Improve recovery from ability usage.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "mystic-regeneration"
+    ]
   },
   {
+    "id": "rapid-recharge",
     "name": "Rapid Recharge",
     "color": "Purple",
     "tier": 3,
     "url": "https://deadlock.wiki/Rapid_Recharge",
     "tags": "charges cooldown ability",
     "effect": "Improve charge capacity and recovery.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "extra-charge"
+    ]
   },
   {
+    "id": "rapid-rounds",
     "name": "Rapid Rounds",
     "color": "Orange",
     "tier": 1,
     "url": "https://deadlock.wiki/Rapid_Rounds",
     "tags": "fire rate",
     "effect": "Increase rate of fire.",
-    "limited": false
+    "limited": false,
+    "stats": [
+      [
+        "+9%",
+        "Fire rate"
+      ]
+    ],
+    "statsVerifiedOn": "2026-12-08"
   },
   {
+    "id": "reactive-barrier",
     "name": "Reactive Barrier",
     "color": "Green",
     "tier": 2,
     "url": "https://deadlock.wiki/Reactive_Barrier",
     "tags": "barrier crowd control survival",
     "effect": "Gain protection after certain disables.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "grit"
+    ]
   },
   {
+    "id": "rebuttal",
     "name": "Rebuttal",
     "color": "Green",
     "tier": 1,
@@ -1035,6 +1322,7 @@
     "limited": false
   },
   {
+    "id": "recharging-rush",
     "name": "Recharging Rush",
     "color": "Orange",
     "tier": 2,
@@ -1044,6 +1332,7 @@
     "limited": true
   },
   {
+    "id": "refresher",
     "name": "Refresher",
     "color": "Purple",
     "tier": 4,
@@ -1053,15 +1342,20 @@
     "limited": false
   },
   {
+    "id": "rescue-beam",
     "name": "Rescue Beam",
     "color": "Green",
     "tier": 3,
     "url": "https://deadlock.wiki/Rescue_Beam",
     "tags": "healing support escape",
     "effect": "Heal and reposition an allied target.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "healing-rite"
+    ]
   },
   {
+    "id": "restorative-locket",
     "name": "Restorative Locket",
     "color": "Green",
     "tier": 2,
@@ -1071,6 +1365,7 @@
     "limited": false
   },
   {
+    "id": "restorative-shot",
     "name": "Restorative Shot",
     "color": "Orange",
     "tier": 1,
@@ -1080,6 +1375,7 @@
     "limited": false
   },
   {
+    "id": "return-fire",
     "name": "Return Fire",
     "color": "Green",
     "tier": 2,
@@ -1089,6 +1385,7 @@
     "limited": false
   },
   {
+    "id": "ricochet",
     "name": "Ricochet",
     "color": "Orange",
     "tier": 4,
@@ -1098,6 +1395,7 @@
     "limited": false
   },
   {
+    "id": "runed-gauntlets",
     "name": "Runed Gauntlets",
     "color": "Orange",
     "tier": 5,
@@ -1107,6 +1405,7 @@
     "limited": true
   },
   {
+    "id": "rusted-barrel",
     "name": "Rusted Barrel",
     "color": "Purple",
     "tier": 1,
@@ -1116,6 +1415,7 @@
     "limited": true
   },
   {
+    "id": "scourge",
     "name": "Scourge",
     "color": "Purple",
     "tier": 4,
@@ -1125,6 +1425,7 @@
     "limited": false
   },
   {
+    "id": "seraphim-wings",
     "name": "Seraphim Wings",
     "color": "Green",
     "tier": 5,
@@ -1134,6 +1435,7 @@
     "limited": false
   },
   {
+    "id": "shadow-strike",
     "name": "Shadow Strike",
     "color": "Green",
     "tier": 5,
@@ -1143,24 +1445,34 @@
     "limited": true
   },
   {
+    "id": "shadow-weave",
     "name": "Shadow Weave",
     "color": "Orange",
     "tier": 3,
     "url": "https://deadlock.wiki/Shadow_Weave",
     "tags": "stealth mobility weapon",
     "effect": "Use concealment to set up an attack.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "sprint-boots"
+    ]
   },
   {
+    "id": "sharpshooter",
     "name": "Sharpshooter",
     "color": "Orange",
     "tier": 3,
     "url": "https://deadlock.wiki/Sharpshooter",
     "tags": "range weapon damage precision",
     "effect": "Improve long-range weapon performance.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "long-range",
+      "high-velocity-rounds"
+    ]
   },
   {
+    "id": "shrink-ray",
     "name": "Shrink Ray",
     "color": "Purple",
     "tier": 5,
@@ -1170,6 +1482,7 @@
     "limited": true
   },
   {
+    "id": "silence-wave",
     "name": "Silence Wave",
     "color": "Purple",
     "tier": 3,
@@ -1179,6 +1492,7 @@
     "limited": false
   },
   {
+    "id": "silencer",
     "name": "Silencer",
     "color": "Orange",
     "tier": 4,
@@ -1188,6 +1502,7 @@
     "limited": false
   },
   {
+    "id": "siphon-bullets",
     "name": "Siphon Bullets",
     "color": "Green",
     "tier": 4,
@@ -1197,6 +1512,7 @@
     "limited": false
   },
   {
+    "id": "slowing-bullets",
     "name": "Slowing Bullets",
     "color": "Orange",
     "tier": 2,
@@ -1206,6 +1522,7 @@
     "limited": false
   },
   {
+    "id": "slowing-hex",
     "name": "Slowing Hex",
     "color": "Purple",
     "tier": 2,
@@ -1215,15 +1532,20 @@
     "limited": false
   },
   {
+    "id": "spellbreaker",
     "name": "Spellbreaker",
     "color": "Green",
     "tier": 4,
     "url": "https://deadlock.wiki/Spellbreaker",
     "tags": "spirit resistance survival",
     "effect": "Mitigate large Spirit damage events.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "debuff-reducer"
+    ]
   },
   {
+    "id": "spellslinger",
     "name": "Spellslinger",
     "color": "Orange",
     "tier": 4,
@@ -1233,6 +1555,7 @@
     "limited": false
   },
   {
+    "id": "spirit-burn",
     "name": "Spirit Burn",
     "color": "Purple",
     "tier": 4,
@@ -1242,6 +1565,7 @@
     "limited": false
   },
   {
+    "id": "spirit-lifesteal",
     "name": "Spirit Lifesteal",
     "color": "Green",
     "tier": 2,
@@ -1251,15 +1575,20 @@
     "limited": false
   },
   {
+    "id": "spirit-rend",
     "name": "Spirit Rend",
     "color": "Orange",
     "tier": 3,
     "url": "https://deadlock.wiki/Spirit_Rend",
     "tags": "spirit resistance shred headshot",
     "effect": "Precision pressure that weakens Spirit defenses.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "spirit-shredder"
+    ]
   },
   {
+    "id": "spirit-resilience",
     "name": "Spirit Resilience",
     "color": "Green",
     "tier": 3,
@@ -1269,6 +1598,7 @@
     "limited": false
   },
   {
+    "id": "spirit-sap",
     "name": "Spirit Sap",
     "color": "Purple",
     "tier": 2,
@@ -1278,15 +1608,20 @@
     "limited": false
   },
   {
+    "id": "spirit-shielding",
     "name": "Spirit Shielding",
     "color": "Green",
     "tier": 2,
     "url": "https://deadlock.wiki/Spirit_Shielding",
     "tags": "barrier spirit resistance",
     "effect": "Protection against Spirit attacks.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "grit"
+    ]
   },
   {
+    "id": "spirit-shredder",
     "name": "Spirit Shredder",
     "color": "Orange",
     "tier": 2,
@@ -1296,15 +1631,20 @@
     "limited": false
   },
   {
+    "id": "spirit-snatch",
     "name": "Spirit Snatch",
     "color": "Purple",
     "tier": 3,
     "url": "https://deadlock.wiki/Spirit_Snatch",
     "tags": "melee spirit power",
     "effect": "Gain Spirit-related benefits through melee.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "spirit-strike"
+    ]
   },
   {
+    "id": "spirit-strike",
     "name": "Spirit Strike",
     "color": "Purple",
     "tier": 1,
@@ -1314,15 +1654,20 @@
     "limited": false
   },
   {
+    "id": "spiritual-overflow",
     "name": "Spiritual Overflow",
     "color": "Orange",
     "tier": 4,
     "url": "https://deadlock.wiki/Spiritual_Overflow",
     "tags": "spirit fire rate weapon synergy",
     "effect": "Sustained shooting builds Spirit-related benefits.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "spirit-lifesteal"
+    ]
   },
   {
+    "id": "split-shot",
     "name": "Split Shot",
     "color": "Orange",
     "tier": 2,
@@ -1332,6 +1677,7 @@
     "limited": false
   },
   {
+    "id": "sprint-boots",
     "name": "Sprint Boots",
     "color": "Green",
     "tier": 1,
@@ -1341,6 +1687,7 @@
     "limited": false
   },
   {
+    "id": "stalker",
     "name": "Stalker",
     "color": "Orange",
     "tier": 2,
@@ -1350,33 +1697,46 @@
     "limited": true
   },
   {
+    "id": "stamina-mastery",
     "name": "Stamina Mastery",
     "color": "Green",
     "tier": 3,
     "url": "https://deadlock.wiki/Stamina_Mastery",
     "tags": "stamina mobility",
     "effect": "Improve stamina-driven movement.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "extra-stamina"
+    ]
   },
   {
+    "id": "superior-cooldown",
     "name": "Superior Cooldown",
     "color": "Purple",
     "tier": 3,
     "url": "https://deadlock.wiki/Superior_Cooldown",
     "tags": "cooldown ability",
     "effect": "Reduce eligible ability cooldowns.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "compress-cooldown"
+    ]
   },
   {
+    "id": "superior-duration",
     "name": "Superior Duration",
     "color": "Purple",
     "tier": 3,
     "url": "https://deadlock.wiki/Superior_Duration",
     "tags": "duration ability",
     "effect": "Extend eligible ability effects.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "duration-extender"
+    ]
   },
   {
+    "id": "suppressor",
     "name": "Suppressor",
     "color": "Purple",
     "tier": 2,
@@ -1386,33 +1746,46 @@
     "limited": false
   },
   {
+    "id": "surge-of-power",
     "name": "Surge of Power",
     "color": "Purple",
     "tier": 3,
     "url": "https://deadlock.wiki/Surge_of_Power",
     "tags": "spirit power mobility ability",
     "effect": "Empower an ability and improve movement.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "extra-spirit"
+    ]
   },
   {
+    "id": "swift-striker",
     "name": "Swift Striker",
     "color": "Orange",
     "tier": 2,
     "url": "https://deadlock.wiki/Swift_Striker",
     "tags": "fire rate",
     "effect": "Improve sustained firing speed.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "rapid-rounds"
+    ]
   },
   {
+    "id": "tankbuster",
     "name": "Tankbuster",
     "color": "Purple",
     "tier": 3,
     "url": "https://deadlock.wiki/Tankbuster",
     "tags": "spirit damage burst health",
     "effect": "Add damage to sufficiently strong Spirit hits, useful against durable foes.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "mystic-burst"
+    ]
   },
   {
+    "id": "tesla-bullets",
     "name": "Tesla Bullets",
     "color": "Orange",
     "tier": 3,
@@ -1422,15 +1795,20 @@
     "limited": false
   },
   {
+    "id": "titanic-magazine",
     "name": "Titanic Magazine",
     "color": "Orange",
     "tier": 2,
     "url": "https://deadlock.wiki/Titanic_Magazine",
     "tags": "ammo magazine",
     "effect": "Large magazine capacity upgrade.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "extended-magazine"
+    ]
   },
   {
+    "id": "torment-pulse",
     "name": "Torment Pulse",
     "color": "Purple",
     "tier": 3,
@@ -1440,6 +1818,7 @@
     "limited": false
   },
   {
+    "id": "toxic-bullets",
     "name": "Toxic Bullets",
     "color": "Orange",
     "tier": 3,
@@ -1449,24 +1828,33 @@
     "limited": false
   },
   {
+    "id": "transcendent-cooldown",
     "name": "Transcendent Cooldown",
     "color": "Purple",
     "tier": 4,
     "url": "https://deadlock.wiki/Transcendent_Cooldown",
     "tags": "cooldown ability",
     "effect": "High-tier cooldown reduction.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "superior-cooldown"
+    ]
   },
   {
+    "id": "trophy-collector",
     "name": "Trophy Collector",
     "color": "Green",
     "tier": 2,
     "url": "https://deadlock.wiki/Trophy_Collector",
     "tags": "scaling mobility",
     "effect": "Benefits from hero takedowns; read stacking rules.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "sprint-boots"
+    ]
   },
   {
+    "id": "unstable-concoction",
     "name": "Unstable Concoction",
     "color": "Purple",
     "tier": 5,
@@ -1476,24 +1864,33 @@
     "limited": true
   },
   {
+    "id": "unstoppable",
     "name": "Unstoppable",
     "color": "Green",
     "tier": 4,
     "url": "https://deadlock.wiki/Unstoppable",
     "tags": "crowd control immunity survival",
     "effect": "Temporary protection from many disabling effects.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "debuff-reducer"
+    ]
   },
   {
+    "id": "vampiric-burst",
     "name": "Vampiric Burst",
     "color": "Green",
     "tier": 4,
     "url": "https://deadlock.wiki/Vampiric_Burst",
     "tags": "lifesteal fire rate weapon",
     "effect": "Activate a burst of gun-based sustain.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "bullet-lifesteal"
+    ]
   },
   {
+    "id": "veil-walker",
     "name": "Veil Walker",
     "color": "Green",
     "tier": 3,
@@ -1503,15 +1900,20 @@
     "limited": false
   },
   {
+    "id": "vortex-web",
     "name": "Vortex Web",
     "color": "Purple",
     "tier": 4,
     "url": "https://deadlock.wiki/Vortex_Web",
     "tags": "crowd control area slow",
     "effect": "Group-control effect; check active targeting.",
-    "limited": true
+    "limited": true,
+    "components": [
+      "slowing-hex"
+    ]
   },
   {
+    "id": "warp-stone",
     "name": "Warp Stone",
     "color": "Green",
     "tier": 3,
@@ -1521,6 +1923,7 @@
     "limited": false
   },
   {
+    "id": "weakening-headshot",
     "name": "Weakening Headshot",
     "color": "Orange",
     "tier": 2,
@@ -1530,24 +1933,33 @@
     "limited": false
   },
   {
+    "id": "weapon-shielding",
     "name": "Weapon Shielding",
     "color": "Green",
     "tier": 2,
     "url": "https://deadlock.wiki/Weapon_Shielding",
     "tags": "barrier bullet resistance",
     "effect": "Protection against weapon attacks.",
-    "limited": false
+    "limited": false,
+    "components": [
+      "grit"
+    ]
   },
   {
+    "id": "weighted-shots",
     "name": "Weighted Shots",
     "color": "Orange",
     "tier": 3,
     "url": "https://deadlock.wiki/Weighted_Shots",
     "tags": "weapon damage slow",
     "effect": "Heavy weapon pressure; check tradeoff and condition.",
-    "limited": true
+    "limited": true,
+    "components": [
+      "slowing-bullets"
+    ]
   },
   {
+    "id": "witchmail",
     "name": "Witchmail",
     "color": "Green",
     "tier": 4,

@@ -7,12 +7,14 @@ Weapon: Unconventional projectile. Magazine: 13 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Pillow Toss | Throw a pillow to disrupt enemies. |
-| 2 — Tag Along | Attach to and support an ally. |
-| 3 — Lil Helpers | Summon helpful companions. |
-| 4 — Naptime | Channel a gaze that eventually puts enemies to sleep. |
+| 1 — Pillow Toss | Throw a pillow to disrupt enemies |
+| 2 — Tag Along | Attach to and support an ally |
+| 3 — Lil Helpers | Summon helpful companions |
+| 4 — Naptime | Channel a gaze that eventually puts enemies to sleep |
+<!-- game-data-reference:end -->
 
 **Combat:** Stay close enough to support allies and keep protective or disruptive tools available.
 

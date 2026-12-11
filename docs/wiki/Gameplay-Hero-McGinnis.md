@@ -7,12 +7,14 @@ Weapon: Minigun / LMG. Magazine: 66 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Mini Turret | Deploy a Spirit-damage turret. |
-| 2 — Medicinal Specter | Place an allied healing zone. |
-| 3 — Spectral Wall | Divide terrain with a wall. |
-| 4 — Heavy Barrage | Target an area with a rocket volley. |
+| 1 — Mini Turret | Deploy a Spirit-damage turret |
+| 2 — Medicinal Specter | Place an allied healing zone |
+| 3 — Spectral Wall | Divide terrain with a wall |
+| 4 — Heavy Barrage | Target an area with a rocket volley |
+<!-- game-data-reference:end -->
 
 **Combat:** Establish territory with deployables and sustained fire. Make enemies fight into your setup.
 

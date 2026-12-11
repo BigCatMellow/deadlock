@@ -7,12 +7,14 @@ Weapon: SMG. Magazine: 24 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Screwjab Dagger | Stack damage and slowing daggers. |
-| 2 — Lethal Venom | Apply delayed missing-health damage. |
-| 3 — Slither | Slide farther and steer more freely. |
-| 4 — Petrifying Bola | Disable a direct-hit target while blocking most damage. |
+| 1 — Screwjab Dagger | Stack damage and slowing daggers |
+| 2 — Lethal Venom | Apply delayed missing-health damage |
+| 3 — Slither | Slide farther and steer more freely |
+| 4 — Petrifying Bola | Disable a direct-hit target while blocking most damage |
+<!-- game-data-reference:end -->
 
 **Combat:** Maintain slide-and-shoot pressure with fire rate and sustain.
 

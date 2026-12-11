@@ -5,7 +5,7 @@ on:
     paths: [".github/workflows/standalone-consistency.yml", "src/**", "tests/**"]
   pull_request:
     branches: [main]
-    paths: ["src/**", "dist/**", "tests/**", "docs/wiki/art/**", ".github/workflows/standalone-consistency.yml"]
+    paths: ["src/**", "dist/**", "tests/**", "docs/wiki/**", ".github/workflows/standalone-consistency.yml"]
 permissions:
   contents: read
 jobs:
@@ -46,8 +46,8 @@ jobs:
       - run: python tests/build.py
       - name: Reject stale game snapshot or app builds
         run: |
-          if [ -n "$(git status --porcelain -- src/index.html dist/Deadlock_Companion.html dist/web)" ]; then
-            git status --short -- src/index.html dist | head -20
-            echo "::error::The embedded game snapshot or an app build is stale. Run python tests/build.py after integrating main."
+          if [ -n "$(git status --porcelain -- src/index.html dist/Deadlock_Companion.html dist/web docs/wiki)" ]; then
+            git status --short -- src/index.html dist docs/wiki | head -20
+            echo "::error::The game snapshot, app builds, or Wiki references are stale. Run python tests/build.py after integrating main."
             exit 1
           fi

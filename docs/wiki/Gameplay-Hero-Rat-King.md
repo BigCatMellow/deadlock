@@ -7,12 +7,14 @@ Weapon: Spread-fire heavy weapon. Magazine: 26 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Scrap Grenade | Throw a repeatedly exploding grenade. |
-| 2 — Rat Swarm | Attach rats that erode bullet resistance. |
+| 1 — Scrap Grenade | Throw a repeatedly exploding grenade |
+| 2 — Rat Swarm | Attach rats that erode bullet resistance |
 | 3 — Royal Pestments | Improve durability and return some incoming bullet pressure. |
 | 4 — Rule, Ratannia! | Plant a banner that strengthens allies and knocks up enemies with a sewer eruption. |
+<!-- game-data-reference:end -->
 
 **Combat:** Maintain close-range pressure with a durable build that lets you stay engaged.
 

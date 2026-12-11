@@ -7,12 +7,14 @@ Weapon: Shuriken spreadshot. Magazine: 12 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Power Slash | Charge a sword strike. |
-| 2 — Flying Slash | Grapple toward an enemy. |
-| 3 — Crimson Slash | Slash and heal from hero hits. |
-| 4 — Shadow Transformation | Refresh abilities and gain defensive power. |
+| 1 — Power Slash | Charge a sword strike |
+| 2 — Flying Slash | Grapple toward an enemy |
+| 3 — Crimson Slash | Slash and heal from hero hits |
+| 4 — Shadow Transformation | Refresh abilities and gain defensive power |
+<!-- game-data-reference:end -->
 
 **Combat:** Use mobility to enter, land ability burst and reset or disengage.
 

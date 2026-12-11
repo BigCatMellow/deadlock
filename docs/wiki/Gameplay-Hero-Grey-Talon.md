@@ -7,12 +7,14 @@ Weapon: Bow / marksman. Magazine: 17 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Charged Shot | Release a charged long-range projectile. |
-| 2 — Rain of Arrows | Jump and fire enhanced arrows. |
-| 3 — Spirit Snare | Place a movement-restricting trap. |
-| 4 — Guided Owl | Steer an explosive spirit owl. |
+| 1 — Charged Shot | Release a charged long-range projectile |
+| 2 — Rain of Arrows | Jump and fire enhanced arrows |
+| 3 — Spirit Snare | Place a movement-restricting trap |
+| 4 — Guided Owl | Steer an explosive spirit owl |
+<!-- game-data-reference:end -->
 
 **Combat:** Play ranged precision, layering charged abilities and weapon shots.
 

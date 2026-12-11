@@ -7,12 +7,14 @@ Weapon: Heavy automatic carbine. Magazine: 17 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Alchemical Flask | Weaken and slow opponents. |
-| 2 — Willpower | Gain a barrier and speed. |
-| 3 — Binding Word | Trap an enemy who fails to escape an area. |
-| 4 — Last Stand | Channel damage pulses and self-healing. |
+| 1 — Alchemical Flask | Weaken and slow opponents |
+| 2 — Willpower | Gain a barrier and speed |
+| 3 — Binding Word | Trap an enemy who fails to escape an area |
+| 4 — Last Stand | Channel damage pulses and self-healing |
+<!-- game-data-reference:end -->
 
 **Combat:** Apply steady automatic pressure and use control to keep opponents in your threat range.
 

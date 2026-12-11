@@ -1,7 +1,7 @@
 /* Match build tracker. Additive UI; existing build lists remain the source of truth. */
 (() => {
   'use strict';
-  const STORAGE='deadlock-match-build-v1';
+  const STORAGE='deadlock-match-build-v2', LEGACY_STORAGE='deadlock-match-build-v1';
   const COLORS=['Orange','Green','Purple'], LABELS=['Weapon','Vitality','Spirit'];
   const PAINT=['#efa64a','#82d5a0','#b495ed'];
   const unique=values=>[...new Set(values)];
@@ -26,6 +26,13 @@
   function toggleOwned(marked,name){
     return marked.includes(name)?marked.filter(n=>n!==name):[...marked,name];
   }
+  function convertMarks(raw,roster,resolve,key){
+    if(!raw||typeof raw!=='object'||Array.isArray(raw))return {};
+    const entries=roster.filter(h=>Array.isArray(raw[h.id])).map(h=>[
+      h.id,unique(raw[h.id].map(ref=>typeof ref==='string'?resolve(ref)?.[key]:undefined).filter(Boolean))
+    ]);
+    return Object.fromEntries(entries);
+  }
   function ring(values,total){
     if(!total)return 'var(--line)';
     let offset=0;
@@ -34,20 +41,20 @@
     return 'conic-gradient('+parts.join(',')+')';
   }
   // Pure helpers are exposed only to the repository's test harness.
-  if(typeof module==='object'&&module.exports){module.exports={buildModel,rankStage,toggleOwned,ring};return}
+  if(typeof module==='object'&&module.exports){module.exports={buildModel,rankStage,toggleOwned,ring,convertMarks};return}
   let saved={};
   try{
-    const raw=JSON.parse(localStorage.getItem(STORAGE)||'{}');
-    if(raw&&typeof raw==='object'&&!Array.isArray(raw))for(const h of heroes){
-      if(Array.isArray(raw[h.id]))saved[h.id]=unique(raw[h.id].filter(n=>typeof n==='string'&&I.has(n)));
-    }
+    const raw=JSON.parse(localStorage.getItem(STORAGE)??localStorage.getItem(LEGACY_STORAGE)??'{}');
+    saved=convertMarks(raw,heroes,findItem,'name');
   }catch{}
   let missingOnly=false, liveRoot=null, livePanel=null, liveKey='', settleTimer=null;
   const SETTLE_MS=1000;
-  function persistMatch(){try{localStorage.setItem(STORAGE,JSON.stringify(saved))}catch{}}
+  const savedIds=()=>convertMarks(saved,heroes,findItem,'id');
+  function persistMatch(){try{localStorage.setItem(STORAGE,JSON.stringify(savedIds()))}catch{}}
   window.companionMatchData={
     get:()=>JSON.parse(JSON.stringify(saved)),
-    set:value=>{const next={};for(const h of heroes)if(Array.isArray(value?.[h.id]))next[h.id]=unique(value[h.id].filter(n=>typeof n==='string'&&I.has(n)));saved=next;persistMatch();if(liveRoot?.isConnected)render(liveRoot)}
+    backup:savedIds,
+    set:value=>{saved=convertMarks(value,heroes,findItem,'name');persistMatch();if(liveRoot?.isConnected)render(liveRoot)}
   };
   function make(tag,cls,text){
     const node=document.createElement(tag);node.className=cls||'';node.dataset.fx='match-build';

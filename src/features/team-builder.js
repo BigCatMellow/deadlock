@@ -257,7 +257,7 @@
     }
     const against = el('section', 'tb-card is-enemy'); against.append(el('h3', '', 'Against them'));
     const T = root.CompanionThreats;
-    const rows = T ? T.THREATS.map(t => ({ t, from: enemy.filter(id => T.heroThreats(H.get(id)).includes(t.id)) })).filter(r => r.from.length).sort((a, b) => b.from.length - a.from.length).slice(0, 3) : [];
+    const rows = T ? T.THREATS.map(t => ({ t, from: enemy.filter(id => T.heroThreats(H.get(id)).includes(t.id)) })).filter(r => r.from.length && r.t.items.length).sort((a, b) => b.from.length - a.from.length).slice(0, 3) : [];
     if (!enemy.length) against.append(el('p', 'tb-hint', 'Add the enemy heroes to see what to buy against them.'));
     else if (!rows.length) against.append(el('p', 'tb-hint', 'No clear threat from these heroes.'));
     for (const r of rows) {
