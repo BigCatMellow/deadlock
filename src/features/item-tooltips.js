@@ -75,6 +75,12 @@
         tip.append(list);
         tip.append(node('p','tip-note','Default stats · Dec 8, 2026 snapshot'));
       }else tip.append(node('p','tip-note',item.limited?'Exact effect or trigger not verified.':'Exact numerical stats not yet verified.'));
+      // Same way to the full item details as the Items page's flipped card: a Details button.
+      if(!modal&&typeof openItem==='function'){
+        const more=node('button','tip-details','Details');more.type='button';
+        more.addEventListener('click',()=>{hide();openItem(item.name)});
+        tip.append(more);
+      }
       // A build card pairs its details with an ownership toggle; offer it here too.
       const own=b.closest('[data-tip-owner]')?.querySelector('[data-tip-own]');
       if(own&&!own.disabled){

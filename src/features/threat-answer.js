@@ -85,12 +85,14 @@
     const row = el('div', 'mb-team');
     row.setAttribute('role', 'group');
     row.setAttribute('aria-label', 'Enemy team');
+    // Heroes marked banned in the Team builder can't be on the enemy team.
+    const banned = () => { try { const v = JSON.parse(root.localStorage.getItem('deadlock-banned-v1') || '[]'); return Array.isArray(v) ? v.filter(id => H.has(id)) : []; } catch { return []; } };
     const open = b => {
       if (typeof root.CompanionUX?.pickTeam !== 'function') return;
       root.CompanionUX.pickTeam(team, b, value => {
         team = cleanTeam(value, x => H.has(x));
         save(); ctx.rerender();
-      }, { max: TEAM_SIZE, title: 'Enemy team' });
+      }, { max: TEAM_SIZE, title: 'Enemy team', tone: 'enemy', banned: banned() });
     };
     team.forEach(id => {
       const b = el('button', 'mb-slot is-on'); b.type = 'button';

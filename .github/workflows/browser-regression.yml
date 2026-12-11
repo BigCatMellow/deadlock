@@ -36,3 +36,4 @@ jobs:
       - run: python tests/favorite_stamp_check.py
       - run: python tests/threat_answer_check.py
       - run: python tests/team_builder_check.py
+      - run: python tests/ui_consistency_check.py

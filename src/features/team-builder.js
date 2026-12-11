@@ -157,13 +157,13 @@
     mine = mine.filter(id => !enemy.includes(id) && !bans.includes(id));
     if (mine.length !== before) saveMine();
     p.replaceChildren();
-    const head = el('div', 'tb-head');
-    head.append(el('h1', '', 'Team builder'), el('p', 'tb-sub', 'Pick both teams. See what yours is missing and what to buy against theirs.'));
+    // Heading straight under the page, so it gets the shared page-title style.
+    const head = [el('h1', '', 'Team builder'), el('p', 'tb-sub', 'Pick both teams. See what yours is missing and what to buy against theirs.')];
     // Bans: tap + to mark the heroes banned this match.
     const banRow = el('section', 'tb-bans'); banRow.setAttribute('aria-label', 'Banned heroes');
     const banHead = el('h2', 'tb-side-head');
     banHead.append(el('span', '', 'Banned'));
-    const openBans = b => root.CompanionUX?.pickTeam?.(bans, b, value => { bans = clean(value, x => H.has(x)); saveBans(); render(); }, { max: SIZE, title: 'Banned heroes' });
+    const openBans = b => root.CompanionUX?.pickTeam?.(bans, b, value => { bans = clean(value, x => H.has(x)); saveBans(); render(); }, { max: SIZE, title: 'Banned heroes', tone: 'enemy' });
     const banList = el('div', 'tb-ban-list');
     for (const id of bans) {
       const b = el('button', 'tb-ban'); b.type = 'button'; b.dataset.hero = id;
@@ -203,7 +203,7 @@
       const open = b => root.CompanionUX?.pickTeam?.(ids, b, value => {
         if (key === 'enemy') setTheirs(value); else { mine = clean(value, x => H.has(x)); saveMine(); }
         render();
-      }, key === 'enemy' ? { max: SIZE, title: label, taken: mine, banned: bans } : {
+      }, key === 'enemy' ? { max: SIZE, title: label, taken: mine, banned: bans, tone: 'enemy' } : {
         max: SIZE, title: label, taken: enemy, banned: bans, feel: id => feel(typeof state !== 'undefined' ? state.trials : [], id),
         // Suggestions follow your picks as you make them.
         suggest: picked => suggestions(picked.map(x => H.get(x)), enemy.map(x => H.get(x)), heroes, new Set([...picked, ...enemy, ...bans]), threatsOf, SIZE, prefer)
@@ -283,7 +283,7 @@
       against.append(line);
     }
     notes.append(needs, against);
-    p.append(head, banRow, board, notes, el('p', 'tb-foot', 'Roles and suggestions are rules of thumb from hero tags, not matchup data. The enemy team is shared with Builds.'));
+    p.append(...head, banRow, board, notes, el('p', 'tb-foot', 'Roles and suggestions are rules of thumb from hero tags, not matchup data. The enemy team is shared with Builds.'));
     if (typeof artRefresh === 'function') artRefresh();
     jump(p, entering);
     shown = { mine: mine.slice(), theirs: enemy.slice() };
