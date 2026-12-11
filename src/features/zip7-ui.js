@@ -21,6 +21,29 @@
     const key=a.dataset.nav||'more',label=key==='draft'?'Draft':a.textContent.replace(a.querySelector('span')?.textContent||'','').trim();
     if(icons[key])a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[key]+'</svg>'+esc(label||'More');
   }
+  // Mobile bar: game art over the line glyphs, labels kept. Heroes and Team show portraits that change
+  // each visit (favorites first); the glyph stays as the fallback and when artwork is off.
+  (function mobileArt(){
+    const bar=document.querySelector('.ux-mobile-nav');if(!bar||!artOn)return;
+    const G='../docs/wiki/art/',slug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+    const favs=typeof state!=='undefined'&&Array.isArray(state.favorites)?state.favorites:[];
+    const pool=[...mix(heroes.filter(h=>favs.includes(h.id))),...mix(heroes.filter(h=>!favs.includes(h.id)))];
+    const portrait=h=>['hero-icon:'+artNorm(h.name),G+'game/heroes/'+slug(h.name)+'/icon.png'];
+    const art={home:[['splash-emblem',G+'startup-splash/web/emblem.webp']],heroes:[portrait(pool[0])],items:[['item:unstableconcoction',G+'game/items/unstable-concoction.png']],team:pool.slice(1,4).map(portrait)};
+    for(const a of bar.querySelectorAll('[data-nav]')){
+      const list=art[a.dataset.nav];if(!list)continue;
+      const box=make('span','ux-nav-art'+(list.length>1?' is-group':''));box.setAttribute('aria-hidden','true');
+      for(const [key,path] of list){
+        const urls=[...new Set([...artCandidates(key).filter(v=>v.startsWith('data:')||/^art\/[0-9a-f]{16}\./.test(v)),path])];
+        const img=make('img');img.alt='';img.decoding='async';img.referrerPolicy='no-referrer';let n=0;
+        img.onload=()=>a.classList.add('has-art');
+        img.onerror=()=>{if(n<urls.length)img.src=urls[n++];else img.remove()};
+        img.onerror();box.append(img);
+      }
+      a.querySelector('svg')?.after(box);
+    }
+  })();
   const banner=$id('home').querySelector('.hero-banner'),hint=make('span','zip-search-hint','CTRL K · Search');banner.querySelector('.actions').append(hint);
   const vs=make('span','zip-versus','vs');$id('compareA').closest('label').after(vs);
   const compare=$id('compareResult');
