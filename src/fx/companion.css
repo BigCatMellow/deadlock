@@ -1437,3 +1437,52 @@ html.companion-reduce-motion .fav-jolt{animation:none}
   54%{transform:translate(-50%,-50%) rotate(-14deg) scale(.97,1.03)}
   72%{transform:translate(-50%,-50%) rotate(-11deg) scale(1.02,.99)}
   100%{transform:translate(-50%,-50%) rotate(-12deg) scale(1)}}
+
+/* Builds: against the enemy team (threat-answer.js). Tap the enemy heroes; the biggest threat
+   and the item for it show as one card, the other threats on one line underneath. */
+#profile .mb-threat{margin:0 0 16px}
+#profile .mb-team{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#profile .mb-slot{display:grid;place-items:center;width:46px;height:46px;min-height:0!important;padding:0!important;border:2px solid #c77f71!important;border-radius:50%!important;overflow:hidden;background:#141311!important;color:var(--zip-brass,#bca477);font:700 1.5rem/1 var(--game-head)}
+#profile .mb-slot:not(.is-on){border-style:dashed!important;border-color:color-mix(in srgb,var(--zip-brass,#bca477) 60%,transparent)!important}
+#profile .mb-slot-face,#profile .mb-face{display:block;width:100%;height:100%;overflow:hidden;border-radius:50%}
+#profile .mb-slot-face .hero-art,#profile .mb-face .hero-art{width:100%;height:100%;margin:0;border:0;border-radius:0;box-shadow:none}
+#profile .mb-slot-face img,#profile .mb-face img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+#profile .mb-slot-face .art-fallback,#profile .mb-face .art-fallback{font-size:1rem}
+#profile .mb-team-label{margin-left:4px;font:800 .72rem/1 var(--game-head);letter-spacing:.14em;text-transform:uppercase;color:var(--zip-brass,#bca477)}
+#profile .mb-team-clear{min-height:44px;padding:0 8px!important;border:0!important;background:none!important;color:var(--muted);font:700 .72rem/1 var(--game-head);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:.25em}
+#profile .mb-threat-hint{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+#profile .mb-answer{display:grid;grid-template-columns:auto auto minmax(0,300px);justify-content:start;align-items:center;gap:22px;margin-top:12px;padding:16px 22px;border:2px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--threat) 6%,var(--surface))}
+#profile .mb-threat-main{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--threat);text-align:center;min-width:150px}
+#profile .mb-threat-ring{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;border:3px solid var(--threat);background:color-mix(in srgb,var(--threat) 12%,transparent)}
+#profile .mb-threat-what{display:flex;flex-direction:column;align-items:center;gap:8px}
+#profile .mb-threat-what b{font:900 1.45rem/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase}
+#profile .mb-threat-src{display:flex;gap:6px}
+#profile .mb-threat-src .mb-face{width:34px;height:34px;border:2px solid #c77f71}
+#profile .mb-threat-arrow{font:900 2rem/1 var(--game-head);color:var(--zip-brass,#bca477)}
+#profile .mb-also{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#profile .mb-also-item{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 10px!important;border:1px solid var(--line)!important;border-radius:6px!important;background:var(--surface)!important;color:var(--threat);font:800 .78rem/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase}
+#profile .mb-also-item:hover{border-color:var(--threat)!important}
+#profile .mb-also-glyph{display:flex}
+#profile .mb-also-name,#profile .mb-also-item-name{color:var(--fg)}
+#profile .mb-also-to{color:var(--threat)}
+#profile .mb-also-art{display:block;width:30px;height:30px}
+#profile .mb-also-art .item-art{width:100%;height:100%;border:0;background:none;margin:0}
+#profile .mb-also-art img{width:100%;height:100%;object-fit:contain}
+#profile .mb-build-line{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 14px;font:800 .8rem/1 var(--game-head);letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
+#profile .mb-build-next{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 8px!important;border:1px solid var(--line)!important;border-radius:6px!important;background:var(--surface)!important;font:inherit;letter-spacing:inherit;text-transform:inherit}
+#profile .mb-build-then{color:var(--zip-brass,#bca477)}
+#profile .mb-build-art{display:block;width:30px;height:30px}
+#profile .mb-build-art .item-art{width:100%;height:100%;border:0;background:none;margin:0}
+#profile .mb-build-art img{width:100%;height:100%;object-fit:contain}
+@media(max-width:600px){
+  #profile .mb-team{gap:6px}
+  #profile .mb-slot{width:44px;height:44px}
+  #profile .mb-answer{grid-template-columns:1fr;justify-items:stretch;gap:10px;padding:12px}
+  #profile .mb-threat-main{flex-direction:row;justify-content:center;gap:14px;min-width:0}
+  #profile .mb-threat-ring{width:60px;height:60px}#profile .mb-threat-ring svg{width:32px;height:32px}
+  #profile .mb-threat-what{align-items:flex-start}
+  #profile .mb-threat-arrow{display:none}
+  #profile .mb-also-item{flex:1 1 100%}
+  #profile .mb-root .mb-answer .mb-answer-card{justify-self:center;width:min(100%,240px)}
+  #profile .mb-root .mb-answer .mb-card .mb-effect{display:block;font-size:.72rem}
+}

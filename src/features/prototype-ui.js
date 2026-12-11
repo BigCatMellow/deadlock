@@ -146,7 +146,6 @@
           header.append(artField,copy);row.replaceChildren(header);cards.append(row);
         });
       }
-      if(profileTab==='counters')panel.classList.add('proto-counter-panel');
       if(profileTab==='overview'){
         panel.classList.add('proto-overview');
         for(const key of ['draft','track','compare']){const duplicate=panel.querySelector('button[data-'+key+']');if(duplicate)duplicate.hidden=true}

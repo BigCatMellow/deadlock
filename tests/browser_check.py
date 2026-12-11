@@ -206,11 +206,12 @@ with sync_playwright() as p:
         assert home_style == roster_style, (home_style, roster_style)
         card.locator(".ux-hero-open").click()
         page.wait_for_function("location.hash === '#hero/wraith'")
-        # Opening a hero lands on Abilities, the first of four tabs in one row.
+        # Opening a hero lands on Abilities, the first of three tabs in one row (Counters
+        # became part of Builds; Overview is last).
         page.wait_for_function("profileTab === 'abilities'")
-        assert page.locator("#profile .tabbar button").evaluate_all("bs => bs.map(b => b.dataset.tab)") == ["abilities","overview","builds","counters"]
+        assert page.locator("#profile .tabbar button").evaluate_all("bs => bs.map(b => b.dataset.tab)") == ["abilities","builds","overview"]
         assert page.locator("#profile .tabbar button[aria-pressed='true']").get_attribute("data-tab") == "abilities"
-        assert len(set(round(b["y"]) for b in [page.locator("#profile .tabbar button").nth(i).bounding_box() for i in range(4)])) == 1
+        assert len(set(round(b["y"]) for b in [page.locator("#profile .tabbar button").nth(i).bounding_box() for i in range(3)])) == 1
         page.evaluate("go('heroes')")
         card.locator('[data-go="hero/wraith/builds"]').click()
         page.locator(".mb-root").wait_for()
@@ -222,7 +223,7 @@ with sync_playwright() as p:
         for artwork in (False, True):
             page.evaluate("enabled=>artSet(enabled)", artwork)
             sizes = []
-            for tab in ("abilities", "overview", "builds", "counters"):
+            for tab in ("abilities", "builds", "overview"):
                 page.evaluate("tab=>go('hero/wraith/'+tab)", tab)
                 page.wait_for_function("tab=>currentHero?.id==='wraith' && profileTab===tab", arg=tab)
                 header = page.locator("#profile .profile-head.proto-profile")
@@ -728,7 +729,8 @@ with sync_playwright() as p:
         assert not page.locator("#draft").is_visible()
         page.evaluate("go('hero/wraith/builds')")
         page.locator(".mb-next").wait_for()
-        assert page.locator(".mb-root").evaluate("e=>e.firstElementChild.classList.contains('mb-next')")
+        # The enemy-team row comes first; with no team picked, Buy next follows it.
+        assert page.locator(".mb-root").evaluate("e=>e.children[0].classList.contains('mb-threat') && e.children[1].classList.contains('mb-next')")
         assert page.locator(".mb-next h3").inner_text().lower() == "buy next"
         # One best-fit card with its effect, plus up to two fallbacks.
         assert page.locator(".mb-next .mb-card").count() == 1 and page.locator(".mb-next .mb-card .mb-effect").count() == 1
@@ -752,8 +754,13 @@ with sync_playwright() as p:
             const scores=names.map(n=>scoreItem(currentHero,I.get(n),buildStyle,'',[]).score);
             return scores.every((s,i)=>i===0||s<=scores[i-1]);
         })""")
-        page.locator(".mb-counters").click()
-        page.wait_for_function("profileTab==='counters'")
+        # Old Counters links land on Builds; Overview keeps the hero's tip against opponents.
+        page.evaluate("go('hero/wraith/counters')")
+        page.wait_for_function("profileTab==='builds'")
+        assert page.locator("#profile .tabbar [data-tab='counters']").count() == 0
+        page.evaluate("go('hero/wraith/overview')")
+        page.wait_for_function("profileTab==='overview'")
+        assert page.locator("#profile h2", has_text="Against opponents").is_visible()
         page.evaluate("go('hero/wraith/builds')")
         page.locator(".mb-root").wait_for()
         match_tile = page.locator(".mb-open[data-item]").first

@@ -247,5 +247,15 @@ if fs.is_file():
         r = subprocess.run([node, "--check", str(fs)], capture_output=True, text=True)
         check(r.returncode == 0, "favorite stamp parses " + r.stderr.strip()[:200])
 
+# Builds: answer to the enemy team.
+ta = SRC / "features" / "threat-answer.js"
+check(ta.is_file() and 'features/threat-answer.js" data-fx-src' in html and html.index('features/threat-answer.js"') < html.index('features/match-build.js"'), "threat answer included before the match build")
+check("['abilities','builds','overview']" in html and "Adapt to opponents" not in html, "hero tabs are Abilities, Builds, Overview (Counters folded into Builds)")
+if ta.is_file() and node:
+    r = subprocess.run([node, "--check", str(ta)], capture_output=True, text=True)
+    check(r.returncode == 0, "threat answer parses " + r.stderr.strip()[:200])
+    r = subprocess.run([node, str(ROOT / "tests" / "threat-answer.test.js")], capture_output=True, text=True)
+    check(r.returncode == 0, "threat answer model tests " + (r.stdout + r.stderr).strip()[:300])
+
 print(f"\n{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)

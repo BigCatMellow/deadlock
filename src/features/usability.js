@@ -122,7 +122,7 @@
     select.value=value;select.dispatchEvent(new Event('change',{bubbles:true}));
     if(select.id==='draftHero'||select.classList.contains('offer'))refreshArtPreviews();
   }
-  function picker(kind,selected,callback,opener,title){
+  function picker(kind,selected,callback,opener,title,clearLabel){
     modal('picker',title||('Choose '+kind),(body,footer,d)=>{
       const search=el('input');search.type='search';search.placeholder=kind==='hero'?'Search heroes':'Search items or effects';search.setAttribute('aria-label',search.placeholder);
       const grid=el('div','ux-picker-grid');let category='',tier='';body.append(search);if(kind==='item'){grid.classList.add('zip-item-picker');const group=(name,entries,change)=>{const row=el('div','ux-segments');row.setAttribute('role','group');row.setAttribute('aria-label',name);for(const [value,label] of entries){const b=button(label,()=>{change(value);for(const x of row.children)x.setAttribute('aria-pressed',String(x===b));draw()});b.setAttribute('aria-pressed',String(value===''));row.append(b)}body.append(row)};group('Item color',[['','All'],['Orange','Weapon'],['Green','Vitality'],['Purple','Spirit']],v=>category=v);group('Item tier',[['','All'],['1','T1'],['2','T2'],['3','T3'],['4','T4'],['5','Brawl']],v=>tier=v)}body.append(grid);
@@ -134,7 +134,7 @@
         if(!grid.children.length)grid.append(el('p','muted','No matches.'));artRefresh()
       }
       search.oninput=draw;draw();
-      if(kind==='item')footer.append(button('Clear selection',()=>{d.close();callback('')}));
+      if(kind==='item'||clearLabel)footer.append(button(clearLabel||'Clear selection',()=>{d.close();callback('')}));
       footer.append(button('Cancel',()=>d.close()));
     },opener)
   }
@@ -457,6 +457,8 @@
   }
   for(const id of ['compareA','compareB'])bindPicker(byId(id),'hero');
   // The Compare face-off stage offers each hero's name as the way to change that hero.
+  // The Builds tab's enemy team picks heroes with the same picker; a picked slot can also be emptied.
+  ux.pickHero=(selected,opener,callback,title,clearLabel)=>picker('hero',selected||'',callback,opener,title||'Choose hero',clearLabel);
   ux.chooseCompare=(id,opener,after)=>{const select=byId(id);if(!select)return;picker('hero',select.value,v=>{after?.(v);setSelect(select,v);syncPickers()},opener,id==='compareA'?'Choose first hero':'Choose second hero')};
   const swap=button('Swap heroes',()=>{const a=byId('compareA'),b=byId('compareB'),v=a.value;a.value=b.value;b.value=v;compare();syncPickers()},'ux-utility-control');controlGlyph(swap,'M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4','Swap heroes');byId('compareResult').before(swap);
   function profileStyle(){
