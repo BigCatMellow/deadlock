@@ -8,6 +8,8 @@ The app already shares a core hero and item dataset. The remaining work is to ma
 
 The baseline is commit `8eefaa12000c00cc1d151c69eab48822f42f434f`, after the UI consistency changes. The first change makes the hero and item JSON editable and regenerates the existing HTML data block so `src/index.html` still opens directly from disk.
 
+Item and ability IDs now stay fixed across display name changes. Item records hold verified tooltip stats and upgrade components. The build generates the item catalog and the ability tables on existing hero Wiki pages. Version 4 backups and browser storage store ownership by ID, and older name-based saves still load.
+
 | Current source | What moves or stays |
 | --- | --- |
 | `src/index.html`, the `data` block | Move hero, ability, weapon, and item facts to structured data files. Move advice and build choices into a separate file keyed by the same IDs. |
@@ -28,7 +30,7 @@ The baseline is commit `8eefaa12000c00cc1d151c69eab48822f42f434f`, after the UI 
 
 1. Verify the change with official patch notes and in-game tooltips where available. An external feed may propose changes later, once its coverage and IDs are verified.
 2. Apply the changed facts to the relevant records and review any flagged guidance. Record the source and verification date for the affected data.
-3. Run one documented local command to validate the data and regenerate the hosted build, standalone copy, and factual references. Use the same validation and freshness checks in CI.
+3. Run `python tests/build.py` to validate the data and regenerate the hosted build, standalone copy, and factual references. Run `python tests/review_game_patch.py HEAD` before committing to see which builds and authored Wiki guidance may need review.
 4. Review the diff and run the existing browser smoke checks. A routine balance pass requires zero edits to UI code. New mechanics may require code when they introduce behavior the companion cannot already represent.
 
 The first implementation should be the baseline and parity extraction. Review it independently before switching consumers. Defer automated feeds and bulk Wiki conversion until the trial patch demonstrates that the manual workflow works end to end.

@@ -7,12 +7,14 @@ Weapon: Burst rifle. Magazine: 40 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Pulse Grenade | Pulse damage and slow in a growing area. |
-| 2 — Time Wall | Pause hostile projectiles and empower friendly shots. |
-| 3 — Kinetic Carbine | Charge a weapon-scaled Spirit shot that stops time. |
-| 4 — Paradoxical Swap | Trade positions with a target enemy. |
+| 1 — Pulse Grenade | Pulse damage and slow in a growing area |
+| 2 — Time Wall | Pause hostile projectiles and empower friendly shots |
+| 3 — Kinetic Carbine | Charge a weapon-scaled Spirit shot that stops time |
+| 4 — Paradoxical Swap | Trade positions with a target enemy |
+<!-- game-data-reference:end -->
 
 **Combat:** Land controlled bursts, use Carbine and walls, then swap only into safe situations.
 

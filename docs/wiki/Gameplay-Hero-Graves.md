@@ -7,12 +7,14 @@ Weapon: Short-range energy weapon. Magazine: 40 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Jar of Dead | Gather deaths to summon attacking Deadheads. |
-| 2 — Grasping Hands | Create an immobilizing rift and ghoul. |
-| 3 — Essence Theft | Steal weapon damage and Spirit resistance through shots. |
-| 4 — Borrowed Decree | Summoning ultimate. Consultimate current tooltip for exact behavior. |
+| 1 — Jar of Dead | Gather deaths to summon attacking Deadheads |
+| 2 — Grasping Hands | Create an immobilizing rift and ghoul |
+| 3 — Essence Theft | Steal weapon damage and Spirit resistance through shots |
+| 4 — Borrowed Decree | Summoning ultimate; consult current tooltip for exact behavior |
+<!-- game-data-reference:end -->
 
 **Combat:** Pressure with Spirit abilities and continue the attack with energy fire.
 

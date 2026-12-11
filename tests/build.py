@@ -13,14 +13,17 @@ import json
 import re
 from pathlib import Path
 from embed_game_art import embed
-from game_data import render
+from game_data import load, render
+from game_wiki import render_pages
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC, DIST = ROOT / "src", ROOT / "dist"
 WEB = DIST / "web"
 source_page = SRC / "index.html"
 original = source_page.read_text(encoding="utf-8")
-html = render(original)
+snapshot = load()
+html = render(original, snapshot)
+wiki_updates = list(render_pages(snapshot))
 if html != original:
     source_page.write_text(html, encoding="utf-8")
 EXT = {"png": "png", "jpeg": "jpg", "webp": "webp", "gif": "gif", "svg+xml": "svg"}
@@ -98,5 +101,7 @@ web, art, audio = web_page(page(audio_inline=False))
 sync(WEB / "art", art)
 sync(WEB / "audio", audio)
 (WEB / "index.html").write_text(web, encoding="utf-8")
+for path, content in wiki_updates:
+    path.write_text(content, encoding="utf-8")
 print(f"built {WEB / 'index.html'} ({(WEB / 'index.html').stat().st_size:,} bytes; "
       f"{len(art)} images {sum(map(len, art.values())):,} bytes and {len(audio)} sounds in separate files)")

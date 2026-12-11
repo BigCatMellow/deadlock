@@ -7,12 +7,14 @@ Weapon: Burst / energy projectile. Magazine: 8 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Light Eater | Mark enemies for damage and lifesteal. |
-| 2 — Dazzling Trick | Barrier that punishes attackers when broken. |
-| 3 — Radiant Daggers | Delayed light strike that builds Spirit damage. |
-| 4 — Shining Wonder | Bouncing orb that slows enemies. |
+| 1 — Light Eater | Mark foes for damage and lifesteal |
+| 2 — Dazzling Trick | Barrier that punishes attackers when broken |
+| 3 — Radiant Daggers | Delayed light strike that builds Spirit damage |
+| 4 — Shining Wonder | Bouncing orb that slows enemies |
+<!-- game-data-reference:end -->
 
 **Combat:** Use movement and bouncing projectiles to pressure from unusual angles.
 

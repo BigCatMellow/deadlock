@@ -7,12 +7,14 @@ Weapon: Pistol / marksman sidearm. Magazine: 16 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Fire Scarabs | Steal health and weaken enemy damage. |
-| 2 — Dust Devil | Whirl through enemies and gain bullet evasion. |
-| 3 — Djinn's Mark | Accumulate marks and trigger their damage. |
-| 4 — Traveler | Teleport to a map location with a barrier. |
+| 1 — Fire Scarabs | Steal health and weaken enemy damage |
+| 2 — Dust Devil | Whirl through enemies and gain bullet evasion |
+| 3 — Djinn's Mark | Accumulate marks and trigger their damage |
+| 4 — Traveler | Teleport to a map location with a barrier |
+<!-- game-data-reference:end -->
 
 **Combat:** Build marks through shooting, use burst opportunities and move to favorable fights.
 

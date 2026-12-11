@@ -818,7 +818,7 @@ with sync_playwright() as p:
         assert page.locator(".mb-next .mb-card .mb-toggle").get_attribute("data-match-name") == next_name
         page.wait_for_function("n => document.querySelector('.mb-next .mb-card .mb-toggle')?.dataset.matchName !== n", arg=next_name, timeout=3000)
         backup = page.evaluate("CompanionUX.exportData()")
-        assert backup["version"] == 3 and backup["extras"]["matchBuild"]["wraith"]
+        assert backup["version"] == 4 and backup["extras"]["matchBuild"]["wraith"]
         assert backup["extras"]["artwork"] is False
         page.evaluate("(b)=>{CompanionUX.validateBackup(b);CompanionUX.restoreExtras(b)}", backup)
         open_utility("Settings",".ux-settings-open")

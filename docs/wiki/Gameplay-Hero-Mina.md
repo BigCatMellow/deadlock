@@ -7,12 +7,14 @@ Weapon: Light pistol. Magazine: 12 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Rake | Close-range offensive ability. Check current tooltip. |
-| 2 — Sanguine Retreat | Briefly become untargetable and reposition. |
-| 3 — Love Bites | Ability hits build a Spirit burst while bullets add Spirit damage. |
-| 4 — Nox Nostra | Release silencing bats. Bites grow the swarm. |
+| 1 — Rake | Close-range offensive ability; check current tooltip |
+| 2 — Sanguine Retreat | Briefly become untargetable and reposition |
+| 3 — Love Bites | Ability hits build a Spirit burst while bullets add Spirit damage |
+| 4 — Nox Nostra | Release silencing bats; bites grow the swarm |
+<!-- game-data-reference:end -->
 
 **Combat:** Use repeated shots and ability pressure together rather than treating them separately.
 

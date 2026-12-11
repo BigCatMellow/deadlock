@@ -7,12 +7,14 @@ Weapon: SMG / automatic carbine. Magazine: 33 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Entangling Thorns | Create a damaging control zone. |
-| 2 — Kudzu Connection | Link with allies to share combat benefits. |
-| 3 — Stone Form | Become stone and stun on landing. |
-| 4 — Air Drop | Fly and transport an ally or offensive payload. |
+| 1 — Entangling Thorns | Create a damaging control zone |
+| 2 — Kudzu Connection | Link with allies to share combat benefits |
+| 3 — Stone Form | Become stone and stun on landing |
+| 4 — Air Drop | Fly and transport an ally or offensive payload |
+<!-- game-data-reference:end -->
 
 **Combat:** Shoot while supporting allies. Alternate between area pressure, protection and movement.
 

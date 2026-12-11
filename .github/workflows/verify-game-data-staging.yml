@@ -1,0 +1,26 @@
+name: Verify game data staging build
+on:
+  push:
+    branches: [refactor/game-data-build-30629e8]
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    if: github.repository == 'BigCatMellow/deadlock' && github.ref == 'refs/heads/refactor/game-data-build-30629e8'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/build.py
+      - run: python tests/check.py
+      - name: Verify and save the rebuilt tree
+        run: |
+          git rm .github/workflows/verify-game-data-staging.yml
+          git add src/index.html dist/Deadlock_Companion.html dist/web docs/wiki
+          test "$(git write-tree)" = "8de1e208457ebe2cc7f18518712bdc0936a01f3d"
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Reproduce verified game data build"
+          git push origin "HEAD:${GITHUB_REF}"

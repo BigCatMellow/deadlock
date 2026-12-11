@@ -19,19 +19,23 @@
     "abilities": [
       {
         "name": "Siphon Life",
-        "effect": "Drain nearby foes to recover health"
+        "effect": "Drain nearby foes to recover health",
+        "id": "siphon-life"
       },
       {
         "name": "Shoulder Charge",
-        "effect": "Drive foes into walls to stun them"
+        "effect": "Drive foes into walls to stun them",
+        "id": "shoulder-charge"
       },
       {
         "name": "Infernal Resilience",
-        "effect": "Recover a portion of damage taken"
+        "effect": "Recover a portion of damage taken",
+        "id": "infernal-resilience"
       },
       {
         "name": "Seismic Impact",
-        "effect": "Leap and slam to stun a group"
+        "effect": "Leap and slam to stun a group",
+        "id": "seismic-impact"
       }
     ],
     "loop": "Fight in close quarters, engage then sustain through the brawl.",
@@ -40,25 +44,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Close Quarters",
-          "Extra Health",
-          "Melee Lifesteal"
+          "close-quarters",
+          "extra-health",
+          "melee-lifesteal"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Melee Charge",
-          "Lifestrike",
-          "Bullet Resilience"
+          "melee-charge",
+          "lifestrike",
+          "bullet-resilience"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Colossus",
-          "Crushing Fists",
-          "Unstoppable"
+          "colossus",
+          "crushing-fists",
+          "unstoppable"
         ]
       }
     ],
@@ -88,19 +92,23 @@
     "abilities": [
       {
         "name": "Disengaging Sigil",
-        "effect": "Retreat behind a slowing explosion"
+        "effect": "Retreat behind a slowing explosion",
+        "id": "disengaging-sigil"
       },
       {
         "name": "Riposte",
-        "effect": "Deflect attacks and counter with a dash"
+        "effect": "Deflect attacks and counter with a dash",
+        "id": "riposte"
       },
       {
         "name": "Flawless Advance",
-        "effect": "Time successive lunging sword strikes"
+        "effect": "Time successive lunging sword strikes",
+        "id": "flawless-advance"
       },
       {
         "name": "Itani Lo Sahn",
-        "effect": "Disable and slash targets in a delayed attack"
+        "effect": "Disable and slash targets in a delayed attack",
+        "id": "itani-lo-sahn"
       }
     ],
     "loop": "Use ability pressure and follow up with close-range weapon shots.",
@@ -109,25 +117,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Extra Spirit",
-          "Mystic Burst",
-          "Extra Stamina"
+          "extra-spirit",
+          "mystic-burst",
+          "extra-stamina"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Compress Cooldown",
-          "Mystic Vulnerability",
-          "Spirit Lifesteal"
+          "compress-cooldown",
+          "mystic-vulnerability",
+          "spirit-lifesteal"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Superior Cooldown",
-          "Tankbuster",
-          "Boundless Spirit"
+          "superior-cooldown",
+          "tankbuster",
+          "boundless-spirit"
         ]
       }
     ],
@@ -158,19 +166,23 @@
     "abilities": [
       {
         "name": "Threadsap",
-        "effect": "Steal Spirit and empower bullets"
+        "effect": "Steal Spirit and empower bullets",
+        "id": "threadsap"
       },
       {
         "name": "Granny Long Legs",
-        "effect": "Extend bench legs for movement and kicks"
+        "effect": "Extend bench legs for movement and kicks",
+        "id": "granny-long-legs"
       },
       {
         "name": "Baba's Brew",
-        "effect": "Cycle between barriers, silence and burning tea"
+        "effect": "Cycle between barriers, silence and burning tea",
+        "id": "baba-s-brew"
       },
       {
         "name": "Feed The Birds",
-        "effect": "Slow targets then transform them into pigeons"
+        "effect": "Slow targets then transform them into pigeons",
+        "id": "feed-the-birds"
       }
     ],
     "loop": "Apply area pressure from a safe position; use heavy shots between casts.",
@@ -179,25 +191,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Extra Spirit",
-          "Mystic Expansion",
-          "Extra Health"
+          "extra-spirit",
+          "mystic-expansion",
+          "extra-health"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Improved Spirit",
-          "Greater Expansion",
-          "Compress Cooldown"
+          "improved-spirit",
+          "greater-expansion",
+          "compress-cooldown"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Tankbuster",
-          "Boundless Spirit",
-          "Transcendent Cooldown"
+          "tankbuster",
+          "boundless-spirit",
+          "transcendent-cooldown"
         ]
       }
     ],
@@ -227,19 +239,23 @@
     "abilities": [
       {
         "name": "Exploding Uppercut",
-        "effect": "Launch enemies or allies"
+        "effect": "Launch enemies or allies",
+        "id": "exploding-uppercut"
       },
       {
         "name": "Sticky Bomb",
-        "effect": "Attach a delayed explosive that grows with hits"
+        "effect": "Attach a delayed explosive that grows with hits",
+        "id": "sticky-bomb"
       },
       {
         "name": "Grapple Arm",
-        "effect": "Pull a target toward you"
+        "effect": "Pull a target toward you",
+        "id": "grapple-arm"
       },
       {
         "name": "Hyper Beam",
-        "effect": "Channel a damaging slowing beam"
+        "effect": "Channel a damaging slowing beam",
+        "id": "hyper-beam"
       }
     ],
     "loop": "Create picks with displacement, then layer bombs and beam damage.",
@@ -248,25 +264,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Extra Spirit",
-          "Extra Charge",
-          "Mystic Burst"
+          "extra-spirit",
+          "extra-charge",
+          "mystic-burst"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Rapid Recharge",
-          "Mystic Vulnerability",
-          "Superior Cooldown"
+          "rapid-recharge",
+          "mystic-vulnerability",
+          "superior-cooldown"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Boundless Spirit",
-          "Echo Shard",
-          "Refresher"
+          "boundless-spirit",
+          "echo-shard",
+          "refresher"
         ]
       }
     ],
@@ -296,19 +312,23 @@
     "abilities": [
       {
         "name": "Bashdown",
-        "effect": "Bat slam and knockup"
+        "effect": "Bat slam and knockup",
+        "id": "bashdown"
       },
       {
         "name": "Rising Ram",
-        "effect": "Charge and launch a target"
+        "effect": "Charge and launch a target",
+        "id": "rising-ram"
       },
       {
         "name": "Blasted",
-        "effect": "Melee replenishes ammunition and applies wrecked"
+        "effect": "Melee replenishes ammunition and applies wrecked",
+        "id": "blasted"
       },
       {
         "name": "Chain Gang",
-        "effect": "Chain enemies and pull them inward"
+        "effect": "Chain enemies and pull them inward",
+        "id": "chain-gang"
       }
     ],
     "loop": "Close distance, pressure with gunfire and survive the return damage.",
@@ -317,25 +337,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Close Quarters",
-          "Extra Health",
-          "Rapid Rounds"
+          "close-quarters",
+          "extra-health",
+          "rapid-rounds"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Bullet Lifesteal",
-          "Point Blank",
-          "Stamina Mastery"
+          "bullet-lifesteal",
+          "point-blank",
+          "stamina-mastery"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Frenzy",
-          "Leech",
-          "Unstoppable"
+          "frenzy",
+          "leech",
+          "unstoppable"
         ]
       }
     ],
@@ -365,19 +385,23 @@
     "abilities": [
       {
         "name": "Gloom Bombs",
-        "effect": "Scatter delayed explosives"
+        "effect": "Scatter delayed explosives",
+        "id": "gloom-bombs"
       },
       {
         "name": "Leaping Slash",
-        "effect": "Dash and slash to heal on hero hits"
+        "effect": "Dash and slash to heal on hero hits",
+        "id": "leaping-slash"
       },
       {
         "name": "Ava",
-        "effect": "Scout and travel as a cat"
+        "effect": "Scout and travel as a cat",
+        "id": "ava"
       },
       {
         "name": "Return to Shadows",
-        "effect": "Become untargetable and damage nearby foes twice"
+        "effect": "Become untargetable and damage nearby foes twice",
+        "id": "return-to-shadows"
       }
     ],
     "loop": "Enter with a burst of abilities, reposition and repeat rather than overstay.",
@@ -386,25 +410,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Extra Spirit",
-          "Mystic Burst",
-          "Extra Stamina"
+          "extra-spirit",
+          "mystic-burst",
+          "extra-stamina"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Cold Front",
-          "Spirit Lifesteal",
-          "Compress Cooldown"
+          "cold-front",
+          "spirit-lifesteal",
+          "compress-cooldown"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Superior Cooldown",
-          "Mystic Reverb",
-          "Ethereal Shift"
+          "superior-cooldown",
+          "mystic-reverb",
+          "ethereal-shift"
         ]
       }
     ],
@@ -434,19 +458,23 @@
     "abilities": [
       {
         "name": "Light Eater",
-        "effect": "Mark foes for damage and lifesteal"
+        "effect": "Mark foes for damage and lifesteal",
+        "id": "light-eater"
       },
       {
         "name": "Dazzling Trick",
-        "effect": "Barrier that punishes attackers when broken"
+        "effect": "Barrier that punishes attackers when broken",
+        "id": "dazzling-trick"
       },
       {
         "name": "Radiant Daggers",
-        "effect": "Delayed light strike that builds Spirit damage"
+        "effect": "Delayed light strike that builds Spirit damage",
+        "id": "radiant-daggers"
       },
       {
         "name": "Shining Wonder",
-        "effect": "Bouncing orb that slows enemies"
+        "effect": "Bouncing orb that slows enemies",
+        "id": "shining-wonder"
       }
     ],
     "loop": "Use movement and bouncing projectiles to pressure from unusual angles.",
@@ -455,25 +483,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Extra Spirit",
-          "Mystic Expansion",
-          "Extra Stamina"
+          "extra-spirit",
+          "mystic-expansion",
+          "extra-stamina"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Improved Spirit",
-          "Greater Expansion",
-          "Compress Cooldown"
+          "improved-spirit",
+          "greater-expansion",
+          "compress-cooldown"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Mystic Reverb",
-          "Boundless Spirit",
-          "Seraphim Wings"
+          "mystic-reverb",
+          "boundless-spirit",
+          "seraphim-wings"
         ]
       }
     ],
@@ -504,19 +532,23 @@
     "abilities": [
       {
         "name": "Strix Salvo",
-        "effect": "Lay missile marks for charged shots"
+        "effect": "Lay missile marks for charged shots",
+        "id": "strix-salvo"
       },
       {
         "name": "Chimera Mk1",
-        "effect": "Fly with a heat-limited jetpack and dive"
+        "effect": "Fly with a heat-limited jetpack and dive",
+        "id": "chimera-mk1"
       },
       {
         "name": "Jettison Fuel",
-        "effect": "Spray fuel and propel backward"
+        "effect": "Spray fuel and propel backward",
+        "id": "jettison-fuel"
       },
       {
         "name": "Close The Deal",
-        "effect": "Grab a foe and crash down together"
+        "effect": "Grab a foe and crash down together",
+        "id": "close-the-deal"
       }
     ],
     "loop": "Use aerial angles and explosives, then reposition before being focused.",
@@ -525,25 +557,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Extra Spirit",
-          "Extra Stamina",
-          "Mystic Burst"
+          "extra-spirit",
+          "extra-stamina",
+          "mystic-burst"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Compress Cooldown",
-          "Improved Spirit",
-          "Stamina Mastery"
+          "compress-cooldown",
+          "improved-spirit",
+          "stamina-mastery"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Superior Cooldown",
-          "Boundless Spirit",
-          "Seraphim Wings"
+          "superior-cooldown",
+          "boundless-spirit",
+          "seraphim-wings"
         ]
       }
     ],
@@ -573,19 +605,23 @@
     "abilities": [
       {
         "name": "Rend",
-        "effect": "Slash nearby enemies"
+        "effect": "Slash nearby enemies",
+        "id": "rend"
       },
       {
         "name": "Stalker's Mark",
-        "effect": "Mark a target and teleport behind them"
+        "effect": "Mark a target and teleport behind them",
+        "id": "stalker-s-mark"
       },
       {
         "name": "Bloodscent",
-        "effect": "Track nearby heroes"
+        "effect": "Track nearby heroes",
+        "id": "bloodscent"
       },
       {
         "name": "Eternal Night",
-        "effect": "Darken opponents' vision and isolate them"
+        "effect": "Darken opponents' vision and isolate them",
+        "id": "eternal-night"
       }
     ],
     "loop": "Use close-range spread fire and pick engagements you can finish.",
@@ -594,25 +630,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Close Quarters",
-          "Rapid Rounds",
-          "Extra Health"
+          "close-quarters",
+          "rapid-rounds",
+          "extra-health"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Point Blank",
-          "Bullet Lifesteal",
-          "Swift Striker"
+          "point-blank",
+          "bullet-lifesteal",
+          "swift-striker"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Frenzy",
-          "Lucky Shot",
-          "Leech"
+          "frenzy",
+          "lucky-shot",
+          "leech"
         ]
       }
     ],
@@ -643,19 +679,23 @@
     "abilities": [
       {
         "name": "Kinetic Pulse",
-        "effect": "Ground wave knocks targets upward"
+        "effect": "Ground wave knocks targets upward",
+        "id": "kinetic-pulse"
       },
       {
         "name": "Quantum Entanglement",
-        "effect": "Teleport yourself or nearby allies"
+        "effect": "Teleport yourself or nearby allies",
+        "id": "quantum-entanglement"
       },
       {
         "name": "Rejuvenating Aurora",
-        "effect": "Channel group healing"
+        "effect": "Channel group healing",
+        "id": "rejuvenating-aurora"
       },
       {
         "name": "Singularity",
-        "effect": "Pull and stun enemies in a black hole"
+        "effect": "Pull and stun enemies in a black hole",
+        "id": "singularity"
       }
     ],
     "loop": "Keep healing and relocation available; save major control for grouped opponents.",
@@ -664,25 +704,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Mystic Expansion",
-          "Extra Spirit",
-          "Extra Health"
+          "mystic-expansion",
+          "extra-spirit",
+          "extra-health"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Compress Cooldown",
-          "Healing Booster",
-          "Healing Nova"
+          "compress-cooldown",
+          "healing-booster",
+          "healing-nova"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Superior Cooldown",
-          "Rescue Beam",
-          "Refresher"
+          "superior-cooldown",
+          "rescue-beam",
+          "refresher"
         ]
       }
     ],
@@ -713,19 +753,23 @@
     "abilities": [
       {
         "name": "Jar of Dead",
-        "effect": "Gather deaths to summon attacking Deadheads"
+        "effect": "Gather deaths to summon attacking Deadheads",
+        "id": "jar-of-dead"
       },
       {
         "name": "Grasping Hands",
-        "effect": "Create an immobilizing rift and ghoul"
+        "effect": "Create an immobilizing rift and ghoul",
+        "id": "grasping-hands"
       },
       {
         "name": "Essence Theft",
-        "effect": "Steal weapon damage and Spirit resistance through shots"
+        "effect": "Steal weapon damage and Spirit resistance through shots",
+        "id": "essence-theft"
       },
       {
         "name": "Borrowed Decree",
-        "effect": "Summoning ultimate; consult current tooltip for exact behavior"
+        "effect": "Summoning ultimate; consult current tooltip for exact behavior",
+        "id": "borrowed-decree"
       }
     ],
     "loop": "Pressure with Spirit abilities and follow up with energy fire.",
@@ -734,25 +778,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Extra Spirit",
-          "Mystic Expansion",
-          "Rapid Rounds"
+          "extra-spirit",
+          "mystic-expansion",
+          "rapid-rounds"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Improved Spirit",
-          "Mystic Slow",
-          "Spirit Lifesteal"
+          "improved-spirit",
+          "mystic-slow",
+          "spirit-lifesteal"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Escalating Exposure",
-          "Boundless Spirit",
-          "Spiritual Overflow"
+          "escalating-exposure",
+          "boundless-spirit",
+          "spiritual-overflow"
         ]
       }
     ],
@@ -782,19 +826,23 @@
     "abilities": [
       {
         "name": "Charged Shot",
-        "effect": "Release a charged long-range projectile"
+        "effect": "Release a charged long-range projectile",
+        "id": "charged-shot"
       },
       {
         "name": "Rain of Arrows",
-        "effect": "Jump and fire enhanced arrows"
+        "effect": "Jump and fire enhanced arrows",
+        "id": "rain-of-arrows"
       },
       {
         "name": "Spirit Snare",
-        "effect": "Place a movement-restricting trap"
+        "effect": "Place a movement-restricting trap",
+        "id": "spirit-snare"
       },
       {
         "name": "Guided Owl",
-        "effect": "Steer an explosive spirit owl"
+        "effect": "Steer an explosive spirit owl",
+        "id": "guided-owl"
       }
     ],
     "loop": "Play ranged precision, layering charged abilities and weapon shots.",
@@ -803,25 +851,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Extra Charge",
-          "Extra Spirit",
-          "High-Velocity Rounds"
+          "extra-charge",
+          "extra-spirit",
+          "high-velocity-rounds"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Rapid Recharge",
-          "Long Range",
-          "Improved Spirit"
+          "rapid-recharge",
+          "long-range",
+          "improved-spirit"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Boundless Spirit",
-          "Mystic Reverb",
-          "Omnicharge Signet"
+          "boundless-spirit",
+          "mystic-reverb",
+          "omnicharge-signet"
         ]
       }
     ],
@@ -851,19 +899,23 @@
     "abilities": [
       {
         "name": "Sleep Dagger",
-        "effect": "Put an enemy to sleep"
+        "effect": "Put an enemy to sleep",
+        "id": "sleep-dagger"
       },
       {
         "name": "Smoke Bomb",
-        "effect": "Enter stealth"
+        "effect": "Enter stealth",
+        "id": "smoke-bomb"
       },
       {
         "name": "Fixation",
-        "effect": "Repeated shots build damage"
+        "effect": "Repeated shots build damage",
+        "id": "fixation"
       },
       {
         "name": "Bullet Dance",
-        "effect": "Fire rapidly at enemies around you"
+        "effect": "Fire rapidly at enemies around you",
+        "id": "bullet-dance"
       }
     ],
     "loop": "Track targets with sustained fire, exploit openings and disengage before being pinned.",
@@ -872,25 +924,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Rapid Rounds",
-          "Extended Magazine",
-          "Extra Health"
+          "rapid-rounds",
+          "extended-magazine",
+          "extra-health"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Swift Striker",
-          "Bullet Lifesteal",
-          "Burst Fire"
+          "swift-striker",
+          "bullet-lifesteal",
+          "burst-fire"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Ricochet",
-          "Lucky Shot",
-          "Infinite Rounds"
+          "ricochet",
+          "lucky-shot",
+          "infinite-rounds"
         ]
       }
     ],
@@ -922,19 +974,23 @@
     "abilities": [
       {
         "name": "Powder Keg",
-        "effect": "Deploy explosive barrels for trick shots"
+        "effect": "Deploy explosive barrels for trick shots",
+        "id": "powder-keg"
       },
       {
         "name": "Bounce Pad",
-        "effect": "Launch players upward"
+        "effect": "Launch players upward",
+        "id": "bounce-pad"
       },
       {
         "name": "Crackshot",
-        "effect": "Reward precise headshots"
+        "effect": "Reward precise headshots",
+        "id": "crackshot"
       },
       {
         "name": "Spirit Lasso",
-        "effect": "Capture and reposition an opponent"
+        "effect": "Capture and reposition an opponent",
+        "id": "spirit-lasso"
       }
     ],
     "loop": "Create trick-shot opportunities with barrels, movement and precision fire.",
@@ -943,25 +999,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Headshot Booster",
-          "Extra Charge",
-          "Mystic Burst"
+          "headshot-booster",
+          "extra-charge",
+          "mystic-burst"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Rapid Recharge",
-          "Headhunter",
-          "Compress Cooldown"
+          "rapid-recharge",
+          "headhunter",
+          "compress-cooldown"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Omnicharge Signet",
-          "Mystic Reverb",
-          "Lucky Shot"
+          "omnicharge-signet",
+          "mystic-reverb",
+          "lucky-shot"
         ]
       }
     ],
@@ -991,19 +1047,23 @@
     "abilities": [
       {
         "name": "Napalm",
-        "effect": "Coat enemies and slow them"
+        "effect": "Coat enemies and slow them",
+        "id": "napalm"
       },
       {
         "name": "Flame Dash",
-        "effect": "Leave a burning trail while dashing"
+        "effect": "Leave a burning trail while dashing",
+        "id": "flame-dash"
       },
       {
         "name": "Afterburn",
-        "effect": "Sustained shooting ignites targets"
+        "effect": "Sustained shooting ignites targets",
+        "id": "afterburn"
       },
       {
         "name": "Concussive Combustion",
-        "effect": "Delayed area explosion and stun"
+        "effect": "Delayed area explosion and stun",
+        "id": "concussive-combustion"
       }
     ],
     "loop": "Maintain weapon contact to apply burning effects; sustain while it ticks.",
@@ -1012,25 +1072,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Rapid Rounds",
-          "Extra Spirit",
-          "Extended Magazine"
+          "rapid-rounds",
+          "extra-spirit",
+          "extended-magazine"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Spirit Lifesteal",
-          "Spirit Shredder",
-          "Mystic Vulnerability"
+          "spirit-lifesteal",
+          "spirit-shredder",
+          "mystic-vulnerability"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Escalating Exposure",
-          "Ricochet",
-          "Spirit Burn"
+          "escalating-exposure",
+          "ricochet",
+          "spirit-burn"
         ]
       }
     ],
@@ -1062,19 +1122,23 @@
     "abilities": [
       {
         "name": "Entangling Thorns",
-        "effect": "Create a damaging control zone"
+        "effect": "Create a damaging control zone",
+        "id": "entangling-thorns"
       },
       {
         "name": "Kudzu Connection",
-        "effect": "Link with allies to share combat benefits"
+        "effect": "Link with allies to share combat benefits",
+        "id": "kudzu-connection"
       },
       {
         "name": "Stone Form",
-        "effect": "Become stone and stun on landing"
+        "effect": "Become stone and stun on landing",
+        "id": "stone-form"
       },
       {
         "name": "Air Drop",
-        "effect": "Fly and transport an ally or offensive payload"
+        "effect": "Fly and transport an ally or offensive payload",
+        "id": "air-drop"
       }
     ],
     "loop": "Shoot while supporting allies; alternate between area pressure, protection and movement.",
@@ -1083,25 +1147,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Rapid Rounds",
-          "Mystic Expansion",
-          "Extra Spirit"
+          "rapid-rounds",
+          "mystic-expansion",
+          "extra-spirit"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Healing Booster",
-          "Burst Fire",
-          "Compress Cooldown"
+          "healing-booster",
+          "burst-fire",
+          "compress-cooldown"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Rescue Beam",
-          "Superior Cooldown",
-          "Mystic Conduit"
+          "rescue-beam",
+          "superior-cooldown",
+          "mystic-conduit"
         ]
       }
     ],
@@ -1133,19 +1197,23 @@
     "abilities": [
       {
         "name": "Frost Grenade",
-        "effect": "Slow enemies and heal allies with upgrades"
+        "effect": "Slow enemies and heal allies with upgrades",
+        "id": "frost-grenade"
       },
       {
         "name": "Ice Path",
-        "effect": "Create an elevated route"
+        "effect": "Create an elevated route",
+        "id": "ice-path"
       },
       {
         "name": "Arctic Beam",
-        "effect": "Track enemies with slowing ice"
+        "effect": "Track enemies with slowing ice",
+        "id": "arctic-beam"
       },
       {
         "name": "Frozen Shelter",
-        "effect": "Enclose an area and heal protected allies"
+        "effect": "Enclose an area and heal protected allies",
+        "id": "frozen-shelter"
       }
     ],
     "loop": "Slow pursuit, heal allies and use shelter to divide fights.",
@@ -1154,25 +1222,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Extra Charge",
-          "Mystic Expansion",
-          "Extra Spirit"
+          "extra-charge",
+          "mystic-expansion",
+          "extra-spirit"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Healing Booster",
-          "Compress Cooldown",
-          "Mystic Slow"
+          "healing-booster",
+          "compress-cooldown",
+          "mystic-slow"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Superior Cooldown",
-          "Greater Expansion",
-          "Mystic Conduit"
+          "superior-cooldown",
+          "greater-expansion",
+          "mystic-conduit"
         ]
       }
     ],
@@ -1201,19 +1269,23 @@
     "abilities": [
       {
         "name": "Essence Bomb",
-        "effect": "Spend health on an explosive area attack"
+        "effect": "Spend health on an explosive area attack",
+        "id": "essence-bomb"
       },
       {
         "name": "Life Drain",
-        "effect": "Transfer health through a tether"
+        "effect": "Transfer health through a tether",
+        "id": "life-drain"
       },
       {
         "name": "Malice",
-        "effect": "Trade health for stacking damage vulnerability"
+        "effect": "Trade health for stacking damage vulnerability",
+        "id": "malice"
       },
       {
         "name": "Soul Exchange",
-        "effect": "Swap health with an opponent"
+        "effect": "Swap health with an opponent",
+        "id": "soul-exchange"
       }
     ],
     "loop": "Apply ability damage while managing health and using weapon shots between casts.",
@@ -1222,25 +1294,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Extra Spirit",
-          "Mystic Burst",
-          "Extra Health"
+          "extra-spirit",
+          "mystic-burst",
+          "extra-health"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Spirit Lifesteal",
-          "Improved Spirit",
-          "Compress Cooldown"
+          "spirit-lifesteal",
+          "improved-spirit",
+          "compress-cooldown"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Boundless Spirit",
-          "Tankbuster",
-          "Leech"
+          "boundless-spirit",
+          "tankbuster",
+          "leech"
         ]
       }
     ],
@@ -1270,19 +1342,23 @@
     "abilities": [
       {
         "name": "Ground Strike",
-        "effect": "Dive from above for area damage"
+        "effect": "Dive from above for area damage",
+        "id": "ground-strike"
       },
       {
         "name": "Grapple",
-        "effect": "Swing toward a target and regain air movement"
+        "effect": "Swing toward a target and regain air movement",
+        "id": "grapple"
       },
       {
         "name": "Flog",
-        "effect": "Whip enemies to recover health"
+        "effect": "Whip enemies to recover health",
+        "id": "flog"
       },
       {
         "name": "Death Slam",
-        "effect": "Gather and throw enemies into a landing zone"
+        "effect": "Gather and throw enemies into a landing zone",
+        "id": "death-slam"
       }
     ],
     "loop": "Use aerial movement to initiate on advantageous terrain, then leave before retaliation.",
@@ -1291,25 +1367,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Extra Spirit",
-          "Mystic Burst",
-          "Extra Stamina"
+          "extra-spirit",
+          "mystic-burst",
+          "extra-stamina"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Compress Cooldown",
-          "Stamina Mastery",
-          "Mystic Expansion"
+          "compress-cooldown",
+          "stamina-mastery",
+          "mystic-expansion"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Superior Cooldown",
-          "Mystic Reverb",
-          "Seraphim Wings"
+          "superior-cooldown",
+          "mystic-reverb",
+          "seraphim-wings"
         ]
       }
     ],
@@ -1342,19 +1418,23 @@
     "abilities": [
       {
         "name": "Mini Turret",
-        "effect": "Deploy a Spirit-damage turret"
+        "effect": "Deploy a Spirit-damage turret",
+        "id": "mini-turret"
       },
       {
         "name": "Medicinal Specter",
-        "effect": "Place an allied healing zone"
+        "effect": "Place an allied healing zone",
+        "id": "medicinal-specter"
       },
       {
         "name": "Spectral Wall",
-        "effect": "Divide terrain with a wall"
+        "effect": "Divide terrain with a wall",
+        "id": "spectral-wall"
       },
       {
         "name": "Heavy Barrage",
-        "effect": "Target an area with a rocket volley"
+        "effect": "Target an area with a rocket volley",
+        "id": "heavy-barrage"
       }
     ],
     "loop": "Establish territory with deployables and sustained fire; make enemies fight into your setup.",
@@ -1363,25 +1443,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Extra Spirit",
-          "Mystic Expansion",
-          "Extended Magazine"
+          "extra-spirit",
+          "mystic-expansion",
+          "extended-magazine"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Rapid Recharge",
-          "Greater Expansion",
-          "Compress Cooldown"
+          "rapid-recharge",
+          "greater-expansion",
+          "compress-cooldown"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Superior Cooldown",
-          "Boundless Spirit",
-          "Ricochet"
+          "superior-cooldown",
+          "boundless-spirit",
+          "ricochet"
         ]
       }
     ],
@@ -1412,19 +1492,23 @@
     "abilities": [
       {
         "name": "Rake",
-        "effect": "Close-range offensive ability; check current tooltip"
+        "effect": "Close-range offensive ability; check current tooltip",
+        "id": "rake"
       },
       {
         "name": "Sanguine Retreat",
-        "effect": "Briefly become untargetable and reposition"
+        "effect": "Briefly become untargetable and reposition",
+        "id": "sanguine-retreat"
       },
       {
         "name": "Love Bites",
-        "effect": "Ability hits build a Spirit burst while bullets add Spirit damage"
+        "effect": "Ability hits build a Spirit burst while bullets add Spirit damage",
+        "id": "love-bites"
       },
       {
         "name": "Nox Nostra",
-        "effect": "Release silencing bats; bites grow the swarm"
+        "effect": "Release silencing bats; bites grow the swarm",
+        "id": "nox-nostra"
       }
     ],
     "loop": "Use repeated shots and ability pressure together rather than treating them separately.",
@@ -1433,25 +1517,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Rapid Rounds",
-          "Extra Spirit",
-          "Mystic Burst"
+          "rapid-rounds",
+          "extra-spirit",
+          "mystic-burst"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Mystic Vulnerability",
-          "Swift Striker",
-          "Spirit Lifesteal"
+          "mystic-vulnerability",
+          "swift-striker",
+          "spirit-lifesteal"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Spiritual Overflow",
-          "Boundless Spirit",
-          "Mystic Reverb"
+          "spiritual-overflow",
+          "boundless-spirit",
+          "mystic-reverb"
         ]
       }
     ],
@@ -1482,19 +1566,23 @@
     "abilities": [
       {
         "name": "Fire Scarabs",
-        "effect": "Steal health and weaken enemy damage"
+        "effect": "Steal health and weaken enemy damage",
+        "id": "fire-scarabs"
       },
       {
         "name": "Dust Devil",
-        "effect": "Whirl through enemies and gain bullet evasion"
+        "effect": "Whirl through enemies and gain bullet evasion",
+        "id": "dust-devil"
       },
       {
         "name": "Djinn's Mark",
-        "effect": "Accumulate marks and trigger their damage"
+        "effect": "Accumulate marks and trigger their damage",
+        "id": "djinn-s-mark"
       },
       {
         "name": "Traveler",
-        "effect": "Teleport to a map location with a barrier"
+        "effect": "Teleport to a map location with a barrier",
+        "id": "traveler"
       }
     ],
     "loop": "Build marks through shooting, use burst opportunities and move to favorable fights.",
@@ -1503,25 +1591,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Rapid Rounds",
-          "Headshot Booster",
-          "Extra Spirit"
+          "rapid-rounds",
+          "headshot-booster",
+          "extra-spirit"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Active Reload",
-          "Mystic Vulnerability",
-          "Headhunter"
+          "active-reload",
+          "mystic-vulnerability",
+          "headhunter"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Lucky Shot",
-          "Spiritual Overflow",
-          "Boundless Spirit"
+          "lucky-shot",
+          "spiritual-overflow",
+          "boundless-spirit"
         ]
       }
     ],
@@ -1551,19 +1639,23 @@
     "abilities": [
       {
         "name": "Scorn",
-        "effect": "Damage nearby targets and heal"
+        "effect": "Damage nearby targets and heal",
+        "id": "scorn"
       },
       {
         "name": "Burrow",
-        "effect": "Move underground then erupt"
+        "effect": "Move underground then erupt",
+        "id": "burrow"
       },
       {
         "name": "Sand Blast",
-        "effect": "Disarm enemies with sand"
+        "effect": "Disarm enemies with sand",
+        "id": "sand-blast"
       },
       {
         "name": "Combo",
-        "effect": "Hold and damage a single opponent"
+        "effect": "Hold and damage a single opponent",
+        "id": "combo"
       }
     ],
     "loop": "Close the distance, disrupt enemies and remain durable while controlling them.",
@@ -1572,25 +1664,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Extra Health",
-          "Extra Spirit",
-          "Mystic Expansion"
+          "extra-health",
+          "extra-spirit",
+          "mystic-expansion"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Torment Pulse",
-          "Spirit Lifesteal",
-          "Compress Cooldown"
+          "torment-pulse",
+          "spirit-lifesteal",
+          "compress-cooldown"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Colossus",
-          "Superior Cooldown",
-          "Unstoppable"
+          "colossus",
+          "superior-cooldown",
+          "unstoppable"
         ]
       }
     ],
@@ -1620,19 +1712,23 @@
     "abilities": [
       {
         "name": "Leech Therapy",
-        "effect": "Apply damaging leeches that shorten buffs"
+        "effect": "Apply damaging leeches that shorten buffs",
+        "id": "leech-therapy"
       },
       {
         "name": "Wretched Vapors",
-        "effect": "Accelerate an ally while delaying incoming damage"
+        "effect": "Accelerate an ally while delaying incoming damage",
+        "id": "wretched-vapors"
       },
       {
         "name": "Healing Needles",
-        "effect": "Shoot healing syringes; damage replenishes charges"
+        "effect": "Shoot healing syringes; damage replenishes charges",
+        "id": "healing-needles"
       },
       {
         "name": "Lurking Terrors",
-        "effect": "Channel fear and restrict movement"
+        "effect": "Channel fear and restrict movement",
+        "id": "lurking-terrors"
       }
     ],
     "loop": "Alternate damaging enemies with healing allies; position for both lines of fire.",
@@ -1641,25 +1737,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Extra Spirit",
-          "Mystic Expansion",
-          "Restorative Shot"
+          "extra-spirit",
+          "mystic-expansion",
+          "restorative-shot"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Healing Booster",
-          "Compress Cooldown",
-          "Healing Nova"
+          "healing-booster",
+          "compress-cooldown",
+          "healing-nova"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Rescue Beam",
-          "Superior Cooldown",
-          "Mystic Conduit"
+          "rescue-beam",
+          "superior-cooldown",
+          "mystic-conduit"
         ]
       }
     ],
@@ -1691,19 +1787,23 @@
     "abilities": [
       {
         "name": "Bookwyrm",
-        "effect": "Send a dragon along a burning path"
+        "effect": "Send a dragon along a burning path",
+        "id": "bookwyrm"
       },
       {
         "name": "Plot Armor",
-        "effect": "Shield an ally and empower their gun"
+        "effect": "Shield an ally and empower their gun",
+        "id": "plot-armor"
       },
       {
         "name": "Captivating Read",
-        "effect": "Delayed area immobilization"
+        "effect": "Delayed area immobilization",
+        "id": "captivating-read"
       },
       {
         "name": "Rallying Charge",
-        "effect": "Send a long-range wave that heals friends and damages foes"
+        "effect": "Send a long-range wave that heals friends and damages foes",
+        "id": "rallying-charge"
       }
     ],
     "loop": "Shield or empower allies and restrict enemy movement before they can finish attacks.",
@@ -1712,25 +1812,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Mystic Expansion",
-          "Extra Spirit",
-          "Extra Health"
+          "mystic-expansion",
+          "extra-spirit",
+          "extra-health"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Compress Cooldown",
-          "Greater Expansion",
-          "Healing Booster"
+          "compress-cooldown",
+          "greater-expansion",
+          "healing-booster"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Superior Cooldown",
-          "Divine Barrier",
-          "Refresher"
+          "superior-cooldown",
+          "divine-barrier",
+          "refresher"
         ]
       }
     ],
@@ -1762,19 +1862,23 @@
     "abilities": [
       {
         "name": "Pulse Grenade",
-        "effect": "Pulse damage and slow in a growing area"
+        "effect": "Pulse damage and slow in a growing area",
+        "id": "pulse-grenade"
       },
       {
         "name": "Time Wall",
-        "effect": "Pause hostile projectiles and empower friendly shots"
+        "effect": "Pause hostile projectiles and empower friendly shots",
+        "id": "time-wall"
       },
       {
         "name": "Kinetic Carbine",
-        "effect": "Charge a weapon-scaled Spirit shot that stops time"
+        "effect": "Charge a weapon-scaled Spirit shot that stops time",
+        "id": "kinetic-carbine"
       },
       {
         "name": "Paradoxical Swap",
-        "effect": "Trade positions with a target enemy"
+        "effect": "Trade positions with a target enemy",
+        "id": "paradoxical-swap"
       }
     ],
     "loop": "Land controlled bursts, use Carbine and walls, then swap only into safe situations.",
@@ -1783,25 +1887,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Headshot Booster",
-          "Mystic Burst",
-          "Extra Spirit"
+          "headshot-booster",
+          "mystic-burst",
+          "extra-spirit"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Long Range",
-          "Compress Cooldown",
-          "Headhunter"
+          "long-range",
+          "compress-cooldown",
+          "headhunter"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Sharpshooter",
-          "Superior Cooldown",
-          "Mystic Reverb"
+          "sharpshooter",
+          "superior-cooldown",
+          "mystic-reverb"
         ]
       }
     ],
@@ -1832,19 +1936,23 @@
     "abilities": [
       {
         "name": "Barrage",
-        "effect": "Land projectiles to build damage amplification"
+        "effect": "Land projectiles to build damage amplification",
+        "id": "barrage"
       },
       {
         "name": "Flying Cloak",
-        "effect": "Send a cloak and teleport to it"
+        "effect": "Send a cloak and teleport to it",
+        "id": "flying-cloak"
       },
       {
         "name": "Enchanter's Satchel",
-        "effect": "Hide in a suitcase and burst on exit"
+        "effect": "Hide in a suitcase and burst on exit",
+        "id": "enchanter-s-satchel"
       },
       {
         "name": "Affliction",
-        "effect": "Apply nonlethal damage over time"
+        "effect": "Apply nonlethal damage over time",
+        "id": "affliction"
       }
     ],
     "loop": "Burst at close range and use escape tools to reset for the next engagement.",
@@ -1853,25 +1961,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Mystic Burst",
-          "Extra Spirit",
-          "Extra Stamina"
+          "mystic-burst",
+          "extra-spirit",
+          "extra-stamina"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Cold Front",
-          "Compress Cooldown",
-          "Spirit Lifesteal"
+          "cold-front",
+          "compress-cooldown",
+          "spirit-lifesteal"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Superior Cooldown",
-          "Boundless Spirit",
-          "Ethereal Shift"
+          "superior-cooldown",
+          "boundless-spirit",
+          "ethereal-shift"
         ]
       }
     ],
@@ -1903,19 +2011,23 @@
     "abilities": [
       {
         "name": "Scrap Grenade",
-        "effect": "Throw a repeatedly exploding grenade"
+        "effect": "Throw a repeatedly exploding grenade",
+        "id": "scrap-grenade"
       },
       {
         "name": "Rat Swarm",
-        "effect": "Attach rats that erode bullet resistance"
+        "effect": "Attach rats that erode bullet resistance",
+        "id": "rat-swarm"
       },
       {
         "name": "Royal Pestments",
-        "effect": "Improve durability and return some incoming bullet pressure."
+        "effect": "Improve durability and return some incoming bullet pressure.",
+        "id": "royal-pestments"
       },
       {
         "name": "Rule, Ratannia!",
-        "effect": "Plant a banner that strengthens allies and knocks up enemies with a sewer eruption."
+        "effect": "Plant a banner that strengthens allies and knocks up enemies with a sewer eruption.",
+        "id": "rule-ratannia"
       }
     ],
     "loop": "Maintain close-range pressure with a durable build that lets you stay engaged.",
@@ -1924,25 +2036,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Extra Health",
-          "Close Quarters",
-          "Rapid Rounds"
+          "extra-health",
+          "close-quarters",
+          "rapid-rounds"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Bullet Lifesteal",
-          "Point Blank",
-          "Bullet Resilience"
+          "bullet-lifesteal",
+          "point-blank",
+          "bullet-resilience"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Colossus",
-          "Frenzy",
-          "Leech"
+          "colossus",
+          "frenzy",
+          "leech"
         ]
       }
     ],
@@ -1972,19 +2084,23 @@
     "abilities": [
       {
         "name": "Pillow Toss",
-        "effect": "Throw a pillow to disrupt enemies"
+        "effect": "Throw a pillow to disrupt enemies",
+        "id": "pillow-toss"
       },
       {
         "name": "Tag Along",
-        "effect": "Attach to and support an ally"
+        "effect": "Attach to and support an ally",
+        "id": "tag-along"
       },
       {
         "name": "Lil Helpers",
-        "effect": "Summon helpful companions"
+        "effect": "Summon helpful companions",
+        "id": "lil-helpers"
       },
       {
         "name": "Naptime",
-        "effect": "Channel a gaze that eventually puts enemies to sleep"
+        "effect": "Channel a gaze that eventually puts enemies to sleep",
+        "id": "naptime"
       }
     ],
     "loop": "Stay close enough to support allies and keep protective or disruptive tools available.",
@@ -1993,25 +2109,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Mystic Expansion",
-          "Extra Spirit",
-          "Extra Health"
+          "mystic-expansion",
+          "extra-spirit",
+          "extra-health"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Healing Booster",
-          "Compress Cooldown",
-          "Spirit Shielding"
+          "healing-booster",
+          "compress-cooldown",
+          "spirit-shielding"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Superior Cooldown",
-          "Rescue Beam",
-          "Mystic Conduit"
+          "superior-cooldown",
+          "rescue-beam",
+          "mystic-conduit"
         ]
       }
     ],
@@ -2043,19 +2159,23 @@
     "abilities": [
       {
         "name": "Lightning Ball",
-        "effect": "Send a moving area-damage orb"
+        "effect": "Send a moving area-damage orb",
+        "id": "lightning-ball"
       },
       {
         "name": "Static Charge",
-        "effect": "Apply a delayed area stun"
+        "effect": "Apply a delayed area stun",
+        "id": "static-charge"
       },
       {
         "name": "Power Surge",
-        "effect": "Add bouncing electrical damage to weapon bursts"
+        "effect": "Add bouncing electrical damage to weapon bursts",
+        "id": "power-surge"
       },
       {
         "name": "Storm Cloud",
-        "effect": "Channel a large electrical storm"
+        "effect": "Channel a large electrical storm",
+        "id": "storm-cloud"
       }
     ],
     "loop": "Apply electrical area pressure and use enhanced burst gunfire between casts.",
@@ -2064,25 +2184,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Rapid Rounds",
-          "Extra Spirit",
-          "Mystic Burst"
+          "rapid-rounds",
+          "extra-spirit",
+          "mystic-burst"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Spirit Shredder",
-          "Improved Spirit",
-          "Burst Fire"
+          "spirit-shredder",
+          "improved-spirit",
+          "burst-fire"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Escalating Exposure",
-          "Spiritual Overflow",
-          "Boundless Spirit"
+          "escalating-exposure",
+          "spiritual-overflow",
+          "boundless-spirit"
         ]
       }
     ],
@@ -2113,19 +2233,23 @@
     "abilities": [
       {
         "name": "Serrated Knives",
-        "effect": "Stack bleeding with thrown knives"
+        "effect": "Stack bleeding with thrown knives",
+        "id": "serrated-knives"
       },
       {
         "name": "Slice and Dice",
-        "effect": "Dash through targets and reduce Spirit resistance"
+        "effect": "Dash through targets and reduce Spirit resistance",
+        "id": "slice-and-dice"
       },
       {
         "name": "Bloodletting",
-        "effect": "Defer incoming damage and clear some of it"
+        "effect": "Defer incoming damage and clear some of it",
+        "id": "bloodletting"
       },
       {
         "name": "Killing Blow",
-        "effect": "Execute weakened enemies and chain kills"
+        "effect": "Execute weakened enemies and chain kills",
+        "id": "killing-blow"
       }
     ],
     "loop": "Trade with abilities, survive the brawl and capitalize on weakened targets.",
@@ -2134,25 +2258,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Extra Charge",
-          "Extra Spirit",
-          "Extra Health"
+          "extra-charge",
+          "extra-spirit",
+          "extra-health"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Rapid Recharge",
-          "Spirit Lifesteal",
-          "Cold Front"
+          "rapid-recharge",
+          "spirit-lifesteal",
+          "cold-front"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Superior Cooldown",
-          "Leech",
-          "Unstoppable"
+          "superior-cooldown",
+          "leech",
+          "unstoppable"
         ]
       }
     ],
@@ -2183,19 +2307,23 @@
     "abilities": [
       {
         "name": "Slam Fire",
-        "effect": "Reload and temporarily accelerate gunfire"
+        "effect": "Reload and temporarily accelerate gunfire",
+        "id": "slam-fire"
       },
       {
         "name": "Boot Kick",
-        "effect": "Kick targets; check current tooltip for details"
+        "effect": "Kick targets; check current tooltip for details",
+        "id": "boot-kick"
       },
       {
         "name": "Entangling Bola",
-        "effect": "Restrict enemy movement"
+        "effect": "Restrict enemy movement",
+        "id": "entangling-bola"
       },
       {
         "name": "Lycan Curse",
-        "effect": "Transform into a werewolf with a different kit"
+        "effect": "Transform into a werewolf with a different kit",
+        "id": "lycan-curse"
       }
     ],
     "loop": "Use the gun and transformation windows to change how you pressure enemies.",
@@ -2204,25 +2332,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Close Quarters",
-          "Extra Health",
-          "Headshot Booster"
+          "close-quarters",
+          "extra-health",
+          "headshot-booster"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Bullet Lifesteal",
-          "Stamina Mastery",
-          "Point Blank"
+          "bullet-lifesteal",
+          "stamina-mastery",
+          "point-blank"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Frenzy",
-          "Colossus",
-          "Lucky Shot"
+          "frenzy",
+          "colossus",
+          "lucky-shot"
         ]
       }
     ],
@@ -2253,19 +2381,23 @@
     "abilities": [
       {
         "name": "Vexing Bolt",
-        "effect": "Guide a magical bolt"
+        "effect": "Guide a magical bolt",
+        "id": "vexing-bolt"
       },
       {
         "name": "Spectral Assistant",
-        "effect": "Deploy a shooting decoy and swap with it"
+        "effect": "Deploy a shooting decoy and swap with it",
+        "id": "spectral-assistant"
       },
       {
         "name": "Rabbit Hex",
-        "effect": "Transform enemies and restrict actions"
+        "effect": "Transform enemies and restrict actions",
+        "id": "rabbit-hex"
       },
       {
         "name": "Audience Participation",
-        "effect": "Copy an enemy ultimate"
+        "effect": "Copy an enemy ultimate",
+        "id": "audience-participation"
       }
     ],
     "loop": "Use spells and copied abilities creatively; keep enough cooldown and safety to adapt.",
@@ -2274,25 +2406,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Extra Spirit",
-          "Mystic Expansion",
-          "Mystic Burst"
+          "extra-spirit",
+          "mystic-expansion",
+          "mystic-burst"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Compress Cooldown",
-          "Improved Spirit",
-          "Greater Expansion"
+          "compress-cooldown",
+          "improved-spirit",
+          "greater-expansion"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Superior Cooldown",
-          "Refresher",
-          "Boundless Spirit"
+          "superior-cooldown",
+          "refresher",
+          "boundless-spirit"
         ]
       }
     ],
@@ -2324,19 +2456,23 @@
     "abilities": [
       {
         "name": "Setup Bishop",
-        "effect": "Place and move diagonal damage zones"
+        "effect": "Place and move diagonal damage zones",
+        "id": "setup-bishop"
       },
       {
         "name": "Kingside Knight",
-        "effect": "Shield and reposition an ally or yourself"
+        "effect": "Shield and reposition an ally or yourself",
+        "id": "kingside-knight"
       },
       {
         "name": "Rook Battery",
-        "effect": "Send bouncing rooks that immobilize"
+        "effect": "Send bouncing rooks that immobilize",
+        "id": "rook-battery"
       },
       {
         "name": "Develop Queen",
-        "effect": "Deploy the queen to control and damage enemies in its area."
+        "effect": "Deploy the queen to control and damage enemies in its area.",
+        "id": "develop-queen"
       }
     ],
     "loop": "Use chess-themed control to establish favorable positioning and compound ability pressure.",
@@ -2345,25 +2481,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Extra Spirit",
-          "Mystic Expansion",
-          "Mystic Burst"
+          "extra-spirit",
+          "mystic-expansion",
+          "mystic-burst"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Compress Cooldown",
-          "Greater Expansion",
-          "Improved Spirit"
+          "compress-cooldown",
+          "greater-expansion",
+          "improved-spirit"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Superior Cooldown",
-          "Boundless Spirit",
-          "Refresher"
+          "superior-cooldown",
+          "boundless-spirit",
+          "refresher"
         ]
       }
     ],
@@ -2394,19 +2530,23 @@
     "abilities": [
       {
         "name": "Call Bell",
-        "effect": "Throw a bell that can be shot to detonate"
+        "effect": "Throw a bell that can be shot to detonate",
+        "id": "call-bell"
       },
       {
         "name": "Doorway",
-        "effect": "Link two positions with portals"
+        "effect": "Link two positions with portals",
+        "id": "doorway"
       },
       {
         "name": "Luggage Cart",
-        "effect": "Push or carry targets along a path"
+        "effect": "Push or carry targets along a path",
+        "id": "luggage-cart"
       },
       {
         "name": "Hotel Guest",
-        "effect": "Temporarily send an enemy to the hotel"
+        "effect": "Temporarily send an enemy to the hotel",
+        "id": "hotel-guest"
       }
     ],
     "loop": "Set up routes and displacement opportunities, then exploit enemies' positioning mistakes.",
@@ -2415,25 +2555,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Mystic Expansion",
-          "Extra Spirit",
-          "Mystic Burst"
+          "mystic-expansion",
+          "extra-spirit",
+          "mystic-burst"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Greater Expansion",
-          "Compress Cooldown",
-          "Mystic Slow"
+          "greater-expansion",
+          "compress-cooldown",
+          "mystic-slow"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Superior Cooldown",
-          "Refresher",
-          "Vortex Web"
+          "superior-cooldown",
+          "refresher",
+          "vortex-web"
         ]
       }
     ],
@@ -2464,19 +2604,23 @@
     "abilities": [
       {
         "name": "Consecrating Grenade",
-        "effect": "Burn enemies and cut healing"
+        "effect": "Burn enemies and cut healing",
+        "id": "consecrating-grenade"
       },
       {
         "name": "Gutshot",
-        "effect": "Knock enemies back with a shotgun"
+        "effect": "Knock enemies back with a shotgun",
+        "id": "gutshot"
       },
       {
         "name": "Hex-Lined Snap Trap",
-        "effect": "Immobilize and reveal a target"
+        "effect": "Immobilize and reveal a target",
+        "id": "hex-lined-snap-trap"
       },
       {
         "name": "Ira Domini",
-        "effect": "Load three powerful stakes with a finishing shot"
+        "effect": "Load three powerful stakes with a finishing shot",
+        "id": "ira-domini"
       }
     ],
     "loop": "Use consistent carbine fire and combat tools to maintain pressure.",
@@ -2485,25 +2629,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Rapid Rounds",
-          "Extended Magazine",
-          "Headshot Booster"
+          "rapid-rounds",
+          "extended-magazine",
+          "headshot-booster"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Active Reload",
-          "Burst Fire",
-          "Bullet Lifesteal"
+          "active-reload",
+          "burst-fire",
+          "bullet-lifesteal"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Lucky Shot",
-          "Ricochet",
-          "Armor Piercer"
+          "lucky-shot",
+          "ricochet",
+          "armor-piercer"
         ]
       }
     ],
@@ -2534,19 +2678,23 @@
     "abilities": [
       {
         "name": "Pain Battery",
-        "effect": "Convert accumulated damage into shocking bolts"
+        "effect": "Convert accumulated damage into shocking bolts",
+        "id": "pain-battery"
       },
       {
         "name": "Jumpstart",
-        "effect": "Spend health for regeneration and speed"
+        "effect": "Spend health for regeneration and speed",
+        "id": "jumpstart"
       },
       {
         "name": "Aura of Suffering",
-        "effect": "Damage yourself and nearby enemies"
+        "effect": "Damage yourself and nearby enemies",
+        "id": "aura-of-suffering"
       },
       {
         "name": "Shocking Reanimation",
-        "effect": "Revive after lethal damage with an area stun"
+        "effect": "Revive after lethal damage with an area stun",
+        "id": "shocking-reanimation"
       }
     ],
     "loop": "Combine durable close-range combat and ability pressure; avoid getting isolated.",
@@ -2555,25 +2703,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Extra Health",
-          "Extra Spirit",
-          "Mystic Burst"
+          "extra-health",
+          "extra-spirit",
+          "mystic-burst"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Spirit Lifesteal",
-          "Torment Pulse",
-          "Compress Cooldown"
+          "spirit-lifesteal",
+          "torment-pulse",
+          "compress-cooldown"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Colossus",
-          "Leech",
-          "Boundless Spirit"
+          "colossus",
+          "leech",
+          "boundless-spirit"
         ]
       }
     ],
@@ -2604,19 +2752,23 @@
     "abilities": [
       {
         "name": "Stake",
-        "effect": "Tether foes to an area"
+        "effect": "Tether foes to an area",
+        "id": "stake"
       },
       {
         "name": "Flight",
-        "effect": "Fly and enhance gunfire"
+        "effect": "Fly and enhance gunfire",
+        "id": "flight"
       },
       {
         "name": "Crow Familiar",
-        "effect": "Bleed enemies and reduce bullet resistance"
+        "effect": "Bleed enemies and reduce bullet resistance",
+        "id": "crow-familiar"
       },
       {
         "name": "Assassinate",
-        "effect": "Charge a scoped finishing shot"
+        "effect": "Charge a scoped finishing shot",
+        "id": "assassinate"
       }
     ],
     "loop": "Find safe long sightlines and exploit precision shot opportunities.",
@@ -2625,25 +2777,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "High-Velocity Rounds",
-          "Headshot Booster",
-          "Extra Stamina"
+          "high-velocity-rounds",
+          "headshot-booster",
+          "extra-stamina"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Long Range",
-          "Headhunter",
-          "Sharpshooter"
+          "long-range",
+          "headhunter",
+          "sharpshooter"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Lucky Shot",
-          "Crippling Headshot",
-          "Armor Piercer"
+          "lucky-shot",
+          "crippling-headshot",
+          "armor-piercer"
         ]
       }
     ],
@@ -2674,19 +2826,23 @@
     "abilities": [
       {
         "name": "Living Ink",
-        "effect": "Refresh Flow State by casting other abilities; see tooltip for active details"
+        "effect": "Refresh Flow State by casting other abilities; see tooltip for active details",
+        "id": "living-ink"
       },
       {
         "name": "Flow State",
-        "effect": "Paint a trail that aids allies and damages foes"
+        "effect": "Paint a trail that aids allies and damages foes",
+        "id": "flow-state"
       },
       {
         "name": "Still Life",
-        "effect": "Sketch enemies to stun and earn permanent stats"
+        "effect": "Sketch enemies to stun and earn permanent stats",
+        "id": "still-life"
       },
       {
         "name": "Abstract Landscape",
-        "effect": "Create an obscuring zone that punishes exiting enemies"
+        "effect": "Create an obscuring zone that punishes exiting enemies",
+        "id": "abstract-landscape"
       }
     ],
     "loop": "Play deliberate precision shots alongside ability pressure.",
@@ -2695,25 +2851,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Headshot Booster",
-          "Extra Spirit",
-          "Mystic Burst"
+          "headshot-booster",
+          "extra-spirit",
+          "mystic-burst"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Long Range",
-          "Improved Spirit",
-          "Compress Cooldown"
+          "long-range",
+          "improved-spirit",
+          "compress-cooldown"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Boundless Spirit",
-          "Mystic Reverb",
-          "Sharpshooter"
+          "boundless-spirit",
+          "mystic-reverb",
+          "sharpshooter"
         ]
       }
     ],
@@ -2746,19 +2902,23 @@
     "abilities": [
       {
         "name": "Splatter",
-        "effect": "Throw goo to damage and slow enemies"
+        "effect": "Throw goo to damage and slow enemies",
+        "id": "splatter"
       },
       {
         "name": "The Cube",
-        "effect": "Protect and regenerate an ally or yourself"
+        "effect": "Protect and regenerate an ally or yourself",
+        "id": "the-cube"
       },
       {
         "name": "Puddle Punch",
-        "effect": "Launch targets with a summoned fist"
+        "effect": "Launch targets with a summoned fist",
+        "id": "puddle-punch"
       },
       {
         "name": "Goo Ball",
-        "effect": "Bounce around in a resistant stunning ball"
+        "effect": "Bounce around in a resistant stunning ball",
+        "id": "goo-ball"
       }
     ],
     "loop": "Disrupt movement, save allies with protective tools and improvise with physics.",
@@ -2767,25 +2927,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Extra Charge",
-          "Extra Spirit",
-          "Mystic Expansion"
+          "extra-charge",
+          "extra-spirit",
+          "mystic-expansion"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Rapid Recharge",
-          "Compress Cooldown",
-          "Mystic Slow"
+          "rapid-recharge",
+          "compress-cooldown",
+          "mystic-slow"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Superior Cooldown",
-          "Omnicharge Signet",
-          "Refresher"
+          "superior-cooldown",
+          "omnicharge-signet",
+          "refresher"
         ]
       }
     ],
@@ -2816,19 +2976,23 @@
     "abilities": [
       {
         "name": "Screwjab Dagger",
-        "effect": "Stack damage and slowing daggers"
+        "effect": "Stack damage and slowing daggers",
+        "id": "screwjab-dagger"
       },
       {
         "name": "Lethal Venom",
-        "effect": "Apply delayed missing-health damage"
+        "effect": "Apply delayed missing-health damage",
+        "id": "lethal-venom"
       },
       {
         "name": "Slither",
-        "effect": "Slide farther and steer more freely"
+        "effect": "Slide farther and steer more freely",
+        "id": "slither"
       },
       {
         "name": "Petrifying Bola",
-        "effect": "Disable a direct-hit target while blocking most damage"
+        "effect": "Disable a direct-hit target while blocking most damage",
+        "id": "petrifying-bola"
       }
     ],
     "loop": "Maintain slide-and-shoot pressure with fire rate and sustain.",
@@ -2837,25 +3001,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Rapid Rounds",
-          "Extended Magazine",
-          "Extra Stamina"
+          "rapid-rounds",
+          "extended-magazine",
+          "extra-stamina"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Burst Fire",
-          "Bullet Lifesteal",
-          "Stamina Mastery"
+          "burst-fire",
+          "bullet-lifesteal",
+          "stamina-mastery"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Electric Slippers",
-          "Infinite Rounds",
-          "Lucky Shot"
+          "electric-slippers",
+          "infinite-rounds",
+          "lucky-shot"
         ]
       }
     ],
@@ -2886,19 +3050,23 @@
     "abilities": [
       {
         "name": "Alchemical Flask",
-        "effect": "Weaken and slow opponents"
+        "effect": "Weaken and slow opponents",
+        "id": "alchemical-flask"
       },
       {
         "name": "Willpower",
-        "effect": "Gain a barrier and speed"
+        "effect": "Gain a barrier and speed",
+        "id": "willpower"
       },
       {
         "name": "Binding Word",
-        "effect": "Trap an enemy who fails to escape an area"
+        "effect": "Trap an enemy who fails to escape an area",
+        "id": "binding-word"
       },
       {
         "name": "Last Stand",
-        "effect": "Channel damage pulses and self-healing"
+        "effect": "Channel damage pulses and self-healing",
+        "id": "last-stand"
       }
     ],
     "loop": "Apply steady automatic pressure and use control to keep opponents in your threat range.",
@@ -2907,25 +3075,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Rapid Rounds",
-          "Extended Magazine",
-          "Extra Health"
+          "rapid-rounds",
+          "extended-magazine",
+          "extra-health"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Burst Fire",
-          "Bullet Lifesteal",
-          "Slowing Bullets"
+          "burst-fire",
+          "bullet-lifesteal",
+          "slowing-bullets"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Lucky Shot",
-          "Frenzy",
-          "Leech"
+          "lucky-shot",
+          "frenzy",
+          "leech"
         ]
       }
     ],
@@ -2955,19 +3123,23 @@
     "abilities": [
       {
         "name": "Card Trick",
-        "effect": "Generate suit-dependent cards through weapon damage"
+        "effect": "Generate suit-dependent cards through weapon damage",
+        "id": "card-trick"
       },
       {
         "name": "Project Mind",
-        "effect": "Teleport to a chosen position"
+        "effect": "Teleport to a chosen position",
+        "id": "project-mind"
       },
       {
         "name": "Full Auto",
-        "effect": "Boost fire rate and add Spirit damage"
+        "effect": "Boost fire rate and add Spirit damage",
+        "id": "full-auto"
       },
       {
         "name": "Telekinesis",
-        "effect": "Lift and slam an enemy at a chosen location"
+        "effect": "Lift and slam an enemy at a chosen location",
+        "id": "telekinesis"
       }
     ],
     "loop": "Shoot to generate cards, spend cards for pressure and keep teleport for escape.",
@@ -2976,25 +3148,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Rapid Rounds",
-          "Extended Magazine",
-          "Extra Charge"
+          "rapid-rounds",
+          "extended-magazine",
+          "extra-charge"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Burst Fire",
-          "Rapid Recharge",
-          "Bullet Lifesteal"
+          "burst-fire",
+          "rapid-recharge",
+          "bullet-lifesteal"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Infinite Rounds",
-          "Spiritual Overflow",
-          "Boundless Spirit"
+          "infinite-rounds",
+          "spiritual-overflow",
+          "boundless-spirit"
         ]
       }
     ],
@@ -3024,19 +3196,23 @@
     "abilities": [
       {
         "name": "Power Slash",
-        "effect": "Charge a sword strike"
+        "effect": "Charge a sword strike",
+        "id": "power-slash"
       },
       {
         "name": "Flying Slash",
-        "effect": "Grapple toward an enemy"
+        "effect": "Grapple toward an enemy",
+        "id": "flying-slash"
       },
       {
         "name": "Crimson Slash",
-        "effect": "Slash and heal from hero hits"
+        "effect": "Slash and heal from hero hits",
+        "id": "crimson-slash"
       },
       {
         "name": "Shadow Transformation",
-        "effect": "Refresh abilities and gain defensive power"
+        "effect": "Refresh abilities and gain defensive power",
+        "id": "shadow-transformation"
       }
     ],
     "loop": "Use mobility to enter, land ability burst and reset or disengage.",
@@ -3045,25 +3221,25 @@
       {
         "label": "Early foundations",
         "items": [
-          "Extra Spirit",
-          "Mystic Burst",
-          "Extra Stamina"
+          "extra-spirit",
+          "mystic-burst",
+          "extra-stamina"
         ]
       },
       {
         "label": "Core synergies",
         "items": [
-          "Cold Front",
-          "Spirit Lifesteal",
-          "Compress Cooldown"
+          "cold-front",
+          "spirit-lifesteal",
+          "compress-cooldown"
         ]
       },
       {
         "label": "Late / high-impact",
         "items": [
-          "Superior Cooldown",
-          "Mystic Reverb",
-          "Boundless Spirit"
+          "superior-cooldown",
+          "mystic-reverb",
+          "boundless-spirit"
         ]
       }
     ],

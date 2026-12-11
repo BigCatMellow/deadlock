@@ -7,12 +7,14 @@ Weapon: Rapid spreadshot. Magazine: 12 rounds (historical).
 
 Build purpose: Support the combat goal below. Adjust purchases for the threats in your match.
 
+<!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Gloom Bombs | Scatter delayed explosives. |
-| 2 — Leaping Slash | Dash and slash to heal on hero hits. |
-| 3 — Ava | Scout and travel as a cat. |
-| 4 — Return to Shadows | Become untargetable and damage nearby enemies twice. |
+| 1 — Gloom Bombs | Scatter delayed explosives |
+| 2 — Leaping Slash | Dash and slash to heal on hero hits |
+| 3 — Ava | Scout and travel as a cat |
+| 4 — Return to Shadows | Become untargetable and damage nearby foes twice |
+<!-- game-data-reference:end -->
 
 **Combat:** Enter with a burst of abilities, reposition and repeat rather than overstay.
 
