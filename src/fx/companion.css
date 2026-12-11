@@ -951,7 +951,7 @@ html.art-disabled #profile .profile-head.proto-profile>.proto-stamp-base{aspect-
 
 /* Hero tabs: one even row of four (Abilities first, the landing tab), compact on phones
    so the row stays out of the way. Same buttons and active colours as before. */
-#profile .tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+#profile .tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px}
 #profile .tabbar button{min-width:0;padding-inline:4px;white-space:nowrap}
 @media(max-width:600px){#profile .tabbar{margin:10px 0 12px}#profile .tabbar button{min-height:44px;font-size:clamp(.72rem,3.4vw,.85rem);letter-spacing:.02em}}
 
