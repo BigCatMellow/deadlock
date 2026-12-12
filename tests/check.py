@@ -125,7 +125,7 @@ check(match_build.is_file() and 'features/match-build.js" data-fx-src' in html, 
 if match_build.is_file():
     js = match_build.read_text(encoding="utf-8")
     check(not re.search(r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(", js), "match tracker makes no network calls")
-    check("dataset.fx='match-build'" in js, "match tracker nodes marked for offline export")
+    check("dataset.fx = 'match-build'" in js, "match tracker nodes marked for offline export")
     check('label input[type="checkbox"]' in companion_css and "min-height:18px;max-width:18px;margin:0;padding:0" in companion_css, "hide owned checkbox overrides global input sizing")
     check("inset:21px;background:var(--surface2)" in companion_css and "inset:7px;border-radius:50%" in companion_css, "build chart outer ring is three times the inner ring")
     check(js.replace("</script", "<\\/script") in (ROOT / "dist" / "Deadlock_Companion.html").read_text(encoding="utf-8"), "standalone includes current match tracker")

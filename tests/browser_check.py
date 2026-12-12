@@ -758,32 +758,14 @@ with sync_playwright() as p:
         page.wait_for_function("location.hash==='#heroes' && !document.getElementById('heroes').hidden")
         assert not page.locator("#draft").is_visible()
         page.evaluate("go('hero/wraith/builds')")
-        page.locator(".mb-next").wait_for()
-        # The enemy-team row comes first; with no team picked, Buy next follows it.
-        assert page.locator(".mb-root").evaluate("e=>e.children[0].classList.contains('mb-threat') && e.children[1].classList.contains('mb-next')")
-        assert page.locator(".mb-next h3").inner_text().lower() == "buy next"
-        # One best-fit card with its effect, plus up to two fallbacks.
-        assert page.locator(".mb-next .mb-card").count() == 1 and page.locator(".mb-next .mb-card .mb-effect").count() == 1
-        assert page.locator(".mb-next .mb-card .mb-priority").count() == 1
-        assert page.locator(".mb-next .mb-tile").count() <= 2
-        assert page.locator(".mb-stage .mb-priority").count() >= 1
-        # Item cards show a big icon and the name; picks run three across.
-        card = page.locator(".mb-stage .mb-picks .mb-card").first
-        assert card.locator(".item-art").evaluate("e => document.documentElement.classList.contains('art-disabled') || e.getBoundingClientRect().width >= 48")
-        assert card.locator(".mb-label").is_visible()
-        assert len(set(round(b["y"]) for b in page.locator(".mb-stage").first.locator(".mb-picks .mb-card").evaluate_all("cs => cs.map(c => ({y: c.getBoundingClientRect().top}))"))) == 1
-        # More good picks: extra shop items of the same tiers, ranked for this hero, never repeating a build pick.
-        assert page.locator(".mb-more .mb-tile").count() >= 3
-        assert page.evaluate("""() => {
-            const picks = new Set([...document.querySelectorAll('.mb-picks [data-match-name]')].map(b => b.dataset.matchName));
-            const more = [...document.querySelectorAll('.mb-more [data-match-name]')].map(b => b.dataset.matchName);
-            return more.every(n => !picks.has(n) && I.has(n)) && new Set(more).size === more.length;
-        }""")
-        assert page.locator(".mb-stage").evaluate_all("""stages => stages.every(stage => {
-            const names=[...stage.querySelectorAll('.mb-picks .mb-toggle')].map(b=>b.dataset.matchName);
-            const scores=names.map(n=>scoreItem(currentHero,I.get(n),buildStyle,'',[]).score);
-            return scores.every((s,i)=>i===0||s<=scores[i-1]);
-        })""")
+        queue = page.locator(".qb-shop")
+        queue.wait_for()
+        assert queue.get_by_role("heading", name="Quick Buy").is_visible()
+        assert queue.locator(".qb-item:visible").count() == 3
+        assert queue.locator(".qb-item.is-next").get_attribute("data-item-id") == "rapid-rounds"
+        assert queue.locator(".qb-more").count() == 1
+        assert not queue.locator(".qb-more").evaluate("e=>e.open")
+        assert page.locator(".qb-bonuses").inner_text().find("Mark a purchase") >= 0
         # Old Counters links land on Builds; Overview keeps the hero's tip against opponents.
         page.evaluate("go('hero/wraith/counters')")
         page.wait_for_function("profileTab==='builds'")
@@ -825,26 +807,37 @@ with sync_playwright() as p:
         assert own.inner_text().lower() == "mark as owned"
         own.click()
         page.wait_for_function("n => (companionMatchData.get().wraith || []).includes(n)", arg=name)
-        # Owned items carry the ink stamp across the icon.
-        stamp = page.evaluate("n => { const t = document.querySelector('.mb-picks .mb-toggle[data-match-name=\"' + n + '\"]'); return getComputedStyle(t.closest('.mb-item').querySelector('.mb-art'), '::after').content }", name)
-        assert stamp == '"OWNED"', stamp
         assert not tip.is_visible()
-        # The corner circle toggles ownership directly (here: back off).
-        circle = page.locator(f'.mb-picks .mb-toggle[data-match-name="{name}"]').first
-        assert circle.get_attribute("aria-pressed") == "true"
-        box = circle.bounding_box(); assert box["width"] >= 40 and box["height"] >= 40
-        circle.click()
-        page.wait_for_function("n => !(companionMatchData.get().wraith || []).includes(n)", arg=name)
-        assert not page.locator("#itemDialog").is_visible()
-        # Marking owned shows the tick in place first; the list settles about a second later.
-        page.wait_for_timeout(1200)
-        next_name = page.locator(".mb-next .mb-card .mb-toggle").get_attribute("data-match-name")
-        page.locator(".mb-toggle").first.click()
-        assert page.locator(".mb-next .mb-card").evaluate("c => c.classList.contains('is-owned')")
-        assert page.locator(".mb-next .mb-card .mb-toggle").get_attribute("data-match-name") == next_name
-        page.wait_for_function("n => document.querySelector('.mb-next .mb-card .mb-toggle')?.dataset.matchName !== n", arg=next_name, timeout=3000)
+        assert page.locator(".qb-item.is-next").get_attribute("data-item-id") == "extended-magazine"
+        assert page.locator(".qb-bonuses dt", has_text="Fire rate").is_visible()
+        assert page.locator(".qb-bonuses dd", has_text="+9%").is_visible()
+        assert page.locator(".qb-bonuses img.qb-stat-icon").first.get_attribute("src").startswith("data:image/svg+xml")
+        page.locator(".qb-owned summary").click()
+        undo = page.locator('.qb-owned .qb-bought[data-match-name="Rapid Rounds"]')
+        assert undo.inner_text() == "Undo"
+        undo.click()
+        assert page.locator(".qb-item.is-next").get_attribute("data-item-id") == "rapid-rounds"
+
+        page.locator(".qb-add summary").click()
+        page.get_by_role("searchbox", name="Search Quick Buy items").fill("Extra Health")
+        page.get_by_role("button", name="Queue Extra Health", exact=True).click()
+        assert page.locator(".qb-item.is-next").get_attribute("data-item-id") == "extra-health"
+        page.get_by_role("button", name="Edit queue", exact=True).click()
+        page.get_by_role("button", name="Move later: Extra Health", exact=True).click()
+        page.get_by_role("button", name="Done editing queue", exact=True).click()
+        assert page.locator(".qb-item.is-next").get_attribute("data-item-id") == "rapid-rounds"
+        first_buy = page.locator(".qb-item.is-next .qb-bought")
+        assert first_buy.inner_text() == "Bought" and first_buy.bounding_box()["height"] >= 44
+        first_buy.click()
+        assert page.locator(".qb-item.is-next").get_attribute("data-item-id") == "extra-health"
+        page.locator(".qb-item.is-next .qb-bought").click()
+        assert page.locator(".qb-bonuses dd", has_text="+210").is_visible()
+        page.get_by_role("button", name="Include queued bonuses").click()
+        assert page.locator(".qb-bonuses").get_by_text("Bought + queued items").is_visible()
+        page.get_by_role("button", name="Show bought bonuses").click()
         backup = page.evaluate("CompanionUX.exportData()")
-        assert backup["version"] == 4 and backup["extras"]["matchBuild"]["wraith"]
+        assert backup["version"] == 4 and "rapid-rounds" in backup["extras"]["matchBuild"]["wraith"]
+        assert backup["extras"]["quickBuy"]["wraith"][:2] == ["rapid-rounds", "extra-health"]
         assert backup["extras"]["artwork"] is False
         page.evaluate("(b)=>{CompanionUX.validateBackup(b);CompanionUX.restoreExtras(b)}", backup)
         open_utility("Settings",".ux-settings-open")

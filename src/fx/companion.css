@@ -1702,3 +1702,55 @@ html.art-disabled #profile .mb-glyph-pair .mb-fallback-glyph{display:block}
   .layout{max-width:none;margin:0}
   .layout #workspace{max-width:none;margin:0;padding-bottom:clamp(18px,1.5vw,28px)}
 }
+
+
+/* Quick Buy uses the same item art and cream action styling as the Companion shop. */
+#profile .qb-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+#profile .qb-card,#profile .qb-owned{border:1px solid var(--line);border-radius:6px;padding:12px;background:var(--surface)}
+#profile .qb-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#profile .qb-head h3{margin:0;color:var(--game-title);font:800 1.15rem/1.12 var(--game-head);text-transform:uppercase;letter-spacing:.055em}
+#profile .qb-root :is(.qb-head,.qb-footer,.qb-edit-controls,.qb-edit-actions) button,
+#profile .qb-root .qb-item button{min-height:44px}
+#profile .qb-root .qb-note{margin:7px 0 5px;color:var(--muted);font-size:.8rem}
+#profile .qb-root details>summary{display:list-item;align-content:center;min-height:44px;font-weight:700;color:var(--fg)}
+#profile .qb-add{margin:4px 0}
+#profile .qb-search{width:100%;min-height:44px;margin-bottom:5px}
+#profile .qb-item{margin-top:6px;align-items:center;gap:5px;padding:3px 5px 3px 0;overflow:visible}
+#profile .qb-item[data-color="Orange"]{--mb-color:var(--orange)}
+#profile .qb-item[data-color="Green"]{--mb-color:var(--green)}
+#profile .qb-item[data-color="Purple"]{--mb-color:var(--purple)}
+#profile .qb-item.is-next{border-color:var(--game-active);border-left-width:4px}
+#profile .qb-item-main{min-width:0;flex:1}
+#profile .qb-item-art{flex:none}
+#profile .qb-item-art .item-art{width:42px;height:42px;border-radius:4px;border:0;background:transparent}
+#profile .qb-item-label{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+#profile .qb-item-label small{color:var(--muted);font-size:.75rem}
+#profile .qb-root .qb-item .qb-bought.mb-toggle{
+  position:static;display:inline-flex;align-items:center;justify-content:center;
+  width:auto;height:auto;min-height:44px!important;min-width:64px!important;
+  padding:6px 10px!important;border:1px solid var(--line)!important;border-radius:4px!important;
+  background:var(--surface)!important;color:var(--fg);font-size:.82rem
+}
+#profile .qb-root .qb-item.is-next .qb-bought.mb-toggle{background:var(--game-active)!important;color:var(--game-active-text)}
+#profile .qb-root .qb-item .qb-queue{flex:none;padding-inline:8px;font-size:.8rem}
+#profile .qb-edit-actions{display:flex;justify-content:flex-end;gap:4px;flex-wrap:wrap}
+#profile .qb-edit-actions button{padding-inline:7px;font-size:.75rem}
+#profile .qb-edit-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-block:7px}
+#profile .qb-stats{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 9px;margin:10px 0}
+#profile .qb-stats dt{display:flex;min-width:0;align-items:center;gap:8px;font-size:.86rem}
+#profile .qb-stats dd{margin:0;text-align:right;color:var(--game-title);font-weight:750;font-variant-numeric:tabular-nums}
+#profile .qb-stat-icon{width:20px;height:20px;object-fit:contain;flex:none}
+body.light #profile .qb-stat-icon{filter:brightness(.35)}
+html.art-disabled #profile :is(.qb-stat-icon,.qb-item-art){display:none}
+#profile .qb-footer{display:flex;justify-content:flex-end}
+#profile .qb-root .mb-answer{grid-template-columns:auto auto minmax(0,420px)}
+#profile .qb-root button:focus-visible,#profile .qb-root summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:1050px){#profile .qb-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  #profile .qb-item:has(.qb-edit-actions){flex-wrap:wrap}
+  #profile .qb-item .qb-edit-actions{flex-basis:100%}
+  #profile .qb-card{padding:10px}
+  #profile .qb-item-art .item-art{width:36px;height:36px}
+  #profile .qb-root .mb-answer{grid-template-columns:minmax(0,1fr)}
+  #profile .qb-root .mb-answer .mb-answer-card{width:100%}
+}
