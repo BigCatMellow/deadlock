@@ -431,11 +431,18 @@ with sync_playwright() as p:
             assert all(g["check"] for g in geometry), (width,hero,geometry)
             assert rows.evaluate_all("""(rows,desktop)=>{
                 const [a,b,c,d]=rows.map(e=>e.getBoundingClientRect());
-                return desktop?Math.abs(a.top-b.top)<=2&&Math.abs(c.top-d.top)<=2&&b.left>a.right&&c.top>a.bottom:
-                    rows.every((e,i)=>!i||e.getBoundingClientRect().top>rows[i-1].getBoundingClientRect().bottom);
+                return desktop?[b,c,d].every((rect,i)=>Math.abs(rect.top-a.top)<=2&&rect.left>[a,b,c][i].right):
+                    [b,c,d].every((rect,i)=>rect.top>[a,b,c][i].bottom);
             }""",width>760)
             assert rows.locator(":is(.itembtn,.ab-back,.ab-toggle,.ab-inner)").count()==0
             assert page.evaluate("document.documentElement.scrollWidth - innerWidth")<=2
+        if width > 760:
+            layout = page.locator("#profile .proto-ability-cards")
+            for desktop_width, columns in ((1080, 2), (2560, 4)):
+                page.set_viewport_size({"width": desktop_width, "height": height})
+                tracks = layout.evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').map(parseFloat)")
+                assert len(tracks) == columns and max(tracks) <= 320, (desktop_width, tracks)
+            page.set_viewport_size({"width": width, "height": height})
         # Ability details remain accessible without turning the card over.
         page.evaluate("go('hero/wraith/abilities')")
         page.wait_for_function("currentHero?.id==='wraith'")
