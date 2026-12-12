@@ -1076,6 +1076,10 @@ with sync_playwright() as p:
         assert planner.evaluate("""el => el.querySelector('.bp-order').getBoundingClientRect().bottom <=
             el.querySelector('.bp-counters').getBoundingClientRect().top""")
         planner.get_by_role("button", name="Clear draft").click()
+        assert planner.locator(".bp-order-item").count() == 0
+        planner.get_by_role("button", name="Undo last draft change").click()
+        assert planner.locator(".bp-order-item").count() > 0
+        planner.get_by_role("button", name="Clear draft").click()
         goal.get_by_role("button", name="Abilities").click()
         search = planner.get_by_role("searchbox", name="Search build items")
         search.fill("Extra Charge")
@@ -1102,6 +1106,13 @@ with sync_playwright() as p:
         inspector.get_by_role("button", name="Add Rapid Rounds to draft").click()
         planner.get_by_role("button", name="Earlier: Rapid Rounds").click()
         assert planner.locator(".bp-totals dd", has_text="+9%").is_visible()
+        expect(planner.locator(".bp-summary strong")).to_have_text("1,600 souls")
+        goal.get_by_role("button", name="All items").click()
+        search.fill("Extra Spirit")
+        planner.get_by_role("button", name="Quick add Extra Spirit to draft").click()
+        expect(planner.locator(".bp-summary strong")).to_have_text("2,400 souls")
+        planner.get_by_role("button", name="Remove Extra Spirit from draft").first.click()
+        expect(planner.locator(".bp-order-item")).to_have_count(2)
         assert planner.locator(".bp-order-item").evaluate_all("""items=>{
           const [first,second]=items.map(e=>e.getBoundingClientRect());
           return Math.abs(first.top-second.top)<2 && second.left>first.right;

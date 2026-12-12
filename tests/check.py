@@ -133,6 +133,17 @@ if match_build.is_file():
         r = subprocess.run([node, str(ROOT / "tests" / "match-build.test.js")], capture_output=True, text=True)
         check(r.returncode == 0, "match build model tests " + (r.stdout + r.stderr).strip()[:300])
 
+# Build Planner: offline, persisted per hero, cost ledger and build codes covered by node tests.
+build_planner = SRC / "features" / "build-planner.js"
+check(build_planner.is_file() and 'features/build-planner.js" data-fx-src' in html, "build planner included")
+if build_planner.is_file():
+    js = build_planner.read_text(encoding="utf-8")
+    check(not re.search(r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(", js), "build planner makes no network calls")
+    check(js.replace("</script", "<\\/script") in (ROOT / "dist" / "Deadlock_Companion.html").read_text(encoding="utf-8"), "standalone includes current build planner")
+    if node:
+        r = subprocess.run([node, str(ROOT / "tests" / "build-planner.test.js")], capture_output=True, text=True)
+        check(r.returncode == 0, "build planner model tests " + (r.stdout + r.stderr).strip()[:300])
+
 # City art direction: source, host allowlist and standalone checks.
 city_art = SRC / "features" / "city-art.js"
 check(city_art.is_file() and 'features/city-art.js" data-fx-src' in html, "city art layer included")

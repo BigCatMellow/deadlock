@@ -2468,6 +2468,64 @@ html.art-disabled .native-ui-glyph{display:none}
 @supports(mask:url("") center/contain no-repeat){
   html:not(.art-disabled) #profile .bp-order-fallback{display:none}
 }
+/* Build Planner: cost ledger, category mix, quick add, saved builds and build codes. */
+#profile .bp-order-head .bp-actions{align-items:center}
+#profile .bp-start{min-height:44px;max-width:220px}
+#profile .bp-summary{margin:4px 0 0;color:var(--muted)}
+#profile .bp-summary strong{color:var(--fg);font:800 1.05rem/1 var(--game-head);letter-spacing:.03em}
+#profile .bp-mix{display:grid;gap:6px;max-width:560px;margin:8px 0 4px}
+#profile .bp-mix-bar{position:relative;display:flex;height:8px;background:var(--surface2);border-radius:2px;overflow:hidden}
+#profile .bp-mix-part{flex:0 0 var(--bp-share);background:var(--bp-color)}
+#profile .bp-mix-target{position:absolute;inset:0;pointer-events:none}
+#profile .bp-mix-target span{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:var(--fg);opacity:.7}
+#profile .bp-mix-legend{display:flex;flex-wrap:wrap;gap:2px 16px;margin:0;font-size:.82rem}
+#profile .bp-mix-legend dt{display:flex;align-items:center;gap:6px;color:var(--muted)}
+#profile .bp-mix-legend dt::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--bp-color)}
+#profile .bp-mix-legend dd{margin:0 0 0 -10px;font-weight:700;color:var(--fg)}
+#profile .bp-mix-legend dd small{font-weight:400;color:var(--muted)}
+#profile .bp-mix-legend dd[data-off]::after{content:" ▲";color:var(--accent);font-size:.7rem}
+#profile .bp-mix-legend dd[data-off="low"]::after{content:" ▼"}
+#profile .bp-order-item{border-top:3px solid var(--bp-edge,transparent)}
+#profile .bp-order-item[data-color="Orange"]{--bp-edge:var(--orange)}
+#profile .bp-order-item[data-color="Green"]{--bp-edge:var(--green)}
+#profile .bp-order-item[data-color="Purple"]{--bp-edge:var(--purple)}
+#profile .bp-order-item[draggable="true"]{cursor:grab}
+#profile .bp-order-item.is-dragging{opacity:.45}
+#profile .bp-order-item.is-drop{outline:2px dashed var(--accent);outline-offset:2px}
+#profile .bp-order-item.is-absorbed{opacity:.72}
+#profile .bp-order-item.is-covered{outline:1px solid var(--accent)}
+#profile .bp-cost{padding:0 6px 0 27px;color:var(--muted);font-size:.74rem}
+#profile .bp-cost-paid{color:var(--fg);font-weight:700}
+#profile .bp-order-note{padding:2px 6px 0 27px;color:var(--muted);font-size:.72rem;font-style:italic}
+#profile .bp-order-item.is-covered .bp-order-note{color:var(--accent);font-style:normal;font-weight:700}
+#profile .bp-quick{min-height:32px;padding:3px 6px;border:1px solid var(--line,#ffffff26);border-radius:3px;background:transparent;color:var(--fg);font:700 .72rem/1 var(--game-head);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+#profile .bp-quick[aria-pressed="true"]{background:var(--surface2);color:var(--muted)}
+@media(hover:hover){#profile .bp-root .bp-quick:hover{background:var(--bp-hover-bg);color:var(--bp-hover-fg)}}
+#profile .bp-toolbar .bp-tier{min-width:0}
+#profile .bp-threat[data-covered="true"] .bp-threat-state{color:var(--fg);font-weight:700}
+#profile .bp-threat[data-covered="true"] .bp-threat-state::before{content:"✓ "}
+#profile .bp-inspector .bp-actions{align-items:center}
+#profile .bp-library{display:grid;gap:8px}
+#profile :is(.bp-save,.bp-code-row){display:flex;gap:6px;flex-wrap:wrap}
+#profile :is(.bp-save-name,.bp-code,.bp-paste){flex:1;min-width:140px;min-height:44px}
+#profile .bp-build-list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+#profile .bp-build{display:flex;align-items:center;gap:6px;padding:4px 4px 4px 10px;background:var(--surface2);border-radius:3px}
+#profile .bp-build-name{display:grid;flex:1;min-width:0}
+#profile .bp-build-name strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#profile .bp-build-name small{color:var(--muted);font-size:.74rem}
+#profile .bp-share summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--fg);font-weight:700}
+#profile .bp-share[open]{display:grid;gap:6px}
+#profile .bp-code{font-family:ui-monospace,monospace;font-size:.78rem}
+@media(max-width:1000px){
+  #profile .bp-side{display:contents}
+  #profile .bp-totals{order:0}#profile .bp-inspector{order:1}#profile .bp-catalog{order:2}#profile .bp-library{order:3}
+}
+@media(max-width:520px){
+  #profile .bp-start{max-width:none;flex:1 1 100%}
+  #profile .bp-build{flex-wrap:wrap}
+  #profile .bp-build-name{flex-basis:100%}
+  #profile .bp-cost,#profile .bp-order-note{padding-left:6px}
+}
 
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
@@ -8434,9 +8492,83 @@ window.CompanionQuickBuyData = {
 
 </script>
 <script data-fx-src>
-/* Builds sandbox. Only sending the draft to Quick Buy changes the saved queue. */
+/* Builds sandbox. Drafts and saved builds persist per hero; only "Use in Quick Buy" changes the queue. */
 (() => {
   'use strict';
+  const STORE = 'deadlock-build-planner-v1';
+  const PRICES = [0, 800, 1600, 3200, 6400];
+  const COLORS = ['Orange','Green','Purple'];
+  const price = item => PRICES[item?.tier] ?? 0;
+  const unique = values => [...new Set(values)];
+
+  // Walk the draft in buy order. An upgrade bought while its component is held absorbs that
+  // component: the component's price is credited and it no longer takes a slot.
+  function ledger(order, resolve) {
+    const held = new Set(), rows = [], into = new Map();
+    let total = 0;
+    for (const name of unique(order)) {
+      const item = resolve(name);
+      if (!item) continue;
+      const parts = (item.components || []).map(id => resolve(id)?.name).filter(Boolean);
+      const uses = parts.filter(part => held.has(part));
+      const covered = [...held].find(other =>
+        (resolve(other)?.components || []).some(id => resolve(id)?.name === name)) || '';
+      const cost = price(item);
+      const paid = Math.max(0, cost - uses.reduce((sum, part) => sum + price(resolve(part)), 0));
+      for (const part of uses) { held.delete(part); into.set(part, name); }
+      held.add(name);
+      total += paid;
+      rows.push({name, item, cost, paid, uses, covered, total});
+    }
+    for (const row of rows) row.into = into.get(row.name) || '';
+    return {rows, total, held: rows.filter(row => held.has(row.name)).map(row => row.name)};
+  }
+
+  // Share of soul value per category (Weapon, Vitality, Spirit) for the items still held.
+  function mix(held, resolve) {
+    const souls = [0, 0, 0];
+    for (const name of held) {
+      const item = resolve(name);
+      const index = COLORS.indexOf(item?.color);
+      if (index >= 0) souls[index] += price(item);
+    }
+    const sum = souls.reduce((a, b) => a + b, 0);
+    return {souls, share: souls.map(value => sum ? Math.round(value * 100 / sum) : 0)};
+  }
+
+  // Components first (deepest first), then the item, skipping anything already planned.
+  function withComponents(name, order, resolve, seen = new Set()) {
+    const item = resolve(name);
+    if (!item || seen.has(item.name)) return [];
+    seen.add(item.name);
+    const parts = (item.components || []).flatMap(id => {
+      const part = resolve(id);
+      return part ? withComponents(part.name, order, resolve, seen) : [];
+    });
+    return [...parts, ...(order.includes(item.name) ? [] : [item.name])];
+  }
+
+  function encode(heroId, order, resolve) {
+    return 'dlb1:' + heroId + ':' + unique(order).map(name => resolve(name)?.id).filter(Boolean).join(',');
+  }
+  // Accepts a dlb1 code, or a plain list of item names or IDs separated by commas or lines.
+  function decode(text, resolve) {
+    const raw = String(text || '').trim();
+    const code = raw.match(/^dlb1:([a-z0-9-]*):(.*)$/is);
+    const parts = (code ? code[2] : raw).split(/[,;\n]+/).map(part => part.trim()).filter(Boolean);
+    const found = [], unknown = [];
+    for (const part of parts) {
+      const item = resolve(part);
+      if (item) found.push(item.name); else unknown.push(part);
+    }
+    return {hero: code ? code[1] : '', items: unique(found), unknown};
+  }
+
+  if (typeof module === 'object' && module.exports) {
+    module.exports = {ledger, mix, withComponents, encode, decode, PRICES};
+    return;
+  }
+
   const goals = [
     ['all','All items',null],
     ['damage','Damage',/weapon damage|fire rate|bullet damage|headshot|precision|melee|spirit damage|shred/],
@@ -8445,12 +8577,39 @@ window.CompanionQuickBuyData = {
     ['survival','Survival',/health|barrier|defense|armor|resistan|mobility|stamina|cleanse|survival/],
     ['counters','Counters',null]
   ];
+  const styles = [['weapon','Weapon alternative'],['spirit','Spirit alternative'],['vitality','Defensive alternative']];
   const drafts = new Map();
   const categories = {Orange:'Weapon',Green:'Vitality',Purple:'Spirit'};
   const catalog = () => items.filter(item => item.tier >= 1 && item.tier <= 4 && !item.limited);
   const relationTypes = [
     ['from','Builds from'],['into','Upgrades into'],['works','Suggested pairings']
   ];
+  const resolve = ref => (typeof findItem === 'function' ? findItem(ref) : undefined) || I.get(ref);
+  const souls = n => n.toLocaleString() + ' souls';
+
+  function readStore() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORE) || '{}');
+      return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+    } catch { return {}; }
+  }
+  let store = readStore();
+  const toIds = names => unique(names).map(name => resolve(name)?.id).filter(Boolean);
+  const toNames = ids => Array.isArray(ids) ? unique(ids.map(id => resolve(id)?.name).filter(Boolean)) : null;
+  function entry(heroId) {
+    const value = store[heroId];
+    return value && typeof value === 'object' ? value : {};
+  }
+  function persist(heroId, patch) {
+    const next = {...entry(heroId), ...patch};
+    for (const key of Object.keys(next)) if (next[key] === undefined) delete next[key];
+    if (Object.keys(next).length) store[heroId] = next; else delete store[heroId];
+    try { localStorage.setItem(STORE, JSON.stringify(store)); } catch {}
+  }
+  const savedBuilds = heroId => (Array.isArray(entry(heroId).builds) ? entry(heroId).builds : [])
+    .filter(build => build && typeof build.name === 'string')
+    .map(build => ({name: build.name, items: toNames(build.items) || []}));
+
   function node(tag, cls, text) {
     const element = document.createElement(tag);
     if (cls) element.className = cls;
@@ -8461,10 +8620,14 @@ window.CompanionQuickBuyData = {
   function render({hero, plan, command, apply, bonus}) {
     const art = window.CompanionUX;
     const threats = window.CompanionThreats;
-    const saved = drafts.get(hero.id) ?? {
-      order:[...plan], goal:'all', category:'', search:'', selected:'', limit:18
-    };
-    drafts.set(hero.id,saved);
+    if (!drafts.has(hero.id)) {
+      store = readStore();
+      drafts.set(hero.id, {
+        order: toNames(entry(hero.id).draft) ?? [...plan], history: [],
+        goal:'all', category:'', tier:'', search:'', selected:'', limit:18
+      });
+    }
+    const saved = drafts.get(hero.id);
     const box = node('section','bp-root');
     const heading = node('h3','qb-title','Build Planner');
     const counter = node('section','bp-counters');
@@ -8484,16 +8647,22 @@ window.CompanionQuickBuyData = {
     filter.add(new Option('All categories',''));
     for (const [key,label] of Object.entries(categories)) filter.add(new Option(label,key));
     filter.value = saved.category;
+    const tierFilter = node('select','bp-tier');
+    tierFilter.setAttribute('aria-label','Item tier');
+    tierFilter.add(new Option('All tiers',''));
+    for (const tier of [1,2,3,4]) tierFilter.add(new Option('Tier '+tier+' · '+PRICES[tier].toLocaleString(),String(tier)));
+    tierFilter.value = saved.tier;
     const toolbar = node('div','bp-toolbar');
-    toolbar.append(search,filter);
+    toolbar.append(search,filter,tierFilter);
     const results = node('div','bp-results');
     const order = node('section','bp-order');
     const inspector = node('section','bp-inspector');
     const totals = node('div','bp-totals');
+    const library = node('section','bp-library');
     const status = node('p','bp-status');
     status.setAttribute('role','status');
     browser.append(node('h3','qb-title','Browse items'),group,toolbar,results);
-    aside.append(totals,inspector);
+    aside.append(totals,inspector,library);
     layout.append(browser,aside);
     box.append(heading,order,counter,layout,status);
 
@@ -8503,10 +8672,12 @@ window.CompanionQuickBuyData = {
       const goal = goals.find(([id])=>id===saved.goal);
       const tags = item.tags || '';
       return (!saved.category || saved.category===item.color) &&
+        (!saved.tier || String(item.tier)===saved.tier) &&
         (saved.goal==='counters' ? answers.has(item.name) : !goal?.[2] || goal[2].test(tags)) &&
         (!saved.search.trim() || matches(saved.search, item.name + ' ' + tags));
     };
     let answers;
+    let book;
     const describe = item => {
       const reason = answers.get(item.name);
       if (reason) return 'Counters ' + reason.name.toLowerCase();
@@ -8518,10 +8689,18 @@ window.CompanionQuickBuyData = {
       return pair ? 'Pairs with '+pair : '';
     };
     function changeOrder(next, message) {
-      saved.order = next;
+      if (next.join('\n') !== saved.order.join('\n')) {
+        saved.history.push(saved.order);
+        if (saved.history.length > 30) saved.history.shift();
+      }
+      saved.order = unique(next);
+      persist(hero.id,{draft:toIds(saved.order)});
       draw();
       status.textContent = message;
     }
+    const toggleItem = name => saved.order.includes(name)
+      ? changeOrder(saved.order.filter(item=>item!==name),name+' removed.')
+      : changeOrder([...saved.order,name],name+' added.');
     function select(name, focus = true) {
       saved.selected = name;
       drawInspector();
@@ -8552,8 +8731,9 @@ window.CompanionQuickBuyData = {
         const name = node('h4','bp-threat-name');
         name.append(threats.icon(row.id),document.createTextNode(row.name));
         const chosen = row.items.find(item=>saved.order.includes(item));
+        threat.dataset.covered = String(Boolean(chosen));
         threat.append(name,node('p','qb-note',row.from.map(id=>H.get(id).name).join(', ')),
-          node('p','',row.why),node('p','qb-note',chosen ? chosen+' in draft' : 'Needs an answer'));
+          node('p','',row.why),node('p','qb-note bp-threat-state',chosen ? chosen+' in draft' : 'Needs an answer'));
         const options = node('div','bp-links');
         row.items.forEach(item=>options.append(browse(item,item)));
         threat.append(options);
@@ -8575,9 +8755,18 @@ window.CompanionQuickBuyData = {
           badge.setAttribute('aria-hidden','true');
           tile.querySelector('.ux-shop-mat').append(badge);
         }
-        cell.append(tile);
-        const note = [saved.order.includes(item.name)?'In draft':'',reason].filter(Boolean).join(' · ');
-        if (note) cell.append(node('small','bp-reason',note));
+        const planned = saved.order.includes(item.name);
+        const quick = node('button','bp-quick',planned ? '✓ In draft' : '+ Add');
+        quick.type = 'button';
+        quick.setAttribute('aria-pressed',String(planned));
+        quick.setAttribute('aria-label',(planned ? 'Remove '+item.name+' from' : 'Quick add '+item.name+' to')+' draft');
+        quick.addEventListener('click',()=>{
+          toggleItem(item.name);
+          [...results.querySelectorAll('.bp-quick')].find(el=>el.dataset.bpQuick===item.name)?.focus();
+        });
+        quick.dataset.bpQuick = item.name;
+        cell.append(tile,quick);
+        if (reason) cell.append(node('small','bp-reason',reason));
         grid.append(cell);
       }
       return grid;
@@ -8628,31 +8817,148 @@ window.CompanionQuickBuyData = {
       tool.addEventListener('click',action);
       return tool;
     }
+    function startOptions() {
+      const start = node('select','bp-start');
+      start.setAttribute('aria-label','Start draft from');
+      start.add(new Option('Start from…',''));
+      start.add(new Option('Quick Buy queue','queue'));
+      start.add(new Option(hero.name+' guide build','guide'));
+      for (const [key,label] of styles) start.add(new Option(label,'style:'+key));
+      const builds = savedBuilds(hero.id);
+      if (builds.length) {
+        const optgroup = node('optgroup');
+        optgroup.label = 'Saved builds';
+        builds.forEach((build,index)=>optgroup.append(new Option(build.name,'saved:'+index)));
+        start.append(optgroup);
+      }
+      start.addEventListener('change',()=>{
+        const value = start.value;
+        const named = start.selectedOptions[0]?.textContent || '';
+        let next = null;
+        if (value==='queue') next = plan;
+        else if (value==='guide') next = hero.stages.flatMap(stage=>stage.items);
+        else if (value.startsWith('style:')) next = altBuild(hero,value.slice(6)).flatMap(stage=>stage.items);
+        else if (value.startsWith('saved:')) next = builds[Number(value.slice(6))]?.items;
+        if (next) changeOrder(next.filter(name=>I.has(name)),'Draft replaced with '+named+'. Undo is available.');
+        order.querySelector('.bp-start')?.focus();
+      });
+      return start;
+    }
+    function drawMix(held) {
+      const {share,souls:value} = mix(held,resolve);
+      const target = typeof buildRatio==='function' ? buildRatio(hero,typeof buildStyle==='string'?buildStyle:'hybrid') : hero.ratio;
+      const wrap = node('div','bp-mix');
+      const bar = node('div','bp-mix-bar');
+      bar.setAttribute('aria-hidden','true');
+      const legend = node('dl','bp-mix-legend');
+      COLORS.forEach((color,index)=>{
+        const part = node('span','bp-mix-part');
+        part.style.setProperty('--bp-share',share[index]+'%');
+        part.style.setProperty('--bp-color','var(--'+color.toLowerCase()+')');
+        bar.append(part);
+        const gap = share[index]-target[index];
+        const term = node('dt','');
+        term.style.setProperty('--bp-color','var(--'+color.toLowerCase()+')');
+        term.textContent = categories[color];
+        const detail = node('dd','',share[index]+'%');
+        detail.append(node('small','',' / '+target[index]+'% target'));
+        if (value.some(Boolean) && Math.abs(gap)>=15) detail.dataset.off = gap>0 ? 'high' : 'low';
+        legend.append(term,detail);
+      });
+      const marks = node('div','bp-mix-target');
+      marks.setAttribute('aria-hidden','true');
+      let edge = 0;
+      for (const step of target.slice(0,2)) {
+        edge += step;
+        const mark = node('span','');
+        mark.style.left = edge+'%';
+        marks.append(mark);
+      }
+      bar.append(marks);
+      wrap.append(bar,legend);
+      return wrap;
+    }
+    function moveTo(from, to) {
+      if (from===to || to<0 || to>=saved.order.length) return;
+      const next = [...saved.order];
+      const [name] = next.splice(from,1);
+      next.splice(to,0,name);
+      changeOrder(next,name+' moved to position '+(to+1)+'.');
+    }
     function drawOrder() {
       const actions = node('div','bp-actions');
       const use = command('Use in Quick Buy',()=>{
         drafts.delete(hero.id);
+        persist(hero.id,{draft:undefined});
         apply(saved.order);
       },'','',true);
-      const clear = command('Clear draft',()=>changeOrder([],'Draft cleared.'));
+      use.disabled = !saved.order.length;
+      const undo = command('Undo',()=>{
+        const previous = saved.history.pop();
+        if (!previous) return;
+        saved.order = previous;
+        persist(hero.id,{draft:toIds(saved.order)});
+        draw();
+        status.textContent = 'Last change undone.';
+        order.querySelector('[data-bp-undo]:not(:disabled)')?.focus();
+      },'','Undo last draft change');
+      undo.dataset.bpUndo = '';
+      undo.disabled = !saved.history.length;
+      const clear = command('Clear draft',()=>changeOrder([],'Draft cleared. Undo is available.'));
       clear.disabled = !saved.order.length;
-      actions.append(use,clear);
+      actions.append(startOptions(),use,undo,clear);
       const heading = node('div','bp-order-head');
       heading.append(node('h3','qb-title','Planned items'),actions);
       order.replaceChildren(heading);
+      const summary = node('p','bp-summary');
+      const slots = book.held.length;
+      summary.append(node('strong','',souls(book.total)),
+        document.createTextNode(' · '+saved.order.length+(saved.order.length===1?' item':' items')+
+          (slots!==saved.order.length ? ' · '+slots+' held after upgrades' : '')));
+      if (saved.order.length) order.append(summary,drawMix(book.held));
       const list = node('ol','bp-order-list');
-      for (const [index,name] of saved.order.entries()) {
-        const item = I.get(name);
-        const row = node('li','bp-order-item');
+      let dragging = -1;
+      for (const [index,row] of book.rows.entries()) {
+        const {name,item} = row;
+        const li = node('li','bp-order-item');
+        li.dataset.color = item.color;
+        if (row.into) li.classList.add('is-absorbed');
+        if (row.covered) li.classList.add('is-covered');
+        li.draggable = true;
+        li.addEventListener('dragstart',event=>{
+          dragging = index;
+          li.classList.add('is-dragging');
+          event.dataTransfer.effectAllowed = 'move';
+          event.dataTransfer.setData('text/plain',name);
+        });
+        li.addEventListener('dragend',()=>{
+          dragging = -1;
+          list.querySelectorAll('.is-dragging,.is-drop').forEach(el=>el.classList.remove('is-dragging','is-drop'));
+        });
+        li.addEventListener('dragover',event=>{
+          if (dragging<0) return;
+          event.preventDefault();
+          list.querySelectorAll('.is-drop').forEach(el=>el.classList.remove('is-drop'));
+          if (dragging!==index) li.classList.add('is-drop');
+        });
+        li.addEventListener('drop',event=>{
+          event.preventDefault();
+          if (dragging>=0) moveTo(dragging,index);
+        });
         const open = browse(name,name);
         open.innerHTML = itemArt(item);
         open.append(node('span','',name));
+        const cost = node('small','bp-cost');
+        cost.append(node('span','bp-cost-paid',item.tier===5 ? 'Brawl legendary' : row.paid.toLocaleString()));
+        if (row.uses.length) cost.title = 'Uses '+row.uses.join(' and ')+': '+row.cost.toLocaleString()+' minus component credit';
+        cost.append(document.createTextNode(' · Σ '+row.total.toLocaleString()));
+        const note = row.covered ? 'Already in '+row.covered
+          : row.into ? 'Becomes '+row.into
+          : row.uses.length ? 'Upgrades '+row.uses.join(', ') : '';
         const controls = node('div','bp-order-actions');
         for (const [offset,label] of [[-1,'Earlier'],[1,'Later']]) {
           const move = orderTool(offset<0?'←':'→',label+': '+name,()=>{
-            const next = [...saved.order];
-            [next[index],next[index+offset]] = [next[index+offset],next[index]];
-            changeOrder(next,name+' moved '+label.toLowerCase()+'.');
+            moveTo(index,index+offset);
             order.querySelector(`[data-bp-order="${index+offset}"] [data-bp-move="${offset}"]:not(:disabled)`)?.focus();
           });
           move.dataset.bpMove = offset;
@@ -8660,16 +8966,18 @@ window.CompanionQuickBuyData = {
           controls.append(move);
         }
         controls.append(orderTool('×','Remove '+name+' from draft',()=>{
-          changeOrder(saved.order.filter(item=>item!==name),name+' removed.');
+          changeOrder(saved.order.filter(item=>item!==name),name+' removed. Undo is available.');
           order.querySelector('[data-bp-order="'+index+'"] .bp-link, .bp-actions button:not(:disabled)')?.focus();
         }));
         const number = node('span','bp-order-number',String(index+1));
         number.setAttribute('aria-hidden','true');
-        row.dataset.bpOrder = index;
-        row.append(number,open,controls);
-        list.append(row);
+        li.dataset.bpOrder = index;
+        li.append(number,open,cost);
+        if (note) li.append(node('small','bp-order-note',note));
+        li.append(controls);
+        list.append(li);
       }
-      order.append(saved.order.length ? list : node('p','qb-note','Browse items to start a draft.'));
+      order.append(saved.order.length ? list : node('p','qb-note','Browse items to start a draft, or pick a starting build above.'));
     }
     function drawInspector() {
       inspector.replaceChildren();
@@ -8678,23 +8986,32 @@ window.CompanionQuickBuyData = {
       title.tabIndex = -1;
       inspector.append(title);
       if (!item) {
-        inspector.append(node('p','qb-note','Choose an item to see its upgrade path and suggested pairings.'));
+        inspector.append(node('p','qb-note','Choose an item to see its cost, upgrade path and suggested pairings.'));
         return;
       }
-      const add = command('Add to draft',()=>{
-        changeOrder([...saved.order,item.name],item.name+' added.');
+      const planned = saved.order.includes(item.name);
+      const add = command(planned ? 'Remove from draft' : 'Add to draft',()=>{
+        toggleItem(item.name);
         inspector.querySelector('h3').focus();
-      },'bp-add','Add '+item.name+' to draft');
-      add.disabled = saved.order.includes(item.name);
-      if (add.disabled) {
-        add.textContent = 'In draft';
-        add.setAttribute('aria-label',item.name+' is in draft');
-      }
+      },'bp-add',(planned ? 'Remove '+item.name+' from' : 'Add '+item.name+' to')+' draft');
+      const path = withComponents(item.name,saved.order,resolve);
+      const chain = command('Add with components',()=>{
+        changeOrder([...saved.order,...path],path.join(', ')+' added.');
+        inspector.querySelector('h3').focus();
+      },'bp-add-path','Add '+item.name+' with '+(path.length-1)+' missing component'+(path.length===2?'':'s'));
       const back = command('Back to items',()=>{
         const tile = [...results.querySelectorAll('[data-bp-item]')].find(el=>el.dataset.bpItem===item.name);
         (tile || search).focus();
       },'bp-return');
-      inspector.append(node('p','qb-note',categories[item.color]+' · Tier '+item.tier),node('p','',item.effect),add,back);
+      const row = book.rows.find(entry=>entry.name===item.name);
+      const credit = row?.uses.length ? row.paid.toLocaleString()+' after '+row.uses.join(', ') : '';
+      inspector.append(node('p','qb-note',categories[item.color]+' · '+(item.tier===5?'Brawl legendary':'Tier '+item.tier+' · '+souls(price(item)))+(credit?' · '+credit:'')),
+        node('p','',item.effect));
+      const buttons = node('div','bp-actions');
+      buttons.append(add);
+      if (path.length>1 && !planned) buttons.append(chain);
+      buttons.append(back);
+      inspector.append(buttons);
       const links = relations(item.name);
       for (const [key,label] of relationTypes) {
         if (!links?.[key]?.length) continue;
@@ -8705,16 +9022,95 @@ window.CompanionQuickBuyData = {
       }
       artRefresh();
     }
+    function drawLibrary() {
+      const builds = savedBuilds(hero.id);
+      library.replaceChildren(node('h3','qb-title','Saved builds'));
+      const form = node('form','bp-save');
+      const name = node('input','bp-save-name');
+      name.type = 'text';
+      name.maxLength = 40;
+      name.placeholder = 'Name this draft';
+      name.setAttribute('aria-label','Saved build name');
+      const save = command('Save draft',()=>{},'','Save draft as a named build');
+      save.type = 'submit';
+      save.disabled = !saved.order.length;
+      form.append(name,save);
+      form.addEventListener('submit',event=>{
+        event.preventDefault();
+        if (!saved.order.length) return;
+        const label = name.value.trim() || hero.name+' build '+(builds.length+1);
+        const next = builds.filter(build=>build.name!==label);
+        next.unshift({name:label,items:saved.order});
+        persist(hero.id,{builds:next.slice(0,12).map(build=>({name:build.name,items:toIds(build.items)}))});
+        drawLibrary();
+        drawOrder();
+        status.textContent = 'Saved "'+label+'".';
+        library.querySelector('.bp-save-name')?.focus();
+      });
+      library.append(form);
+      if (!builds.length) library.append(node('p','qb-note','Save drafts here to compare builds or keep variants for different matchups.'));
+      const list = node('ul','bp-build-list');
+      builds.forEach((build,index)=>{
+        const li = node('li','bp-build');
+        const value = ledger(build.items,resolve).total;
+        const text = node('span','bp-build-name');
+        text.append(node('strong','',build.name),node('small','',build.items.length+' items · '+souls(value)));
+        const load = command('Load',()=>changeOrder(build.items,'Loaded "'+build.name+'". Undo is available.'),'','Load '+build.name);
+        const remove = command('Delete',()=>{
+          persist(hero.id,{builds:builds.filter((_,i)=>i!==index).map(b=>({name:b.name,items:toIds(b.items)}))});
+          drawLibrary();
+          drawOrder();
+          status.textContent = 'Deleted "'+build.name+'".';
+          library.querySelector('.bp-save-name')?.focus();
+        },'','Delete '+build.name);
+        li.append(text,load,remove);
+        list.append(li);
+      });
+      if (builds.length) library.append(list);
+
+      const share = node('details','bp-share');
+      share.append(node('summary','','Share or import'));
+      const code = node('input','bp-code');
+      code.readOnly = true;
+      code.value = encode(hero.id,saved.order,resolve);
+      code.setAttribute('aria-label','Build code for this draft');
+      const copy = command('Copy code',async ()=>{
+        code.select();
+        try { await navigator.clipboard.writeText(code.value); status.textContent = 'Build code copied.'; }
+        catch { status.textContent = 'Build code selected. Copy it with Ctrl+C.'; }
+      });
+      const paste = node('input','bp-paste');
+      paste.type = 'text';
+      paste.placeholder = 'Paste a build code or item names';
+      paste.setAttribute('aria-label','Build code to import');
+      const load = command('Import',()=>{
+        const result = decode(paste.value,resolve);
+        if (!result.items.length) { status.textContent = 'No items recognised in that code.'; paste.focus(); return; }
+        const other = result.hero && result.hero!==hero.id ? H.get(result.hero)?.name : '';
+        changeOrder(result.items,'Imported '+result.items.length+' items'+(other?' from a '+other+' build':'')+
+          (result.unknown.length ? '. Skipped: '+result.unknown.join(', ') : '')+'. Undo is available.');
+      });
+      const codeRow = node('div','bp-code-row');
+      codeRow.append(code,copy);
+      const pasteRow = node('div','bp-code-row');
+      pasteRow.append(paste,load);
+      share.append(codeRow,pasteRow);
+      library.append(share);
+    }
     function draw() {
       const rows = threats.analyseTeam();
       answers = new Map();
       for (const row of rows) for (const item of row.items) {
         if (!answers.has(item)) answers.set(item,row);
       }
+      book = ledger(saved.order,resolve);
       drawCounters(rows);
       drawCatalog();
       drawOrder();
       drawInspector();
+      const open = library.querySelector('.bp-share')?.open;
+      drawLibrary();
+      if (open) library.querySelector('.bp-share').open = true;
       totals.replaceChildren(bonus(saved.order));
       artRefresh();
     }
@@ -8728,6 +9124,7 @@ window.CompanionQuickBuyData = {
     }
     search.addEventListener('input',()=>{saved.search=search.value;saved.limit=18;drawCatalog()});
     filter.addEventListener('change',()=>{saved.category=filter.value;saved.limit=18;drawCatalog()});
+    tierFilter.addEventListener('change',()=>{saved.tier=tierFilter.value;saved.limit=18;drawCatalog()});
     draw();
     return box;
   }
