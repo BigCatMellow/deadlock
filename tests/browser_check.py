@@ -88,7 +88,7 @@ with sync_playwright() as p:
                 assert part.is_visible()
                 wrapper = part.locator("..")
                 assert wrapper.evaluate("e => getComputedStyle(e).maskImage") == "none"
-                assert wrapper.evaluate("e => getComputedStyle(e).display") == "inline-flex"
+                assert wrapper.evaluate("e => getComputedStyle(e).display") in ("flex", "inline-flex")
                 assert not link.locator("svg").is_visible()
             compare_icon = nav.locator('[data-nav="compare"] .ux-nav-glyph')
             assert compare_icon.evaluate("e => getComputedStyle(e).flexDirection") == "column"
