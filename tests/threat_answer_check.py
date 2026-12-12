@@ -36,7 +36,7 @@ with sync_playwright() as p:
         # Tabs: Abilities, Builds, Overview.
         check(page.locator("#profile .tabbar button").evaluate_all("bs => bs.map(b => b.dataset.tab)") == ["abilities", "builds", "overview"], f"{tag} tabs are Abilities, Builds, Overview")
         # Empty team: one + slot and a short hint; the usual Buy next stays.
-        check(page.locator(".mb-team .mb-slot").count() == 1 and page.locator(".mb-threat-hint").is_visible() and page.locator(".mb-next").count() == 1, f"{tag} empty team shows one + slot, a hint and Buy next")
+        check(page.locator(".mb-team .mb-slot").count() == 1 and page.locator(".mb-threat-hint").is_visible() and page.locator(".qb-shop").count() == 1, f"{tag} empty team shows one + slot, a hint and Quick Buy")
         # Pick the whole team in one go: tap Seven, Paige and Dynamo, then Done.
         page.locator(".mb-team .mb-slot:not(.is-on)").click()
         page.locator("#ux-team").wait_for(state="visible")
@@ -48,14 +48,14 @@ with sync_playwright() as p:
         team_picker(page, ["Dynamo"])
         page.wait_for_function("document.querySelectorAll('.mb-team .mb-slot.is-on').length === 3")
         check(page.evaluate("JSON.parse(localStorage.getItem('deadlock-enemy-team-v1')).team") == ["seven", "paige", "dynamo"], f"{tag} team is saved")
-        # The answer replaces Buy next: biggest threat -> its item, with a short reason.
+        # The counter answer stays available below the purchase list.
         ans = page.evaluate("""() => { const a = document.querySelector('.mb-answer'); return a && {
           threat: a.querySelector('.mb-threat-what b').textContent, from: a.querySelectorAll('.mb-threat-src .mb-face').length,
           item: a.querySelector('.mb-answer-card [data-item]').dataset.item, why: a.querySelector('.mb-answer-card .mb-effect')?.textContent,
-          next: document.querySelectorAll('.mb-next').length, line: document.querySelector('.mb-build-line')?.textContent,
+          queue: document.querySelectorAll('.qb-shop .qb-item.is-next').length,
           top: a.getBoundingClientRect().top + scrollY, cardW: a.querySelector('.mb-answer-card').getBoundingClientRect().width }; }""")
         check(ans and ans["threat"] == "Spirit" and ans["from"] == 3 and ans["item"] == "Spirit Resilience" and ans["why"] == "Take less spirit damage", f"{tag} biggest threat and its answer ({ans})")
-        check(ans["next"] == 0 and "Your build" in ans["line"] and "Next" in ans["line"], f"{tag} the build shrinks to one line with the next item")
+        check(ans["queue"] == 1, f"{tag} the counter advice leaves the Quick Buy queue available")
         also = page.locator(".mb-also-item")
         names = also.evaluate_all("bs => bs.map(b => b.querySelector('.mb-also-name').textContent)")
         check(len(names) >= 2 and "Healing" in names and "Stuns" in names, f"{tag} the other threats are one tap away ({names})")
@@ -106,7 +106,7 @@ with sync_playwright() as p:
         page.locator("[data-match-reset]").click()
         page.locator(".pol-confirm .pol-c-ok").click()
         page.wait_for_function("document.querySelectorAll('.mb-team .mb-slot.is-on').length === 0")
-        check(page.locator(".mb-next").count() == 1, f"{tag} Reset match clears the enemy team and brings back Buy next")
+        check(page.locator(".qb-shop").count() == 1, f"{tag} Reset match clears the enemy team and preserves Quick Buy")
         # Overview is last and keeps the hero's tip against opponents.
         page.evaluate("go('hero/haze/overview')")
         page.wait_for_function("profileTab === 'overview'")

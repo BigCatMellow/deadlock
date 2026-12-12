@@ -1,227 +1,366 @@
-/* Match build tracker. Additive UI; existing build lists remain the source of truth. */
+/* Quick Buy uses the existing hero builds and item details. Purchases are marked manually. */
 (() => {
   'use strict';
-  const STORAGE='deadlock-match-build-v2', LEGACY_STORAGE='deadlock-match-build-v1';
-  const COLORS=['Orange','Green','Purple'], LABELS=['Weapon','Vitality','Spirit'];
-  const PAINT=['#efa64a','#82d5a0','#b495ed'];
-  const unique=values=>[...new Set(values)];
-  // Rank only within the same progression stage, preserving the source order on ties.
-  function rankStage(names,lookup,score=()=>0){
-    const rows=unique(names).map(name=>{
-      const item=lookup(name),value=item?score(item):NaN;
-      return {name,score:Number.isFinite(value)?value:-Infinity};
-    }).sort((a,b)=>b.score-a.score);
-    const best=rows[0]?.score;
-    return rows.map(r=>({name:r.name,priority:Number.isFinite(r.score)&&r.score===best}));
+  const OWNED = 'deadlock-match-build-v2';
+  const LEGACY = 'deadlock-match-build-v1';
+  const QUEUE = 'deadlock-quick-buy-v1';
+  const unique = values => [...new Set(values)];
+  const owns = (table, key) => Object.hasOwn(table, key);
+
+  function convertMarks(raw, roster, resolve, key) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+    return Object.fromEntries(roster.filter(h => Array.isArray(raw[h.id])).map(h => [
+      h.id, unique(raw[h.id].map(ref => typeof ref === 'string' ? resolve(ref)?.[key] : undefined).filter(Boolean))
+    ]));
   }
-  function buildModel(stages,marked,lookup,score){
-    const names=unique(stages.flatMap(s=>s.items));
-    const owned=new Set(marked.filter(n=>lookup(n)));
-    const complete=names.filter(n=>owned.has(n));
-    const missing=names.filter(n=>!owned.has(n));
-    const counts=COLORS.map(c=>[...owned].filter(n=>lookup(n)?.color===c).length);
-    const first=stages.find(s=>s.items.some(n=>!owned.has(n)&&lookup(n)));
-    return {names,complete,missing,counts,extra:[...owned].filter(n=>!names.includes(n)),next:first?rankStage(first.items.filter(n=>!owned.has(n)&&lookup(n)),lookup,score).slice(0,3).map(r=>r.name):[],nextLabel:first?.label||''};
+
+  function activeQueue(stages, custom, bought, lookup) {
+    const planned = custom ?? stages.flatMap(stage => stage.items);
+    const owned = new Set(bought);
+    return unique(planned).filter(name => lookup(name) && !owned.has(name));
   }
-  function toggleOwned(marked,name){
-    return marked.includes(name)?marked.filter(n=>n!==name):[...marked,name];
+
+  function itemBonuses(selection, snapshot) {
+    const rows = new Map();
+    let uncovered = 0;
+    for (const id of unique(selection)) {
+      const bonuses = snapshot.items[id];
+      if (!bonuses) { uncovered++; continue; }
+      for (const [key, value] of bonuses) {
+        if (!snapshot.definitions[key] || !Number.isFinite(value)) continue;
+        if (!rows.has(key)) rows.set(key, []);
+        rows.get(key).push(value);
+      }
+    }
+    return {rows, uncovered};
   }
-  function convertMarks(raw,roster,resolve,key){
-    if(!raw||typeof raw!=='object'||Array.isArray(raw))return {};
-    const entries=roster.filter(h=>Array.isArray(raw[h.id])).map(h=>[
-      h.id,unique(raw[h.id].map(ref=>typeof ref==='string'?resolve(ref)?.[key]:undefined).filter(Boolean))
-    ]);
-    return Object.fromEntries(entries);
+
+  if (typeof module === 'object' && module.exports) {
+    module.exports = {convertMarks, activeQueue, itemBonuses};
+    return;
   }
-  function ring(values,total){
-    if(!total)return 'var(--line)';
-    let offset=0;
-    const parts=values.map((n,i)=>{let from=offset;offset+=n/total*100;return PAINT[i]+' '+from+'% '+offset+'%'});
-    if(offset<99.999)parts.push('var(--line) '+offset+'% 100%');
-    return 'conic-gradient('+parts.join(',')+')';
+
+  function read(key, fallback = '{}') {
+    try { return convertMarks(JSON.parse(localStorage.getItem(key) ?? fallback), heroes, findItem, 'name'); }
+    catch { return {}; }
   }
-  // Pure helpers are exposed only to the repository's test harness.
-  if(typeof module==='object'&&module.exports){module.exports={buildModel,rankStage,toggleOwned,ring,convertMarks};return}
-  let saved={};
-  try{
-    const raw=JSON.parse(localStorage.getItem(STORAGE)??localStorage.getItem(LEGACY_STORAGE)??'{}');
-    saved=convertMarks(raw,heroes,findItem,'name');
-  }catch{}
-  let missingOnly=false, liveRoot=null, livePanel=null, liveKey='', settleTimer=null;
-  const SETTLE_MS=1000;
-  const savedIds=()=>convertMarks(saved,heroes,findItem,'id');
-  function persistMatch(){try{localStorage.setItem(STORAGE,JSON.stringify(savedIds()))}catch{}}
-  window.companionMatchData={
-    get:()=>JSON.parse(JSON.stringify(saved)),
-    backup:savedIds,
-    set:value=>{saved=convertMarks(value,heroes,findItem,'name');persistMatch();if(liveRoot?.isConnected)render(liveRoot)}
+  function write(key, table) {
+    try { localStorage.setItem(key, JSON.stringify(convertMarks(table, heroes, findItem, 'id'))); }
+    catch {}
+  }
+  const legacy = (() => { try { return localStorage.getItem(LEGACY) || '{}'; } catch { return '{}'; } })();
+  let bought = read(OWNED, legacy);
+  let plans = read(QUEUE);
+  let root = null;
+  let mountedKey = '';
+  let mountedHero = '';
+  let edit = false;
+  let plannedBonuses = false;
+  let query = '';
+  const snapshot = window.CompanionQuickBuyData;
+  const category = {Orange:'Weapon', Green:'Vitality', Purple:'Spirit'};
+  const prices = [0, 800, 1600, 3200, 6400];
+  const getPlan = (hero, stages) => plans[hero.id] ?? unique(stages.flatMap(stage => stage.items)).filter(name => I.has(name));
+
+  window.companionMatchData = {
+    get: () => JSON.parse(JSON.stringify(bought)),
+    backup: () => convertMarks(bought, heroes, findItem, 'id'),
+    backupQueue: () => convertMarks(plans, heroes, findItem, 'id'),
+    set: (old, queue) => {
+      bought = convertMarks(old, heroes, findItem, 'name');
+      if (queue !== undefined) plans = convertMarks(queue, heroes, findItem, 'name');
+      write(OWNED, bought);
+      write(QUEUE, plans);
+      if (root?.isConnected) render();
+    }
   };
-  function make(tag,cls,text){
-    const node=document.createElement(tag);node.className=cls||'';node.dataset.fx='match-build';
-    if(text!==undefined)node.textContent=text;return node;
+
+  function node(tag, cls = '', text) {
+    const el = document.createElement(tag);
+    el.className = cls;
+    el.dataset.fx = 'match-build';
+    if (text !== undefined) el.textContent = text;
+    return el;
   }
-  // Styles are loaded once from fx/companion.css before rendering.
-  function button(label,cls,handler){
-    const b=make('button',cls,label);b.type='button';b.addEventListener('click',handler);return b;
+  function button(text, action, cls = '', label = '') {
+    const el = node('button', cls, text);
+    el.type = 'button';
+    if (label) el.setAttribute('aria-label', label);
+    el.addEventListener('click', action);
+    return el;
   }
-  const tierText=item=>item.tier===5?'Legend':'T'+item.tier;
-  // Item cards borrow the ability cards' concepts: a framed mat with a big icon, the
-  // name in a solid band, the tier on the frame line. kind 'card' is a build pick,
-  // kind 'tile' is a compact "more options" entry.
-  function itemCard(name,marked,group,{kind='card',priority=null,brief=false,note=''}={}){
-    const item=I.get(name),label=item?LABELS[COLORS.indexOf(item.color)]:'';
-    const card=make('div','mb-item mb-'+kind+(marked?' is-owned':'')+(priority?' is-best':''));
-    card.style.setProperty('--mb-color',PAINT[COLORS.indexOf(item?.color)]||'var(--line)');
-    // The card opens the item's details (which offer Mark as owned); the corner circle
-    // marks it owned directly.
-    const toggle=button('', 'mb-toggle',()=>{
-      if(!item)return;
-      saved[currentHero.id]=toggleOwned(saved[currentHero.id]||[],name);persistMatch();
-      const nowOwned=(saved[currentHero.id]||[]).includes(name),stagesNow=buildStyle==='hybrid'?currentHero.stages:altBuild(currentHero,buildStyle);
-      const m=buildModel(stagesNow,saved[currentHero.id]||[],n=>I.get(n));
-      // Show the new state on every copy of this item right away, then hold the layout
-      // for a moment so the player sees the tick before cards move or hide.
-      for(const t of liveRoot.querySelectorAll('.mb-toggle[data-match-name]')){
-        if(t.dataset.matchName!==name)continue;
-        t.setAttribute('aria-pressed',String(nowOwned));t.setAttribute('aria-label',(nowOwned?'Remove from owned: ':'Mark as owned: ')+name);
-        const c=t.closest('.mb-item');c.classList.toggle('is-owned',nowOwned);c.classList.add('mb-just');
-        const mark=t.querySelector('.mb-check');if(mark)mark.textContent=nowOwned?'✓':'';
+  function focusControl(el, key) {
+    el.dataset.qbFocus = key;
+    return el;
+  }
+  function focusAfter(key) {
+    if (!key) return;
+    const options = [...root.querySelectorAll('[data-qb-focus]')];
+    const available = el => !el.disabled && el.getClientRects().length > 0;
+    (options.find(el => el.dataset.qbFocus === key && available(el)) ||
+      options.find(el => el.dataset.qbFocus === 'add' && available(el)))?.focus({preventScroll:true});
+  }
+
+  function mark(name, hero, stages, image, focus) {
+    const owned = new Set(bought[hero.id] || []);
+    const nowOwned = !owned.delete(name);
+    if (nowOwned) owned.add(name);
+    bought[hero.id] = [...owned];
+    write(OWNED, bought);
+    const plan = getPlan(hero, stages);
+    const done = plan.filter(item => owned.has(item)).length;
+    document.dispatchEvent(new CustomEvent('companion:owned', {
+      detail: {hero:hero.id, heroName:hero.name, style:'Quick Buy', name, owned:nowOwned, done, total:plan.length, img:image}
+    }));
+    window.CompanionItemTips?.hide();
+    render(focus);
+  }
+
+  function itemRow(item, hero, stages, mode, note = '') {
+    const owned = (bought[hero.id] || []).includes(item.name);
+    const row = node('div', 'qb-item mb-item' + (owned ? ' is-owned' : ''));
+    row.dataset.itemId = item.id;
+    row.dataset.color = item.color;
+    row.dataset.tipOwner = '';
+    const open = button('', () => {}, 'qb-item-main mb-open', item.name + '. Show details');
+    open.dataset.item = item.name;
+    open.dataset.tipHover = 'off';
+    const art = node('span', 'qb-item-art');
+    art.setAttribute('aria-hidden','true');
+    art.innerHTML = itemArt(item);
+    const text = node('span','qb-item-label');
+    const price = item.tier === 5 ? 'Brawl legendary' : (prices[item.tier]?.toLocaleString() || '') + ' souls';
+    text.append(node('strong','',item.name),node('small','',category[item.color] + ' · ' + price));
+    if (note) text.append(node('small','mb-effect',note));
+    open.append(art,text);
+
+    const toggle = focusControl(button(owned ? 'Undo' : 'Bought', () => {
+      mark(item.name,hero,stages,art.querySelector('img')?.currentSrc || '',owned ? 'add' : 'next');
+    },'qb-bought mb-toggle', (owned ? 'Undo purchase of ' : 'Mark bought: ') + item.name), mode==='next'?'next':'buy-'+item.id);
+    toggle.dataset.matchName = item.name;
+    toggle.dataset.tipOwn = '';
+    toggle.setAttribute('aria-pressed', String(owned));
+    row.append(open,toggle);
+    return row;
+  }
+
+  function panel(cls, label, openPanels) {
+    const details = node('details', cls);
+    details.dataset.qbPanel = cls;
+    details.open = openPanels.has(cls);
+    details.append(node('summary','',label));
+    return details;
+  }
+
+  function paintResults(container, hero, stages, plan, owned) {
+    container.replaceChildren();
+    if (query.trim().length < 2) return;
+    const text = query.trim().toLowerCase();
+    const hits = items.filter(item => item.name.toLowerCase().includes(text))
+      .sort((a,b) => Number(!a.name.toLowerCase().startsWith(text)) - Number(!b.name.toLowerCase().startsWith(text)) ||
+        a.name.localeCompare(b.name)).slice(0,6);
+    if (!hits.length) { container.append(node('p','qb-note','No items match.')); return; }
+    for (const item of hits) {
+      const row = itemRow(item,hero,stages,'search');
+      if (!owned.has(item.name) && !plan.includes(item.name)) {
+        const add = button('Queue', () => {
+          plans[hero.id] = [item.name,...plan];
+          write(QUEUE,plans);
+          query = '';
+          container.closest('details').open = false;
+          render('next');
+        },'qb-queue', 'Queue ' + item.name);
+        row.insertBefore(add,row.lastChild);
       }
-      const card=toggle.closest('.mb-item'),hero=currentHero.id,root=liveRoot;
-      clearTimeout(settleTimer);
-      settleTimer=setTimeout(()=>{settleTimer=null;if(root.isConnected&&currentHero?.id===hero)render(root,{name,group})},SETTLE_MS);
-      const styleName=document.getElementById('profileStyle')?.selectedOptions?.[0]?.textContent||'';
-      document.dispatchEvent(new CustomEvent('companion:owned',{detail:{hero:currentHero.id,heroName:currentHero.name,style:styleName,name,owned:nowOwned,done:m.complete.length,total:m.names.length,img:card?.querySelector('img')?.currentSrc||''}}));
+      container.append(row);
+    }
+    artRefresh();
+  }
+
+  function renderBonus(ids, total, openPanels) {
+    const section = node('section','qb-card qb-bonuses');
+    const title = node('h3','','Item bonuses');
+    const control = focusControl(button(plannedBonuses ? 'Show bought' : 'Include queue', () => {
+      plannedBonuses = !plannedBonuses;
+      render('bonus-mode');
+    },'',plannedBonuses ? 'Show bought bonuses' : 'Include queued bonuses'),'bonus-mode');
+    control.setAttribute('aria-pressed',String(plannedBonuses));
+    const head = node('div','qb-head');
+    head.append(title,control);
+    section.append(head,node('p','qb-note',plannedBonuses ? 'Bought + queued items' : total + ' bought'));
+    const stats = itemBonuses(ids,snapshot);
+    const list = node('dl','qb-stats');
+    const special = node('dl','qb-stats');
+    for (const [key,[text,unit,icon,additive]] of Object.entries(snapshot.definitions)) {
+      const values = stats.rows.get(key);
+      if (!values?.length) continue;
+      const group = additive ? list : special;
+      const name = node('dt');
+      const iconKey = 'qb-icon:'+icon;
+      const vector = node('img','qb-stat-icon');
+      vector.alt = '';
+      const embedded = artEmbedded[iconKey];
+      vector.src = embeddedSvg(embedded) ? embedded : '../docs/wiki/art/game/companion-ui/property-icons/'+icon+'.svg';
+      name.append(vector,document.createTextNode(text));
+      const format = n => (n > 0 ? '+' : '') + Number(n.toFixed(2)).toLocaleString() + unit;
+      const value = additive ? format(values.reduce((a,b) => a+b,0)) : values.map(format).join(' · ');
+      group.append(name,node('dd','',value));
+    }
+    if (list.children.length) section.append(list);
+    if (special.children.length) {
+      const details = panel('qb-separate','Bonuses shown per item',openPanels);
+      details.append(special);
+      section.append(details);
+    }
+    if (!list.children.length && !special.children.length) {
+      section.append(node('p','qb-note',ids.length ? 'No supported passive bonuses for these items.' : 'Mark a purchase to see its bonuses.'));
+    }
+    if (stats.uncovered) section.append(node('p','qb-note',stats.uncovered + (stats.uncovered===1 ? ' item has' : ' items have') + ' no bonus data in this snapshot.'));
+    const note = node('p','qb-note','Item bonuses only. Excludes procs, imbues, and investment bonuses. ');
+    const source = node('a','','Stat data');
+    source.href = snapshot.source;
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    note.append(source);
+    section.append(note);
+    return section;
+  }
+
+  function render(focus) {
+    if (!root?.isConnected || !currentHero || profileTab !== 'builds') return;
+    const hero = currentHero;
+    const stages = buildStyle === 'hybrid' ? hero.stages : altBuild(hero,buildStyle);
+    const plan = getPlan(hero,stages);
+    const marked = bought[hero.id] || [];
+    const owned = new Set(marked);
+    const pending = activeQueue(stages,plan,marked,name => I.get(name));
+    const openPanels = new Set([...root.querySelectorAll('details[open][data-qb-panel]')].map(el => el.dataset.qbPanel));
+    const approach = root.querySelector('#profileStyle')?.closest('label') || document.getElementById('profileStyle')?.closest('label');
+
+    const layout = node('div','qb-layout');
+    const queue = node('section','qb-card qb-shop');
+    const head = node('div','qb-head');
+    const toggleEdit = focusControl(button(edit ? 'Done' : 'Edit queue', () => {
+      edit = !edit;
+      render('edit');
+    },'',edit ? 'Done editing queue' : ''),'edit');
+    toggleEdit.setAttribute('aria-pressed',String(edit));
+    head.append(node('h3','','Quick Buy'),toggleEdit);
+    queue.append(head);
+    if (edit) {
+      const controls = node('div','qb-edit-controls');
+      if (approach) controls.append(approach);
+      if (owns(plans,hero.id)) controls.append(button('Restore suggested queue',() => {
+        delete plans[hero.id];write(QUEUE,plans);render('edit');
+      }));
+      queue.append(controls);
+    } else if (approach) {
+      const hidden = node('div');
+      hidden.hidden = true;
+      hidden.append(approach);
+      queue.append(hidden);
+    }
+
+    const add = panel('qb-add','Add an item',openPanels);
+    focusControl(add.firstChild,'add');
+    const search = node('input','qb-search');
+    search.type = 'search';
+    search.placeholder = 'Search by item name';
+    search.setAttribute('aria-label','Search Quick Buy items');
+    search.value = query;
+    const results = node('div','qb-results');
+    search.addEventListener('input',() => {query=search.value;paintResults(results,hero,stages,plan,owned)});
+    add.addEventListener('toggle',() => {
+      if (add.open && add.isConnected && document.activeElement === add.firstChild) search.focus();
     });
-    toggle.dataset.matchName=name;toggle.dataset.matchGroup=group;toggle.dataset.tipOwn='';toggle.setAttribute('aria-pressed',String(marked));
-    toggle.setAttribute('aria-label',(marked?'Remove from owned: ':'Mark as owned: ')+name);
-    const check=make('span','mb-check',marked?'✓':'');check.setAttribute('aria-hidden','true');toggle.append(check);
-    const open=button('', 'mb-open',()=>{});
-    if(item){open.dataset.item=name;open.dataset.tipHover='off';open.setAttribute('aria-label',name+', '+(item.tier===5?'Legendary':'Tier '+item.tier)+' '+label+(priority?', best fit':'')+(marked?', owned':'')+'. Show details')}
-    const art=make('span','mb-art');art.setAttribute('aria-hidden','true');if(item){art.innerHTML=itemArt(item);art.append(make('span','mb-num',item.tier===5?'L':'T'+item.tier))}else art.textContent='—';
-    const title=make('span','mb-name');title.append(make('span','mb-label',name));
-    if(kind==='tile'&&item)title.append(make('small','mb-meta',tierText(item)+' · '+label));
-    if(note&&item)title.append(make('small','mb-effect',note));
-    else if(brief&&item)title.append(make('small','mb-effect',item.effect));
-    if(kind==='card'){
-      const tier=make('span','mb-tier');tier.setAttribute('aria-hidden','true');open.append(tier);
-      if(priority){const best=make('span','mb-priority','Best fit');best.setAttribute('aria-hidden','true');open.append(best)}
+    add.append(search,results);
+    queue.append(add);
+    const visible = edit ? pending : pending.slice(0,3);
+    const createRow = (name,index) => {
+      const row = itemRow(I.get(name),hero,stages,index===0?'next':'queue');
+      if (index===0 && !edit) row.classList.add('is-next');
+      if (edit) {
+        const editActions = node('div','qb-edit-actions');
+        const move = (offset,label) => {
+          const neighbor = pending[index+offset];
+          const control = focusControl(button(label,() => {
+            const order = [...plan];
+            const a = order.indexOf(name), b = order.indexOf(neighbor);
+            [order[a],order[b]] = [order[b],order[a]];
+            plans[hero.id] = order;write(QUEUE,plans);
+            render('move-'+offset+name);
+          },'',(offset<0?'Move earlier: ':'Move later: ')+name),'move-'+offset+name);
+          control.disabled = !neighbor;
+          return control;
+        };
+        editActions.append(move(-1,'Up'),move(1,'Down'),button('Remove',() => {
+          plans[hero.id] = plan.filter(item => item!==name);write(QUEUE,plans);render('edit');
+        },'','Remove from queue: '+name));
+        row.append(editActions);
+      }
+      return row;
+    };
+    if (visible.length) {
+      queue.append(node('p','qb-note',pending.length + ' queued'));
+      visible.forEach((name,index) => queue.append(createRow(name,index)));
+    } else queue.append(node('p','qb-note','Queue empty. Add an item to plan your next buy.'));
+    if (!edit && pending.length>3) {
+      const rest = panel('qb-more','Show '+(pending.length-3)+' more in queue',openPanels);
+      pending.slice(3).forEach((name,index) => rest.append(createRow(name,index+3)));
+      queue.append(rest);
     }
-    open.append(art,title);if(!item){open.disabled=true;toggle.disabled=true}
-    card.dataset.tipOwner='';card.append(open,toggle);
-    return card;
-  }
-  function itemGrid(names,owned,group,opts={},cls='mb-grid'){
-    const grid=make('div',cls);
-    names.forEach(n=>grid.append(itemCard(n,owned.has(n),group,{...opts,priority:opts.priorities?opts.priorities.has(n):null})));
-    return grid;
-  }
-  // More options for new players: the shop holds far more items per tier than a
-  // shortlist, so rank the rest of the stage's tiers for this hero and build.
-  function moreOptions(stageNames,exclude,score,count=6){
-    const tiers=new Set(stageNames.map(n=>I.get(n)?.tier).filter(Boolean));
-    return [...I.values()].filter(i=>tiers.has(i.tier)&&!exclude.has(i.name))
-      .map(i=>({name:i.name,score:score(i)})).filter(r=>Number.isFinite(r.score))
-      .sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).slice(0,count).map(r=>r.name);
-  }
-  function render(root,focus){
-    clearTimeout(settleTimer);settleTimer=null;
-    if(!root||!currentHero||profileTab!=='builds')return;
-    const h=currentHero,stages=buildStyle==='hybrid'?h.stages:altBuild(h,buildStyle);
-    const marked=saved[h.id]||[],owned=new Set(marked),lookup=n=>I.get(n);
-    const score=item=>scoreItem(h,item,buildStyle,'',[]).score;
-    const model=buildModel(stages,marked,lookup,score),target=buildRatio(h,buildStyle);
-    root.replaceChildren();
-    // Against the enemy team (threat-answer.js): the biggest threat and the item for it.
-    // When it has an answer, it takes Buy next's place and the build shrinks to one line.
-    const threats=window.CompanionThreats?.section?.({owned,card:(name,note)=>itemCard(name,owned.has(name),'threat',{note}),rerender:()=>render(root)});
-    if(threats)root.append(threats.node);
-    if(threats?.answered){
-      const line=make('p','mb-build-line');
-      line.append(make('span','mb-build-count','Your build · '+model.complete.length+' / '+model.names.length));
-      if(model.next[0]&&I.get(model.next[0])){
-        const n=model.next[0],b=button('', 'mb-build-next',()=>{});b.dataset.item=n;b.dataset.tipHover='off';b.setAttribute('aria-label','Next in your build: '+n+'. Show details');
-        const art=make('span','mb-build-art');art.setAttribute('aria-hidden','true');art.innerHTML=itemArt(I.get(n));
-        b.append(make('span','mb-build-then','Next'),art,make('span','',n));line.append(b);
-      }
-      root.append(line);
-    }else if(model.next.length){
-      const next=make('section','mb-next'),head=make('div','mb-stage-head');
-      head.append(make('h3','','Buy next'),make('small','',model.nextLabel));
-      // One clear pick, with two fallbacks in case the shop doesn't offer it.
-      const body=make('div','mb-next-body');
-      body.append(itemCard(model.next[0],owned.has(model.next[0]),'next',{brief:true,priority:true}));
-      if(model.next.length>1){
-        const alt=make('div','mb-next-alt');alt.append(make('p','mb-more-head','Not in the shop? Try'),itemGrid(model.next.slice(1),owned,'next',{kind:'tile',brief:true},'mb-grid mb-tiles'));body.append(alt);
-      }
-      next.append(head,body);root.append(next);
-    }else if(!model.missing.length){root.append(make('p','mb-empty','All items in this shortlist are marked as owned.'))}
-    const summary=make('section','mb-summary');
-    const outer=make('div','mb-rings');outer.style.background=ring(target,100);
-    outer.title='Outer ring: recommended balance. Inner ring: marked items. Orange = gun upgrades; green = survival; purple = special abilities.';outer.setAttribute('role','img');outer.setAttribute('aria-label','Suggested mix: '+target.map((n,i)=>LABELS[i]+' '+n+'%').join(', ')+'; marked items: '+model.counts.map((n,i)=>LABELS[i]+' '+n).join(', '));
-    const inner=make('div','mb-inner');inner.style.background=ring(model.counts,model.counts.reduce((a,b)=>a+b,0));
-    const center=make('div','mb-center');center.append(make('strong','',model.complete.length+'/'+model.names.length),make('small','','owned in list'));inner.append(center);outer.append(inner);
-    const stats=make('div');stats.append(make('h2','',model.missing.length+' still to buy'),make('p','','Outer ring: suggested mix. Inner ring: items you marked.'));
-    const legend=make('div','mb-legend');legend.append(make('span','',''),make('span','mb-legend-head','Target'),make('span','mb-legend-head','Owned'));
-    LABELS.forEach((label,i)=>{
-      const key=make('span','mb-legend-name'),dot=make('span','mb-dot');dot.style.background=PAINT[i];key.append(dot,document.createTextNode(label));
-      legend.append(key,make('span','mb-number',target[i]+'%'),make('span','mb-number',String(model.counts[i])));
-    });stats.append(legend);summary.append(outer,stats);
-    const toolbar=make('div','mb-toolbar'),filter=make('label'),input=make('input');input.type='checkbox';input.checked=missingOnly;input.addEventListener('change',()=>{missingOnly=input.checked;render(root,{filter:true})});filter.append(input,document.createTextNode('Hide owned items'));
-    const enemies=window.CompanionThreats?.team?.length||0;
-    const reset=button('Reset match','',async()=>{if(!marked.length&&!enemies)return;
-      const ask='Clear all marked items'+(enemies?' and the enemy team':'')+' for '+h.name+'?';
-      const ok=window.dcConfirm?await window.dcConfirm({title:'Reset match?',body:ask+' This cannot be undone.',ok:'Reset match',danger:true}):confirm(ask);
-      if(!ok||!root.isConnected||currentHero.id!==h.id)return;delete saved[h.id];persistMatch();window.CompanionThreats?.clear();render(root,{reset:true});window.dcToast?.({title:'Match reset',sub:h.name+' · all marks cleared'})});reset.dataset.matchReset='';reset.disabled=!marked.length&&!enemies;toolbar.append(filter,reset);root.append(toolbar);
-    const seen=new Set(),shown=new Set(stages.flatMap(s=>s.items)),shownMore=new Set();
-    stages.forEach((stage,index)=>{
-      const names=unique(stage.items).filter(n=>{if(seen.has(n))return false;seen.add(n);return true});
-      const ranked=rankStage(names,lookup,score),priority=new Set(ranked.filter(r=>r.priority).map(r=>r.name));
-      const visible=ranked.map(r=>r.name).filter(n=>!missingOnly||!owned.has(n));
-      if(!visible.length)return;
-      const section=make('section','mb-stage'),head=make('div','mb-stage-head');
-      head.append(make('h3','',stage.label),make('small','',names.filter(n=>owned.has(n)).length+'/'+names.length+' owned'));section.append(head,itemGrid(visible,owned,'stage-'+index,{priorities:priority},'mb-grid mb-picks'));
-      const more=moreOptions(names,new Set([...shown,...shownMore]),score).filter(n=>!missingOnly||!owned.has(n));
-      if(more.length){
-        more.forEach(n=>shownMore.add(n));
-        const box=make('div','mb-more');box.append(make('p','mb-more-head','More good picks'),itemGrid(more,owned,'more-'+index,{kind:'tile'},'mb-grid mb-tiles'));section.append(box);
-      }
-      root.append(section);
+
+    const bonusIds = unique((plannedBonuses ? [...marked,...pending] : marked).map(name => I.get(name)?.id).filter(Boolean));
+    const bonus = renderBonus(bonusIds,marked.length,openPanels);
+    layout.append(queue,bonus);
+    const inventory = panel('qb-owned','Bought items · '+marked.length,openPanels);
+    if (marked.length) marked.forEach(name => {if (I.has(name)) inventory.append(itemRow(I.get(name),hero,stages,'owned'))});
+    else inventory.append(node('p','qb-note','No purchases marked yet.'));
+    const threats = window.CompanionThreats?.section?.({
+      owned,card:(name,note) => itemRow(I.get(name),hero,stages,'counter',note),
+      rerender:() => render()
     });
-    const extraOwned=model.extra.filter(n=>!shownMore.has(n));
-    if(extraOwned.length){
-      const extra=make('details','mb-stage');extra.append(make('summary','',extraOwned.length+' owned outside this build'),itemGrid(extraOwned,owned,'extra',{kind:'tile'},'mb-grid mb-tiles'));root.append(extra);
-    }
-    root.append(summary);
-    root.append(make('p','mb-note','Tap an item for details. Tap the circle to mark it owned.'));
-    // Keep keyboard focus on the equivalent item after rerender; do not jump the page.
-    if(focus){
-      let targetNode=focus.filter?input:focus.reset?reset:[...root.querySelectorAll('[data-match-name]')].find(el=>el.dataset.matchName===focus.name&&el.dataset.matchGroup===focus.group);
-      if(!targetNode||targetNode.disabled)targetNode=[...root.querySelectorAll('[data-match-name]')].find(el=>!el.disabled)||input;
-      targetNode.focus({preventScroll:true});
-    }
+    const reset = focusControl(button('Reset match',async () => {
+      const ok = window.dcConfirm ? await window.dcConfirm({title:'Reset match?',body:'Clear bought items and the enemy team? Your Quick Buy queue will be kept.',ok:'Reset match',danger:true}) : confirm('Clear bought items and the enemy team?');
+      if (!ok || !root?.isConnected || currentHero.id !== hero.id) return;
+      delete bought[hero.id];
+      write(OWNED,bought);
+      window.CompanionThreats?.clear();
+      render('add');
+    }),'reset');
+    reset.dataset.matchReset = '';
+    reset.disabled = !marked.length && !window.CompanionThreats?.team?.length;
+    const actions = node('div','qb-footer');
+    actions.append(reset);
+    root.replaceChildren(layout,inventory,...(threats?[threats.node]:[]),actions);
+    if (add.open) paintResults(results,hero,stages,plan,owned);
+    artRefresh();
+    focusAfter(focus);
   }
-  function mount(){
-    const select=document.getElementById('profileStyle');
-    const panel=select?.closest('.panel');
-    if(!panel||!currentHero||profileTab!=='builds'||document.getElementById('profile').hidden)return;
-    const key=currentHero.id+'|'+buildStyle;
-    if(liveRoot?.isConnected&&livePanel===panel&&liveKey===key)return;
-    // Existing content remains in the document as a fallback if this feature is absent.
-    for(const el of [...panel.children]){
-      if(el.matches('.notice,.bar,.bar-label,h3')||(el.tagName==='DIV'&&el.querySelector(':scope > .itembtn'))){
-        el.dataset.matchOriginal=''; 
-      }
+
+  function mount() {
+    const select = document.getElementById('profileStyle');
+    const host = select?.closest('.panel');
+    if (!host || !currentHero || profileTab !== 'builds' || document.getElementById('profile').hidden || !snapshot) return;
+    const key = currentHero.id+'|'+buildStyle;
+    if (root?.isConnected && host.contains(root) && mountedKey===key) return;
+    if (mountedHero!==currentHero.id) { edit=false;plannedBonuses=false;query=''; }
+    mountedHero=currentHero.id;
+    mountedKey=key;
+    for (const el of host.children) {
+      if (el.matches('.notice,.bar,.bar-label,h3') || (el.tagName==='DIV' && el.querySelector(':scope > .itembtn'))) el.dataset.matchOriginal='';
     }
-    // Unlisted-only groups also need hiding; these follow a stage heading.
-    for(const h of panel.querySelectorAll(':scope > h3'))if(h.nextElementSibling?.tagName==='DIV')h.nextElementSibling.dataset.matchOriginal='';
-    liveRoot=make('div','mb-root');liveRoot.setAttribute('aria-label','Match build tracker');livePanel=panel;liveKey=key;
-    select.closest('label').after(liveRoot);render(liveRoot);
+    for (const heading of host.querySelectorAll(':scope > h3')) {
+      if (heading.nextElementSibling?.tagName==='DIV') heading.nextElementSibling.dataset.matchOriginal='';
+    }
+    root=node('div','mb-root qb-root');
+    root.setAttribute('aria-label','Match Quick Buy');
+    select.closest('label').after(root);
+    render();
   }
   const target=document.getElementById('profileContent');
-  if(target){
-    const observer=new MutationObserver(()=>mount());
-    observer.observe(target,{childList:true,subtree:true});
+  if (target) {
+    new MutationObserver(mount).observe(target,{childList:true,subtree:true});
     window.addEventListener('hashchange',mount);
     mount();
   }

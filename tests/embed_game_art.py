@@ -1,5 +1,6 @@
 """Pack manifest-verified artwork into the existing offline art registry."""
 import base64
+import csv
 import hashlib
 import json
 import re
@@ -147,6 +148,25 @@ def pack_splash(root):
     assert sum(k.startswith("splash-bg:") for k in packed) >= 1 and {"splash-emblem", "splash-wordmark"} <= packed.keys()
     return packed
 
+def pack_quick_buy_icons(root):
+    data = (root / "src/features/quick-buy-data.js").read_text(encoding="utf-8")
+    spec = json.loads(data.split("window.CompanionQuickBuyData = ", 1)[1].strip().removesuffix(";"))
+    paths = {f"docs/wiki/art/game/companion-ui/property-icons/{icon}.svg"
+             for _, _, icon, _ in spec["definitions"].values()}
+    manifest = root / "docs/wiki/art/game/companion-ui/manifest.csv"
+    with manifest.open(encoding="utf-8", newline="") as source:
+        entries = {row["Repo path"]: row for row in csv.DictReader(source)}
+    packed = {}
+    for name in sorted(paths):
+        path = root / name
+        asset = entries[name]
+        raw = canonical_bytes(path, {"bytes": int(asset["Bytes"])})
+        assert len(raw) == int(asset["Bytes"]) and hashlib.sha256(raw).hexdigest() == asset["SHA256"], name
+        assert not re.search(SVG_ACTIVE, raw.decode("utf-8"), re.I), name
+        packed["qb-icon:" + path.stem] = "data:image/svg+xml;base64," + base64.b64encode(raw).decode("ascii")
+    return packed
+
+
 def embed(root, html):
     packed = pack(root, html)
     intro = pack_intro(root, html)
@@ -158,9 +178,12 @@ def embed(root, html):
     splash = pack_splash(root)
     assert not splash.keys() & packed.keys()
     packed.update(splash)
+    quick_buy = pack_quick_buy_icons(root)
+    assert not quick_buy.keys() & packed.keys()
+    packed.update(quick_buy)
     pattern = r'(<script id="art-embedded" type="application/json">).*?(</script>)'
     result, n = re.subn(pattern, lambda m: m[1] + json.dumps(packed, sort_keys=True, separators=(",", ":")) + m[2], html, flags=re.S)
     assert n == 1
-    print(f"Embedded {len(packed) - len(intro) - len(weapons) - len(splash)} verified game images and {len(intro)} introduction layers.")
+    print(f"Embedded {len(packed) - len(intro) - len(weapons) - len(splash) - len(quick_buy)} verified game images and {len(intro)} introduction layers.")
     print(f"Embedded {len(weapons)} verified weapon illustrations and {len(splash)} startup splash layers.")
     return result

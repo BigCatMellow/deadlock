@@ -74,7 +74,7 @@ with sync_playwright() as p:
     # Marking an item owned plays the buy sound for its category.
     page.evaluate("window.__played=[]")
     page.locator(".mb-root").wait_for()
-    circle = page.locator(".mb-stage .mb-picks .mb-toggle").first
+    circle = page.locator(".qb-item.is-next .qb-bought").first
     color = page.evaluate("n=>I.get(n).color", circle.get_attribute("data-match-name"))
     circle.click()
     page.wait_for_timeout(100)
@@ -82,13 +82,14 @@ with sync_playwright() as p:
     # Un-marking is silent.
     page.wait_for_timeout(1200)
     page.evaluate("window.__played=[]")
-    page.locator(".mb-stage .mb-picks .mb-toggle[aria-pressed='true']").first.click()
+    page.locator(".qb-owned summary").click()
+    page.locator(".qb-owned .qb-bought[aria-pressed='true']").first.click()
     page.wait_for_timeout(100)
     assert page.evaluate("window.__played") == []
 
     # Confirming Reset match.
     page.wait_for_timeout(1200)
-    page.locator(".mb-stage .mb-picks .mb-toggle").first.click()
+    page.locator(".qb-item.is-next .qb-bought").first.click()
     page.wait_for_timeout(1200)
     page.evaluate("window.__played=[]")
     page.locator("[data-match-reset]").click()

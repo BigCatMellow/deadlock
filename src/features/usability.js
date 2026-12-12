@@ -14,6 +14,15 @@
       if(!Array.isArray(names)||names.some(n=>typeof n!=='string'))throw Error('Invalid owned item list');
       out.matchBuild[h]=[...new Set(names.filter(itemExists))];
     }
+    if(raw.quickBuy!==undefined){
+      if(!raw.quickBuy||typeof raw.quickBuy!=='object'||Array.isArray(raw.quickBuy))throw Error('Invalid Quick Buy queue');
+      out.quickBuy={};
+      for(const [h,names] of Object.entries(raw.quickBuy)){
+        if(!heroExists(h))continue;
+        if(!Array.isArray(names)||names.some(n=>typeof n!=='string'))throw Error('Invalid queued item list');
+        out.quickBuy[h]=[...new Set(names.filter(itemExists))];
+      }
+    }
     return out;
   };
   function backupEnvelope(core,extras){return {version:4,core,extras}}
@@ -85,13 +94,13 @@
     return d;
   }
   const ux={};
-  ux.exportData=()=>backupEnvelope(state,{matchBuild:window.companionMatchData?.backup()||{},artwork:artOn,learning:window.companionLearning?.get()||'standard'});
+  ux.exportData=()=>backupEnvelope(state,{matchBuild:window.companionMatchData?.backup()||{},quickBuy:window.companionMatchData?.backupQueue?.()||{},artwork:artOn,learning:window.companionLearning?.get()||'standard'});
   const knownItem=ref=>Boolean(findItem(ref));
   ux.validateBackup=raw=>backupCore(raw,validated,h=>H.has(h),knownItem);
   ux.restoreExtras=raw=>{
     if(raw.version===2)return;
     const x=cleanExtras(raw.extras,h=>H.has(h),knownItem);
-    window.companionMatchData?.set(x.matchBuild);artSet(x.artwork);window.companionLearning?.set(x.learning);
+    window.companionMatchData?.set(x.matchBuild,x.quickBuy);artSet(x.artwork);window.companionLearning?.set(x.learning);
   };
   function settings(opener){
     modal('settings','Settings',(body,footer,d)=>{
