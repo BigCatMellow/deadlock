@@ -119,7 +119,7 @@
     }
     box.append(row);
     const rows = team.length ? analyse(team, id => H.get(id), ctx.owned, pin) : [];
-    if (!team.length) { box.append(el('p', 'mb-threat-hint', 'Add who you’re up against to see what to buy for it.')); return { node: box, answered: false }; }
+    if (!team.length) { box.append(el('p', 'mb-threat-hint', 'Add enemy heroes to see counters.')); return { node: box, answered: false }; }
     if (!rows.length) { box.append(el('p', 'mb-threat-hint', 'No clear threat from these heroes yet. Follow your build.')); return { node: box, answered: false }; }
     // The answer: biggest threat -> the item for it.
     const top = rows[0], answer = el('div', 'mb-answer');
