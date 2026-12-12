@@ -307,7 +307,7 @@ with sync_playwright() as p:
             assert page.evaluate("location.hash") == route_before
             assert page.locator("#profile").is_visible()
         assert "Tap a label" not in dossier.locator(".zip-gun").inner_text()
-        assert dossier.locator(".zip-gun .zip-weapon-note").is_visible()
+        assert dossier.locator(".zip-gun .zip-weapon-note").count() == 0
         assert dossier.locator(".zip-build [data-tab='builds']").is_visible()
         assert dossier.locator(".zip-dossier-mistake").is_visible()
         dossier.locator(".zip-gun-details summary").click()

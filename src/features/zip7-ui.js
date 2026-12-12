@@ -132,7 +132,7 @@
     if(g.fires==='Splash')marks+='<circle cx="260" cy="68" r="17" stroke-dasharray="3 4"/>';
     const sourceY=g.aim==='Arcs down'||g.fires==='Splash'?68:48;
     svg.innerHTML='<circle class="shot-source" cx="25" cy="'+sourceY+'" r="8"/>'+marks;
-    schematic.append(svg);figure.append(image,schematic,make('figcaption','',g.fires+' · '+g.aim),make('small','','Firing schematic · not to scale'));
+    schematic.append(svg);figure.append(image,schematic,make('figcaption','',g.fires+' · '+g.aim));
     return figure;
   }
   function buildGraphic(hero){
@@ -165,8 +165,9 @@
     gunPanel.append(make('h2','','The gun'),weaponVisual(hero),feel);
     const details=make('details','zip-gun-details');details.append(make('summary','','Weapon details'));
     const table=feel.querySelector('.gun-table'),judgment=feel.querySelector('p.muted.small');
-    details.append(table,judgment,weapon,weaponNote);gunPanel.append(details);
-    weapon.classList.add('zip-weapon-snapshot');weaponNote.classList.add('zip-weapon-note');
+    judgment?.remove();weaponNote.remove();weapon.textContent=weapon.textContent.replace(/\s*\(retained snapshot\)/,'');
+    details.append(table,weapon);gunPanel.append(details);
+    weapon.classList.add('zip-weapon-snapshot');
     buildPanel.append(make('h2','','Build mix'),buildGraphic(hero));
     if(labels?.classList.contains('bar-label')){labels.querySelectorAll(':scope > span').forEach(n=>n.remove());buildPanel.append(labels);}
     const numbers=make('div','zip-numbers');
