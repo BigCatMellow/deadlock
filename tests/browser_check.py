@@ -769,7 +769,18 @@ with sync_playwright() as p:
         assert queue.get_by_role("heading", name="Quick Buy").is_visible()
         page.evaluate("artSet(true)")
         assert queue.get_by_role("button", name="Edit queue").evaluate("b => getComputedStyle(b, '::before').maskImage.includes('data:image/webp')")
-        assert queue.locator(".qb-item.is-next .qb-bought").evaluate("b => getComputedStyle(b, '::before').maskImage.includes('data:image/webp')")
+        assert queue.locator(".qb-item.is-next .qb-bought").evaluate("""button => {
+          const face = getComputedStyle(button, '::before');
+          const control = getComputedStyle(button);
+          const bounds = button.getBoundingClientRect();
+          const row = button.closest('.qb-item').getBoundingClientRect();
+          const label = button.closest('.qb-item').querySelector('.qb-item-label').getBoundingClientRect();
+          return face.maskImage.includes('data:image/webp') &&
+            control.position === 'relative' && control.top === 'auto' &&
+            parseFloat(face.width) <= bounds.width && parseFloat(face.height) <= bounds.height &&
+            bounds.width < row.width / 2 && bounds.left >= label.right - 1 &&
+            bounds.top >= row.top && bounds.bottom <= row.bottom;
+        }"""), "The textured Bought face stays inside its own button and clear of the item label"
         page.evaluate("artSet(false)")
         assert queue.locator(".qb-item:visible").count() == 3
         assert queue.locator(".qb-item.is-next").get_attribute("data-item-id") == "rapid-rounds"
