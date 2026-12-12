@@ -2549,7 +2549,10 @@ function safeArtUrl(x){try{let u=new URL(x);return u.protocol==='https:'&&(['ass
 function artAdd(key,...values){let arr=artMap.get(key)||[];for(let v of values.flat()){let u=safeArtUrl(v);if(u&&!arr.includes(u))arr.push(u)}if(arr.length)artMap.set(key,arr)}
 // Official name logo (embedded SVG, or the repository copy from src/); the typed name stays as hidden text.
 function heroName(h){const e=artEmbedded['intro-name:'+artNorm(h.name)],src=embeddedSvg(e)?e:'../docs/wiki/art/hero-wordmarks/'+h.id+'/name.svg';return `<span class="hero-name"><img class="hero-name-img" src="${esc(src)}" alt="" aria-hidden="true" onload="const r=this.naturalWidth/this.naturalHeight||3;this.style.setProperty('--name-isr',(1/Math.sqrt(r)).toFixed(3));this.classList.add('ready');this.classList.toggle('tall',r<2.6)" onerror="this.remove()"><span class="hero-name-text">${esc(h.name)}</span></span>`}
-function heroArt(h,large=false,profile=false){return `<div class="hero-art ${large?'large':'small'}${profile?' profile-illustration':''}"><span class="art-fallback">${esc(h.name[0])}</span><img data-art="${artKey(profile?'profile':'hero',h.name)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>`}
+function teamIcon(h){
+  return heroArt(h,false,false,'hero-icon');
+}
+function heroArt(h,large=false,profile=false,kind='hero'){return `<div class="hero-art ${large?'large':'small'}${profile?' profile-illustration':''}"><span class="art-fallback">${esc(h.name[0])}</span><img data-art="${artKey(profile?'profile':kind,h.name)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>`}
 function itemArt(i){return `<span class="item-art ${i.color.toLowerCase()}"><span class="art-fallback" aria-hidden="true">${i.tier===5?'L':i.tier}</span><img data-art="${artKey('item',i.id)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>`}
 let artOn=true;try{artOn=localStorage.getItem('deadlock-art-enabled')!=='false'}catch(e){}
 let artGeneration=0,artLoading=null,artCatalogReady=false;
@@ -2557,6 +2560,7 @@ const loadedArt=new Map(),artFailures=new Set();
 function artUpdateStatus(message){let el=document.getElementById('artStatus');if(el)el.textContent=message}
 function artCandidates(k){
   const own=[...(embeddedArt(artEmbedded[k])?[artEmbedded[k]]:[]),...(artOn?(artMap.get(k)||[]):[])];
+  if(k.startsWith('hero-icon:'))return [...new Set([...own,...artCandidates('hero:'+k.slice(10))])];
   if(k.startsWith('profile:'))return [...new Set([...own,...artCandidates('hero:'+k.slice(8))])];
   return own;
 }

@@ -1,7 +1,7 @@
+#nav a[aria-current="page"]{background:#e5dbc4;color:#191b19}
 html:not(.art-disabled) #nav [data-nav="heroes"] > span[aria-hidden]{display:inline-block;width:23px;height:23px;font-size:0;background:currentColor;mask:var(--dc-media-menu_heroes) center/contain no-repeat}
 html:not(.art-disabled) #nav [data-nav="learn"] > span[aria-hidden]{display:inline-block;width:23px;height:23px;font-size:0;background:currentColor;mask:var(--dc-media-menu_learn) center/contain no-repeat}
 html:not(.art-disabled) #nav [data-nav="compare"] > span[aria-hidden]{display:inline-block;width:23px;height:23px;font-size:0;background:currentColor;mask:var(--dc-media-hero_grid) center/contain no-repeat}
-html:not(.art-disabled) #nav [aria-current="page"]{background-image:linear-gradient(#171d20a8,#171d20a8),var(--dc-media-nav_bg_01);background-size:100% 100%;color:#fff4d5}
 html:not(.art-disabled) button.star[data-star]{font-size:0!important;display:grid;place-content:center}
 html:not(.art-disabled) button.star[data-star][aria-pressed="true"]::before{content:"";width:21px;height:21px;background:currentColor;mask:var(--dc-media-icon_star) center/contain no-repeat}
 html:not(.art-disabled) button.star[data-star][aria-pressed="false"]::before{content:"";width:21px;height:21px;background:currentColor;mask:var(--dc-media-icon_star_outline) center/contain no-repeat}
@@ -269,3 +269,7 @@ html:not(.art-disabled) .ux-hero[data-hero="yamato"]:has([data-star][aria-presse
 html:not(.art-disabled) .profile-head:has([data-star="yamato"]){background-image:linear-gradient(90deg,#101619ee,#10161978),var(--dc-media-bg-yamato);background-size:cover;background-position:center}
 html:not(.art-disabled) .ux-hero[data-hero="yamato"] .ux-card-stage{background-image:linear-gradient(90deg,#101619ee,#10161978),var(--dc-media-bg-yamato);background-size:cover}
 html:not(.art-disabled) .ux-hero-open{position:relative}
+
+/* Use the full transparent head in small slots. VS strips retain their existing portraits. */
+#team .tb-face .hero-art img,#ux-team .ux-team-pick .hero-art img{object-fit:contain;object-position:center;padding:2px;box-sizing:border-box}
+#team .tb-face .hero-art:has(img.ready) .art-fallback,#ux-team .ux-team-pick .hero-art:has(img.ready) .art-fallback{visibility:hidden}
