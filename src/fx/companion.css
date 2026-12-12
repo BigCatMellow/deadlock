@@ -1639,10 +1639,10 @@ html.companion-reduce-motion .fav-jolt{animation:none}
 html.art-disabled :is(#nav,.ux-mobile-nav) .has-art>svg{display:block}
 html.art-disabled :is(#nav,.ux-mobile-nav) .has-art>.ux-nav-art{display:none}
 .ux-nav-art img{filter:grayscale(1) sepia(.7) brightness(1.25) contrast(.85) drop-shadow(0 1px 1px #000c);transition:filter .2s}
-.ux-nav-art.is-group{
+.ux-nav-art:is(.is-group,.is-minimap){
   --nav-rim:drop-shadow(1px 0 0 #1a1916) drop-shadow(-1px 0 0 #1a1916);
 }
-.ux-nav-art.is-group img{filter:grayscale(1) sepia(.7) brightness(1.3) contrast(.85) var(--nav-rim)}
+.ux-nav-art:is(.is-group,.is-minimap) img{filter:grayscale(1) sepia(.7) brightness(1.3) contrast(.85) var(--nav-rim)}
 body.light .ux-nav-art{--nav-rim:drop-shadow(1px 0 0 #f6f0e5) drop-shadow(-1px 0 0 #f6f0e5)}
 body.light .ux-nav-art img{filter:grayscale(1) sepia(.6) brightness(.8) contrast(.9) var(--nav-rim)}
 [data-nav=home] .ux-nav-art img{filter:drop-shadow(0 1px 1px #000c)}

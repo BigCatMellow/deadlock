@@ -69,17 +69,26 @@ with sync_playwright() as p:
         assert active_nav.get_attribute("aria-current") == "page"
         assert active_nav.evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(229, 219, 196)"
         assert active_nav.locator("img").evaluate("e => !getComputedStyle(e).filter.includes('grayscale')")
-        roster_glyph = inactive_nav.locator('[data-native-glyph="nav-heroes"]')
-        expect(roster_glyph).to_be_visible()
-        assert inactive_nav.locator("img").count() == 0
+        portrait = inactive_nav.locator(".ux-nav-art.is-minimap img")
+        expect(portrait).to_be_visible()
+        assert portrait.count() == 1
+        assert portrait.evaluate("""img => Object.entries(artEmbedded).some(([key, src]) =>
+          key.startsWith('hero-minimap:') && src === img.getAttribute('src'))""")
+        portrait_src = portrait.get_attribute("src")
+        for navigation in ("#nav", ".ux-mobile-nav"):
+            other_layout = page.locator(f'{navigation} [data-nav="heroes"] .ux-nav-art.is-minimap img')
+            expect(other_layout).to_have_attribute("src", portrait_src)
+        assert portrait.locator("..").evaluate("e => getComputedStyle(e).maskImage") == "none"
         assert not inactive_nav.locator("svg").is_visible()
-        roster_mask = roster_glyph.evaluate("e => getComputedStyle(e).maskImage")
-        assert roster_mask == page.evaluate("""() => 'url("' + artEmbedded['native-ui:nav-heroes'] + '")'""")
-        assert roster_glyph.locator("..").evaluate("e => getComputedStyle(e).maskImage") == "none"
+        outline = "(img) => getComputedStyle(img).filter.split('drop-shadow').length - 1"
+        assert portrait.evaluate(outline) == 2
+        assert portrait.evaluate("img => getComputedStyle(img).filter.includes('sepia')")
         inactive_nav.click()
         expect(inactive_nav).to_have_attribute("aria-current", "page")
         assert inactive_nav.evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(229, 219, 196)"
-        assert roster_glyph.evaluate("e => getComputedStyle(e).maskImage") == roster_mask
+        assert portrait.get_attribute("src") == portrait_src
+        assert portrait.evaluate(outline) == 2
+        assert not portrait.evaluate("img => getComputedStyle(img).filter.includes('grayscale')")
         navigation_art = (("compare", "Compare heroes", "nav-arrow-east"), ("tracker", "Playtests", "nav-graph"), ("learn", "Learn Deadlock", "nav-learn"))
         if width > 760:
             for key, _, glyph in navigation_art:
