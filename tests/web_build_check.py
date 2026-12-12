@@ -128,6 +128,22 @@ with sync_playwright() as p:
         return image?.complete && image.naturalWidth === 200 && image.naturalHeight === 200;
     }""")
     check(charge.get_attribute("src") == packed["item:extracharge"], "Extra Charge uses the full-size Steam shop tile")
+    for width, height in [(390, 844), (1440, 900)]:
+        page.set_viewport_size({"width": width, "height": height})
+        check(charge.evaluate("""image => {
+            const mat = image.closest('.ux-shop-mat');
+            const card = image.closest('.ux-shop-tile');
+            const art = image.getBoundingClientRect();
+            const frame = mat.getBoundingClientRect();
+            const name = card.querySelector('.ux-shop-name').getBoundingClientRect();
+            return Math.abs(art.width - mat.clientWidth) < 1 &&
+                Math.abs(art.height - mat.clientHeight) < 1 &&
+                Math.abs(art.left - frame.left - mat.clientLeft) < 1 &&
+                Math.abs(art.top - frame.top - mat.clientTop) < 1 &&
+                getComputedStyle(image).objectFit === 'cover' &&
+                name.top > art.top && name.top < art.bottom;
+        }"""), f"item art fills the square behind the overlapping nameplate at {width}px")
+    page.set_viewport_size({"width": 390, "height": 844})
 
     # A sound plays from audio/.
     played = page.evaluate("""async () => { const k = Object.keys(window.CompanionSoundData)[0], a = new Audio(window.CompanionSoundData[k]);
