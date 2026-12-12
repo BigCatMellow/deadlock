@@ -44,13 +44,13 @@ const splash = {exports:{}};
 Function('module',code('startup-splash'))(splash);
 check(splash.exports.TIMING.total===5000 && splash.exports.SHOW_HERO,'five-second hero splash');
 check(splash.exports.pickHero(['ivy'],['ivy','seven'])==='ivy','favorite priority');
-let css;
-doc.head = {append:node=>{css=node.textContent;}};
-doc.createElement=()=>({dataset:{}});
+const css = fs.readFileSync(__dirname+'/../src/features/presentation.css','utf8').trim();
+const props = {};
+doc.documentElement = {style:{setProperty:(key,value)=>{props[key]=value;}}};
 doc.getElementById=()=>null;
 win.CompanionPresentation={'face-ivy':'portrait','happy-ivy':'expression','bg-ivy':'background'};
 Function('window','document',code('presentation'))(win,doc);
-check(css.includes('data-selected="ivy"') && css.includes('data-compare-side="ivy"') &&
+check(props["--dc-media-face-ivy"] === 'url("portrait")' && css.includes('data-selected="ivy"') && css.includes('data-compare-side="ivy"') &&
   css.split('\n').every(line=>line.startsWith('html:not(.art-disabled)')), 'draft, compare and art controls');
 console.log('Presentation model checks passed');
 
