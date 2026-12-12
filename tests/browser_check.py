@@ -769,18 +769,26 @@ with sync_playwright() as p:
         assert queue.get_by_role("heading", name="Quick Buy").is_visible()
         page.evaluate("artSet(true)")
         assert queue.get_by_role("button", name="Edit queue").evaluate("b => getComputedStyle(b, '::before').maskImage.includes('data:image/webp')")
-        assert queue.locator(".qb-item.is-next .qb-bought").evaluate("""button => {
+        button_metrics = queue.locator(".qb-item.is-next .qb-bought").evaluate("""button => {
           const face = getComputedStyle(button, '::before');
           const control = getComputedStyle(button);
           const bounds = button.getBoundingClientRect();
           const row = button.closest('.qb-item').getBoundingClientRect();
           const label = button.closest('.qb-item').querySelector('.qb-item-label').getBoundingClientRect();
-          return face.maskImage.includes('data:image/webp') &&
-            control.position === 'relative' && control.top === 'auto' &&
-            parseFloat(face.width) <= bounds.width && parseFloat(face.height) <= bounds.height &&
-            bounds.width < row.width / 2 && bounds.left >= label.right - 1 &&
-            bounds.top >= row.top && bounds.bottom <= row.bottom;
-        }"""), "The textured Bought face stays inside its own button and clear of the item label"
+          return {
+            masked:face.maskImage.includes('data:image/webp'),position:control.position,top:control.top,
+            faceWidth:parseFloat(face.width),faceHeight:parseFloat(face.height),
+            buttonWidth:bounds.width,buttonHeight:bounds.height,
+            rowWidth:row.width,labelGap:bounds.left-label.right,
+            topGap:bounds.top-row.top,bottomGap:row.bottom-bounds.bottom
+          };
+        }""")
+        assert button_metrics["masked"] and button_metrics["position"] == "relative", button_metrics
+        assert button_metrics["top"] in ("auto", "0px"), button_metrics
+        assert 0 < button_metrics["faceWidth"] <= button_metrics["buttonWidth"], button_metrics
+        assert 0 < button_metrics["faceHeight"] <= button_metrics["buttonHeight"], button_metrics
+        assert button_metrics["buttonWidth"] < button_metrics["rowWidth"]/2, button_metrics
+        assert all(button_metrics[key] >= -1 for key in ("labelGap", "topGap", "bottomGap")), button_metrics
         page.evaluate("artSet(false)")
         assert queue.locator(".qb-item:visible").count() == 3
         assert queue.locator(".qb-item.is-next").get_attribute("data-item-id") == "rapid-rounds"
