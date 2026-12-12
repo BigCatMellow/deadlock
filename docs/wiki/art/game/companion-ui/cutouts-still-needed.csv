@@ -1,23 +1,22 @@
 Hero,Existing reference,Status
-Abrams,https://cdn.deadlock.wiki/Abrams_Render.png,Existing Wiki render includes backdrop shards. Clean cutout unresolved.
-Baba,https://cdn.deadlock.wiki/Baba_Render.png,Existing Wiki render includes backdrop shards. Clean cutout unresolved.
-Bebop,https://cdn.deadlock.wiki/Bebop_Render.png,Existing Wiki render includes backdrop shards. Clean cutout unresolved.
-Celeste,https://cdn.deadlock.wiki/Celeste_Render.png,Existing Wiki render includes backdrop shards. Clean cutout unresolved.
-Deadman Danny,https://cdn.deadlock.wiki/Deadman_Danny_Render.png,Existing Wiki render includes backdrop shards. Clean cutout unresolved.
-Graves,https://cdn.deadlock.wiki/Graves_Render.png,Existing Wiki render includes backdrop shards. Clean cutout unresolved.
-Holliday,https://cdn.deadlock.wiki/Holliday_Render.png,Existing Wiki render includes backdrop shards. Clean cutout unresolved.
-Infernus,https://cdn.deadlock.wiki/Infernus_Render.png,Existing Wiki render includes backdrop shards. Clean cutout unresolved.
-Lady Geist,https://cdn.deadlock.wiki/Lady_Geist_Render.png,Existing Wiki render includes backdrop shards. Clean cutout unresolved.
-McGinnis,https://cdn.deadlock.wiki/McGinnis_Render.png,Existing Wiki render includes backdrop shards. Clean cutout unresolved.
-Nurse Harrow,https://cdn.deadlock.wiki/Nurse_Harrow_Render.png,Existing Wiki render includes backdrop shards. Clean cutout unresolved.
-Paige,https://cdn.deadlock.wiki/Paige_Render.png,Existing Wiki render includes backdrop shards. Clean cutout unresolved.
-Rat King,https://cdn.deadlock.wiki/Rat_King_Render.png,Existing Wiki render includes backdrop shards. Clean cutout unresolved.
-Shiv,https://cdn.deadlock.wiki/Shiv_Render.png,Existing Wiki render includes backdrop shards. Clean cutout unresolved.
-Silver,https://cdn.deadlock.wiki/Silver_Render.png,Existing Wiki render includes backdrop shards. Clean cutout unresolved.
-Solomon,https://cdn.deadlock.wiki/Solomon_Render.png,Existing Wiki render includes backdrop shards. Clean cutout unresolved.
-Venator,https://cdn.deadlock.wiki/Venator_Render.png,Existing Wiki render includes backdrop shards. Clean cutout unresolved.
-Victor,https://cdn.deadlock.wiki/Victor_Render.png,Existing Wiki render includes backdrop shards. Clean cutout unresolved.
-Violet,https://cdn.deadlock.wiki/Violet_Render.png,Existing Wiki render includes backdrop shards. Clean cutout unresolved.
-Wraith,https://cdn.deadlock.wiki/Wraith_Render.png,Existing Wiki render includes backdrop shards. Clean cutout unresolved.
-Yamato,https://cdn.deadlock.wiki/Yamato_Render.png,Existing Wiki render includes backdrop shards. Clean cutout unresolved.
-
+"Abrams","https://cdn.deadlock.wiki/Abrams_Render.png","Transparent preview available at docs/wiki/art/hero-renders/cutout-previews/abrams-cutout.png. The app currently uses the source render."
+"Baba","https://cdn.deadlock.wiki/Baba_Render.png","Transparent preview available at docs/wiki/art/hero-renders/cutout-previews/baba-cutout.png. The app currently uses the source render."
+"Bebop","https://cdn.deadlock.wiki/Bebop_Render.png","Transparent preview available at docs/wiki/art/hero-renders/cutout-previews/bebop-cutout.png. The app currently uses the source render."
+"Celeste","https://cdn.deadlock.wiki/Celeste_Render.png","Transparent preview available at docs/wiki/art/hero-renders/cutout-previews/celeste-cutout.png. The app currently uses the source render."
+"Deadman Danny","https://cdn.deadlock.wiki/Deadman_Danny_Render.png","Transparent preview available at docs/wiki/art/hero-renders/cutout-previews/deadman-danny-cutout.png. The app currently uses the source render."
+"Graves","https://cdn.deadlock.wiki/Graves_Render.png","Transparent preview available at docs/wiki/art/hero-renders/cutout-previews/graves-cutout.png. The app currently uses the source render."
+"Holliday","https://cdn.deadlock.wiki/Holliday_Render.png","Transparent preview available at docs/wiki/art/hero-renders/cutout-previews/holliday-cutout.png. The app currently uses the source render."
+"Infernus","https://cdn.deadlock.wiki/Infernus_Render.png","Transparent preview available at docs/wiki/art/hero-renders/cutout-previews/infernus-cutout.png. The app currently uses the source render."
+"Lady Geist","https://cdn.deadlock.wiki/Lady_Geist_Render.png","Transparent preview available at docs/wiki/art/hero-renders/cutout-previews/lady-geist-cutout.png. The app currently uses the source render."
+"McGinnis","https://cdn.deadlock.wiki/McGinnis_Render.png","Transparent preview available at docs/wiki/art/hero-renders/cutout-previews/mcginnis-cutout.png. The app currently uses the source render."
+"Nurse Harrow","https://cdn.deadlock.wiki/Nurse_Harrow_Render.png","Transparent preview available at docs/wiki/art/hero-renders/cutout-previews/nurse-harrow-cutout.png. The app currently uses the source render."
+"Paige","https://cdn.deadlock.wiki/Paige_Render.png","Transparent preview available at docs/wiki/art/hero-renders/cutout-previews/paige-cutout.png. The app currently uses the source render."
+"Rat King","https://cdn.deadlock.wiki/Rat_King_Render.png","Transparent preview available at docs/wiki/art/hero-renders/cutout-previews/rat-king-cutout.png. The app currently uses the source render."
+"Shiv","https://cdn.deadlock.wiki/Shiv_Render.png","Transparent preview available at docs/wiki/art/hero-renders/cutout-previews/shiv-cutout.png. The app currently uses the source render."
+"Silver","https://cdn.deadlock.wiki/Silver_Render.png","Transparent preview available at docs/wiki/art/hero-renders/cutout-previews/silver-cutout.png. The app currently uses the source render."
+"Solomon","https://cdn.deadlock.wiki/Solomon_Render.png","Transparent preview available at docs/wiki/art/hero-renders/cutout-previews/solomon-cutout.png. The app currently uses the source render."
+"Venator","https://cdn.deadlock.wiki/Venator_Render.png","Transparent preview available at docs/wiki/art/hero-renders/cutout-previews/venator-cutout.png. The app currently uses the source render."
+"Victor","https://cdn.deadlock.wiki/Victor_Render.png","Transparent preview available at docs/wiki/art/hero-renders/cutout-previews/victor-cutout.png. The app currently uses the source render."
+"Violet","https://cdn.deadlock.wiki/Violet_Render.png","Transparent preview available at docs/wiki/art/hero-renders/cutout-previews/violet-cutout.png. The app currently uses the source render."
+"Wraith","https://cdn.deadlock.wiki/Wraith_Render.png","Transparent preview available at docs/wiki/art/hero-renders/cutout-previews/wraith-cutout.png. The app currently uses the source render."
+"Yamato","https://cdn.deadlock.wiki/Yamato_Render.png","Transparent preview available at docs/wiki/art/hero-renders/cutout-previews/yamato-cutout.png. The app currently uses the source render."
