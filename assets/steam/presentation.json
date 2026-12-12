@@ -1,0 +1,712 @@
+{
+  "menu_heroes": [
+    "UI/panorama/images/main_menu/icons/menu_heroes.vsvg_c",
+    7838,
+    "d578c4449f7f595c0f57d46fb3e61c391a4b11d9fe26c002413288bc7b58f292"
+  ],
+  "menu_learn": [
+    "UI/panorama/images/main_menu/icons/menu_learn.vsvg_c",
+    5594,
+    "73c5fdb0f10dcdd2413944c093d86eb992ad6e09dafcaf637d3dd7e67286ecd8"
+  ],
+  "hero_grid": [
+    "UI/panorama/images/icons/hero_grid.vsvg_c",
+    978,
+    "63b9e1a40646e74430b31ab11605a59c33776c31d9145d0dbe0ab0e1492823a3"
+  ],
+  "icon_star": [
+    "UI/panorama/images/icons/icon_star.vsvg_c",
+    931,
+    "5bf9692e2f9fe1ca1d4f9894edd7c341f0e5657a1e37a02dd9ca4cd7992639e0"
+  ],
+  "icon_star_outline": [
+    "UI/panorama/images/icons/icon_star_outline.vsvg_c",
+    1521,
+    "f19a6d2c78d2827d18129c0ebd09dde9890dc2ebe1ab961e40b5bebab39c898a"
+  ],
+  "nav_bg_01": [
+    "Panel/panorama/images/main_menu/nav_bg_01.vsvg_c",
+    191,
+    "cb286753a8a8e931e4a48ccd0e9696afbf2b4102141cef1d8335b3da1bd21ec2"
+  ],
+  "paper": [
+    "Panel/panorama/images/textures/paper_panel_bg_01_png.vtex_c",
+    2290,
+    "5656fdb26615bf799d91ccf01c8180fe94df6d439bbbd1b2c4d26322f9070706"
+  ],
+  "face-abrams": [
+    "Portrait/panorama/images/heroes/bull_vertical_psd.vtex_c",
+    5112,
+    "37307c6bd9abe9368c3f1cc3b891eca358abf81ff4f93b485732d5b5e1710de6"
+  ],
+  "happy-abrams": [
+    "Expression/panorama/images/heroes/bull_card_gloat_psd.vtex_c",
+    7170,
+    "edf9be6796311b81345c726e9111bf2ef88ae3f57890477d0951ec50686f1d42"
+  ],
+  "bg-abrams": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/abrams_bg_psd.vtex_c",
+    19782,
+    "bb00c7e64deb6b0d13ec55e5e8f7988f9e4df39331642778deded350a0862ba0"
+  ],
+  "face-apollo": [
+    "Portrait/panorama/images/heroes/fencer_vertical_psd.vtex_c",
+    5344,
+    "98fad19d74c760781730058c257f5402c56fd6a8d144a66f612a8cacbc458df1"
+  ],
+  "happy-apollo": [
+    "Expression/panorama/images/heroes/fencer_card_gloat_psd.vtex_c",
+    7698,
+    "de23387446dd21e8a973df6756485c06935c275610dbba21d280ecc05afd2af9"
+  ],
+  "bg-apollo": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/fencer_bg_psd.vtex_c",
+    10334,
+    "058c38eb6739797ba6e8eb91d9c37eb6a204cf269cb896b08003d54499246661"
+  ],
+  "face-baba": [
+    "Portrait/panorama/images/heroes/baba_vertical_psd.vtex_c",
+    5606,
+    "61db48e47ce73d5383ea4691e8fb8c56c9428f3a59fe701ef69c6e4e97cd8c32"
+  ],
+  "happy-baba": [
+    "Expression/panorama/images/heroes/baba_card_gloat_psd.vtex_c",
+    8712,
+    "5d96597c5e5d2525c11b519a342c00d9559464d076f1f1a273ff65ccc0724137"
+  ],
+  "bg-baba": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/baba_bg_psd.vtex_c",
+    9640,
+    "6e4552264a0ef67689ab8602b802215c82ea8e9dcd522d08c4a3c41cbf933c70"
+  ],
+  "face-bebop": [
+    "Portrait/panorama/images/heroes/bebop_vertical_psd.vtex_c",
+    5694,
+    "01721505e274305047538433c68413fd8e823256ce8c1bef6c60f9648603a7e2"
+  ],
+  "happy-bebop": [
+    "Expression/panorama/images/heroes/bebop_card_gloat_psd.vtex_c",
+    7428,
+    "08277bd1c9ee18ea0ecea5669a600b9ab4117f0a7b95eb94b76717687776a84c"
+  ],
+  "bg-bebop": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/bebop_bg_psd.vtex_c",
+    11838,
+    "8e06d8dd2c04eba8361921aa76e42993466b0f9afe1b4728701cf1b25f4aec8b"
+  ],
+  "face-billy": [
+    "Portrait/panorama/images/heroes/punkgoat_vertical_psd.vtex_c",
+    6886,
+    "8dfed88b040c414ad58f00426e2db36939d068ba8d3505480151e2029c15d6a7"
+  ],
+  "happy-billy": [
+    "Expression/panorama/images/heroes/punkgoat_card_gloat_psd.vtex_c",
+    10562,
+    "615e796640adfd92d9c122187d111ce0b94f02dec9381232adb8b7d317c5f3c5"
+  ],
+  "bg-billy": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/billy_bg_psd.vtex_c",
+    15534,
+    "8bbf483e36a192b60b6deef86eef1b18d2d1ed78490a2eaf8691db74fe23443c"
+  ],
+  "face-calico": [
+    "Portrait/panorama/images/heroes/nano_vertical_psd.vtex_c",
+    5470,
+    "88e0cec1fd5398914f0d1f270b53eeb2b256dff36969afc8ae2e41f755154a46"
+  ],
+  "happy-calico": [
+    "Expression/panorama/images/heroes/nano_card_gloat_psd.vtex_c",
+    8696,
+    "973fcf872de4c4987b8b3caa1b48c4686b85e6dfc40443ce77cb9a382f678102"
+  ],
+  "bg-calico": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/calico_bg_psd.vtex_c",
+    10742,
+    "8e736f85d65b52b78db801eb729e94f1170a2dc843fc88499008593d2f1c667f"
+  ],
+  "face-celeste": [
+    "Portrait/panorama/images/heroes/unicorn_vertical_psd.vtex_c",
+    7486,
+    "8cd4d8d89a9c4c11ed5bb82d73053ec8f5f6bc668030bfb2deef2e7e2833ffde"
+  ],
+  "happy-celeste": [
+    "Expression/panorama/images/heroes/unicorn_card_gloat_psd.vtex_c",
+    13048,
+    "18738494297fae92bc8f77ce86543a92cb4ed980da9cf0ce7861078e0273b460"
+  ],
+  "bg-celeste": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/unicorn_bg_psd.vtex_c",
+    12382,
+    "275efab3192068293b68bf737deebc0d0dc70c11c4665507c5eeb164a81ec14a"
+  ],
+  "face-deadman-danny": [
+    "Portrait/panorama/images/heroes/deadpack_vertical_psd.vtex_c",
+    6458,
+    "883bb0ede92844e9013ccabf56f7aef67cdadb4545174b7d854c78c96fd12225"
+  ],
+  "happy-deadman-danny": [
+    "Expression/panorama/images/heroes/deadpack_card_gloat_psd.vtex_c",
+    9268,
+    "f5195feedad2d9eb8171674168c38fa523fda3345f9061e86a54c147d3f7d7cc"
+  ],
+  "bg-deadman-danny": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/deadpack_bg_psd.vtex_c",
+    11628,
+    "54eb183a19beb48a7134750cc30029e8d12f350d8d1d7f2dfb032066444131bc"
+  ],
+  "face-drifter": [
+    "Portrait/panorama/images/heroes/drifter_vertical_psd.vtex_c",
+    4020,
+    "acf8793656a1e327bcaff15ea8826f27d5cc83fd74a48ff6264f02872552d43f"
+  ],
+  "happy-drifter": [
+    "Expression/panorama/images/heroes/drifter_card_gloat_psd.vtex_c",
+    7500,
+    "115e7f5517ab3aa213ed34f3320e0f5e9bfcf52f39ae321bdbba79d042915ce1"
+  ],
+  "bg-drifter": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/drifter_bg_psd.vtex_c",
+    14002,
+    "3d7c8bfc31e837eabde6b40974fab620d2834c0fc03cdd8ba536f53218790ff1"
+  ],
+  "face-dynamo": [
+    "Portrait/panorama/images/heroes/sumo_vertical_psd.vtex_c",
+    4590,
+    "b3d8bdb4a086d09d63426e24342141fd5af4aa0e42bce7523b690f7ba965822b"
+  ],
+  "happy-dynamo": [
+    "Expression/panorama/images/heroes/sumo_card_gloat_psd.vtex_c",
+    10500,
+    "785d74988f264fa16ec5445e2c7da75b806f65ba33c0731b6e8f2dd7154c19d9"
+  ],
+  "bg-dynamo": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/dynamo_bg_psd.vtex_c",
+    16926,
+    "c6d319b7144105962e0c237060e11657c22f293fec32131ea8d03167be025231"
+  ],
+  "face-graves": [
+    "Portrait/panorama/images/heroes/necro_vertical_psd.vtex_c",
+    5634,
+    "1ed70f1b6a6a0d4bf4546ab4dde1c09ccb08f6beb755e65ca514dbf07729ba71"
+  ],
+  "happy-graves": [
+    "Expression/panorama/images/heroes/necro_card_gloat_psd.vtex_c",
+    9984,
+    "4e62c9749039c7bac8bd1a6d69900ff53291ce77fb238928245d1c4471ca1790"
+  ],
+  "bg-graves": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/necro_bg_psd.vtex_c",
+    12254,
+    "78e02eb4b708180d3845274ec0f477f399da5ba48b8cdb4765d3938a19e9c4bf"
+  ],
+  "face-grey-talon": [
+    "Portrait/panorama/images/heroes/archer_vertical_psd.vtex_c",
+    5676,
+    "1d2f3186f464fc8a9886e4a2c3ad853a87774bf1d7d9dd82e9b36bd1680aaafb"
+  ],
+  "happy-grey-talon": [
+    "Expression/panorama/images/heroes/archer_card_gloat_psd.vtex_c",
+    7056,
+    "8bf7b2ed1d9ef57e129f6711f36496e87214dfb0224794eb024112bb3a9751c5"
+  ],
+  "bg-grey-talon": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/grey_talon_bg_psd.vtex_c",
+    10576,
+    "b2e5ab8b949d19f5d947621492940afb93587ac028f597316a9e76c394766065"
+  ],
+  "face-haze": [
+    "Portrait/panorama/images/heroes/haze_vertical_psd.vtex_c",
+    3962,
+    "fe6dec33f6af8ac5c3616a552214343a429bcb5b9274ad9a34d6bc5fb6ac0405"
+  ],
+  "happy-haze": [
+    "Expression/panorama/images/heroes/haze_card_gloat_psd.vtex_c",
+    5590,
+    "b49d55e874012049ae3a29e37fdc6fdd85d450003a870cb38ca80531f551949e"
+  ],
+  "bg-haze": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/haze_bg_psd.vtex_c",
+    14600,
+    "054e46927c689b24255a96bbac559f6c6ad5daf391005f4f6873efa2e2f76eb0"
+  ],
+  "face-holliday": [
+    "Portrait/panorama/images/heroes/astro_vertical_psd.vtex_c",
+    5836,
+    "d387296b548e72139781e32b0e27e9d39eb975ea0eb78d21fa95d4d72e9feedb"
+  ],
+  "happy-holliday": [
+    "Expression/panorama/images/heroes/astro_card_gloat_psd.vtex_c",
+    7456,
+    "f10d7b869c3590c423e9c1bfc4e3f11e3ae9a1bf9cfb2fcc2968c0f9fd62444f"
+  ],
+  "bg-holliday": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/astro_bg_psd.vtex_c",
+    14062,
+    "4b34fa26f4bd73a50a8e3e25f9cd7a41c5efdbe17de668497b4381d15fc2b736"
+  ],
+  "face-infernus": [
+    "Portrait/panorama/images/heroes/inferno_vertical_psd.vtex_c",
+    4926,
+    "76d6821fd6015ccd9ad5c9da6a2cbc535732cc4c8151dd16e40851ea03439936"
+  ],
+  "happy-infernus": [
+    "Expression/panorama/images/heroes/inferno_card_gloat_psd.vtex_c",
+    8616,
+    "f833204a2364e575063ce7ca36c8dac449a0e42875d9c734e029025a7a1189e4"
+  ],
+  "bg-infernus": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/infernus_bg_psd.vtex_c",
+    14958,
+    "34a51e601de36419c569f328110af43c6ee27853312d247a8003ca010f9602ad"
+  ],
+  "face-ivy": [
+    "Portrait/panorama/images/heroes/tengu_vertical_psd.vtex_c",
+    6256,
+    "be01e919f6e12f5dfde5e8d5b7d0feee0a270f20f300eadda8addbeab0e90a08"
+  ],
+  "happy-ivy": [
+    "Expression/panorama/images/heroes/tengu_card_gloat_psd.vtex_c",
+    7818,
+    "a6d4e75de65b9e66bc0a44211029e13b467132345e76855c3b589e433fc1691a"
+  ],
+  "bg-ivy": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/ivy_bg_psd.vtex_c",
+    9052,
+    "f753d8f4ff2c8e2f5b71bc8181b947d5eca886626e90183ab7805ee4b4acce94"
+  ],
+  "face-kelvin": [
+    "Portrait/panorama/images/heroes/kelvin_vertical_psd.vtex_c",
+    6142,
+    "5bf7a0c846582f191065b7756da654926896b67d2209764020410cceb2bdd307"
+  ],
+  "happy-kelvin": [
+    "Expression/panorama/images/heroes/kelvin_card_gloat_psd.vtex_c",
+    8932,
+    "c336800ff762a1a929aa9c902617f5a3fd3ac0b8c0a8190b03868664f3441e1f"
+  ],
+  "bg-kelvin": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/kelvin_bg_psd.vtex_c",
+    16206,
+    "600cd119be59a9f0fd4b0d81bb79b311997e8a3336580ced05ca7e8d8fcaf653"
+  ],
+  "face-lady-geist": [
+    "Portrait/panorama/images/heroes/spectre_vertical_psd.vtex_c",
+    5706,
+    "79ad581da7b113380b30130ddcd373f7a7e5c58a51cfbaa4dcc423164e3ce15f"
+  ],
+  "happy-lady-geist": [
+    "Expression/panorama/images/heroes/spectre_card_gloat_psd.vtex_c",
+    8408,
+    "b9ecc19246291f4534ba64abacec8b0b6af25c1317f7a13b2b2870345370b777"
+  ],
+  "bg-lady-geist": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/geist_bg_psd.vtex_c",
+    10898,
+    "2f20bb97f721d614fa4ddb819f8d14f7e8720ae1e1e7a7832b1f5c878dd50cb1"
+  ],
+  "face-lash": [
+    "Portrait/panorama/images/heroes/lash_vertical_psd.vtex_c",
+    4732,
+    "8b9cec25f0b47301faeab1a7f9a3f880fa6806e78a8278d7e4b73fa86a0ab68f"
+  ],
+  "happy-lash": [
+    "Expression/panorama/images/heroes/lash_card_gloat_psd.vtex_c",
+    6780,
+    "a82290396ba1baf77986af28bd03698e560474dcb00995a29c42d34dcfcd19f7"
+  ],
+  "bg-lash": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/lash_bg_psd.vtex_c",
+    8906,
+    "7a843493c7fefa84b453674142870e5d8e73b820eaa090fc1cca581e62364cc3"
+  ],
+  "face-mcginnis": [
+    "Portrait/panorama/images/heroes/engineer_vertical_psd.vtex_c",
+    6278,
+    "a0b93d91aaec0e27a2a8671c1f5ad058f879c365611444618678678e399811d8"
+  ],
+  "happy-mcginnis": [
+    "Expression/panorama/images/heroes/engineer_card_gloat_psd.vtex_c",
+    9992,
+    "5a23f6708def91c13e665d087ef8fc097bb8fae8e21c4ada081fb3e8c2d2ffdd"
+  ],
+  "bg-mcginnis": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/mcginnis_bg_psd.vtex_c",
+    9406,
+    "8fadcfab5798849693ac31ac2a524b0e13e5c89be1899231b52d1a9a6963ab8f"
+  ],
+  "face-mina": [
+    "Portrait/panorama/images/heroes/vampirebat_vertical_psd.vtex_c",
+    4768,
+    "5209c518fb121af18e6980eeca22321cd63250eee93999f0d79465e40f061ca3"
+  ],
+  "happy-mina": [
+    "Expression/panorama/images/heroes/vampirebat_card_gloat_psd.vtex_c",
+    7508,
+    "99e4d1f1619b8b19b7ab1aff3ebaa2048eb2e6452d65618967acc7f197e58224"
+  ],
+  "bg-mina": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/mina_bg_psd.vtex_c",
+    11228,
+    "3d6a07b0b432638d14ea5a8ae8880299ba9df5bbb2235e4d3cbc54da008eb45f"
+  ],
+  "face-mirage": [
+    "Portrait/panorama/images/heroes/mirage_vertical_psd.vtex_c",
+    5152,
+    "fa269cc17129144d18bf2fdc057509f503dddc9554d0bf0ce96a72eca26c12d3"
+  ],
+  "happy-mirage": [
+    "Expression/panorama/images/heroes/mirage_card_gloat_psd.vtex_c",
+    8564,
+    "4eed8163e8db6f9b1a386d32024780c5bab7d3a9edc8fbd86070c1b41b1dcf00"
+  ],
+  "bg-mirage": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/mirage_bg_psd.vtex_c",
+    9844,
+    "5ffdcdf900fe0aa8389a22da9de97444c7e49001e817a3ece5605e256ad672bb"
+  ],
+  "face-mo-krill": [
+    "Portrait/panorama/images/heroes/digger_vertical_psd.vtex_c",
+    5078,
+    "d23c715dd74dc2afd6b7afc72ad6401dd28a765d78160d50bca7f5b2d2bce1e5"
+  ],
+  "happy-mo-krill": [
+    "Expression/panorama/images/heroes/digger_card_gloat_psd.vtex_c",
+    7030,
+    "8939511a90f912b7f4517d1be11398034a2aa4ae12ff57d2e84d12e63c74010b"
+  ],
+  "bg-mo-krill": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/krill_bg_psd.vtex_c",
+    15412,
+    "dce0afc809cccbbea69fb52fabf101e15405ee6a7ddb18663c014bb0acbb5820"
+  ],
+  "face-nurse-harrow": [
+    "Portrait/panorama/images/heroes/nurse_vertical_psd.vtex_c",
+    6008,
+    "671a14e5c5416055891dae5e2c829e93a30a30ce54930be2fcb6ae4a70cc8997"
+  ],
+  "happy-nurse-harrow": [
+    "Expression/panorama/images/heroes/nurse_card_gloat_psd.vtex_c",
+    13270,
+    "a8ae23a52c2617070bbbf4966e5fd2a207c0a6f86d07f8e9cf23095f8f9da354"
+  ],
+  "bg-nurse-harrow": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/nurse_bg_psd.vtex_c",
+    10320,
+    "4c716d3e4a3c30375506d932337be2ba57bfd62d473131dab778262a1ef90c80"
+  ],
+  "face-paige": [
+    "Portrait/panorama/images/heroes/bookworm_vertical_psd.vtex_c",
+    6872,
+    "d2af5f84a67d5bb13b6c6e690b8cfa39a1bb5c7a7308fa4854a955736bc21089"
+  ],
+  "happy-paige": [
+    "Expression/panorama/images/heroes/bookworm_card_gloat_psd.vtex_c",
+    13348,
+    "a2edbbd52fb24ea87b1de0b9107b5c1bd29cfdeb12f63c8b37194003da304383"
+  ],
+  "face-paradox": [
+    "Portrait/panorama/images/heroes/chrono_vertical_psd.vtex_c",
+    4876,
+    "be277a22645f44d7832119643fd55fdd27ba45ab2228fc5460b0905987e349b0"
+  ],
+  "happy-paradox": [
+    "Expression/panorama/images/heroes/chrono_card_gloat_psd.vtex_c",
+    7344,
+    "02df3d6736673547dec3e438f55fb53b7c91308eab4c90a4cfcd03db6080be2d"
+  ],
+  "bg-paradox": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/paradox_bg_psd.vtex_c",
+    12644,
+    "44a2b52b977e3a11efcea44100b382dcbc88d1aa4687fd97b440443b5b5f2673"
+  ],
+  "face-pocket": [
+    "Portrait/panorama/images/heroes/synth_vertical_psd.vtex_c",
+    4488,
+    "72b448817b7507043515bdfc3c479b8b72f38be473e0282dda4965bfa3abbb41"
+  ],
+  "happy-pocket": [
+    "Expression/panorama/images/heroes/synth_card_gloat_psd.vtex_c",
+    7846,
+    "cab34519b01498fa6d4f2925425b88bc2486daf3d655615cf4fb2a40b52f8eae"
+  ],
+  "bg-pocket": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/pocket_bg_psd.vtex_c",
+    8302,
+    "88b67cee3b5ed6258b2c581c609b8e934192eacd4a3982545aab4a965242b6f1"
+  ],
+  "face-rat-king": [
+    "Portrait/panorama/images/heroes/ratking_vertical_psd.vtex_c",
+    5980,
+    "fd34b0cde0d2c8aa70dbff13ff416c52ee0ec6355607f76113374bb81997fa1b"
+  ],
+  "happy-rat-king": [
+    "Expression/panorama/images/heroes/ratking_card_gloat_psd.vtex_c",
+    8758,
+    "0f3aa802cd303a34abda2dea168fc0b9ee445de42ca0f165a3314181e18e1e64"
+  ],
+  "bg-rat-king": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/ratking_bg_psd.vtex_c",
+    5864,
+    "39030e4af063e712acc863204e01f5a3e102fa7d8a5551c50496ba65f641b730"
+  ],
+  "face-rem": [
+    "Portrait/panorama/images/heroes/familiar_vertical_psd.vtex_c",
+    5676,
+    "a4ad9ef3a55d06e881acd61f42ce2515f3d2df13e588b7f89e082130b2508c56"
+  ],
+  "happy-rem": [
+    "Expression/panorama/images/heroes/familiar_card_gloat_psd.vtex_c",
+    10752,
+    "a8aef42f90b4a43d74551829ab7d4481c2b3956c2426a93224d77fc90342a822"
+  ],
+  "bg-rem": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/familiar_bg_psd.vtex_c",
+    13644,
+    "bc7685dcfef7a243c721a58e2c79066bfe0752369938ef3d8e78fd9ba3b0ac49"
+  ],
+  "face-seven": [
+    "Portrait/panorama/images/heroes/gigawatt_vertical_psd.vtex_c",
+    5870,
+    "6647c284bac19765f09ff207f4e37b4e2dfcd9c6c8b02eb1476acc88b509c674"
+  ],
+  "happy-seven": [
+    "Expression/panorama/images/heroes/gigawatt_card_gloat_psd.vtex_c",
+    10904,
+    "e63b726928b555b3dac4cf1dbc3abdf8ac8639a79f94fc114e8889ad33b886df"
+  ],
+  "bg-seven": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/seven_bg_psd.vtex_c",
+    16664,
+    "28630a5574326f54ab2ab8cfeb8f66d915c4410339a5583a3b2990f6bd574c8a"
+  ],
+  "face-shiv": [
+    "Portrait/panorama/images/heroes/shiv_vertical_psd.vtex_c",
+    4390,
+    "46d07f4a760d00dd643c15cc60a1efaea630058a877080cb1972e99f81fea236"
+  ],
+  "happy-shiv": [
+    "Expression/panorama/images/heroes/shiv_card_gloat_psd.vtex_c",
+    6546,
+    "5e082a9ac250915a619861c02f2a4479d8985cb7d23234eb034475807211ff5e"
+  ],
+  "bg-shiv": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/shiv_bg_psd.vtex_c",
+    8668,
+    "9a64b7847687143eb24b347cb810673a353b539dcbdd514fa3bea5bbecb98f8d"
+  ],
+  "face-silver": [
+    "Portrait/panorama/images/heroes/werewolf_vertical_psd.vtex_c",
+    5380,
+    "5743f7112355a0809968d659c80019a4602abd160b2055022be380813b90d911"
+  ],
+  "happy-silver": [
+    "Expression/panorama/images/heroes/werewolf_card_gloat_psd.vtex_c",
+    9908,
+    "6d2c539f928996da53fcaf03b96af9c0c090f30fb98388ea01c62dc9ec124769"
+  ],
+  "bg-silver": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/werewolf_bg_psd.vtex_c",
+    8610,
+    "06824a1ac71e5bf5117a6e7900a168986adeb2dfe24d96bf0c5986e8b06bfc5e"
+  ],
+  "face-sinclair": [
+    "Portrait/panorama/images/heroes/magician_vertical_psd.vtex_c",
+    3514,
+    "d466b450656908ee1d97dd9b0cee2a7d0dda8bfcc99e44ea75c92d733ab06435"
+  ],
+  "happy-sinclair": [
+    "Expression/panorama/images/heroes/magician_card_gloat_psd.vtex_c",
+    7852,
+    "c9a8e3d666f3d3f86e20ddbb8babfc938bc400dd1557ab06f0659f81f9f58351"
+  ],
+  "bg-sinclair": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/magician_bg_psd.vtex_c",
+    8706,
+    "c9b75155da45f78534778fecc61a32f2ad09770266b45999b2f1b3e9062ac7ec"
+  ],
+  "face-solomon": [
+    "Portrait/panorama/images/heroes/chessmaster_vertical_psd.vtex_c",
+    6578,
+    "5c907fe60362d98e4dfabe753a123d1a845f7e55e768b9e7bde66926784a4b41"
+  ],
+  "happy-solomon": [
+    "Expression/panorama/images/heroes/chessmaster_card_gloat_psd.vtex_c",
+    9352,
+    "08ae5c8663eeee6683d82604b2415dd901e7a33f538ec41d78b638d6186b60ae"
+  ],
+  "bg-solomon": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/chessmaster_bg_psd.vtex_c",
+    7678,
+    "8beb793c4a49e4effc67c69b94dbbab1f1cd89c285109771863391c7301ad242"
+  ],
+  "face-the-doorman": [
+    "Portrait/panorama/images/heroes/doorman_vertical_psd.vtex_c",
+    5988,
+    "a94a631a8efdd735a4b170e2b08917504527a7b601398854eaddc7b99df730c9"
+  ],
+  "happy-the-doorman": [
+    "Expression/panorama/images/heroes/doorman_card_gloat_psd.vtex_c",
+    7572,
+    "6f2898385a2a727637c97c11a96d00ada39b52a5a9b1f81c26062eb0724b93a4"
+  ],
+  "bg-the-doorman": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/doorman_bg_psd.vtex_c",
+    22634,
+    "4b63a2281546cd095a67ad2cbb1a3990fddee2f258201e69ee8fc8f2636f1fee"
+  ],
+  "face-venator": [
+    "Portrait/panorama/images/heroes/priest_vertical_psd.vtex_c",
+    6318,
+    "be7887398699b83a80f5e6fc907585464a16efdacf36713208d8b85d99eb3a7f"
+  ],
+  "happy-venator": [
+    "Expression/panorama/images/heroes/priest_card_gloat_psd.vtex_c",
+    12562,
+    "3377845fc20eb9206ab2a2c6c273909cd5f7caf031a151e6e03be5b2ff706ef9"
+  ],
+  "bg-venator": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/priest_bg_psd.vtex_c",
+    11462,
+    "831fa6a5e4399c29e712d0bb8c5a17038113240ce5351baf4cd0e2af8d9f5ba0"
+  ],
+  "face-victor": [
+    "Portrait/panorama/images/heroes/frank_vertical_psd.vtex_c",
+    5372,
+    "d2202dad4aed85347b7e3d4f3132cd5cdb7bb886253668cb9fb9f571b4fe88d9"
+  ],
+  "happy-victor": [
+    "Expression/panorama/images/heroes/frank_card_gloat_psd.vtex_c",
+    9432,
+    "25097b81eb4cfad5be163277f88b0988444840c7cdffbbeffe81f6a535b7f8db"
+  ],
+  "bg-victor": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/victor_bg_psd.vtex_c",
+    8802,
+    "494c24c9c03d177d321f40be43441863fc284f6b2212eb05d56007fbead1622f"
+  ],
+  "face-vindicta": [
+    "Portrait/panorama/images/heroes/hornet_vertical_psd.vtex_c",
+    5594,
+    "73743a268b0429f5295c56b1f51e14f8ff6294fce16b6ee20a5cd634a8d4361f"
+  ],
+  "happy-vindicta": [
+    "Expression/panorama/images/heroes/hornet_card_gloat_psd.vtex_c",
+    7460,
+    "e9f530df9b21511993b5e5eaf5cc0ab2ecc772b42a1b18b35a9d944411ad6ee6"
+  ],
+  "bg-vindicta": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/vindicta_bg_psd.vtex_c",
+    11066,
+    "4708b211431ee6b39311c47ed7562a0c2404cbc1a86e0b1faaf1617d7c439473"
+  ],
+  "face-violet": [
+    "Portrait/panorama/images/heroes/artist_vertical_psd.vtex_c",
+    5196,
+    "ef48df0a7e76bad60eb4ccdaec760377b07cc4ee98010690214ee1b93ff9bf61"
+  ],
+  "happy-violet": [
+    "Expression/panorama/images/heroes/artist_card_gloat_psd.vtex_c",
+    9874,
+    "236aa1d73cdd2602a9eaa495d04b8b3c284b618ab104b752b7515b7e79f8cf3b"
+  ],
+  "bg-violet": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/artist_bg_psd.vtex_c",
+    23276,
+    "97f5b5573b0fcb550840dd0d3458eae1a04f248a79e05e7afaca1ba4fe3fae43"
+  ],
+  "face-viscous": [
+    "Portrait/panorama/images/heroes/viscous_vertical_psd.vtex_c",
+    2322,
+    "02e8bc29ed7d96e4335ba465eee9a1659daa1c14ebfb2e40fbf654f634dee1e2"
+  ],
+  "happy-viscous": [
+    "Expression/panorama/images/heroes/viscous_card_gloat_psd.vtex_c",
+    4524,
+    "36a795a10f8ce42675a66679e10fb0f504f6de34fb06c1165d9d4d4d71895665"
+  ],
+  "bg-viscous": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/viscous_bg_psd.vtex_c",
+    11724,
+    "401d39e07cb71254be7d4fb2f81fdd5f45af6331538c84933f9b7796c4cff59f"
+  ],
+  "face-vyper": [
+    "Portrait/panorama/images/heroes/kali_vertical_psd.vtex_c",
+    5722,
+    "27dd8de36313d4422009e0f67a747f14a706b4b7fa95d86bdd91f42d0f02252b"
+  ],
+  "happy-vyper": [
+    "Expression/panorama/images/heroes/kali_card_gloat_psd.vtex_c",
+    7696,
+    "f8d984322ddbb3260682c63bd2a0cb0c4aa4624322f8afd4bf029b60fe4e4e1e"
+  ],
+  "bg-vyper": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/vyper_bg_psd.vtex_c",
+    10736,
+    "a38f670886104747ed28b38484c13211fc1fcb0635e961ae82feed489a6dd6ad"
+  ],
+  "face-warden": [
+    "Portrait/panorama/images/heroes/warden_vertical_psd.vtex_c",
+    6016,
+    "60974cea33ad648cff2ca308609a38bae51baf153c4ce6816cd06a482d5ce8d5"
+  ],
+  "happy-warden": [
+    "Expression/panorama/images/heroes/warden_card_gloat_psd.vtex_c",
+    7816,
+    "152206a2eada77bd68774b662b26001dc4094b0b59fef37ca10eab64b66ef744"
+  ],
+  "bg-warden": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/warden_bg_psd.vtex_c",
+    15956,
+    "a149336e0154847efca240dd132a6e6f086f74a3cf6960374ce9e8f3629f6222"
+  ],
+  "face-wraith": [
+    "Portrait/panorama/images/heroes/wraith_vertical_psd.vtex_c",
+    5114,
+    "43b819e08bbd7a0b836521626a469c2d768a05f41c6fdfdf7c3140d2866edeed"
+  ],
+  "happy-wraith": [
+    "Expression/panorama/images/heroes/wraith_card_gloat_psd.vtex_c",
+    7814,
+    "aa067ee4481d27b51d28c2d7838fe849b679b354871dad10e271f5500f28ad48"
+  ],
+  "bg-wraith": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/wraith_bg_psd.vtex_c",
+    9780,
+    "7905248b41642ff7dd7e9b7177bf432160800f201a54855d7428d2fb664452c1"
+  ],
+  "face-yamato": [
+    "Portrait/panorama/images/heroes/yamato_vertical_psd.vtex_c",
+    4724,
+    "a4514137f443d5be546c90e157992d02b1d796ea693a5f074b00027685c11632"
+  ],
+  "happy-yamato": [
+    "Expression/panorama/images/heroes/yamato_card_gloat_psd.vtex_c",
+    8034,
+    "18cdc83d7b45115929e352d4a7b2d8882bbe2db16fcfc1cbb25d0b84f43bd04e"
+  ],
+  "bg-yamato": [
+    "Hero backdrop/panorama/images/heroes/backgrounds/yamato_bg_psd.vtex_c",
+    10130,
+    "2d6ee42290e339d2e95fcf50ddf77b797c3f8c5ce013e40638ab6c473b9bc9d6"
+  ],
+  "audio/companion-title.mp3": [
+    "sounds/music/music_title_155bpm.vsnd_c",
+    146790,
+    "8242f85ac0d7e529bdaf9ee622dc3027422714274329639721881221d9652031"
+  ],
+  "audio/companion-navigation.mp3": [
+    "sounds/ui/ui_menu_activate.vsnd_c",
+    21505,
+    "ff033a99d0ac787b4d986df60f252a236755e83814b9d88bd96a5edfc727483c"
+  ],
+  "audio/companion-draft.mp3": [
+    "sounds/ui/hero_select.vsnd_c",
+    12735,
+    "3da443ee5d26afa10a2a0c3ce858a65892acedda7a0cddeaec4594c8f9d2eb97"
+  ],
+  "audio/companion-ambience.mp3": [
+    "sounds/music/music_menu_lp.vsnd_c",
+    484174,
+    "0cd849be1fa1803f98677c2bd2ba7c67802456cea0f2a7795eb45c1e9db02139"
+  ]
+}
