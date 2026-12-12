@@ -6,7 +6,11 @@
   "ammo": "property-icons/ammo.svg",
   "antiheal": "property-icons/debuff_healing_reduction.svg",
   "m1": "input-glyphs/mouse1.svg",
-  "action": "buttons/btn_background.svg"
+  "action": "buttons/btn_background.svg",
+  "nav-arrow-east": "nav-icons/arrow-east.svg",
+  "nav-arrow-west": "nav-icons/arrow-west.svg",
+  "nav-graph": "nav-icons/graph.svg",
+  "nav-learn": "nav-icons/learn.svg"
 };
 
   function asset(name) {
@@ -31,5 +35,18 @@
     node.dataset.nativeButton = name;
     node.style.setProperty('--native-ui-image','url("' + src + '")');
   }
-  window.CompanionNativeUI = {icon,button};
+  const navigationGlyphs = {
+    compare: ['nav-arrow-east','nav-arrow-west'],
+    tracker: ['nav-graph'],
+    learn: ['nav-learn']
+  };
+  function navigationIcon(key) {
+    if (!Object.hasOwn(navigationGlyphs,key)) return null;
+    const box = document.createElement('span');
+    box.className = 'ux-nav-glyph';
+    box.setAttribute('aria-hidden','true');
+    for (const name of navigationGlyphs[key]) box.append(icon(name,'ux-nav-glyph-part'));
+    return box;
+  }
+  window.CompanionNativeUI = {icon,button,navigationIcon};
 })();
