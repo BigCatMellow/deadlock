@@ -158,7 +158,7 @@
   }));
   chapters=[...root.querySelectorAll(':scope > .chapter')];
   learn.querySelector(':scope > .eyebrow').textContent='Field handbook / MOBA training';
-  learn.querySelector(':scope > p').textContent='Learn the game from zero. Study the fundamentals, develop advanced decision-making, or look up a term.';
+  learn.querySelector(':scope > p')?.remove();
   const groups=['Fundamentals','Advanced','Reference'],ids=new Set(lessons.map(l=>l.id)),storageKey='deadlock-handbook-v1';
   const clean=value=>({completed:Array.isArray(value?.completed)?[...new Set(value.completed.filter(x=>ids.has(x)))]:[],last:ids.has(value?.last)?value.last:''});
   let reading=clean(null);

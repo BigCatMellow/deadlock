@@ -60,6 +60,13 @@ with sync_playwright() as p:
         names = also.evaluate_all("bs => bs.map(b => b.querySelector('.mb-also-name').textContent)")
         check(len(names) >= 2 and "Healing" in names and "Stuns" in names, f"{tag} the other threats are one tap away ({names})")
         check(all(b["height"] >= 44 for b in also.evaluate_all("bs => bs.map(b => b.getBoundingClientRect())")) and page.locator(".mb-team .mb-slot").first.bounding_box()["height"] >= 44, f"{tag} touch targets at least 44 px")
+        # Native icons and local minimap heads must render in the offline build.
+        check(page.locator(".mb-threat-ring .mb-native-glyph").is_visible(), f"{tag} native threat glyph")
+        check(page.locator(".mb-threat-ring .mb-fallback-glyph").is_hidden(), f"{tag} fallback glyph hidden")
+        check(page.evaluate("Array.from(document.querySelectorAll('.mb-team .mb-slot-face img')).every(i => i.dataset.art.startsWith('hero-minimap:') && i.src.startsWith('data:image/png;'))"), f"{tag} local minimap head sources")
+        page.evaluate("document.documentElement.classList.add('art-disabled')")
+        check(page.locator(".mb-threat-ring .mb-native-glyph").is_hidden() and page.locator(".mb-threat-ring .mb-fallback-glyph").is_visible(), f"{tag} art disabled fallback")
+        page.evaluate("document.documentElement.classList.remove('art-disabled')")
         # Tap Healing: it becomes the main answer, and stays after a reload.
         also.filter(has_text="Healing").click()
         page.wait_for_function("document.querySelector('.mb-threat-what b')?.textContent === 'Healing'")
