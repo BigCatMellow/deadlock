@@ -136,9 +136,10 @@
     if(select.id==='draftHero'||select.classList.contains('offer'))refreshArtPreviews();
   }
   function picker(kind,selected,callback,opener,title,clearLabel){
+    const announceHero=kind==='hero'&&!opener?.closest('#compare');
     const choose=value=>{
       callback(value);
-      if(kind==='hero'&&value!==selected&&!opener?.closest('#compare'))
+      if(announceHero&&value!==selected)
         window.CompanionSounds?.heroPick(value||selected,value?'select':'unselect');
     };
     modal('picker',title||('Choose '+kind),(body,footer,d)=>{
