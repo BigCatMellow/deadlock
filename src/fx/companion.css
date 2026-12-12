@@ -331,6 +331,19 @@ html.art-disabled .ux-dialog-body::before{display:none}
     #profile .proto-ability-copy{position:relative;z-index:1;margin:calc(-1*var(--ab-band)) -12px 0;padding:10px 14px;min-height:var(--ab-band);display:flex;align-items:center;justify-content:center;text-align:center;background:var(--ab-line);color:#292622;border-radius:3px;box-shadow:0 8px 22px #0007}
     #profile .proto-ability-panel .proto-ability-copy p{font:800 clamp(.92rem,1.5vw,1.12rem)/1.15 var(--game-head,"Bahnschrift SemiCondensed","Arial Narrow",system-ui,sans-serif);text-transform:uppercase;letter-spacing:.03em;color:#292622;margin:0}
     #profile .proto-ability-detail:focus-visible{outline:3px solid var(--zip-brass,#bca477);outline-offset:4px}
+    @media screen and (min-width:761px){
+      #profile .proto-ability-panel{container:profile-abilities / inline-size;max-width:1420px}
+      #profile .proto-ability-cards{
+        grid-template-columns:repeat(2,minmax(0,320px));gap:26px 28px;
+        --ab-name:clamp(1rem,1.38vw,1.25rem);--ab-band:48px
+      }
+      #profile .proto-ability-cards .ab-long{--ab-name:1rem}
+      #profile .proto-ability-cards .ab-xlong{--ab-name:.95rem}
+      #profile .proto-ability-panel .proto-ability-copy p{font-size:clamp(.9rem,1.08vw,1rem)}
+      @container profile-abilities (min-width:980px){
+        #profile .proto-ability-cards{grid-template-columns:repeat(4,minmax(0,320px))}
+      }
+    }
     #companion-item-tooltip .tip-pairing{margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}
     #companion-item-tooltip .tip-pairing strong{font-size:.8rem;color:var(--game-title)}
     @media(max-width:760px){#profile .proto-ability-cards{grid-template-columns:minmax(0,1fr);gap:28px;margin-inline:10px;--ab-band:60px;--ab-name:clamp(1.15rem,5.4vw,1.6rem)}#profile .proto-ability-cards .ab-long{--ab-name:clamp(1rem,4.6vw,1.4rem)}#profile .proto-ability-cards .ab-xlong{--ab-name:clamp(.8rem,3.8vw,1.25rem)}#profile .proto-ability-art-field{aspect-ratio:16/10}#profile .proto-ability-detail{width:max(44px,min(56%,190px,calc(62.5cqw - var(--ab-band) - var(--ab-name)*.45)))}}
