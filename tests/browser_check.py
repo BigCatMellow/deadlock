@@ -1091,8 +1091,9 @@ with sync_playwright() as p:
             add.hover()
             assert add.evaluate("""e => {
               const face=getComputedStyle(e, '::before');
-              return face.backgroundColor==='rgb(229, 219, 196)' && face.maskImage!=='none' &&
-                getComputedStyle(e).color==='rgb(25, 27, 25)';
+              const sidebar=getComputedStyle(document.querySelector('#nav [aria-current="page"]'));
+              return face.backgroundColor===sidebar.backgroundColor && face.maskImage!=='none' &&
+                getComputedStyle(e).color===sidebar.color;
             }""")
         add.click()
         goal.get_by_role("button", name="Damage").click()

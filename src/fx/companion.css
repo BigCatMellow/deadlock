@@ -1862,7 +1862,7 @@ html.art-disabled .native-ui-glyph{display:none}
 
 /* The planner shares item cards and keeps the counters above the catalog. */
 #profile .qb-modes{justify-self:start}
-#profile .bp-root{display:grid;min-width:0;gap:20px}
+#profile .bp-root{display:grid;min-width:0;gap:20px;--bp-hover-bg:#e5dbc4;--bp-hover-fg:#191b19}
 #profile .bp-counters{display:grid;gap:8px}
 #profile .bp-threats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
 #profile .bp-threat{min-width:0;padding:10px 12px;border-inline-start:3px solid var(--threat);background:var(--surface2)}
@@ -1901,14 +1901,14 @@ html.art-disabled .native-ui-glyph{display:none}
 #profile .bp-root :is(.qb-command,.bp-order-tool):disabled{opacity:.5;cursor:not-allowed}
 @media(hover:hover){
   #profile .bp-root .qb-command:not(:disabled):hover{
-    --qb-button-bg:var(--game-active);--qb-button-fg:var(--game-active-text)
+    --qb-button-bg:var(--bp-hover-bg);--qb-button-fg:var(--bp-hover-fg)
   }
   html:not(.art-disabled) #profile .qb-root .bp-root .qb-command[data-native-button]:not(:disabled):hover{
-    --qb-svg-face:var(--game-active)
+    --qb-svg-face:var(--bp-hover-bg)
   }
   #profile .bp-root :is(.bp-link,.bp-order-tool,.bp-goals button):not(:disabled):hover,
   #profile .bp-root .ux-shop-tile:hover .ux-shop-name{
-    background:var(--game-active);color:var(--game-active-text)
+    background:var(--bp-hover-bg);color:var(--bp-hover-fg)
   }
 }
 #profile .bp-links .bp-link{min-height:44px;padding:5px 8px;font-size:.82rem}
