@@ -33,7 +33,7 @@
   } catch {}
   let title, room, intro = false, timer;
   // An audible first play can require a trusted gesture, particularly in Firefox.
-  let retry, homeMusic, blocked = false;
+  let homeMusic, blocked = false;
   function syncHome() {
     if (!homeMusic) return;
     homeMusic.hidden = !on || !data().ambience;
@@ -60,19 +60,7 @@
     syncHome();
   }
   document.addEventListener('DOMContentLoaded', mountMusic, { once:true });
-  function offerReplay(track) {
-    if (track !== title || !intro || !on || !prefs.music || document.hidden || retry) return;
-    retry = document.createElement('button');
-    retry.type = 'button';
-    retry.className = 'dc-sound-retry';
-    retry.dataset.fx = 'splash-sound';
-    retry.textContent = 'Play with sound';
-    retry.onclick = () => window.CompanionSplash.replay();
-    document.body.append(retry);
-  }
   function stopTitle() {
-    retry?.remove();
-    retry = null;
     clearTimeout(timer);
     if (title) { clearInterval(fades.get(title)); title.pause(); title = null; }
   }
@@ -135,9 +123,7 @@
       if (on && prefs.music && data().title && !document.hidden) {
         const track = title = new Audio(data().title);
         track.volume = .24;
-        track.play()?.catch(error => {
-          if (error.name === 'NotAllowedError') offerReplay(track);
-        });
+        track.play()?.catch(() => {});
         timer = setTimeout(() => { if (track === title) fadeOut(track); }, detail.still ? 1900 : 4550);
       }
     } else if (detail.phase === 'end' || detail.phase === 'skip') {
