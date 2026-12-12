@@ -26,7 +26,7 @@ with sync_playwright() as p:
     page.wait_for_function("Boolean(window.CompanionUX && window.CompanionSounds)")
 
     # Without clips the switch is hidden and nothing plays.
-    page.evaluate("window.CompanionSoundData={}")
+    page.evaluate("window.CompanionSoundData={}; window.__voiceBanks=window.CompanionHeroVoiceData; window.CompanionHeroVoiceData={}")
     page.evaluate("CompanionUX.openSettings ? CompanionUX.openSettings() : document.querySelector('.ux-settings-open')?.click()")
     page.locator("#ux-settings").wait_for(state="visible")
     assert page.get_by_role("switch", name="Game sounds").count() == 0
@@ -122,6 +122,57 @@ with sync_playwright() as p:
     tile.click()
     page.wait_for_timeout(50)
     assert page.evaluate("window.__played") == ["pick.Green"], page.evaluate("window.__played")
+
+    # Use the shipped cue map but record scheduling through a stand-in audio context.
+    page.evaluate("""() => {
+      window.CompanionHeroVoiceData = window.__voiceBanks;
+      window.__scheduled = [];
+      window.AudioContext = class {
+        currentTime = 10;
+        destination = {};
+        resume() { return Promise.resolve(); }
+        createGain() { return {gain:{value:0}, connect(){}}; }
+        decodeAudioData(bytes) {
+          if (!bytes.byteLength) throw Error('missing voice bank');
+          return Promise.resolve({});
+        }
+        createBufferSource() {
+          return {connect(){}, disconnect(){}, stop(){},
+            start(time, offset, length) { window.__scheduled.push([time, offset, length]); }};
+        }
+      };
+    }""")
+    page.evaluate("go('team')")
+    page.get_by_role("button", name="Add heroes to your team").click()
+    seven = page.locator("#ux-team button[data-hero='seven']")
+    seven.click()
+    page.wait_for_function("__scheduled.length === 1")
+    seven.click()
+    page.wait_for_function("__scheduled.length === 2")
+    seven.click()
+    page.wait_for_function("__scheduled.length === 3")
+    page.evaluate("""() => {
+      const {select, unselect} = CompanionHeroVoiceData.seven;
+      const fits = (clips, [, offset, length]) => clips.some(([start, duration]) => start === offset && duration === length);
+      if (!fits(select, __scheduled[0]) || !fits(unselect, __scheduled[1]) ||
+          !fits(select, __scheduled[2]) || __scheduled[0][1] === __scheduled[2][1]) throw Error('Incorrect picker cues');
+    }""")
+    page.keyboard.press("Escape")
+
+    page.evaluate("go('compare')")
+    page.locator("#compare .ux-cmp-name").nth(1).click()
+    page.locator("#ux-picker button[data-hero='seven']").click()
+    page.wait_for_function("__scheduled.length === 5")
+    lines = page.evaluate("""() => [
+      CompanionHeroVoiceData.wraith.openers.seven.slice(0,2),
+      CompanionHeroVoiceData.seven.openers.wraith.slice(0,2),
+      __scheduled.slice(-2)
+    ]""")
+    first, second, scheduled = lines
+    assert scheduled[0][1:] == first and scheduled[1][1:] == second
+    assert scheduled[1][0] > scheduled[0][0] + scheduled[0][2], scheduled
+    page.evaluate("CompanionSounds.set(false); CompanionSounds.compareVoice('wraith','seven')")
+    assert page.evaluate("__scheduled.length") == 5
 
     assert not errors, errors
     print(json.dumps({"game_sounds": "PASS"}))

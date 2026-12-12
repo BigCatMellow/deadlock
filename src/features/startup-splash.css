@@ -80,3 +80,6 @@ html.art-disabled .dc-splash{display:none!important}
 #home .hero-banner > button.dc-home-music{position:absolute;z-index:5;right:12px;top:12px}
 #home .hero-banner > button.dc-home-music[hidden]{display:none}
 #home button.dc-home-music:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* Keep the Home ambience control out of the startup card during its exit fade. */
+body:has(> .dc-splash) #home .hero-banner > button.dc-home-music{display:none}

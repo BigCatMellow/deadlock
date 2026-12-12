@@ -44,7 +44,7 @@ def page(audio_inline):
 
     def js(m):
         body = (SRC / m.group(1)).read_text(encoding="utf-8").replace("</script", "<\\/script")
-        if m.group(1) in ("features/game-sounds-data.js", "features/presentation-data.js") and audio_inline:
+        if m.group(1) in ("features/game-sounds-data.js", "features/hero-voice-data.js", "features/presentation-data.js") and audio_inline:
             body = inline_audio(body)
         return f"<script data-fx-src>\n{body}\n</script>"
 
