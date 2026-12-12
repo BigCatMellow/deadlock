@@ -1718,10 +1718,27 @@ html.art-disabled #profile .mb-glyph-pair .mb-fallback-glyph{display:block}
 }
 
 
-/* Builds uses the same double rules as the hero banner. */
+/* Echo the interrupted frame of the other hero tabs with a lighter line. */
 #profile #profileContent .panel:has(>.qb-root){
-  padding:10px clamp(4px,1.1vw,16px);border:0;box-shadow:none;background:transparent!important
+  --build-frame-width:2px;
+  --build-frame-color:color-mix(in srgb,var(--fg) 44%,transparent);
+  position:relative;padding:clamp(10px,1.4vw,20px);border:0;border-radius:0;
+  border-inline-start:var(--build-frame-width) solid var(--build-frame-color);
+  border-block-end:var(--build-frame-width) solid var(--build-frame-color);
+  box-shadow:none;background:transparent!important
 }
+#profile #profileContent .panel:has(>.qb-root)::before,
+#profile #profileContent .panel:has(>.qb-root)::after{
+  content:"";position:absolute;pointer-events:none;background:var(--build-frame-color)
+}
+#profile #profileContent .panel:has(>.qb-root)::before{
+  inset:0 22px auto calc(-1 * var(--build-frame-width));height:var(--build-frame-width)
+}
+#profile #profileContent .panel:has(>.qb-root)::after{
+  inset:14px 0 0 auto;width:var(--build-frame-width)
+}
+
+/* Builds uses the same double rules as the hero banner. */
 #profile .qb-root{gap:22px;--qb-rule:color-mix(in srgb,#bca477 72%,transparent)}
 #profile .qb-layout{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:clamp(18px,2.5vw,36px);align-items:start}
 #profile .qb-card,#profile .qb-owned{border:0;padding:0;background:none}
