@@ -1,22 +1,22 @@
 # Shop item artwork
 
-The Companion uses the full-color shop tiles exported from a local Deadlock installation, Steam build 27330758. This pass updated 151 listings, including Extra Charge, Mystic Conduit, and Stalker. Ten existing images already matched the installed shop art in the side-by-side comparison. The [shop artwork manifest](shop-items/manifest.json) records Steam paths, dimensions and SHA-256 hashes. Game artwork belongs to Valve.
+All 173 Companion item entries now have shop artwork. The [shop manifest](shop-items/manifest.json) records 163 tiles extracted from Deadlock Steam build 27330758. The other ten listings already matched the installed shop artwork in the original side-by-side comparison. The Wiki field guide retains the source images used to generate its illustrated panels.
 
-Exact item names and localized internal IDs were checked against the weapon, vitality, spirit, and Street Brawl directories. When the installed shop also has an exact display-name tile and the only conflict comes from the older external icon's name, the refresh uses the display-name tile. Frostbite Charm retains its fallback while its library mapping remains uncertain.
+The final 12 mappings required older asset names. The Steam filenames and cross-checks are listed below. Superior Duration's pale hourglass is the current game tile and is already in the manifest.
 
-The Wiki field guide retains the images used to generate its illustrated panels.
+| Item | Steam texture | Mapping reference |
+| --- | --- | --- |
+| Armor Piercer | `armor_piercing_rounds_psd.vtex_c` | [Item data](https://deadlock.wiki/Module:Icon/data) |
+| Ballistic Enchantment | `alchemical_seal_psd.vtex_c` | [Item data](https://dldb.gg/item/ballistic-enchantment/) |
+| Compress Cooldown | `improved_cooldown_psd.vtex_c` | [Item data](https://dldb.gg/item/compress-cooldown/) |
+| Cursed Relic | `curse_psd.vtex_c` | [Item data](https://dldb.gg/item/cursed-relic/) |
+| Extended Magazine | `basic_magazine_psd.vtex_c` | [Item data](https://dldb.gg/item/extended-magazine/) |
+| Extra Spirit | `extra_spirit_psd.vtex_c` | [Item data](https://dldb.gg/item/extra-spirit/) |
+| Frostbite Charm | `frostbite_psd.vtex_c` | [Item data](https://deadlock.wiki/Frostbite_Charm) |
+| Mystic Expansion | `mystic_reach_psd.vtex_c` | [Item data](https://dldb.gg/item/mystic-expansion/) |
+| Mystic Regeneration | `mystic_regen_psd.vtex_c` | [Item data](https://dldb.gg/item/mystic-regeneration/) |
+| Recharging Rush | `recharging_rounds_psd.vtex_c` | [Item data](https://dldb.gg/item/recharging-rush/) |
+| Silence Wave | `silence_glyph_psd.vtex_c` | [Item data](https://dldb.gg/item/silence-wave/) |
+| Spirit Shredder | `spirit_shredder_bullets_psd.vtex_c` | [Item data](https://deadlock.wiki/Module:Icon/data) |
 
-## Existing artwork or fallback retained for review
-
-- Armor Piercer
-- Ballistic Enchantment
-- Compress Cooldown
-- Cursed Relic
-- Extended Magazine
-- Extra Spirit (`extra_spirit_psd.vtex_c`, `improved_spirit_psd.vtex_c`)
-- Frostbite Charm (`frostbite_psd.vtex_c`)
-- Mystic Expansion
-- Mystic Regeneration
-- Recharging Rush
-- Silence Wave
-- Spirit Shredder
+Game artwork belongs to Valve. This collection supports the unofficial noncommercial Companion.

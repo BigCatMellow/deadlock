@@ -13,7 +13,7 @@ follow the [clear-writing standard](docs/clear-writing.md).
 ## Use it
 
 - **Easiest:** download `dist/Deadlock_Companion.html` and open it in a browser. It's one
-  self-contained file with manifest-verified game images embedded, plus 132 hero-introduction layers (44 heroes × character, background, name logo). Frostbite Charm and distinct profile artwork retain the existing fallback behavior.
+  self-contained file with manifest-verified game images embedded, plus 132 hero-introduction layers (44 heroes × character, background, name logo). Distinct profile artwork retains the existing fallback behavior.
 - **Online:** the hosted site opens `dist/web/`, the same page with each image and sound as its
   own file, fetched only when shown, so it loads quickly on phones. Its "Save offline copy" button
   downloads the complete offline file.
