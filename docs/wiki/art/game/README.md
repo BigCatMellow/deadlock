@@ -9,9 +9,9 @@ Local illustrations for the free, unofficial Deadlock Companion guide. Game art 
 | hero-card | 44 |
 | hero-icon | 44 |
 | hero-minimap | 44 |
-| item | 170 |
+| item | 172 |
 | promotional | 8 |
 
-Total: 491 images. Missing requested slots: 3. See the manifest for exact missing names and reasons.
+Total: 493 images. Missing requested slots: 1. See the manifest for exact missing names and reasons.
 
 Use these images in the Wiki and application. Do not redistribute this folder as a standalone asset pack.

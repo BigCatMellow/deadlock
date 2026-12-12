@@ -116,6 +116,18 @@ with sync_playwright() as p:
     page.evaluate("go('items')")
     page.wait_for_function("[...document.querySelectorAll('#itemGrid img[data-art]')].slice(0, 8).every(i => i.complete && i.naturalWidth > 0)", timeout=10000)
     check(True, "item cards load their icons")
+    page.evaluate("""() => {
+        const search = document.getElementById("itemSearch");
+        search.value = "Extra Charge";
+        search.dispatchEvent(new Event("input", {bubbles:true}));
+    }""")
+    charge = page.locator('#itemGrid img[data-art="item:extracharge"]')
+    charge.scroll_into_view_if_needed()
+    page.wait_for_function("""() => {
+        const image = document.querySelector('#itemGrid img[data-art="item:extracharge"]');
+        return image?.complete && image.naturalWidth === 200 && image.naturalHeight === 200;
+    }""")
+    check(charge.get_attribute("src") == packed["item:extracharge"], "Extra Charge uses the full-size Steam shop tile")
 
     # A sound plays from audio/.
     played = page.evaluate("""async () => { const k = Object.keys(window.CompanionSoundData)[0], a = new Audio(window.CompanionSoundData[k]);

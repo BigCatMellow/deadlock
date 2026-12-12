@@ -14,7 +14,7 @@ PROMOTIONAL = {
     "promotional/capsule_616x353": "main-capsule",
 }
 SCENES = {"amber", "blue", "hideout", "street"}
-MISSING = {"item:frostbitecharm", "item:mysticconduit", "item:stalker"}
+MISSING = {"item:frostbitecharm"}
 
 def canonical_bytes(path, asset):
     """Normalize Git autoCRLF only for SVGs. Callers still verify size and SHA-256."""
@@ -148,6 +148,6 @@ def embed(root, html):
     pattern = r'(<script id="art-embedded" type="application/json">).*?(</script>)'
     result, n = re.subn(pattern, lambda m: m[1] + json.dumps(packed, sort_keys=True, separators=(",", ":")) + m[2], html, flags=re.S)
     assert n == 1
-    print(f"Embedded {len(packed) - len(intro) - len(weapons) - len(splash)} verified game images and {len(intro)} introduction layers; three item icons retain existing fallbacks.")
+    print(f"Embedded {len(packed) - len(intro) - len(weapons) - len(splash)} verified game images and {len(intro)} introduction layers; Frostbite Charm retains its fallback.")
     print(f"Embedded {len(weapons)} verified weapon illustrations and {len(splash)} startup splash layers.")
     return result
