@@ -44,3 +44,11 @@ assert.deepStrictEqual(T.cleanTeam(['haze', 'haze', 'nobody', 5, 'seven'], id =>
 assert.strictEqual(T.cleanTeam([...H.keys()], id => H.has(id)).length, T.TEAM_SIZE);
 assert.deepStrictEqual(T.cleanTeam('x', () => true), []);
 console.log('threat answer model ok');
+
+// All five threat labels have actual game-native SVGs, not remote URLs or active markup.
+assert.deepStrictEqual(Object.keys(T.NATIVE_GLYPHS).sort(), T.THREATS.map(t=>t.id).sort());
+for(const svg of Object.values(T.NATIVE_GLYPHS)) {
+  assert.match(svg, /^<svg class="mb-native-glyph"/);
+  assert.match(svg, /fill="currentColor"/);
+  assert.doesNotMatch(svg, /<script|<foreignObject|\son\w+\s*=|(?:href|src)\s*=/i);
+}

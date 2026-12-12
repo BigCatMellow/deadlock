@@ -1,7 +1,7 @@
 name: Standalone consistency
 on:
   push:
-    branches: [fix/sync-merged-standalone]
+    branches: [fix/sync-merged-standalone, ui/native-threat-icons]
     paths: [".github/workflows/standalone-consistency.yml", "src/**", "tests/**"]
   pull_request:
     branches: [main]
@@ -26,6 +26,14 @@ jobs:
           node-version: '22'
       - run: python tests/build.py
       - run: python tests/check.py
+      - name: Install browser for native threat checks
+        if: github.ref_name == 'ui/native-threat-icons'
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Verify native threat rendering
+        if: github.ref_name == 'ui/native-threat-icons'
+        run: python tests/threat_answer_check.py
       - name: Commit rebuilt standalone
         run: |
           git config user.name 'github-actions[bot]'
