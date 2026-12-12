@@ -36,13 +36,47 @@
     clearTimeout(timer);
     if (title) { clearInterval(fades.get(title)); title.pause(); title = null; }
   }
+  // Two reusable players. Crossfade the final four seconds into the next pass.
+  const HOME_VOLUME = .085, OVERLAP = 4;
+  let standby, mixTimer, mixing = false;
+  function pauseRoom() {
+    clearInterval(mixTimer);
+    mixTimer = undefined;
+    room?.pause();
+    standby?.pause();
+  }
+  function playRoom(player) {
+    player.play()?.catch(() => { if (player === room) pauseRoom(); });
+  }
+  function mixRoom() {
+    const remaining = room.duration - room.currentTime;
+    if (!Number.isFinite(remaining) || remaining > OVERLAP) return;
+    if (!mixing) {
+      standby ||= new Audio(data().ambience);
+      standby.volume = 0;
+      standby.currentTime = 0;
+      mixing = true;
+      playRoom(standby);
+    }
+    const phase = Math.min(1, Math.max(0, 1 - remaining / OVERLAP)) * Math.PI / 2;
+    room.volume = HOME_VOLUME * Math.cos(phase);
+    standby.volume = HOME_VOLUME * Math.sin(phase);
+    if (room.ended || remaining <= .025) {
+      room.pause();
+      [room, standby] = [standby, room];
+      room.volume = HOME_VOLUME;
+      mixing = false;
+      if (room.paused) playRoom(room);
+    }
+  }
   function ambient() {
     if (!on || !prefs.ambience || intro || document.hidden || !data().ambience ||
-        !['', '#', '#home'].includes(location.hash)) { room?.pause(); return; }
+        !['', '#', '#home'].includes(location.hash)) { pauseRoom(); return; }
     room ||= new Audio(data().ambience);
-    room.loop = true;
-    room.volume = .085;
-    if (room.paused) room.play()?.catch(() => {});
+    if (!mixing) room.volume = HOME_VOLUME;
+    if (room.paused) playRoom(room);
+    if (mixing && standby.paused) playRoom(standby);
+    mixTimer ??= setInterval(mixRoom, 50);
   }
   window.addEventListener('companion-splash', ({detail}) => {
     if (detail.phase === 'begin') {
@@ -63,7 +97,7 @@
     } else if (detail.phase === 'leaving') stopTitle();
   });
   window.addEventListener('hashchange', ambient);
-  window.addEventListener('pagehide', () => { stopTitle(); room?.pause(); });
+  window.addEventListener('pagehide', () => { stopTitle(); pauseRoom(); });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { stopTitle(); for (const a of cache.values()) a.pause(); }
     ambient();

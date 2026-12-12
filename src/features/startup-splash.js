@@ -1,6 +1,6 @@
 /* Startup splash: a short title card shown once when the companion loads, in the spirit
    of the game's own title screen: a random city scene with the Deadlock emblem and wordmark.
-   An optional hero layer (a random favorite, or any hero) is enabled; see SHOW_HERO.
+   An optional hero layer (a random favorite, or any hero) can be enabled in Settings.
    Temporary and additive: it never changes routing, state or the page underneath, and it
    reuses the hero introduction's character layers (no duplicate art).
    Injected nodes carry data-fx so the offline-copy export strips them. */
@@ -21,7 +21,10 @@
   // The hero layer is switched off for now: about half the character layers carry their
   // backdrop shards, which read as pasted-on boxes over a city scene. With it off the card
   // is the centred title lockup over the scene. Set true to bring the hero back.
-  const SHOW_HERO = true;
+  const SHOW_HERO = false;
+  const CHARACTER_KEY = 'deadlock-splash-character';
+  let character = SHOW_HERO;
+  try { character = root.localStorage.getItem(CHARACTER_KEY) === 'true'; } catch {}
   const ART = '../docs/wiki/art/startup-splash/web/';
   // Splash backgrounds (keys embedded in the standalone; repository copies when run from src/).
   const SCENES = ['gothic', 'slums', 'skyline', 'times-square', 'plaza', 'monochrome'];
@@ -214,7 +217,7 @@
     const heroes = root.CompanionHeroIntro?.HEROES || {};
     const byNorm = new Map(app.heroes().map(h => [norm(h.name), h.id]));
     const available = Object.keys(heroes).map(n => byNorm.get(n)).filter(Boolean);
-    const heroId = SHOW_HERO ? pickHero(app.favorites(), available) : null, scene = pickScene();
+    const heroId = character ? pickHero(app.favorites(), available) : null, scene = pickScene();
     const h = app.heroes().find(x => x.id === heroId), n = h ? norm(h.name) : null, cfg = n ? heroes[n] : null;
     const a = { root: null, anims: [], timers: [], start: performance.now(), leaving: false, hero: heroId, scene };
     last.hero = heroId; last.scene = scene;
@@ -259,6 +262,15 @@
     s.setAttribute('aria-label', 'Startup splash');
     s.setAttribute('aria-checked', String(enabled()));
     row('Startup splash', s);
+    const figure = button('', () => {
+      character = !character;
+      try { root.localStorage.setItem(CHARACTER_KEY, String(character)); } catch {}
+      figure.setAttribute('aria-checked', String(character));
+    }, 'ux-switch');
+    figure.setAttribute('role', 'switch');
+    figure.setAttribute('aria-label', 'Show character on intro');
+    figure.setAttribute('aria-checked', String(character));
+    row('Show character on intro', figure);
     const replay = button('Replay', () => {
       if (!enabled() || !artIsOn()) return;
       replay.closest('dialog')?.close();
