@@ -99,6 +99,12 @@
     el.addEventListener('click', action);
     return el;
   }
+  function command(text, action, cls = '', label = '', primary = false) {
+    const el = button(text,action,cls ? 'qb-command '+cls : 'qb-command',label);
+    if (primary) el.dataset.qbPrimary = '';
+    window.CompanionNativeUI?.button(el,'action');
+    return el;
+  }
   function focusControl(el, key) {
     el.dataset.qbFocus = key;
     return el;
@@ -144,10 +150,9 @@
     if (note) text.append(node('small','mb-effect',note));
     open.append(art,text);
 
-    const toggle = focusControl(button(owned ? 'Undo' : 'Bought', () => {
+    const toggle = focusControl(command(owned ? 'Undo' : 'Bought', () => {
       mark(item.name,hero,stages,art.querySelector('img')?.currentSrc || '',owned ? 'add' : 'next');
-    },'qb-bought mb-toggle', (owned ? 'Undo purchase of ' : 'Mark bought: ') + item.name), mode==='next'?'next':'buy-'+item.id);
-    if (!owned) window.CompanionNativeUI?.button(toggle,'buy');
+    },'qb-bought mb-toggle', (owned ? 'Undo purchase of ' : 'Mark bought: ') + item.name, mode==='next'&&!owned), mode==='next'?'next':'buy-'+item.id);
     toggle.dataset.matchName = item.name;
     toggle.dataset.tipOwn = '';
     toggle.setAttribute('aria-pressed', String(owned));
@@ -174,7 +179,7 @@
     for (const item of hits) {
       const row = itemRow(item,hero,stages,'search');
       if (!owned.has(item.name) && !plan.includes(item.name)) {
-        const add = button('Queue', () => {
+        const add = command('Queue', () => {
           plans[hero.id] = [item.name,...plan];
           write(QUEUE,plans);
           query = '';
@@ -190,8 +195,8 @@
 
   function renderBonus(ids, total, openPanels) {
     const section = node('section','qb-card qb-bonuses');
-    const title = node('h3','','Item bonuses');
-    const control = focusControl(button(plannedBonuses ? 'Show bought' : 'Include queue', () => {
+    const title = node('h3','qb-title','Item bonuses');
+    const control = focusControl(command(plannedBonuses ? 'Show bought' : 'Include queue', () => {
       plannedBonuses = !plannedBonuses;
       render('bonus-mode');
     },'',plannedBonuses ? 'Show bought bonuses' : 'Include queued bonuses'),'bonus-mode');
@@ -251,18 +256,17 @@
     const layout = node('div','qb-layout');
     const queue = node('section','qb-card qb-shop');
     const head = node('div','qb-head');
-    const toggleEdit = focusControl(button(edit ? 'Done' : 'Edit queue', () => {
+    const toggleEdit = focusControl(command(edit ? 'Done' : 'Edit queue', () => {
       edit = !edit;
       render('edit');
     },'',edit ? 'Done editing queue' : ''),'edit');
-    window.CompanionNativeUI?.button(toggleEdit,'edit');
     toggleEdit.setAttribute('aria-pressed',String(edit));
-    head.append(node('h3','','Quick Buy'),toggleEdit);
+    head.append(node('h3','qb-title','Quick Buy'),toggleEdit);
     queue.append(head);
     if (edit) {
       const controls = node('div','qb-edit-controls');
       if (approach) controls.append(approach);
-      if (owns(plans,hero.id)) controls.append(button('Restore suggested queue',() => {
+      if (owns(plans,hero.id)) controls.append(command('Restore suggested queue',() => {
         delete plans[hero.id];write(QUEUE,plans);render('edit');
       }));
       queue.append(controls);
@@ -295,7 +299,7 @@
         const editActions = node('div','qb-edit-actions');
         const move = (offset,label) => {
           const neighbor = pending[index+offset];
-          const control = focusControl(button(label,() => {
+          const control = focusControl(command(label,() => {
             const order = [...plan];
             const a = order.indexOf(name), b = order.indexOf(neighbor);
             [order[a],order[b]] = [order[b],order[a]];
@@ -305,7 +309,7 @@
           control.disabled = !neighbor;
           return control;
         };
-        editActions.append(move(-1,'Up'),move(1,'Down'),button('Remove',() => {
+        editActions.append(move(-1,'Up'),move(1,'Down'),command('Remove',() => {
           plans[hero.id] = plan.filter(item => item!==name);write(QUEUE,plans);render('edit');
         },'','Remove from queue: '+name));
         row.append(editActions);
@@ -332,7 +336,8 @@
       owned,card:(name,note) => itemRow(I.get(name),hero,stages,'counter',note),
       rerender:() => render()
     });
-    const reset = focusControl(button('Reset match',async () => {
+    if(threats)threats.node.prepend(node('h3','qb-title qb-counter-title','Enemy counters'));
+    const reset = focusControl(command('Reset match',async () => {
       const ok = window.dcConfirm ? await window.dcConfirm({title:'Reset match?',body:'Clear bought items and the enemy team? Your Quick Buy queue will be kept.',ok:'Reset match',danger:true}) : confirm('Clear bought items and the enemy team?');
       if (!ok || !root?.isConnected || currentHero.id !== hero.id) return;
       delete bought[hero.id];

@@ -1627,10 +1627,24 @@ html.companion-reduce-motion .fav-jolt{animation:none}
 #learn .hb-groups{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px}
 #learn .hb-group:not([aria-pressed="true"]){background:transparent!important;border-color:transparent!important;border-bottom:2px solid var(--game-frame,#3a3631)!important;color:var(--muted)!important}
 #learn .hb-group:not([aria-pressed="true"]):hover{color:var(--fg)!important;border-bottom-color:var(--zip-brass,#bca477)!important}
-/* Mobile bar game art (zip7-ui.js): portraits/icons replace the line glyph when they load. */
-.ux-nav-art{display:none}@media(max-width:760px){.ux-mobile-nav .has-art>svg{display:none}.ux-mobile-nav .has-art>.ux-nav-art{display:flex;align-items:center;justify-content:center;height:28px}.ux-nav-art img{height:28px;width:auto;max-width:34px;object-fit:contain;filter:drop-shadow(0 1px 2px #000a)}[data-nav=items] .ux-nav-art img{height:25px;border-radius:5px}.ux-nav-art.is-group img{height:21px;margin-left:-8px}.ux-nav-art.is-group img:first-child{margin-left:0}.ux-nav-art.is-group img:nth-child(2){height:26px;position:relative;z-index:1}html.art-disabled .ux-mobile-nav .has-art>svg{display:block}html.art-disabled .ux-mobile-nav .has-art>.ux-nav-art{display:none}}
-/* Cream tint keeps the bar in the theme's palette; the current page's icon shows in full colour. Team portraits get a rim so the cluster stays readable. */
-@media(max-width:760px){[data-nav=home] .ux-nav-art img{filter:drop-shadow(0 1px 1px #000c)!important}.ux-nav-art img{filter:grayscale(1) sepia(.7) brightness(1.25) contrast(.85) drop-shadow(0 1px 1px #000c);transition:filter .2s}.ux-nav-art.is-group img{filter:grayscale(1) sepia(.7) brightness(1.3) contrast(.85) drop-shadow(1px 0 0 #1a1916) drop-shadow(-1px 0 0 #1a1916)}body.light .ux-nav-art img,body.light .ux-nav-art.is-group img{filter:grayscale(1) sepia(.6) brightness(.8) contrast(.9) drop-shadow(1px 0 0 #f6f0e5) drop-shadow(-1px 0 0 #f6f0e5)}.ux-mobile-nav [aria-current=page] .ux-nav-art img{filter:drop-shadow(0 1px 2px #000a)}body.light [data-nav=home]:not([aria-current]) .ux-nav-art img{filter:brightness(.55) contrast(1.3)!important}}@media(prefers-reduced-motion:reduce){.ux-nav-art img{transition:none}}
+/* Both navigation layouts use the same artwork and selected icon colors. */
+.ux-nav-art{display:none}
+:is(#nav,.ux-mobile-nav) .has-art>svg{display:none}
+:is(#nav,.ux-mobile-nav) .has-art>.ux-nav-art{display:flex;align-items:center;justify-content:center;height:28px;flex:none}
+.ux-nav-art img{height:28px;width:auto;max-width:34px;object-fit:contain}
+[data-nav=items] .ux-nav-art img{height:25px;border-radius:5px}
+.ux-nav-art.is-group img{height:21px;margin-left:-8px}
+.ux-nav-art.is-group img:first-child{margin-left:0}
+.ux-nav-art.is-group img:nth-child(2){height:26px;position:relative;z-index:1}
+html.art-disabled :is(#nav,.ux-mobile-nav) .has-art>svg{display:block}
+html.art-disabled :is(#nav,.ux-mobile-nav) .has-art>.ux-nav-art{display:none}
+.ux-nav-art img{filter:grayscale(1) sepia(.7) brightness(1.25) contrast(.85) drop-shadow(0 1px 1px #000c);transition:filter .2s}
+.ux-nav-art.is-group img{filter:grayscale(1) sepia(.7) brightness(1.3) contrast(.85) drop-shadow(1px 0 0 #1a1916) drop-shadow(-1px 0 0 #1a1916)}
+body.light .ux-nav-art img,body.light .ux-nav-art.is-group img{filter:grayscale(1) sepia(.6) brightness(.8) contrast(.9) drop-shadow(1px 0 0 #f6f0e5) drop-shadow(-1px 0 0 #f6f0e5)}
+[data-nav=home] .ux-nav-art img{filter:drop-shadow(0 1px 1px #000c)}
+body.light [data-nav=home]:not([aria-current]) .ux-nav-art img{filter:brightness(.55) contrast(1.3)}
+:is(#nav,.ux-mobile-nav) [aria-current=page] .ux-nav-art img{filter:drop-shadow(0 1px 2px #000a)}
+@media(prefers-reduced-motion:reduce){.ux-nav-art img{transition:none}}
 
 /* Match the two row origins even when only one team has a Clear button.
    Offset VS by the header height plus its bottom margin. */
@@ -1655,7 +1669,7 @@ html.companion-reduce-motion .fav-jolt{animation:none}
   }
   #nav{padding-inline:clamp(14px,.8vw,26px);gap:clamp(6px,.36vw,12px)}
   #nav a{font-size:var(--desktop-type);gap:clamp(10px,.6vw,18px);min-height:clamp(46px,2.35vw,68px)}
-  #nav a svg,html:not(.art-disabled) .layout #nav a[data-nav]>span[aria-hidden]{
+  #nav a svg,html:not(.art-disabled) .layout #nav a[data-nav]>span[aria-hidden]:not(.ux-nav-art){
     width:clamp(22px,1vw,30px);height:clamp(22px,1vw,30px)
   }
   #nav .proto-group{font-size:clamp(11px,.53vw,15px)}
@@ -1704,37 +1718,41 @@ html.art-disabled #profile .mb-glyph-pair .mb-fallback-glyph{display:block}
 }
 
 
-/* Quick Buy uses the same item art and cream action styling as the Companion shop. */
-#profile .qb-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
-#profile .qb-card,#profile .qb-owned{border:1px solid var(--line);border-radius:6px;padding:12px;background:var(--surface)}
-#profile .qb-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-#profile .qb-head h3{margin:0;color:var(--game-title);font:800 1.15rem/1.12 var(--game-head);text-transform:uppercase;letter-spacing:.055em}
-#profile .qb-root :is(.qb-head,.qb-footer,.qb-edit-controls,.qb-edit-actions) button,
-#profile .qb-root .qb-item button{min-height:44px}
+/* Builds uses the same double rules as the hero banner. */
+#profile #profileContent .panel:has(>.qb-root){
+  padding:10px clamp(4px,1.1vw,16px);border:0;box-shadow:none;background:transparent!important
+}
+#profile .qb-root{gap:22px;--qb-rule:color-mix(in srgb,#bca477 72%,transparent)}
+#profile .qb-layout{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:clamp(18px,2.5vw,36px);align-items:start}
+#profile .qb-card,#profile .qb-owned{border:0;padding:0;background:none}
+#profile .qb-head{display:flex;align-items:center;gap:10px;min-height:44px}
+#profile .qb-title{
+  display:flex;align-items:center;flex:1;gap:10px;min-width:0;
+  margin:0;color:var(--game-title);font:800 1.1rem/1.12 var(--game-head);
+  text-transform:uppercase;letter-spacing:.05em
+}
+#profile .qb-title::after,#profile .qb-owned summary::after{
+  content:"";flex:1;min-width:8px;height:4px;
+  border-block:1px solid var(--qb-rule)
+}
 #profile .qb-root .qb-note{margin:7px 0 5px;color:var(--muted);font-size:.8rem}
 #profile .qb-root details>summary{display:list-item;align-content:center;min-height:44px;font-weight:700;color:var(--fg)}
+#profile .qb-root .qb-owned>summary{display:flex;align-items:center;gap:10px}
+#profile .qb-owned summary::-webkit-details-marker{display:none}
+#profile .qb-owned summary::before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(-45deg)}
+#profile .qb-owned[open] summary::before{transform:rotate(45deg)}
 #profile .qb-add{margin:4px 0}
 #profile .qb-search{width:100%;min-height:44px;margin-bottom:5px}
-#profile .qb-item{margin-top:6px;align-items:center;gap:5px;padding:3px 5px 3px 0;overflow:visible}
-#profile .qb-item[data-color="Orange"]{--mb-color:var(--orange)}
-#profile .qb-item[data-color="Green"]{--mb-color:var(--green)}
-#profile .qb-item[data-color="Purple"]{--mb-color:var(--purple)}
-#profile .qb-item.is-next{border-color:var(--game-active);border-left-width:4px}
+#profile .qb-root .qb-item{
+  margin:0;align-items:center;gap:6px;padding-block:3px;overflow:visible;
+  border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent!important
+}
 #profile .qb-item-main{min-width:0;flex:1}
 #profile .qb-item-art{flex:none}
 #profile .qb-item-art .item-art{width:42px;height:42px;border-radius:4px;border:0;background:transparent}
 #profile .qb-item-label{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
 #profile .qb-item-label small{color:var(--muted);font-size:.75rem}
-#profile .qb-root .qb-item .qb-bought.mb-toggle{
-  position:static;display:inline-flex;align-items:center;justify-content:center;
-  width:auto;height:auto;min-height:44px!important;min-width:64px!important;
-  padding:6px 10px!important;border:1px solid var(--line)!important;border-radius:4px!important;
-  background:var(--surface)!important;color:var(--fg);font-size:.82rem
-}
-#profile .qb-root .qb-item.is-next .qb-bought.mb-toggle{background:var(--game-active)!important;color:var(--game-active-text)}
-#profile .qb-root .qb-item .qb-queue{flex:none;padding-inline:8px;font-size:.8rem}
 #profile .qb-edit-actions{display:flex;justify-content:flex-end;gap:4px;flex-wrap:wrap}
-#profile .qb-edit-actions button{padding-inline:7px;font-size:.75rem}
 #profile .qb-edit-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-block:7px}
 #profile .qb-stats{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 9px;margin:10px 0}
 #profile .qb-stats dt{display:flex;min-width:0;align-items:center;gap:8px;font-size:.86rem}
@@ -1743,18 +1761,32 @@ html.art-disabled #profile .mb-glyph-pair .mb-fallback-glyph{display:block}
 body.light #profile .qb-stat-icon{filter:brightness(.35)}
 html.art-disabled #profile :is(.qb-stat-icon,.qb-item-art){display:none}
 #profile .qb-footer{display:flex;justify-content:flex-end}
-#profile .qb-root .mb-answer{grid-template-columns:auto auto minmax(0,420px)}
+#profile .qb-root .mb-threat{padding:0;border:0;background:none}
+#profile .qb-counter-title{margin-bottom:10px}
+#profile .qb-root .mb-answer{grid-template-columns:auto auto minmax(0,420px);padding:8px 0;border:0;border-radius:0;background:none}
+
+/* One action treatment for the entire Builds workspace, including its text fallback. */
+#profile .qb-root :is(.qb-command,.qb-item .qb-command.mb-toggle){
+  position:relative;inset:auto;isolation:isolate;overflow:hidden;display:inline-flex;
+  flex:none;align-items:center;justify-content:center;
+  width:auto;height:auto;min-width:var(--qb-command-width,112px)!important;min-height:44px!important;
+  padding:4px var(--qb-command-padding,13px)!important;border:0!important;border-radius:2px!important;
+  box-shadow:none!important;background:var(--surface2)!important;color:var(--fg);
+  font:750 .85rem/1.15 var(--game-head);letter-spacing:.035em;white-space:nowrap
+}
+#profile .qb-root :is(.qb-command,.qb-item .qb-command.mb-toggle)[data-qb-primary]{
+  background:var(--game-active)!important;color:var(--game-active-text)
+}
+#profile .qb-root :is(.qb-edit-actions,.qb-results){--qb-command-width:58px;--qb-command-padding:8px}
 #profile .qb-root button:focus-visible,#profile .qb-root summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:1050px){#profile .qb-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
   #profile .qb-item:has(.qb-edit-actions){flex-wrap:wrap}
   #profile .qb-item .qb-edit-actions{flex-basis:100%}
-  #profile .qb-card{padding:10px}
   #profile .qb-item-art .item-art{width:36px;height:36px}
   #profile .qb-root .mb-answer{grid-template-columns:minmax(0,1fr)}
   #profile .qb-root .mb-answer .mb-answer-card{width:100%}
 }
-
 
 /* Glyphs supplement the existing labels and keep their active-state contrast. */
 .native-ui-glyph{
@@ -1766,33 +1798,20 @@ html.art-disabled .native-ui-glyph{display:none}
 #companion-item-tooltip .tip-stats dt:has(.native-stat-glyph){display:flex;align-items:center;gap:.42em}
 #learn .native-learn-glyph{width:1.42em;height:1.42em;vertical-align:middle;margin-inline-end:.4em}
 
-/* These two match controls use the game's brush-edged button silhouettes. */
+/* Keep the angular SVG's aspect ratio inside the larger touch target. */
 @supports (mask: url("") center/contain no-repeat){
-  html:not(.art-disabled) #profile .qb-root [data-native-button]{
-    position:relative;isolation:isolate;border:0!important;border-radius:999px!important;
-    background:transparent!important;color:var(--fg);padding-inline:14px!important;
-    font-family:var(--game-head);letter-spacing:.035em
+  html:not(.art-disabled) #profile .qb-root :is(.qb-command,.qb-item .qb-command.mb-toggle)[data-native-button]{
+    background:transparent!important;--qb-action-face:color-mix(in srgb,var(--game-active) 24%,var(--surface2))
   }
-  html:not(.art-disabled) #profile .qb-root .qb-item .qb-bought.mb-toggle[data-native-button]{
-    position:relative;inset:auto;overflow:hidden;
-    background:transparent!important;min-width:76px!important
+  html:not(.art-disabled) #profile .qb-root .qb-command[data-native-button]:is(:hover,[aria-pressed="true"]){
+    --qb-action-face:color-mix(in srgb,var(--game-active) 34%,var(--surface2))
   }
-  html:not(.art-disabled) #profile .qb-root .qb-item.is-next .qb-bought.mb-toggle[data-native-button]{
-    background:transparent!important;color:var(--game-active-text)
+  html:not(.art-disabled) #profile .qb-root .qb-command[data-native-button][data-qb-primary]{
+    --qb-action-face:var(--game-active)
   }
-  html:not(.art-disabled) #profile .qb-root [data-native-button]::before{
-    content:"";position:absolute;inset:1px;z-index:-1;pointer-events:none;
-    mask:var(--native-ui-image) center/100% 100% no-repeat
-  }
-  html:not(.art-disabled) #profile .qb-root [data-native-button="buy"]::before{background:var(--game-active)}
-  html:not(.art-disabled) #profile .qb-root .qb-item:not(.is-next) [data-native-button="buy"]{
-    color:var(--game-active-text)
-  }
-  html:not(.art-disabled) #profile .qb-root [data-native-button="edit"]::before{background:var(--fg);opacity:.58}
-  html:not(.art-disabled) #profile .qb-root [data-native-button="edit"]:is(:hover,[aria-pressed="true"])::before{
-    background:var(--accent);opacity:1
-  }
-  html:not(.art-disabled) #profile .qb-root [data-native-button="buy"]:hover::before{
-    background:color-mix(in srgb,var(--game-active) 90%,var(--fg))
+  html:not(.art-disabled) #profile .qb-root .qb-command[data-native-button]::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:var(--qb-action-face);
+    mask:var(--native-ui-image) center/100% auto no-repeat
   }
 }
