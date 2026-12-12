@@ -1,0 +1,26 @@
+# Companion art and sound sources
+
+This unofficial fan guide uses a selection from [Deadlock on Steam](https://store.steampowered.com/app/1422450/Deadlock/), build 27330758. Game artwork and audio belong to Valve. The [inventory](manifest.csv) records candidates for review, not confirmed visual matches or a redistribution licence. Follow the [project artwork policy](../../AGENTS.md) before incorporating individual assets. Keep raw resources local.
+
+| Folder | Files | Companion use |
+| --- | ---: | --- |
+| Portrait | 56 | Vertical cards for profiles and comparison |
+| Expression | 90 | Critical and gloat variants for draft cards |
+| Hero backdrop | 45 | Profile panels |
+| Panel | 16 | Paper, grain and menu backgrounds |
+| UI | 280 | Icons, glyphs, buttons and badges |
+| Sound | 27 | Selection, navigation and feedback cues |
+
+Counts refer to files. Internal names may include aliases or unused content. The sound selection excludes matching filenames from the companion sound manifest. No tutorial videos are included.
+
+## Restore from Steam
+
+Run with Python 3.10+ from the repository root. Omit the argument for the default Windows Steam library.
+
+```sh
+python assets/steam/import_assets.py "D:/SteamLibrary/steamapps/common/Deadlock"
+```
+
+Allow 1.8 GB free. The importer reads the local VPK, checks sizes, VPK CRCs and manifest SHA-256 hashes, then verifies files under `assets/steam/local/<Group>/<Path>`. It preserves existing files and stops on a mismatch. If Steam updates an asset, review the changed build before updating its manifest entry.
+
+Files retain Source 2 formats. Review textures, vectors and sounds in a compatible viewer before exporting selected web versions. Record credit and provenance for each approved derivative. Keep the offline fallback and artwork and sound controls.
