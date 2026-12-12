@@ -13,4 +13,4 @@ These assets support the noncommercial Companion's property and status displays,
 
 The [manifest](manifest.csv) records each file's exact Source 2 path, byte count, and SHA-256. The files come from the local Deadlock Steam install, build 27330758. Textures are lossless WebP conversions. Vector files preserve their available SVG markup. Use descriptive labels for controls and the app's existing artwork controls.
 
-The [cutout tracker](cutouts-still-needed.csv) names the 21 heroes that still use Wiki renders with backdrop elements. See the [remote asset handoff](../../../../../assets/steam/REMOTE.md) for the existing portraits, minimap art, and audio.
+The [transparent portrait previews](../../hero-renders/cutout-previews/README.md) cover the 21 heroes that currently use Wiki renders with backdrop elements. See the [remote asset handoff](../../../../../assets/steam/REMOTE.md) for the existing portraits, minimap art, and audio.
