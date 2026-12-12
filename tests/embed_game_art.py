@@ -167,6 +167,29 @@ def pack_quick_buy_icons(root):
     return packed
 
 
+def pack_native_ui(root):
+    module = (root / "src/features/native-ui.js").read_text(encoding="utf-8")
+    sources = json.loads(re.search(r"const sources = (\{.*?\});", module, re.S)[1])
+    directory = root / "docs/wiki/art/game/companion-ui"
+    with (directory / "manifest.csv").open(encoding="utf-8", newline="") as source:
+        manifest = {row["Repo path"]: row for row in csv.DictReader(source)}
+    packed = {}
+    for name, path in sources.items():
+        file = (directory / path).resolve()
+        assert file.is_relative_to(directory.resolve())
+        asset = manifest[file.relative_to(root.resolve()).as_posix()]
+        raw = canonical_bytes(file, {"bytes": int(asset["Bytes"])})
+        assert len(raw) == int(asset["Bytes"]) and hashlib.sha256(raw).hexdigest() == asset["SHA256"], path
+        if file.suffix == ".svg":
+            assert not re.search(SVG_ACTIVE, raw.decode("utf-8"), re.I), path
+            mime = "svg+xml"
+        else:
+            assert file.suffix == ".webp", path
+            mime = "webp"
+        packed["native-ui:" + name] = "data:image/" + mime + ";base64," + base64.b64encode(raw).decode("ascii")
+    return packed
+
+
 def embed(root, html):
     packed = pack(root, html)
     intro = pack_intro(root, html)
@@ -181,9 +204,12 @@ def embed(root, html):
     quick_buy = pack_quick_buy_icons(root)
     assert not quick_buy.keys() & packed.keys()
     packed.update(quick_buy)
+    native_ui = pack_native_ui(root)
+    assert not native_ui.keys() & packed.keys()
+    packed.update(native_ui)
     pattern = r'(<script id="art-embedded" type="application/json">).*?(</script>)'
     result, n = re.subn(pattern, lambda m: m[1] + json.dumps(packed, sort_keys=True, separators=(",", ":")) + m[2], html, flags=re.S)
     assert n == 1
-    print(f"Embedded {len(packed) - len(intro) - len(weapons) - len(splash) - len(quick_buy)} verified game images and {len(intro)} introduction layers.")
+    print(f"Embedded {len(packed) - len(intro) - len(weapons) - len(splash) - len(quick_buy) - len(native_ui)} verified game images and {len(intro)} introduction layers.")
     print(f"Embedded {len(weapons)} verified weapon illustrations and {len(splash)} startup splash layers.")
     return result

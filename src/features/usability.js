@@ -306,7 +306,15 @@
       function group(label,entries,get,set,available=()=>true){
         body.append(el('h3','',label));
         const g=el('div','ux-segments ux-item-filter-options');g.setAttribute('role','group');g.setAttribute('aria-label',label);
-        for(const [v,label] of entries){const b=button(label,()=>{set(v);syncFilters()});b.dataset.value=v;g.append(b)}
+        for(const [v,title] of entries){
+          const b=button(title,()=>{set(v);syncFilters()});
+          b.dataset.value=v;
+          if(label==='Build purpose'){
+            const glyph=window.CompanionNativeUI?.icon(v,'native-filter-glyph');
+            if(glyph)b.prepend(glyph);
+          }
+          g.append(b);
+        }
         const refresh=()=>[...g.children].forEach(b=>{
           b.disabled=!available(b.dataset.value);
           b.setAttribute('aria-pressed',String(b.dataset.value===get()));
