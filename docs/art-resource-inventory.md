@@ -11,13 +11,15 @@ The selected game images are now stored in [docs/wiki/art/game](wiki/art/game/RE
 | hero-card | 44 |
 | hero-icon | 44 |
 | hero-minimap | 44 |
-| item | 172 |
+| item | 170 |
 | promotional | 8 |
-| Total | 493 |
+| Total | 491 |
 
-All 44 guide heroes have a card, selection icon, and minimap icon. All 176 ability entries have artwork. The item refresh uses native Steam shop textures for 151 listings, including Mystic Conduit and Stalker. Frostbite Charm uses its fallback while the shop texture mapping remains unverified. See the [item artwork audit](wiki/art/game/item-artwork-review.md).
+Total image bytes: 10,339,925. All 44 guide heroes have a card, small icon and minimap icon; all 176 ability entries have an image. Three item entries remain unresolved: Frostbite Charm, Mystic Conduit and Stalker. The upstream community manifest has no exact image mapping for those names. Similar or legacy-named images were not substituted without a reliable mapping.
 
 Acquisition and recovery evidence: [initial collection](https://github.com/BigCatMellow/deadlock/actions/runs/48087167909), [recovery](https://github.com/BigCatMellow/deadlock/actions/runs/48094937099), [verified asset revision](https://github.com/BigCatMellow/deadlock/commit/99e5b0096c0642ca743162c21f57c43649cc851e). The downloader decoded each image and the verifier checked dimensions, file hashes and manifest coverage before publishing. This is file-integrity and name-matching verification, not a visual review of every image. The images are available for future Wiki and application integration; this collection does not change their rendering.
+
+The Companion separately uses [151 shop artwork overrides](wiki/art/game/item-artwork-review.md), including Mystic Conduit and Stalker. The counts above refer to the existing Wiki art set.
 
 Research snapshot: 2026-12-08. Scope: references and provenance only; no image binaries, runtime requests, artwork edits or site changes. This paragraph describes the historical research pass. The owner subsequently replaced the original-art-only rule; see the current [artwork policy](../AGENTS.md#artwork-policy-owner-approved-2026-12-08). Public availability alone is not a redistribution licence.
 

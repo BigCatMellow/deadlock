@@ -6583,24 +6583,20 @@
       "name": "Active Reload",
       "hero": null,
       "path": "docs/wiki/art/game/items/active-reload.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_utility/deployable_bullet_shield.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/active_reload_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 18753,
-      "sha256": "6b45c59ef48e18dddc1a3d0779c7426fe532dfc0c63e42417b3a56f53d245efa"
+      "bytes": 4112,
+      "sha256": "54a853d0498c0cc1562dcfcbfee652a4f7871ae1b7976bb12d45f3611ad6da8f"
     },
     {
       "key": "items/alchemical-fire",
@@ -6608,24 +6604,20 @@
       "name": "Alchemical Fire",
       "hero": null,
       "path": "docs/wiki/art/game/items/alchemical-fire.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/thermal_detonator.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/alchemical_fire_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 36082,
-      "sha256": "bd4e94bb5a4dad33ff7f3b75093a73581a1bbb9029d795481679ee3c54d223bd"
+      "bytes": 3850,
+      "sha256": "d16b16aa8ecbcfc4ed0ea97e642c3da28618d509abc9ecb4163152e7c4860d3c"
     },
     {
       "key": "items/arcane-surge",
@@ -6633,24 +6625,20 @@
       "name": "Arcane Surge",
       "hero": null,
       "path": "docs/wiki/art/game/items/arcane-surge.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/arcane_surge.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/arcane_surge_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 59903,
-      "sha256": "f1400ab54ff7cd8332f869b1218b73854d7840d3580ea767cd7573aa5e4acff5"
+      "bytes": 3530,
+      "sha256": "8f94db8387aec6e319902e4ce8bf7d70464a3674ee57ba9ea32c11b85ae6062c"
     },
     {
       "key": "items/arctic-blast",
@@ -6658,24 +6646,20 @@
       "name": "Arctic Blast",
       "hero": null,
       "path": "docs/wiki/art/game/items/arctic-blast.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_utility/ice_blast.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/arctic_blast_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 41504,
-      "sha256": "9e516452c52fa2d41469a819ef20413fddd2c5ab876e6a519731e75ae9491857"
+      "bytes": 3909,
+      "sha256": "b5a8ab5af04b18ffad7f4e4e668b2fd5edb86beeb5ab5fda304acb3146b6c3ce"
     },
     {
       "key": "items/armor-piercer",
@@ -6725,24 +6709,20 @@
       "name": "Battle Vest",
       "hero": null,
       "path": "docs/wiki/art/game/items/battle-vest.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/bullet_shield.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/battle_vest_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 60733,
-      "sha256": "5203c72f566d4aa54b9455b43203fdc72b2fc0cb5cb864bf6a02b70e5b9e1aa1"
+      "bytes": 3779,
+      "sha256": "95317df7455f4812f3de612febe266532d830226e9f5e4947a01356d0aa5f7a5"
     },
     {
       "key": "items/berserker",
@@ -6750,24 +6730,20 @@
       "name": "Berserker",
       "hero": null,
       "path": "docs/wiki/art/game/items/berserker.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/berserker.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/berserker_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 43872,
-      "sha256": "78f4f04ce3aec7b07ea70112ec2dba19c16a3a665526b3d370bae417be37c79d"
+      "bytes": 2371,
+      "sha256": "37c77ac1f15e4e7d063959a17f64826f8d9a83c0cbf9a72fc1df9448e12b2ec3"
     },
     {
       "key": "items/blood-tribute",
@@ -6775,14 +6751,10 @@
       "name": "Blood Tribute",
       "hero": null,
       "path": "docs/wiki/art/game/items/blood-tribute.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/weapon/blood_tribute.png",
+      "source_page": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/weapon/blood_tribute.png",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/blood_tribute_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
         200,
         200
@@ -6791,8 +6763,10 @@
         200,
         200
       ],
-      "bytes": 19700,
-      "sha256": "532f2f083dc953365225f4f1d21bde875b266c835de0235eb6a6fc3ed2304ea3"
+      "bytes": 22015,
+      "sha256": "14886b01bb859387ff627c9a7eb9df535291a0864f7b92db1a82e4dc6d2ab0ab",
+      "delivery_credit": "Deadlock Open Assets contributors",
+      "source_terms": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/LICENSE"
     },
     {
       "key": "items/boundless-spirit",
@@ -6800,24 +6774,20 @@
       "name": "Boundless Spirit",
       "hero": null,
       "path": "docs/wiki/art/game/items/boundless-spirit.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/boundless_spirit.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/boundless_spirit_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 71578,
-      "sha256": "74a90e42674f5d9ca673d34b839a8194bcf9b133729ba3ae6b15f19ee8c1f0bf"
+      "bytes": 5361,
+      "sha256": "ded112b6bfa41bd4d31d200299877aa25ea505062749a3e02c2b54054c8bc447"
     },
     {
       "key": "items/bullet-lifesteal",
@@ -6825,24 +6795,20 @@
       "name": "Bullet Lifesteal",
       "hero": null,
       "path": "docs/wiki/art/game/items/bullet-lifesteal.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/health_stealing_bullets.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/bullet_lifesteal_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 57547,
-      "sha256": "d6f5476dd1b2d5e9520416c68424e3c716625190bf6edb2863b9aa6c425ef6d3"
+      "bytes": 1372,
+      "sha256": "540f65c09534c727581d3505bb530843f60b6f0bf2c84947dc632b023a8218c5"
     },
     {
       "key": "items/bullet-resilience",
@@ -6850,24 +6816,20 @@
       "name": "Bullet Resilience",
       "hero": null,
       "path": "docs/wiki/art/game/items/bullet-resilience.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/improved_bullet_armor.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/bullet_resilience_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 54038,
-      "sha256": "d552e40b0ca4ca63eecf9da18122f4a02ec109dd7cbe55391f396ba676773c4c"
+      "bytes": 3909,
+      "sha256": "51e9c2ee8b9c6263cf6e007674558366350167bb84c80c4b226fd2409d4d0c1b"
     },
     {
       "key": "items/bullet-resist-shredder",
@@ -6875,24 +6837,20 @@
       "name": "Bullet Resist Shredder",
       "hero": null,
       "path": "docs/wiki/art/game/items/bullet-resist-shredder.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/bullet_resist_shredder.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/bullet_resist_shredder_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 36574,
-      "sha256": "caf60d653515a5e2be1f4bf32f4de95a55f9cdf574b475a69e11e0bcfdc1f001"
+      "bytes": 1758,
+      "sha256": "569cbf528a5f30c42fb5fd42c03a82060775b8564a242a85203a8df7ae129a30"
     },
     {
       "key": "items/burst-fire",
@@ -6900,24 +6858,20 @@
       "name": "Burst Fire",
       "hero": null,
       "path": "docs/wiki/art/game/items/burst-fire.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/fire_rate_plus_plus.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/burst_fire_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 45208,
-      "sha256": "20f7cb6e0762a567a5ae713c84e5c212b5ae2a41b1050abc545b9c3e76007019"
+      "bytes": 1137,
+      "sha256": "73f1e5ad4741134d9f0b0edbb2136c910543717d2558b892290bb651ce876318"
     },
     {
       "key": "items/capacitor",
@@ -6925,24 +6879,20 @@
       "name": "Capacitor",
       "hero": null,
       "path": "docs/wiki/art/game/items/capacitor.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/electrified_bullets.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/capacitor_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 56521,
-      "sha256": "831b7728b5f5db3eddf048472e4f38db228e735c33d1cf01054a3ecfaeaa808f"
+      "bytes": 1409,
+      "sha256": "96fb68a30a4f55ad02da1d3ecfa8915679168b6f2ef6bb6b4c8b74ca458f73b9"
     },
     {
       "key": "items/celestial-blessing",
@@ -6950,24 +6900,20 @@
       "name": "Celestial Blessing",
       "hero": null,
       "path": "docs/wiki/art/game/items/celestial-blessing.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/debuff_reducer.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/brawl/celestial_guidance_psd.vtex_c",
-      "match_basis": "Steam localization key",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 77966,
-      "sha256": "c9e85eda6092abae74efd0563f9225678064d23443dddbc40c9cd48775c96104"
+      "bytes": 1681,
+      "sha256": "2fa1df9cd4eff4c5e60654c25f97df41c82c186907db208b89e8f6317b3ffd25"
     },
     {
       "key": "items/cheat-death",
@@ -6975,24 +6921,20 @@
       "name": "Cheat Death",
       "hero": null,
       "path": "docs/wiki/art/game/items/cheat-death.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/torment_aura.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/cheat_death_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 46655,
-      "sha256": "395036213480bc5b4a3c767030c9fe7be78e4a174c804563e1097001c67ec518"
+      "bytes": 5509,
+      "sha256": "9a71800604b54119060caa82097773ca588b52682d0b235271e4e1e92d4f0286"
     },
     {
       "key": "items/cloak-of-opportunity",
@@ -7023,24 +6965,20 @@
       "name": "Close Quarters",
       "hero": null,
       "path": "docs/wiki/art/game/items/close-quarters.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/close_range.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/close_quarters_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 45926,
-      "sha256": "d66874c36f47f871b03c6ef83e591d351767b6fa4d5dd4b3fc36f02790dcc5b3"
+      "bytes": 2401,
+      "sha256": "46aaed1fcd6b5bcd072c3c30d17b05eb54fb37beef5095b0a7c0d005273b6c10"
     },
     {
       "key": "items/cold-front",
@@ -7048,24 +6986,20 @@
       "name": "Cold Front",
       "hero": null,
       "path": "docs/wiki/art/game/items/cold-front.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_utility/ice_blast.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/cold_front_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 20400,
-      "sha256": "2e795c1dbd0f0a311016f00959074f907d8a888e13311d86fe1b04dafd83b33d"
+      "bytes": 3909,
+      "sha256": "b5a8ab5af04b18ffad7f4e4e668b2fd5edb86beeb5ab5fda304acb3146b6c3ce"
     },
     {
       "key": "items/colossus",
@@ -7073,24 +7007,20 @@
       "name": "Colossus",
       "hero": null,
       "path": "docs/wiki/art/game/items/colossus.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/colossus.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/colossus_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 33956,
-      "sha256": "b692de970be348df47ceea3247ceba0a2540a0536636d342b7a9cf7795687466"
+      "bytes": 4530,
+      "sha256": "fa8cee6161e403611039c1f49011f3cb433db434d38ee6b62a1ab6a5b1b3080f"
     },
     {
       "key": "items/compress-cooldown",
@@ -7142,24 +7072,20 @@
       "name": "Crippling Headshot",
       "hero": null,
       "path": "docs/wiki/art/game/items/crippling-headshot.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/banshee_slugs.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/crippling_headshot_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 58005,
-      "sha256": "ff3023da6f37c0a4e61a42b67be59e39686ac6a9a90811406cc98177c0896c59"
+      "bytes": 4521,
+      "sha256": "05d8b812114b57f98e30a7ef6e1066289e09dbc1e952aca2148126545e614ce8"
     },
     {
       "key": "items/crushing-fists",
@@ -7167,24 +7093,20 @@
       "name": "Crushing Fists",
       "hero": null,
       "path": "docs/wiki/art/game/items/crushing-fists.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/melee_charge.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/crushing_fists_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 50666,
-      "sha256": "58e0c572574a07583114a1a7c938b22e1aa556c1ae551343b13905d5391156f8"
+      "bytes": 2646,
+      "sha256": "77bb9c1ab6211c64c43cc94266c583008f5a23e834996bca3ab057c0cf948556"
     },
     {
       "key": "items/cultist-sacrifice",
@@ -7192,14 +7114,10 @@
       "name": "Cultist Sacrifice",
       "hero": null,
       "path": "docs/wiki/art/game/items/cultist-sacrifice.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/weapon/cultist_sacrifice.png",
+      "source_page": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/weapon/cultist_sacrifice.png",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/cultist_sacrifice_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
         200,
         200
@@ -7208,8 +7126,10 @@
         200,
         200
       ],
-      "bytes": 60027,
-      "sha256": "11bc43fe3f87885d7f2fb7d6f0fe4b82b0007cef7d200fca7e96d9131c903c2f"
+      "bytes": 57772,
+      "sha256": "d2892fd2b8451bf0581030395f8c464b8ead888ab380c86301da10221e99fea1",
+      "delivery_credit": "Deadlock Open Assets contributors",
+      "source_terms": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/LICENSE"
     },
     {
       "key": "items/cursed-relic",
@@ -7238,24 +7158,20 @@
       "name": "Debuff Reducer",
       "hero": null,
       "path": "docs/wiki/art/game/items/debuff-reducer.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/debuff_reducer.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/debuff_reducer_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 19969,
-      "sha256": "547d32874f2af1d0c0a1e0517f2d0f26eb325c526b31372647f473aed739d5e3"
+      "bytes": 1681,
+      "sha256": "2fa1df9cd4eff4c5e60654c25f97df41c82c186907db208b89e8f6317b3ffd25"
     },
     {
       "key": "items/decay",
@@ -7263,24 +7179,20 @@
       "name": "Decay",
       "hero": null,
       "path": "docs/wiki/art/game/items/decay.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/rupture.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/decay_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 61876,
-      "sha256": "3a7aecfb0667701a0e5ee8923012c01ee2284b95b57250c15fbcfdf40d2d2e47"
+      "bytes": 3672,
+      "sha256": "976a2b21c05fdccff91134c6de9fa2bb8c3c59769f13dcf5593cf24397e5b12d"
     },
     {
       "key": "items/disarming-hex",
@@ -7288,24 +7200,20 @@
       "name": "Disarming Hex",
       "hero": null,
       "path": "docs/wiki/art/game/items/disarming-hex.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/disarm.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/disarming_hex_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        512,
+        512
       ],
       "dimensions": [
-        200,
-        200
+        256,
+        256
       ],
-      "bytes": 34259,
-      "sha256": "e4a1b787525c42faec71ac584acd86e0b036ad4210b526f08a62cb7c7f8ce145"
+      "bytes": 6207,
+      "sha256": "103690ed0188d1265955f05b2fa37f7fadef05da0964074c97b52df71ff2d8fd"
     },
     {
       "key": "items/dispel-magic",
@@ -7313,24 +7221,20 @@
       "name": "Dispel Magic",
       "hero": null,
       "path": "docs/wiki/art/game/items/dispel-magic.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/debuff_remover.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/debuff_remover_psd.vtex_c",
-      "match_basis": "Existing icon source key",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 50678,
-      "sha256": "3438e4b4be9c5dbb944e8478eabb81df2f3b233bf90e9bd7e5c7f047fa9867fe"
+      "bytes": 3848,
+      "sha256": "fbb74e0272184b4d196443bca834147608c8fad8b9c108c4d0658df3021c946e"
     },
     {
       "key": "items/divine-barrier",
@@ -7338,24 +7242,20 @@
       "name": "Divine Barrier",
       "hero": null,
       "path": "docs/wiki/art/game/items/divine-barrier.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/savior.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/divine_barrier_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 81150,
-      "sha256": "bf7c1ce1395bb615115e82ae2aabac5100259c3d61a66f520e9d31b403d73e87"
+      "bytes": 5181,
+      "sha256": "8c96a9acd8e062e83ee41bd10032baec4867e3bb8c77fd8bb3f49d4d8fd25bbb"
     },
     {
       "key": "items/diviner-s-kevlar",
@@ -7363,24 +7263,20 @@
       "name": "Diviner's Kevlar",
       "hero": null,
       "path": "docs/wiki/art/game/items/diviner-s-kevlar.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/bullet_shield.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/diviners_kevlar_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 81489,
-      "sha256": "eafadadb0f739ae3383f08842f84fb61360ace11b75d9ae16268750caac77555"
+      "bytes": 3779,
+      "sha256": "95317df7455f4812f3de612febe266532d830226e9f5e4947a01356d0aa5f7a5"
     },
     {
       "key": "items/duration-extender",
@@ -7388,24 +7284,20 @@
       "name": "Duration Extender",
       "hero": null,
       "path": "docs/wiki/art/game/items/duration-extender.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/duration_extender.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/duration_extender_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 15960,
-      "sha256": "ef1a1cc3029acfa2a3d50eaa24d67c09d5286224fc5d338fc891c96d06c62be6"
+      "bytes": 1479,
+      "sha256": "b1d8c9d2924827af1007c1d8827215fbac031bd2e6e4d3ee1d3ac2ae7a6876fe"
     },
     {
       "key": "items/echo-shard",
@@ -7413,24 +7305,20 @@
       "name": "Echo Shard",
       "hero": null,
       "path": "docs/wiki/art/game/items/echo-shard.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/echo_shard.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/echo_shard_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 48918,
-      "sha256": "99a66c1ffa9422bdfae15d6ff6a1dad536a1a7de074af6ad89b5b5454a451d5b"
+      "bytes": 3533,
+      "sha256": "d4e15a7a387641e4d2abc2d6e0a6b19a7b9c570873371bfd1806bbcc04941818"
     },
     {
       "key": "items/electric-slippers",
@@ -7461,24 +7349,20 @@
       "name": "Enchanter's Emblem",
       "hero": null,
       "path": "docs/wiki/art/game/items/enchanter-s-emblem.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/tech_shield_pulse.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/enchanters_emblem_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 73471,
-      "sha256": "c94f6d019771f78c4040e3d0b50d24ff23afc9ba6875291b087d2e697b296212"
+      "bytes": 4923,
+      "sha256": "1a92dc5c3edfd434594805507346ead6c8ef915c4a1e48270e23bbe3e3316d20"
     },
     {
       "key": "items/enduring-speed",
@@ -7486,24 +7370,20 @@
       "name": "Enduring Speed",
       "hero": null,
       "path": "docs/wiki/art/game/items/enduring-speed.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/cardio_calibrator.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/enduring_speed_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 52630,
-      "sha256": "9675742412ff38946702ec14499f15a64e1354d901bd874822f1d76a0ee54ae8"
+      "bytes": 4704,
+      "sha256": "56c01ebc9cd0153417b9a6f75277bf7b8089e95c7372e8f9ca4d18590eea2323"
     },
     {
       "key": "items/escalating-exposure",
@@ -7511,24 +7391,20 @@
       "name": "Escalating Exposure",
       "hero": null,
       "path": "docs/wiki/art/game/items/escalating-exposure.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/escalating_exposure.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/escalating_exposure_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 69516,
-      "sha256": "ee55053c252d80ee4766187bc6e4631247d0ff579f496848ef00ab4d6baa467f"
+      "bytes": 3538,
+      "sha256": "d6360f035e61869b0117e567d7d52130a3f6db85488014318094c9b01ce3688f"
     },
     {
       "key": "items/escalating-resilience",
@@ -7536,24 +7412,20 @@
       "name": "Escalating Resilience",
       "hero": null,
       "path": "docs/wiki/art/game/items/escalating-resilience.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/bullet_armor_plus.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/escalating_resilience_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 61186,
-      "sha256": "a5530945d4f4f199d561df3671668545446db097462ab3e895db0231e2465027"
+      "bytes": 1959,
+      "sha256": "30bff8b1ab41b660fbb7a49c14214405dd10f17e77371de1f9036ed84583dd20"
     },
     {
       "key": "items/eternal-gift",
@@ -7584,24 +7456,20 @@
       "name": "Ethereal Shift",
       "hero": null,
       "path": "docs/wiki/art/game/items/ethereal-shift.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/shifting_shroud.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/ethereal_shift_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 38696,
-      "sha256": "b8d6122dde76c86a9e4541c1843d8d0ec50b9f18f9308a267e60c75de9f3f519"
+      "bytes": 5829,
+      "sha256": "7e962f2643460d4b2982f646b627317c32bae00501b519b9a03fb118a54b41c0"
     },
     {
       "key": "items/express-shot",
@@ -7653,24 +7521,20 @@
       "name": "Extra Charge",
       "hero": null,
       "path": "docs/wiki/art/game/items/extra-charge.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/extra_charge.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/extra_charge_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 22916,
-      "sha256": "daa2a8010503ca9396693dda0435a1fe58b4487a6e825bcfc9bdffa8fc1843db"
+      "bytes": 1228,
+      "sha256": "49af1a5bad012a7d7fdcb0f1363dcb58493ac6fd69a490f77654cb8f87b5923c"
     },
     {
       "key": "items/extra-health",
@@ -7678,24 +7542,20 @@
       "name": "Extra Health",
       "hero": null,
       "path": "docs/wiki/art/game/items/extra-health.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/health.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/extra_health_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 19488,
-      "sha256": "88b99bf6ac5e2f4d0bf9d165bb2e51ce8fc44074b7ba896d3ff335c16baa58d0"
+      "bytes": 1601,
+      "sha256": "c1f231493f195b77099b5fdbdf68ced8d59a8db935bfd916fc486f93d22187b6"
     },
     {
       "key": "items/extra-regen",
@@ -7703,24 +7563,20 @@
       "name": "Extra Regen",
       "hero": null,
       "path": "docs/wiki/art/game/items/extra-regen.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/endurance.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/extra_regen_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 25943,
-      "sha256": "b7d7e35b851b8dda15da5bdc94d2c3388d4f7848700937a68364ff3ee0c6ac46"
+      "bytes": 1391,
+      "sha256": "c0ceea1b2f1e12e923a598c3c86afb0df45603d8d7eee4a980bc9becc46e3400"
     },
     {
       "key": "items/extra-spirit",
@@ -7749,24 +7605,20 @@
       "name": "Extra Stamina",
       "hero": null,
       "path": "docs/wiki/art/game/items/extra-stamina.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/improved_stamina.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/extra_stamina_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 36880,
-      "sha256": "a95f118b83e1a7a241baf092bb83dd7114ccfcb1253adb91760cb4f26f76452b"
+      "bytes": 4241,
+      "sha256": "28531e3418e2ad5fa09f8587885e5b1d0c8a988ef0cce08a7dce73f1faf5ab43"
     },
     {
       "key": "items/fleetfoot",
@@ -7774,24 +7626,20 @@
       "name": "Fleetfoot",
       "hero": null,
       "path": "docs/wiki/art/game/items/fleetfoot.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/fleetfoot_boots.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/fleetfoot_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 53383,
-      "sha256": "9cbe6e4066f0f926bda25c2de87c5bcbcba6a6695f84da788caa536baaa6ff65"
+      "bytes": 3673,
+      "sha256": "5a9139714b535b598cbde205bf0c62fe489aabefe2dd9f33007de7f359b7f6f6"
     },
     {
       "key": "items/focus-lens",
@@ -7799,24 +7647,20 @@
       "name": "Focus Lens",
       "hero": null,
       "path": "docs/wiki/art/game/items/focus-lens.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/focused_silence.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/focus_lens_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 67931,
-      "sha256": "3d188fa65883ab906e850a14c15f328a05d2d70c8209f3379ab1f90b6a7005d2"
+      "bytes": 2042,
+      "sha256": "f1467bed460aba82e038b085a5e45a30027f9641b6412e73f9a3c5e253500ca0"
     },
     {
       "key": "items/fortitude",
@@ -7824,24 +7668,20 @@
       "name": "Fortitude",
       "hero": null,
       "path": "docs/wiki/art/game/items/fortitude.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/revitalizer.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/fortitude_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 40694,
-      "sha256": "05dc9199bde783b5eea3130d52252d439427efc9afb286818aa98f444c16ddab"
+      "bytes": 1790,
+      "sha256": "155d372cf7ce81aee1b2f6422a9394766b1fb2649b8ebda25e3eeea7c3aa51ab"
     },
     {
       "key": "items/frenzy",
@@ -7849,24 +7689,20 @@
       "name": "Frenzy",
       "hero": null,
       "path": "docs/wiki/art/game/items/frenzy.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/fervor.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/frenzy_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 63674,
-      "sha256": "5133c00aa7d6d7d12ba934b0d29da57ab524a82ef8b16f05b2bbcda48a042c9c"
+      "bytes": 5047,
+      "sha256": "c1a2a2da6ca9be2c38d9d8c7272efd7e0c8aa68a570859dff07580955fec8dbf"
     },
     {
       "key": "items/fury-trance",
@@ -7874,24 +7710,20 @@
       "name": "Fury Trance",
       "hero": null,
       "path": "docs/wiki/art/game/items/fury-trance.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/vampiric_burst.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/fury_trance_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 76138,
-      "sha256": "177d31b5929a87978fb0d1b5128451ecde068c58630652b78e6b4ae4f15c02b6"
+      "bytes": 5078,
+      "sha256": "d10a38776c23ac1486ff21fb8f9acf23214fbdf184ab84ed6a7c2b783a4af64e"
     },
     {
       "key": "items/glass-cannon",
@@ -7899,24 +7731,20 @@
       "name": "Glass Cannon",
       "hero": null,
       "path": "docs/wiki/art/game/items/glass-cannon.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/glass_cannon.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/glass_cannon_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 73674,
-      "sha256": "6d4a12f9a71b44304806be523dd918cab608133e1b66f5d92d0f980fd0ba2094"
+      "bytes": 6550,
+      "sha256": "ffaff59583f20c74124f9aefabf135ee6ebdd946908e7b51c6d28d7ae3fa1593"
     },
     {
       "key": "items/golden-goose-egg",
@@ -7924,24 +7752,20 @@
       "name": "Golden Goose Egg",
       "hero": null,
       "path": "docs/wiki/art/game/items/golden-goose-egg.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/tech_damage.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/goose_egg_psd.vtex_c",
-      "match_basis": "Steam localization key",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 69101,
-      "sha256": "91c263ddb99db79236b8bd6a09b8fc49c7d7b7d96a332557daa6877f6523a5fb"
+      "bytes": 1845,
+      "sha256": "70e81d33af26f4d7f561c26faba5dab8c54b4669c825be6f01c18bac8f5d4f25"
     },
     {
       "key": "items/greater-expansion",
@@ -7949,24 +7773,20 @@
       "name": "Greater Expansion",
       "hero": null,
       "path": "docs/wiki/art/game/items/greater-expansion.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/spiritual_dominion.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/greater_expansion_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 72565,
-      "sha256": "7c0c736b58745a0510a72ee6854397f6ffbd057a73d5ff0bc45d777887e0c0e4"
+      "bytes": 10372,
+      "sha256": "301887b28adf2d75f9ad4f231656a4f7f6648c6a8534ab308348dafe09b6cdbb"
     },
     {
       "key": "items/grit",
@@ -7974,24 +7794,20 @@
       "name": "Grit",
       "hero": null,
       "path": "docs/wiki/art/game/items/grit.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/bullet_shield.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/grit_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 15838,
-      "sha256": "18b9d1d18d4a00cdb271a61b5c2b0ade984ddca6cc62de14aa5ff4f569127bcd"
+      "bytes": 3779,
+      "sha256": "95317df7455f4812f3de612febe266532d830226e9f5e4947a01356d0aa5f7a5"
     },
     {
       "key": "items/guardian-ward",
@@ -7999,24 +7815,20 @@
       "name": "Guardian Ward",
       "hero": null,
       "path": "docs/wiki/art/game/items/guardian-ward.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/savior.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/guardian_ward_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 45467,
-      "sha256": "0840e71800c03961e500776e661951e1c2038ce71b1015397d8c8bf46ab11433"
+      "bytes": 5181,
+      "sha256": "8c96a9acd8e062e83ee41bd10032baec4867e3bb8c77fd8bb3f49d4d8fd25bbb"
     },
     {
       "key": "items/haunting-shot",
@@ -8024,24 +7836,20 @@
       "name": "Haunting Shot",
       "hero": null,
       "path": "docs/wiki/art/game/items/haunting-shot.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/explosive_bullets.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/brawl/eldritch_shot_psd.vtex_c",
-      "match_basis": "Steam localization key",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 85738,
-      "sha256": "1c01cefdb43cc147cac19a36ec32471584176da5c950fa402770363bf3eab5a1"
+      "bytes": 3385,
+      "sha256": "a232e63d405eb1e451d1fb9442e9d4c647ff67a4c1884e5b8ed484841b6c3f7a"
     },
     {
       "key": "items/headhunter",
@@ -8049,24 +7857,20 @@
       "name": "Headhunter",
       "hero": null,
       "path": "docs/wiki/art/game/items/headhunter.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/headhunter.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/headhunter_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 40991,
-      "sha256": "ad90de187853bfd7792968636d292fc9f8f7a87b30b495ea38c0a5891f41465e"
+      "bytes": 1676,
+      "sha256": "9d00ec035773fcd2e74f116eaa28db72f9f49ef4b00cd3380a83d12f9378cfe6"
     },
     {
       "key": "items/headshot-booster",
@@ -8074,24 +7878,20 @@
       "name": "Headshot Booster",
       "hero": null,
       "path": "docs/wiki/art/game/items/headshot-booster.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/headshot_booster.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/headshot_booster_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 34124,
-      "sha256": "36e7a58d90b48be93c384c1076658d0b60ee1baa24efc577b2d50df95bf44845"
+      "bytes": 2075,
+      "sha256": "c91e666ecc34b1ad275e94e00747828e719619c521a956fef57f2070bde99ba5"
     },
     {
       "key": "items/healbane",
@@ -8099,24 +7899,20 @@
       "name": "Healbane",
       "hero": null,
       "path": "docs/wiki/art/game/items/healbane.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/healbane.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/healbane_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        201
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        201
+        128,
+        128
       ],
-      "bytes": 34913,
-      "sha256": "99b0bd7ddf6c4e0c53adc97f479ea8f28143ce5dad7df8a6eb57d363b56b6b54"
+      "bytes": 2730,
+      "sha256": "36b1bd9353340d41bbc826aa113e8fecabed0c2ae5d86a40ffad773ba32c96da"
     },
     {
       "key": "items/healing-booster",
@@ -8124,24 +7920,20 @@
       "name": "Healing Booster",
       "hero": null,
       "path": "docs/wiki/art/game/items/healing-booster.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/healing_booster.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/healing_booster_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 30412,
-      "sha256": "45a024380d2c857aed03272049b3745413431a066d359fa8cb81154af0dce270"
+      "bytes": 1635,
+      "sha256": "1240d73e079786af3839578e3a5fefca4e16ec978d0f5d4384e153bdfd4f66f5"
     },
     {
       "key": "items/healing-nova",
@@ -8149,24 +7941,20 @@
       "name": "Healing Nova",
       "hero": null,
       "path": "docs/wiki/art/game/items/healing-nova.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_utility/health_nova.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/healing_nova_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 34301,
-      "sha256": "ef46ed64d0b0028f1a217049a6ce01d29b1cabae0b2ab2887a064319f2e9f29b"
+      "bytes": 2043,
+      "sha256": "91fe0e1b3b5e93a6545eca5118ae9f013ad508327fc8ec253a110bb7eb18f438"
     },
     {
       "key": "items/healing-rite",
@@ -8174,24 +7962,20 @@
       "name": "Healing Rite",
       "hero": null,
       "path": "docs/wiki/art/game/items/healing-rite.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/stimpak.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/healing_rite_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 24864,
-      "sha256": "5127de1d30d55c9928418ddf83eecc9afc5818f2f38f8beb5f75704f4c0b12c6"
+      "bytes": 4659,
+      "sha256": "92b58a6b7c995ea5c52275a7c5deb28ef6ee5c116965f8d2373456e3ef067368"
     },
     {
       "key": "items/healing-tempo",
@@ -8199,24 +7983,20 @@
       "name": "Healing Tempo",
       "hero": null,
       "path": "docs/wiki/art/game/items/healing-tempo.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/aura_icon.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/healing_tempo_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        512,
+        512
       ],
       "dimensions": [
-        200,
-        200
+        256,
+        256
       ],
-      "bytes": 59789,
-      "sha256": "411dfb9843dc2e0c214ffe529a1329418baee594c8021ffd2fa8e4d4e78fad4f"
+      "bytes": 14357,
+      "sha256": "29142c2c7fec8eedbf7938184359c6a1aa87005728862ddb5ae536359d0ef20c"
     },
     {
       "key": "items/heroic-aura",
@@ -8224,24 +8004,20 @@
       "name": "Heroic Aura",
       "hero": null,
       "path": "docs/wiki/art/game/items/heroic-aura.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/bullet_damage_aura.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/heroic_aura_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 14238,
-      "sha256": "c88bf1804bac817e555bbd3f39eb703deffbe548057d55286c1d4ba9d614aaf7"
+      "bytes": 5066,
+      "sha256": "e2d19fc65731e7b18d8bfb24c044ef17fee49c1952f21c4cf4825d9852a49700"
     },
     {
       "key": "items/high-velocity-rounds",
@@ -8249,24 +8025,20 @@
       "name": "High-Velocity Rounds",
       "hero": null,
       "path": "docs/wiki/art/game/items/high-velocity-rounds.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/high_velocity_mag.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/high_velocity_rounds_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 72758,
-      "sha256": "5d7acee62a0d1ab03103d8898167583bed6e27d620f79c8a58b46a097f1f3da9"
+      "bytes": 2253,
+      "sha256": "c75e22a2d4da6a1b21ad7807c94b5a096b1f81bc617f4d6203c7d210150791f3"
     },
     {
       "key": "items/hollow-point",
@@ -8274,24 +8046,20 @@
       "name": "Hollow Point",
       "hero": null,
       "path": "docs/wiki/art/game/items/hollow-point.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/hollow_point.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/hollow_point_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 54669,
-      "sha256": "eefa2af81b12669d0333e120806f7ded27c3dbee1138fc77b38b474d946490b1"
+      "bytes": 1739,
+      "sha256": "5954991434df44b3e6a8bb2f2d76ead6f29153447d1ecc9b01b0781a60dae94c"
     },
     {
       "key": "items/hunter-s-aura",
@@ -8299,24 +8067,20 @@
       "name": "Hunter's Aura",
       "hero": null,
       "path": "docs/wiki/art/game/items/hunter-s-aura.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/bullet_armor_reduction_aura.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/hunters_aura_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 76441,
-      "sha256": "61980091d154246079848e6bd07bf70865c95f6452dafe1575e34ab3869e8409"
+      "bytes": 4977,
+      "sha256": "b0b2a641a1a509b4027446aac61980c26a877b963f28279a56a522d01399bb6c"
     },
     {
       "key": "items/improved-spirit",
@@ -8324,24 +8088,20 @@
       "name": "Improved Spirit",
       "hero": null,
       "path": "docs/wiki/art/game/items/improved-spirit.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/soaring_spirit.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/improved_spirit_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 49275,
-      "sha256": "0e5a1ee1eaae6d47da1577aaf166859e3e5d2c38c1def7f0f416462cfef59483"
+      "bytes": 3982,
+      "sha256": "6dba58240476ca5484ed08c97c76ef9ca06f4527182e0b95922f9a8e2dcbc48d"
     },
     {
       "key": "items/indomitable",
@@ -8349,14 +8109,10 @@
       "name": "Indomitable",
       "hero": null,
       "path": "docs/wiki/art/game/items/indomitable.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/indomitable.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/indomitable_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
         200,
         200
@@ -8365,8 +8121,8 @@
         200,
         200
       ],
-      "bytes": 58778,
-      "sha256": "c2e7940fc29640d0af47ec21f6bfe446d2d888097577e1c518c6fa1583eb15f6"
+      "bytes": 56901,
+      "sha256": "33f41377198c8baf62e86938d83b32e901f34fb6600d6d3b437421aefa78ded8"
     },
     {
       "key": "items/infinite-rounds",
@@ -8374,24 +8130,20 @@
       "name": "Infinite Rounds",
       "hero": null,
       "path": "docs/wiki/art/game/items/infinite-rounds.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/armor_breaking_bullets.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/brawl/infinite_rounds_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 72733,
-      "sha256": "fe2d3897e291cb844b128512b4bb0c25136168259f397c17db1eed0c69d8bb83"
+      "bytes": 3871,
+      "sha256": "18b559ffd6e73431cecfee24d18f01616c276666b5da7282b23c1679eca1aa61"
     },
     {
       "key": "items/infuser",
@@ -8399,24 +8151,20 @@
       "name": "Infuser",
       "hero": null,
       "path": "docs/wiki/art/game/items/infuser.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/infuser.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/infuser_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 34112,
-      "sha256": "a1d6e653b232df45373ba8a2c2d6ffa4472d906b57f884c619ec6c7265937b1d"
+      "bytes": 3970,
+      "sha256": "f91966328184307c0ba4349886363d56bde7aebb67c16687c6905e3c8aa388a5"
     },
     {
       "key": "items/inhibitor",
@@ -8424,24 +8172,20 @@
       "name": "Inhibitor",
       "hero": null,
       "path": "docs/wiki/art/game/items/inhibitor.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/inhibitor.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/inhibitor_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 38036,
-      "sha256": "3ccc3ccd41fc89951144c0cdedec61859abe019d433437d0c0e27517f4b6e208"
+      "bytes": 2792,
+      "sha256": "789c9c387afac9653d7285123b6dd2edb9c7303cf8bbcf1f5c017d0a20ce41ce"
     },
     {
       "key": "items/intensifying-magazine",
@@ -8449,24 +8193,20 @@
       "name": "Intensifying Magazine",
       "hero": null,
       "path": "docs/wiki/art/game/items/intensifying-magazine.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/auto_reloader.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/intensifying_magazine_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 23141,
-      "sha256": "10f236dcf6d608f2b2e43dd1416cc1fe47d1c837debd1b54945cb913be56d51a"
+      "bytes": 3413,
+      "sha256": "3603168e6ed48400950b2465fe267290d014c357ef9f2704033b603f0282e051"
     },
     {
       "key": "items/juggernaut",
@@ -8474,14 +8214,10 @@
       "name": "Juggernaut",
       "hero": null,
       "path": "docs/wiki/art/game/items/juggernaut.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/vitality/juggernaut.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/juggernaut_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
         200,
         200
@@ -8490,8 +8226,8 @@
         200,
         200
       ],
-      "bytes": 38218,
-      "sha256": "41ff474449cd5f86d5de944fdc6efceb296c520cdc78015778c93a2d761e01ba"
+      "bytes": 36142,
+      "sha256": "e1fe143087ec34eb915afe6b5f5e83a551c4fde38a9ed079719122856c952f74"
     },
     {
       "key": "items/kinetic-dash",
@@ -8499,24 +8235,20 @@
       "name": "Kinetic Dash",
       "hero": null,
       "path": "docs/wiki/art/game/items/kinetic-dash.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/kinetic_sash.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/kinetic_dash_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 44483,
-      "sha256": "a8da369831de96c3c212ee769d0c456b80b0c36eeb337860d59cf480f1adc0ae"
+      "bytes": 2578,
+      "sha256": "2438b0511893c59a7faec30d6da2cd322a65b3becbe84ae4e6ebc216a98f3539"
     },
     {
       "key": "items/knockdown",
@@ -8524,24 +8256,20 @@
       "name": "Knockdown",
       "hero": null,
       "path": "docs/wiki/art/game/items/knockdown.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/knockdown.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/knockdown_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 54450,
-      "sha256": "b0c864b0f5b158ebcd7611192d01c4aeed49ddd9628e31d58c52a6d4b46eb3af"
+      "bytes": 2170,
+      "sha256": "95fb0187e0ad5afc5ea62bb9c5ca5044d7b21c641c8981dc87319d21395d0ff6"
     },
     {
       "key": "items/leech",
@@ -8549,24 +8277,20 @@
       "name": "Leech",
       "hero": null,
       "path": "docs/wiki/art/game/items/leech.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/leech.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/leech_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 57706,
-      "sha256": "3754aa8a6af1ffb1e152fca6216daa2893d6ee32bcebfedd715e5170e5b92caa"
+      "bytes": 2785,
+      "sha256": "de3482493c5267d75cf378433439700487aca7a5183f1aac33bfafe1d2583d53"
     },
     {
       "key": "items/lifestrike",
@@ -8574,24 +8298,20 @@
       "name": "Lifestrike",
       "hero": null,
       "path": "docs/wiki/art/game/items/lifestrike.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/boxing_glove.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/lifestrike_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 69283,
-      "sha256": "9128d82a8d74045c840bcb1fd6fc537834a287085766d2a690debf926c32e057"
+      "bytes": 4661,
+      "sha256": "06eaa15726f803024844b1755b201079ee5b568e8470fc64fc36b8c2a983436f"
     },
     {
       "key": "items/lightning-scroll",
@@ -8599,24 +8319,20 @@
       "name": "Lightning Scroll",
       "hero": null,
       "path": "docs/wiki/art/game/items/lightning-scroll.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/adrenaline_rush.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/lightning_scroll_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 41705,
-      "sha256": "399a2f9bc1183eb5bcfe7ee267d8c573794209a3fe0ce61f8bfcb4667a9e3572"
+      "bytes": 3443,
+      "sha256": "110d1003eb2576bec6bd5b1ccb0e8689c9938e0afdf5e237a219996c3f83981a"
     },
     {
       "key": "items/long-range",
@@ -8624,24 +8340,20 @@
       "name": "Long Range",
       "hero": null,
       "path": "docs/wiki/art/game/items/long-range.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/long_range.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/long_range_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 58000,
-      "sha256": "80a41d3470ebadeac56860ffb208367a394d3a00b1f422a9c875df1ef12ce876"
+      "bytes": 2093,
+      "sha256": "f02955fac4eb685f4a6c85112c5ad80cb3658eea98e01f8fcd954fd467cbfff0"
     },
     {
       "key": "items/lucky-shot",
@@ -8649,24 +8361,20 @@
       "name": "Lucky Shot",
       "hero": null,
       "path": "docs/wiki/art/game/items/lucky-shot.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/crit_damage.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/lucky_shot_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 57531,
-      "sha256": "9cb0549cab72c6e6baf69bcd386dd8b68b5956bb44f6173948fa18feca7e0ce4"
+      "bytes": 2089,
+      "sha256": "0b76e9550ccd76bae17f4c607c02cb51a0a53b60b7ea100096704ad38f5aa429"
     },
     {
       "key": "items/magic-carpet",
@@ -8674,24 +8382,20 @@
       "name": "Magic Carpet",
       "hero": null,
       "path": "docs/wiki/art/game/items/magic-carpet.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/kelvin/ice_path.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/magic_carpet_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        137,
+        137
       ],
       "dimensions": [
-        200,
-        200
+        137,
+        137
       ],
-      "bytes": 66126,
-      "sha256": "c1716c98dc048874f4a2026c3554d70224a3cb35df9532b8ae39acb69ed9dc5f"
+      "bytes": 5352,
+      "sha256": "e975a26497fbb20634ce721d30503afbd9dc5a7baf3da55b913539caf504a43f"
     },
     {
       "key": "items/majestic-leap",
@@ -8699,24 +8403,20 @@
       "name": "Majestic Leap",
       "hero": null,
       "path": "docs/wiki/art/game/items/majestic-leap.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/lash/lash_death_slam.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/majestic_leap_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        137,
+        137
       ],
       "dimensions": [
-        200,
-        200
+        137,
+        137
       ],
-      "bytes": 55023,
-      "sha256": "ac6f04e60dbbac030f3b054ba6b84fb49f32f112c114175992b5f69c3b305fd7"
+      "bytes": 8459,
+      "sha256": "9e7c3dfa21891c55e97f1bbb0d386a39565e7e01d85f0511a8607fcb5f243781"
     },
     {
       "key": "items/melee-charge",
@@ -8724,24 +8424,20 @@
       "name": "Melee Charge",
       "hero": null,
       "path": "docs/wiki/art/game/items/melee-charge.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/melee_charge.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/melee_charge_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 53767,
-      "sha256": "3eeba63cef648a597422f674901dbb494e69bbb28746fcca369fc49797120b19"
+      "bytes": 2646,
+      "sha256": "77bb9c1ab6211c64c43cc94266c583008f5a23e834996bca3ab057c0cf948556"
     },
     {
       "key": "items/melee-lifesteal",
@@ -8749,24 +8445,20 @@
       "name": "Melee Lifesteal",
       "hero": null,
       "path": "docs/wiki/art/game/items/melee-lifesteal.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/lifestrike_gauntlets.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/melee_lifesteal_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 39063,
-      "sha256": "3bcd6dbafbc48d0d1d50d233a5213f1192653237b32004e091b5e84588d51cc3"
+      "bytes": 4146,
+      "sha256": "0acb64cf240afb49470086519cb11c91d2a0f23465e427c7475f94ae9ca63200"
     },
     {
       "key": "items/mercurial-magnum",
@@ -8774,24 +8466,20 @@
       "name": "Mercurial Magnum",
       "hero": null,
       "path": "docs/wiki/art/game/items/mercurial-magnum.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/fire_rate_plus.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/mercurial_magnum_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 42421,
-      "sha256": "5b73d56a33865c942ab0333b66475a6bd2bb39cd5d24b08ecd59f7f0f7cabd48"
+      "bytes": 930,
+      "sha256": "e5eda244cf816d3f4113a77a0401bd5c301f2e196e8761fb1407543211ca68de"
     },
     {
       "key": "items/metal-skin",
@@ -8799,24 +8487,20 @@
       "name": "Metal Skin",
       "hero": null,
       "path": "docs/wiki/art/game/items/metal-skin.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/metal_skin.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/metal_skin_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 61629,
-      "sha256": "abcf123470215c2c6152ce13d31413b40728e6c08e4da1c7e36f00886be34ad2"
+      "bytes": 4389,
+      "sha256": "49ce4cbcab79194f1a3e430f0a9f7b1be3ded5240ed3a5fc7d01b42874178b5c"
     },
     {
       "key": "items/monster-rounds",
@@ -8824,24 +8508,20 @@
       "name": "Monster Rounds",
       "hero": null,
       "path": "docs/wiki/art/game/items/monster-rounds.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/reaper_rounds.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/monster_rounds_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 76740,
-      "sha256": "46f78122dd78c3df2ea58e39a46e6e1eee148d3873bf33a47bc16b1a0436f720"
+      "bytes": 1775,
+      "sha256": "9529f2d743672e74b65fb2ff5a87bb4ad7c735c85726a2fc025408b7818cf6b8"
     },
     {
       "key": "items/mystic-burst",
@@ -8849,24 +8529,20 @@
       "name": "Mystic Burst",
       "hero": null,
       "path": "docs/wiki/art/game/items/mystic-burst.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/magic_burst.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/mystic_burst_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 73640,
-      "sha256": "632c38fc2e38d36dc72804f661b5ca1c5f7844356d2551669e269143dfbd3fef"
+      "bytes": 1789,
+      "sha256": "2893d3498ff5860c33e931c49259a3190b1aa52af3301400eece480bd59810f4"
     },
     {
       "key": "items/mystic-expansion",
@@ -8916,24 +8592,20 @@
       "name": "Mystic Reverb",
       "hero": null,
       "path": "docs/wiki/art/game/items/mystic-reverb.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/magic_reverb.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/mystic_reverb_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 58130,
-      "sha256": "aa829b8ea1e05b6406e23fd236207d10de91176c7beba971199971435fdc04c2"
+      "bytes": 3465,
+      "sha256": "d2b00dbf3f23ba4e185399b1023d13095513fd17ec3f9b34c98a4beb7d7d80ae"
     },
     {
       "key": "items/mystic-shot",
@@ -8941,24 +8613,20 @@
       "name": "Mystic Shot",
       "hero": null,
       "path": "docs/wiki/art/game/items/mystic-shot.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/explosive_bullets.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/mystic_shot_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 40092,
-      "sha256": "cd16e55da6c59c228439958e0aa71efce2039477846a082224b3d8ffd19b5853"
+      "bytes": 3385,
+      "sha256": "a232e63d405eb1e451d1fb9442e9d4c647ff67a4c1884e5b8ed484841b6c3f7a"
     },
     {
       "key": "items/mystic-slow",
@@ -8966,24 +8634,20 @@
       "name": "Mystic Slow",
       "hero": null,
       "path": "docs/wiki/art/game/items/mystic-slow.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/slowing_tech.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/mystic_slow_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 44904,
-      "sha256": "45759d7ec732acd1484da2ba9382ca742f08563cbdeaa99a6a05b9e6951a6e13"
+      "bytes": 2110,
+      "sha256": "aa58f343db376f1ba39fbf214d3f877beb71ca686e9e8b5630c1b4e9af222932"
     },
     {
       "key": "items/mystic-vulnerability",
@@ -8991,24 +8655,20 @@
       "name": "Mystic Vulnerability",
       "hero": null,
       "path": "docs/wiki/art/game/items/mystic-vulnerability.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/tech_vulnerability.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/mystic_vulnerability_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 37193,
-      "sha256": "a7a8c0dd0b6a637d89bfe6aa214891a0b49ab96a082ebe59520f637949d2476a"
+      "bytes": 3025,
+      "sha256": "d8b9fedaa896f0be1621d5d01a524e62d96ec007b7302a6932fe61ba66266e75"
     },
     {
       "key": "items/mystical-piano",
@@ -9016,24 +8676,20 @@
       "name": "Mystical Piano",
       "hero": null,
       "path": "docs/wiki/art/game/items/mystical-piano.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/knockdown.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/brawl/mystical_piano_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 76189,
-      "sha256": "0d243726bbf476fa3097b45cdda327b78d85b7471b6421f940112f98edb984a7"
+      "bytes": 2170,
+      "sha256": "95fb0187e0ad5afc5ea62bb9c5ca5044d7b21c641c8981dc87319d21395d0ff6"
     },
     {
       "key": "items/nullification-burst",
@@ -9041,24 +8697,20 @@
       "name": "Nullification Burst",
       "hero": null,
       "path": "docs/wiki/art/game/items/nullification-burst.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/bullet_armor_reduction_aura.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/brawl/nullification_aura_psd.vtex_c",
-      "match_basis": "Steam localization key",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 81833,
-      "sha256": "f610c8f5b89c8cba598a60105e7c058d86b4e77211b8c6a0631a2335ac738a75"
+      "bytes": 4977,
+      "sha256": "b0b2a641a1a509b4027446aac61980c26a877b963f28279a56a522d01399bb6c"
     },
     {
       "key": "items/omnicharge-signet",
@@ -9066,24 +8718,20 @@
       "name": "Omnicharge Signet",
       "hero": null,
       "path": "docs/wiki/art/game/items/omnicharge-signet.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/rapid_recharge.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/brawl/omnicharge_pendant_psd.vtex_c",
-      "match_basis": "Steam localization key",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 65190,
-      "sha256": "41284945326fd79ce67dbb66634a70f5856332ba72a9074bad6630f94c61a144"
+      "bytes": 1825,
+      "sha256": "d0a0a04ec181f5bffa142ca6abf2c81d61d5106f263a0c9bcbf5a3b9d4dc44a0"
     },
     {
       "key": "items/opening-rounds",
@@ -9091,24 +8739,20 @@
       "name": "Opening Rounds",
       "hero": null,
       "path": "docs/wiki/art/game/items/opening-rounds.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/pristine_emblem.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/opening_rounds_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 25786,
-      "sha256": "7b7546c152ff73ae1a01533b8c79d06f323900dab8c6943f68b8216729126004"
+      "bytes": 4457,
+      "sha256": "a866b30dfadeeb0905f417c87b1013cfb4bbf0fbd36aba3b386e613b76efcbd8"
     },
     {
       "key": "items/phantom-strike",
@@ -9116,24 +8760,20 @@
       "name": "Phantom Strike",
       "hero": null,
       "path": "docs/wiki/art/game/items/phantom-strike.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/phantom_strike.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/phantom_strike_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 85751,
-      "sha256": "2aab2f5cc68136ce8099896e0001b11d9ca842cdde8b5e701f04c747beec14da"
+      "bytes": 5790,
+      "sha256": "370939cf6a07a02e7e0d02ed77ceebace796a47360946bc232eed7b8f617e9a1"
     },
     {
       "key": "items/plated-armor",
@@ -9141,24 +8781,20 @@
       "name": "Plated Armor",
       "hero": null,
       "path": "docs/wiki/art/game/items/plated-armor.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/arcane_medallion.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/plated_armor_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 46415,
-      "sha256": "d05ac61e6be2cf7b62a4d30c3e43ea118667df9fa1dbbb98396d04e66615fa58"
+      "bytes": 2578,
+      "sha256": "c578af604396094147b491f608efa5828b1cb44a5033de98b44ca0706672991a"
     },
     {
       "key": "items/point-blank",
@@ -9166,24 +8802,20 @@
       "name": "Point Blank",
       "hero": null,
       "path": "docs/wiki/art/game/items/point-blank.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/point_blank.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/point_blank_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 27127,
-      "sha256": "3f20eb4320ff823e6dc6b372ee72d5cf35df89494ec466b977f887a7ea86744f"
+      "bytes": 3769,
+      "sha256": "fe4d002befaad85c2916fa3bf62276f9f68e6fc2c0ee8d851b45ea91556b7e84"
     },
     {
       "key": "items/prism-blast",
@@ -9191,24 +8823,20 @@
       "name": "Prism Blast",
       "hero": null,
       "path": "docs/wiki/art/game/items/prism-blast.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/shifting_shroud.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/brawl/prism_blast_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 75828,
-      "sha256": "fd4adfbc7fddc50e7a7151220c4e71ddedc42b53ea6b03f3d477d1263755bd6e"
+      "bytes": 5829,
+      "sha256": "7e962f2643460d4b2982f646b627317c32bae00501b519b9a03fb118a54b41c0"
     },
     {
       "key": "items/quicksilver-reload",
@@ -9216,24 +8844,20 @@
       "name": "Quicksilver Reload",
       "hero": null,
       "path": "docs/wiki/art/game/items/quicksilver-reload.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/fire_rate_plus.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/quicksilver_reload_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 31569,
-      "sha256": "bf951e647817432ee9563cabd6fea82e1775256f20312bbb49c0cf5e0ebd13d5"
+      "bytes": 930,
+      "sha256": "e5eda244cf816d3f4113a77a0401bd5c301f2e196e8761fb1407543211ca68de"
     },
     {
       "key": "items/radiant-regeneration",
@@ -9241,24 +8865,20 @@
       "name": "Radiant Regeneration",
       "hero": null,
       "path": "docs/wiki/art/game/items/radiant-regeneration.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/boundless_spirit.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/radiant_regeneration_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 58602,
-      "sha256": "288f136547f7bd6e539b9d3a4093edc61b725532562dacf735bcd0047d18c3b8"
+      "bytes": 5361,
+      "sha256": "ded112b6bfa41bd4d31d200299877aa25ea505062749a3e02c2b54054c8bc447"
     },
     {
       "key": "items/rapid-recharge",
@@ -9266,24 +8886,20 @@
       "name": "Rapid Recharge",
       "hero": null,
       "path": "docs/wiki/art/game/items/rapid-recharge.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/rapid_recharge.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/rapid_recharge_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 25226,
-      "sha256": "c52b2de71f4fd02b0c6891ef3d2471fc065aafa91a4cffe50f7a7a509551f221"
+      "bytes": 1825,
+      "sha256": "d0a0a04ec181f5bffa142ca6abf2c81d61d5106f263a0c9bcbf5a3b9d4dc44a0"
     },
     {
       "key": "items/rapid-rounds",
@@ -9291,24 +8907,20 @@
       "name": "Rapid Rounds",
       "hero": null,
       "path": "docs/wiki/art/game/items/rapid-rounds.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/rapid_rounds.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/rapid_rounds_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 88371,
-      "sha256": "8df410e94193657ca0fc1d2ba5a23bdf535cdfe4be10816a7aaa6d373783f413"
+      "bytes": 3878,
+      "sha256": "6c96b34d04677914649f9f64d0c932574832286731609ca33ca7664fcd4b65dc"
     },
     {
       "key": "items/reactive-barrier",
@@ -9316,24 +8928,20 @@
       "name": "Reactive Barrier",
       "hero": null,
       "path": "docs/wiki/art/game/items/reactive-barrier.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/last_stand.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/reactive_barrier_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 36460,
-      "sha256": "beedbbfe5a4d87c1840e9654536f8546d46500ce8117ebcdab9549183cb7ea23"
+      "bytes": 2241,
+      "sha256": "27cefd1da0f8bccc5b0b0f30473529ed230741cc13493932b24cc53036512731"
     },
     {
       "key": "items/rebuttal",
@@ -9385,24 +8993,20 @@
       "name": "Refresher",
       "hero": null,
       "path": "docs/wiki/art/game/items/refresher.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/refresher_module.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/refresher_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 78331,
-      "sha256": "2423eea11890348c814e21d20ff6ada5134262776cc2fb3d503f8be8c6455111"
+      "bytes": 1885,
+      "sha256": "64d18097c15794dc4cda06f88d7e5b1e4d0b9a20428b83c4b6070139f645cea2"
     },
     {
       "key": "items/rescue-beam",
@@ -9410,24 +9014,20 @@
       "name": "Rescue Beam",
       "hero": null,
       "path": "docs/wiki/art/game/items/rescue-beam.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/medic_beam.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/rescue_beam_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 57194,
-      "sha256": "f04e4652757d0aff80c8540189483fe7dafa7f6561f283711c74fb789b08b0a2"
+      "bytes": 1600,
+      "sha256": "439bcab2ed97a184c6736e9e8661bc85ad343cacd0abc43af1e1a8a73f10739f"
     },
     {
       "key": "items/restorative-locket",
@@ -9435,24 +9035,20 @@
       "name": "Restorative Locket",
       "hero": null,
       "path": "docs/wiki/art/game/items/restorative-locket.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/restorative_locket.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/restorative_locket_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 59638,
-      "sha256": "1579d58bb8cb3b9cbe8300144c403d49f4cd0290a8d04e7315aca76b982fc56c"
+      "bytes": 4191,
+      "sha256": "8779e361eb5518b81a0f5ab79d95813ee89932a8f33d988b8dd7d358f7000b31"
     },
     {
       "key": "items/restorative-shot",
@@ -9460,24 +9056,20 @@
       "name": "Restorative Shot",
       "hero": null,
       "path": "docs/wiki/art/game/items/restorative-shot.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/medic_bullets.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/restorative_shot_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 77159,
-      "sha256": "c810d7471abb028a8f242e5cc9ad99fa8a49d04f794e6479002940c35bdf8203"
+      "bytes": 614,
+      "sha256": "ef30b92c08de5c88411bf41a51b2f502c474fbaa5df0ac727826c18b88996584"
     },
     {
       "key": "items/return-fire",
@@ -9485,24 +9077,20 @@
       "name": "Return Fire",
       "hero": null,
       "path": "docs/wiki/art/game/items/return-fire.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/return_fire.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/return_fire_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 46203,
-      "sha256": "0fc87c403ff53b07078834465391e4b4cb338fa7eb48f30afee1cae88af2268a"
+      "bytes": 3344,
+      "sha256": "9fb9ed118200b322db624236f2dcc46e4d3b6f1c545f95c2cbef13d9cb30b2ce"
     },
     {
       "key": "items/ricochet",
@@ -9510,24 +9098,20 @@
       "name": "Ricochet",
       "hero": null,
       "path": "docs/wiki/art/game/items/ricochet.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/ricochet.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/ricochet_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 58153,
-      "sha256": "5c52ad821bcba917b4ddddeba41054d0a4e23d6a801fda38feb24bb3f6b3f829"
+      "bytes": 742,
+      "sha256": "a47d83e159da78785556f1caed22eaf9e95ac505ac181e8f3d04bfebebeb182c"
     },
     {
       "key": "items/runed-gauntlets",
@@ -9558,24 +9142,20 @@
       "name": "Rusted Barrel",
       "hero": null,
       "path": "docs/wiki/art/game/items/rusted-barrel.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/slowing_tech.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/rusted_barrel_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 53441,
-      "sha256": "10c07b3c0548e8cd9f5657e6981f388af49d9f3d64fc842bbeeb45d1c12a0233"
+      "bytes": 2110,
+      "sha256": "aa58f343db376f1ba39fbf214d3f877beb71ca686e9e8b5630c1b4e9af222932"
     },
     {
       "key": "items/scourge",
@@ -9583,24 +9163,20 @@
       "name": "Scourge",
       "hero": null,
       "path": "docs/wiki/art/game/items/scourge.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/rupture.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/scourge_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 53630,
-      "sha256": "dc55b2ae31e46aca1e86660021821efbb45e2cbae003fed113c34b0508e8ba74"
+      "bytes": 3672,
+      "sha256": "976a2b21c05fdccff91134c6de9fa2bb8c3c59769f13dcf5593cf24397e5b12d"
     },
     {
       "key": "items/seraphim-wings",
@@ -9608,24 +9184,20 @@
       "name": "Seraphim Wings",
       "hero": null,
       "path": "docs/wiki/art/game/items/seraphim-wings.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_utility/sprint_booster.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/brawl/icarus_wings_psd.vtex_c",
-      "match_basis": "Steam localization key",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 87668,
-      "sha256": "249790c07c2457a6ce6c46ed7bf502f59750e3b8e3c9744f875adde09a3541c2"
+      "bytes": 1967,
+      "sha256": "990ded5d8194135d14087158960cabd05eba26d26d68caf625e600b71ebb46c6"
     },
     {
       "key": "items/shadow-strike",
@@ -9656,24 +9228,20 @@
       "name": "Shadow Weave",
       "hero": null,
       "path": "docs/wiki/art/game/items/shadow-weave.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_utility/cloaking_device.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/shadow_weave_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 59850,
-      "sha256": "632ebe073267649a6f5a9f19c4415e56e44592d711a003acc2a01078d7a5e3ec"
+      "bytes": 1372,
+      "sha256": "b16098f0e61419d1553b4cd2c30b5fcae775cd3ad7f9935e6a54b13b59c85142"
     },
     {
       "key": "items/sharpshooter",
@@ -9681,24 +9249,20 @@
       "name": "Sharpshooter",
       "hero": null,
       "path": "docs/wiki/art/game/items/sharpshooter.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/longshot.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/sharp_shooter_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 58827,
-      "sha256": "3913405d4c2047ca1e47d964dfb135083a1b8f896c842f83e6dfa73d9665a51a"
+      "bytes": 3510,
+      "sha256": "6ddd5ffcfb77c6f53f3ea664b89c76a2d2801520830d9c7763788bf17f33453f"
     },
     {
       "key": "items/shrink-ray",
@@ -9706,24 +9270,20 @@
       "name": "Shrink Ray",
       "hero": null,
       "path": "docs/wiki/art/game/items/shrink-ray.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/stimpak.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/brawl/shrink_ray_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 82232,
-      "sha256": "4350f57b6eed759bfc6822b7b2d6e07f846435c0bb1142887ea5699e4fbd6c9e"
+      "bytes": 4659,
+      "sha256": "92b58a6b7c995ea5c52275a7c5deb28ef6ee5c116965f8d2373456e3ef067368"
     },
     {
       "key": "items/silence-wave",
@@ -9752,24 +9312,20 @@
       "name": "Silencer",
       "hero": null,
       "path": "docs/wiki/art/game/items/silencer.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/emp_bullets.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/silencer_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 69428,
-      "sha256": "8ade807801fab41e4ae544ab420b6caacba10168bfed891adf2ddf947f8b6f82"
+      "bytes": 1929,
+      "sha256": "ca8d69e957d8ad2ecf29b0a4289c157efea8ce7b0595ccc8ae8b49612d215afc"
     },
     {
       "key": "items/siphon-bullets",
@@ -9777,24 +9333,20 @@
       "name": "Siphon Bullets",
       "hero": null,
       "path": "docs/wiki/art/game/items/siphon-bullets.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/siphon_bullets.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/siphon_bullets_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 61736,
-      "sha256": "dba9327bb09d2f027501d4f42356a9fb78cc961422ca7b2b260289af0059bc09"
+      "bytes": 4840,
+      "sha256": "07770471aa4dccd5af9ae41d2f4633cb4af29635d193d528100ce1346f6a25e7"
     },
     {
       "key": "items/slowing-bullets",
@@ -9802,24 +9354,20 @@
       "name": "Slowing Bullets",
       "hero": null,
       "path": "docs/wiki/art/game/items/slowing-bullets.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/slowing_bullets.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/slowing_bullets_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 51963,
-      "sha256": "253faf36e58353f49100ac2ad810900a4ea1210b7992b387af84391edc2bc22d"
+      "bytes": 1749,
+      "sha256": "1578cc48ff3e91579349236afef21c63657c9b65ff02c877e9de6759eb5e80b3"
     },
     {
       "key": "items/slowing-hex",
@@ -9827,24 +9375,20 @@
       "name": "Slowing Hex",
       "hero": null,
       "path": "docs/wiki/art/game/items/slowing-hex.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/immobilize.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/slowing_hex_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 28082,
-      "sha256": "b3acad962e9ee22b0a8c6130e5cf91ad64a94e18e7d58650234e61e5f3758226"
+      "bytes": 2325,
+      "sha256": "996dc6ba13962d3751be03fee8b630c9db25c0d7bc21a3d11c588ce7cbcf148e"
     },
     {
       "key": "items/spellbreaker",
@@ -9875,14 +9419,10 @@
       "name": "Spellslinger",
       "hero": null,
       "path": "docs/wiki/art/game/items/spellslinger.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/weapon/spellslinger_headshots.png",
+      "source_page": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/weapon/spellslinger_headshots.png",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/spell_slinger_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
         200,
         200
@@ -9891,8 +9431,10 @@
         200,
         200
       ],
-      "bytes": 51939,
-      "sha256": "36a86715ed52d787c44d891787623756e32a486cb3fb943e8d89d2cc958a03f0"
+      "bytes": 72159,
+      "sha256": "e57ea6fd1466b3cf65c2f62e9018b320a26d5170d58bc7c1f4f89a804f6fe80b",
+      "delivery_credit": "Deadlock Open Assets contributors",
+      "source_terms": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/LICENSE"
     },
     {
       "key": "items/spirit-burn",
@@ -9900,24 +9442,20 @@
       "name": "Spirit Burn",
       "hero": null,
       "path": "docs/wiki/art/game/items/spirit-burn.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/escalating_exposure.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/spirit_burn_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 68544,
-      "sha256": "29e1af4a06f3506beca5aa42007b871afb36bea4866b6eae2b538d03b98bd997"
+      "bytes": 3538,
+      "sha256": "d6360f035e61869b0117e567d7d52130a3f6db85488014318094c9b01ce3688f"
     },
     {
       "key": "items/spirit-lifesteal",
@@ -9925,24 +9463,20 @@
       "name": "Spirit Lifesteal",
       "hero": null,
       "path": "docs/wiki/art/game/items/spirit-lifesteal.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/health_stealing_tech.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/spirit_lifesteal_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 37834,
-      "sha256": "2a99cc2a19273bd8ada08d32af7774a9cff5bd5421aa57856a19edd940c6929b"
+      "bytes": 2286,
+      "sha256": "ea2e7fe070826e93e04d3178e9c1c7ed76c1ab0e207cdb1e3456a367b69254f9"
     },
     {
       "key": "items/spirit-rend",
@@ -9950,24 +9484,20 @@
       "name": "Spirit Rend",
       "hero": null,
       "path": "docs/wiki/art/game/items/spirit-rend.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/spellslinger_headshots.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/spellslinger_headshots_psd.vtex_c",
-      "match_basis": "Steam localization key",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 58250,
-      "sha256": "666a1c6cfbbd24b06d1c577c2f89b8681f4abb48480edc3e6f9ac57d4787997e"
+      "bytes": 2918,
+      "sha256": "1ccefdabf1ae4958a62f73ee1670e7093acacd573d7eafff7ef9b3d3441433cf"
     },
     {
       "key": "items/spirit-resilience",
@@ -9975,24 +9505,20 @@
       "name": "Spirit Resilience",
       "hero": null,
       "path": "docs/wiki/art/game/items/spirit-resilience.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/tech_purge.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/spirit_resilience_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 58573,
-      "sha256": "434cf8157c2023a20d085e283fb83a1777e6bad4706883b963427de99195e9a8"
+      "bytes": 4525,
+      "sha256": "843c1d923e3e282819764a53aa631a7f26bfe36977c5ca5c46767bdfd44e2912"
     },
     {
       "key": "items/spirit-sap",
@@ -10000,24 +9526,20 @@
       "name": "Spirit Sap",
       "hero": null,
       "path": "docs/wiki/art/game/items/spirit-sap.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/focused_silence.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/spirit_sap_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 25080,
-      "sha256": "03af331d95c4c2e2f120e26947dc6d47fe6ea5f577817694862d842c2774e200"
+      "bytes": 2042,
+      "sha256": "f1467bed460aba82e038b085a5e45a30027f9641b6412e73f9a3c5e253500ca0"
     },
     {
       "key": "items/spirit-shielding",
@@ -10025,24 +9547,20 @@
       "name": "Spirit Shielding",
       "hero": null,
       "path": "docs/wiki/art/game/items/spirit-shielding.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/bullet_shield.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/spirit_shielding_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 35955,
-      "sha256": "5979e4e989a2caafec8184989588115253dfcf9e81ce1201ae31fce5877a1716"
+      "bytes": 3779,
+      "sha256": "95317df7455f4812f3de612febe266532d830226e9f5e4947a01356d0aa5f7a5"
     },
     {
       "key": "items/spirit-shredder",
@@ -10071,24 +9589,20 @@
       "name": "Spirit Snatch",
       "hero": null,
       "path": "docs/wiki/art/game/items/spirit-snatch.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/spirit_snatch.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/spirit_snatch_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 40524,
-      "sha256": "361cf1bfede4c5b2d33b006f48dcac667c4edec9bff7f1149f9cc62a4550621e"
+      "bytes": 4441,
+      "sha256": "14b4adfc5374a998cf9c7e6ee8613edc90f5b319bd36efb0a27f4a0fbedf2993"
     },
     {
       "key": "items/spirit-strike",
@@ -10096,24 +9610,20 @@
       "name": "Spirit Strike",
       "hero": null,
       "path": "docs/wiki/art/game/items/spirit-strike.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/acolytes_glove.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/spirit_strike_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 40807,
-      "sha256": "a963784fc763116acca2c9d7664bd8b1f79e6cd6ff0ad29a14bc2d32c9bcf9f0"
+      "bytes": 3359,
+      "sha256": "cf23ca54706863bfaede03dd8193155dd15694bd603e71c67f29eea8cad420f9"
     },
     {
       "key": "items/spiritual-overflow",
@@ -10121,24 +9631,20 @@
       "name": "Spiritual Overflow",
       "hero": null,
       "path": "docs/wiki/art/game/items/spiritual-overflow.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/magic_overflow.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/spiritual_overflow_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 61852,
-      "sha256": "0b6a58d3d526da5573ad9334f74481285e15c364718d3c38c101bbdda0c713d4"
+      "bytes": 4881,
+      "sha256": "891f28a4424ebf9824d1f76b75678a98bc80676349ff3f892ce4a1f8281aa9f6"
     },
     {
       "key": "items/split-shot",
@@ -10146,24 +9652,20 @@
       "name": "Split Shot",
       "hero": null,
       "path": "docs/wiki/art/game/items/split-shot.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/titanic_magazine.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/split_shot_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 32565,
-      "sha256": "9e4c1c1a31bdbea8e44f73128c513c83b0142b09464d35040448bfd0368fa380"
+      "bytes": 6777,
+      "sha256": "f22531d6c15aa6e51d81e4a97510e743fe3dd9f252998c46846c718bd03f0487"
     },
     {
       "key": "items/sprint-boots",
@@ -10171,24 +9673,20 @@
       "name": "Sprint Boots",
       "hero": null,
       "path": "docs/wiki/art/game/items/sprint-boots.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/sprint_booster.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/sprint_boots_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 28285,
-      "sha256": "b254f2bde127fefa3a372a847ef56b566eb7e1db1f7ed4143f0e0560c703bdd7"
+      "bytes": 3380,
+      "sha256": "49534feed3da51b8d7aec1dbfc016af2883e7fd2b8508a0d56ccb0884626165a"
     },
     {
       "key": "items/stamina-mastery",
@@ -10196,24 +9694,20 @@
       "name": "Stamina Mastery",
       "hero": null,
       "path": "docs/wiki/art/game/items/stamina-mastery.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/superior_stamina.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/stamina_mastery_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 72050,
-      "sha256": "e30f5e88e59ce0d988cd44359842465ce208597c901fe26b51bda5a31ad2be60"
+      "bytes": 7657,
+      "sha256": "cdaff13153dcdd7b58bea66c449adbab2a2bdff0b0b59dce30a8e439bd68d42e"
     },
     {
       "key": "items/superior-cooldown",
@@ -10221,24 +9715,20 @@
       "name": "Superior Cooldown",
       "hero": null,
       "path": "docs/wiki/art/game/items/superior-cooldown.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/spiritual_flow.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/superior_cooldown_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 60396,
-      "sha256": "39e984bab779b59e171a500ea29638d24ad1a07f23185dd1b5a86176dc6fdc15"
+      "bytes": 6780,
+      "sha256": "e81abdcabd8b0a3e0376c880dc191175ab424d9c1efc9039f88f61449734bef9"
     },
     {
       "key": "items/superior-duration",
@@ -10246,24 +9736,20 @@
       "name": "Superior Duration",
       "hero": null,
       "path": "docs/wiki/art/game/items/superior-duration.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/arcane_persistance.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/superior_duration_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 44242,
-      "sha256": "b5886c13e21c88bc9c5ac1903f56297b153f9d21874971ec2fbda642cb0fe7b6"
+      "bytes": 6541,
+      "sha256": "7846538cbb893a69034bb1122458a39798ef1bff8c97ff7a1cbb1962b3d9959a"
     },
     {
       "key": "items/suppressor",
@@ -10271,24 +9757,20 @@
       "name": "Suppressor",
       "hero": null,
       "path": "docs/wiki/art/game/items/suppressor.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/weapon_jammer.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/suppressor_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 75269,
-      "sha256": "d82d84e671ae9d6c2fe7890d660a07cb0d83c17959cb9fd4730ba9414906e5b8"
+      "bytes": 2952,
+      "sha256": "2ba2442dd838ad3c0a2c57d1a48839328c0d107162bd4dc475e61d45d7c27d9f"
     },
     {
       "key": "items/surge-of-power",
@@ -10296,24 +9778,20 @@
       "name": "Surge of Power",
       "hero": null,
       "path": "docs/wiki/art/game/items/surge-of-power.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/magic_storm.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/surge_of_power_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 51932,
-      "sha256": "3ba7f1ee6bb47a0cdf4b9cd3a1aa83190ed74346ba626fa25d0d7508566314c1"
+      "bytes": 3750,
+      "sha256": "c860e56fe763ab96cdadfedf65dde78ecfd8401f82b14d5ed2212ce2cfabf85c"
     },
     {
       "key": "items/swift-striker",
@@ -10321,24 +9799,20 @@
       "name": "Swift Striker",
       "hero": null,
       "path": "docs/wiki/art/game/items/swift-striker.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/fire_rate_plus.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/swift_striker_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 57471,
-      "sha256": "65c1831b339b30b35efbf36c65a6adff2d83d09df49b09c52815b65de4e3475f"
+      "bytes": 930,
+      "sha256": "e5eda244cf816d3f4113a77a0401bd5c301f2e196e8761fb1407543211ca68de"
     },
     {
       "key": "items/tankbuster",
@@ -10346,24 +9820,20 @@
       "name": "Tankbuster",
       "hero": null,
       "path": "docs/wiki/art/game/items/tankbuster.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/magic_shock.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/tankbuster_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 29041,
-      "sha256": "ff62eb86a7f5f65b95334e91e06ce73f835c30cb7699d00fac98ff6cc55e5002"
+      "bytes": 3891,
+      "sha256": "f0b6726062e3dbf82b30a476ed9da975b0d2d57b5643e79a6dd5e0f0b954dcda"
     },
     {
       "key": "items/tesla-bullets",
@@ -10371,24 +9841,20 @@
       "name": "Tesla Bullets",
       "hero": null,
       "path": "docs/wiki/art/game/items/tesla-bullets.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/electrified_bullets.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/tesla_bullets_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 55395,
-      "sha256": "ba2dfa9b1a3df9db5a15c2cdb0f014c045987066362d44d2f30b41054d485a97"
+      "bytes": 1409,
+      "sha256": "96fb68a30a4f55ad02da1d3ecfa8915679168b6f2ef6bb6b4c8b74ca458f73b9"
     },
     {
       "key": "items/titanic-magazine",
@@ -10396,24 +9862,20 @@
       "name": "Titanic Magazine",
       "hero": null,
       "path": "docs/wiki/art/game/items/titanic-magazine.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/titanic_magazine.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/titanic_magazine_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 49223,
-      "sha256": "d6146dee6915cd462179c56ea952f22bddc6f6a4133bc0ee7f82379a11858cc7"
+      "bytes": 6777,
+      "sha256": "f22531d6c15aa6e51d81e4a97510e743fe3dd9f252998c46846c718bd03f0487"
     },
     {
       "key": "items/torment-pulse",
@@ -10421,24 +9883,20 @@
       "name": "Torment Pulse",
       "hero": null,
       "path": "docs/wiki/art/game/items/torment-pulse.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/torment_aura.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/torment_pulse_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 42619,
-      "sha256": "490a6f15c38b7051d940ada35b5fe1d8adfe78be0a18b96829dd69d852b2f1a1"
+      "bytes": 5509,
+      "sha256": "9a71800604b54119060caa82097773ca588b52682d0b235271e4e1e92d4f0286"
     },
     {
       "key": "items/toxic-bullets",
@@ -10446,24 +9904,20 @@
       "name": "Toxic Bullets",
       "hero": null,
       "path": "docs/wiki/art/game/items/toxic-bullets.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/toxic_bullets.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/toxic_bullets_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 83524,
-      "sha256": "639a1bc1373990b7b326410ab3e8f57890245725923541f3701356ef740baeb7"
+      "bytes": 2106,
+      "sha256": "60c1721bea7897eb9cbe7d87d238366654c04cd59106abb5a14a37d303e9fe01"
     },
     {
       "key": "items/transcendent-cooldown",
@@ -10471,14 +9925,10 @@
       "name": "Transcendent Cooldown",
       "hero": null,
       "path": "docs/wiki/art/game/items/transcendent-cooldown.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://media.githubusercontent.com/media/0xThiagoAmaral/deadlock-open-assets/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/spirit/transcendent_cooldown.png",
+      "source_page": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/images/deadlock/items/spirit/transcendent_cooldown.png",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/transcendent_cooldown_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
         200,
         200
@@ -10487,8 +9937,10 @@
         200,
         200
       ],
-      "bytes": 67189,
-      "sha256": "1529b539682c7a2834a9b06aa7343a1f221415c3075c6001005b206a7cfc4974"
+      "bytes": 75791,
+      "sha256": "877bc587e1fd34be1051e9fd5bda67f5a62bc03366acf53a7bc9779be527eadc",
+      "delivery_credit": "Deadlock Open Assets contributors",
+      "source_terms": "https://github.com/0xThiagoAmaral/deadlock-open-assets/blob/26717892fd7e6b78f3e75a41f3ad5eea494b456d/LICENSE"
     },
     {
       "key": "items/trophy-collector",
@@ -10496,24 +9948,20 @@
       "name": "Trophy Collector",
       "hero": null,
       "path": "docs/wiki/art/game/items/trophy-collector.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/sprint_booster.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/trophy_collector_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 28102,
-      "sha256": "89d16b96c837ca19511320c56d481df26f502e554ba65b7228bc1ac52ec2518c"
+      "bytes": 3380,
+      "sha256": "49534feed3da51b8d7aec1dbfc016af2883e7fd2b8508a0d56ccb0884626165a"
     },
     {
       "key": "items/unstable-concoction",
@@ -10544,24 +9992,20 @@
       "name": "Unstoppable",
       "hero": null,
       "path": "docs/wiki/art/game/items/unstoppable.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/unstoppable.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/unstoppable_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 74949,
-      "sha256": "ab6a6ca371578084ddc828e9b2a1674311bac6f8f0a3fc09be265ccb278b904e"
+      "bytes": 4737,
+      "sha256": "fd2273161cf4cda8e8c517a0c2b10fa0504e4f49a527f99607d4c2667a709f94"
     },
     {
       "key": "items/vampiric-burst",
@@ -10569,24 +10013,20 @@
       "name": "Vampiric Burst",
       "hero": null,
       "path": "docs/wiki/art/game/items/vampiric-burst.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/vampiric_burst.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/vampiric_burst_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 62446,
-      "sha256": "af614d88852e1ff1773d548c40baef0b1ecc83e463a97bf72152d7a03babfa28"
+      "bytes": 5078,
+      "sha256": "d10a38776c23ac1486ff21fb8f9acf23214fbdf184ab84ed6a7c2b783a4af64e"
     },
     {
       "key": "items/veil-walker",
@@ -10594,24 +10034,20 @@
       "name": "Veil Walker",
       "hero": null,
       "path": "docs/wiki/art/game/items/veil-walker.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_utility/veil_walker.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/veil_walker_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 51775,
-      "sha256": "4a181dc7c4ab22d7016ee8f70e531b720da58cbb533fb4fc0c0e26a1545f66de"
+      "bytes": 6588,
+      "sha256": "39f0cfa14c28bd16f2834813fa1cb0860efb84415095e99b8ea3ca2d6c40685d"
     },
     {
       "key": "items/vortex-web",
@@ -10619,24 +10055,20 @@
       "name": "Vortex Web",
       "hero": null,
       "path": "docs/wiki/art/game/items/vortex-web.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/area_immobilize.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/spirit/vortex_web_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 91157,
-      "sha256": "1bc6872f8c4b9c6c53ec8eec5f66cfbbb9cf016d37a5bf7ea7fc8b1081137b7b"
+      "bytes": 4266,
+      "sha256": "46de225bf888a98bb72c2c68791d36c0524ced1e58442620d73abb9c92822d8b"
     },
     {
       "key": "items/warp-stone",
@@ -10644,24 +10076,20 @@
       "name": "Warp Stone",
       "hero": null,
       "path": "docs/wiki/art/game/items/warp-stone.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/warp_stone.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/warp_stone_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 56729,
-      "sha256": "f9dfd447bee74ef636585ebc966ceab662cbf8332843f77ffee779fca97271ed"
+      "bytes": 3450,
+      "sha256": "8155fd4769f6408bbfff722c1ccdfd3e22c62d5a0af66d9b80563111cb65d7bb"
     },
     {
       "key": "items/weakening-headshot",
@@ -10669,24 +10097,20 @@
       "name": "Weakening Headshot",
       "hero": null,
       "path": "docs/wiki/art/game/items/weakening-headshot.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/headshot_booster.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/weakening_headshot_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 42281,
-      "sha256": "7d364c840603f764a07324c13036066aecd58b2e5a5e6cb0e9ede2a7be36a731"
+      "bytes": 2075,
+      "sha256": "c91e666ecc34b1ad275e94e00747828e719619c521a956fef57f2070bde99ba5"
     },
     {
       "key": "items/weapon-shielding",
@@ -10694,24 +10118,20 @@
       "name": "Weapon Shielding",
       "hero": null,
       "path": "docs/wiki/art/game/items/weapon-shielding.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_armor/bullet_shield.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/weapon_shielding_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 33919,
-      "sha256": "b5912f790c0f81767023f4bf75e3d8b7fdb9eb4a8c41ae91f295f7b24fcf5a74"
+      "bytes": 3779,
+      "sha256": "95317df7455f4812f3de612febe266532d830226e9f5e4947a01356d0aa5f7a5"
     },
     {
       "key": "items/weighted-shots",
@@ -10719,24 +10139,20 @@
       "name": "Weighted Shots",
       "hero": null,
       "path": "docs/wiki/art/game/items/weighted-shots.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_weapon/close_range.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/weighted_shots_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 69960,
-      "sha256": "85a3b7a15d7a8f9392cc6a187ebcac335d5ba1e56ec3c2742df5286db1605333"
+      "bytes": 2401,
+      "sha256": "46aaed1fcd6b5bcd072c3c30d17b05eb54fb37beef5095b0a7c0d005273b6c10"
     },
     {
       "key": "items/witchmail",
@@ -10744,24 +10160,20 @@
       "name": "Witchmail",
       "hero": null,
       "path": "docs/wiki/art/game/items/witchmail.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/mods_tech/arcane_medallion.webp",
+      "source_page": "https://api.deadlock-api.com/docs/",
       "credit": "Valve Corporation",
       "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/vitality/witchmail_psd.vtex_c",
-      "match_basis": "Display name",
       "source_dimensions": [
-        200,
-        200
+        128,
+        128
       ],
       "dimensions": [
-        200,
-        200
+        128,
+        128
       ],
-      "bytes": 48263,
-      "sha256": "dfae16b85159b50b85546a43f9d178587bf8193ef2e9c6fa4f9a128007f50bb3"
+      "bytes": 2578,
+      "sha256": "c578af604396094147b491f608efa5828b1cb44a5033de98b44ca0706672991a"
     },
     {
       "key": "promotional/capsule_616x353",
@@ -10930,56 +10342,6 @@
       ],
       "bytes": 31573,
       "sha256": "87e8eb3cb5f00ad357872f725f2f417379442557db3ff1130a25540fc42f3fbf"
-    },
-    {
-      "key": "items/mystic-conduit",
-      "category": "item",
-      "name": "Mystic Conduit",
-      "hero": null,
-      "path": "docs/wiki/art/game/items/mystic-conduit.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
-      "credit": "Valve Corporation",
-      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/brawl/patrons_blessing_psd.vtex_c",
-      "match_basis": "Steam localization key",
-      "source_dimensions": [
-        200,
-        200
-      ],
-      "dimensions": [
-        200,
-        200
-      ],
-      "bytes": 75673,
-      "sha256": "09014bd91c754f665b55e5c9cc5a958ba93591c93345774f2d87b1535abeefba"
-    },
-    {
-      "key": "items/stalker",
-      "category": "item",
-      "name": "Stalker",
-      "hero": null,
-      "path": "docs/wiki/art/game/items/stalker.png",
-      "source": "https://store.steampowered.com/app/1422450/",
-      "source_page": "https://store.steampowered.com/app/1422450/",
-      "credit": "Valve Corporation",
-      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-      "steam_build": "27330758",
-      "steam_archive": "game/citadel/pak01_dir.vpk",
-      "steam_asset_path": "panorama/images/items/weapon/backstabber_psd.vtex_c",
-      "match_basis": "Shortened localization key",
-      "source_dimensions": [
-        200,
-        200
-      ],
-      "dimensions": [
-        200,
-        200
-      ],
-      "bytes": 41393,
-      "sha256": "cacae8d92940b1a21028453672621b2ef7c10a11bfa64e41eb072ed2da31a393"
     }
   ],
   "missing": [
@@ -10989,7 +10351,23 @@
       "name": "Frostbite Charm",
       "hero": null,
       "missing": true,
-      "reason": "Steam archive has a frostbite texture under a different name from the localized item key. The mapping remains unverified."
+      "reason": "No unambiguous public image match"
+    },
+    {
+      "key": "items/mystic-conduit",
+      "category": "item",
+      "name": "Mystic Conduit",
+      "hero": null,
+      "missing": true,
+      "reason": "No unambiguous public image match"
+    },
+    {
+      "key": "items/stalker",
+      "category": "item",
+      "name": "Stalker",
+      "hero": null,
+      "missing": true,
+      "reason": "No unambiguous public image match"
     }
   ]
 }

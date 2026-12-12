@@ -14,7 +14,7 @@ PROMOTIONAL = {
     "promotional/capsule_616x353": "main-capsule",
 }
 SCENES = {"amber", "blue", "hideout", "street"}
-MISSING = {"item:frostbitecharm"}
+MISSING = {"item:frostbitecharm", "item:mysticconduit", "item:stalker"}
 
 def canonical_bytes(path, asset):
     """Normalize Git autoCRLF only for SVGs. Callers still verify size and SHA-256."""
@@ -66,6 +66,19 @@ def pack(root, html):
     icons = {"hero-icon:" + norm(h["name"]) for h in data["heroes"]}
     minimaps = {"hero-minimap:" + norm(h["name"]) for h in data["heroes"]}
     assert packed.keys() - expected == set(PROMOTIONAL.values()) | {"city:" + k for k in SCENES} | icons | minimaps
+    shop = directory / "shop-items"
+    manifest = json.loads((shop / "manifest.json").read_text(encoding="utf-8"))
+    seen = set()
+    for asset in manifest["assets"]:
+        key = "item:" + norm(asset["name"])
+        assert key in expected and key not in seen, key
+        seen.add(key)
+        path = (root / asset["path"]).resolve()
+        assert path.parent == shop.resolve() and path.suffix == ".png", path
+        raw = path.read_bytes()
+        assert len(raw) == asset["bytes"] and hashlib.sha256(raw).hexdigest() == asset["sha256"], path
+        packed[key] = "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
+    assert expected - packed.keys() == {"item:frostbitecharm"}
     return packed
 
 def pack_intro(root, html):
