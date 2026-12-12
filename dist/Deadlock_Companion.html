@@ -739,7 +739,7 @@ html.light :is(#heroGrid,#homeHeroes) .ux-stamp{--ink:#67502c}html.light :is(#he
 :is(#heroGrid,#homeHeroes) .ux-hero .ux-mix{height:6px;margin:4px 0 0}:is(#heroGrid,#homeHeroes) .ux-hero .ux-hero-actions button{border-radius:10px}
 .ux-mix{height:7px;display:flex;border-radius:4px;overflow:hidden;background:var(--line)}.ux-mix span{height:100%}.ux-mix .orange{background:#efa64a}.ux-mix .green{background:#82d5a0}.ux-mix .purple{background:#b495ed}
 .ux-quick-head{display:flex;align-items:center;gap:12px}.ux-quick-head h3{margin:0}.ux-quick-head .hero-art.large{width:90px;height:105px}.ux-quick-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.ux-quick-actions button{flex:1}
-#itemGrid.ux-shop{display:block}.ux-shop-tier{margin:14px 0}.ux-shop-tier h2{margin:0 0 7px;font-size:1rem}.ux-shop-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ux-shop-col{border:1px solid var(--line);border-top:3px solid var(--ux-color);border-radius:8px;padding:8px;background:var(--surface);min-width:0}.ux-shop-col h3{font-size:.8rem;margin:0 0 7px;color:var(--ux-color)}.ux-shop-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,90px),1fr));gap:6px}.ux-shop-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-height:78px;padding:6px 3px;line-height:1.18;font-size:.75rem;overflow-wrap:anywhere;white-space:normal}.ux-shop-tile .item-art{width:35px;height:35px;margin:0}.ux-shop-tile.ux-dim{opacity:.32}.ux-shop-tile.ux-dim:focus-visible,.ux-shop-tile.ux-dim:hover{opacity:1}.ux-shop-tile.ux-hit{border-color:var(--accent)}
+:is(#itemGrid,.bp-shop).ux-shop{display:block}.ux-shop-tier{margin:14px 0}.ux-shop-tier h2{margin:0 0 7px;font-size:1rem}.ux-shop-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ux-shop-col{border:1px solid var(--line);border-top:3px solid var(--ux-color);border-radius:8px;padding:8px;background:var(--surface);min-width:0}.ux-shop-col h3{font-size:.8rem;margin:0 0 7px;color:var(--ux-color)}.ux-shop-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,90px),1fr));gap:6px}.ux-shop-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-height:78px;padding:6px 3px;line-height:1.18;font-size:.75rem;overflow-wrap:anywhere;white-space:normal}.ux-shop-tile .item-art{width:35px;height:35px;margin:0}.ux-shop-tile.ux-dim{opacity:.32}.ux-shop-tile.ux-dim:focus-visible,.ux-shop-tile.ux-dim:hover{opacity:1}.ux-shop-tile.ux-hit{border-color:var(--accent)}
 .ux-shop[data-color="Orange"] .ux-shop-col:not([data-color="Orange"]),.ux-shop[data-color="Green"] .ux-shop-col:not([data-color="Green"]),.ux-shop[data-color="Purple"] .ux-shop-col:not([data-color="Purple"]){display:none}.ux-shop:not([data-color=""]) .ux-shop-row{grid-template-columns:1fr}
 #items .stickyfilters .filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 /* Search stays in normal flow until it reaches the measured bottom of the sticky header.
@@ -925,7 +925,7 @@ html.art-disabled .ux-dialog-body::before{display:none}
     .ux-weapon-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0 16px}
     .ux-weapon-panel .ux-filter-block{display:flex;align-items:baseline;gap:10px;margin:8px 0}.ux-weapon-panel .ux-filter-block h3{min-width:80px;font:700 .72rem/1.2 var(--game-head);text-transform:uppercase;letter-spacing:.08em}
     .ux-weapon-panel .ux-chip-row{flex:1}.ux-weapon-panel .ux-chip-row button{font:600 .8rem/1 system-ui;text-transform:none;letter-spacing:0}
-    #draft .panel,#compare .panel,#tracker .panel,#items .ux-shop-col{border-radius:5px}
+    #draft .panel,#compare .panel,#tracker .panel,:is(#items,.bp-shopview) .ux-shop-col{border-radius:5px}
     #draft label,#compare label{font:700 .85rem/1.3 var(--game-head);text-transform:uppercase;letter-spacing:.07em;color:var(--game-title)}
     #draft .formgrid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}#draft .formgrid>label:has(#draftNeed){grid-column:1/-1}
     #draftHeroArt{display:none!important}#draft .ux-selection{min-height:68px}
@@ -1587,35 +1587,35 @@ html.art-disabled #profile .mb-root .mb-card .mb-art{aspect-ratio:auto;min-heigh
 /* Items tab: the shop uses the Builds item cards. Each category is a header line in its
    shop colour, and every item is a framed mat with a big icon, a faded tier mark in the
    corner and the name in a cream band. */
-#items .ux-shop-col[data-color="Orange"]{--ux-paint:#efa64a}#items .ux-shop-col[data-color="Green"]{--ux-paint:#82d5a0}#items .ux-shop-col[data-color="Purple"]{--ux-paint:#b495ed}
-#items .ux-shop-tier{margin:22px 0 8px}
-#items .ux-shop-tier>h2{margin:0 0 12px;font:800 1.25rem/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase;color:var(--game-title,var(--fg))}
-#items .ux-shop-row{gap:14px 22px}
-#items .ux-shop-col{border:0;border-radius:0;padding:0;background:none}
-#items .ux-shop-col>h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:800 .82rem/1 var(--game-head);letter-spacing:.08em;text-transform:uppercase;color:var(--ux-paint,var(--ux-color))}
-#items .ux-shop-col>h3::after{content:"";flex:1;height:3px;background:color-mix(in srgb,var(--ux-paint,var(--ux-color)) 70%,transparent)}
-:is(#items,.bp-catalog) .ux-shop-items{grid-template-columns:repeat(auto-fill,minmax(min(100%,104px),1fr));gap:18px 10px}
-:is(#items,.bp-catalog) .ux-shop-tile{--ux-w:4px;--ux-cream:#e9dfcb;position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;min-height:0;padding:0 0 2px;border:0;border-radius:0;background:none;color:inherit;text-align:center;overflow:visible;box-shadow:none}
-:is(#items,.bp-catalog) .ux-shop-mat{position:relative;display:grid;place-items:center;aspect-ratio:1;padding:10px 8px 22px;background:#171512;border:solid var(--ux-paint,var(--ux-color));border-width:var(--ux-w) var(--ux-w) 0}
-:is(#items,.bp-catalog) .ux-shop-tile .item-art{width:min(62%,64px);height:auto;aspect-ratio:1;margin:0;border-radius:6px;background:transparent;filter:drop-shadow(0 6px 14px #000a)}
+:is(#items,.bp-shopview) .ux-shop-col[data-color="Orange"]{--ux-paint:#efa64a}:is(#items,.bp-shopview) .ux-shop-col[data-color="Green"]{--ux-paint:#82d5a0}:is(#items,.bp-shopview) .ux-shop-col[data-color="Purple"]{--ux-paint:#b495ed}
+:is(#items,.bp-shopview) .ux-shop-tier{margin:22px 0 8px}
+:is(#items,.bp-shopview) .ux-shop-tier>h2{margin:0 0 12px;font:800 1.25rem/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase;color:var(--game-title,var(--fg))}
+:is(#items,.bp-shopview) .ux-shop-row{gap:14px 22px}
+:is(#items,.bp-shopview) .ux-shop-col{border:0;border-radius:0;padding:0;background:none}
+:is(#items,.bp-shopview) .ux-shop-col>h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:800 .82rem/1 var(--game-head);letter-spacing:.08em;text-transform:uppercase;color:var(--ux-paint,var(--ux-color))}
+:is(#items,.bp-shopview) .ux-shop-col>h3::after{content:"";flex:1;height:3px;background:color-mix(in srgb,var(--ux-paint,var(--ux-color)) 70%,transparent)}
+:is(#items,.bp-shopview) .ux-shop-items{grid-template-columns:repeat(auto-fill,minmax(min(100%,104px),1fr));gap:18px 10px}
+:is(#items,.bp-shopview) .ux-shop-tile{--ux-w:4px;--ux-cream:#e9dfcb;position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;min-height:0;padding:0 0 2px;border:0;border-radius:0;background:none;color:inherit;text-align:center;overflow:visible;box-shadow:none}
+:is(#items,.bp-shopview) .ux-shop-mat{position:relative;display:grid;place-items:center;aspect-ratio:1;padding:10px 8px 22px;background:#171512;border:solid var(--ux-paint,var(--ux-color));border-width:var(--ux-w) var(--ux-w) 0}
+:is(#items,.bp-shopview) .ux-shop-tile .item-art{width:min(62%,64px);height:auto;aspect-ratio:1;margin:0;border-radius:6px;background:transparent;filter:drop-shadow(0 6px 14px #000a)}
 /* Fill the artwork window while keeping the tier mark and overlapping nameplate above it. */
-:is(#items,.bp-catalog) .ux-shop-mat>.item-art:has(img.ready){
+:is(#items,.bp-shopview) .ux-shop-mat>.item-art:has(img.ready){
   position:absolute;inset:0;width:auto;height:auto;aspect-ratio:auto;border:0;border-radius:0;filter:none
 }
-:is(#items,.bp-catalog) .ux-shop-mat>.item-art img.ready{object-fit:cover}
-:is(#items,.bp-catalog) .ux-shop-mat .item-art:has(img.ready) .art-fallback{visibility:hidden}
-:is(#items,.bp-catalog) .ux-shop-mat:has(.item-art img.ready) .ux-shop-num{
+:is(#items,.bp-shopview) .ux-shop-mat>.item-art img.ready{object-fit:cover}
+:is(#items,.bp-shopview) .ux-shop-mat .item-art:has(img.ready) .art-fallback{visibility:hidden}
+:is(#items,.bp-shopview) .ux-shop-mat:has(.item-art img.ready) .ux-shop-num{
   padding:3px 4px;border-radius:3px;background:#151410da;color:#f2ede2
 }
-:is(#items,.bp-catalog) .ux-shop-num{position:absolute;left:7px;bottom:22px;font:800 .6rem/1 var(--game-head);letter-spacing:.04em;color:#e9dfcb59;pointer-events:none}
-:is(#items,.bp-catalog) .ux-shop-name{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:3em;margin:-16px -3px 0;padding:7px 4px;border-radius:3px;background:color-mix(in srgb,var(--ux-paint,var(--ux-color)) 30%,var(--ux-cream));color:#292622;box-shadow:0 8px 22px #0007;font:800 .74rem/1.12 var(--game-head);letter-spacing:.03em;text-transform:uppercase;overflow-wrap:normal;word-break:normal;hyphens:none}
-:is(#items,.bp-catalog) .ux-shop-tile:hover .ux-shop-mat{background:color-mix(in srgb,var(--ux-paint,var(--ux-color)) 14%,#171512)}
-:is(#items,.bp-catalog) .ux-shop-tile:focus-visible{outline:3px solid var(--zip-brass,#bca477);outline-offset:4px}
-:is(#items,.bp-catalog) .ux-shop-tile.ux-hit .ux-shop-name{box-shadow:0 0 0 2px var(--accent),0 8px 22px #0007}
-html.art-disabled :is(#items,.bp-catalog) .ux-shop-mat{aspect-ratio:auto;height:40px;padding:0}
+:is(#items,.bp-shopview) .ux-shop-num{position:absolute;left:7px;bottom:22px;font:800 .6rem/1 var(--game-head);letter-spacing:.04em;color:#e9dfcb59;pointer-events:none}
+:is(#items,.bp-shopview) .ux-shop-name{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:3em;margin:-16px -3px 0;padding:7px 4px;border-radius:3px;background:color-mix(in srgb,var(--ux-paint,var(--ux-color)) 30%,var(--ux-cream));color:#292622;box-shadow:0 8px 22px #0007;font:800 .74rem/1.12 var(--game-head);letter-spacing:.03em;text-transform:uppercase;overflow-wrap:normal;word-break:normal;hyphens:none}
+:is(#items,.bp-shopview) .ux-shop-tile:hover .ux-shop-mat{background:color-mix(in srgb,var(--ux-paint,var(--ux-color)) 14%,#171512)}
+:is(#items,.bp-shopview) .ux-shop-tile:focus-visible{outline:3px solid var(--zip-brass,#bca477);outline-offset:4px}
+:is(#items,.bp-shopview) .ux-shop-tile.ux-hit .ux-shop-name{box-shadow:0 0 0 2px var(--accent),0 8px 22px #0007}
+html.art-disabled :is(#items,.bp-shopview) .ux-shop-mat{aspect-ratio:auto;height:40px;padding:0}
 @media(max-width:520px){
-  :is(#items,.bp-catalog) .ux-shop-items{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px}
-  :is(#items,.bp-catalog) .ux-shop-name{font-size:clamp(.64rem,3vw,.74rem)}
+  :is(#items,.bp-shopview) .ux-shop-items{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px}
+  :is(#items,.bp-shopview) .ux-shop-name{font-size:clamp(.64rem,3vw,.74rem)}
 }
 
 /* Build cards: tapping a card opens its details (with Mark as owned); the circle in the
@@ -1654,22 +1654,22 @@ html.art-disabled :is(#items,.bp-catalog) .ux-shop-mat{aspect-ratio:auto;height:
 
 /* Items tab connections: the selected item stands out, related items keep full colour
    with a label, everything else fades. Upgrade paths are drawn as lines. */
-#itemGrid{position:relative}
-#itemGrid.ux-focus .ux-shop-tile{transition:opacity .2s ease,filter .2s ease}
-#itemGrid.ux-focus .ux-shop-tile:not([data-rel]){opacity:.2;filter:grayscale(.7)}
-#itemGrid.ux-focus .ux-shop-tile:not([data-rel]):hover,#itemGrid.ux-focus .ux-shop-tile:not([data-rel]):focus-visible{opacity:.7;filter:none}
-#itemGrid.ux-focus .ux-shop-tile{z-index:1}
-#itemGrid.ux-focus .ux-shop-tile[data-rel]{z-index:2}
-#itemGrid .ux-shop-tile[data-rel="self"]{z-index:3}
+:is(#itemGrid,.bp-shop){position:relative}
+:is(#itemGrid,.bp-shop).ux-focus .ux-shop-tile{transition:opacity .2s ease,filter .2s ease}
+:is(#itemGrid,.bp-shop).ux-focus .ux-shop-tile:not([data-rel]){opacity:.2;filter:grayscale(.7)}
+:is(#itemGrid,.bp-shop).ux-focus .ux-shop-tile:not([data-rel]):hover,:is(#itemGrid,.bp-shop).ux-focus .ux-shop-tile:not([data-rel]):focus-visible{opacity:.7;filter:none}
+:is(#itemGrid,.bp-shop).ux-focus .ux-shop-tile{z-index:1}
+:is(#itemGrid,.bp-shop).ux-focus .ux-shop-tile[data-rel]{z-index:2}
+:is(#itemGrid,.bp-shop) .ux-shop-tile[data-rel="self"]{z-index:3}
 .ux-rel-live{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-#itemGrid .ux-shop-tile[data-rel="self"] .ux-shop-mat{box-shadow:0 0 0 3px var(--zip-brass,#bca477),0 0 26px color-mix(in srgb,var(--ux-paint,var(--ux-color)) 55%,transparent)}
-#itemGrid .ux-shop-tile[data-rel="self"] .ux-shop-name{background:var(--ux-paint,var(--ux-color))}
-html:not(.companion-reduce-motion) #itemGrid .ux-shop-tile[data-rel="self"]{transform:translateY(-3px)}
-@media(prefers-reduced-motion:reduce){#itemGrid .ux-shop-tile[data-rel="self"]{transform:none!important}#itemGrid.ux-focus .ux-shop-tile{transition:none}}
-#itemGrid .ux-rel{position:absolute;top:4px;right:4px;max-width:calc(100% - 8px);padding:3px 5px 2px;border-radius:2px;background:#e9dfcb;color:#292622;font:800 .56rem/1.05 var(--game-head);letter-spacing:.05em;text-transform:uppercase;text-align:right;box-shadow:0 2px 6px #0008}
-#itemGrid .ux-shop-tile[data-rel="from"] .ux-rel,#itemGrid .ux-shop-tile[data-rel="into"] .ux-rel{background:var(--ux-paint,var(--ux-color))}
-#itemGrid .ux-links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
-#itemGrid .ux-links path{fill:none;stroke:var(--ux-link,#e9dfcb);stroke-width:3;stroke-dasharray:7 6;stroke-linecap:round;opacity:.85}
+:is(#itemGrid,.bp-shop) .ux-shop-tile[data-rel="self"] .ux-shop-mat{box-shadow:0 0 0 3px var(--zip-brass,#bca477),0 0 26px color-mix(in srgb,var(--ux-paint,var(--ux-color)) 55%,transparent)}
+:is(#itemGrid,.bp-shop) .ux-shop-tile[data-rel="self"] .ux-shop-name{background:var(--ux-paint,var(--ux-color))}
+html:not(.companion-reduce-motion) :is(#itemGrid,.bp-shop) .ux-shop-tile[data-rel="self"]{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){:is(#itemGrid,.bp-shop) .ux-shop-tile[data-rel="self"]{transform:none!important}:is(#itemGrid,.bp-shop).ux-focus .ux-shop-tile{transition:none}}
+:is(#itemGrid,.bp-shop) .ux-rel{position:absolute;top:4px;right:4px;max-width:calc(100% - 8px);padding:3px 5px 2px;border-radius:2px;background:#e9dfcb;color:#292622;font:800 .56rem/1.05 var(--game-head);letter-spacing:.05em;text-transform:uppercase;text-align:right;box-shadow:0 2px 6px #0008}
+:is(#itemGrid,.bp-shop) .ux-shop-tile[data-rel="from"] .ux-rel,:is(#itemGrid,.bp-shop) .ux-shop-tile[data-rel="into"] .ux-rel{background:var(--ux-paint,var(--ux-color))}
+:is(#itemGrid,.bp-shop) .ux-links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
+:is(#itemGrid,.bp-shop) .ux-links path{fill:none;stroke:var(--ux-link,#e9dfcb);stroke-width:3;stroke-dasharray:7 6;stroke-linecap:round;opacity:.85}
 .ux-rel-panel{position:fixed;z-index:60;right:18px;bottom:18px;width:min(380px,calc(100vw - 36px));max-height:min(52vh,460px);overflow:auto;padding:14px 16px 12px;border:1px solid var(--game-frame,var(--line));border-top:4px solid var(--zip-brass,#bca477);border-radius:5px;background:var(--surface);color:var(--fg);box-shadow:0 18px 50px #000b}
 .ux-rel-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .ux-rel-head h3{flex:1;margin:0;font:800 1.15rem/1.1 var(--game-head);text-transform:uppercase;letter-spacing:.03em}
@@ -1694,7 +1694,7 @@ html:not(.companion-reduce-motion) #itemGrid .ux-shop-tile[data-rel="self"]{tran
   .ux-rel-label{font-size:.6rem;line-height:1.1}
   .ux-rel-chip{min-height:34px;padding:4px 9px;font-size:.78rem}
   .ux-rel-note{display:none}
-  #itemGrid .ux-rel{font-size:.5rem;padding:2px 4px}
+  :is(#itemGrid,.bp-shop) .ux-rel{font-size:.5rem;padding:2px 4px}
 }
 /* Connections panel can be tucked away: the highlights and lines stay, only the list hides.
    Mid-size screens get the compact layout so the panel covers less of the grid. */
@@ -1729,24 +1729,24 @@ html:not(.companion-reduce-motion) #itemGrid .ux-shop-tile[data-rel="self"]{tran
 @media(prefers-reduced-motion:no-preference){
   /* Cards lift a touch under the pointer and press down when tapped. */
   @media(hover:hover){
-  html:not(.companion-reduce-motion) #profile .mb-root .mb-card,html:not(.companion-reduce-motion) #profile .mb-root .mb-tile,html:not(.companion-reduce-motion) #items .ux-shop-tile{transition:transform .18s cubic-bezier(.2,.7,.3,1)}
-  html:not(.companion-reduce-motion) #profile .mb-root .mb-card:has(.mb-open:hover),html:not(.companion-reduce-motion) #profile .mb-root .mb-tile:has(.mb-open:hover),html:not(.companion-reduce-motion) #items .ux-shop-tile:hover{transform:translateY(-3px)}
-  html:not(.companion-reduce-motion) #profile .mb-root .mb-card .item-art,html:not(.companion-reduce-motion) #items .ux-shop-tile .item-art{transition:transform .22s cubic-bezier(.2,.7,.3,1)}
+  html:not(.companion-reduce-motion) #profile .mb-root .mb-card,html:not(.companion-reduce-motion) #profile .mb-root .mb-tile,html:not(.companion-reduce-motion) :is(#items,.bp-shopview) .ux-shop-tile{transition:transform .18s cubic-bezier(.2,.7,.3,1)}
+  html:not(.companion-reduce-motion) #profile .mb-root .mb-card:has(.mb-open:hover),html:not(.companion-reduce-motion) #profile .mb-root .mb-tile:has(.mb-open:hover),html:not(.companion-reduce-motion) :is(#items,.bp-shopview) .ux-shop-tile:hover{transform:translateY(-3px)}
+  html:not(.companion-reduce-motion) #profile .mb-root .mb-card .item-art,html:not(.companion-reduce-motion) :is(#items,.bp-shopview) .ux-shop-tile .item-art{transition:transform .22s cubic-bezier(.2,.7,.3,1)}
   html:not(.companion-reduce-motion) #profile .mb-root .mb-card .mb-open:hover .item-art{transform:scale(1.05)}
   html:not(.companion-reduce-motion) #profile .mb-root .mb-card .mb-priority{transition:transform .2s ease}
   html:not(.companion-reduce-motion) #profile .mb-root .mb-card:has(.mb-open:hover) .mb-priority{transform:rotate(-6deg) translateY(-1px)}
   }
-  html:not(.companion-reduce-motion) #profile .mb-root .mb-card:has(.mb-open:active),html:not(.companion-reduce-motion) #profile .mb-root .mb-tile:has(.mb-open:active),html:not(.companion-reduce-motion) #items .ux-shop-tile:active{transform:translateY(0) scale(.985)}
+  html:not(.companion-reduce-motion) #profile .mb-root .mb-card:has(.mb-open:active),html:not(.companion-reduce-motion) #profile .mb-root .mb-tile:has(.mb-open:active),html:not(.companion-reduce-motion) :is(#items,.bp-shopview) .ux-shop-tile:active{transform:translateY(0) scale(.985)}
   html:not(.companion-reduce-motion) #profile .tabbar>button:active,html:not(.companion-reduce-motion) .ux-segments>button:active{transform:scale(.97)}
   /* Header rules draw in the first time they come into view. */
-  html:not(.companion-reduce-motion) #items .ux-shop-col>h3.g-draw::after{transform-origin:left;animation:g-draw .6s cubic-bezier(.2,.7,.2,1) both}
+  html:not(.companion-reduce-motion) :is(#items,.bp-shopview) .ux-shop-col>h3.g-draw::after{transform-origin:left;animation:g-draw .6s cubic-bezier(.2,.7,.2,1) both}
   html:not(.companion-reduce-motion) #profile .proto-deco.g-draw::before{transform-origin:right;animation:g-draw .6s cubic-bezier(.2,.7,.2,1) .1s both}
   html:not(.companion-reduce-motion) #profile .proto-deco.g-draw::after{transform-origin:left;animation:g-draw .6s cubic-bezier(.2,.7,.2,1) .1s both}
   /* Tabs: the fill wipes in from the side you came from. */
   html:not(.companion-reduce-motion) .g-wipe-l{animation:g-wipe-l .28s cubic-bezier(.3,.7,.2,1)}
   html:not(.companion-reduce-motion) .g-wipe-r{animation:g-wipe-r .28s cubic-bezier(.3,.7,.2,1)}
   /* Item connections light up one after another. */
-  html:not(.companion-reduce-motion) #itemGrid.ux-focus .ux-shop-tile[data-rel]:not([data-rel="self"]){animation:g-lit .32s ease both;animation-delay:calc(min(var(--rel-i,0),12) * 45ms)}
+  html:not(.companion-reduce-motion) :is(#itemGrid,.bp-shop).ux-focus .ux-shop-tile[data-rel]:not([data-rel="self"]){animation:g-lit .32s ease both;animation-delay:calc(min(var(--rel-i,0),12) * 45ms)}
 }
 /* Unowned circle hints at the tick on hover (no motion). */
 @media(hover:hover){#profile .mb-root .mb-item:not(.is-owned) .mb-toggle:hover .mb-check::before{content:"✓";opacity:.45}}
@@ -1826,17 +1826,17 @@ html:not(.companion-reduce-motion) #profile .mb-root .mb-card.mb-just.is-owned .
 
 /* Items: the selected card's picture square flips over to show what the item does.
    The name band stays. Tapping the card again turns it back; connections stay lit. */
-#items .ux-shop-mat{container-type:inline-size;transform-origin:50% 50%}
-#items .ux-shop-back{position:absolute;inset:0 0 16px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 9px 6px;
+:is(#items,.bp-shopview) .ux-shop-mat{container-type:inline-size;transform-origin:50% 50%}
+:is(#items,.bp-shopview) .ux-shop-back{position:absolute;inset:0 0 16px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 9px 6px;
   background:color-mix(in srgb,var(--ux-paint,var(--ux-color)) 12%,#171512);color:#ece4d3;pointer-events:none}
-#items .ux-shop-tile.is-flipped .ux-shop-back{display:flex}
-#items .ux-shop-tile.is-flipped .ux-shop-mat>.item-art,#items .ux-shop-tile.is-flipped .ux-shop-num{visibility:hidden}
-#items .ux-shop-effect{font-weight:600;font-size:clamp(9.5px,12cqi,14px);line-height:1.25;text-wrap:pretty;overflow-wrap:anywhere}
-#items .ux-shop-cost{font:800 clamp(8px,7.5cqi,10px)/1 var(--game-head);letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--ux-paint,var(--ux-color)) 70%,#e9dfcb)}
-#itemGrid .ux-shop-tile.is-flipped[data-rel="self"] .ux-shop-mat{background:color-mix(in srgb,var(--ux-paint,var(--ux-color)) 12%,#171512)}
-html.art-disabled #items .ux-shop-tile.is-flipped .ux-shop-mat{height:auto;min-height:40px}
-html.art-disabled #items .ux-shop-tile.is-flipped .ux-shop-back{position:static;padding:8px 8px 22px}
-#items .ux-shop-effect.is-long{font-size:clamp(9px,10.6cqi,13px);line-height:1.2}
+:is(#items,.bp-shopview) .ux-shop-tile.is-flipped .ux-shop-back{display:flex}
+:is(#items,.bp-shopview) .ux-shop-tile.is-flipped .ux-shop-mat>.item-art,:is(#items,.bp-shopview) .ux-shop-tile.is-flipped .ux-shop-num{visibility:hidden}
+:is(#items,.bp-shopview) .ux-shop-effect{font-weight:600;font-size:clamp(9.5px,12cqi,14px);line-height:1.25;text-wrap:pretty;overflow-wrap:anywhere}
+:is(#items,.bp-shopview) .ux-shop-cost{font:800 clamp(8px,7.5cqi,10px)/1 var(--game-head);letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--ux-paint,var(--ux-color)) 70%,#e9dfcb)}
+:is(#itemGrid,.bp-shop) .ux-shop-tile.is-flipped[data-rel="self"] .ux-shop-mat{background:color-mix(in srgb,var(--ux-paint,var(--ux-color)) 12%,#171512)}
+html.art-disabled :is(#items,.bp-shopview) .ux-shop-tile.is-flipped .ux-shop-mat{height:auto;min-height:40px}
+html.art-disabled :is(#items,.bp-shopview) .ux-shop-tile.is-flipped .ux-shop-back{position:static;padding:8px 8px 22px}
+:is(#items,.bp-shopview) .ux-shop-effect.is-long{font-size:clamp(9px,10.6cqi,13px);line-height:1.2}
 .ux-rel-head button{white-space:nowrap;flex:none}
 
 /* Home masthead: preserve the existing character art, give the faces the upper
@@ -2401,74 +2401,35 @@ html.art-disabled .native-ui-glyph{display:none}
 
 /* The planner shares item cards and keeps the counters above the catalog. */
 #profile .qb-modes{justify-self:start}
-#profile .bp-root{display:grid;min-width:0;gap:20px;--bp-hover-bg:#e5dbc4;--bp-hover-fg:#191b19}
+#profile .bp-root{display:grid;min-width:0;gap:24px;--bp-hover-bg:#e5dbc4;--bp-hover-fg:#191b19}
+/* Build Planner. Your build (big shop tiles in buy order) sits beside its bonuses and saved
+   builds; the item shop below is the Items tab grid with a Build mode switch. */
+#profile .bp-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:clamp(16px,2vw,30px);align-items:start}
+#profile .bp-side{display:grid;gap:20px;min-width:0}
 #profile .bp-counters{display:grid;gap:8px}
 #profile .bp-threats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
 #profile .bp-threat{min-width:0;padding:10px 12px;border-inline-start:3px solid var(--threat);background:var(--surface2)}
 #profile .bp-threat :is(h4,p){margin:0 0 6px}
 #profile .bp-threat-name{display:flex;align-items:center;gap:8px;color:var(--fg)}
 #profile .bp-threat-name .mb-also-glyph{color:var(--threat)}
-#profile .bp-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:clamp(16px,2vw,30px);align-items:start}
-#profile .bp-side{display:grid;gap:20px;min-width:0}
+#profile .bp-threat[data-covered="true"] .bp-threat-state{color:var(--fg);font-weight:700}
+#profile .bp-threat[data-covered="true"] .bp-threat-state::before{content:"✓ "}
 #profile :is(.bp-toolbar,.bp-actions,.bp-links){display:flex;flex-wrap:wrap;gap:6px}
 #profile .bp-toolbar{margin:10px 0}
 #profile .bp-search{flex:1;min-width:140px}
-#profile .bp-toolbar :is(input,select){min-height:44px}
-#profile :is(.bp-goals,.bp-actions,.bp-links){margin-top:8px}
-#profile .bp-links h4{width:100%;margin:4px 0 0}
-#profile .bp-results>.qb-command{margin-top:10px}
-#profile .bp-catalog .bp-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,100px),1fr))}
-#profile .bp-cell{display:grid;grid-template-rows:auto 1fr;align-items:start;min-width:0;gap:5px}
-#profile .bp-cell .ux-shop-tile{width:100%;min-width:0}
-#profile .bp-catalog [data-color="Orange"]{--ux-paint:#efa64a}
-#profile .bp-catalog [data-color="Green"]{--ux-paint:#82d5a0}
-#profile .bp-catalog [data-color="Purple"]{--ux-paint:#b495ed}
-#profile .bp-catalog .ux-shop-tile[aria-pressed="true"] .ux-shop-mat{outline:2px solid var(--game-active);outline-offset:1px}
-#profile .bp-reason{font-size:.74rem;color:var(--muted);text-align:center}
-#profile .bp-order-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-#profile .bp-order-head .qb-title{flex-basis:160px}
-#profile .bp-order-head .bp-actions{margin-top:0}
-#profile .bp-order-list{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;padding:0;list-style:none}
-#profile .bp-order-item{position:relative;display:flex;flex-direction:column;justify-content:space-between;flex:0 1 160px;min-width:0;padding:4px;background:var(--surface2);border-radius:3px}
-#profile .bp-order-number{position:absolute;top:5px;left:7px;color:var(--muted);font:750 .8rem/1 var(--game-head);pointer-events:none}
-#profile .bp-order-item .bp-link{display:flex;gap:7px;align-items:center;min-height:44px;padding:3px 5px 3px 22px;border:0;background:transparent;color:var(--fg);text-align:start;overflow-wrap:anywhere}
-#profile .bp-order-item .bp-link .item-art{width:28px;height:28px;flex:none}
-#profile .bp-order-actions{display:flex;justify-content:center;gap:2px}
-#profile .bp-order-tool{min-width:44px;min-height:44px;padding:0;font-size:1.15rem}
-#profile .bp-suggested-title,#profile .bp-catalog-title{font-size:.92rem;margin:12px 0 8px}
-#profile .bp-suggested .ux-team-suggest{z-index:2;text-align:center}
-#profile .bp-root :is(.qb-command,.bp-order-tool):disabled{opacity:.5;cursor:not-allowed}
-@media(hover:hover){
-  #profile .bp-root .qb-command:not(:disabled):hover{
-    --qb-button-bg:var(--bp-hover-bg);--qb-button-fg:var(--bp-hover-fg)
-  }
-  html:not(.art-disabled) #profile .qb-root .bp-root .qb-command[data-native-button]:not(:disabled):hover{
-    --qb-svg-face:var(--bp-hover-bg)
-  }
-  #profile .bp-root :is(.bp-link,.bp-order-tool,.bp-goals button):not(:disabled):hover,
-  #profile .bp-root .ux-shop-tile:hover .ux-shop-name{
-    background:var(--bp-hover-bg);color:var(--bp-hover-fg)
-  }
-}
+#profile .bp-toolbar :is(input,select),#profile .bp-start{min-height:44px}
+#profile :is(.bp-goals,.bp-links){margin-top:8px}
 #profile .bp-links .bp-link{min-height:44px;padding:5px 8px;font-size:.82rem}
 #profile .bp-status:empty{display:none}
-@media(max-width:1000px){
-  #profile .bp-layout{grid-template-columns:minmax(0,1fr)}
-  #profile .bp-side{grid-row:1}
-}
-@media(max-width:520px){
-  #profile .bp-order-item{flex-basis:min(160px,calc(50% - 4px))}
-  #profile .bp-order-tool{min-width:min(44px,31%)}
-}
-@media(max-width:520px){#profile .bp-catalog .bp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-#profile .bp-inspector .bp-return{margin-inline-start:5px}
-@media(min-width:1001px){#profile .bp-inspector .bp-return{display:none}}
+#profile .bp-root :is(.qb-command,.bp-order-tool):disabled{opacity:.5;cursor:not-allowed}
 
-/* Build Planner: cost ledger, category mix, quick add, saved builds and build codes. */
-#profile .bp-order-head .bp-actions{align-items:center}
-#profile .bp-start{min-height:44px;max-width:220px}
-#profile .bp-summary{margin:4px 0 0;color:var(--muted)}
-#profile .bp-summary strong{color:var(--fg);font:800 1.05rem/1 var(--game-head);letter-spacing:.03em}
+/* Your build */
+#profile .bp-order-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#profile .bp-order-head .qb-title{flex-basis:160px}
+#profile .bp-order-head .bp-actions{align-items:center;margin-top:0}
+#profile .bp-start{max-width:220px}
+#profile .bp-summary{margin:8px 0 0;color:var(--muted)}
+#profile .bp-summary strong{color:var(--fg);font:800 1.15rem/1 var(--game-head);letter-spacing:.03em}
 #profile .bp-mix{display:grid;gap:6px;max-width:560px;margin:8px 0 4px}
 #profile .bp-mix-bar{position:relative;display:flex;height:8px;background:var(--surface2);border-radius:2px;overflow:hidden}
 #profile .bp-mix-part{flex:0 0 var(--bp-share);background:var(--bp-color)}
@@ -2481,59 +2442,98 @@ html.art-disabled .native-ui-glyph{display:none}
 #profile .bp-mix-legend dd small{font-weight:400;color:var(--muted)}
 #profile .bp-mix-legend dd[data-off]::after{content:" ▲";color:var(--accent);font-size:.7rem}
 #profile .bp-mix-legend dd[data-off="low"]::after{content:" ▼"}
-#profile .bp-order-item{border-top:3px solid var(--bp-edge,transparent)}
-#profile .bp-order-item[data-color="Orange"]{--bp-edge:var(--orange)}
-#profile .bp-order-item[data-color="Green"]{--bp-edge:var(--green)}
-#profile .bp-order-item[data-color="Purple"]{--bp-edge:var(--purple)}
-#profile .bp-order-item{user-select:none;-webkit-user-select:none}
-@media(hover:hover) and (pointer:fine){#profile .bp-order-item{cursor:grab}#profile .bp-order-item .bp-link{cursor:pointer}}
-#profile .bp-order-list.is-sorting,#profile .bp-order-list.is-sorting *{cursor:grabbing}
-#profile .bp-order-item.is-placeholder{opacity:.3;outline:2px dashed var(--accent);outline-offset:-2px}
-#profile .bp-order-item.is-placeholder>*{visibility:hidden}
-#profile .bp-order-item.is-lifted{outline:2px solid var(--accent);outline-offset:2px;transform:translateY(-3px)}
-#profile .bp-ghost{position:fixed;left:0;top:0;z-index:1000;margin:0;pointer-events:none;opacity:.95;
-  box-shadow:0 14px 34px #000a;outline:2px solid var(--accent);transform-origin:center}
-#profile .bp-ghost .bp-order-number{visibility:hidden}
-#profile .bp-order-actions{justify-content:space-between}
-#profile .bp-grip{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;color:var(--muted);cursor:grab;touch-action:none}
-#profile .bp-grip[aria-pressed="true"]{color:var(--accent)}
-#profile .bp-grip-dots{width:12px;height:18px;background:radial-gradient(circle,currentColor 1.6px,transparent 2px) 0 0/6px 6px}
-@media(hover:hover){#profile .bp-root .bp-grip:hover{background:var(--bp-hover-bg);color:var(--bp-hover-fg)}}
 #profile .bp-drag-hint{margin:6px 0 0;color:var(--muted);font-size:.78rem}
 @media(pointer:coarse){#profile .bp-drag-hint::after{content:" On touch, drag by the dotted grip."}}
-#profile .bp-order-item.is-absorbed{opacity:.72}
-#profile .bp-order-item.is-covered{outline:1px solid var(--accent)}
-#profile .bp-cost{padding:0 6px 0 27px;color:var(--muted);font-size:.74rem}
-#profile .bp-cost-paid{color:var(--fg);font-weight:700}
-#profile .bp-order-note{padding:2px 6px 0 27px;color:var(--muted);font-size:.72rem;font-style:italic}
+#profile .bp-order-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,112px),1fr));gap:16px 10px;margin:12px 0 0;padding:0;list-style:none}
+#profile .bp-order-item{position:relative;display:grid;align-content:start;gap:4px;min-width:0;user-select:none;-webkit-user-select:none}
+#profile .bp-order-item[data-color]{--ux-paint:var(--ux-color)}
+#profile .bp-order-item .ux-shop-tile[data-color="Orange"],#profile .bp-chip[data-color="Orange"]{--ux-paint:#efa64a}
+#profile .bp-order-item .ux-shop-tile[data-color="Green"],#profile .bp-chip[data-color="Green"]{--ux-paint:#82d5a0}
+#profile .bp-order-item .ux-shop-tile[data-color="Purple"],#profile .bp-chip[data-color="Purple"]{--ux-paint:#b495ed}
+#profile .bp-order-item .ux-shop-tile{width:100%}
+#profile .bp-order-number{position:absolute;top:6px;left:6px;z-index:2;min-width:22px;padding:4px 5px;border-radius:3px;background:#e9dfcb;color:#292622;font:800 .78rem/1 var(--game-head);text-align:center;pointer-events:none}
+#profile .bp-order-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 2px}
+#profile .bp-cost{order:-1;flex:1 1 100%;min-width:0;text-align:center;font-size:.78rem;line-height:1.1;color:var(--muted)}
+#profile .bp-cost-paid{display:block;color:var(--fg);font:800 .86rem/1.1 var(--game-head);letter-spacing:.03em}
+#profile .bp-cost small{font-size:.7rem}
+#profile .bp-order-note{color:var(--muted);font-size:.72rem;line-height:1.2;text-align:center;font-style:italic}
+#profile .bp-order-item.is-absorbed .ux-shop-mat{opacity:.6}
 #profile .bp-order-item.is-covered .bp-order-note{color:var(--accent);font-style:normal;font-weight:700}
-#profile .bp-quick{min-height:32px;padding:3px 6px;border:1px solid var(--line,#ffffff26);border-radius:3px;background:transparent;color:var(--fg);font:700 .72rem/1 var(--game-head);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
-#profile .bp-quick[aria-pressed="true"]{background:var(--surface2);color:var(--muted)}
-@media(hover:hover){#profile .bp-root .bp-quick:hover{background:var(--bp-hover-bg);color:var(--bp-hover-fg)}}
-#profile .bp-toolbar .bp-tier{min-width:0}
-#profile .bp-threat[data-covered="true"] .bp-threat-state{color:var(--fg);font-weight:700}
-#profile .bp-threat[data-covered="true"] .bp-threat-state::before{content:"✓ "}
-#profile .bp-inspector .bp-actions{align-items:center}
+#profile .bp-order-tool{min-width:36px;min-height:44px;padding:0;font-size:1.1rem}
+#profile .bp-grip{display:grid;place-items:center;min-width:36px;min-height:44px;padding:0;border:0;background:transparent;color:var(--muted);cursor:grab;touch-action:none}
+#profile .bp-grip[aria-pressed="true"]{color:var(--accent)}
+#profile .bp-grip-dots{width:12px;height:18px;background:radial-gradient(circle,currentColor 1.6px,transparent 2px) 0 0/6px 6px}
+@media(hover:hover) and (pointer:fine){#profile .bp-order-item .ux-shop-tile{cursor:grab}}
+#profile .bp-order-list.is-sorting,#profile .bp-order-list.is-sorting *{cursor:grabbing}
+#profile .bp-order-item.is-placeholder{outline:2px dashed var(--accent);outline-offset:3px}
+#profile .bp-order-item.is-placeholder>*{visibility:hidden}
+#profile .bp-order-item.is-lifted{outline:2px solid var(--accent);outline-offset:3px}
+#profile .bp-ghost{position:fixed;left:0;top:0;z-index:1000;margin:0;pointer-events:none;filter:drop-shadow(0 14px 22px #000b);list-style:none}
+#profile .bp-ghost .ux-shop-tile{transform:rotate(-2deg) scale(1.04)}
+
+/* Saved builds and sharing */
 #profile .bp-library{display:grid;gap:8px}
 #profile :is(.bp-save,.bp-code-row){display:flex;gap:6px;flex-wrap:wrap}
-#profile :is(.bp-save-name,.bp-code,.bp-paste){flex:1;min-width:140px;min-height:44px}
+#profile :is(.bp-save-name,.bp-code,.bp-paste){flex:1;min-width:120px;min-height:44px}
 #profile .bp-build-list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
-#profile .bp-build{display:flex;align-items:center;gap:6px;padding:4px 4px 4px 10px;background:var(--surface2);border-radius:3px}
-#profile .bp-build-name{display:grid;flex:1;min-width:0}
+#profile .bp-build{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 4px 4px 10px;background:var(--surface2);border-radius:3px}
+#profile .bp-build-name{display:grid;flex:1 1 120px;min-width:0}
 #profile .bp-build-name strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #profile .bp-build-name small{color:var(--muted);font-size:.74rem}
 #profile .bp-share summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--fg);font-weight:700}
 #profile .bp-share[open]{display:grid;gap:6px}
 #profile .bp-code{font-family:ui-monospace,monospace;font-size:.78rem}
+
+/* Item shop: Build mode switch, suggestions and in-build marks on the shared shop tiles */
+#profile .bp-mode-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+#profile .bp-builder{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px 6px 8px;border:2px solid var(--zip-brass,#bca477);border-radius:3px;background:transparent;color:var(--fg);font:800 .86rem/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+#profile .bp-builder-box{position:relative;width:36px;height:20px;border-radius:10px;background:var(--surface2);box-shadow:inset 0 0 0 1px var(--line)}
+#profile .bp-builder-box::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--muted);transition:transform .15s ease}
+#profile .bp-builder[aria-pressed="true"]{background:var(--zip-brass,#bca477);color:#191b19}
+#profile .bp-builder[aria-pressed="true"] .bp-builder-box{background:#191b19}
+#profile .bp-builder[aria-pressed="true"] .bp-builder-box::after{transform:translateX(16px);background:#e9dfcb}
+@media(prefers-reduced-motion:reduce){#profile .bp-builder-box::after{transition:none}}
+#profile .bp-mode-help{margin:0;color:var(--muted);font-size:.84rem}
+#profile .bp-suggested-title{font-size:.92rem;margin:6px 0 8px}
+#profile .bp-chips{display:flex;flex-wrap:wrap;gap:8px}
+#profile .bp-chip{display:flex;align-items:center;gap:8px;min-height:48px;max-width:260px;padding:4px 10px 4px 4px;border:0;border-inline-start:4px solid var(--ux-paint);border-radius:3px;background:var(--surface2);color:var(--fg);text-align:start;cursor:pointer}
+#profile .bp-chip .item-art{width:36px;height:36px;flex:none}
+#profile .bp-chip-text{display:grid;min-width:0}
+#profile .bp-chip-text strong{font-size:.84rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#profile .bp-chip-text small{font-size:.72rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#profile .bp-chip-add{font:800 1.2rem/1 var(--game-head);color:var(--muted)}
+#profile .bp-shop .ux-shop-tile .bp-suggest{z-index:2;text-align:center}
+#profile .bp-shop .ux-shop-tile.is-in-build .ux-shop-mat{box-shadow:inset 0 0 0 3px var(--ux-paint,var(--ux-color))}
+#profile .bp-shop .ux-shop-tile.is-in-build .ux-shop-name{background:var(--ux-paint,var(--ux-color))}
+#profile .bp-in-build{position:absolute;right:6px;bottom:22px;z-index:2;display:grid;place-items:center;min-width:24px;height:24px;padding:0 5px;border-radius:12px;background:var(--ux-paint,var(--ux-color));color:#191b19;font:800 .8rem/1 var(--game-head);pointer-events:none}
+#profile .bp-in-build::before{content:"✓";margin-right:3px;font-size:.7rem}
+#profile .bp-shop.is-building .ux-shop-tile{cursor:copy}
+#profile .bp-shop.is-building .ux-shop-tile.is-in-build{cursor:pointer}
+.ux-rel-head:has(.bp-rel-actions){flex-wrap:wrap}
+.ux-rel-head .bp-rel-actions{order:10;display:flex;gap:6px;flex-basis:100%}
+.ux-rel-head .bp-rel-actions button{flex:1}
+#profile .bp-shop.ux-focus .ux-shop-tile.is-in-build:not([data-rel]){opacity:.6;filter:none}
+.ux-rel-head .bp-rel-add{background:var(--zip-brass,#bca477);color:#191b19;font-weight:800}
+
+@media(hover:hover){
+  #profile .bp-root .qb-command:not(:disabled):hover{
+    --qb-button-bg:var(--bp-hover-bg);--qb-button-fg:var(--bp-hover-fg)
+  }
+  html:not(.art-disabled) #profile .qb-root .bp-root .qb-command[data-native-button]:not(:disabled):hover{
+    --qb-svg-face:var(--bp-hover-bg)
+  }
+  #profile .bp-root :is(.bp-link,.bp-order-tool,.bp-grip,.bp-goals button,.bp-chip):not(:disabled):hover,
+  #profile .bp-root .ux-shop-tile:hover .ux-shop-name{
+    background:var(--bp-hover-bg);color:var(--bp-hover-fg)
+  }
+}
 @media(max-width:1000px){
-  #profile .bp-side{display:contents}
-  #profile .bp-totals{order:0}#profile .bp-inspector{order:1}#profile .bp-catalog{order:2}#profile .bp-library{order:3}
+  #profile .bp-top{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:520px){
   #profile .bp-start{max-width:none;flex:1 1 100%}
-  #profile .bp-build{flex-wrap:wrap}
-  #profile .bp-build-name{flex-basis:100%}
-  #profile .bp-cost,#profile .bp-order-note{padding-left:6px}
+  #profile .bp-order-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}
+  #profile .bp-chip{max-width:none;flex:1 1 100%}
 }
 
 </style><style data-fx-src>
@@ -8590,9 +8590,6 @@ window.CompanionQuickBuyData = {
   const drafts = new Map();
   const categories = {Orange:'Weapon',Green:'Vitality',Purple:'Spirit'};
   const catalog = () => items.filter(item => item.tier >= 1 && item.tier <= 4 && !item.limited);
-  const relationTypes = [
-    ['from','Builds from'],['into','Upgrades into'],['works','Suggested pairings']
-  ];
   const resolve = ref => (typeof findItem === 'function' ? findItem(ref) : undefined) || I.get(ref);
   const souls = n => n.toLocaleString() + ' souls';
 
@@ -8626,23 +8623,221 @@ window.CompanionQuickBuyData = {
     return element;
   }
 
+  // Drag to reorder the planned list. Mouse: drag the whole card. Touch and pen: drag the
+  // grip, so the page still scrolls under a finger. Keyboard on the grip: Space picks up,
+  // arrows move, Space or Enter drops, Escape cancels. commit(names, moved, keyboard).
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function sortable(list, layer, {commit, announce}) {
+    const cards = () => [...list.children];
+    const names = () => cards().map(li=>li.dataset.bpName);
+    const find = name => list.querySelector(`[data-bp-name="${CSS.escape(name)}"]`);
+    const scroller = (() => {
+      for (let el = list.parentElement; el && el !== document.body; el = el.parentElement) {
+        const style = getComputedStyle(el);
+        if (/(auto|scroll)/.test(style.overflowY) && el.scrollHeight > el.clientHeight) return el;
+      }
+      return document.scrollingElement;
+    })();
+    let drag = null;
+    const renumber = () => cards().forEach((li,i)=>{li.querySelector('.bp-order-number').textContent = String(i+1)});
+    const restore = original => { for (const name of original) list.append(find(name)); renumber(); };
+    // Move a card in the DOM and slide its neighbours into place (FLIP).
+    function shift(li, before) {
+      if (li.nextElementSibling === before || li === before) return;
+      const first = new Map(cards().map(el=>[el,el.getBoundingClientRect()]));
+      list.insertBefore(li,before);
+      renumber();
+      if (reduced()) return;
+      for (const el of cards()) {
+        if (el === li && drag) continue;
+        const a = first.get(el), b = el.getBoundingClientRect();
+        const dx = a.left-b.left, dy = a.top-b.top;
+        if (!dx && !dy) continue;
+        el.style.transition = 'none';
+        el.style.transform = `translate(${dx}px,${dy}px)`;
+        requestAnimationFrame(()=>{el.style.transition = 'transform .16s ease';el.style.transform = ''});
+      }
+    }
+    function finish(name, original, keyboard) {
+      for (const el of cards()) { el.style.transition = ''; el.style.transform = ''; }
+      const next = names();
+      if (next.join('\n') === original.join('\n')) {
+        renumber();
+        if (keyboard) announce(name+' dropped at position '+(next.indexOf(name)+1)+'.');
+        return;
+      }
+      commit(next,name,keyboard);
+    }
+    function target(x, y) {
+      let best = null, distance = Infinity;
+      for (const el of cards()) {
+        if (el === drag.li) continue;
+        const r = el.getBoundingClientRect();
+        const dx = x < r.left ? r.left-x : x > r.right ? x-r.right : 0;
+        const dy = y < r.top ? r.top-y : y > r.bottom ? y-r.bottom : 0;
+        const d = dx*dx + dy*dy*4;
+        if (d < distance) { distance = d; best = {el,r}; }
+      }
+      if (!best) return;
+      const {el,r} = best;
+      const after = y >= r.top && y <= r.bottom ? x > r.left + r.width/2 : y > r.top + r.height/2;
+      shift(drag.li, after ? el.nextElementSibling : el);
+    }
+    function follow() {
+      if (!drag?.active) return;
+      // A transformed ancestor makes position:fixed relative to it, so measure the real origin.
+      const ghost = drag.ghost;
+      ghost.style.transform = 'none';
+      const origin = ghost.getBoundingClientRect();
+      ghost.style.transform = `translate(${drag.x-drag.dx-origin.left}px,${drag.y-drag.dy-origin.top}px)`;
+      target(drag.x,drag.y);
+    }
+    function autoscroll() {
+      if (!drag?.active) return;
+      const page = scroller === document.scrollingElement;
+      const top = page ? 0 : scroller.getBoundingClientRect().top;
+      const bottom = page ? innerHeight : scroller.getBoundingClientRect().bottom;
+      const edge = 70;
+      const speed = drag.y < top+edge ? -(top+edge-drag.y)/4 : drag.y > bottom-edge ? (drag.y-bottom+edge)/4 : 0;
+      if (speed) { scroller.scrollTop += speed; follow(); }
+      drag.frame = requestAnimationFrame(autoscroll);
+    }
+    function begin() {
+      const {li} = drag;
+      const r = li.getBoundingClientRect();
+      drag.dx = drag.x - r.left; drag.dy = drag.y - r.top;
+      const ghost = li.cloneNode(true);
+      ghost.classList.add('bp-ghost');
+      ghost.removeAttribute('data-bp-name');
+      ghost.setAttribute('aria-hidden','true');
+      ghost.style.width = r.width+'px';
+      ghost.style.height = r.height+'px';
+      layer.append(ghost);
+      Object.assign(drag,{ghost,active:true});
+      li.classList.add('is-placeholder');
+      list.classList.add('is-sorting');
+      window.CompanionItemTips?.hide?.();
+      follow();
+      drag.frame = requestAnimationFrame(autoscroll);
+    }
+    function move(event) {
+      if (!drag || event.pointerId !== drag.pointer) return;
+      drag.x = event.clientX; drag.y = event.clientY;
+      if (!drag.active && Math.hypot(drag.x-drag.sx,drag.y-drag.sy) > 6) begin();
+      if (drag.active) { event.preventDefault(); follow(); }
+    }
+    const up = event => { if (drag && event.pointerId === drag.pointer) end(true); };
+    const cancel = event => { if (drag && event.pointerId === drag.pointer) end(false); };
+    function end(keep) {
+      const {li,active,ghost,original,frame} = drag;
+      cancelAnimationFrame(frame);
+      removeEventListener('pointermove',move);
+      removeEventListener('pointerup',up);
+      removeEventListener('pointercancel',cancel);
+      ghost?.remove();
+      li.classList.remove('is-placeholder');
+      list.classList.remove('is-sorting');
+      drag = null;
+      if (!active) return;
+      // The pointer-up that ends a drag must not also count as a click on the card.
+      const blocker = event=>{event.stopPropagation();event.preventDefault()};
+      li.addEventListener('click',blocker,{capture:true,once:true});
+      setTimeout(()=>li.removeEventListener('click',blocker,{capture:true}),0);
+      if (keep) finish(li.dataset.bpName,original,false); else restore(original);
+    }
+    list.addEventListener('dragstart',event=>event.preventDefault());
+    for (const li of cards()) {
+      li.addEventListener('pointerdown',event=>{
+        if (drag || event.button !== 0 || event.target.closest('.bp-remove')) return;
+        const onGrip = Boolean(event.target.closest('.bp-grip'));
+        if (event.pointerType !== 'mouse' && !onGrip) return;
+        drag = {li,pointer:event.pointerId,x:event.clientX,y:event.clientY,sx:event.clientX,sy:event.clientY,
+          active:false,original:names()};
+        if (onGrip) event.preventDefault();
+        // Listen on window: the card moves in the DOM while dragging, which would drop pointer capture.
+        addEventListener('pointermove',move,{passive:false});
+        addEventListener('pointerup',up);
+        addEventListener('pointercancel',cancel);
+      });
+      const grip = li.querySelector('.bp-grip');
+      let lifted = null, moving = false;
+      const drop = keep => {
+        if (!lifted) return;
+        const original = lifted;
+        lifted = null;
+        li.classList.remove('is-lifted');
+        grip.setAttribute('aria-pressed','false');
+        if (keep) { finish(li.dataset.bpName,original,true); return; }
+        restore(original);
+        announce('Move cancelled. '+li.dataset.bpName+' is back at position '+(original.indexOf(li.dataset.bpName)+1)+'.');
+        grip.focus();
+      };
+      grip.addEventListener('keydown',event=>{
+        const key = event.key;
+        if (key === ' ' || key === 'Enter') {
+          event.preventDefault();
+          if (lifted) { drop(true); return; }
+          lifted = names();
+          li.classList.add('is-lifted');
+          grip.setAttribute('aria-pressed','true');
+          announce('Picked up '+li.dataset.bpName+', position '+(lifted.indexOf(li.dataset.bpName)+1)+
+            ' of '+lifted.length+'. Use arrow keys to move, Space to drop, Escape to cancel.');
+          return;
+        }
+        if (key === 'Escape' && lifted) { event.preventDefault(); event.stopPropagation(); drop(false); return; }
+        if (!lifted) return;
+        const all = cards(), index = all.indexOf(li);
+        const to = key === 'ArrowLeft' || key === 'ArrowUp' ? index-1
+          : key === 'ArrowRight' || key === 'ArrowDown' ? index+1
+          : key === 'Home' ? 0 : key === 'End' ? all.length-1 : null;
+        if (to === null) return;
+        event.preventDefault();
+        if (to < 0 || to >= all.length || to === index) return;
+        moving = true;
+        shift(li, to > index ? all[to].nextElementSibling : all[to]);
+        grip.focus();
+        moving = false;
+        announce(li.dataset.bpName+', position '+(to+1)+' of '+all.length+'.');
+      });
+      grip.addEventListener('blur',()=>{ if (lifted && !moving) drop(true); });
+    }
+  }
+
   function render({hero, plan, command, apply, bonus}) {
-    const art = window.CompanionUX;
+    const ux = window.CompanionUX;
     const threats = window.CompanionThreats;
+    const links = window.CompanionItemConnections;
+    links?.clear();
     if (!drafts.has(hero.id)) {
       store = readStore();
       drafts.set(hero.id, {
         order: toNames(entry(hero.id).draft) ?? [...plan], history: [],
-        goal:'all', category:'', tier:'', search:'', selected:'', limit:18
+        goal:'all', category:'', tier:'', search:'', selected:''
       });
     }
     const saved = drafts.get(hero.id);
+    if (saved.building === undefined) saved.building = true;
+    saved.selected = '';
     const box = node('section','bp-root');
     const heading = node('h3','qb-title','Build Planner');
+    const order = node('section','bp-order bp-shopview');
     const counter = node('section','bp-counters');
-    const layout = node('div','bp-layout');
-    const browser = node('section','bp-catalog');
+    const layout = node('div','bp-top');
+    const browser = node('section','bp-catalog bp-shopview');
     const aside = node('div','bp-side');
+    const totals = node('div','bp-totals');
+    const library = node('section','bp-library');
+    const status = node('p','bp-status');
+    status.setAttribute('role','status');
+    const hintId = 'bp-drag-hint-'+hero.id;
+    const announce = text => { status.textContent = text; };
+
+    // Shop toolbar: builder switch, goal, search, category and tier.
+    const builder = node('button','bp-builder');
+    builder.type = 'button';
+    builder.setAttribute('aria-pressed',String(saved.building));
+    builder.append(node('span','bp-builder-box'),node('span','bp-builder-text','Build mode'));
+    builder.title = 'On: tap items to add or remove them. Off: tap to see what an item does.';
     const group = node('div','ux-segments bp-goals');
     group.setAttribute('role','group');
     group.setAttribute('aria-label','Build goal');
@@ -8661,23 +8856,23 @@ window.CompanionQuickBuyData = {
     tierFilter.add(new Option('All tiers',''));
     for (const tier of [1,2,3,4]) tierFilter.add(new Option('Tier '+tier+' · '+PRICES[tier].toLocaleString(),String(tier)));
     tierFilter.value = saved.tier;
+    const modeRow = node('div','bp-mode-row');
+    const modeHelp = node('p','bp-mode-help');
+    modeRow.append(builder,modeHelp);
     const toolbar = node('div','bp-toolbar');
     toolbar.append(search,filter,tierFilter);
-    const results = node('div','bp-results');
-    const order = node('section','bp-order');
-    const inspector = node('section','bp-inspector');
-    const totals = node('div','bp-totals');
-    const library = node('section','bp-library');
-    const status = node('p','bp-status');
-    const hintId = 'bp-drag-hint-'+hero.id;
-    status.setAttribute('role','status');
-    browser.append(node('h3','qb-title','Browse items'),group,toolbar,results);
-    aside.append(totals,inspector,library);
-    layout.append(browser,aside);
-    box.append(heading,order,counter,layout,status);
+    const suggestions = node('div','bp-suggested');
+    const shop = node('div','bp-shop ux-shop');
+    shop.setAttribute('aria-label','Item shop');
+    browser.append(node('h3','qb-title','Item shop'),modeRow,group,toolbar,suggestions,shop);
+    aside.append(totals,library);
+    layout.append(order,aside);
+    box.append(heading,layout,counter,browser,status);
 
-    const relations = name => window.CompanionItemConnections?.relations(name);
+    let answers = new Map();
+    let book;
     const stageItems = new Set(hero.stages.flatMap(stage => stage.items));
+    const relations = name => links?.relations(name);
     const isMatch = item => {
       const goal = goals.find(([id])=>id===saved.goal);
       const tags = item.tags || '';
@@ -8686,8 +8881,6 @@ window.CompanionQuickBuyData = {
         (saved.goal==='counters' ? answers.has(item.name) : !goal?.[2] || goal[2].test(tags)) &&
         (!saved.search.trim() || matches(saved.search, item.name + ' ' + tags));
     };
-    let answers;
-    let book;
     const describe = item => {
       const reason = answers.get(item.name);
       if (reason) return 'Counters ' + reason.name.toLowerCase();
@@ -8698,6 +8891,7 @@ window.CompanionQuickBuyData = {
       const pair = saved.order.find(name=>connection?.works.includes(name));
       return pair ? 'Pairs with '+pair : '';
     };
+
     function changeOrder(next, message) {
       if (next.join('\n') !== saved.order.join('\n')) {
         saved.history.push(saved.order);
@@ -8705,29 +8899,137 @@ window.CompanionQuickBuyData = {
       }
       saved.order = unique(next);
       persist(hero.id,{draft:toIds(saved.order)});
-      draw();
-      status.textContent = message;
+      refresh();
+      announce(message);
     }
     const toggleItem = name => saved.order.includes(name)
-      ? changeOrder(saved.order.filter(item=>item!==name),name+' removed.')
-      : changeOrder([...saved.order,name],name+' added.');
-    function select(name, focus = true) {
+      ? changeOrder(saved.order.filter(item=>item!==name),name+' removed from the build.')
+      : changeOrder([...saved.order,name],name+' added to the build at position '+(saved.order.length+1)+'.');
+    const shopTile = name => [...shop.querySelectorAll('.ux-shop-tile')].find(t=>t.dataset.itemTip===name);
+
+    // Light up an item's connections in the shop, like the Items tab. The panel carries
+    // the build actions for that item.
+    function connect(name, {scroll = false, flip = !saved.building, animate = true} = {}) {
+      if (!links || !shopTile(name)) { saved.selected = ''; return false; }
       saved.selected = name;
-      drawInspector();
-      for (const button of results.querySelectorAll('[data-bp-item]')) {
-        button.setAttribute('aria-pressed',String(button.dataset.bpItem===name));
-      }
-      if (focus) inspector.querySelector('h3')?.focus();
+      links.select(name,scroll,flip,animate,{grid:shop,actions:panelActions,
+        onSelect:picked=>{saved.selected = picked;}});
+      return true;
     }
-    function browse(label, name) {
-      const control = node('button','bp-link',label);
-      control.type = 'button';
-      control.addEventListener('click',()=>select(name));
-      return control;
+    function panelActions(name) {
+      const wrap = node('span','bp-rel-actions');
+      const planned = saved.order.includes(name);
+      const toggle = node('button','bp-rel-add',planned ? 'Remove' : 'Add to build');
+      toggle.type = 'button';
+      toggle.setAttribute('aria-label',(planned ? 'Remove '+name+' from' : 'Add '+name+' to')+' build');
+      toggle.addEventListener('click',()=>{
+        toggleItem(name);
+        connect(name,{flip:false,animate:false});
+        document.querySelector('.ux-rel-panel .bp-rel-add')?.focus();
+      });
+      wrap.append(toggle);
+      const path = withComponents(name,saved.order,resolve);
+      if (!planned && path.length>1) {
+        const chain = node('button','bp-rel-path','+ components');
+        chain.type = 'button';
+        chain.title = 'Add '+path.join(', ');
+        chain.setAttribute('aria-label','Add '+name+' with '+(path.length-1)+' missing component'+(path.length===2?'':'s'));
+        chain.addEventListener('click',()=>{
+          changeOrder([...saved.order,...path],path.join(', ')+' added to the build.');
+          connect(name,{flip:false,animate:false});
+        });
+        wrap.append(chain);
+      }
+      return wrap;
+    }
+    function decorate(item) {
+      const tile = ux.shopTile(item);
+      const reason = describe(item);
+      if (reason) {
+        tile.title = reason;
+        if (answers.has(item.name) || stageItems.has(item.name)) {
+          const badge = node('span','ux-team-suggest bp-suggest',answers.has(item.name) ? 'Counter' : 'Suggested');
+          badge.setAttribute('aria-hidden','true');
+          tile.querySelector('.ux-shop-mat').append(badge);
+        }
+      }
+      tile.addEventListener('click',()=>{
+        if (saved.building) {
+          toggleItem(item.name);
+          connect(item.name,{flip:false});
+          return;
+        }
+        if (links?.selected===item.name && links.host===shop) { links.flip(); return; }
+        connect(item.name);
+      });
+      return tile;
+    }
+    // Mark the shop tiles that are in the build with their buy position.
+    function markShop() {
+      for (const tile of shop.querySelectorAll('.ux-shop-tile')) {
+        const name = tile.dataset.itemTip;
+        const position = saved.order.indexOf(name);
+        tile.classList.toggle('is-in-build',position>=0);
+        tile.dataset.bpItem = name;
+        let mark = tile.querySelector('.bp-in-build');
+        if (position<0) { mark?.remove(); tile.setAttribute('aria-label',tile.getAttribute('aria-label').replace(/ · In build #\d+$/,'')); continue; }
+        if (!mark) {
+          mark = node('span','bp-in-build');
+          mark.setAttribute('aria-hidden','true');
+          tile.querySelector('.ux-shop-mat').append(mark);
+        }
+        mark.textContent = String(position+1);
+        tile.setAttribute('aria-label',tile.getAttribute('aria-label').replace(/ · In build #\d+$/,'')+' · In build #'+(position+1));
+      }
+    }
+    function drawSuggestions() {
+      const picks = catalog().filter(item=>!saved.order.includes(item.name) && isMatch(item))
+        .map(item=>({item,reason:describe(item)})).filter(entry=>entry.reason)
+        .sort((a,b)=>Number(answers.has(b.item.name))-Number(answers.has(a.item.name)) || a.item.tier-b.item.tier)
+        .slice(0,6);
+      suggestions.replaceChildren();
+      if (!picks.length) return;
+      suggestions.append(node('h4','qb-title bp-suggested-title','Suggested items'));
+      const row = node('div','bp-chips');
+      for (const {item,reason} of picks) {
+        const chip = node('button','bp-chip');
+        chip.type = 'button';
+        chip.dataset.color = item.color;
+        chip.setAttribute('aria-label','Add '+item.name+' to build. '+reason);
+        chip.innerHTML = itemArt(item);
+        const text = node('span','bp-chip-text');
+        text.append(node('strong','',item.name),node('small','',reason));
+        chip.append(text,node('span','bp-chip-add','+'));
+        chip.addEventListener('click',()=>{
+          toggleItem(item.name);
+          connect(item.name,{flip:false});
+          suggestions.querySelector('.bp-chip')?.focus();
+        });
+        row.append(chip);
+      }
+      suggestions.append(row);
+    }
+    function drawShop() {
+      for (const button of group.querySelectorAll('button')) {
+        button.setAttribute('aria-pressed',String(button.dataset.goal===saved.goal));
+      }
+      builder.setAttribute('aria-pressed',String(saved.building));
+      modeHelp.textContent = saved.building
+        ? 'Tap items to add or remove them. Their upgrades and pairings light up.'
+        : 'Tap an item to see what it does and how it connects.';
+      shop.dataset.color = saved.category;
+      shop.classList.toggle('is-building',saved.building);
+      const visible = catalog().filter(isMatch);
+      ux.shopGrid(shop,visible,decorate);
+      if (!visible.length) shop.append(node('p','notice',saved.goal==='counters'&&!threats.team.length
+        ? 'Pick the enemy team to filter for counters.' : 'No items match these filters.'));
+      markShop();
+      drawSuggestions();
+      artRefresh();
+      if (saved.selected && links?.host===shop && links.selected===saved.selected) connect(saved.selected,{flip:false,animate:false});
     }
     function drawCounters(rows) {
-      const title = node('h3','qb-title','Enemy counters');
-      counter.replaceChildren(title,threats.enemyPicker(draw));
+      counter.replaceChildren(node('h3','qb-title','Enemy counters'),threats.enemyPicker(draw));
       if (!rows.length) {
         counter.append(node('p','qb-note',threats.team.length
           ? 'The selected heroes have no threats covered by the current counter guide.'
@@ -8743,281 +9045,25 @@ window.CompanionQuickBuyData = {
         const chosen = row.items.find(item=>saved.order.includes(item));
         threat.dataset.covered = String(Boolean(chosen));
         threat.append(name,node('p','qb-note',row.from.map(id=>H.get(id).name).join(', ')),
-          node('p','',row.why),node('p','qb-note bp-threat-state',chosen ? chosen+' in draft' : 'Needs an answer'));
+          node('p','',row.why),node('p','qb-note bp-threat-state',chosen ? chosen+' in build' : 'Needs an answer'));
         const options = node('div','bp-links');
-        row.items.forEach(item=>options.append(browse(item,item)));
+        for (const item of row.items) {
+          const show = node('button','bp-link',item);
+          show.type = 'button';
+          show.addEventListener('click',()=>{
+            if (!shopTile(item)) { saved.goal='counters'; saved.search=''; search.value=''; drawShop(); }
+            connect(item,{scroll:true,flip:false});
+          });
+          options.append(show);
+        }
         threat.append(options);
         list.append(threat);
       }
       counter.append(list);
     }
-    function itemGrid(entries, suggested = false) {
-      const grid = node('div','ux-shop-items bp-grid');
-      for (const {item,reason} of entries) {
-        const cell = node('div','bp-cell');
-        const tile = art.shopTile(item);
-        tile.removeAttribute('data-item-tip');
-        tile.dataset.bpItem = item.name;
-        tile.setAttribute('aria-pressed',String(saved.selected===item.name));
-        tile.addEventListener('click',()=>select(item.name));
-        if (suggested) {
-          const badge = node('span','ux-team-suggest','Suggested');
-          badge.setAttribute('aria-hidden','true');
-          tile.querySelector('.ux-shop-mat').append(badge);
-        }
-        const planned = saved.order.includes(item.name);
-        const quick = node('button','bp-quick',planned ? '✓ In draft' : '+ Add');
-        quick.type = 'button';
-        quick.setAttribute('aria-pressed',String(planned));
-        quick.setAttribute('aria-label',(planned ? 'Remove '+item.name+' from' : 'Quick add '+item.name+' to')+' draft');
-        quick.addEventListener('click',()=>{
-          toggleItem(item.name);
-          [...results.querySelectorAll('.bp-quick')].find(el=>el.dataset.bpQuick===item.name)?.focus();
-        });
-        quick.dataset.bpQuick = item.name;
-        cell.append(tile,quick);
-        if (reason) cell.append(node('small','bp-reason',reason));
-        grid.append(cell);
-      }
-      return grid;
-    }
-    function drawCatalog() {
-      results.replaceChildren();
-      for (const button of group.querySelectorAll('button')) {
-        button.setAttribute('aria-pressed',String(button.dataset.goal===saved.goal));
-      }
-      const available = catalog().filter(isMatch)
-        .map(item=>({item,reason:describe(item)}))
-        .sort((a,b)=>Number(answers.has(b.item.name))-Number(answers.has(a.item.name)) ||
-          a.item.tier-b.item.tier || a.item.name.localeCompare(b.item.name));
-      if (!available.length) {
-        results.append(node('p','qb-note',saved.goal==='counters'&&!threats.team.length
-          ? 'Pick the enemy team to filter for counters.' : 'No items match these filters.'));
-        return;
-      }
-      const suggested = available.filter(({item,reason})=>reason&&!saved.order.includes(item.name)).slice(0,6);
-      const featured = new Set(suggested.map(({item})=>item.id));
-      const rest = available.filter(({item})=>!featured.has(item.id));
-      if (suggested.length) {
-        const section = node('section','bp-suggested');
-        section.append(node('h4','qb-title bp-suggested-title','Suggested items'),itemGrid(suggested,true));
-        results.append(section);
-      }
-      if (rest.length) {
-        if (suggested.length) results.append(node('h4','qb-title bp-catalog-title','More items'));
-        results.append(itemGrid(rest.slice(0,saved.limit)));
-      }
-      if (rest.length>saved.limit) {
-        results.append(command('Show more items',()=>{saved.limit+=18;drawCatalog()}));
-      }
-      artRefresh();
-    }
-    function removeTool(name, index) {
-      const tool = node('button','bp-order-tool bp-remove','×');
-      tool.type = 'button';
-      tool.title = 'Remove '+name;
-      tool.setAttribute('aria-label','Remove '+name+' from draft');
-      tool.addEventListener('click',()=>{
-        changeOrder(saved.order.filter(item=>item!==name),name+' removed. Undo is available.');
-        order.querySelector('[data-bp-order="'+index+'"] .bp-link, .bp-actions button:not(:disabled)')?.focus();
-      });
-      return tool;
-    }
-    // Drag to reorder. Mouse: drag the whole card. Touch and pen: drag the grip, so the page
-    // still scrolls under a finger. Keyboard: Space on the grip picks up, arrows move,
-    // Space or Enter drops, Escape cancels.
-    const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function sortable(list) {
-      const cards = () => [...list.children];
-      const names = () => cards().map(li=>li.dataset.bpName);
-      const scroller = (() => {
-        for (let el = list.parentElement; el && el !== document.body; el = el.parentElement) {
-          const style = getComputedStyle(el);
-          if (/(auto|scroll)/.test(style.overflowY) && el.scrollHeight > el.clientHeight) return el;
-        }
-        return document.scrollingElement;
-      })();
-      function renumber() {
-        cards().forEach((li,i)=>{li.querySelector('.bp-order-number').textContent = String(i+1)});
-      }
-      // Move a card in the DOM and slide its neighbours into place (FLIP).
-      function shift(li, before) {
-        if (li.nextElementSibling === before || li === before) return;
-        const first = new Map(cards().map(el=>[el,el.getBoundingClientRect()]));
-        list.insertBefore(li,before);
-        renumber();
-        if (reduced()) return;
-        for (const el of cards()) {
-          if (el === li && drag) continue;
-          const a = first.get(el), b = el.getBoundingClientRect();
-          const dx = a.left-b.left, dy = a.top-b.top;
-          if (!dx && !dy) continue;
-          el.style.transition = 'none';
-          el.style.transform = `translate(${dx}px,${dy}px)`;
-          requestAnimationFrame(()=>{el.style.transition = 'transform .16s ease';el.style.transform = ''});
-        }
-      }
-      function finish(name, original, keyboard) {
-        const next = names();
-        for (const el of cards()) { el.style.transition = ''; el.style.transform = ''; }
-        if (next.join('\n') === original.join('\n')) {
-          renumber();
-          status.textContent = keyboard ? name+' dropped at position '+(next.indexOf(name)+1)+'.' : '';
-          return;
-        }
-        changeOrder(next,name+' moved to position '+(next.indexOf(name)+1)+'.');
-        if (keyboard) order.querySelector(`[data-bp-name="${CSS.escape(name)}"] .bp-grip`)?.focus();
-      }
-
-      let drag = null;
-      function target(x, y) {
-        let best = null, distance = Infinity;
-        for (const el of cards()) {
-          if (el === drag.li) continue;
-          const r = el.getBoundingClientRect();
-          const dx = x < r.left ? r.left-x : x > r.right ? x-r.right : 0;
-          const dy = y < r.top ? r.top-y : y > r.bottom ? y-r.bottom : 0;
-          const d = dx*dx + dy*dy*4;
-          if (d < distance) { distance = d; best = {el,r}; }
-        }
-        if (!best) return;
-        const {el,r} = best;
-        const sameRow = y >= r.top && y <= r.bottom;
-        const after = sameRow ? x > r.left + r.width/2 : y > r.top + r.height/2;
-        shift(drag.li, after ? el.nextElementSibling : el);
-      }
-      function follow() {
-        if (!drag?.active) return;
-        // A transformed ancestor makes position:fixed relative to it, so measure the real origin.
-        const ghost = drag.ghost;
-        ghost.style.transform = 'none';
-        const origin = ghost.getBoundingClientRect();
-        ghost.style.transform = `translate(${drag.x-drag.dx-origin.left}px,${drag.y-drag.dy-origin.top}px)`;
-        target(drag.x,drag.y);
-      }
-      function autoscroll() {
-        if (!drag?.active) return;
-        const edge = 70, top = scroller === document.scrollingElement ? 0 : scroller.getBoundingClientRect().top;
-        const bottom = scroller === document.scrollingElement ? innerHeight : scroller.getBoundingClientRect().bottom;
-        const speed = drag.y < top+edge ? -(top+edge-drag.y)/4 : drag.y > bottom-edge ? (drag.y-bottom+edge)/4 : 0;
-        if (speed) { scroller.scrollTop += speed; follow(); }
-        drag.frame = requestAnimationFrame(autoscroll);
-      }
-      function begin() {
-        const {li} = drag;
-        const r = li.getBoundingClientRect();
-        drag.dx = drag.x - r.left; drag.dy = drag.y - r.top;
-        const ghost = li.cloneNode(true);
-        ghost.classList.add('bp-ghost');
-        ghost.removeAttribute('data-bp-name');
-        ghost.setAttribute('aria-hidden','true');
-        ghost.style.width = r.width+'px';
-        ghost.style.height = r.height+'px';
-        box.append(ghost);
-        drag.ghost = ghost;
-        drag.active = true;
-        li.classList.add('is-placeholder');
-        list.classList.add('is-sorting');
-        follow();
-        drag.frame = requestAnimationFrame(autoscroll);
-      }
-      function end(commit) {
-        if (!drag) return;
-        const {li,active,ghost,original,frame} = drag;
-        cancelAnimationFrame(frame);
-        removeEventListener('pointermove',move);
-        removeEventListener('pointerup',up);
-        removeEventListener('pointercancel',cancel);
-        ghost?.remove();
-        li.classList.remove('is-placeholder');
-        list.classList.remove('is-sorting');
-        drag = null;
-        if (!active) return;
-        // The pointer-up that ends a drag must not also open the item.
-        const blocker = event=>{event.stopPropagation();event.preventDefault()};
-        li.addEventListener('click',blocker,{capture:true,once:true});
-        setTimeout(()=>li.removeEventListener('click',blocker,{capture:true}),0);
-        if (!commit) {
-          for (const name of original) list.append(list.querySelector(`[data-bp-name="${CSS.escape(name)}"]`));
-          renumber();
-          return;
-        }
-        finish(li.dataset.bpName,original,false);
-      }
-      function move(event) {
-        if (!drag || event.pointerId !== drag.pointer) return;
-        drag.x = event.clientX; drag.y = event.clientY;
-        if (!drag.active && Math.hypot(drag.x-drag.sx,drag.y-drag.sy) > 6) begin();
-        if (drag.active) { event.preventDefault(); follow(); }
-      }
-      const up = event => { if (drag && event.pointerId === drag.pointer) end(true); };
-      const cancel = event => { if (drag && event.pointerId === drag.pointer) end(false); };
-      list.addEventListener('dragstart',event=>event.preventDefault());
-      for (const li of cards()) {
-        li.addEventListener('pointerdown',event=>{
-          if (drag || event.button !== 0 || event.target.closest('.bp-remove')) return;
-          const onGrip = Boolean(event.target.closest('.bp-grip'));
-          if (event.pointerType !== 'mouse' && !onGrip) return;
-          drag = {li,pointer:event.pointerId,x:event.clientX,y:event.clientY,sx:event.clientX,sy:event.clientY,
-            active:false,original:names()};
-          if (onGrip) event.preventDefault();
-          // Listen on window: the card moves in the DOM while dragging, which would drop pointer capture.
-          addEventListener('pointermove',move,{passive:false});
-          addEventListener('pointerup',up);
-          addEventListener('pointercancel',cancel);
-        });
-        const grip = li.querySelector('.bp-grip');
-        let lifted = null, moving = false;
-        const drop = (commit) => {
-          if (!lifted) return;
-          const original = lifted;
-          lifted = null;
-          li.classList.remove('is-lifted');
-          grip.setAttribute('aria-pressed','false');
-          if (!commit) {
-            for (const name of original) list.append(list.querySelector(`[data-bp-name="${CSS.escape(name)}"]`));
-            renumber();
-            status.textContent = 'Move cancelled. '+li.dataset.bpName+' is back at position '+(original.indexOf(li.dataset.bpName)+1)+'.';
-            grip.focus();
-            return;
-          }
-          finish(li.dataset.bpName,original,true);
-        };
-        grip.addEventListener('keydown',event=>{
-          const key = event.key;
-          if (key === ' ' || key === 'Enter') {
-            event.preventDefault();
-            if (lifted) { drop(true); return; }
-            lifted = names();
-            li.classList.add('is-lifted');
-            grip.setAttribute('aria-pressed','true');
-            status.textContent = 'Picked up '+li.dataset.bpName+', position '+(lifted.indexOf(li.dataset.bpName)+1)+
-              ' of '+lifted.length+'. Use arrow keys to move, Space to drop, Escape to cancel.';
-            return;
-          }
-          if (key === 'Escape' && lifted) { event.preventDefault(); drop(false); return; }
-          if (!lifted) return;
-          const all = cards(), index = all.indexOf(li);
-          let to = index;
-          if (key === 'ArrowLeft' || key === 'ArrowUp') to = index-1;
-          else if (key === 'ArrowRight' || key === 'ArrowDown') to = index+1;
-          else if (key === 'Home') to = 0;
-          else if (key === 'End') to = all.length-1;
-          else return;
-          event.preventDefault();
-          if (to < 0 || to >= all.length || to === index) return;
-          moving = true;
-          shift(li, to > index ? all[to].nextElementSibling : all[to]);
-          grip.focus();
-          moving = false;
-          status.textContent = li.dataset.bpName+', position '+(to+1)+' of '+all.length+'.';
-        });
-        grip.addEventListener('blur',()=>{ if (lifted && !moving) drop(true); });
-      }
-    }
     function startOptions() {
       const start = node('select','bp-start');
-      start.setAttribute('aria-label','Start draft from');
+      start.setAttribute('aria-label','Start build from');
       start.add(new Option('Start from…',''));
       start.add(new Option('Quick Buy queue','queue'));
       start.add(new Option(hero.name+' guide build','guide'));
@@ -9037,7 +9083,7 @@ window.CompanionQuickBuyData = {
         else if (value==='guide') next = hero.stages.flatMap(stage=>stage.items);
         else if (value.startsWith('style:')) next = altBuild(hero,value.slice(6)).flatMap(stage=>stage.items);
         else if (value.startsWith('saved:')) next = builds[Number(value.slice(6))]?.items;
-        if (next) changeOrder(next.filter(name=>I.has(name)),'Draft replaced with '+named+'. Undo is available.');
+        if (next) changeOrder(next.filter(name=>I.has(name)),'Build replaced with '+named+'. Undo is available.');
         order.querySelector('.bp-start')?.focus();
       });
       return start;
@@ -9055,9 +9101,8 @@ window.CompanionQuickBuyData = {
         part.style.setProperty('--bp-color','var(--'+color.toLowerCase()+')');
         bar.append(part);
         const gap = share[index]-target[index];
-        const term = node('dt','');
+        const term = node('dt','',categories[color]);
         term.style.setProperty('--bp-color','var(--'+color.toLowerCase()+')');
-        term.textContent = categories[color];
         const detail = node('dd','',share[index]+'%');
         detail.append(node('small','',' / '+target[index]+'% target'));
         if (value.some(Boolean) && Math.abs(gap)>=15) detail.dataset.off = gap>0 ? 'high' : 'low';
@@ -9081,6 +9126,7 @@ window.CompanionQuickBuyData = {
       const use = command('Use in Quick Buy',()=>{
         drafts.delete(hero.id);
         persist(hero.id,{draft:undefined});
+        links?.clear();
         apply(saved.order);
       },'','',true);
       use.disabled = !saved.order.length;
@@ -9089,43 +9135,49 @@ window.CompanionQuickBuyData = {
         if (!previous) return;
         saved.order = previous;
         persist(hero.id,{draft:toIds(saved.order)});
-        draw();
-        status.textContent = 'Last change undone.';
+        refresh();
+        announce('Last change undone.');
         order.querySelector('[data-bp-undo]:not(:disabled)')?.focus();
-      },'','Undo last draft change');
+      },'','Undo last build change');
       undo.dataset.bpUndo = '';
       undo.disabled = !saved.history.length;
-      const clear = command('Clear draft',()=>changeOrder([],'Draft cleared. Undo is available.'));
+      const clear = command('Clear build',()=>changeOrder([],'Build cleared. Undo is available.'),'','Clear build');
       clear.disabled = !saved.order.length;
       actions.append(startOptions(),use,undo,clear);
-      const heading = node('div','bp-order-head');
-      heading.append(node('h3','qb-title','Planned items'),actions);
-      order.replaceChildren(heading);
+      const head = node('div','bp-order-head');
+      head.append(node('h3','qb-title','Your build'),actions);
+      order.replaceChildren(head);
+      if (!saved.order.length) {
+        order.append(node('p','qb-note','Turn on Build mode and tap items in the shop, or pick a starting build above.'));
+        return;
+      }
       const summary = node('p','bp-summary');
       const slots = book.held.length;
       summary.append(node('strong','',souls(book.total)),
         document.createTextNode(' · '+saved.order.length+(saved.order.length===1?' item':' items')+
           (slots!==saved.order.length ? ' · '+slots+' held after upgrades' : '')));
-      if (saved.order.length) order.append(summary,drawMix(book.held));
+      const hint = node('p','bp-drag-hint','Drag items to change the buy order.');
+      hint.id = hintId;
+      order.append(summary,drawMix(book.held),hint);
       const list = node('ol','bp-order-list');
       for (const [index,row] of book.rows.entries()) {
         const {name,item} = row;
         const li = node('li','bp-order-item');
-        li.dataset.color = item.color;
         li.dataset.bpName = name;
+        li.dataset.bpOrder = index;
         if (row.into) li.classList.add('is-absorbed');
         if (row.covered) li.classList.add('is-covered');
-        const open = browse(name,name);
-        open.innerHTML = itemArt(item);
-        open.append(node('span','',name));
-        const cost = node('small','bp-cost');
-        cost.append(node('span','bp-cost-paid',item.tier===5 ? 'Brawl legendary' : row.paid.toLocaleString()));
-        if (row.uses.length) cost.title = 'Uses '+row.uses.join(' and ')+': '+row.cost.toLocaleString()+' minus component credit';
-        cost.append(document.createTextNode(' · Σ '+row.total.toLocaleString()));
-        const note = row.covered ? 'Already in '+row.covered
-          : row.into ? 'Becomes '+row.into
-          : row.uses.length ? 'Upgrades '+row.uses.join(', ') : '';
-        const controls = node('div','bp-order-actions');
+        const tile = ux.shopTile(item);
+        tile.removeAttribute('data-item-tip');
+        tile.dataset.bpPlan = name;
+        tile.setAttribute('aria-label',(index+1)+'. '+tile.getAttribute('aria-label')+'. Show connections');
+        const number = node('span','bp-order-number',String(index+1));
+        number.setAttribute('aria-hidden','true');
+        tile.querySelector('.ux-shop-mat').append(number);
+        tile.addEventListener('click',()=>{
+          if (!connect(name,{flip:false})) announce(name+' is hidden by the shop filters.');
+        });
+        const meta = node('div','bp-order-meta');
         const grip = node('button','bp-grip');
         grip.type = 'button';
         grip.title = 'Drag to reorder';
@@ -9133,75 +9185,45 @@ window.CompanionQuickBuyData = {
         grip.setAttribute('aria-describedby',hintId);
         grip.setAttribute('aria-pressed','false');
         grip.append(node('span','bp-grip-dots'));
-        controls.append(grip,removeTool(name,index));
-        const number = node('span','bp-order-number',String(index+1));
-        number.setAttribute('aria-hidden','true');
-        li.dataset.bpOrder = index;
-        li.append(number,open,cost);
+        const cost = node('span','bp-cost');
+        cost.append(node('strong','bp-cost-paid',item.tier===5 ? 'Brawl' : row.paid.toLocaleString()),
+          node('small','',' Σ '+row.total.toLocaleString()));
+        if (row.uses.length) cost.title = row.cost.toLocaleString()+' minus '+row.uses.join(' and ');
+        const remove = node('button','bp-order-tool bp-remove','×');
+        remove.type = 'button';
+        remove.title = 'Remove '+name;
+        remove.setAttribute('aria-label','Remove '+name+' from build');
+        remove.addEventListener('click',()=>{
+          changeOrder(saved.order.filter(other=>other!==name),name+' removed. Undo is available.');
+          (order.querySelector(`[data-bp-order="${index}"] .bp-remove`) ||
+            order.querySelector(`[data-bp-order="${index-1}"] .bp-remove`) ||
+            order.querySelector('.bp-actions button:not(:disabled)'))?.focus();
+        });
+        meta.append(grip,cost,remove);
+        li.append(tile,meta);
+        const note = row.covered ? 'Already in '+row.covered
+          : row.into ? 'Becomes '+row.into
+          : row.uses.length ? 'Upgrades '+row.uses.join(', ') : '';
         if (note) li.append(node('small','bp-order-note',note));
-        li.append(controls);
         list.append(li);
       }
-      if (saved.order.length) {
-        const hint = node('p','bp-drag-hint','Drag cards to change the buy order.');
-        hint.id = hintId;
-        order.append(hint,list);
-        sortable(list);
-      } else order.append(node('p','qb-note','Browse items to start a draft, or pick a starting build above.'));
-    }
-    function drawInspector() {
-      inspector.replaceChildren();
-      const item = I.get(saved.selected);
-      const title = node('h3','qb-title',item?.name || 'Item connections');
-      title.tabIndex = -1;
-      inspector.append(title);
-      if (!item) {
-        inspector.append(node('p','qb-note','Choose an item to see its cost, upgrade path and suggested pairings.'));
-        return;
-      }
-      const planned = saved.order.includes(item.name);
-      const add = command(planned ? 'Remove from draft' : 'Add to draft',()=>{
-        toggleItem(item.name);
-        inspector.querySelector('h3').focus();
-      },'bp-add',(planned ? 'Remove '+item.name+' from' : 'Add '+item.name+' to')+' draft');
-      const path = withComponents(item.name,saved.order,resolve);
-      const chain = command('Add with components',()=>{
-        changeOrder([...saved.order,...path],path.join(', ')+' added.');
-        inspector.querySelector('h3').focus();
-      },'bp-add-path','Add '+item.name+' with '+(path.length-1)+' missing component'+(path.length===2?'':'s'));
-      const back = command('Back to items',()=>{
-        const tile = [...results.querySelectorAll('[data-bp-item]')].find(el=>el.dataset.bpItem===item.name);
-        (tile || search).focus();
-      },'bp-return');
-      const row = book.rows.find(entry=>entry.name===item.name);
-      const credit = row?.uses.length ? row.paid.toLocaleString()+' after '+row.uses.join(', ') : '';
-      inspector.append(node('p','qb-note',categories[item.color]+' · '+(item.tier===5?'Brawl legendary':'Tier '+item.tier+' · '+souls(price(item)))+(credit?' · '+credit:'')),
-        node('p','',item.effect));
-      const buttons = node('div','bp-actions');
-      buttons.append(add);
-      if (path.length>1 && !planned) buttons.append(chain);
-      buttons.append(back);
-      inspector.append(buttons);
-      const links = relations(item.name);
-      for (const [key,label] of relationTypes) {
-        if (!links?.[key]?.length) continue;
-        const section = node('div','bp-links');
-        section.append(node('h4','',label));
-        for (const name of links[key]) section.append(browse(name,name));
-        inspector.append(section);
-      }
-      artRefresh();
+      order.append(list);
+      sortable(list,box,{announce,commit(next,name,keyboard) {
+        changeOrder(next,name+' moved to position '+(next.indexOf(name)+1)+'.');
+        if (keyboard) order.querySelector(`[data-bp-name="${CSS.escape(name)}"] .bp-grip`)?.focus();
+      }});
     }
     function drawLibrary() {
       const builds = savedBuilds(hero.id);
+      const open = library.querySelector('.bp-share')?.open;
       library.replaceChildren(node('h3','qb-title','Saved builds'));
       const form = node('form','bp-save');
       const name = node('input','bp-save-name');
       name.type = 'text';
       name.maxLength = 40;
-      name.placeholder = 'Name this draft';
+      name.placeholder = 'Name this build';
       name.setAttribute('aria-label','Saved build name');
-      const save = command('Save draft',()=>{},'','Save draft as a named build');
+      const save = command('Save',()=>{},'','Save build with this name');
       save.type = 'submit';
       save.disabled = !saved.order.length;
       form.append(name,save);
@@ -9209,45 +9231,43 @@ window.CompanionQuickBuyData = {
         event.preventDefault();
         if (!saved.order.length) return;
         const label = name.value.trim() || hero.name+' build '+(builds.length+1);
-        const next = builds.filter(build=>build.name!==label);
-        next.unshift({name:label,items:saved.order});
+        const next = [{name:label,items:saved.order},...builds.filter(build=>build.name!==label)];
         persist(hero.id,{builds:next.slice(0,12).map(build=>({name:build.name,items:toIds(build.items)}))});
         drawLibrary();
         drawOrder();
-        status.textContent = 'Saved "'+label+'".';
+        announce('Saved "'+label+'".');
         library.querySelector('.bp-save-name')?.focus();
       });
       library.append(form);
-      if (!builds.length) library.append(node('p','qb-note','Save drafts here to compare builds or keep variants for different matchups.'));
+      if (!builds.length) library.append(node('p','qb-note','Save builds here to keep variants for different matchups.'));
       const list = node('ul','bp-build-list');
       builds.forEach((build,index)=>{
         const li = node('li','bp-build');
-        const value = ledger(build.items,resolve).total;
         const text = node('span','bp-build-name');
-        text.append(node('strong','',build.name),node('small','',build.items.length+' items · '+souls(value)));
+        text.append(node('strong','',build.name),node('small','',build.items.length+' items · '+souls(ledger(build.items,resolve).total)));
         const load = command('Load',()=>changeOrder(build.items,'Loaded "'+build.name+'". Undo is available.'),'','Load '+build.name);
         const remove = command('Delete',()=>{
           persist(hero.id,{builds:builds.filter((_,i)=>i!==index).map(b=>({name:b.name,items:toIds(b.items)}))});
           drawLibrary();
           drawOrder();
-          status.textContent = 'Deleted "'+build.name+'".';
+          announce('Deleted "'+build.name+'".');
           library.querySelector('.bp-save-name')?.focus();
         },'','Delete '+build.name);
         li.append(text,load,remove);
         list.append(li);
       });
       if (builds.length) library.append(list);
-
       const share = node('details','bp-share');
+      share.open = Boolean(open);
       share.append(node('summary','','Share or import'));
       const code = node('input','bp-code');
       code.readOnly = true;
       code.value = encode(hero.id,saved.order,resolve);
-      code.setAttribute('aria-label','Build code for this draft');
+      code.setAttribute('aria-label','Build code');
       const copy = command('Copy code',async ()=>{
         code.select();
-        try { await navigator.clipboard.writeText(code.value); status.textContent = 'Build code copied.'; }
-        catch { status.textContent = 'Build code selected. Copy it with Ctrl+C.'; }
+        try { await navigator.clipboard.writeText(code.value); announce('Build code copied.'); }
+        catch { announce('Build code selected. Copy it with Ctrl+C.'); }
       });
       const paste = node('input','bp-paste');
       paste.type = 'text';
@@ -9255,7 +9275,7 @@ window.CompanionQuickBuyData = {
       paste.setAttribute('aria-label','Build code to import');
       const load = command('Import',()=>{
         const result = decode(paste.value,resolve);
-        if (!result.items.length) { status.textContent = 'No items recognised in that code.'; paste.focus(); return; }
+        if (!result.items.length) { announce('No items recognised in that code.'); paste.focus(); return; }
         const other = result.hero && result.hero!==hero.id ? H.get(result.hero)?.name : '';
         changeOrder(result.items,'Imported '+result.items.length+' items'+(other?' from a '+other+' build':'')+
           (result.unknown.length ? '. Skipped: '+result.unknown.join(', ') : '')+'. Undo is available.');
@@ -9267,34 +9287,47 @@ window.CompanionQuickBuyData = {
       share.append(codeRow,pasteRow);
       library.append(share);
     }
-    function draw() {
-      const rows = threats.analyseTeam();
-      answers = new Map();
-      for (const row of rows) for (const item of row.items) {
-        if (!answers.has(item)) answers.set(item,row);
-      }
+    // After a build change: everything except the shop grid, which only updates its marks,
+    // so the lit-up connections stay in place.
+    function refresh() {
       book = ledger(saved.order,resolve);
-      drawCounters(rows);
-      drawCatalog();
+      drawCounters(threats.analyseTeam());
       drawOrder();
-      drawInspector();
-      const open = library.querySelector('.bp-share')?.open;
+      markShop();
+      drawSuggestions();
       drawLibrary();
-      if (open) library.querySelector('.bp-share').open = true;
       totals.replaceChildren(bonus(saved.order));
       artRefresh();
     }
+    function draw() {
+      answers = new Map();
+      const rows = threats.analyseTeam();
+      for (const row of rows) for (const item of row.items) if (!answers.has(item)) answers.set(item,row);
+      book = ledger(saved.order,resolve);
+      drawCounters(rows);
+      drawOrder();
+      drawLibrary();
+      totals.replaceChildren(bonus(saved.order));
+      drawShop();
+    }
+    builder.addEventListener('click',()=>{
+      saved.building = !saved.building;
+      links?.clear();
+      saved.selected = '';
+      drawShop();
+      announce(saved.building ? 'Build mode on. Tap items to add or remove them.' : 'Build mode off. Tap items to see their connections.');
+    });
     for (const [id,label] of goals) {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = label;
       button.dataset.goal = id;
-      button.addEventListener('click',()=>{saved.goal=id;saved.limit=18;drawCatalog()});
+      button.addEventListener('click',()=>{saved.goal=id;drawShop()});
       group.append(button);
     }
-    search.addEventListener('input',()=>{saved.search=search.value;saved.limit=18;drawCatalog()});
-    filter.addEventListener('change',()=>{saved.category=filter.value;saved.limit=18;drawCatalog()});
-    tierFilter.addEventListener('change',()=>{saved.tier=tierFilter.value;saved.limit=18;drawCatalog()});
+    search.addEventListener('input',()=>{saved.search=search.value;drawShop()});
+    filter.addEventListener('change',()=>{saved.category=filter.value;drawShop()});
+    tierFilter.addEventListener('change',()=>{saved.tier=tierFilter.value;drawShop()});
     draw();
     return box;
   }
@@ -10199,6 +10232,20 @@ window.CompanionQuickBuyData = {
       (item.tier===5?'L':'T'+item.tier)+'</span></span><span class="ux-shop-name">'+esc(item.name)+'</span>';
     return tile;
   };
+  // The Items tab shop: one section per tier, Weapon / Vitality / Spirit columns of shop tiles.
+  // Shared with the Build Planner; tile(item) can decorate each tile.
+  ux.shopGrid=(grid,visible,tile=ux.shopTile)=>{
+    grid.replaceChildren();
+    for(const group of shopGroups(visible).filter(g=>g.columns.some(column=>column.items.length))){
+      const section=el('section','ux-shop-tier');section.append(el('h2','',group.tier===5?'Street Brawl legendary':'Tier '+group.tier));const row=el('div','ux-shop-row');section.append(row);
+      for(const column of group.columns){const i=colors.indexOf(column.color),col=el('div','ux-shop-col');col.dataset.color=column.color;col.style.setProperty('--ux-color','var(--'+column.color.toLowerCase()+')');col.append(el('h3','',cats[i]));const tiles=el('div','ux-shop-items');
+        for(const item of column.items)tiles.append(tile(item));
+        if(!column.items.length)tiles.append(el('span','muted small','No items'));col.append(tiles);row.append(col)
+      }
+      grid.append(section)
+    }
+    return grid;
+  };
   ux.renderItems=()=>{
     const q=byId('itemSearch').value.trim(),c=byId('itemColor').value,t=byId('itemTier').value;
     const grid=byId('itemGrid');grid.classList.add('ux-shop');grid.dataset.color=c||'';
@@ -10206,15 +10253,7 @@ window.CompanionQuickBuyData = {
     byId('itemCount').textContent=visible.length+' of '+items.length;
     const activeCount=Number(Boolean(c))+Number(Boolean(t))+Number(Boolean(itemPurpose));
     itemFilter.textContent='Filters'+(activeCount?' ('+activeCount+')':'');
-    grid.replaceChildren();
-    for(const group of shopGroups(visible).filter(g=>g.columns.some(column=>column.items.length))){
-      const section=el('section','ux-shop-tier');section.append(el('h2','',group.tier===5?'Street Brawl legendary':'Tier '+group.tier));const row=el('div','ux-shop-row');section.append(row);
-      for(const column of group.columns){const i=colors.indexOf(column.color),col=el('div','ux-shop-col');col.dataset.color=column.color;col.style.setProperty('--ux-color','var(--'+column.color.toLowerCase()+')');col.append(el('h3','',cats[i]));const tiles=el('div','ux-shop-items');
-        for(const item of column.items)tiles.append(ux.shopTile(item));
-        if(!column.items.length)tiles.append(el('span','muted small','No items'));col.append(tiles);row.append(col)
-      }
-      grid.append(section)
-    }
+    ux.shopGrid(grid,visible);
     if(!visible.length)grid.prepend(el('p','notice','No items match these filters. Try another search, purpose, category or tier.'));
     artRefresh()
   };
@@ -10481,11 +10520,13 @@ window.CompanionQuickBuyData = {
 
   const LABEL={from:'Builds from',into:'Upgrades into',similar:'Similar',works:'Works with'};
   // collapsed: the panel is tucked into a small bar; the highlights stay. Kept while browsing.
+  // host: the grid being lit. The Items tab grid by default; the Build Planner passes its own.
+  let host=null,opts={},hostWatch=null;
   let selected='',panel=null,lines=null,collapsed=true; // starts tucked: the grid highlights do the talking
   // The selected card flips its picture over to show what the item does. Tapping it again
   // turns it back; the connections stay until cleared (✕, Esc or leaving the page).
   let flipped=false;
-  const grid=()=>document.getElementById('itemGrid');
+  const grid=()=>host||document.getElementById('itemGrid');
   const tiles=()=>[...(grid()?.querySelectorAll('.ux-shop-tile')||[])];
   const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('companion-reduce-motion');
   const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
@@ -10493,6 +10534,7 @@ window.CompanionQuickBuyData = {
     selected='';const g=grid();if(g){g.classList.remove('ux-focus');}
     for(const t of tiles()){delete t.dataset.rel;t.style.removeProperty('--rel-i');t.setAttribute('aria-pressed','false');t.querySelector('.ux-rel')?.remove();unback(t)}
     lines?.remove();lines=null;panel?.remove();panel=null;document.body.classList.remove('ux-rel-open');
+    host=null;opts={};hostWatch?.disconnect();hostWatch=null;
   }
   // ---- the flip: the card's picture square turns over to the item's effect; the name stays
   function back(t,item){
@@ -10530,7 +10572,7 @@ window.CompanionQuickBuyData = {
   }
   function chip(name,kind){
     const b=make('button','ux-rel-chip',name);b.type='button';b.dataset.kind=kind;
-    b.addEventListener('click',()=>{select(name,true)});return b;
+    b.addEventListener('click',()=>{select(name,true,true,true,opts)});return b;
   }
   function setCollapsed(v){
     collapsed=v;if(!panel)return;panel.classList.toggle('is-collapsed',v);
@@ -10538,9 +10580,11 @@ window.CompanionQuickBuyData = {
     hide.textContent=v?'Show':'Hide';hide.setAttribute('aria-expanded',String(!v));
     hide.setAttribute('aria-label',(v?'Show':'Hide')+' connection list (highlights stay on)');
   }
-  function select(name,scroll,flip=true,animate=true){
+  function select(name,scroll,flip=true,animate=true,options={}){
     const all=typeof I!=='undefined'?I:null;const rel=all&&relations(name,all);if(!rel)return;
-    clear();selected=name;const g=grid();g.classList.add('ux-focus');
+    clear();selected=name;host=options.grid||null;opts=options;const g=grid();if(!g)return;g.classList.add('ux-focus');
+    // A planner grid can be removed with the page section; drop the panel with it.
+    if(host){hostWatch=new MutationObserver(()=>{if(!host?.isConnected)clear()});hostWatch.observe(document.body,{childList:true,subtree:true})}
     const kinds=new Map([[name,'self'],...rel.from.map(n=>[n,'from']),...rel.into.map(n=>[n,'into']),...rel.similar.map(n=>[n,'similar']),...rel.works.map(n=>[n,'works'])]);
     let lit=0;
     for(const t of tiles()){
@@ -10556,7 +10600,7 @@ window.CompanionQuickBuyData = {
     const close=make('button','ux-rel-close','✕');close.type='button';close.setAttribute('aria-label','Clear selection');close.addEventListener('click',()=>{const t=tiles().find(x=>x.dataset.itemTip===name);clear();t?.focus()});
     const hide=make('button','ux-rel-hide','');hide.type='button';
     hide.addEventListener('click',()=>setCollapsed(!collapsed));
-    head.append(title,details,hide,close);panel.append(head);
+    head.append(title,...(opts.actions?[opts.actions(name)]:[]),details,hide,close);panel.append(head);
     const body=make('div','ux-rel-groups');let count=0;
     for(const kind of ['from','into','similar','works']){
       if(!rel[kind].length)continue;count+=rel[kind].length;
@@ -10571,6 +10615,7 @@ window.CompanionQuickBuyData = {
     document.body.append(panel);document.body.classList.add('ux-rel-open');setCollapsed(collapsed);
     requestAnimationFrame(()=>drawLines(rel));
     if(scroll){const t=tiles().find(x=>x.dataset.itemTip===name);t?.scrollIntoView({block:'center',behavior:reduce()?'auto':'smooth'});t?.focus({preventScroll:true})}
+    opts.onSelect?.(name);
   }
   document.addEventListener('click',e=>{
     const t=e.target instanceof Element&&e.target.closest('#itemGrid .ux-shop-tile');if(!t)return;
@@ -10586,10 +10631,11 @@ window.CompanionQuickBuyData = {
   // Search and filters re-render the grid: keep the selection if the item is still there.
   const watch=()=>{const g=grid();if(!g)return setTimeout(watch,200);new MutationObserver(m=>{
     if(!selected||!m.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&n.matches?.('section.ux-shop-tier,.notice'))))return;
-    const name=selected;if(tiles().some(t=>t.dataset.itemTip===name))select(name,false,flipped,false);else clear();
+    if(host)return;const name=selected;if(tiles().some(t=>t.dataset.itemTip===name))select(name,false,flipped,false);else clear();
   }).observe(g,{childList:true})};
   watch();
-  window.CompanionItemConnections={select,clear,relations:n=>relations(n,I),get flipped(){return selected&&flipped?selected:''}};
+  const flip=()=>{const t=tiles().find(x=>x.dataset.itemTip===selected);if(t)turn(t,!flipped)};
+  window.CompanionItemConnections={select,clear,flip,relations:n=>relations(n,I),get flipped(){return selected&&flipped?selected:''},get selected(){return selected},get host(){return host}};
 })();
 
 </script>
@@ -10893,7 +10939,7 @@ window.CompanionQuickBuyData = {
   'use strict';
   const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('companion-reduce-motion');
   // Rules draw in from the left the first time they scroll into view.
-  const RULES='#items .ux-shop-col>h3,#profile .proto-deco';
+  const RULES='#items .ux-shop-col>h3,.bp-shopview .ux-shop-col>h3,#profile .proto-deco';
   const io='IntersectionObserver' in window?new IntersectionObserver(entries=>{
     for(const e of entries)if(e.isIntersecting){e.target.classList.add('g-draw');io.unobserve(e.target)}
   },{rootMargin:'0px 0px -8% 0px'}):null;
@@ -11253,7 +11299,7 @@ window.CompanionHeroVoiceData={"abrams":{"audio":"data:audio/mpeg;base64,//OAxAA
     const star = t.closest('button[data-star]');
     if (star) { setTimeout(() => { if (star.getAttribute('aria-pressed') === 'true') play('star'); }); return; }
     // Selecting an item on the Items tab (not turning the selected card over again).
-    const tile = t.closest('#itemGrid .ux-shop-tile');
+    const tile = t.closest('#itemGrid .ux-shop-tile, .bp-shop .ux-shop-tile');
     if (tile) { const was = tile.getAttribute('aria-pressed') === 'true'; setTimeout(() => { if (!was && tile.getAttribute('aria-pressed') === 'true') play('pick.' + itemColor(tile.dataset.itemTip)); }); }
   }, true); // capture: see the card's state before the click changes it
   // Voice banks are loaded on demand. Keep only the latest request and a few decoded banks.

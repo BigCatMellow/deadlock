@@ -1060,6 +1060,9 @@ with sync_playwright() as p:
         workspace = page.get_by_role("group", name="Build workspace")
         workspace.get_by_role("button", name="Build Planner").click()
         planner = page.locator(".bp-root")
+        shop = planner.locator(".bp-shop")
+        # The planner shop is the Items tab grid: tier sections with three category columns.
+        expect(shop.locator(".ux-shop-tier").first.locator(".ux-shop-col")).to_have_count(3)
         planner.get_by_role("button", name="Pick the enemy team").click()
         team_dialog = page.get_by_role("dialog", name="Enemy team")
         team_dialog.locator('[data-hero="kelvin"]').click()
@@ -1071,55 +1074,58 @@ with sync_playwright() as p:
         goal.get_by_role("button", name="Counters").click()
         suggestions = planner.locator(".bp-suggested")
         assert suggestions.get_by_role("heading", name="Suggested items").is_visible()
-        assert suggestions.locator('[data-bp-item="Healbane"] .ux-team-suggest').is_visible()
-        assert planner.locator('[data-bp-item="Healbane"]').count() == 1
-        assert planner.evaluate("""el => el.querySelector('.bp-order').getBoundingClientRect().bottom <=
+        assert suggestions.get_by_role("button", name=re.compile(r"^Add Healbane to build")).is_visible()
+        assert shop.locator('[data-item-tip="Healbane"] .bp-suggest').is_visible()
+        assert shop.locator('[data-item-tip="Healbane"]').count() == 1
+        assert planner.evaluate("""el => el.querySelector('.bp-top').getBoundingClientRect().bottom <=
             el.querySelector('.bp-counters').getBoundingClientRect().top""")
-        planner.get_by_role("button", name="Clear draft").click()
+        planner.get_by_role("button", name="Clear build").click()
         assert planner.locator(".bp-order-item").count() == 0
-        planner.get_by_role("button", name="Undo last draft change").click()
+        planner.get_by_role("button", name="Undo last build change").click()
         assert planner.locator(".bp-order-item").count() > 0
-        planner.get_by_role("button", name="Clear draft").click()
-        goal.get_by_role("button", name="Abilities").click()
-        search = planner.get_by_role("searchbox", name="Search build items")
-        search.fill("Extra Charge")
-        planner.locator('[data-bp-item="Extra Charge"]').click()
-        inspector = planner.locator(".bp-inspector")
-        assert inspector.get_by_role("button", name="Rapid Recharge").is_visible()
-        add = inspector.get_by_role("button", name="Add Extra Charge to draft")
-        expect(add).to_be_enabled()
+        clear = planner.get_by_role("button", name="Clear build")
         if width > 760:
             page.evaluate("artSet(true)")
             page.mouse.move(1, 1)
-            assert add.evaluate("e => getComputedStyle(e).color === getComputedStyle(e.closest('.bp-root')).color")
-            add.hover()
-            assert add.evaluate("""e => {
+            assert clear.evaluate("e => getComputedStyle(e).color === getComputedStyle(e.closest('.bp-root')).color")
+            clear.hover()
+            assert clear.evaluate("""e => {
               const face=getComputedStyle(e, '::before');
               const sidebar=getComputedStyle(document.querySelector('#nav [aria-current="page"]'));
               return face.backgroundColor===sidebar.backgroundColor && face.maskImage!=='none' &&
                 getComputedStyle(e).color===sidebar.color;
             }""")
-        add.click()
-        goal.get_by_role("button", name="Damage").click()
+        clear.click()
+        goal.get_by_role("button", name="All items").click()
+        # Build mode (on by default): tapping shop tiles adds them in order and lights connections.
+        expect(planner.get_by_role("button", name="Build mode")).to_have_attribute("aria-pressed", "true")
+        search = planner.get_by_role("searchbox", name="Search build items")
+        search.fill("Extra Charge")
+        shop.locator('[data-item-tip="Extra Charge"]').click()
+        panel = page.locator(".ux-rel-panel")
+        expect(panel.locator("h3")).to_have_text("Extra Charge")
+        expect(panel.get_by_role("button", name="Remove Extra Charge from build")).to_be_visible()
+        expect(shop.locator('[data-item-tip="Extra Charge"] .bp-in-build')).to_have_text("1")
         search.fill("Rapid Rounds")
-        planner.locator('[data-bp-item="Rapid Rounds"]').click()
-        inspector.get_by_role("button", name="Add Rapid Rounds to draft").click()
-        # Reorder by mouse drag: grab Extra Charge by its name and drop it after Rapid Rounds.
-        # Grabbing the name must not also open it in the inspector.
+        shop.locator('[data-item-tip="Rapid Rounds"]').click()
+        expect(planner.locator(".bp-order-item")).to_have_count(2)
+        assert planner.locator(".bp-totals dd", has_text="+9%").is_visible()
+        expect(planner.locator(".bp-summary strong")).to_have_text("1,600 souls")
+        # Reorder by mouse drag: grab Extra Charge and drop it after Rapid Rounds.
+        # The drag must not also count as a tap that lights up Extra Charge.
         cards = planner.locator(".bp-order-item")
-        expect(planner.locator(".bp-inspector h3")).to_have_text("Rapid Rounds")
         planner.locator(".bp-order-list").scroll_into_view_if_needed()
-        source = cards.filter(has_text="Extra Charge").locator(".bp-link").bounding_box()
+        source = cards.filter(has_text="Extra Charge").locator(".ux-shop-tile").bounding_box()
         target = cards.filter(has_text="Rapid Rounds").bounding_box()
-        page.mouse.move(source["x"] + 20, source["y"] + source["height"] / 2)
+        page.mouse.move(source["x"] + 30, source["y"] + 30)
         page.mouse.down()
-        page.mouse.move(source["x"] + 40, source["y"] + source["height"] / 2, steps=3)
+        page.mouse.move(source["x"] + 50, source["y"] + 30, steps=3)
         page.mouse.move(target["x"] + target["width"] - 10, target["y"] + 30, steps=12)
         assert planner.locator(".bp-ghost").count() == 1
         page.mouse.up()
         expect(planner.locator(".bp-ghost")).to_have_count(0)
         expect(cards.first).to_have_attribute("data-bp-name", "Rapid Rounds")
-        expect(planner.locator(".bp-inspector h3")).to_have_text("Rapid Rounds")
+        expect(panel.locator("h3")).to_have_text("Rapid Rounds")
         # Keyboard: pick up with Space, move with arrows; Escape restores the order.
         grip = planner.get_by_role("button", name="Reorder Rapid Rounds")
         grip.focus()
@@ -1137,23 +1143,27 @@ with sync_playwright() as p:
         page.keyboard.press("Home")
         page.keyboard.press("Enter")
         expect(cards.first).to_have_attribute("data-bp-name", "Rapid Rounds")
-        assert planner.locator(".bp-totals dd", has_text="+9%").is_visible()
-        expect(planner.locator(".bp-summary strong")).to_have_text("1,600 souls")
-        goal.get_by_role("button", name="All items").click()
+        # Build mode off: tapping shows the item like the Items tab; the panel can still add it.
+        planner.get_by_role("button", name="Build mode").click()
         search.fill("Extra Spirit")
-        planner.get_by_role("button", name="Quick add Extra Spirit to draft").click()
+        shop.locator('[data-item-tip="Extra Spirit"]').click()
+        expect(shop.locator('[data-item-tip="Extra Spirit"]')).to_have_class(re.compile(r"\bis-flipped\b"))
+        expect(cards).to_have_count(2)
+        panel.get_by_role("button", name="Add Extra Spirit to build").click()
         expect(planner.locator(".bp-summary strong")).to_have_text("2,400 souls")
-        planner.get_by_role("button", name="Remove Extra Spirit from draft").first.click()
-        expect(planner.locator(".bp-order-item")).to_have_count(2)
-        assert planner.locator(".bp-order-item").evaluate_all("""items=>{
+        planner.get_by_role("button", name="Remove Extra Spirit from build").first.click()
+        expect(cards).to_have_count(2)
+        page.keyboard.press("Escape")
+        assert cards.evaluate_all("""items=>{
           const [first,second]=items.map(e=>e.getBoundingClientRect());
           return Math.abs(first.top-second.top)<2 && second.left>first.right;
         }""")
         if width > 1000:
             assert planner.evaluate("""el => el.querySelector('.bp-totals').getBoundingClientRect().left >
-                el.querySelector('.bp-catalog').getBoundingClientRect().right""")
+                el.querySelector('.bp-order').getBoundingClientRect().right""")
         assert page.evaluate("companionMatchData.get().wraith || []") == []
         planner.get_by_role("button", name="Use in Quick Buy").click()
+        expect(page.locator(".ux-rel-panel")).to_have_count(0)
         expect(page.locator(".qb-shop .qb-item.is-next")).to_have_attribute("data-item-id", "rapid-rounds")
         assert page.evaluate("companionMatchData.backupQueue().wraith") == ["rapid-rounds", "extra-charge"]
         assert page.evaluate("CompanionThreats.team") == ["kelvin"]

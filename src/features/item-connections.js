@@ -48,11 +48,13 @@
 
   const LABEL={from:'Builds from',into:'Upgrades into',similar:'Similar',works:'Works with'};
   // collapsed: the panel is tucked into a small bar; the highlights stay. Kept while browsing.
+  // host: the grid being lit. The Items tab grid by default; the Build Planner passes its own.
+  let host=null,opts={},hostWatch=null;
   let selected='',panel=null,lines=null,collapsed=true; // starts tucked: the grid highlights do the talking
   // The selected card flips its picture over to show what the item does. Tapping it again
   // turns it back; the connections stay until cleared (✕, Esc or leaving the page).
   let flipped=false;
-  const grid=()=>document.getElementById('itemGrid');
+  const grid=()=>host||document.getElementById('itemGrid');
   const tiles=()=>[...(grid()?.querySelectorAll('.ux-shop-tile')||[])];
   const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('companion-reduce-motion');
   const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
@@ -60,6 +62,7 @@
     selected='';const g=grid();if(g){g.classList.remove('ux-focus');}
     for(const t of tiles()){delete t.dataset.rel;t.style.removeProperty('--rel-i');t.setAttribute('aria-pressed','false');t.querySelector('.ux-rel')?.remove();unback(t)}
     lines?.remove();lines=null;panel?.remove();panel=null;document.body.classList.remove('ux-rel-open');
+    host=null;opts={};hostWatch?.disconnect();hostWatch=null;
   }
   // ---- the flip: the card's picture square turns over to the item's effect; the name stays
   function back(t,item){
@@ -97,7 +100,7 @@
   }
   function chip(name,kind){
     const b=make('button','ux-rel-chip',name);b.type='button';b.dataset.kind=kind;
-    b.addEventListener('click',()=>{select(name,true)});return b;
+    b.addEventListener('click',()=>{select(name,true,true,true,opts)});return b;
   }
   function setCollapsed(v){
     collapsed=v;if(!panel)return;panel.classList.toggle('is-collapsed',v);
@@ -105,9 +108,11 @@
     hide.textContent=v?'Show':'Hide';hide.setAttribute('aria-expanded',String(!v));
     hide.setAttribute('aria-label',(v?'Show':'Hide')+' connection list (highlights stay on)');
   }
-  function select(name,scroll,flip=true,animate=true){
+  function select(name,scroll,flip=true,animate=true,options={}){
     const all=typeof I!=='undefined'?I:null;const rel=all&&relations(name,all);if(!rel)return;
-    clear();selected=name;const g=grid();g.classList.add('ux-focus');
+    clear();selected=name;host=options.grid||null;opts=options;const g=grid();if(!g)return;g.classList.add('ux-focus');
+    // A planner grid can be removed with the page section; drop the panel with it.
+    if(host){hostWatch=new MutationObserver(()=>{if(!host?.isConnected)clear()});hostWatch.observe(document.body,{childList:true,subtree:true})}
     const kinds=new Map([[name,'self'],...rel.from.map(n=>[n,'from']),...rel.into.map(n=>[n,'into']),...rel.similar.map(n=>[n,'similar']),...rel.works.map(n=>[n,'works'])]);
     let lit=0;
     for(const t of tiles()){
@@ -123,7 +128,7 @@
     const close=make('button','ux-rel-close','✕');close.type='button';close.setAttribute('aria-label','Clear selection');close.addEventListener('click',()=>{const t=tiles().find(x=>x.dataset.itemTip===name);clear();t?.focus()});
     const hide=make('button','ux-rel-hide','');hide.type='button';
     hide.addEventListener('click',()=>setCollapsed(!collapsed));
-    head.append(title,details,hide,close);panel.append(head);
+    head.append(title,...(opts.actions?[opts.actions(name)]:[]),details,hide,close);panel.append(head);
     const body=make('div','ux-rel-groups');let count=0;
     for(const kind of ['from','into','similar','works']){
       if(!rel[kind].length)continue;count+=rel[kind].length;
@@ -138,6 +143,7 @@
     document.body.append(panel);document.body.classList.add('ux-rel-open');setCollapsed(collapsed);
     requestAnimationFrame(()=>drawLines(rel));
     if(scroll){const t=tiles().find(x=>x.dataset.itemTip===name);t?.scrollIntoView({block:'center',behavior:reduce()?'auto':'smooth'});t?.focus({preventScroll:true})}
+    opts.onSelect?.(name);
   }
   document.addEventListener('click',e=>{
     const t=e.target instanceof Element&&e.target.closest('#itemGrid .ux-shop-tile');if(!t)return;
@@ -153,8 +159,9 @@
   // Search and filters re-render the grid: keep the selection if the item is still there.
   const watch=()=>{const g=grid();if(!g)return setTimeout(watch,200);new MutationObserver(m=>{
     if(!selected||!m.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&n.matches?.('section.ux-shop-tier,.notice'))))return;
-    const name=selected;if(tiles().some(t=>t.dataset.itemTip===name))select(name,false,flipped,false);else clear();
+    if(host)return;const name=selected;if(tiles().some(t=>t.dataset.itemTip===name))select(name,false,flipped,false);else clear();
   }).observe(g,{childList:true})};
   watch();
-  window.CompanionItemConnections={select,clear,relations:n=>relations(n,I),get flipped(){return selected&&flipped?selected:''}};
+  const flip=()=>{const t=tiles().find(x=>x.dataset.itemTip===selected);if(t)turn(t,!flipped)};
+  window.CompanionItemConnections={select,clear,flip,relations:n=>relations(n,I),get flipped(){return selected&&flipped?selected:''},get selected(){return selected},get host(){return host}};
 })();

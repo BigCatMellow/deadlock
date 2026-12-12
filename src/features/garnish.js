@@ -4,7 +4,7 @@
   'use strict';
   const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('companion-reduce-motion');
   // Rules draw in from the left the first time they scroll into view.
-  const RULES='#items .ux-shop-col>h3,#profile .proto-deco';
+  const RULES='#items .ux-shop-col>h3,.bp-shopview .ux-shop-col>h3,#profile .proto-deco';
   const io='IntersectionObserver' in window?new IntersectionObserver(entries=>{
     for(const e of entries)if(e.isIntersecting){e.target.classList.add('g-draw');io.unobserve(e.target)}
   },{rootMargin:'0px 0px -8% 0px'}):null;

@@ -173,7 +173,7 @@
     const star = t.closest('button[data-star]');
     if (star) { setTimeout(() => { if (star.getAttribute('aria-pressed') === 'true') play('star'); }); return; }
     // Selecting an item on the Items tab (not turning the selected card over again).
-    const tile = t.closest('#itemGrid .ux-shop-tile');
+    const tile = t.closest('#itemGrid .ux-shop-tile, .bp-shop .ux-shop-tile');
     if (tile) { const was = tile.getAttribute('aria-pressed') === 'true'; setTimeout(() => { if (!was && tile.getAttribute('aria-pressed') === 'true') play('pick.' + itemColor(tile.dataset.itemTip)); }); }
   }, true); // capture: see the card's state before the click changes it
   // Voice banks are loaded on demand. Keep only the latest request and a few decoded banks.

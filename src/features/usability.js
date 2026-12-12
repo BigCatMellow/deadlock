@@ -355,6 +355,20 @@
       (item.tier===5?'L':'T'+item.tier)+'</span></span><span class="ux-shop-name">'+esc(item.name)+'</span>';
     return tile;
   };
+  // The Items tab shop: one section per tier, Weapon / Vitality / Spirit columns of shop tiles.
+  // Shared with the Build Planner; tile(item) can decorate each tile.
+  ux.shopGrid=(grid,visible,tile=ux.shopTile)=>{
+    grid.replaceChildren();
+    for(const group of shopGroups(visible).filter(g=>g.columns.some(column=>column.items.length))){
+      const section=el('section','ux-shop-tier');section.append(el('h2','',group.tier===5?'Street Brawl legendary':'Tier '+group.tier));const row=el('div','ux-shop-row');section.append(row);
+      for(const column of group.columns){const i=colors.indexOf(column.color),col=el('div','ux-shop-col');col.dataset.color=column.color;col.style.setProperty('--ux-color','var(--'+column.color.toLowerCase()+')');col.append(el('h3','',cats[i]));const tiles=el('div','ux-shop-items');
+        for(const item of column.items)tiles.append(tile(item));
+        if(!column.items.length)tiles.append(el('span','muted small','No items'));col.append(tiles);row.append(col)
+      }
+      grid.append(section)
+    }
+    return grid;
+  };
   ux.renderItems=()=>{
     const q=byId('itemSearch').value.trim(),c=byId('itemColor').value,t=byId('itemTier').value;
     const grid=byId('itemGrid');grid.classList.add('ux-shop');grid.dataset.color=c||'';
@@ -362,15 +376,7 @@
     byId('itemCount').textContent=visible.length+' of '+items.length;
     const activeCount=Number(Boolean(c))+Number(Boolean(t))+Number(Boolean(itemPurpose));
     itemFilter.textContent='Filters'+(activeCount?' ('+activeCount+')':'');
-    grid.replaceChildren();
-    for(const group of shopGroups(visible).filter(g=>g.columns.some(column=>column.items.length))){
-      const section=el('section','ux-shop-tier');section.append(el('h2','',group.tier===5?'Street Brawl legendary':'Tier '+group.tier));const row=el('div','ux-shop-row');section.append(row);
-      for(const column of group.columns){const i=colors.indexOf(column.color),col=el('div','ux-shop-col');col.dataset.color=column.color;col.style.setProperty('--ux-color','var(--'+column.color.toLowerCase()+')');col.append(el('h3','',cats[i]));const tiles=el('div','ux-shop-items');
-        for(const item of column.items)tiles.append(ux.shopTile(item));
-        if(!column.items.length)tiles.append(el('span','muted small','No items'));col.append(tiles);row.append(col)
-      }
-      grid.append(section)
-    }
+    ux.shopGrid(grid,visible);
     if(!visible.length)grid.prepend(el('p','notice','No items match these filters. Try another search, purpose, category or tier.'));
     artRefresh()
   };
