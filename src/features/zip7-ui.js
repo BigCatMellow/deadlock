@@ -22,8 +22,8 @@
     const key=a.dataset.nav||'more',label=key==='draft'?'Draft':a.textContent.replace(a.querySelector('span')?.textContent||'','').trim();
     if(icons[key])a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[key]+'</svg>'+esc(label||'More');
   }
-  // Navigation: game art over the line glyphs, labels kept. Team and Items change
-  // each visit (favorites first); the glyph stays as the fallback and when artwork is off.
+  // Pick navigation artwork once so both layouts use the same images.
+  // Line glyphs provide the fallback when artwork is unavailable or disabled.
   (function navArt(){
     if(!artOn)return;
     const G='../docs/wiki/art/',slug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -33,8 +33,10 @@
     // Items: one of the painted (full-colour) item icons, also changing each visit.
     const gear=mix(['blood-tribute','cloak-of-opportunity','counterspell','cultist-sacrifice','electric-slippers','eternal-gift','express-shot','indomitable','juggernaut','rebuttal','runed-gauntlets','shadow-strike','spellbreaker','spellslinger','transcendent-cooldown','unstable-concoction'])[0];
     const portrait=h=>['hero-icon:'+artNorm(h.name),G+'game/heroes/'+slug(h.name)+'/icon.png'];
+    const navigationHero=heroes[Math.floor(Math.random()*heroes.length)];
     const art={
       home:[['splash-emblem',G+'startup-splash/web/emblem.webp']],
+      heroes:[['hero-minimap:'+artNorm(navigationHero.name),G+'game/heroes/'+slug(navigationHero.name)+'/minimap.png']],
       items:[['item:'+artNorm(gear),G+'game/items/'+gear+'.png']],
       team:pool.slice(1,4).map(portrait)
     };
@@ -48,6 +50,7 @@
       const list=art[key];if(!list)continue;
       const box=make('span','ux-nav-art');
       if(list.length>1)box.classList.add('is-group');
+      if(key==='heroes')box.classList.add('is-minimap');
       box.setAttribute('aria-hidden','true');
       for(const [key,path] of list){
         const urls=[...new Set([...artCandidates(key).filter(v=>v.startsWith('data:')||/^art\/[0-9a-f]{16}\./.test(v)),path])];
