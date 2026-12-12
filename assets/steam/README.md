@@ -24,3 +24,11 @@ python assets/steam/import_assets.py "D:/SteamLibrary/steamapps/common/Deadlock"
 Allow 1.8 GB free. The importer reads the local VPK, checks sizes, VPK CRCs and manifest SHA-256 hashes, then verifies files under `assets/steam/local/<Group>/<Path>`. It preserves existing files and stops on a mismatch. If Steam updates an asset, review the changed build before updating its manifest entry.
 
 Files retain Source 2 formats. Review textures, vectors and sounds in a compatible viewer before exporting selected web versions. Record credit and provenance for each approved derivative. Keep the offline fallback and artwork and sound controls.
+
+## Companion presentation
+
+The [derivative inventory](presentation.json) lists Valve source paths, output byte counts and SHA-256 digests for the app. Art keys correspond to presentation-data.js. Audio paths are relative to src. Source and credit are as above. These are for the unofficial noncommercial Companion under the project artwork policy.
+
+With the pinned build installed, restore the local folder first. Run `python assets/steam/prepare.py` with Python 3.10+ and Pillow (generated with 13.0.0), then `python tests/build.py` and `python tests/check.py`. Use `node tests/presentation.test.js` for sound and splash model checks.
+
+The splash prefers favorites and plays the opening of the title track when the browser allows audio. Replay from Settings supplies a user gesture. Home ambience is off by default and loops a 16-second menu excerpt. Both follow Game sounds. The vertical portraits appear in Compare, the expression variants in Draft and on favorites, and 43 matching backdrops on profiles and cards. Paige keeps the existing fallback. Keep tutorial videos out of this build.

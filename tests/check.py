@@ -214,6 +214,8 @@ if splash_js.is_file() and splash_css.is_file():
     if node:
         r = subprocess.run([node, "--check", str(splash_js)], capture_output=True, text=True)
         check(r.returncode == 0, "startup splash parses " + r.stderr.strip()[:200])
+        r = subprocess.run([node, str(ROOT / "tests" / "presentation.test.js")], capture_output=True, text=True)
+        check(r.returncode == 0, "presentation playback and artwork controls " + (r.stdout + r.stderr).strip()[:300])
         r = subprocess.run([node, str(ROOT / "tests" / "startup-splash.test.js")], capture_output=True, text=True)
         check(r.returncode == 0, "startup splash model tests " + (r.stdout + r.stderr).strip()[:300])
 
@@ -242,7 +244,20 @@ if web.is_file():
     for f in sorted((SRC / "features").glob("*.js")):
         if f'features/{f.name}" data-fx-src' in html:
             body = f.read_text(encoding="utf-8").replace("</script", "<\\/script")
-            if f.name != "game-sounds-data.js":
+            if f.name == "presentation-data.js":
+                import base64
+                images = json.loads(re.search(r"window.CompanionPresentation=(.*);", body).group(1))
+                links = json.loads(re.search(r"window.CompanionPresentation=(.*?);", w).group(1))
+                check(len(images) == 138 and images.keys() == links.keys() and all(
+                    links[key] == wa.get("presentation:" + key) and
+                    (web.parent / links[key]).read_bytes() == base64.b64decode(value.split(",", 1)[1])
+                    for key, value in images.items()), "hosted presentation art matches all source images")
+                for name in ("title", "navigation", "draft", "ambience"):
+                    rel = "audio/companion-" + name + ".mp3"
+                    raw = (SRC / rel).read_bytes()
+                    check(rel in w and (web.parent / rel).read_bytes() == raw and
+                          base64.b64encode(raw).decode() in dist, "offline and web audio match " + name)
+            elif f.name != "game-sounds-data.js":
                 check(body in w, f"web build includes current {f.name}")
 check((ROOT / "index.html").read_text(encoding="utf-8").count("dist/web/") >= 2, "site root opens the web build")
 
