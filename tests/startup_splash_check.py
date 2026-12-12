@@ -54,10 +54,10 @@ with sync_playwright() as p:
         }""")
         tag = f"[{width}]"
         check(info["count"] == 1 and info["hidden"] == "true" and info["fx"] == "startup-splash", f"{tag} one decorative splash, marked for export stripping")
-        # The hero layer is switched off for now (SHOW_HERO): title lockup over the scene only.
-        check(info["start"] and info["start"]["hero"] is None and info["solo"] and not info["figure"], f"{tag} no hero layer while it is switched off ({info['start']})")
+        # The splash selects a roster character when artwork is available.
+        check(info["start"] and info["start"]["hero"] is not None and not info["solo"] and info["figure"], f"{tag} random hero layer ({info['start']})")
         check(info["scene"] and info["emblem"] and info["word"], f"{tag} scene, emblem and wordmark shown")
-        check(abs(info["lockMid"]) < 2 and info["lockW"] > (0.5 if width > 760 else 0.8), f"{tag} lockup centred and large ({info['lockW']:.2f} of the width)")
+        check(info["lockIn"] and info["lockW"] > 0.2, f"{tag} lockup visible beside artwork ({info['lockW']:.2f} of the width)")
         check(info["dataUrls"], f"{tag} splash art comes from the embedded copies (offline)")
         check(info["lockIn"] and info["tag"] == "Unofficial companion", f"{tag} lockup fully on screen and labelled unofficial")
         check(info["cover"], f"{tag} splash covers the page while it plays")
