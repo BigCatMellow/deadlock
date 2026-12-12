@@ -32,7 +32,47 @@
     }
   } catch {}
   let title, room, intro = false, timer;
+  // An audible first play can require a trusted gesture, particularly in Firefox.
+  let retry, homeMusic, blocked = false;
+  function syncHome() {
+    if (!homeMusic) return;
+    homeMusic.hidden = !on || !data().ambience;
+    const playing = prefs.ambience && !blocked;
+    homeMusic.textContent = playing ? 'Pause music' : 'Play music';
+    homeMusic.title = 'Home ambience';
+  }
+  function setAmbience(value) {
+    prefs.ambience = value;
+    blocked = false;
+    save();
+    ambient();
+    syncHome();
+  }
+  function mountMusic() {
+    const banner = document.querySelector('#home .hero-banner');
+    if (!banner || homeMusic || !data().ambience) return;
+    homeMusic = document.createElement('button');
+    homeMusic.type = 'button';
+    homeMusic.className = 'dc-home-music';
+    homeMusic.dataset.fx = 'home-music';
+    homeMusic.onclick = () => setAmbience(blocked || !prefs.ambience);
+    banner.append(homeMusic);
+    syncHome();
+  }
+  document.addEventListener('DOMContentLoaded', mountMusic, { once:true });
+  function offerReplay(track) {
+    if (track !== title || !intro || !on || !prefs.music || document.hidden || retry) return;
+    retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'dc-sound-retry';
+    retry.dataset.fx = 'splash-sound';
+    retry.textContent = 'Play with sound';
+    retry.onclick = () => window.CompanionSplash.replay();
+    document.body.append(retry);
+  }
   function stopTitle() {
+    retry?.remove();
+    retry = null;
     clearTimeout(timer);
     if (title) { clearInterval(fades.get(title)); title.pause(); title = null; }
   }
@@ -46,7 +86,14 @@
     standby?.pause();
   }
   function playRoom(player) {
-    player.play()?.catch(() => { if (player === room) pauseRoom(); });
+    player.play()?.then(() => {
+      if (player === room && !player.paused) { blocked = false; syncHome(); }
+    }).catch(error => {
+      if (error.name === 'AbortError' || player !== room || mixTimer === undefined) return;
+      pauseRoom();
+      blocked = true;
+      syncHome();
+    });
   }
   function mixRoom() {
     const remaining = room.duration - room.currentTime;
@@ -70,6 +117,7 @@
     }
   }
   function ambient() {
+    syncHome();
     if (!on || !prefs.ambience || intro || document.hidden || !data().ambience ||
         !['', '#', '#home'].includes(location.hash)) { pauseRoom(); return; }
     room ||= new Audio(data().ambience);
@@ -87,13 +135,15 @@
       if (on && prefs.music && data().title && !document.hidden) {
         const track = title = new Audio(data().title);
         track.volume = .24;
-        track.play()?.catch(() => {});
+        track.play()?.catch(error => {
+          if (error.name === 'NotAllowedError') offerReplay(track);
+        });
         timer = setTimeout(() => { if (track === title) fadeOut(track); }, detail.still ? 1900 : 4550);
       }
     } else if (detail.phase === 'end' || detail.phase === 'skip') {
       intro = false;
       stopTitle();
-      ambient();
+      if (detail.reason !== 'superseded') ambient();
     } else if (detail.phase === 'leaving') stopTitle();
   });
   window.addEventListener('hashchange', ambient);
@@ -160,6 +210,11 @@
     row('Game sounds', s);
     for (const [key,label] of [['music','Startup music'],['ambience','Home ambience']]) {
       const toggle = button('', () => {
+        if (key === 'ambience') {
+          setAmbience(!prefs.ambience);
+          toggle.setAttribute('aria-checked', String(prefs.ambience));
+          return;
+        }
         prefs[key] = !prefs[key];
         toggle.setAttribute('aria-checked', String(prefs[key]));
         save();
