@@ -44,7 +44,7 @@ def page(audio_inline):
 
     def js(m):
         body = (SRC / m.group(1)).read_text(encoding="utf-8").replace("</script", "<\\/script")
-        if m.group(1) == "features/game-sounds-data.js" and audio_inline:
+        if m.group(1) in ("features/game-sounds-data.js", "features/presentation-data.js") and audio_inline:
             body = inline_audio(body)
         return f"<script data-fx-src>\n{body}\n</script>"
 
@@ -72,6 +72,10 @@ def web_page(out):
     m = re.search(pattern, out, re.S)
     assert m, "art-embedded block missing"
     packed, files = json.loads(m.group(2)), {}
+    presentation = re.search(r"window.CompanionPresentation=(\{[^\n]+\});", out)
+    assert presentation
+    extra = json.loads(presentation.group(1))
+    packed.update({"presentation:"+k: v for k,v in extra.items()})
     for key, value in packed.items():
         d = re.fullmatch(r"data:image/(png|jpeg|webp|gif|svg\+xml);base64,([A-Za-z0-9+/=]+)", value)
         assert d, key
@@ -81,6 +85,8 @@ def web_page(out):
         packed[key] = "art/" + name
     blob = json.dumps(packed, separators=(",", ":"), sort_keys=True).replace("</", "<\\/")
     out = out[:m.start()] + m.group(1) + blob + m.group(3) + out[m.end():]
+    links = {k: packed["presentation:"+k] for k in extra}
+    out = out.replace(presentation.group(0), "window.CompanionPresentation="+json.dumps(links)+";")
     # Repository-relative fallbacks (../docs/...) do not exist next to the hosted page; every layer
     # it needs is in art/ above, so nothing else changes. Offer the complete offline file instead of
     # re-packing artwork in the browser.

@@ -8,31 +8,86 @@
   // Some shop sounds ring on for ~5 s and a few hero lines run long: fade them out after this.
   const MAX_MS = { ui: 1800, hero: 8000 };
   const FADE_MS = 400;
-  const fades = new Map(), caps = new Map();
+  const fades = new WeakMap(), caps = new Map();
   const data = () => window.CompanionSoundData || {};
   const available = () => Object.keys(data()).length > 0;
   const read = () => { try { return localStorage.getItem(KEY) !== 'off'; } catch { return true; } };
   let on = read();
-  const set = v => { on = !!v; try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch { /* storage off: session only */ } };
+  const set = v => { on = !!v;
+    if (!on) { for (const a of cache.values()) a.pause(); stopTitle(); }
+    ambient();
+    try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch { /* storage off: session only */ } };
   const cache = new Map();
   let voice = null;
+  const prefs = { music: true, ambience: false, ui: .4, hero: .5 };
+  const save = () => {
+    try { localStorage.setItem('companion-mix', JSON.stringify(prefs)); } catch {}
+  };
+  try {
+    const stored = JSON.parse(localStorage.getItem('companion-mix') || '{}');
+    for (const key of Object.keys(prefs)) {
+      const value = stored[key];
+      if (typeof value === typeof prefs[key] &&
+          (typeof value === 'boolean' || (value >= 0 && value <= 1))) prefs[key] = value;
+    }
+  } catch {}
+  let title, room, intro = false, timer;
+  function stopTitle() {
+    clearTimeout(timer);
+    if (title) { clearInterval(fades.get(title)); title.pause(); title = null; }
+  }
+  function ambient() {
+    if (!on || !prefs.ambience || intro || document.hidden || !data().ambience ||
+        !['', '#', '#home'].includes(location.hash)) { room?.pause(); return; }
+    room ||= new Audio(data().ambience);
+    room.loop = true;
+    room.volume = .085;
+    if (room.paused) room.play()?.catch(() => {});
+  }
+  window.addEventListener('companion-splash', ({detail}) => {
+    if (detail.phase === 'begin') {
+      intro = true;
+      stopTitle();
+      ambient();
+      voice?.pause();
+      if (on && prefs.music && data().title && !document.hidden) {
+        const track = title = new Audio(data().title);
+        track.volume = .24;
+        track.play()?.catch(() => {});
+        timer = setTimeout(() => { if (track === title) fadeOut(track); }, detail.still ? 1900 : 4550);
+      }
+    } else if (detail.phase === 'end' || detail.phase === 'skip') {
+      intro = false;
+      stopTitle();
+      ambient();
+    } else if (detail.phase === 'leaving') stopTitle();
+  });
+  window.addEventListener('hashchange', ambient);
+  window.addEventListener('pagehide', () => { stopTitle(); room?.pause(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { stopTitle(); for (const a of cache.values()) a.pause(); }
+    ambient();
+  });
+  document.addEventListener('click', ambient);
+
   function play(key, kind = 'ui') {
     const src = data()[key];
     if (!on || !src || document.hidden) return;
     let a = cache.get(key);
     if (!a) { a = new Audio(src); a.preload = 'auto'; cache.set(key, a); }
     if (kind === 'hero') { if (voice && voice !== a) { voice.pause(); } voice = a; }
-    clearInterval(fades.get(a)); clearTimeout(caps.get(a));
-    a.volume = VOLUME[kind]; a.currentTime = 0;
+    clearInterval(fades.get(a)); fades.delete(a); clearTimeout(caps.get(a));
+    a.volume = prefs[kind] ?? VOLUME[kind]; a.currentTime = 0;
     a.play()?.catch(() => {});
     caps.set(a, setTimeout(() => fadeOut(a), MAX_MS[kind]));
   }
   function fadeOut(a) {
     if (a.paused) return;
-    const step = a.volume / (FADE_MS / 40);
+    let remaining = FADE_MS / 40;
+    const step = a.volume / remaining;
     fades.set(a, setInterval(() => {
       a.volume = Math.max(0, a.volume - step);
-      if (a.volume <= 0.001) { clearInterval(fades.get(a)); a.pause(); }
+      if (--remaining <= 0 || a.volume <= 0.001) { clearInterval(fades.get(a)); fades.delete(a); a.pause(); }
     }, 40));
   }
   const heroLines = id => Object.keys(data()).filter(k => k.startsWith('hero.' + id + '.'));
@@ -69,6 +124,33 @@
     const s = button('', () => { set(!on); s.setAttribute('aria-checked', String(on)); if (on) play('star'); }, 'ux-switch');
     s.setAttribute('role', 'switch'); s.setAttribute('aria-label', 'Game sounds'); s.setAttribute('aria-checked', String(on));
     row('Game sounds', s);
+    for (const [key,label] of [['music','Startup music'],['ambience','Home ambience']]) {
+      const toggle = button('', () => {
+        prefs[key] = !prefs[key];
+        toggle.setAttribute('aria-checked', String(prefs[key]));
+        save();
+        if (!prefs.music) stopTitle();
+        ambient();
+      }, 'ux-switch');
+      toggle.setAttribute('role','switch');
+      toggle.setAttribute('aria-label',label);
+      toggle.setAttribute('aria-checked', String(prefs[key]));
+      row(label, toggle);
+    }
+    for (const [key,label] of [['ui','Interface volume'],['hero','Voice volume']]) {
+      const control = document.createElement('input');
+      control.type = 'range'; control.min = 0; control.max = 100;
+      control.value = Math.round(prefs[key]*100);
+      control.setAttribute('aria-label',label);
+      control.oninput = () => {
+        prefs[key] = Number(control.value)/100;
+        for (const [id,a] of cache) {
+          if (!a.paused && !fades.has(a) && id.startsWith('hero.') === (key === 'hero')) a.volume = prefs[key];
+        }
+        save();
+      };
+      row(label,control);
+    }
   }
   window.CompanionSounds = { available, enabled: () => on, set, play, settingsRow, heroLines };
 })();

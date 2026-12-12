@@ -1,6 +1,6 @@
 /* Startup splash: a short title card shown once when the companion loads, in the spirit
    of the game's own title screen: a random city scene with the Deadlock emblem and wordmark.
-   An optional hero layer (a random favorite, or any hero) is switched off; see SHOW_HERO.
+   An optional hero layer (a random favorite, or any hero) is enabled; see SHOW_HERO.
    Temporary and additive: it never changes routing, state or the page underneath, and it
    reuses the hero introduction's character layers (no duplicate art).
    Injected nodes carry data-fx so the offline-copy export strips them. */
@@ -14,14 +14,14 @@
   // turns back and swells until it fills the screen as it fades while the city dims to the
   // dark card. Only once the logo is gone does the card lift and the site fade in (card).
   const EXIT = { tag: [0, 220], word: [100, 750], emblem: [550, 1450], figure: [600, 1100], scene: [850, 1400], card: [1450, 1900] };
-  const TIMING = { hold: 2750, exit: 1900, wait: 900, skip: 240, still: 2400 };
+  const TIMING = { hold: 3100, exit: 1900, wait: 900, skip: 240, still: 2400 };
   TIMING.total = TIMING.hold + TIMING.exit;
   TIMING.cap = TIMING.wait + TIMING.total + 1500; // absolute backstop
   const STORE = 'deadlock-startup-splash-enabled';
   // The hero layer is switched off for now: about half the character layers carry their
   // backdrop shards, which read as pasted-on boxes over a city scene. With it off the card
   // is the centred title lockup over the scene. Set true to bring the hero back.
-  const SHOW_HERO = false;
+  const SHOW_HERO = true;
   const ART = '../docs/wiki/art/startup-splash/web/';
   // Splash backgrounds (keys embedded in the standalone; repository copies when run from src/).
   const SCENES = ['gothic', 'slums', 'skyline', 'times-square', 'plaza', 'monochrome'];
@@ -107,6 +107,7 @@
     const a = active;
     if (!a || a.leaving) return;
     a.leaving = true;
+    ev('leaving', {});
     a.root.style.pointerEvents = 'none';
     const from = getComputedStyle(a.root).opacity;
     for (const an of a.anims) { try { an.pause(); } catch {} }
@@ -221,6 +222,7 @@
     a.root = p.r;
     p.r.classList.toggle('is-solo', !cfg);
     active = a;
+    ev('begin', { still: verdict === 'still' });
     doc.body.append(p.r);
     a.onResize = () => p.fit?.();
     root.addEventListener('resize', a.onResize);
@@ -257,6 +259,14 @@
     s.setAttribute('aria-label', 'Startup splash');
     s.setAttribute('aria-checked', String(enabled()));
     row('Startup splash', s);
+    const replay = button('Replay', () => {
+      if (!enabled() || !artIsOn()) return;
+      replay.closest('dialog')?.close();
+      root.CompanionSplash.replay();
+    }, 'secondary');
+    replay.disabled = !enabled() || !artIsOn();
+    s.addEventListener('click', () => { replay.disabled = !enabled() || !artIsOn(); });
+    row('Replay introduction', replay);
   }
 
   root.CompanionSplash = {
