@@ -27,6 +27,8 @@ assert.equal(rows.get('BaseWeaponDamageIncrease').reduce((a,b)=>a+b),16);
 assert.equal(rows.get('ClipSizeIncrease').reduce((a,b)=>a+b),30);
 assert.equal(rows.get('BulletSpeedIncrease').reduce((a,b)=>a+b),45);
 assert.equal(uncovered,1);
+const patched = itemBonuses(['rapid-rounds'],snapshot,() => ({stats:[['+10%','Fire rate']]}));
+assert.equal(patched.rows.get('FireRate')[0],10);
 assert.ok(Object.keys(snapshot.items).every(id => catalog.items.some(item=>item.id===id)));
 assert.equal(snapshot.definitions.TechResist[3],false);
 console.log('Quick Buy order, ownership migration, and passive stat totals pass.');
