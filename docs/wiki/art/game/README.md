@@ -14,4 +14,4 @@ Local illustrations for the free, unofficial Deadlock Companion guide. Game art 
 
 Total: 491 images. Missing requested slots: 3. See the manifest for exact missing names and reasons.
 
-Use these images in the Wiki and application. Do not redistribute this folder as a standalone asset pack.
+The Companion's [shop item overrides](shop-items/manifest.json) are tracked separately from the Wiki field guide. Do not redistribute this folder as a standalone asset pack.

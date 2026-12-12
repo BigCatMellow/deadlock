@@ -1,0 +1,3781 @@
+{
+  "purpose": "Companion item artwork overrides",
+  "steam_build": "27330758",
+  "assets": [
+    {
+      "key": "items/active-reload",
+      "category": "item",
+      "name": "Active Reload",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/active-reload.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/active_reload_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 18753,
+      "sha256": "6b45c59ef48e18dddc1a3d0779c7426fe532dfc0c63e42417b3a56f53d245efa"
+    },
+    {
+      "key": "items/alchemical-fire",
+      "category": "item",
+      "name": "Alchemical Fire",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/alchemical-fire.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/alchemical_fire_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 36082,
+      "sha256": "bd4e94bb5a4dad33ff7f3b75093a73581a1bbb9029d795481679ee3c54d223bd"
+    },
+    {
+      "key": "items/arcane-surge",
+      "category": "item",
+      "name": "Arcane Surge",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/arcane-surge.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/arcane_surge_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 59903,
+      "sha256": "f1400ab54ff7cd8332f869b1218b73854d7840d3580ea767cd7573aa5e4acff5"
+    },
+    {
+      "key": "items/arctic-blast",
+      "category": "item",
+      "name": "Arctic Blast",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/arctic-blast.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/arctic_blast_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 41504,
+      "sha256": "9e516452c52fa2d41469a819ef20413fddd2c5ab876e6a519731e75ae9491857"
+    },
+    {
+      "key": "items/battle-vest",
+      "category": "item",
+      "name": "Battle Vest",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/battle-vest.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/battle_vest_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 60733,
+      "sha256": "5203c72f566d4aa54b9455b43203fdc72b2fc0cb5cb864bf6a02b70e5b9e1aa1"
+    },
+    {
+      "key": "items/berserker",
+      "category": "item",
+      "name": "Berserker",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/berserker.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/berserker_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 43872,
+      "sha256": "78f4f04ce3aec7b07ea70112ec2dba19c16a3a665526b3d370bae417be37c79d"
+    },
+    {
+      "key": "items/blood-tribute",
+      "category": "item",
+      "name": "Blood Tribute",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/blood-tribute.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/blood_tribute_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 19700,
+      "sha256": "532f2f083dc953365225f4f1d21bde875b266c835de0235eb6a6fc3ed2304ea3"
+    },
+    {
+      "key": "items/boundless-spirit",
+      "category": "item",
+      "name": "Boundless Spirit",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/boundless-spirit.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/boundless_spirit_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 71578,
+      "sha256": "74a90e42674f5d9ca673d34b839a8194bcf9b133729ba3ae6b15f19ee8c1f0bf"
+    },
+    {
+      "key": "items/bullet-lifesteal",
+      "category": "item",
+      "name": "Bullet Lifesteal",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/bullet-lifesteal.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/bullet_lifesteal_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 57547,
+      "sha256": "d6f5476dd1b2d5e9520416c68424e3c716625190bf6edb2863b9aa6c425ef6d3"
+    },
+    {
+      "key": "items/bullet-resilience",
+      "category": "item",
+      "name": "Bullet Resilience",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/bullet-resilience.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/bullet_resilience_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 54038,
+      "sha256": "d552e40b0ca4ca63eecf9da18122f4a02ec109dd7cbe55391f396ba676773c4c"
+    },
+    {
+      "key": "items/bullet-resist-shredder",
+      "category": "item",
+      "name": "Bullet Resist Shredder",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/bullet-resist-shredder.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/bullet_resist_shredder_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 36574,
+      "sha256": "caf60d653515a5e2be1f4bf32f4de95a55f9cdf574b475a69e11e0bcfdc1f001"
+    },
+    {
+      "key": "items/burst-fire",
+      "category": "item",
+      "name": "Burst Fire",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/burst-fire.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/burst_fire_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 45208,
+      "sha256": "20f7cb6e0762a567a5ae713c84e5c212b5ae2a41b1050abc545b9c3e76007019"
+    },
+    {
+      "key": "items/capacitor",
+      "category": "item",
+      "name": "Capacitor",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/capacitor.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/capacitor_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 56521,
+      "sha256": "831b7728b5f5db3eddf048472e4f38db228e735c33d1cf01054a3ecfaeaa808f"
+    },
+    {
+      "key": "items/celestial-blessing",
+      "category": "item",
+      "name": "Celestial Blessing",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/celestial-blessing.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/brawl/celestial_guidance_psd.vtex_c",
+      "match_basis": "Steam localization key",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 77966,
+      "sha256": "c9e85eda6092abae74efd0563f9225678064d23443dddbc40c9cd48775c96104"
+    },
+    {
+      "key": "items/cheat-death",
+      "category": "item",
+      "name": "Cheat Death",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/cheat-death.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/cheat_death_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 46655,
+      "sha256": "395036213480bc5b4a3c767030c9fe7be78e4a174c804563e1097001c67ec518"
+    },
+    {
+      "key": "items/close-quarters",
+      "category": "item",
+      "name": "Close Quarters",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/close-quarters.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/close_quarters_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 45926,
+      "sha256": "d66874c36f47f871b03c6ef83e591d351767b6fa4d5dd4b3fc36f02790dcc5b3"
+    },
+    {
+      "key": "items/cold-front",
+      "category": "item",
+      "name": "Cold Front",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/cold-front.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/cold_front_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 20400,
+      "sha256": "2e795c1dbd0f0a311016f00959074f907d8a888e13311d86fe1b04dafd83b33d"
+    },
+    {
+      "key": "items/colossus",
+      "category": "item",
+      "name": "Colossus",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/colossus.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/colossus_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 33956,
+      "sha256": "b692de970be348df47ceea3247ceba0a2540a0536636d342b7a9cf7795687466"
+    },
+    {
+      "key": "items/crippling-headshot",
+      "category": "item",
+      "name": "Crippling Headshot",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/crippling-headshot.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/crippling_headshot_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 58005,
+      "sha256": "ff3023da6f37c0a4e61a42b67be59e39686ac6a9a90811406cc98177c0896c59"
+    },
+    {
+      "key": "items/crushing-fists",
+      "category": "item",
+      "name": "Crushing Fists",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/crushing-fists.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/crushing_fists_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 50666,
+      "sha256": "58e0c572574a07583114a1a7c938b22e1aa556c1ae551343b13905d5391156f8"
+    },
+    {
+      "key": "items/cultist-sacrifice",
+      "category": "item",
+      "name": "Cultist Sacrifice",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/cultist-sacrifice.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/cultist_sacrifice_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 60027,
+      "sha256": "11bc43fe3f87885d7f2fb7d6f0fe4b82b0007cef7d200fca7e96d9131c903c2f"
+    },
+    {
+      "key": "items/debuff-reducer",
+      "category": "item",
+      "name": "Debuff Reducer",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/debuff-reducer.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/debuff_reducer_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 19969,
+      "sha256": "547d32874f2af1d0c0a1e0517f2d0f26eb325c526b31372647f473aed739d5e3"
+    },
+    {
+      "key": "items/decay",
+      "category": "item",
+      "name": "Decay",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/decay.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/decay_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 61876,
+      "sha256": "3a7aecfb0667701a0e5ee8923012c01ee2284b95b57250c15fbcfdf40d2d2e47"
+    },
+    {
+      "key": "items/disarming-hex",
+      "category": "item",
+      "name": "Disarming Hex",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/disarming-hex.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/disarming_hex_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 34259,
+      "sha256": "e4a1b787525c42faec71ac584acd86e0b036ad4210b526f08a62cb7c7f8ce145"
+    },
+    {
+      "key": "items/dispel-magic",
+      "category": "item",
+      "name": "Dispel Magic",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/dispel-magic.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/debuff_remover_psd.vtex_c",
+      "match_basis": "Existing icon source key",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 50678,
+      "sha256": "3438e4b4be9c5dbb944e8478eabb81df2f3b233bf90e9bd7e5c7f047fa9867fe"
+    },
+    {
+      "key": "items/divine-barrier",
+      "category": "item",
+      "name": "Divine Barrier",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/divine-barrier.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/divine_barrier_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 81150,
+      "sha256": "bf7c1ce1395bb615115e82ae2aabac5100259c3d61a66f520e9d31b403d73e87"
+    },
+    {
+      "key": "items/diviner-s-kevlar",
+      "category": "item",
+      "name": "Diviner's Kevlar",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/diviner-s-kevlar.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/diviners_kevlar_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 81489,
+      "sha256": "eafadadb0f739ae3383f08842f84fb61360ace11b75d9ae16268750caac77555"
+    },
+    {
+      "key": "items/duration-extender",
+      "category": "item",
+      "name": "Duration Extender",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/duration-extender.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/duration_extender_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 15960,
+      "sha256": "ef1a1cc3029acfa2a3d50eaa24d67c09d5286224fc5d338fc891c96d06c62be6"
+    },
+    {
+      "key": "items/echo-shard",
+      "category": "item",
+      "name": "Echo Shard",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/echo-shard.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/echo_shard_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 48918,
+      "sha256": "99a66c1ffa9422bdfae15d6ff6a1dad536a1a7de074af6ad89b5b5454a451d5b"
+    },
+    {
+      "key": "items/enchanter-s-emblem",
+      "category": "item",
+      "name": "Enchanter's Emblem",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/enchanter-s-emblem.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/enchanters_emblem_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 73471,
+      "sha256": "c94f6d019771f78c4040e3d0b50d24ff23afc9ba6875291b087d2e697b296212"
+    },
+    {
+      "key": "items/enduring-speed",
+      "category": "item",
+      "name": "Enduring Speed",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/enduring-speed.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/enduring_speed_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 52630,
+      "sha256": "9675742412ff38946702ec14499f15a64e1354d901bd874822f1d76a0ee54ae8"
+    },
+    {
+      "key": "items/escalating-exposure",
+      "category": "item",
+      "name": "Escalating Exposure",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/escalating-exposure.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/escalating_exposure_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 69516,
+      "sha256": "ee55053c252d80ee4766187bc6e4631247d0ff579f496848ef00ab4d6baa467f"
+    },
+    {
+      "key": "items/escalating-resilience",
+      "category": "item",
+      "name": "Escalating Resilience",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/escalating-resilience.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/escalating_resilience_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 61186,
+      "sha256": "a5530945d4f4f199d561df3671668545446db097462ab3e895db0231e2465027"
+    },
+    {
+      "key": "items/ethereal-shift",
+      "category": "item",
+      "name": "Ethereal Shift",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/ethereal-shift.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/ethereal_shift_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 38696,
+      "sha256": "b8d6122dde76c86a9e4541c1843d8d0ec50b9f18f9308a267e60c75de9f3f519"
+    },
+    {
+      "key": "items/extra-charge",
+      "category": "item",
+      "name": "Extra Charge",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/extra-charge.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/extra_charge_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 22916,
+      "sha256": "daa2a8010503ca9396693dda0435a1fe58b4487a6e825bcfc9bdffa8fc1843db"
+    },
+    {
+      "key": "items/extra-health",
+      "category": "item",
+      "name": "Extra Health",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/extra-health.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/extra_health_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 19488,
+      "sha256": "88b99bf6ac5e2f4d0bf9d165bb2e51ce8fc44074b7ba896d3ff335c16baa58d0"
+    },
+    {
+      "key": "items/extra-regen",
+      "category": "item",
+      "name": "Extra Regen",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/extra-regen.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/extra_regen_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 25943,
+      "sha256": "b7d7e35b851b8dda15da5bdc94d2c3388d4f7848700937a68364ff3ee0c6ac46"
+    },
+    {
+      "key": "items/extra-stamina",
+      "category": "item",
+      "name": "Extra Stamina",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/extra-stamina.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/extra_stamina_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 36880,
+      "sha256": "a95f118b83e1a7a241baf092bb83dd7114ccfcb1253adb91760cb4f26f76452b"
+    },
+    {
+      "key": "items/fleetfoot",
+      "category": "item",
+      "name": "Fleetfoot",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/fleetfoot.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/fleetfoot_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 53383,
+      "sha256": "9cbe6e4066f0f926bda25c2de87c5bcbcba6a6695f84da788caa536baaa6ff65"
+    },
+    {
+      "key": "items/focus-lens",
+      "category": "item",
+      "name": "Focus Lens",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/focus-lens.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/focus_lens_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 67931,
+      "sha256": "3d188fa65883ab906e850a14c15f328a05d2d70c8209f3379ab1f90b6a7005d2"
+    },
+    {
+      "key": "items/fortitude",
+      "category": "item",
+      "name": "Fortitude",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/fortitude.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/fortitude_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 40694,
+      "sha256": "05dc9199bde783b5eea3130d52252d439427efc9afb286818aa98f444c16ddab"
+    },
+    {
+      "key": "items/frenzy",
+      "category": "item",
+      "name": "Frenzy",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/frenzy.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/frenzy_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 63674,
+      "sha256": "5133c00aa7d6d7d12ba934b0d29da57ab524a82ef8b16f05b2bbcda48a042c9c"
+    },
+    {
+      "key": "items/fury-trance",
+      "category": "item",
+      "name": "Fury Trance",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/fury-trance.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/fury_trance_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 76138,
+      "sha256": "177d31b5929a87978fb0d1b5128451ecde068c58630652b78e6b4ae4f15c02b6"
+    },
+    {
+      "key": "items/glass-cannon",
+      "category": "item",
+      "name": "Glass Cannon",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/glass-cannon.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/glass_cannon_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 73674,
+      "sha256": "6d4a12f9a71b44304806be523dd918cab608133e1b66f5d92d0f980fd0ba2094"
+    },
+    {
+      "key": "items/golden-goose-egg",
+      "category": "item",
+      "name": "Golden Goose Egg",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/golden-goose-egg.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/goose_egg_psd.vtex_c",
+      "match_basis": "Steam localization key",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 69101,
+      "sha256": "91c263ddb99db79236b8bd6a09b8fc49c7d7b7d96a332557daa6877f6523a5fb"
+    },
+    {
+      "key": "items/greater-expansion",
+      "category": "item",
+      "name": "Greater Expansion",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/greater-expansion.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/greater_expansion_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 72565,
+      "sha256": "7c0c736b58745a0510a72ee6854397f6ffbd057a73d5ff0bc45d777887e0c0e4"
+    },
+    {
+      "key": "items/grit",
+      "category": "item",
+      "name": "Grit",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/grit.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/grit_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 15838,
+      "sha256": "18b9d1d18d4a00cdb271a61b5c2b0ade984ddca6cc62de14aa5ff4f569127bcd"
+    },
+    {
+      "key": "items/guardian-ward",
+      "category": "item",
+      "name": "Guardian Ward",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/guardian-ward.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/guardian_ward_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 45467,
+      "sha256": "0840e71800c03961e500776e661951e1c2038ce71b1015397d8c8bf46ab11433"
+    },
+    {
+      "key": "items/haunting-shot",
+      "category": "item",
+      "name": "Haunting Shot",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/haunting-shot.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/brawl/eldritch_shot_psd.vtex_c",
+      "match_basis": "Steam localization key",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 85738,
+      "sha256": "1c01cefdb43cc147cac19a36ec32471584176da5c950fa402770363bf3eab5a1"
+    },
+    {
+      "key": "items/headhunter",
+      "category": "item",
+      "name": "Headhunter",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/headhunter.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/headhunter_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 40991,
+      "sha256": "ad90de187853bfd7792968636d292fc9f8f7a87b30b495ea38c0a5891f41465e"
+    },
+    {
+      "key": "items/headshot-booster",
+      "category": "item",
+      "name": "Headshot Booster",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/headshot-booster.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/headshot_booster_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 34124,
+      "sha256": "36e7a58d90b48be93c384c1076658d0b60ee1baa24efc577b2d50df95bf44845"
+    },
+    {
+      "key": "items/healbane",
+      "category": "item",
+      "name": "Healbane",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/healbane.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/healbane_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        201
+      ],
+      "dimensions": [
+        200,
+        201
+      ],
+      "bytes": 34913,
+      "sha256": "99b0bd7ddf6c4e0c53adc97f479ea8f28143ce5dad7df8a6eb57d363b56b6b54"
+    },
+    {
+      "key": "items/healing-booster",
+      "category": "item",
+      "name": "Healing Booster",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/healing-booster.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/healing_booster_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 30412,
+      "sha256": "45a024380d2c857aed03272049b3745413431a066d359fa8cb81154af0dce270"
+    },
+    {
+      "key": "items/healing-nova",
+      "category": "item",
+      "name": "Healing Nova",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/healing-nova.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/healing_nova_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 34301,
+      "sha256": "ef46ed64d0b0028f1a217049a6ce01d29b1cabae0b2ab2887a064319f2e9f29b"
+    },
+    {
+      "key": "items/healing-rite",
+      "category": "item",
+      "name": "Healing Rite",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/healing-rite.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/healing_rite_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 24864,
+      "sha256": "5127de1d30d55c9928418ddf83eecc9afc5818f2f38f8beb5f75704f4c0b12c6"
+    },
+    {
+      "key": "items/healing-tempo",
+      "category": "item",
+      "name": "Healing Tempo",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/healing-tempo.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/healing_tempo_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 59789,
+      "sha256": "411dfb9843dc2e0c214ffe529a1329418baee594c8021ffd2fa8e4d4e78fad4f"
+    },
+    {
+      "key": "items/heroic-aura",
+      "category": "item",
+      "name": "Heroic Aura",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/heroic-aura.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/heroic_aura_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 14238,
+      "sha256": "c88bf1804bac817e555bbd3f39eb703deffbe548057d55286c1d4ba9d614aaf7"
+    },
+    {
+      "key": "items/high-velocity-rounds",
+      "category": "item",
+      "name": "High-Velocity Rounds",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/high-velocity-rounds.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/high_velocity_rounds_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 72758,
+      "sha256": "5d7acee62a0d1ab03103d8898167583bed6e27d620f79c8a58b46a097f1f3da9"
+    },
+    {
+      "key": "items/hollow-point",
+      "category": "item",
+      "name": "Hollow Point",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/hollow-point.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/hollow_point_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 54669,
+      "sha256": "eefa2af81b12669d0333e120806f7ded27c3dbee1138fc77b38b474d946490b1"
+    },
+    {
+      "key": "items/hunter-s-aura",
+      "category": "item",
+      "name": "Hunter's Aura",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/hunter-s-aura.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/hunters_aura_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 76441,
+      "sha256": "61980091d154246079848e6bd07bf70865c95f6452dafe1575e34ab3869e8409"
+    },
+    {
+      "key": "items/improved-spirit",
+      "category": "item",
+      "name": "Improved Spirit",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/improved-spirit.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/improved_spirit_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 49275,
+      "sha256": "0e5a1ee1eaae6d47da1577aaf166859e3e5d2c38c1def7f0f416462cfef59483"
+    },
+    {
+      "key": "items/indomitable",
+      "category": "item",
+      "name": "Indomitable",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/indomitable.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/indomitable_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 58778,
+      "sha256": "c2e7940fc29640d0af47ec21f6bfe446d2d888097577e1c518c6fa1583eb15f6"
+    },
+    {
+      "key": "items/infinite-rounds",
+      "category": "item",
+      "name": "Infinite Rounds",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/infinite-rounds.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/brawl/infinite_rounds_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 72733,
+      "sha256": "fe2d3897e291cb844b128512b4bb0c25136168259f397c17db1eed0c69d8bb83"
+    },
+    {
+      "key": "items/infuser",
+      "category": "item",
+      "name": "Infuser",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/infuser.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/infuser_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 34112,
+      "sha256": "a1d6e653b232df45373ba8a2c2d6ffa4472d906b57f884c619ec6c7265937b1d"
+    },
+    {
+      "key": "items/inhibitor",
+      "category": "item",
+      "name": "Inhibitor",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/inhibitor.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/inhibitor_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 38036,
+      "sha256": "3ccc3ccd41fc89951144c0cdedec61859abe019d433437d0c0e27517f4b6e208"
+    },
+    {
+      "key": "items/intensifying-magazine",
+      "category": "item",
+      "name": "Intensifying Magazine",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/intensifying-magazine.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/intensifying_magazine_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 23141,
+      "sha256": "10f236dcf6d608f2b2e43dd1416cc1fe47d1c837debd1b54945cb913be56d51a"
+    },
+    {
+      "key": "items/juggernaut",
+      "category": "item",
+      "name": "Juggernaut",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/juggernaut.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/juggernaut_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 38218,
+      "sha256": "41ff474449cd5f86d5de944fdc6efceb296c520cdc78015778c93a2d761e01ba"
+    },
+    {
+      "key": "items/kinetic-dash",
+      "category": "item",
+      "name": "Kinetic Dash",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/kinetic-dash.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/kinetic_dash_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 44483,
+      "sha256": "a8da369831de96c3c212ee769d0c456b80b0c36eeb337860d59cf480f1adc0ae"
+    },
+    {
+      "key": "items/knockdown",
+      "category": "item",
+      "name": "Knockdown",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/knockdown.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/knockdown_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 54450,
+      "sha256": "b0c864b0f5b158ebcd7611192d01c4aeed49ddd9628e31d58c52a6d4b46eb3af"
+    },
+    {
+      "key": "items/leech",
+      "category": "item",
+      "name": "Leech",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/leech.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/leech_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 57706,
+      "sha256": "3754aa8a6af1ffb1e152fca6216daa2893d6ee32bcebfedd715e5170e5b92caa"
+    },
+    {
+      "key": "items/lifestrike",
+      "category": "item",
+      "name": "Lifestrike",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/lifestrike.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/lifestrike_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 69283,
+      "sha256": "9128d82a8d74045c840bcb1fd6fc537834a287085766d2a690debf926c32e057"
+    },
+    {
+      "key": "items/lightning-scroll",
+      "category": "item",
+      "name": "Lightning Scroll",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/lightning-scroll.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/lightning_scroll_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 41705,
+      "sha256": "399a2f9bc1183eb5bcfe7ee267d8c573794209a3fe0ce61f8bfcb4667a9e3572"
+    },
+    {
+      "key": "items/long-range",
+      "category": "item",
+      "name": "Long Range",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/long-range.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/long_range_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 58000,
+      "sha256": "80a41d3470ebadeac56860ffb208367a394d3a00b1f422a9c875df1ef12ce876"
+    },
+    {
+      "key": "items/lucky-shot",
+      "category": "item",
+      "name": "Lucky Shot",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/lucky-shot.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/lucky_shot_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 57531,
+      "sha256": "9cb0549cab72c6e6baf69bcd386dd8b68b5956bb44f6173948fa18feca7e0ce4"
+    },
+    {
+      "key": "items/magic-carpet",
+      "category": "item",
+      "name": "Magic Carpet",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/magic-carpet.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/magic_carpet_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 66126,
+      "sha256": "c1716c98dc048874f4a2026c3554d70224a3cb35df9532b8ae39acb69ed9dc5f"
+    },
+    {
+      "key": "items/majestic-leap",
+      "category": "item",
+      "name": "Majestic Leap",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/majestic-leap.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/majestic_leap_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 55023,
+      "sha256": "ac6f04e60dbbac030f3b054ba6b84fb49f32f112c114175992b5f69c3b305fd7"
+    },
+    {
+      "key": "items/melee-charge",
+      "category": "item",
+      "name": "Melee Charge",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/melee-charge.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/melee_charge_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 53767,
+      "sha256": "3eeba63cef648a597422f674901dbb494e69bbb28746fcca369fc49797120b19"
+    },
+    {
+      "key": "items/melee-lifesteal",
+      "category": "item",
+      "name": "Melee Lifesteal",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/melee-lifesteal.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/melee_lifesteal_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 39063,
+      "sha256": "3bcd6dbafbc48d0d1d50d233a5213f1192653237b32004e091b5e84588d51cc3"
+    },
+    {
+      "key": "items/mercurial-magnum",
+      "category": "item",
+      "name": "Mercurial Magnum",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/mercurial-magnum.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/mercurial_magnum_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 42421,
+      "sha256": "5b73d56a33865c942ab0333b66475a6bd2bb39cd5d24b08ecd59f7f0f7cabd48"
+    },
+    {
+      "key": "items/metal-skin",
+      "category": "item",
+      "name": "Metal Skin",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/metal-skin.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/metal_skin_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 61629,
+      "sha256": "abcf123470215c2c6152ce13d31413b40728e6c08e4da1c7e36f00886be34ad2"
+    },
+    {
+      "key": "items/monster-rounds",
+      "category": "item",
+      "name": "Monster Rounds",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/monster-rounds.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/monster_rounds_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 76740,
+      "sha256": "46f78122dd78c3df2ea58e39a46e6e1eee148d3873bf33a47bc16b1a0436f720"
+    },
+    {
+      "key": "items/mystic-burst",
+      "category": "item",
+      "name": "Mystic Burst",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/mystic-burst.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/mystic_burst_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 73640,
+      "sha256": "632c38fc2e38d36dc72804f661b5ca1c5f7844356d2551669e269143dfbd3fef"
+    },
+    {
+      "key": "items/mystic-conduit",
+      "category": "item",
+      "name": "Mystic Conduit",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/mystic-conduit.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/brawl/patrons_blessing_psd.vtex_c",
+      "match_basis": "Steam localization key",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 75673,
+      "sha256": "09014bd91c754f665b55e5c9cc5a958ba93591c93345774f2d87b1535abeefba"
+    },
+    {
+      "key": "items/mystic-reverb",
+      "category": "item",
+      "name": "Mystic Reverb",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/mystic-reverb.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/mystic_reverb_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 58130,
+      "sha256": "aa829b8ea1e05b6406e23fd236207d10de91176c7beba971199971435fdc04c2"
+    },
+    {
+      "key": "items/mystic-shot",
+      "category": "item",
+      "name": "Mystic Shot",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/mystic-shot.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/mystic_shot_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 40092,
+      "sha256": "cd16e55da6c59c228439958e0aa71efce2039477846a082224b3d8ffd19b5853"
+    },
+    {
+      "key": "items/mystic-slow",
+      "category": "item",
+      "name": "Mystic Slow",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/mystic-slow.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/mystic_slow_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 44904,
+      "sha256": "45759d7ec732acd1484da2ba9382ca742f08563cbdeaa99a6a05b9e6951a6e13"
+    },
+    {
+      "key": "items/mystic-vulnerability",
+      "category": "item",
+      "name": "Mystic Vulnerability",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/mystic-vulnerability.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/mystic_vulnerability_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 37193,
+      "sha256": "a7a8c0dd0b6a637d89bfe6aa214891a0b49ab96a082ebe59520f637949d2476a"
+    },
+    {
+      "key": "items/mystical-piano",
+      "category": "item",
+      "name": "Mystical Piano",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/mystical-piano.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/brawl/mystical_piano_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 76189,
+      "sha256": "0d243726bbf476fa3097b45cdda327b78d85b7471b6421f940112f98edb984a7"
+    },
+    {
+      "key": "items/nullification-burst",
+      "category": "item",
+      "name": "Nullification Burst",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/nullification-burst.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/brawl/nullification_aura_psd.vtex_c",
+      "match_basis": "Steam localization key",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 81833,
+      "sha256": "f610c8f5b89c8cba598a60105e7c058d86b4e77211b8c6a0631a2335ac738a75"
+    },
+    {
+      "key": "items/omnicharge-signet",
+      "category": "item",
+      "name": "Omnicharge Signet",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/omnicharge-signet.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/brawl/omnicharge_pendant_psd.vtex_c",
+      "match_basis": "Steam localization key",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 65190,
+      "sha256": "41284945326fd79ce67dbb66634a70f5856332ba72a9074bad6630f94c61a144"
+    },
+    {
+      "key": "items/opening-rounds",
+      "category": "item",
+      "name": "Opening Rounds",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/opening-rounds.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/opening_rounds_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 25786,
+      "sha256": "7b7546c152ff73ae1a01533b8c79d06f323900dab8c6943f68b8216729126004"
+    },
+    {
+      "key": "items/phantom-strike",
+      "category": "item",
+      "name": "Phantom Strike",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/phantom-strike.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/phantom_strike_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 85751,
+      "sha256": "2aab2f5cc68136ce8099896e0001b11d9ca842cdde8b5e701f04c747beec14da"
+    },
+    {
+      "key": "items/plated-armor",
+      "category": "item",
+      "name": "Plated Armor",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/plated-armor.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/plated_armor_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 46415,
+      "sha256": "d05ac61e6be2cf7b62a4d30c3e43ea118667df9fa1dbbb98396d04e66615fa58"
+    },
+    {
+      "key": "items/point-blank",
+      "category": "item",
+      "name": "Point Blank",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/point-blank.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/point_blank_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 27127,
+      "sha256": "3f20eb4320ff823e6dc6b372ee72d5cf35df89494ec466b977f887a7ea86744f"
+    },
+    {
+      "key": "items/prism-blast",
+      "category": "item",
+      "name": "Prism Blast",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/prism-blast.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/brawl/prism_blast_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 75828,
+      "sha256": "fd4adfbc7fddc50e7a7151220c4e71ddedc42b53ea6b03f3d477d1263755bd6e"
+    },
+    {
+      "key": "items/quicksilver-reload",
+      "category": "item",
+      "name": "Quicksilver Reload",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/quicksilver-reload.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/quicksilver_reload_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 31569,
+      "sha256": "bf951e647817432ee9563cabd6fea82e1775256f20312bbb49c0cf5e0ebd13d5"
+    },
+    {
+      "key": "items/radiant-regeneration",
+      "category": "item",
+      "name": "Radiant Regeneration",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/radiant-regeneration.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/radiant_regeneration_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 58602,
+      "sha256": "288f136547f7bd6e539b9d3a4093edc61b725532562dacf735bcd0047d18c3b8"
+    },
+    {
+      "key": "items/rapid-recharge",
+      "category": "item",
+      "name": "Rapid Recharge",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/rapid-recharge.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/rapid_recharge_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 25226,
+      "sha256": "c52b2de71f4fd02b0c6891ef3d2471fc065aafa91a4cffe50f7a7a509551f221"
+    },
+    {
+      "key": "items/rapid-rounds",
+      "category": "item",
+      "name": "Rapid Rounds",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/rapid-rounds.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/rapid_rounds_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 88371,
+      "sha256": "8df410e94193657ca0fc1d2ba5a23bdf535cdfe4be10816a7aaa6d373783f413"
+    },
+    {
+      "key": "items/reactive-barrier",
+      "category": "item",
+      "name": "Reactive Barrier",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/reactive-barrier.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/reactive_barrier_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 36460,
+      "sha256": "beedbbfe5a4d87c1840e9654536f8546d46500ce8117ebcdab9549183cb7ea23"
+    },
+    {
+      "key": "items/refresher",
+      "category": "item",
+      "name": "Refresher",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/refresher.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/refresher_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 78331,
+      "sha256": "2423eea11890348c814e21d20ff6ada5134262776cc2fb3d503f8be8c6455111"
+    },
+    {
+      "key": "items/rescue-beam",
+      "category": "item",
+      "name": "Rescue Beam",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/rescue-beam.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/rescue_beam_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 57194,
+      "sha256": "f04e4652757d0aff80c8540189483fe7dafa7f6561f283711c74fb789b08b0a2"
+    },
+    {
+      "key": "items/restorative-locket",
+      "category": "item",
+      "name": "Restorative Locket",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/restorative-locket.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/restorative_locket_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 59638,
+      "sha256": "1579d58bb8cb3b9cbe8300144c403d49f4cd0290a8d04e7315aca76b982fc56c"
+    },
+    {
+      "key": "items/restorative-shot",
+      "category": "item",
+      "name": "Restorative Shot",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/restorative-shot.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/restorative_shot_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 77159,
+      "sha256": "c810d7471abb028a8f242e5cc9ad99fa8a49d04f794e6479002940c35bdf8203"
+    },
+    {
+      "key": "items/return-fire",
+      "category": "item",
+      "name": "Return Fire",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/return-fire.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/return_fire_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 46203,
+      "sha256": "0fc87c403ff53b07078834465391e4b4cb338fa7eb48f30afee1cae88af2268a"
+    },
+    {
+      "key": "items/ricochet",
+      "category": "item",
+      "name": "Ricochet",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/ricochet.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/ricochet_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 58153,
+      "sha256": "5c52ad821bcba917b4ddddeba41054d0a4e23d6a801fda38feb24bb3f6b3f829"
+    },
+    {
+      "key": "items/rusted-barrel",
+      "category": "item",
+      "name": "Rusted Barrel",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/rusted-barrel.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/rusted_barrel_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 53441,
+      "sha256": "10c07b3c0548e8cd9f5657e6981f388af49d9f3d64fc842bbeeb45d1c12a0233"
+    },
+    {
+      "key": "items/scourge",
+      "category": "item",
+      "name": "Scourge",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/scourge.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/scourge_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 53630,
+      "sha256": "dc55b2ae31e46aca1e86660021821efbb45e2cbae003fed113c34b0508e8ba74"
+    },
+    {
+      "key": "items/seraphim-wings",
+      "category": "item",
+      "name": "Seraphim Wings",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/seraphim-wings.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/brawl/icarus_wings_psd.vtex_c",
+      "match_basis": "Steam localization key",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 87668,
+      "sha256": "249790c07c2457a6ce6c46ed7bf502f59750e3b8e3c9744f875adde09a3541c2"
+    },
+    {
+      "key": "items/shadow-weave",
+      "category": "item",
+      "name": "Shadow Weave",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/shadow-weave.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/shadow_weave_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 59850,
+      "sha256": "632ebe073267649a6f5a9f19c4415e56e44592d711a003acc2a01078d7a5e3ec"
+    },
+    {
+      "key": "items/sharpshooter",
+      "category": "item",
+      "name": "Sharpshooter",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/sharpshooter.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/sharp_shooter_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 58827,
+      "sha256": "3913405d4c2047ca1e47d964dfb135083a1b8f896c842f83e6dfa73d9665a51a"
+    },
+    {
+      "key": "items/shrink-ray",
+      "category": "item",
+      "name": "Shrink Ray",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/shrink-ray.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/brawl/shrink_ray_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 82232,
+      "sha256": "4350f57b6eed759bfc6822b7b2d6e07f846435c0bb1142887ea5699e4fbd6c9e"
+    },
+    {
+      "key": "items/silencer",
+      "category": "item",
+      "name": "Silencer",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/silencer.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/silencer_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 69428,
+      "sha256": "8ade807801fab41e4ae544ab420b6caacba10168bfed891adf2ddf947f8b6f82"
+    },
+    {
+      "key": "items/siphon-bullets",
+      "category": "item",
+      "name": "Siphon Bullets",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/siphon-bullets.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/siphon_bullets_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 61736,
+      "sha256": "dba9327bb09d2f027501d4f42356a9fb78cc961422ca7b2b260289af0059bc09"
+    },
+    {
+      "key": "items/slowing-bullets",
+      "category": "item",
+      "name": "Slowing Bullets",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/slowing-bullets.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/slowing_bullets_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 51963,
+      "sha256": "253faf36e58353f49100ac2ad810900a4ea1210b7992b387af84391edc2bc22d"
+    },
+    {
+      "key": "items/slowing-hex",
+      "category": "item",
+      "name": "Slowing Hex",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/slowing-hex.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/slowing_hex_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 28082,
+      "sha256": "b3acad962e9ee22b0a8c6130e5cf91ad64a94e18e7d58650234e61e5f3758226"
+    },
+    {
+      "key": "items/spellslinger",
+      "category": "item",
+      "name": "Spellslinger",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/spellslinger.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/spell_slinger_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 51939,
+      "sha256": "36a86715ed52d787c44d891787623756e32a486cb3fb943e8d89d2cc958a03f0"
+    },
+    {
+      "key": "items/spirit-burn",
+      "category": "item",
+      "name": "Spirit Burn",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/spirit-burn.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/spirit_burn_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 68544,
+      "sha256": "29e1af4a06f3506beca5aa42007b871afb36bea4866b6eae2b538d03b98bd997"
+    },
+    {
+      "key": "items/spirit-lifesteal",
+      "category": "item",
+      "name": "Spirit Lifesteal",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/spirit-lifesteal.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/spirit_lifesteal_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 37834,
+      "sha256": "2a99cc2a19273bd8ada08d32af7774a9cff5bd5421aa57856a19edd940c6929b"
+    },
+    {
+      "key": "items/spirit-rend",
+      "category": "item",
+      "name": "Spirit Rend",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/spirit-rend.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/spellslinger_headshots_psd.vtex_c",
+      "match_basis": "Steam localization key",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 58250,
+      "sha256": "666a1c6cfbbd24b06d1c577c2f89b8681f4abb48480edc3e6f9ac57d4787997e"
+    },
+    {
+      "key": "items/spirit-resilience",
+      "category": "item",
+      "name": "Spirit Resilience",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/spirit-resilience.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/spirit_resilience_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 58573,
+      "sha256": "434cf8157c2023a20d085e283fb83a1777e6bad4706883b963427de99195e9a8"
+    },
+    {
+      "key": "items/spirit-sap",
+      "category": "item",
+      "name": "Spirit Sap",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/spirit-sap.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/spirit_sap_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 25080,
+      "sha256": "03af331d95c4c2e2f120e26947dc6d47fe6ea5f577817694862d842c2774e200"
+    },
+    {
+      "key": "items/spirit-shielding",
+      "category": "item",
+      "name": "Spirit Shielding",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/spirit-shielding.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/spirit_shielding_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 35955,
+      "sha256": "5979e4e989a2caafec8184989588115253dfcf9e81ce1201ae31fce5877a1716"
+    },
+    {
+      "key": "items/spirit-snatch",
+      "category": "item",
+      "name": "Spirit Snatch",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/spirit-snatch.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/spirit_snatch_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 40524,
+      "sha256": "361cf1bfede4c5b2d33b006f48dcac667c4edec9bff7f1149f9cc62a4550621e"
+    },
+    {
+      "key": "items/spirit-strike",
+      "category": "item",
+      "name": "Spirit Strike",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/spirit-strike.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/spirit_strike_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 40807,
+      "sha256": "a963784fc763116acca2c9d7664bd8b1f79e6cd6ff0ad29a14bc2d32c9bcf9f0"
+    },
+    {
+      "key": "items/spiritual-overflow",
+      "category": "item",
+      "name": "Spiritual Overflow",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/spiritual-overflow.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/spiritual_overflow_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 61852,
+      "sha256": "0b6a58d3d526da5573ad9334f74481285e15c364718d3c38c101bbdda0c713d4"
+    },
+    {
+      "key": "items/split-shot",
+      "category": "item",
+      "name": "Split Shot",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/split-shot.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/split_shot_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 32565,
+      "sha256": "9e4c1c1a31bdbea8e44f73128c513c83b0142b09464d35040448bfd0368fa380"
+    },
+    {
+      "key": "items/sprint-boots",
+      "category": "item",
+      "name": "Sprint Boots",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/sprint-boots.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/sprint_boots_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 28285,
+      "sha256": "b254f2bde127fefa3a372a847ef56b566eb7e1db1f7ed4143f0e0560c703bdd7"
+    },
+    {
+      "key": "items/stalker",
+      "category": "item",
+      "name": "Stalker",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/stalker.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/backstabber_psd.vtex_c",
+      "match_basis": "Shortened localization key",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 41393,
+      "sha256": "cacae8d92940b1a21028453672621b2ef7c10a11bfa64e41eb072ed2da31a393"
+    },
+    {
+      "key": "items/stamina-mastery",
+      "category": "item",
+      "name": "Stamina Mastery",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/stamina-mastery.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/stamina_mastery_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 72050,
+      "sha256": "e30f5e88e59ce0d988cd44359842465ce208597c901fe26b51bda5a31ad2be60"
+    },
+    {
+      "key": "items/superior-cooldown",
+      "category": "item",
+      "name": "Superior Cooldown",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/superior-cooldown.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/superior_cooldown_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 60396,
+      "sha256": "39e984bab779b59e171a500ea29638d24ad1a07f23185dd1b5a86176dc6fdc15"
+    },
+    {
+      "key": "items/superior-duration",
+      "category": "item",
+      "name": "Superior Duration",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/superior-duration.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/superior_duration_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 44242,
+      "sha256": "b5886c13e21c88bc9c5ac1903f56297b153f9d21874971ec2fbda642cb0fe7b6"
+    },
+    {
+      "key": "items/suppressor",
+      "category": "item",
+      "name": "Suppressor",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/suppressor.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/suppressor_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 75269,
+      "sha256": "d82d84e671ae9d6c2fe7890d660a07cb0d83c17959cb9fd4730ba9414906e5b8"
+    },
+    {
+      "key": "items/surge-of-power",
+      "category": "item",
+      "name": "Surge of Power",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/surge-of-power.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/surge_of_power_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 51932,
+      "sha256": "3ba7f1ee6bb47a0cdf4b9cd3a1aa83190ed74346ba626fa25d0d7508566314c1"
+    },
+    {
+      "key": "items/swift-striker",
+      "category": "item",
+      "name": "Swift Striker",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/swift-striker.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/swift_striker_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 57471,
+      "sha256": "65c1831b339b30b35efbf36c65a6adff2d83d09df49b09c52815b65de4e3475f"
+    },
+    {
+      "key": "items/tankbuster",
+      "category": "item",
+      "name": "Tankbuster",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/tankbuster.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/tankbuster_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 29041,
+      "sha256": "ff62eb86a7f5f65b95334e91e06ce73f835c30cb7699d00fac98ff6cc55e5002"
+    },
+    {
+      "key": "items/tesla-bullets",
+      "category": "item",
+      "name": "Tesla Bullets",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/tesla-bullets.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/tesla_bullets_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 55395,
+      "sha256": "ba2dfa9b1a3df9db5a15c2cdb0f014c045987066362d44d2f30b41054d485a97"
+    },
+    {
+      "key": "items/titanic-magazine",
+      "category": "item",
+      "name": "Titanic Magazine",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/titanic-magazine.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/titanic_magazine_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 49223,
+      "sha256": "d6146dee6915cd462179c56ea952f22bddc6f6a4133bc0ee7f82379a11858cc7"
+    },
+    {
+      "key": "items/torment-pulse",
+      "category": "item",
+      "name": "Torment Pulse",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/torment-pulse.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/torment_pulse_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 42619,
+      "sha256": "490a6f15c38b7051d940ada35b5fe1d8adfe78be0a18b96829dd69d852b2f1a1"
+    },
+    {
+      "key": "items/toxic-bullets",
+      "category": "item",
+      "name": "Toxic Bullets",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/toxic-bullets.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/toxic_bullets_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 83524,
+      "sha256": "639a1bc1373990b7b326410ab3e8f57890245725923541f3701356ef740baeb7"
+    },
+    {
+      "key": "items/transcendent-cooldown",
+      "category": "item",
+      "name": "Transcendent Cooldown",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/transcendent-cooldown.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/transcendent_cooldown_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 67189,
+      "sha256": "1529b539682c7a2834a9b06aa7343a1f221415c3075c6001005b206a7cfc4974"
+    },
+    {
+      "key": "items/trophy-collector",
+      "category": "item",
+      "name": "Trophy Collector",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/trophy-collector.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/trophy_collector_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 28102,
+      "sha256": "89d16b96c837ca19511320c56d481df26f502e554ba65b7228bc1ac52ec2518c"
+    },
+    {
+      "key": "items/unstoppable",
+      "category": "item",
+      "name": "Unstoppable",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/unstoppable.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/unstoppable_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 74949,
+      "sha256": "ab6a6ca371578084ddc828e9b2a1674311bac6f8f0a3fc09be265ccb278b904e"
+    },
+    {
+      "key": "items/vampiric-burst",
+      "category": "item",
+      "name": "Vampiric Burst",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/vampiric-burst.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/vampiric_burst_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 62446,
+      "sha256": "af614d88852e1ff1773d548c40baef0b1ecc83e463a97bf72152d7a03babfa28"
+    },
+    {
+      "key": "items/veil-walker",
+      "category": "item",
+      "name": "Veil Walker",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/veil-walker.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/veil_walker_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 51775,
+      "sha256": "4a181dc7c4ab22d7016ee8f70e531b720da58cbb533fb4fc0c0e26a1545f66de"
+    },
+    {
+      "key": "items/vortex-web",
+      "category": "item",
+      "name": "Vortex Web",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/vortex-web.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/vortex_web_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 91157,
+      "sha256": "1bc6872f8c4b9c6c53ec8eec5f66cfbbb9cf016d37a5bf7ea7fc8b1081137b7b"
+    },
+    {
+      "key": "items/warp-stone",
+      "category": "item",
+      "name": "Warp Stone",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/warp-stone.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/warp_stone_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 56729,
+      "sha256": "f9dfd447bee74ef636585ebc966ceab662cbf8332843f77ffee779fca97271ed"
+    },
+    {
+      "key": "items/weakening-headshot",
+      "category": "item",
+      "name": "Weakening Headshot",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/weakening-headshot.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/weakening_headshot_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 42281,
+      "sha256": "7d364c840603f764a07324c13036066aecd58b2e5a5e6cb0e9ede2a7be36a731"
+    },
+    {
+      "key": "items/weapon-shielding",
+      "category": "item",
+      "name": "Weapon Shielding",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/weapon-shielding.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/weapon_shielding_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 33919,
+      "sha256": "b5912f790c0f81767023f4bf75e3d8b7fdb9eb4a8c41ae91f295f7b24fcf5a74"
+    },
+    {
+      "key": "items/weighted-shots",
+      "category": "item",
+      "name": "Weighted Shots",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/weighted-shots.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/weighted_shots_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 69960,
+      "sha256": "85a3b7a15d7a8f9392cc6a187ebcac335d5ba1e56ec3c2742df5286db1605333"
+    },
+    {
+      "key": "items/witchmail",
+      "category": "item",
+      "name": "Witchmail",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/witchmail.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/vitality/witchmail_psd.vtex_c",
+      "match_basis": "Display name",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 48263,
+      "sha256": "dfae16b85159b50b85546a43f9d178587bf8193ef2e9c6fa4f9a128007f50bb3"
+    }
+  ]
+}
