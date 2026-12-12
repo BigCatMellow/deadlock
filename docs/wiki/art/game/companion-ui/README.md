@@ -8,6 +8,8 @@ These assets support the noncommercial Companion's property and status displays,
 | Critical hero card expressions | 45 WebP portraits, including an alternate wolf form |
 | Button, input, and slider styling | 25 SVG and WebP assets |
 | Navigation and panel styling | 14 SVG and WebP assets |
+| Keyboard and mouse prompts | 22 SVG glyphs |
+| Hero progression | 7 rank badges, 9 ring layers, and 1 portrait mask |
 
 The [manifest](manifest.csv) records each file's exact Source 2 path, byte count, and SHA-256. The files come from the local Deadlock Steam install, build 27330758. Textures are lossless WebP conversions. Vector files preserve their available SVG markup. Use descriptive labels for controls and the app's existing artwork controls.
 
