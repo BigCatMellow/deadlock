@@ -871,16 +871,16 @@ html.art-disabled .ux-dialog-body::before{display:none}
     #profile .proto-ability-panel .proto-ability-copy p{font:800 clamp(.92rem,1.5vw,1.12rem)/1.15 var(--game-head,"Bahnschrift SemiCondensed","Arial Narrow",system-ui,sans-serif);text-transform:uppercase;letter-spacing:.03em;color:#292622;margin:0}
     #profile .proto-ability-detail:focus-visible{outline:3px solid var(--zip-brass,#bca477);outline-offset:4px}
     @media screen and (min-width:761px){
-      #profile .proto-ability-panel{container:profile-abilities / inline-size;max-width:1420px}
+      #profile .proto-ability-panel{container:profile-abilities / inline-size}
       #profile .proto-ability-cards{
-        grid-template-columns:repeat(2,minmax(0,320px));gap:26px 28px;
+        grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px;
         --ab-name:clamp(1rem,1.38vw,1.25rem);--ab-band:48px
       }
       #profile .proto-ability-cards .ab-long{--ab-name:1rem}
       #profile .proto-ability-cards .ab-xlong{--ab-name:.95rem}
       #profile .proto-ability-panel .proto-ability-copy p{font-size:clamp(.9rem,1.08vw,1rem)}
       @container profile-abilities (min-width:980px){
-        #profile .proto-ability-cards{grid-template-columns:repeat(4,minmax(0,320px))}
+        #profile .proto-ability-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
       }
     }
     #companion-item-tooltip .tip-pairing{margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}
