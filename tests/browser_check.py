@@ -66,22 +66,19 @@ with sync_playwright() as p:
         active_nav = nav.locator('[data-nav="home"]')
         inactive_nav = nav.locator('[data-nav="heroes"]')
         expect(active_nav.locator(".ux-nav-art img")).to_be_visible()
-        expect(inactive_nav.locator(".ux-nav-art img")).to_be_visible()
-        expect(active_nav).to_have_attribute("aria-current", "page")
+        assert active_nav.get_attribute("aria-current") == "page"
         assert active_nav.evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(229, 219, 196)"
         assert active_nav.locator("img").evaluate("e => !getComputedStyle(e).filter.includes('grayscale')")
-        assert inactive_nav.locator("img").evaluate("e => getComputedStyle(e).filter.includes('grayscale')")
-        hero_nav_img = inactive_nav.locator(".ux-nav-art.is-minimap img")
-        assert hero_nav_img.count() == 1
-        assert hero_nav_img.evaluate("""img => Object.entries(artEmbedded).some(([key, src]) =>
-          key.startsWith('hero-minimap:') && img.getAttribute('src') === src)""")
-        rim_count = "(img) => getComputedStyle(img).filter.split('drop-shadow').length - 1"
-        assert hero_nav_img.evaluate(rim_count) == 2
+        roster_glyph = inactive_nav.locator('[data-native-glyph="nav-heroes"]')
+        expect(roster_glyph).to_be_visible()
+        assert inactive_nav.locator("img").count() == 0
+        assert not inactive_nav.locator("svg").is_visible()
+        roster_mask = roster_glyph.evaluate("e => getComputedStyle(e).maskImage")
+        assert roster_mask.startswith('url("data:image/svg+xml')
         inactive_nav.click()
         expect(inactive_nav).to_have_attribute("aria-current", "page")
-        assert not hero_nav_img.evaluate("img => getComputedStyle(img).filter.includes('grayscale')")
-        assert hero_nav_img.evaluate(rim_count) == 2
-        assert not inactive_nav.locator("svg").is_visible()
+        assert inactive_nav.evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(229, 219, 196)"
+        assert roster_glyph.evaluate("e => getComputedStyle(e).maskImage") == roster_mask
         navigation_art = (("compare", "Compare heroes", "nav-arrow-east"), ("tracker", "Playtests", "nav-graph"), ("learn", "Learn Deadlock", "nav-learn"))
         if width > 760:
             for key, _, glyph in navigation_art:

@@ -22,7 +22,7 @@
     const key=a.dataset.nav||'more',label=key==='draft'?'Draft':a.textContent.replace(a.querySelector('span')?.textContent||'','').trim();
     if(icons[key])a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[key]+'</svg>'+esc(label||'More');
   }
-  // Navigation: game art over the line glyphs, labels kept. Heroes, Team and Items change
+  // Navigation: game art over the line glyphs, labels kept. Team and Items change
   // each visit (favorites first); the glyph stays as the fallback and when artwork is off.
   (function navArt(){
     if(!artOn)return;
@@ -32,15 +32,11 @@
     const pool=[...mix(heroes.filter(h=>favs.includes(h.id))),...mix(heroes.filter(h=>!favs.includes(h.id)))];
     // Items: one of the painted (full-colour) item icons, also changing each visit.
     const gear=mix(['blood-tribute','cloak-of-opportunity','counterspell','cultist-sacrifice','electric-slippers','eternal-gift','express-shot','indomitable','juggernaut','rebuttal','runed-gauntlets','shadow-strike','spellbreaker','spellslinger','transcendent-cooldown','unstable-concoction'])[0];
-    const heroArt=(h,minimap=false)=>[
-      (minimap?'hero-minimap:':'hero-icon:')+artNorm(h.name),
-      G+'game/heroes/'+slug(h.name)+(minimap?'/minimap.png':'/icon.png')
-    ];
+    const portrait=h=>['hero-icon:'+artNorm(h.name),G+'game/heroes/'+slug(h.name)+'/icon.png'];
     const art={
       home:[['splash-emblem',G+'startup-splash/web/emblem.webp']],
-      heroes:[heroArt(pool[0],true)],
       items:[['item:'+artNorm(gear),G+'game/items/'+gear+'.png']],
-      team:pool.slice(1,4).map(h=>heroArt(h))
+      team:pool.slice(1,4).map(portrait)
     };
     for(const a of document.querySelectorAll('#nav a[data-nav],.ux-mobile-nav a[data-nav]')){
       const key=a.dataset.nav;
@@ -52,7 +48,6 @@
       const list=art[key];if(!list)continue;
       const box=make('span','ux-nav-art');
       if(list.length>1)box.classList.add('is-group');
-      if(key==='heroes')box.classList.add('is-minimap');
       box.setAttribute('aria-hidden','true');
       for(const [key,path] of list){
         const urls=[...new Set([...artCandidates(key).filter(v=>v.startsWith('data:')||/^art\/[0-9a-f]{16}\./.test(v)),path])];

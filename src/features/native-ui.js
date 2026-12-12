@@ -10,7 +10,8 @@
   "nav-arrow-east": "nav-icons/arrow-east.svg",
   "nav-arrow-west": "nav-icons/arrow-west.svg",
   "nav-graph": "nav-icons/graph.svg",
-  "nav-learn": "nav-icons/learn.svg"
+  "nav-learn": "nav-icons/learn.svg",
+  "nav-heroes": "nav-icons/hero-grid.svg"
 };
 
   function asset(name) {
@@ -36,6 +37,7 @@
     node.style.setProperty('--native-ui-image','url("' + src + '")');
   }
   const navigationGlyphs = {
+    heroes: ['nav-heroes'],
     compare: ['nav-arrow-east','nav-arrow-west'],
     tracker: ['nav-graph'],
     learn: ['nav-learn']
