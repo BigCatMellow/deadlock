@@ -74,7 +74,8 @@ with sync_playwright() as p:
         assert inactive_nav.locator("img").count() == 0
         assert not inactive_nav.locator("svg").is_visible()
         roster_mask = roster_glyph.evaluate("e => getComputedStyle(e).maskImage")
-        assert roster_mask.startswith('url("data:image/svg+xml')
+        assert roster_mask == page.evaluate("""() => 'url("' + artEmbedded['native-ui:nav-heroes'] + '")'""")
+        assert roster_glyph.locator("..").evaluate("e => getComputedStyle(e).maskImage") == "none"
         inactive_nav.click()
         expect(inactive_nav).to_have_attribute("aria-current", "page")
         assert inactive_nav.evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(229, 219, 196)"
@@ -83,8 +84,15 @@ with sync_playwright() as p:
         if width > 760:
             for key, _, glyph in navigation_art:
                 link = nav.locator(f'[data-nav="{key}"]')
-                assert link.locator(f'[data-native-glyph="{glyph}"]').is_visible()
+                part = link.locator(f'[data-native-glyph="{glyph}"]')
+                assert part.is_visible()
+                wrapper = part.locator("..")
+                assert wrapper.evaluate("e => getComputedStyle(e).maskImage") == "none"
+                assert wrapper.evaluate("e => getComputedStyle(e).display") == "inline-flex"
                 assert not link.locator("svg").is_visible()
+            compare_icon = nav.locator('[data-nav="compare"] .ux-nav-glyph')
+            assert compare_icon.evaluate("e => getComputedStyle(e).flexDirection") == "column"
+            assert compare_icon.locator('[data-native-glyph="nav-arrow-west"]').is_visible()
         else:
             nav.get_by_role("button", name="More").click()
             menu = page.get_by_role("dialog", name="More tools")

@@ -248,7 +248,7 @@ if web.is_file():
                 import base64
                 images = json.loads(re.search(r"window.CompanionPresentation=(.*);", body).group(1))
                 links = json.loads(re.search(r"window.CompanionPresentation=(.*?);", w).group(1))
-                check(len(images) == 138 and images.keys() == links.keys() and all(
+                check(len(images) == 135 and images.keys() == links.keys() and all(
                     links[key] == wa.get("presentation:" + key) and
                     (web.parent / links[key]).read_bytes() == base64.b64decode(value.split(",", 1)[1])
                     for key, value in images.items()), "hosted presentation art matches all source images")
