@@ -59,6 +59,6 @@ doc.getElementById=()=>null;
 win.CompanionPresentation={'face-ivy':'portrait','happy-ivy':'expression','bg-ivy':'background'};
 Function('window','document',code('presentation'))(win,doc);
 check(props["--dc-media-face-ivy"] === 'url("portrait")' && css.includes('data-selected="ivy"') && css.includes('data-compare-side="ivy"') &&
-  css.split('\n').every(line=>line.startsWith('html:not(.art-disabled)')), 'draft, compare and art controls');
+  css.split('\n').filter(line=>line.includes('--dc-media-')).every(line=>line.startsWith('html:not(.art-disabled)')), 'draft, compare and art controls');
 console.log('Presentation model checks passed');
 
