@@ -20,12 +20,22 @@
     return unique(planned).filter(name => lookup(name) && !owned.has(name));
   }
 
-  function itemBonuses(selection, snapshot) {
+  function itemBonuses(selection, snapshot, lookup = () => undefined) {
+    const labels = new Map(Object.entries(snapshot.definitions).map(([key, definition]) => [definition[0].toLowerCase(),key]));
     const rows = new Map();
     let uncovered = 0;
     for (const id of unique(selection)) {
-      const bonuses = snapshot.items[id];
-      if (!bonuses) { uncovered++; continue; }
+      const fromSnapshot = snapshot.items[id];
+      const bonuses = new Map(fromSnapshot);
+      // When the app has a verified stat for the current item, prefer that value.
+      for (const [text, label] of lookup(id)?.stats || []) {
+        const key = labels.get(label.toLowerCase());
+        if (!key) continue;
+        const unit = snapshot.definitions[key][1];
+        const number = unit ? text.slice(0,-unit.length) : text;
+        if (text.endsWith(unit) && /^[+-]?\d+(\.\d+)?$/.test(number)) bonuses.set(key,Number(number));
+      }
+      if (!fromSnapshot && !bonuses.size) { uncovered++; continue; }
       for (const [key, value] of bonuses) {
         if (!snapshot.definitions[key] || !Number.isFinite(value)) continue;
         if (!rows.has(key)) rows.set(key, []);
@@ -188,7 +198,7 @@
     const head = node('div','qb-head');
     head.append(title,control);
     section.append(head,node('p','qb-note',plannedBonuses ? 'Bought + queued items' : total + ' bought'));
-    const stats = itemBonuses(ids,snapshot);
+    const stats = itemBonuses(ids,snapshot,findItem);
     const list = node('dl','qb-stats');
     const special = node('dl','qb-stats');
     for (const [key,[text,unit,icon,additive]] of Object.entries(snapshot.definitions)) {
