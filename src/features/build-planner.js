@@ -668,25 +668,21 @@
         tile.removeAttribute('data-item-tip');
         tile.dataset.bpPlan = name;
         tile.setAttribute('aria-label',(index+1)+'. '+tile.getAttribute('aria-label')+'. Show connections');
-        const number = node('span','bp-order-number',String(index+1));
-        number.setAttribute('aria-hidden','true');
-        tile.querySelector('.ux-shop-mat').append(number);
         tile.addEventListener('click',()=>{
           if (!connect(name,{flip:false})) announce(name+' is hidden by the shop filters.');
         });
-        const meta = node('div','bp-order-meta');
+        // Corner notches, like the favourite star on hero cards: grip and buy position at the
+        // top left, remove at the top right.
         const grip = node('button','bp-grip');
         grip.type = 'button';
         grip.title = 'Drag to reorder';
         grip.setAttribute('aria-label','Reorder '+name);
         grip.setAttribute('aria-describedby',hintId);
         grip.setAttribute('aria-pressed','false');
-        grip.append(node('span','bp-grip-dots'));
-        const cost = node('span','bp-cost');
-        cost.append(node('strong','bp-cost-paid',item.tier===5 ? 'Brawl' : row.paid.toLocaleString()),
-          node('small','',' Σ '+row.total.toLocaleString()));
-        if (row.uses.length) cost.title = row.cost.toLocaleString()+' minus '+row.uses.join(' and ');
-        const remove = node('button','bp-order-tool bp-remove','×');
+        const number = node('span','bp-order-number',String(index+1));
+        number.setAttribute('aria-hidden','true');
+        grip.append(node('span','bp-grip-dots'),number);
+        const remove = node('button','bp-remove','×');
         remove.type = 'button';
         remove.title = 'Remove '+name;
         remove.setAttribute('aria-label','Remove '+name+' from build');
@@ -696,8 +692,11 @@
             order.querySelector(`[data-bp-order="${index-1}"] .bp-remove`) ||
             order.querySelector('.bp-actions button:not(:disabled)'))?.focus();
         });
-        meta.append(grip,cost,remove);
-        li.append(tile,meta);
+        const cost = node('p','bp-cost');
+        cost.append(node('strong','bp-cost-paid',item.tier===5 ? 'Brawl' : row.paid.toLocaleString()),
+          node('small','',' Σ '+row.total.toLocaleString()));
+        if (row.uses.length) cost.title = row.cost.toLocaleString()+' minus '+row.uses.join(' and ');
+        li.append(tile,grip,remove,cost);
         const note = row.covered ? 'Already in '+row.covered
           : row.into ? 'Becomes '+row.into
           : row.uses.length ? 'Upgrades '+row.uses.join(', ') : '';
