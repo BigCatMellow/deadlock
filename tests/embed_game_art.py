@@ -43,6 +43,8 @@ def pack(root, html):
             key = "hero:" + norm(name)
         elif cat == "hero-icon":
             key = "hero-icon:" + norm(name)
+        elif cat == "hero-minimap":
+            key = "hero-minimap:" + norm(name)
         elif cat == "ability":
             key = "ability:" + norm(asset["hero"]) + ":" + norm(name)
         elif cat == "item":
@@ -62,7 +64,8 @@ def pack(root, html):
         packed[key] = "data:image/" + mime + ";base64," + base64.b64encode(raw).decode("ascii")
     assert expected - packed.keys() == MISSING, sorted(expected - packed.keys())
     icons = {"hero-icon:" + norm(h["name"]) for h in data["heroes"]}
-    assert packed.keys() - expected == set(PROMOTIONAL.values()) | {"city:" + k for k in SCENES} | icons
+    minimaps = {"hero-minimap:" + norm(h["name"]) for h in data["heroes"]}
+    assert packed.keys() - expected == set(PROMOTIONAL.values()) | {"city:" + k for k in SCENES} | icons | minimaps
     return packed
 
 def pack_intro(root, html):

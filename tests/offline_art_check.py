@@ -19,9 +19,10 @@ with sync_playwright() as p:
         page.goto(HTML + "#home")
         page.wait_for_function("Boolean(window.CompanionUX)")
         page.evaluate("artSet(true)")
-        assert page.evaluate("Object.keys(artEmbedded).filter(k=>!k.startsWith('intro')&&!k.startsWith('weapon:')&&!k.startsWith('splash-')&&!k.startsWith('hero-icon:')).length") == 400
+        assert page.evaluate("Object.keys(artEmbedded).filter(k=>!k.startsWith('intro')&&!k.startsWith('weapon:')&&!k.startsWith('splash-')&&!k.startsWith('hero-icon:')&&!k.startsWith('hero-minimap:')).length") == 400
         # Mobile bar portraits (one per hero).
         assert page.evaluate("Object.keys(artEmbedded).filter(k=>k.startsWith('hero-icon:')).length") == 44
+        assert page.evaluate("Object.keys(artEmbedded).filter(k=>k.startsWith('hero-minimap:')).length") == 44
         if width>760:
             logo=page.locator("#nav .ux-sidebar-brand img[data-art='logo']")
             page.wait_for_function("""() => {

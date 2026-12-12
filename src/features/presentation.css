@@ -281,3 +281,6 @@ html:not(.art-disabled) .ux-hero-open{position:relative}
   border:0!important;border-radius:0!important;background:none!important;box-shadow:none
 }
 #team .tb-card:not(.is-enemy) .tb-add-face:focus-visible{outline:2px solid var(--c,#bca477);outline-offset:2px}
+
+html:not(.art-disabled) .profile-head:has([data-star="paige"]){background-image:linear-gradient(90deg,#101619ee,#10161978),var(--dc-media-bg-paige);background-size:cover;background-position:center}
+html:not(.art-disabled) .ux-hero[data-hero="paige"] .ux-card-stage{background-image:linear-gradient(90deg,#101619ee,#10161978),var(--dc-media-bg-paige);background-size:cover}

@@ -159,7 +159,7 @@
     if (mine.length !== before) saveMine();
     p.replaceChildren();
     // Heading straight under the page, so it gets the shared page-title style.
-    const head = [el('h1', '', 'Team builder'), el('p', 'tb-sub', 'See what your team lacks and what to buy against theirs.')];
+    const head = [el('h1', '', 'Team builder')];
     // Bans: tap + to mark the heroes banned this match.
     const banRow = el('section', 'tb-bans'); banRow.setAttribute('aria-label', 'Banned heroes');
     const banHead = el('h2', 'tb-side-head');
@@ -233,7 +233,7 @@
     const needs = el('section', 'tb-card'); needs.append(el('h3', '', 'Your team needs'));
     const taken = new Set([...mine, ...enemy, ...bans]);
     const g = gaps(mine.map(id => H.get(id)), heroes, taken);
-    if (!mine.length) needs.append(el('p', 'tb-hint', 'Add your heroes to see what the team is missing.'));
+    if (!mine.length) needs.append(el('p', 'tb-hint', 'Add your heroes.'));
     else if (mine.length >= SIZE && !g.length) needs.append(el('p', 'tb-hint', 'Team full. No obvious gaps.'));
     for (const x of g) {
       const line = el('div', 'tb-line'); line.style.setProperty('--c', x.color);
@@ -259,7 +259,7 @@
     const against = el('section', 'tb-card is-enemy'); against.append(el('h3', '', 'Against them'));
     const T = root.CompanionThreats;
     const rows = T ? T.THREATS.map(t => ({ t, from: enemy.filter(id => T.heroThreats(H.get(id)).includes(t.id)) })).filter(r => r.from.length && r.t.items.length).sort((a, b) => b.from.length - a.from.length).slice(0, 3) : [];
-    if (!enemy.length) against.append(el('p', 'tb-hint', 'Add the enemy heroes to see what to buy against them.'));
+    if (!enemy.length) against.append(el('p', 'tb-hint', 'Add enemy heroes.'));
     else if (!rows.length) against.append(el('p', 'tb-hint', 'No clear threat from these heroes.'));
     for (const r of rows) {
       const line = el('div', 'tb-line'); line.style.setProperty('--c', r.t.color);
