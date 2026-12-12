@@ -70,3 +70,14 @@
 
 html.art-disabled .dc-splash{display:none!important}
 @media print{.dc-splash{display:none!important}}
+
+/* Keep playback controls outside the decorative, aria-hidden splash. */
+button.dc-sound-retry,#home .hero-banner > button.dc-home-music{
+  min-height:44px;padding:9px 16px;line-height:1.25;
+  color:#f2ede2;background:#191916ed;border:1px solid #bca477;border-radius:4px;
+  font:700 .88rem/1.2 var(--game-head);letter-spacing:.05em;cursor:pointer
+}
+button.dc-sound-retry{position:fixed;z-index:2147483002;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%)}
+#home .hero-banner > button.dc-home-music{position:absolute;z-index:5;right:12px;top:12px}
+#home .hero-banner > button.dc-home-music[hidden]{display:none}
+button.dc-sound-retry:focus-visible,#home button.dc-home-music:focus-visible{outline:3px solid #fff;outline-offset:3px}
