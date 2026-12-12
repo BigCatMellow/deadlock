@@ -39,6 +39,18 @@ with sync_playwright() as p:
         page.locator("#team .tb-board").wait_for()
         check(page.locator('#nav a[data-nav="team"]').count() == 1, f"{tag} Team builder is in the nav")
         check(page.locator("#team .tb-side").count() == 2 and page.locator("#team .tb-strip.is-empty").count() == 12, f"{tag} two empty teams of six")
+        def check_icons(state, minimum=1):
+            fill = page.locator("#team .tb-card:not(.is-enemy) .tb-add-face")
+            check(fill.count() >= minimum and fill.evaluate_all("""buttons => buttons.every((b,i) => {
+              const box = b.getBoundingClientRect();
+              const gap = i && buttons[i-1].parentElement === b.parentElement ? box.left - buttons[i-1].getBoundingClientRect().right : 3;
+              return gap >= 2 && gap <= 4 && box.height >= 44 &&
+                [b, b.querySelector('.hero-art')].every(node => {
+                  const s = getComputedStyle(node);
+                  return s.borderRadius === '0px' && s.borderTopWidth === '0px';
+                });
+            })"""), f"{tag} {state} icons without frames with small gaps and full tap targets")
+
         # Your team: Haze, Wraith, Vindicta (all gun, no healer).
         page.locator("#team .tb-side").first.locator(".tb-strip").first.click()
         team_picker(page, ["Haze", "Wraith", "Vindicta"])
@@ -47,6 +59,7 @@ with sync_playwright() as p:
         check(mine.first.locator(".tb-fig").count() == 1 and mine.first.locator(".tb-role").inner_text().strip().lower() == "diver", f"{tag} strip shows the figure and role")
         check(mine.locator('img[data-art^="hero-icon:"]').count() == 0, f"{tag} VS portraits stay unchanged")
         check(page.locator('#team .tb-card:not(.is-enemy) .tb-face img[data-art^="hero-icon:"]').count() > 0, f"{tag} suggestions use hero icons")
+        check_icons("team needs", 2)
         needs = page.locator("#team .tb-card").first.inner_text().lower()
         check("no healing" in needs and "mostly gun" in needs, f"{tag} gaps: no healing, mostly gun")
         # Picker: suggestions for your team, favorites starred, recent playtests along the bottom.
@@ -66,6 +79,7 @@ with sync_playwright() as p:
         face = page.locator("#team .tb-card").first.locator(".tb-add-face").first
         fid = face.get_attribute("data-hero")
         face.click()
+        check_icons("after adding a suggestion")
         check(page.locator("#team .tb-side").first.locator(f'.tb-strip[data-hero="{fid}"]').count() == 1, f"{tag} tapping a suggested face adds that hero")
         page.locator("#team .tb-side").first.locator(f'.tb-strip[data-hero="{fid}"]').click()
         page.locator("#ux-team").wait_for(state="visible")
@@ -116,16 +130,7 @@ with sync_playwright() as p:
         page.locator("#team .tb-side").first.locator(".tb-clear").click()
         page.locator("#team .tb-side").first.locator(".tb-strip").first.click()
         team_picker(page, ["Haze"])
-        fill = page.locator("#team .tb-fill .tb-add-face")
-        check(fill.count() > 1 and fill.evaluate_all("""buttons => buttons.every((b,i) => {
-          const box = b.getBoundingClientRect();
-          const gap = i ? box.left - buttons[i-1].getBoundingClientRect().right : 3;
-          return gap >= 2 && gap <= 4 && box.height >= 44 &&
-            [b, b.querySelector('.hero-art')].every(node => {
-              const s = getComputedStyle(node);
-              return s.borderRadius === '0px' && s.borderTopWidth === '0px';
-            });
-        })"""), f"{tag} unframed fill icons with small gaps and full tap targets")
+        check_icons("fill", 2)
         # Phone: stacked; desktop: side by side.
         sides = page.locator("#team .tb-side")
         a, b = sides.nth(0).bounding_box(), sides.nth(1).bounding_box()

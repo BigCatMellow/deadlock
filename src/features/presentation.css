@@ -274,10 +274,10 @@ html:not(.art-disabled) .ux-hero-open{position:relative}
 #team .tb-face .hero-art img,#ux-team .ux-team-pick .hero-art img{object-fit:contain;object-position:center;padding:2px;box-sizing:border-box}
 #team .tb-face .hero-art:has(img.ready) .art-fallback,#ux-team .ux-team-pick .hero-art:has(img.ready) .art-fallback{visibility:hidden}
 
-/* Keep the full tap target while letting the fill suggestions stand on their own. */
-#team .tb-faces.tb-fill{gap:3px}
-#team .tb-fill .tb-face+.tb-face{margin-left:0}
-#team .tb-fill .tb-add-face,#team .tb-fill .tb-add-face .hero-art{
+/* Keep the full tap target while letting all friendly suggestions stand on their own. */
+#team .tb-card:not(.is-enemy) .tb-faces{gap:3px}
+#team .tb-card:not(.is-enemy) .tb-face+.tb-face{margin-left:0}
+#team .tb-card:not(.is-enemy) .tb-add-face,#team .tb-card:not(.is-enemy) .tb-add-face .hero-art{
   border:0!important;border-radius:0!important;background:none!important;box-shadow:none
 }
-#team .tb-fill .tb-add-face:focus-visible{outline:2px solid var(--c,#bca477);outline-offset:2px}
+#team .tb-card:not(.is-enemy) .tb-add-face:focus-visible{outline:2px solid var(--c,#bca477);outline-offset:2px}
