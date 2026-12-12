@@ -248,7 +248,7 @@
       if (fill.length) {
         const open = SIZE - mine.length;
         const line = el('div', 'tb-line'); line.style.setProperty('--c', '#bca477');
-        const row = el('div', 'tb-row-line'), faces = el('span', 'tb-faces');
+        const row = el('div', 'tb-row-line'), faces = el('span', 'tb-faces tb-fill');
         fill.forEach(([id, why]) => faces.append(add(id, why[0])));
         row.append(faces, el('span', 'tb-to', '\u2192'), el('span', 'tb-note', open + ' more to pick'));
         line.append(el('b', '', mine.length >= 2 ? 'Balanced so far' : 'Fill the team'), row);
