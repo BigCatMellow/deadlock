@@ -71,6 +71,30 @@ with sync_playwright() as p:
         assert active_nav.evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(229, 219, 196)"
         assert active_nav.locator("img").evaluate("e => !getComputedStyle(e).filter.includes('grayscale')")
         assert inactive_nav.locator("img").evaluate("e => getComputedStyle(e).filter.includes('grayscale')")
+        hero_nav_img = inactive_nav.locator(".ux-nav-art.is-minimap img")
+        assert hero_nav_img.count() == 1
+        assert hero_nav_img.evaluate("""img => Object.entries(artEmbedded).some(([key, src]) =>
+          key.startsWith('hero-minimap:') && img.getAttribute('src') === src)""")
+        rim_count = "(img) => getComputedStyle(img).filter.split('drop-shadow').length - 1"
+        assert hero_nav_img.evaluate(rim_count) == 2
+        inactive_nav.click()
+        expect(inactive_nav).to_have_attribute("aria-current", "page")
+        assert not hero_nav_img.evaluate("img => getComputedStyle(img).filter.includes('grayscale')")
+        assert hero_nav_img.evaluate(rim_count) == 2
+        assert not inactive_nav.locator("svg").is_visible()
+        navigation_art = (("compare", "Compare heroes", "nav-arrow-east"), ("tracker", "Playtests", "nav-graph"), ("learn", "Learn Deadlock", "nav-learn"))
+        if width > 760:
+            for key, _, glyph in navigation_art:
+                link = nav.locator(f'[data-nav="{key}"]')
+                assert link.locator(f'[data-native-glyph="{glyph}"]').is_visible()
+                assert not link.locator("svg").is_visible()
+        else:
+            nav.get_by_role("button", name="More").click()
+            menu = page.get_by_role("dialog", name="More tools")
+            for _, label, glyph in navigation_art:
+                assert menu.get_by_role("button", name=label).locator(f'[data-native-glyph="{glyph}"]').is_visible()
+            menu.get_by_role("button", name="Done").click()
+
         page.evaluate("artSet(false)")
         for route in ROUTES:
             page.evaluate("(r)=>go(r)", route)

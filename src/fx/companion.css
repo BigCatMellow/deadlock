@@ -1639,11 +1639,25 @@ html.companion-reduce-motion .fav-jolt{animation:none}
 html.art-disabled :is(#nav,.ux-mobile-nav) .has-art>svg{display:block}
 html.art-disabled :is(#nav,.ux-mobile-nav) .has-art>.ux-nav-art{display:none}
 .ux-nav-art img{filter:grayscale(1) sepia(.7) brightness(1.25) contrast(.85) drop-shadow(0 1px 1px #000c);transition:filter .2s}
-.ux-nav-art.is-group img{filter:grayscale(1) sepia(.7) brightness(1.3) contrast(.85) drop-shadow(1px 0 0 #1a1916) drop-shadow(-1px 0 0 #1a1916)}
-body.light .ux-nav-art img,body.light .ux-nav-art.is-group img{filter:grayscale(1) sepia(.6) brightness(.8) contrast(.9) drop-shadow(1px 0 0 #f6f0e5) drop-shadow(-1px 0 0 #f6f0e5)}
+.ux-nav-art:is(.is-group,.is-minimap){
+  --nav-rim:drop-shadow(1px 0 0 #1a1916) drop-shadow(-1px 0 0 #1a1916);
+}
+.ux-nav-art:is(.is-group,.is-minimap) img{filter:grayscale(1) sepia(.7) brightness(1.3) contrast(.85) var(--nav-rim)}
+body.light .ux-nav-art{--nav-rim:drop-shadow(1px 0 0 #f6f0e5) drop-shadow(-1px 0 0 #f6f0e5)}
+body.light .ux-nav-art img{filter:grayscale(1) sepia(.6) brightness(.8) contrast(.9) var(--nav-rim)}
 [data-nav=home] .ux-nav-art img{filter:drop-shadow(0 1px 1px #000c)}
 body.light [data-nav=home]:not([aria-current]) .ux-nav-art img{filter:brightness(.55) contrast(1.3)}
-:is(#nav,.ux-mobile-nav) [aria-current=page] .ux-nav-art img{filter:drop-shadow(0 1px 2px #000a)}
+:is(#nav,.ux-mobile-nav) [aria-current=page] .ux-nav-art img{filter:var(--nav-rim,drop-shadow(0 1px 2px #000a))}
+.ux-nav-glyph{display:none}
+@supports (mask: url("") center/contain no-repeat){
+  html:not(.art-disabled) .ux-nav-glyph{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px}
+  html:not(.art-disabled) #nav .ux-nav-glyph+svg{display:none}
+  .ux-nav-glyph .ux-nav-glyph-part{width:20px;height:20px}
+  .ux-nav-glyph:has([data-native-glyph=nav-arrow-east]){flex-direction:column;gap:1px}
+  .ux-nav-glyph :is([data-native-glyph=nav-arrow-east],[data-native-glyph=nav-arrow-west]){width:12px;height:11px}
+  .ux-nav-glyph [data-native-glyph=nav-arrow-east]{transform:translateX(-2px)}
+  .ux-nav-glyph [data-native-glyph=nav-arrow-west]{transform:translateX(2px)}
+}
 @media(prefers-reduced-motion:reduce){.ux-nav-art img{transition:none}}
 
 /* Match the two row origins even when only one team has a Clear button.
@@ -1669,7 +1683,7 @@ body.light [data-nav=home]:not([aria-current]) .ux-nav-art img{filter:brightness
   }
   #nav{padding-inline:clamp(14px,.8vw,26px);gap:clamp(6px,.36vw,12px)}
   #nav a{font-size:var(--desktop-type);gap:clamp(10px,.6vw,18px);min-height:clamp(46px,2.35vw,68px)}
-  #nav a svg,html:not(.art-disabled) .layout #nav a[data-nav]>span[aria-hidden]:not(.ux-nav-art){
+  #nav a svg,html:not(.art-disabled) .layout #nav a[data-nav]>span[aria-hidden]:not(.ux-nav-art,.ux-nav-glyph){
     width:clamp(22px,1vw,30px);height:clamp(22px,1vw,30px)
   }
   #nav .proto-group{font-size:clamp(11px,.53vw,15px)}
