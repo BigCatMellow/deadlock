@@ -214,6 +214,8 @@ if splash_js.is_file() and splash_css.is_file():
     if node:
         r = subprocess.run([node, "--check", str(splash_js)], capture_output=True, text=True)
         check(r.returncode == 0, "startup splash parses " + r.stderr.strip()[:200])
+        r = subprocess.run([node, str(ROOT / "tests" / "presentation.test.js")], capture_output=True, text=True)
+        check(r.returncode == 0, "presentation playback and artwork controls " + (r.stdout + r.stderr).strip()[:300])
         r = subprocess.run([node, str(ROOT / "tests" / "startup-splash.test.js")], capture_output=True, text=True)
         check(r.returncode == 0, "startup splash model tests " + (r.stdout + r.stderr).strip()[:300])
 
