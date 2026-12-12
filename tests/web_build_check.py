@@ -145,6 +145,23 @@ with sync_playwright() as p:
         }"""), f"item art fills the square behind the overlapping nameplate at {width}px")
     page.set_viewport_size({"width": 390, "height": 844})
 
+    shop = json.loads((ROOT / "docs/wiki/art/game/shop-items/manifest.json").read_text(encoding="utf-8"))["assets"]
+    for asset in shop:
+        key = "item:" + re.sub(r"[^a-z0-9]", "", asset["name"].lower())
+        check(packed.get(key) == "art/" + asset["sha256"][:16] + ".png", f"{asset['name']} uses its Steam tile")
+    frostbite = page.locator('#itemGrid img[data-art="item:frostbitecharm"]')
+    page.evaluate("""() => {
+        const search = document.getElementById("itemSearch");
+        search.value = "Frostbite Charm";
+        search.dispatchEvent(new Event("input", {bubbles:true}));
+    }""")
+    frostbite.scroll_into_view_if_needed()
+    page.wait_for_function("""() => {
+        const image = document.querySelector('#itemGrid img[data-art="item:frostbitecharm"]');
+        return image?.complete && image.naturalWidth === 200;
+    }""")
+    check(frostbite.get_attribute("src") == packed["item:frostbitecharm"], "Frostbite Charm renders the Street Brawl tile")
+
     # A sound plays from audio/.
     played = page.evaluate("""async () => { const k = Object.keys(window.CompanionSoundData)[0], a = new Audio(window.CompanionSoundData[k]);
       a.volume = 0; try { await a.play(); } catch (e) { return [a.src, String(e)]; } return [a.src, a.duration > 0]; }""")

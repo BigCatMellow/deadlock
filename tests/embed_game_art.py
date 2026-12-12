@@ -78,7 +78,7 @@ def pack(root, html):
         raw = path.read_bytes()
         assert len(raw) == asset["bytes"] and hashlib.sha256(raw).hexdigest() == asset["sha256"], path
         packed[key] = "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
-    assert expected - packed.keys() == {"item:frostbitecharm"}
+    assert expected <= packed.keys(), sorted(expected - packed.keys())
     return packed
 
 def pack_intro(root, html):
@@ -161,6 +161,6 @@ def embed(root, html):
     pattern = r'(<script id="art-embedded" type="application/json">).*?(</script>)'
     result, n = re.subn(pattern, lambda m: m[1] + json.dumps(packed, sort_keys=True, separators=(",", ":")) + m[2], html, flags=re.S)
     assert n == 1
-    print(f"Embedded {len(packed) - len(intro) - len(weapons) - len(splash)} verified game images and {len(intro)} introduction layers; Frostbite Charm retains its fallback.")
+    print(f"Embedded {len(packed) - len(intro) - len(weapons) - len(splash)} verified game images and {len(intro)} introduction layers.")
     print(f"Embedded {len(weapons)} verified weapon illustrations and {len(splash)} startup splash layers.")
     return result

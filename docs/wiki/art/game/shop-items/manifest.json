@@ -3776,6 +3776,318 @@
       ],
       "bytes": 48263,
       "sha256": "dfae16b85159b50b85546a43f9d178587bf8193ef2e9c6fa4f9a128007f50bb3"
+    },
+    {
+      "key": "items/armor-piercer",
+      "category": "item",
+      "name": "Armor Piercer",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/armor-piercer.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/armor_piercing_rounds_psd.vtex_c",
+      "match_basis": "Shop texture cross-checked against item data and legacy names",
+      "mapping_reference": "https://deadlock.wiki/Module:Icon/data",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 32692,
+      "sha256": "fb8b9bfba84d74579dc36920f17d11fbf7bbcb4960abae055ca1c49461c60d41"
+    },
+    {
+      "key": "items/ballistic-enchantment",
+      "category": "item",
+      "name": "Ballistic Enchantment",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/ballistic-enchantment.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/alchemical_seal_psd.vtex_c",
+      "match_basis": "Shop texture cross-checked against item data and legacy names",
+      "mapping_reference": "https://dldb.gg/item/ballistic-enchantment/",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 37711,
+      "sha256": "8df84b5b9e8ace555021bf52d38a2592f7dd6a4a5fa2bc7e34e96b7bcdd81a02"
+    },
+    {
+      "key": "items/compress-cooldown",
+      "category": "item",
+      "name": "Compress Cooldown",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/compress-cooldown.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/improved_cooldown_psd.vtex_c",
+      "match_basis": "Shop texture cross-checked against item data and legacy names",
+      "mapping_reference": "https://dldb.gg/item/compress-cooldown/",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 50891,
+      "sha256": "3269bec492205a281b7479eae546c3f577f7a362a7d0993d872dcb750bc108b1"
+    },
+    {
+      "key": "items/cursed-relic",
+      "category": "item",
+      "name": "Cursed Relic",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/cursed-relic.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/curse_psd.vtex_c",
+      "match_basis": "Shop texture cross-checked against item data and legacy names",
+      "mapping_reference": "https://dldb.gg/item/cursed-relic/",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 32586,
+      "sha256": "1ba97ee14c3217c78f7459f61aaaf4cc01501589ce65f3b6f3e58f6d4614840b"
+    },
+    {
+      "key": "items/extended-magazine",
+      "category": "item",
+      "name": "Extended Magazine",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/extended-magazine.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/basic_magazine_psd.vtex_c",
+      "match_basis": "Shop texture cross-checked against item data and legacy names",
+      "mapping_reference": "https://dldb.gg/item/extended-magazine/",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 43392,
+      "sha256": "7bc5c29d472b426fe934101b5321086d1f98dbcffa565c65a53d3e3fff0e8b5e"
+    },
+    {
+      "key": "items/extra-spirit",
+      "category": "item",
+      "name": "Extra Spirit",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/extra-spirit.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/extra_spirit_psd.vtex_c",
+      "match_basis": "Shop texture cross-checked against item data and legacy names",
+      "mapping_reference": "https://dldb.gg/item/extra-spirit/",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 50266,
+      "sha256": "162a7f1da10af393f0da109a8b88f74fd856858f2e7c707c72e0639402cd6f6e"
+    },
+    {
+      "key": "items/frostbite-charm",
+      "category": "item",
+      "name": "Frostbite Charm",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/frostbite-charm.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/brawl/frostbite_psd.vtex_c",
+      "match_basis": "Shop texture cross-checked against item data and legacy names",
+      "mapping_reference": "https://deadlock.wiki/Frostbite_Charm",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 76717,
+      "sha256": "942d6498681c83b3381b97770ac2d345b462f8d6b281e7c754cbff2b7dffb05a"
+    },
+    {
+      "key": "items/mystic-expansion",
+      "category": "item",
+      "name": "Mystic Expansion",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/mystic-expansion.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/mystic_reach_psd.vtex_c",
+      "match_basis": "Shop texture cross-checked against item data and legacy names",
+      "mapping_reference": "https://dldb.gg/item/mystic-expansion/",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 56365,
+      "sha256": "55213aa7ca8e7584f46356c822f4b72a6a32565e741c7a2f32103eb987f740b6"
+    },
+    {
+      "key": "items/mystic-regeneration",
+      "category": "item",
+      "name": "Mystic Regeneration",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/mystic-regeneration.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/mystic_regen_psd.vtex_c",
+      "match_basis": "Shop texture cross-checked against item data and legacy names",
+      "mapping_reference": "https://dldb.gg/item/mystic-regeneration/",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 39647,
+      "sha256": "70bab9218eb0205c32330c3752bf493a375f62a4be81233ef5b0cffaa9d46b4e"
+    },
+    {
+      "key": "items/recharging-rush",
+      "category": "item",
+      "name": "Recharging Rush",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/recharging-rush.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/recharging_rounds_psd.vtex_c",
+      "match_basis": "Shop texture cross-checked against item data and legacy names",
+      "mapping_reference": "https://dldb.gg/item/recharging-rush/",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 40942,
+      "sha256": "3898c7744452484b885bc082132d61d25169ee5c809089ecd5b8b18e122378de"
+    },
+    {
+      "key": "items/silence-wave",
+      "category": "item",
+      "name": "Silence Wave",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/silence-wave.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/spirit/silence_glyph_psd.vtex_c",
+      "match_basis": "Shop texture cross-checked against item data and legacy names",
+      "mapping_reference": "https://dldb.gg/item/silence-wave/",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 43535,
+      "sha256": "fc60d187838784e11bb09c14da97b023a78dd2d702941cb155321bb152b9f286"
+    },
+    {
+      "key": "items/spirit-shredder",
+      "category": "item",
+      "name": "Spirit Shredder",
+      "hero": null,
+      "path": "docs/wiki/art/game/shop-items/spirit-shredder.png",
+      "source": "https://store.steampowered.com/app/1422450/",
+      "source_page": "https://store.steampowered.com/app/1422450/",
+      "credit": "Valve Corporation",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "steam_build": "27330758",
+      "steam_archive": "game/citadel/pak01_dir.vpk",
+      "steam_asset_path": "panorama/images/items/weapon/spirit_shredder_bullets_psd.vtex_c",
+      "match_basis": "Shop texture cross-checked against item data and legacy names",
+      "mapping_reference": "https://deadlock.wiki/Module:Icon/data",
+      "source_dimensions": [
+        200,
+        200
+      ],
+      "dimensions": [
+        200,
+        200
+      ],
+      "bytes": 59631,
+      "sha256": "07a1c5f9dee7219ea757073691345ffbc2ca8c91a986790dbc74c9d93bbb7180"
     }
   ]
 }
