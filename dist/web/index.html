@@ -2221,10 +2221,10 @@ html.companion-reduce-motion .dc-intro,html.art-disabled .dc-intro{display:none!
 @media print{.dc-intro{display:none!important}}
 
 </style><style data-fx-src>
+#nav a[aria-current="page"]{background:#e5dbc4;color:#191b19}
 html:not(.art-disabled) #nav [data-nav="heroes"] > span[aria-hidden]{display:inline-block;width:23px;height:23px;font-size:0;background:currentColor;mask:var(--dc-media-menu_heroes) center/contain no-repeat}
 html:not(.art-disabled) #nav [data-nav="learn"] > span[aria-hidden]{display:inline-block;width:23px;height:23px;font-size:0;background:currentColor;mask:var(--dc-media-menu_learn) center/contain no-repeat}
 html:not(.art-disabled) #nav [data-nav="compare"] > span[aria-hidden]{display:inline-block;width:23px;height:23px;font-size:0;background:currentColor;mask:var(--dc-media-hero_grid) center/contain no-repeat}
-html:not(.art-disabled) #nav [aria-current="page"]{background-image:linear-gradient(#171d20a8,#171d20a8),var(--dc-media-nav_bg_01);background-size:100% 100%;color:#fff4d5}
 html:not(.art-disabled) button.star[data-star]{font-size:0!important;display:grid;place-content:center}
 html:not(.art-disabled) button.star[data-star][aria-pressed="true"]::before{content:"";width:21px;height:21px;background:currentColor;mask:var(--dc-media-icon_star) center/contain no-repeat}
 html:not(.art-disabled) button.star[data-star][aria-pressed="false"]::before{content:"";width:21px;height:21px;background:currentColor;mask:var(--dc-media-icon_star_outline) center/contain no-repeat}
@@ -8116,13 +8116,47 @@ Object.assign(window.CompanionSoundData,{"title": "audio/companion-title.mp3", "
     clearTimeout(timer);
     if (title) { clearInterval(fades.get(title)); title.pause(); title = null; }
   }
+  // Two reusable players. Crossfade the final four seconds into the next pass.
+  const HOME_VOLUME = .085, OVERLAP = 4;
+  let standby, mixTimer, mixing = false;
+  function pauseRoom() {
+    clearInterval(mixTimer);
+    mixTimer = undefined;
+    room?.pause();
+    standby?.pause();
+  }
+  function playRoom(player) {
+    player.play()?.catch(() => { if (player === room) pauseRoom(); });
+  }
+  function mixRoom() {
+    const remaining = room.duration - room.currentTime;
+    if (!Number.isFinite(remaining) || remaining > OVERLAP) return;
+    if (!mixing) {
+      standby ||= new Audio(data().ambience);
+      standby.volume = 0;
+      standby.currentTime = 0;
+      mixing = true;
+      playRoom(standby);
+    }
+    const phase = Math.min(1, Math.max(0, 1 - remaining / OVERLAP)) * Math.PI / 2;
+    room.volume = HOME_VOLUME * Math.cos(phase);
+    standby.volume = HOME_VOLUME * Math.sin(phase);
+    if (room.ended || remaining <= .025) {
+      room.pause();
+      [room, standby] = [standby, room];
+      room.volume = HOME_VOLUME;
+      mixing = false;
+      if (room.paused) playRoom(room);
+    }
+  }
   function ambient() {
     if (!on || !prefs.ambience || intro || document.hidden || !data().ambience ||
-        !['', '#', '#home'].includes(location.hash)) { room?.pause(); return; }
+        !['', '#', '#home'].includes(location.hash)) { pauseRoom(); return; }
     room ||= new Audio(data().ambience);
-    room.loop = true;
-    room.volume = .085;
-    if (room.paused) room.play()?.catch(() => {});
+    if (!mixing) room.volume = HOME_VOLUME;
+    if (room.paused) playRoom(room);
+    if (mixing && standby.paused) playRoom(standby);
+    mixTimer ??= setInterval(mixRoom, 50);
   }
   window.addEventListener('companion-splash', ({detail}) => {
     if (detail.phase === 'begin') {
@@ -8143,7 +8177,7 @@ Object.assign(window.CompanionSoundData,{"title": "audio/companion-title.mp3", "
     } else if (detail.phase === 'leaving') stopTitle();
   });
   window.addEventListener('hashchange', ambient);
-  window.addEventListener('pagehide', () => { stopTitle(); room?.pause(); });
+  window.addEventListener('pagehide', () => { stopTitle(); pauseRoom(); });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { stopTitle(); for (const a of cache.values()) a.pause(); }
     ambient();
@@ -9497,7 +9531,7 @@ window.DeadlockHandbookSources={
 <script data-fx-src>
 /* Startup splash: a short title card shown once when the companion loads, in the spirit
    of the game's own title screen: a random city scene with the Deadlock emblem and wordmark.
-   An optional hero layer (a random favorite, or any hero) is enabled; see SHOW_HERO.
+   An optional hero layer (a random favorite, or any hero) can be enabled in Settings.
    Temporary and additive: it never changes routing, state or the page underneath, and it
    reuses the hero introduction's character layers (no duplicate art).
    Injected nodes carry data-fx so the offline-copy export strips them. */
@@ -9518,7 +9552,10 @@ window.DeadlockHandbookSources={
   // The hero layer is switched off for now: about half the character layers carry their
   // backdrop shards, which read as pasted-on boxes over a city scene. With it off the card
   // is the centred title lockup over the scene. Set true to bring the hero back.
-  const SHOW_HERO = true;
+  const SHOW_HERO = false;
+  const CHARACTER_KEY = 'deadlock-splash-character';
+  let character = SHOW_HERO;
+  try { character = root.localStorage.getItem(CHARACTER_KEY) === 'true'; } catch {}
   const ART = '../docs/wiki/art/startup-splash/web/';
   // Splash backgrounds (keys embedded in the standalone; repository copies when run from src/).
   const SCENES = ['gothic', 'slums', 'skyline', 'times-square', 'plaza', 'monochrome'];
@@ -9711,7 +9748,7 @@ window.DeadlockHandbookSources={
     const heroes = root.CompanionHeroIntro?.HEROES || {};
     const byNorm = new Map(app.heroes().map(h => [norm(h.name), h.id]));
     const available = Object.keys(heroes).map(n => byNorm.get(n)).filter(Boolean);
-    const heroId = SHOW_HERO ? pickHero(app.favorites(), available) : null, scene = pickScene();
+    const heroId = character ? pickHero(app.favorites(), available) : null, scene = pickScene();
     const h = app.heroes().find(x => x.id === heroId), n = h ? norm(h.name) : null, cfg = n ? heroes[n] : null;
     const a = { root: null, anims: [], timers: [], start: performance.now(), leaving: false, hero: heroId, scene };
     last.hero = heroId; last.scene = scene;
@@ -9756,6 +9793,15 @@ window.DeadlockHandbookSources={
     s.setAttribute('aria-label', 'Startup splash');
     s.setAttribute('aria-checked', String(enabled()));
     row('Startup splash', s);
+    const figure = button('', () => {
+      character = !character;
+      try { root.localStorage.setItem(CHARACTER_KEY, String(character)); } catch {}
+      figure.setAttribute('aria-checked', String(character));
+    }, 'ux-switch');
+    figure.setAttribute('role', 'switch');
+    figure.setAttribute('aria-label', 'Show character on intro');
+    figure.setAttribute('aria-checked', String(character));
+    row('Show character on intro', figure);
     const replay = button('Replay', () => {
       if (!enabled() || !artIsOn()) return;
       replay.closest('dialog')?.close();
