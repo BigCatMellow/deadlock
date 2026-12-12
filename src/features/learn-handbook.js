@@ -150,6 +150,10 @@
     const c=make('details','chapter hb-lesson');c.id=lesson.id;c.dataset.lessonGroup=lesson.group;
     const summary=make('summary','hb-title');summary.append(make('span','',lesson.title));
     const body=make('div','chapter-body hb-body');body.innerHTML=markdown(lesson.source);
+    const example=[...body.querySelectorAll('p > strong')].find(el=>
+      el.textContent==='M1' && el.nextSibling?.textContent?.startsWith(' means Mouse Button 1'));
+    const input=example && window.CompanionNativeUI?.icon('m1','native-learn-glyph');
+    if(input)example.before(input);
     if(lesson.id==='reference-quiz'){
       const key=[...body.querySelectorAll('h3')].find(h=>h.textContent==='Answer key');
       if(key){const answer=make('div','hb-answer');let next=key.nextElementSibling;while(next){const current=next;next=next.nextElementSibling;answer.append(current)}key.after(answer);answer.hidden=true;const reveal=btn('Show answer key',()=>{answer.hidden=!answer.hidden;reveal.textContent=answer.hidden?'Show answer key':'Hide answer key';reveal.setAttribute('aria-expanded',String(!answer.hidden))});reveal.setAttribute('aria-expanded','false');key.after(reveal)}

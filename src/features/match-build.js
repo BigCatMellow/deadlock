@@ -147,6 +147,7 @@
     const toggle = focusControl(button(owned ? 'Undo' : 'Bought', () => {
       mark(item.name,hero,stages,art.querySelector('img')?.currentSrc || '',owned ? 'add' : 'next');
     },'qb-bought mb-toggle', (owned ? 'Undo purchase of ' : 'Mark bought: ') + item.name), mode==='next'?'next':'buy-'+item.id);
+    if (!owned) window.CompanionNativeUI?.button(toggle,'buy');
     toggle.dataset.matchName = item.name;
     toggle.dataset.tipOwn = '';
     toggle.setAttribute('aria-pressed', String(owned));
@@ -254,6 +255,7 @@
       edit = !edit;
       render('edit');
     },'',edit ? 'Done editing queue' : ''),'edit');
+    window.CompanionNativeUI?.button(toggleEdit,'edit');
     toggleEdit.setAttribute('aria-pressed',String(edit));
     head.append(node('h3','','Quick Buy'),toggleEdit);
     queue.append(head);

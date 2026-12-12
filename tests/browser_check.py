@@ -542,6 +542,10 @@ with sync_playwright() as p:
         filters.get_by_role("button", name="Fire rate", exact=True).click()
         filters.get_by_role("button", name="Spirit", exact=True).click()
         fire = filters.get_by_role("button", name="Fire rate", exact=True)
+        for name, key in [("Fire rate","fire"), ("Ammo / reload","ammo"), ("Anti-heal","antiheal")]:
+            control = filters.get_by_role("button", name=name, exact=True)
+            assert control.locator(f'[data-native-glyph="{key}"][aria-hidden="true"]').count() == 1
+        assert filters.get_by_role("button", name="Resistances / defense", exact=True).locator(".native-ui-glyph").count() == 0
         assert fire.is_disabled()
         assert fire.get_attribute("aria-pressed") == "false"
         assert float(fire.evaluate("e => getComputedStyle(e).opacity")) <= 0.5
@@ -647,6 +651,8 @@ with sync_playwright() as p:
         page.wait_for_function("location.hash==='#learn/fundamentals-8'")
         page.locator("#fundamentals-8:visible").wait_for()
         assert page.locator("#chapters .chapter").count() == 28
+        glyph = page.locator('#chapters [data-native-glyph="m1"][aria-hidden="true"]')
+        assert glyph.count() == 1 and "Mouse Button 1" in glyph.evaluate("n=>n.parentElement.textContent")
         # Every supplied diagram has a purpose-built, offline-capable representation.
         assert page.locator("#chapters .hb-visual").count() == 14
         assert page.locator("#chapters .hb-diagram pre").count() == 0
@@ -761,6 +767,10 @@ with sync_playwright() as p:
         queue = page.locator(".qb-shop")
         queue.wait_for()
         assert queue.get_by_role("heading", name="Quick Buy").is_visible()
+        page.evaluate("artSet(true)")
+        assert queue.get_by_role("button", name="Edit queue").evaluate("b => getComputedStyle(b, '::before').maskImage.includes('data:image/webp')")
+        assert queue.locator(".qb-item.is-next .qb-bought").evaluate("b => getComputedStyle(b, '::before').maskImage.includes('data:image/webp')")
+        page.evaluate("artSet(false)")
         assert queue.locator(".qb-item:visible").count() == 3
         assert queue.locator(".qb-item.is-next").get_attribute("data-item-id") == "rapid-rounds"
         assert queue.locator(".qb-more").count() == 1
@@ -787,6 +797,8 @@ with sync_playwright() as p:
         match_tile.click()
         tip.wait_for(state="visible")
         assert tip.locator("h3").text_content() == match_tile.get_attribute("data-item")
+        assert tip.locator('dt [data-native-glyph="fire"][aria-hidden="true"]').count() == 1
+        assert tip.locator("dd", has_text="+9%").count() == 1
         page.mouse.move(1, 1)
         page.wait_for_timeout(400)
         assert tip.is_visible(), "details closed when the mouse left the card"

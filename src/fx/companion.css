@@ -1754,3 +1754,44 @@ html.art-disabled #profile :is(.qb-stat-icon,.qb-item-art){display:none}
   #profile .qb-root .mb-answer{grid-template-columns:minmax(0,1fr)}
   #profile .qb-root .mb-answer .mb-answer-card{width:100%}
 }
+
+
+/* Glyphs supplement the existing labels and keep their active-state contrast. */
+.native-ui-glyph{
+  display:inline-block;width:1.14em;height:1.14em;flex:none;background:currentColor;
+  mask:var(--native-ui-image) center/contain no-repeat
+}
+html.art-disabled .native-ui-glyph{display:none}
+#ux-item-filters .ux-item-filter-options button:has(.native-filter-glyph){gap:.42em}
+#companion-item-tooltip .tip-stats dt:has(.native-stat-glyph){display:flex;align-items:center;gap:.42em}
+#learn .native-learn-glyph{width:1.42em;height:1.42em;vertical-align:middle;margin-inline-end:.4em}
+
+/* These two match controls use the game's brush-edged button silhouettes. */
+@supports (mask: url("") center/contain no-repeat){
+  html:not(.art-disabled) #profile .qb-root [data-native-button]{
+    position:relative;isolation:isolate;border:0!important;border-radius:999px!important;
+    background:transparent!important;color:var(--fg);padding-inline:14px!important;
+    font-family:var(--game-head);letter-spacing:.035em
+  }
+  html:not(.art-disabled) #profile .qb-root .qb-item .qb-bought.mb-toggle[data-native-button]{
+    background:transparent!important;min-width:76px!important
+  }
+  html:not(.art-disabled) #profile .qb-root .qb-item.is-next .qb-bought.mb-toggle[data-native-button]{
+    background:transparent!important;color:var(--game-active-text)
+  }
+  html:not(.art-disabled) #profile .qb-root [data-native-button]::before{
+    content:"";position:absolute;inset:1px;z-index:-1;pointer-events:none;
+    mask:var(--native-ui-image) center/100% 100% no-repeat
+  }
+  html:not(.art-disabled) #profile .qb-root [data-native-button="buy"]::before{background:var(--game-active)}
+  html:not(.art-disabled) #profile .qb-root .qb-item:not(.is-next) [data-native-button="buy"]{
+    color:var(--game-active-text)
+  }
+  html:not(.art-disabled) #profile .qb-root [data-native-button="edit"]::before{background:var(--fg);opacity:.58}
+  html:not(.art-disabled) #profile .qb-root [data-native-button="edit"]:is(:hover,[aria-pressed="true"])::before{
+    background:var(--accent);opacity:1
+  }
+  html:not(.art-disabled) #profile .qb-root [data-native-button="buy"]:hover::before{
+    background:color-mix(in srgb,var(--game-active) 90%,var(--fg))
+  }
+}

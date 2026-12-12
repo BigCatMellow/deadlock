@@ -69,7 +69,13 @@
       const stats=item.stats;
       if(stats){
         const list=node('dl','tip-stats');
-        for(const [value,label] of stats){list.append(node('dt','',label),node('dd','',value))}
+        for(const [value,label] of stats){
+          const term=node('dt','',label);
+          const key=label==='Fire rate'?'fire':label==='Max ammo'?'ammo':'';
+          const glyph=window.CompanionNativeUI?.icon(key,'native-stat-glyph');
+          if(glyph)term.prepend(glyph);
+          list.append(term,node('dd','',value));
+        }
         tip.append(list);
         const verified = new Date(item.statsVerifiedOn + 'T00:00:00Z');
         tip.append(node('p','tip-note','Default stats · '+statDate.format(verified)+' snapshot'));
