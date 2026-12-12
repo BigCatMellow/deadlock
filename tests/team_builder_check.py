@@ -45,11 +45,14 @@ with sync_playwright() as p:
         mine = page.locator("#team .tb-side").first.locator(".tb-strip[data-hero]")
         check(mine.evaluate_all("s => s.map(x => x.dataset.hero)") == ["haze", "wraith", "vindicta"], f"{tag} your team is saved in pick order")
         check(mine.first.locator(".tb-fig").count() == 1 and mine.first.locator(".tb-role").inner_text().strip().lower() == "diver", f"{tag} strip shows the figure and role")
+        check(mine.locator('img[data-art^="hero-icon:"]').count() == 0, f"{tag} VS portraits stay unchanged")
+        check(page.locator('#team .tb-card:not(.is-enemy) .tb-face img[data-art^="hero-icon:"]').count() > 0, f"{tag} suggestions use hero icons")
         needs = page.locator("#team .tb-card").first.inner_text().lower()
         check("no healing" in needs and "mostly gun" in needs, f"{tag} gaps: no healing, mostly gun")
         # Picker: suggestions for your team, favorites starred, recent playtests along the bottom.
         page.locator("#team .tb-side").first.locator(".tb-strip").first.click()
         page.locator("#ux-team").wait_for(state="visible")
+        page.locator('#ux-team .ux-team-pick img.ready[data-art^="hero-icon:"]').first.wait_for()
         sug = page.locator("#ux-team .ux-team-pick.is-suggested")
         check(1 <= sug.count() <= 6 and sug.first.locator(".ux-team-suggest").inner_text().strip().lower() == "suggested", f"{tag} picker frames suggested heroes")
         tiles = page.locator("#ux-team .ux-team-pick").evaluate_all("bs => bs.map(b => b.classList.contains('is-suggested'))")
@@ -79,6 +82,7 @@ with sync_playwright() as p:
         page.locator("#ux-team .ux-dialog-footer button", has_text="Done").click()
         page.locator("#ux-team").wait_for(state="hidden")
         against = page.locator("#team .tb-card.is-enemy")
+        check(against.locator('.tb-face img[data-art^="hero-icon:"]').count() > 0, f"{tag} enemy advice uses hero icons")
         check(against.locator(".tb-line").count() >= 1 and against.locator(".tb-item").count() >= 1, f"{tag} Against them names threats and an item")
         check(against.locator(".tb-bring .tb-add-face").count() >= 1, f"{tag} Against them offers heroes to bring")
         # Shared with Builds.

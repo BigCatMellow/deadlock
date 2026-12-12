@@ -2221,10 +2221,10 @@ html.companion-reduce-motion .dc-intro,html.art-disabled .dc-intro{display:none!
 @media print{.dc-intro{display:none!important}}
 
 </style><style data-fx-src>
+#nav a[aria-current="page"]{background:#e5dbc4;color:#191b19}
 html:not(.art-disabled) #nav [data-nav="heroes"] > span[aria-hidden]{display:inline-block;width:23px;height:23px;font-size:0;background:currentColor;mask:var(--dc-media-menu_heroes) center/contain no-repeat}
 html:not(.art-disabled) #nav [data-nav="learn"] > span[aria-hidden]{display:inline-block;width:23px;height:23px;font-size:0;background:currentColor;mask:var(--dc-media-menu_learn) center/contain no-repeat}
 html:not(.art-disabled) #nav [data-nav="compare"] > span[aria-hidden]{display:inline-block;width:23px;height:23px;font-size:0;background:currentColor;mask:var(--dc-media-hero_grid) center/contain no-repeat}
-html:not(.art-disabled) #nav [aria-current="page"]{background-image:linear-gradient(#171d20a8,#171d20a8),var(--dc-media-nav_bg_01);background-size:100% 100%;color:#fff4d5}
 html:not(.art-disabled) button.star[data-star]{font-size:0!important;display:grid;place-content:center}
 html:not(.art-disabled) button.star[data-star][aria-pressed="true"]::before{content:"";width:21px;height:21px;background:currentColor;mask:var(--dc-media-icon_star) center/contain no-repeat}
 html:not(.art-disabled) button.star[data-star][aria-pressed="false"]::before{content:"";width:21px;height:21px;background:currentColor;mask:var(--dc-media-icon_star_outline) center/contain no-repeat}
@@ -2492,6 +2492,10 @@ html:not(.art-disabled) .ux-hero[data-hero="yamato"]:has([data-star][aria-presse
 html:not(.art-disabled) .profile-head:has([data-star="yamato"]){background-image:linear-gradient(90deg,#101619ee,#10161978),var(--dc-media-bg-yamato);background-size:cover;background-position:center}
 html:not(.art-disabled) .ux-hero[data-hero="yamato"] .ux-card-stage{background-image:linear-gradient(90deg,#101619ee,#10161978),var(--dc-media-bg-yamato);background-size:cover}
 html:not(.art-disabled) .ux-hero-open{position:relative}
+
+/* Use the full transparent head in small slots. VS strips retain their existing portraits. */
+#team .tb-face .hero-art img,#ux-team .ux-team-pick .hero-art img{object-fit:contain;object-position:center;padding:2px;box-sizing:border-box}
+#team .tb-face .hero-art:has(img.ready) .art-fallback,#ux-team .ux-team-pick .hero-art:has(img.ready) .art-fallback{visibility:hidden}
 
 </style>
 <style data-fx-src>
@@ -5165,7 +5169,10 @@ function safeArtUrl(x){try{let u=new URL(x);return u.protocol==='https:'&&(['ass
 function artAdd(key,...values){let arr=artMap.get(key)||[];for(let v of values.flat()){let u=safeArtUrl(v);if(u&&!arr.includes(u))arr.push(u)}if(arr.length)artMap.set(key,arr)}
 // Official name logo (embedded SVG, or the repository copy from src/); the typed name stays as hidden text.
 function heroName(h){const e=artEmbedded['intro-name:'+artNorm(h.name)],src=embeddedSvg(e)?e:'../docs/wiki/art/hero-wordmarks/'+h.id+'/name.svg';return `<span class="hero-name"><img class="hero-name-img" src="${esc(src)}" alt="" aria-hidden="true" onload="const r=this.naturalWidth/this.naturalHeight||3;this.style.setProperty('--name-isr',(1/Math.sqrt(r)).toFixed(3));this.classList.add('ready');this.classList.toggle('tall',r<2.6)" onerror="this.remove()"><span class="hero-name-text">${esc(h.name)}</span></span>`}
-function heroArt(h,large=false,profile=false){return `<div class="hero-art ${large?'large':'small'}${profile?' profile-illustration':''}"><span class="art-fallback">${esc(h.name[0])}</span><img data-art="${artKey(profile?'profile':'hero',h.name)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>`}
+function teamIcon(h){
+  return heroArt(h,false,false,'hero-icon');
+}
+function heroArt(h,large=false,profile=false,kind='hero'){return `<div class="hero-art ${large?'large':'small'}${profile?' profile-illustration':''}"><span class="art-fallback">${esc(h.name[0])}</span><img data-art="${artKey(profile?'profile':kind,h.name)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>`}
 function itemArt(i){return `<span class="item-art ${i.color.toLowerCase()}"><span class="art-fallback" aria-hidden="true">${i.tier===5?'L':i.tier}</span><img data-art="${artKey('item',i.id)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>`}
 let artOn=true;try{artOn=localStorage.getItem('deadlock-art-enabled')!=='false'}catch(e){}
 let artGeneration=0,artLoading=null,artCatalogReady=false;
@@ -5173,6 +5180,7 @@ const loadedArt=new Map(),artFailures=new Set();
 function artUpdateStatus(message){let el=document.getElementById('artStatus');if(el)el.textContent=message}
 function artCandidates(k){
   const own=[...(embeddedArt(artEmbedded[k])?[artEmbedded[k]]:[]),...(artOn?(artMap.get(k)||[]):[])];
+  if(k.startsWith('hero-icon:'))return [...new Set([...own,...artCandidates('hero:'+k.slice(10))])];
   if(k.startsWith('profile:'))return [...new Set([...own,...artCandidates('hero:'+k.slice(8))])];
   return own;
 }
@@ -6463,11 +6471,11 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     board.append(side('Your team', mine, 'mine'), vs, side('Enemy team', enemy, 'enemy'));
     // Notes: your gaps, and what to buy against them.
     const notes = el('div', 'tb-notes');
-    const face = id => { const f = el('span', 'tb-face'); f.innerHTML = heroArt(H.get(id)); return f; };
+    const face = id => { const f = el('span', 'tb-face'); f.innerHTML = teamIcon(H.get(id)); return f; };
     // A suggested hero's face adds them to your team.
     const add = (id, why) => {
       const b = el('button', 'tb-face tb-add-face'); b.type = 'button'; b.dataset.hero = id;
-      b.innerHTML = heroArt(H.get(id)) + '<span class="tb-plus" aria-hidden="true">+</span>';
+      b.innerHTML = teamIcon(H.get(id)) + '<span class="tb-plus" aria-hidden="true">+</span>';
       const full = mine.length >= SIZE;
       b.disabled = full;
       b.title = H.get(id).name + ' · ' + why;
@@ -7405,7 +7413,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       const first=suggest?suggest(picked.slice()):new Map(),rank=h=>first.has(h.id)?0:favs.has(h.id)?1:2;
       for(const h of heroes.filter(x=>matches(q,heroText(x))).map((h,i)=>[h,i]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(x=>x[0])){
         const b=button('',()=>{if(picked.includes(h.id))picked=picked.filter(x=>x!==h.id);else if(picked.length<max)picked.push(h.id);sync()},'ux-team-pick');
-        b.dataset.hero=h.id;b.dataset.name=h.name;b.innerHTML=heroArt(h)+'<span>'+esc(h.name)+'</span>'+(out.has(h.id)?'<small class="ux-team-busy">Banned</small>':busy.has(h.id)?'<small class="ux-team-busy">Other team</small>':'');
+        b.dataset.hero=h.id;b.dataset.name=h.name;b.innerHTML=teamIcon(h)+'<span>'+esc(h.name)+'</span>'+(out.has(h.id)?'<small class="ux-team-busy">Banned</small>':busy.has(h.id)?'<small class="ux-team-busy">Other team</small>':'');
         if(favs.has(h.id)){const st=el('span','ux-team-star');st.textContent='★';st.setAttribute('aria-hidden','true');b.append(st)}
         const f=feel?feel(h.id):null;
         if(f){const m=el('span','ux-team-feel'+(f.score>=7?' is-good':f.score<5?' is-bad':''));m.setAttribute('aria-hidden','true');m.style.setProperty('--v',String(f.score/10));m.textContent=f.score.toFixed(1);b.append(m);b.dataset.feel='you rated '+f.score.toFixed(1)+' out of 10 lately'}
@@ -8116,13 +8124,47 @@ Object.assign(window.CompanionSoundData,{"title": "audio/companion-title.mp3", "
     clearTimeout(timer);
     if (title) { clearInterval(fades.get(title)); title.pause(); title = null; }
   }
+  // Two reusable players. Crossfade the final four seconds into the next pass.
+  const HOME_VOLUME = .085, OVERLAP = 4;
+  let standby, mixTimer, mixing = false;
+  function pauseRoom() {
+    clearInterval(mixTimer);
+    mixTimer = undefined;
+    room?.pause();
+    standby?.pause();
+  }
+  function playRoom(player) {
+    player.play()?.catch(() => { if (player === room) pauseRoom(); });
+  }
+  function mixRoom() {
+    const remaining = room.duration - room.currentTime;
+    if (!Number.isFinite(remaining) || remaining > OVERLAP) return;
+    if (!mixing) {
+      standby ||= new Audio(data().ambience);
+      standby.volume = 0;
+      standby.currentTime = 0;
+      mixing = true;
+      playRoom(standby);
+    }
+    const phase = Math.min(1, Math.max(0, 1 - remaining / OVERLAP)) * Math.PI / 2;
+    room.volume = HOME_VOLUME * Math.cos(phase);
+    standby.volume = HOME_VOLUME * Math.sin(phase);
+    if (room.ended || remaining <= .025) {
+      room.pause();
+      [room, standby] = [standby, room];
+      room.volume = HOME_VOLUME;
+      mixing = false;
+      if (room.paused) playRoom(room);
+    }
+  }
   function ambient() {
     if (!on || !prefs.ambience || intro || document.hidden || !data().ambience ||
-        !['', '#', '#home'].includes(location.hash)) { room?.pause(); return; }
+        !['', '#', '#home'].includes(location.hash)) { pauseRoom(); return; }
     room ||= new Audio(data().ambience);
-    room.loop = true;
-    room.volume = .085;
-    if (room.paused) room.play()?.catch(() => {});
+    if (!mixing) room.volume = HOME_VOLUME;
+    if (room.paused) playRoom(room);
+    if (mixing && standby.paused) playRoom(standby);
+    mixTimer ??= setInterval(mixRoom, 50);
   }
   window.addEventListener('companion-splash', ({detail}) => {
     if (detail.phase === 'begin') {
@@ -8143,7 +8185,7 @@ Object.assign(window.CompanionSoundData,{"title": "audio/companion-title.mp3", "
     } else if (detail.phase === 'leaving') stopTitle();
   });
   window.addEventListener('hashchange', ambient);
-  window.addEventListener('pagehide', () => { stopTitle(); room?.pause(); });
+  window.addEventListener('pagehide', () => { stopTitle(); pauseRoom(); });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { stopTitle(); for (const a of cache.values()) a.pause(); }
     ambient();
@@ -9497,7 +9539,7 @@ window.DeadlockHandbookSources={
 <script data-fx-src>
 /* Startup splash: a short title card shown once when the companion loads, in the spirit
    of the game's own title screen: a random city scene with the Deadlock emblem and wordmark.
-   An optional hero layer (a random favorite, or any hero) is enabled; see SHOW_HERO.
+   An optional hero layer (a random favorite, or any hero) can be enabled in Settings.
    Temporary and additive: it never changes routing, state or the page underneath, and it
    reuses the hero introduction's character layers (no duplicate art).
    Injected nodes carry data-fx so the offline-copy export strips them. */
@@ -9518,7 +9560,10 @@ window.DeadlockHandbookSources={
   // The hero layer is switched off for now: about half the character layers carry their
   // backdrop shards, which read as pasted-on boxes over a city scene. With it off the card
   // is the centred title lockup over the scene. Set true to bring the hero back.
-  const SHOW_HERO = true;
+  const SHOW_HERO = false;
+  const CHARACTER_KEY = 'deadlock-splash-character';
+  let character = SHOW_HERO;
+  try { character = root.localStorage.getItem(CHARACTER_KEY) === 'true'; } catch {}
   const ART = '../docs/wiki/art/startup-splash/web/';
   // Splash backgrounds (keys embedded in the standalone; repository copies when run from src/).
   const SCENES = ['gothic', 'slums', 'skyline', 'times-square', 'plaza', 'monochrome'];
@@ -9711,7 +9756,7 @@ window.DeadlockHandbookSources={
     const heroes = root.CompanionHeroIntro?.HEROES || {};
     const byNorm = new Map(app.heroes().map(h => [norm(h.name), h.id]));
     const available = Object.keys(heroes).map(n => byNorm.get(n)).filter(Boolean);
-    const heroId = SHOW_HERO ? pickHero(app.favorites(), available) : null, scene = pickScene();
+    const heroId = character ? pickHero(app.favorites(), available) : null, scene = pickScene();
     const h = app.heroes().find(x => x.id === heroId), n = h ? norm(h.name) : null, cfg = n ? heroes[n] : null;
     const a = { root: null, anims: [], timers: [], start: performance.now(), leaving: false, hero: heroId, scene };
     last.hero = heroId; last.scene = scene;
@@ -9756,6 +9801,15 @@ window.DeadlockHandbookSources={
     s.setAttribute('aria-label', 'Startup splash');
     s.setAttribute('aria-checked', String(enabled()));
     row('Startup splash', s);
+    const figure = button('', () => {
+      character = !character;
+      try { root.localStorage.setItem(CHARACTER_KEY, String(character)); } catch {}
+      figure.setAttribute('aria-checked', String(character));
+    }, 'ux-switch');
+    figure.setAttribute('role', 'switch');
+    figure.setAttribute('aria-label', 'Show character on intro');
+    figure.setAttribute('aria-checked', String(character));
+    row('Show character on intro', figure);
     const replay = button('Replay', () => {
       if (!enabled() || !artIsOn()) return;
       replay.closest('dialog')?.close();

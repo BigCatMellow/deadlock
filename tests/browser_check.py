@@ -39,6 +39,11 @@ with sync_playwright() as p:
         assert page.locator("#home .hero-banner .primary").evaluate("(e)=>getComputedStyle(e).backgroundColor") == "rgb(229, 219, 196)"
         assert page.locator("head style[data-fx]").count() == 0
         page.wait_for_function("Boolean(window.CompanionUX)")
+        active = page.locator('#nav a[aria-current="page"]').first
+        assert active.evaluate("""el => {
+          const style = getComputedStyle(el);
+          return style.backgroundImage === 'none' && style.backgroundColor === 'rgb(229, 219, 196)';
+        }"""), "The active sidebar item uses a solid cream background"
         page.evaluate("artSet(false)")
         for route in ROUTES:
             page.evaluate("(r)=>go(r)", route)

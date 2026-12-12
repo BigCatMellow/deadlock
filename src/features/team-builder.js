@@ -216,11 +216,11 @@
     board.append(side('Your team', mine, 'mine'), vs, side('Enemy team', enemy, 'enemy'));
     // Notes: your gaps, and what to buy against them.
     const notes = el('div', 'tb-notes');
-    const face = id => { const f = el('span', 'tb-face'); f.innerHTML = heroArt(H.get(id)); return f; };
+    const face = id => { const f = el('span', 'tb-face'); f.innerHTML = teamIcon(H.get(id)); return f; };
     // A suggested hero's face adds them to your team.
     const add = (id, why) => {
       const b = el('button', 'tb-face tb-add-face'); b.type = 'button'; b.dataset.hero = id;
-      b.innerHTML = heroArt(H.get(id)) + '<span class="tb-plus" aria-hidden="true">+</span>';
+      b.innerHTML = teamIcon(H.get(id)) + '<span class="tb-plus" aria-hidden="true">+</span>';
       const full = mine.length >= SIZE;
       b.disabled = full;
       b.title = H.get(id).name + ' · ' + why;

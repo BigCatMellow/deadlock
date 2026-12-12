@@ -37,7 +37,7 @@ def ended(page, ms=6000):
 with sync_playwright() as p:
     browser = p.chromium.launch()
     for width, height in [(1440, 900), (390, 844)]:
-        ctx, page, errors = page_for(browser, width, height, favorites=["seven", "haze"])
+        ctx, page, errors = page_for(browser, width, height, favorites=["seven", "haze"], extra="localStorage.setItem('deadlock-splash-character','true');")
         page.goto(HTML + "#home")
         page.wait_for_function("window.__splash.some(d=>d.phase==='start')", timeout=4000)
         page.wait_for_timeout(1400)
@@ -95,6 +95,7 @@ with sync_playwright() as p:
     ctx, page, errors = page_for(browser, 1280, 800, favorites=[])
     page.goto(HTML + "#home")
     page.wait_for_function("window.__splash.some(d=>d.phase==='start')", timeout=4000)
+    check(page.locator(".dc-splash.is-solo").count() == 1 and page.locator(".dc-splash-art").count() == 0, "centered title without a character by default")
     page.mouse.click(640, 400)
     ended(page, 2000)
     end = page.evaluate("window.__splash.at(-1)")

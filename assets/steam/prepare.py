@@ -94,7 +94,7 @@ for key, name, seconds in [
     ("title","music/music_title_155bpm",5),
     ("navigation","ui/ui_menu_activate",0.55),
     ("draft","ui/hero_select",0.85),
-    ("ambience","music/music_menu_lp",16)]:
+    ("ambience","music/music_menu_lp",120)]:
     data = mp3(name, seconds)
     dest = "audio/companion-"+key+".mp3"
     (SRC/dest).write_bytes(data)
