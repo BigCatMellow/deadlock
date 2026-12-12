@@ -59,6 +59,28 @@ with sync_playwright() as p:
         check(mine.first.locator(".tb-fig").count() == 1 and mine.first.locator(".tb-role").inner_text().strip().lower() == "diver", f"{tag} strip shows the figure and role")
         check(mine.locator('img[data-art^="hero-icon:"]').count() == 0, f"{tag} VS portraits stay unchanged")
         check(page.locator('#team .tb-card:not(.is-enemy) .tb-face img[data-art^="hero-icon:"]').count() > 0, f"{tag} suggestions use hero icons")
+        if width == 1280:
+            for screen, height in [(1920,1080), (2560,1440), (3840,2160)]:
+                page.set_viewport_size({"width":screen,"height":height})
+                page.evaluate("() => document.fonts.ready")
+                metrics = page.evaluate("""() => {
+                  const box = s => document.querySelector(s).getBoundingClientRect();
+                  const card = box('#team .tb-pic'), empty = box('#team .is-enemy .tb-strip');
+                  const vs = box('#team .tb-vs');
+                  return [box('.layout').width,box('#nav').width,box('#team .tb-board').width,
+                          card.width,card.height,Math.abs(card.top-empty.top),
+                          Math.abs(vs.top+vs.height/2-card.top-card.height/2),
+                          document.documentElement.scrollWidth <= innerWidth];
+                }""")
+                layout, rail, board, portrait, tall, offset, vs_error, fits = metrics
+                print(f"{screen} desktop layout, rail, board, card, alignment: {metrics}")
+                check(abs(layout-min(screen*.86,2640))<2 and fits, f"{screen} wide layout stays within viewport")
+                check(abs(board-(layout-rail-2*min(80,screen*.025)))<3, f"{screen} team workspace uses available width")
+                check(offset<2 and vs_error<5, f"{screen} lineups and VS align when one team is empty")
+                check(abs(tall/portrait-22/9)<.05, f"{screen} portrait proportions preserved")
+                if screen == 2560:
+                    check(130 <= portrait <= 145 and 245 <= rail <= 255, "1440p wider portraits and sidebar")
+            page.set_viewport_size({"width":width,"height":860})
         check_icons("team needs", 2)
         needs = page.locator("#team .tb-card").first.inner_text().lower()
         check("no healing" in needs and "mostly gun" in needs, f"{tag} gaps: no healing, mostly gun")
