@@ -22,10 +22,10 @@
     const key=a.dataset.nav||'more',label=key==='draft'?'Draft':a.textContent.replace(a.querySelector('span')?.textContent||'','').trim();
     if(icons[key])a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[key]+'</svg>'+esc(label||'More');
   }
-  // Mobile bar: game art over the line glyphs, labels kept. Heroes, Team and Items change
+  // Navigation: game art over the line glyphs, labels kept. Heroes, Team and Items change
   // each visit (favorites first); the glyph stays as the fallback and when artwork is off.
-  (function mobileArt(){
-    const bar=document.querySelector('.ux-mobile-nav');if(!bar||!artOn)return;
+  (function navArt(){
+    if(!artOn)return;
     const G='../docs/wiki/art/',slug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
     const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
     const favs=typeof state!=='undefined'&&Array.isArray(state.favorites)?state.favorites:[];
@@ -34,7 +34,7 @@
     const gear=mix(['blood-tribute','cloak-of-opportunity','counterspell','cultist-sacrifice','electric-slippers','eternal-gift','express-shot','indomitable','juggernaut','rebuttal','runed-gauntlets','shadow-strike','spellbreaker','spellslinger','transcendent-cooldown','unstable-concoction'])[0];
     const portrait=h=>['hero-icon:'+artNorm(h.name),G+'game/heroes/'+slug(h.name)+'/icon.png'];
     const art={home:[['splash-emblem',G+'startup-splash/web/emblem.webp']],heroes:[portrait(pool[0])],items:[['item:'+artNorm(gear),G+'game/items/'+gear+'.png']],team:pool.slice(1,4).map(portrait)};
-    for(const a of bar.querySelectorAll('[data-nav]')){
+    for(const a of document.querySelectorAll('#nav a[data-nav],.ux-mobile-nav a[data-nav]')){
       const list=art[a.dataset.nav];if(!list)continue;
       const box=make('span','ux-nav-art'+(list.length>1?' is-group':''));box.setAttribute('aria-hidden','true');
       for(const [key,path] of list){

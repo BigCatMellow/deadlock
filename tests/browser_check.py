@@ -61,6 +61,16 @@ with sync_playwright() as p:
           return rect.top >= content.bottom - 1 && rect.bottom > innerHeight &&
             getComputedStyle(element).position !== 'fixed';
         }"""), "The footer follows the shop contents when the page scrolls"
+        page.evaluate("go('home')")
+        nav = page.locator("#nav" if width > 760 else ".ux-mobile-nav")
+        active_nav = nav.locator('[data-nav="home"]')
+        inactive_nav = nav.locator('[data-nav="heroes"]')
+        expect(active_nav.locator(".ux-nav-art img")).to_be_visible()
+        expect(inactive_nav.locator(".ux-nav-art img")).to_be_visible()
+        expect(active_nav).to_have_attribute("aria-current", "page")
+        assert active_nav.evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(229, 219, 196)"
+        assert active_nav.locator("img").evaluate("e => !getComputedStyle(e).filter.includes('grayscale')")
+        assert inactive_nav.locator("img").evaluate("e => getComputedStyle(e).filter.includes('grayscale')")
         page.evaluate("artSet(false)")
         for route in ROUTES:
             page.evaluate("(r)=>go(r)", route)
@@ -768,7 +778,25 @@ with sync_playwright() as p:
         queue.wait_for()
         assert queue.get_by_role("heading", name="Quick Buy").is_visible()
         page.evaluate("artSet(true)")
-        assert queue.get_by_role("button", name="Edit queue").evaluate("b => getComputedStyle(b, '::before').maskImage.includes('data:image/webp')")
+        quick_buy_actions = [
+            queue.get_by_role("button", name="Edit queue"),
+            page.get_by_role("button", name="Include queued bonuses"),
+            queue.locator(".qb-item.is-next .qb-bought"),
+        ]
+        masks = []
+        for action in quick_buy_actions:
+            metrics = action.evaluate("""b => {
+              const control = getComputedStyle(b);
+              const face = getComputedStyle(b, '::before');
+              return [face.maskImage, face.maskSize, control.borderTopWidth, control.boxShadow];
+            }""")
+            assert metrics[1:] == ["100% auto", "0px", "none"], metrics[1:]
+            masks.append(metrics[0])
+        assert masks[0].startswith('url("data:image/svg+xml') and len(set(masks)) == 1
+        assert queue.locator(".qb-command[data-qb-primary]").count() == 1
+        for title in page.locator(".qb-card .qb-title").all():
+            assert title.evaluate("e => getComputedStyle(e, '::after').borderTopWidth") == "1px"
+        assert queue.evaluate("e => getComputedStyle(e).borderTopWidth") == "0px"
         button_metrics = queue.locator(".qb-item.is-next .qb-bought").evaluate("""button => {
           const face = getComputedStyle(button, '::before');
           const control = getComputedStyle(button);
@@ -776,7 +804,7 @@ with sync_playwright() as p:
           const row = button.closest('.qb-item').getBoundingClientRect();
           const label = button.closest('.qb-item').querySelector('.qb-item-label').getBoundingClientRect();
           return {
-            masked:face.maskImage.includes('data:image/webp'),position:control.position,top:control.top,
+            masked:face.maskImage.includes('data:image/svg+xml'),position:control.position,top:control.top,
             faceWidth:parseFloat(face.width),faceHeight:parseFloat(face.height),
             buttonWidth:bounds.width,buttonHeight:bounds.height,
             rowWidth:row.width,labelGap:bounds.left-label.right,

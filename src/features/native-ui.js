@@ -6,8 +6,7 @@
   "ammo": "property-icons/ammo.svg",
   "antiheal": "property-icons/debuff_healing_reduction.svg",
   "m1": "input-glyphs/mouse1.svg",
-  "buy": "buttons/button_border_fill_psd.webp",
-  "edit": "buttons/button_border_psd.webp"
+  "action": "buttons/btn_background.svg"
 };
 
   function asset(name) {
