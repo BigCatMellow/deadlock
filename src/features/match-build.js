@@ -65,6 +65,7 @@
   let mountedKey = '';
   let mountedHero = '';
   let edit = false;
+  let planning = false;
   let plannedBonuses = false;
   let query = '';
   const snapshot = window.CompanionQuickBuyData;
@@ -193,17 +194,20 @@
     artRefresh();
   }
 
-  function renderBonus(ids, total, openPanels) {
+  function renderBonus(ids, total, openPanels, draft = false) {
     const section = node('section','qb-card qb-bonuses');
-    const title = node('h3','qb-title','Item bonuses');
-    const control = focusControl(command(plannedBonuses ? 'Show bought' : 'Include queue', () => {
-      plannedBonuses = !plannedBonuses;
-      render('bonus-mode');
-    },'',plannedBonuses ? 'Show bought bonuses' : 'Include queued bonuses'),'bonus-mode');
-    control.setAttribute('aria-pressed',String(plannedBonuses));
-    const head = node('div','qb-head');
-    head.append(title,control);
-    section.append(head,node('p','qb-note',plannedBonuses ? 'Bought + queued items' : total + ' bought'));
+    const title = node('h3','qb-title',draft?'Draft bonuses':'Item bonuses');
+    if (draft) section.append(title);
+    else {
+      const control = focusControl(command(plannedBonuses ? 'Show bought' : 'Include queue', () => {
+        plannedBonuses = !plannedBonuses;
+        render('bonus-mode');
+      },'',plannedBonuses ? 'Show bought bonuses' : 'Include queued bonuses'),'bonus-mode');
+      control.setAttribute('aria-pressed',String(plannedBonuses));
+      const head = node('div','qb-head');
+      head.append(title,control);
+      section.append(head,node('p','qb-note',plannedBonuses ? 'Bought + queued items' : total + ' bought'));
+    }
     const stats = itemBonuses(ids,snapshot,findItem);
     const list = node('dl','qb-stats');
     const special = node('dl','qb-stats');
@@ -229,7 +233,8 @@
       section.append(details);
     }
     if (!list.children.length && !special.children.length) {
-      section.append(node('p','qb-note',ids.length ? 'No supported passive bonuses for these items.' : 'Mark a purchase to see its bonuses.'));
+      section.append(node('p','qb-note',ids.length ? 'No supported passive bonuses for these items.' :
+        draft ? 'Add an item to see its bonuses.' : 'Mark a purchase to see its bonuses.'));
     }
     if (stats.uncovered) section.append(node('p','qb-note',stats.uncovered + (stats.uncovered===1 ? ' item has' : ' items have') + ' no bonus data in this snapshot.'));
     const note = node('p','qb-note','Item bonuses only. Excludes procs, imbues, and investment bonuses. ');
@@ -252,6 +257,45 @@
     const pending = activeQueue(stages,plan,marked,name => I.get(name));
     const openPanels = new Set([...root.querySelectorAll('details[open][data-qb-panel]')].map(el => el.dataset.qbPanel));
     const approach = root.querySelector('#profileStyle')?.closest('label') || document.getElementById('profileStyle')?.closest('label');
+
+    const modes = node('div','ux-segments qb-modes');
+    modes.setAttribute('role','group');
+    modes.setAttribute('aria-label','Build workspace');
+    for (const [label,value,key] of [['Quick Buy',false,'quick-buy-mode'],['Build Planner',true,'planner-mode']]) {
+      const control = focusControl(button(label,()=>{
+        if (planning===value) return;
+        planning=value;
+        render(key);
+      }),key);
+      control.setAttribute('aria-pressed',String(planning===value));
+      modes.append(control);
+    }
+    if (planning && window.CompanionBuildPlanner) {
+      const hidden = node('div');
+      hidden.hidden = true;
+      if (approach) hidden.append(approach);
+      const planner = window.CompanionBuildPlanner.render({hero,plan,command,
+        apply(order) {
+          plans[hero.id]=order.filter(name=>I.has(name));write(QUEUE,plans);
+          planning=false;edit=false;render('quick-buy-mode');
+        },
+        bonus(order) {
+          const active = new Set();
+          for (const name of order) {
+            const item = I.get(name);
+            if (!item) continue;
+            for (const component of item.components || []) active.delete(component);
+            active.add(item.id);
+          }
+          return renderBonus([...active],0,new Set(),true);
+        }
+      });
+      root.replaceChildren(modes,hidden,planner);
+      root.setAttribute('aria-label','Build Planner');
+      artRefresh();
+      focusAfter(focus);
+      return;
+    }
 
     const layout = node('div','qb-layout');
     const queue = node('section','qb-card qb-shop');
@@ -349,7 +393,8 @@
     reset.disabled = !marked.length && !window.CompanionThreats?.team?.length;
     const actions = node('div','qb-footer');
     actions.append(reset);
-    root.replaceChildren(layout,inventory,...(threats?[threats.node]:[]),actions);
+    root.setAttribute('aria-label','Match Quick Buy');
+    root.replaceChildren(modes,layout,inventory,...(threats?[threats.node]:[]),actions);
     if (add.open) paintResults(results,hero,stages,plan,owned);
     artRefresh();
     focusAfter(focus);
@@ -361,7 +406,7 @@
     if (!host || !currentHero || profileTab !== 'builds' || document.getElementById('profile').hidden || !snapshot) return;
     const key = currentHero.id+'|'+buildStyle;
     if (root?.isConnected && host.contains(root) && mountedKey===key) return;
-    if (mountedHero!==currentHero.id) { edit=false;plannedBonuses=false;query=''; }
+    if (mountedHero!==currentHero.id) { edit=false;planning=false;plannedBonuses=false;query=''; }
     mountedHero=currentHero.id;
     mountedKey=key;
     for (const el of host.children) {
