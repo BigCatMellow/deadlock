@@ -66,6 +66,19 @@ def pack(root, html):
     icons = {"hero-icon:" + norm(h["name"]) for h in data["heroes"]}
     minimaps = {"hero-minimap:" + norm(h["name"]) for h in data["heroes"]}
     assert packed.keys() - expected == set(PROMOTIONAL.values()) | {"city:" + k for k in SCENES} | icons | minimaps
+    shop = directory / "shop-items"
+    manifest = json.loads((shop / "manifest.json").read_text(encoding="utf-8"))
+    seen = set()
+    for asset in manifest["assets"]:
+        key = "item:" + norm(asset["name"])
+        assert key in expected and key not in seen, key
+        seen.add(key)
+        path = (root / asset["path"]).resolve()
+        assert path.parent == shop.resolve() and path.suffix == ".png", path
+        raw = path.read_bytes()
+        assert len(raw) == asset["bytes"] and hashlib.sha256(raw).hexdigest() == asset["sha256"], path
+        packed[key] = "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
+    assert expected - packed.keys() == {"item:frostbitecharm"}
     return packed
 
 def pack_intro(root, html):
@@ -148,6 +161,6 @@ def embed(root, html):
     pattern = r'(<script id="art-embedded" type="application/json">).*?(</script>)'
     result, n = re.subn(pattern, lambda m: m[1] + json.dumps(packed, sort_keys=True, separators=(",", ":")) + m[2], html, flags=re.S)
     assert n == 1
-    print(f"Embedded {len(packed) - len(intro) - len(weapons) - len(splash)} verified game images and {len(intro)} introduction layers; three item icons retain existing fallbacks.")
+    print(f"Embedded {len(packed) - len(intro) - len(weapons) - len(splash)} verified game images and {len(intro)} introduction layers; Frostbite Charm retains its fallback.")
     print(f"Embedded {len(weapons)} verified weapon illustrations and {len(splash)} startup splash layers.")
     return result

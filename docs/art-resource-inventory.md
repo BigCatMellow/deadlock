@@ -19,6 +19,8 @@ Total image bytes: 10,339,925. All 44 guide heroes have a card, small icon and m
 
 Acquisition and recovery evidence: [initial collection](https://github.com/BigCatMellow/deadlock/actions/runs/48087167909), [recovery](https://github.com/BigCatMellow/deadlock/actions/runs/48094937099), [verified asset revision](https://github.com/BigCatMellow/deadlock/commit/99e5b0096c0642ca743162c21f57c43649cc851e). The downloader decoded each image and the verifier checked dimensions, file hashes and manifest coverage before publishing. This is file-integrity and name-matching verification, not a visual review of every image. The images are available for future Wiki and application integration; this collection does not change their rendering.
 
+The Companion separately uses [151 shop artwork overrides](wiki/art/game/item-artwork-review.md), including Mystic Conduit and Stalker. The counts above refer to the existing Wiki art set.
+
 Research snapshot: 2026-12-08. Scope: references and provenance only; no image binaries, runtime requests, artwork edits or site changes. This paragraph describes the historical research pass. The owner subsequently replaced the original-art-only rule; see the current [artwork policy](../AGENTS.md#artwork-policy-owner-approved-2026-12-08). Public availability alone is not a redistribution licence.
 
 ## Environment artwork — priority shortlist
