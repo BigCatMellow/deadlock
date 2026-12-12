@@ -16,6 +16,14 @@ PROMOTIONAL = {
 SCENES = {"amber", "blue", "hideout", "street"}
 MISSING = {"item:frostbitecharm", "item:mysticconduit", "item:stalker"}
 
+def canonical_bytes(path, asset):
+    """Normalize Git autoCRLF only for SVGs. Callers still verify size and SHA-256."""
+    raw = path.read_bytes()
+    if path.suffix == ".svg" and len(raw) != asset["bytes"]:
+        raw = raw.replace(b"\r\n", b"\n")
+    return raw
+
+
 def norm(name):
     return re.sub(r"[^a-z0-9]", "", name.lower())
 
@@ -47,7 +55,7 @@ def pack(root, html):
             continue
         path = (root / asset["path"]).resolve()
         assert path.is_relative_to(directory.resolve()) and path.is_file()
-        raw = path.read_bytes()
+        raw = canonical_bytes(path, asset)
         assert len(raw) == asset["bytes"] and hashlib.sha256(raw).hexdigest() == asset["sha256"], asset["path"]
         mime = {".png": "png", ".jpg": "jpeg", ".webp": "webp"}[path.suffix]
         assert key not in packed, key
@@ -70,7 +78,7 @@ def pack_intro(root, html):
         assert layer in ("intro", "intro-scene", "intro-name") and name in names and name == norm(asset["hero"]), key
         path = (root / asset["path"]).resolve()
         assert path.is_relative_to(directory.resolve()) and path.is_file()
-        raw = path.read_bytes()
+        raw = canonical_bytes(path, asset)
         assert len(raw) == asset["bytes"] and hashlib.sha256(raw).hexdigest() == asset["sha256"], asset["path"]
         if path.suffix == ".svg":
             # Name logos only: plain vector artwork. Shown through <img>, which never runs
@@ -91,7 +99,7 @@ def pack_weapons(root):
     for asset in manifest["assets"]:
         path = (root / asset["path"]).resolve()
         assert path.is_relative_to(directory.resolve()) and path.suffix == ".webp"
-        raw = path.read_bytes()
+        raw = canonical_bytes(path, asset)
         assert len(raw) == asset["bytes"] and hashlib.sha256(raw).hexdigest() == asset["sha256"]
         assert asset["key"] == "weapon:" + norm(asset["hero"])
         assert asset["key"] not in packed
@@ -110,7 +118,7 @@ def pack_splash(root):
         assert re.fullmatch(r"splash-bg:[a-z-]+|splash-emblem|splash-wordmark", key), key
         path = (root / asset["path"]).resolve()
         assert path.is_relative_to(directory.resolve()) and path.is_file()
-        raw = path.read_bytes()
+        raw = canonical_bytes(path, asset)
         assert len(raw) == asset["bytes"] and hashlib.sha256(raw).hexdigest() == asset["sha256"], asset["path"]
         if path.suffix == ".svg":
             assert key == "splash-wordmark" and not re.search(SVG_ACTIVE, raw.decode("utf-8"), re.I), key
