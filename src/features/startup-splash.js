@@ -230,7 +230,7 @@
     a.onResize = () => p.fit?.();
     root.addEventListener('resize', a.onResize);
     p.r.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); skip('click'); });
-    a.onKey = e => { if (active === a && !['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) skip('key'); };
+    a.onKey = e => { if (active === a && !(e.target?.closest?.('.dc-sound-retry') && ['Enter',' '].includes(e.key)) && !(e.key === 'Tab' && doc.querySelector('.dc-sound-retry')) && !['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) skip('key'); };
     doc.addEventListener('keydown', a.onKey, true);
     a.timers.push(setTimeout(() => { if (active === a) finish('watchdog'); }, TIMING.cap));
     // Decode the layers, but never hold the page for long: whatever is ready plays.

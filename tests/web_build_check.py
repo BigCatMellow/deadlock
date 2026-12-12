@@ -140,6 +140,34 @@ with sync_playwright() as p:
     page.goto(BASE + "/dist/Deadlock_Companion.html?offline#items", wait_until="domcontentloaded", timeout=120000)
     check(page.url.endswith("/dist/Deadlock_Companion.html?offline#items"), "?offline keeps the offline file")
     ctx.close()
+    # Simulate blocked autoplay, then use real hosted audio on trusted clicks.
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+    ctx.route(re.compile(r"^https?://(?!127\.0\.0\.1)"), lambda r: r.abort())
+    ctx.add_init_script("""if (location.protocol === 'http:') {
+      localStorage.setItem('companion-mix', JSON.stringify({ambience:true}));
+      const play = HTMLMediaElement.prototype.play;
+      window.tracks = {};
+      HTMLMediaElement.prototype.play = function() {
+        const key = this.src.includes('companion-title') ? 'title' : this.src.includes('companion-ambience') ? 'home' : '';
+        if (key && !navigator.userActivation.hasBeenActive)
+          return Promise.reject(new DOMException('Autoplay denied','NotAllowedError'));
+        if (key) tracks[key] = this;
+        return play.call(this);
+      };
+    }""")
+    page = ctx.new_page()
+    page.goto(BASE + "/dist/web/#home", wait_until="domcontentloaded")
+    page.get_by_role("button", name="Play with sound", exact=True).click(timeout=8000)
+    page.wait_for_function("tracks.title?.currentTime > .1", timeout=7000)
+    check(True, "a trusted click restarts blocked title music")
+    page.keyboard.press("Escape")
+    page.wait_for_function("tracks.home?.currentTime > .1", timeout=8000)
+    page.locator(".dc-home-music").click()
+    check(page.evaluate("tracks.home.paused"), "home music pauses directly")
+    page.locator(".dc-home-music").click()
+    page.wait_for_function("!tracks.home.paused", timeout=5000)
+    check(True, "home music resumes directly")
+    ctx.close()
     browser.close()
 server.shutdown()
 
