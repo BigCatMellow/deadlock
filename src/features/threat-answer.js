@@ -92,9 +92,7 @@
     return f;
   }
 
-  // The section at the top of Builds. ctx: { owned:Set, card(name, note), rerender(), next:{name, done, total} }
-  function section(ctx) {
-    const box = el('section', 'mb-threat');
+  function enemyPicker(rerender) {
     // Enemy team: tap any face or + to pick the whole team at once (tap heroes on and off).
     const row = el('div', 'mb-team');
     row.setAttribute('role', 'group');
@@ -105,7 +103,7 @@
       if (typeof root.CompanionUX?.pickTeam !== 'function') return;
       root.CompanionUX.pickTeam(team, b, value => {
         team = cleanTeam(value, x => H.has(x));
-        save(); ctx.rerender();
+        save(); rerender();
       }, { max: TEAM_SIZE, title: 'Enemy team', tone: 'enemy', banned: banned() });
     };
     team.forEach(id => {
@@ -127,10 +125,15 @@
       const clear = el('button', 'mb-team-clear', 'Clear');
       clear.type = 'button';
       clear.setAttribute('aria-label', 'Clear the enemy team');
-      clear.addEventListener('click', () => { team = []; pin = ''; save(); ctx.rerender(); });
+      clear.addEventListener('click', () => { team = []; pin = ''; save(); rerender(); });
       row.append(clear);
     }
-    box.append(row);
+    return row;
+  }
+
+  function section(ctx) {
+    const box = el('section', 'mb-threat');
+    box.append(enemyPicker(ctx.rerender));
     const rows = team.length ? analyse(team, id => H.get(id), ctx.owned, pin) : [];
     if (!team.length) { box.append(el('p', 'mb-threat-hint', 'Add enemy heroes to see counters.')); return { node: box, answered: false }; }
     if (!rows.length) { box.append(el('p', 'mb-threat-hint', 'No clear threat from these heroes yet. Follow your build.')); return { node: box, answered: false }; }
@@ -170,7 +173,13 @@
   }
 
   root.CompanionThreats = {
-    THREATS, heroThreats, section,
+    THREATS, heroThreats, section, enemyPicker,
+    analyseTeam: () => analyse(team, id => H.get(id), new Set()),
+    icon(id) {
+      const span = el('span','mb-also-glyph');
+      span.innerHTML = glyph(id,22);
+      return span;
+    },
     get team() { return team.slice(); },
     setTeam(ids) { team = cleanTeam(ids, x => H.has(x)); save(); },
     clear() { team = []; pin = ''; save(); }
