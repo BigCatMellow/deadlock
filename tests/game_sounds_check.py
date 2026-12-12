@@ -143,7 +143,7 @@ with sync_playwright() as p:
       };
     }""")
     page.evaluate("go('team')")
-    page.get_by_role("button", name="Add heroes to your team").click()
+    page.get_by_role("button", name="Add heroes to your team").first.click()
     seven = page.locator("#ux-team button[data-hero='seven']")
     seven.click()
     page.wait_for_function("__scheduled.length === 1")
