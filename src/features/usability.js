@@ -508,7 +508,7 @@
       const first=suggest?suggest(picked.slice()):new Map(),rank=h=>first.has(h.id)?0:favs.has(h.id)?1:2;
       for(const h of heroes.filter(x=>matches(q,heroText(x))).map((h,i)=>[h,i]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(x=>x[0])){
         const b=button('',()=>{if(picked.includes(h.id))picked=picked.filter(x=>x!==h.id);else if(picked.length<max)picked.push(h.id);sync()},'ux-team-pick');
-        b.dataset.hero=h.id;b.dataset.name=h.name;b.innerHTML=heroArt(h)+'<span>'+esc(h.name)+'</span>'+(out.has(h.id)?'<small class="ux-team-busy">Banned</small>':busy.has(h.id)?'<small class="ux-team-busy">Other team</small>':'');
+        b.dataset.hero=h.id;b.dataset.name=h.name;b.innerHTML=teamIcon(h)+'<span>'+esc(h.name)+'</span>'+(out.has(h.id)?'<small class="ux-team-busy">Banned</small>':busy.has(h.id)?'<small class="ux-team-busy">Other team</small>':'');
         if(favs.has(h.id)){const st=el('span','ux-team-star');st.textContent='★';st.setAttribute('aria-hidden','true');b.append(st)}
         const f=feel?feel(h.id):null;
         if(f){const m=el('span','ux-team-feel'+(f.score>=7?' is-good':f.score<5?' is-bad':''));m.setAttribute('aria-hidden','true');m.style.setProperty('--v',String(f.score/10));m.textContent=f.score.toFixed(1);b.append(m);b.dataset.feel='you rated '+f.score.toFixed(1)+' out of 10 lately'}

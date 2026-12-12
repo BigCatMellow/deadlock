@@ -269,3 +269,7 @@ html:not(.art-disabled) .ux-hero[data-hero="yamato"]:has([data-star][aria-presse
 html:not(.art-disabled) .profile-head:has([data-star="yamato"]){background-image:linear-gradient(90deg,#101619ee,#10161978),var(--dc-media-bg-yamato);background-size:cover;background-position:center}
 html:not(.art-disabled) .ux-hero[data-hero="yamato"] .ux-card-stage{background-image:linear-gradient(90deg,#101619ee,#10161978),var(--dc-media-bg-yamato);background-size:cover}
 html:not(.art-disabled) .ux-hero-open{position:relative}
+
+/* Use the full transparent head in small slots. VS strips retain their existing portraits. */
+#team .tb-face .hero-art img,#ux-team .ux-team-pick .hero-art img{object-fit:contain;object-position:center;padding:2px;box-sizing:border-box}
+#team .tb-face .hero-art:has(img.ready) .art-fallback,#ux-team .ux-team-pick .hero-art:has(img.ready) .art-fallback{visibility:hidden}
