@@ -226,7 +226,7 @@
       b.disabled = full;
       b.title = H.get(id).name + ' · ' + why;
       b.setAttribute('aria-label', (full ? 'Your team is full. ' : 'Add ') + H.get(id).name + (full ? '' : ' to your team') + ': ' + why.toLowerCase());
-      b.addEventListener('click', () => { if (mine.length < SIZE && !mine.includes(id)) { mine.push(id); saveMine(); render(); } });
+      b.addEventListener('click', () => { if (mine.length < SIZE && !mine.includes(id)) { mine.push(id); root.CompanionSounds?.heroPick(id); saveMine(); render(); } });
       return b;
     };
     const threatsOf = h => root.CompanionThreats ? root.CompanionThreats.heroThreats(h) : [];

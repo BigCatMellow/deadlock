@@ -10,11 +10,11 @@
   const FADE_MS = 400;
   const fades = new WeakMap(), caps = new Map();
   const data = () => window.CompanionSoundData || {};
-  const available = () => Object.keys(data()).length > 0;
+  const available = () => Object.keys(data()).length > 0 || Object.keys(voices()).length > 0;
   const read = () => { try { return localStorage.getItem(KEY) !== 'off'; } catch { return true; } };
   let on = read();
   const set = v => { on = !!v;
-    if (!on) { for (const a of cache.values()) a.pause(); stopTitle(); }
+    if (!on) { for (const a of cache.values()) a.pause(); stopVoices(); stopTitle(); }
     ambient();
     try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch { /* storage off: session only */ } };
   const cache = new Map();
@@ -36,7 +36,7 @@
   let homeMusic, blocked = false;
   function syncHome() {
     if (!homeMusic) return;
-    homeMusic.hidden = !on || !data().ambience;
+    homeMusic.hidden = intro || !on || !data().ambience;
     const playing = prefs.ambience && !blocked;
     homeMusic.textContent = playing ? 'Pause music' : 'Play music';
     homeMusic.title = 'Home ambience';
@@ -119,7 +119,7 @@
       intro = true;
       stopTitle();
       ambient();
-      voice?.pause();
+      stopVoices();
       if (on && prefs.music && data().title && !document.hidden) {
         const track = title = new Audio(data().title);
         track.volume = .24;
@@ -133,9 +133,9 @@
     } else if (detail.phase === 'leaving') stopTitle();
   });
   window.addEventListener('hashchange', ambient);
-  window.addEventListener('pagehide', () => { stopTitle(); pauseRoom(); });
+  window.addEventListener('pagehide', () => { stopTitle(); pauseRoom(); stopVoices(); });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { stopTitle(); for (const a of cache.values()) a.pause(); }
+    if (document.hidden) { stopTitle(); stopVoices(); for (const a of cache.values()) a.pause(); }
     ambient();
   });
   document.addEventListener('click', ambient);
@@ -176,17 +176,100 @@
     const tile = t.closest('#itemGrid .ux-shop-tile');
     if (tile) { const was = tile.getAttribute('aria-pressed') === 'true'; setTimeout(() => { if (!was && tile.getAttribute('aria-pressed') === 'true') play('pick.' + itemColor(tile.dataset.itemTip)); }); }
   }, true); // capture: see the card's state before the click changes it
-  // Opening a hero's page from elsewhere: one of their character-select lines.
-  let lastHero = null;
-  const heroOf = h => { const [page, id] = (h || '').replace(/^#/, '').split('/'); return page === 'hero' ? id : null; };
+  // Voice banks are loaded on demand. Keep only the latest request and a few decoded banks.
+  const voices = () => window.CompanionHeroVoiceData || {};
+  const buffers = new Map(), sources = new Set(), lastCue = new Map();
+  let voiceContext, voiceGain, voicePage, voiceRequest = 0;
+  const canSpeak = () => on && prefs.hero > 0 && !intro && !document.hidden;
+  function stopVoices() {
+    voiceRequest++;
+    voice?.pause();
+    for (const source of sources) source.stop();
+    sources.clear();
+  }
+  function decodeVoice(url) {
+    if (buffers.has(url)) {
+      const pending = buffers.get(url);
+      buffers.delete(url);
+      buffers.set(url, pending);
+      return pending;
+    }
+    const pending = fetch(url).then(response => {
+      if (!response.ok) throw new Error('Voice recording unavailable');
+      return response.arrayBuffer();
+    }).then(bytes => voiceContext.decodeAudioData(bytes));
+    buffers.set(url, pending);
+    if (buffers.size > 3) buffers.delete(buffers.keys().next().value);
+    pending.catch(() => { if (buffers.get(url) === pending) buffers.delete(url); });
+    return pending;
+  }
+  function speak(clips, fallback) {
+    stopVoices();
+    if (!canSpeak()) return;
+    const request = voiceRequest;
+    voicePage = location.hash.split('/')[0];
+    const useFallback = () => {
+      if (fallback && request === voiceRequest && canSpeak()) play(fallback, 'hero');
+    };
+    if (!clips.length || !window.AudioContext) return useFallback();
+    try {
+      if (!voiceContext) {
+        voiceContext = new AudioContext({sampleRate:22050});
+        voiceGain = voiceContext.createGain();
+        voiceGain.connect(voiceContext.destination);
+      }
+      voiceGain.gain.value = prefs.hero;
+      Promise.all([
+        voiceContext.resume(),
+        ...clips.map(([url]) => decodeVoice(url))
+      ]).then(([, ...decoded]) => {
+        if (request !== voiceRequest || !canSpeak()) return;
+        let time = voiceContext.currentTime + .015;
+        for (const [i, [, [offset, duration]]] of clips.entries()) {
+          const source = voiceContext.createBufferSource();
+          source.buffer = decoded[i];
+          source.connect(voiceGain);
+          sources.add(source);
+          source.onended = () => { sources.delete(source); source.disconnect(); };
+          source.start(time, offset, duration);
+          time += duration + .15;
+        }
+      }).catch(useFallback);
+    } catch { useFallback(); }
+  }
+  function pickCue(key, lines) {
+    const candidates = lines.length > 1 ? lines.filter((_, i) => i !== lastCue.get(key)) : lines;
+    const cue = candidates[Math.floor(Math.random() * candidates.length)];
+    if (cue !== undefined) lastCue.set(key, lines.indexOf(cue));
+    return cue;
+  }
+  function heroPick(id, mode = 'select') {
+    if (!id || !canSpeak()) return;
+    const bank = voices()[id];
+    const cue = pickCue(mode + '.' + id, bank?.[mode] || []);
+    const fallback = mode === 'select' ? pickCue('legacy.' + id, heroLines(id)) : undefined;
+    speak(cue ? [[bank.audio, cue]] : [], fallback);
+  }
+  function compareVoice(first, second, selection) {
+    const a = voices()[first], b = voices()[second];
+    const left = first !== second && a?.openers[second];
+    const right = first !== second && b?.openers[first];
+    const clips = [];
+    if (left) clips.push([a.audio, left]);
+    if (right) clips.push([b.audio, right]);
+    if (clips.length) speak(clips);
+    else if (selection) heroPick(selection);
+  }
+
+  // Opening a hero plays their select line. Moving between that hero's tabs stays quiet.
+  const heroOf = h => { const [page, id] = h.replace(/^#/, '').split('/'); return page === 'hero' ? id : null; };
+  let lastHero = heroOf(location.hash);
   window.addEventListener('hashchange', () => {
     const id = heroOf(location.hash);
-    if (id && id !== lastHero) { const lines = heroLines(id); if (lines.length) play(lines[Math.floor(Math.random() * lines.length)], 'hero'); }
-    if (!id && voice) { voice.pause(); }
+    if (id && id !== lastHero) heroPick(id);
+    if (!id && voicePage !== location.hash.split('/')[0]) stopVoices();
     lastHero = id;
   });
-  lastHero = heroOf(location.hash);
-  document.addEventListener('visibilitychange', () => { if (document.hidden && voice) voice.pause(); });
 
   // Settings row hook (called by the settings dialog). Hidden when no clips are present.
   function settingsRow(row, button) {
@@ -219,6 +302,8 @@
       control.setAttribute('aria-label',label);
       control.oninput = () => {
         prefs[key] = Number(control.value)/100;
+        if (key === 'hero' && voiceGain) voiceGain.gain.value = prefs.hero;
+        if (key === 'hero' && prefs.hero === 0) stopVoices();
         for (const [id,a] of cache) {
           if (!a.paused && !fades.has(a) && id.startsWith('hero.') === (key === 'hero')) a.volume = prefs[key];
         }
@@ -227,5 +312,5 @@
       row(label,control);
     }
   }
-  window.CompanionSounds = { available, enabled: () => on, set, play, settingsRow, heroLines };
+  window.CompanionSounds = { available, enabled: () => on, set, play, settingsRow, heroLines, heroPick, compareVoice };
 })();

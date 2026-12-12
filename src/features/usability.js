@@ -129,10 +129,18 @@
     },opener)
   }
   function setSelect(select,value){
+    const changed=select.value!==value;
     select.value=value;select.dispatchEvent(new Event('change',{bubbles:true}));
+    if(changed&&(select.id==='compareA'||select.id==='compareB'))
+      window.CompanionSounds?.compareVoice(byId('compareA').value,byId('compareB').value,value);
     if(select.id==='draftHero'||select.classList.contains('offer'))refreshArtPreviews();
   }
   function picker(kind,selected,callback,opener,title,clearLabel){
+    const choose=value=>{
+      callback(value);
+      if(kind==='hero'&&value!==selected&&!opener?.closest('#compare'))
+        window.CompanionSounds?.heroPick(value||selected,value?'select':'unselect');
+    };
     modal('picker',title||('Choose '+kind),(body,footer,d)=>{
       const search=el('input');search.type='search';search.placeholder=kind==='hero'?'Search heroes':'Search items or effects';search.setAttribute('aria-label',search.placeholder);
       const grid=el('div','ux-picker-grid');let category='',tier='';body.append(search);if(kind==='item'){grid.classList.add('zip-item-picker');const group=(name,entries,change)=>{const row=el('div','ux-segments');row.setAttribute('role','group');row.setAttribute('aria-label',name);for(const [value,label] of entries){const b=button(label,()=>{change(value);for(const x of row.children)x.setAttribute('aria-pressed',String(x===b));draw()});b.setAttribute('aria-pressed',String(value===''));row.append(b)}body.append(row)};group('Item color',[['','All'],['Orange','Weapon'],['Green','Vitality'],['Purple','Spirit']],v=>category=v);group('Item tier',[['','All'],['1','T1'],['2','T2'],['3','T3'],['4','T4'],['5','Brawl']],v=>tier=v)}body.append(grid);
@@ -144,14 +152,14 @@
         let q=search.value.trim(),list=(kind==='hero'?heroes:items).filter(x=>matches(q,kind==='hero'?heroText(x):itemText(x)));
         if(kind==='hero')list=list.map((h,i)=>[h,i]).sort((a,b)=>(favs.has(b[0].id)-favs.has(a[0].id))||a[1]-b[1]).map(x=>x[0]);
         grid.replaceChildren();
-        for(const x of list.filter(x=>kind!=='item'||((!category||x.color===category)&&(!tier||x.tier===Number(tier))))){const value=kind==='hero'?x.id:x.name,b=button('',()=>{d.close();callback(value)},'ux-pick');b.setAttribute('aria-pressed',String(value===selected));
+        for(const x of list.filter(x=>kind!=='item'||((!category||x.color===category)&&(!tier||x.tier===Number(tier))))){const value=kind==='hero'?x.id:x.name,b=button('',()=>{d.close();choose(value)},'ux-pick');b.setAttribute('aria-pressed',String(value===selected));
           b.dataset.kind=kind;if(kind==='item'){b.dataset.color=x.color;b.dataset.itemTip=x.name;}
           if(kind==='hero'){b.classList.add('ux-team-pick');b.dataset.hero=x.id;b.innerHTML=heroArt(x)+'<span>'+esc(x.name)+'</span>'+(favs.has(x.id)?'<span class="ux-team-star" aria-hidden="true">★</span>':'');b.setAttribute('aria-label',x.name+', '+x.weaponClass+(favs.has(x.id)?', favorite':''))}
           else b.innerHTML=itemArt(x)+'<span><strong>'+esc(x.name)+'</strong><small>'+esc(cats[colors.indexOf(x.color)]+' · '+(x.tier===5?'Brawl':'Tier '+x.tier))+'</small></span>';grid.append(b)}
         if(!grid.children.length)grid.append(el('p','muted','No matches.'));artRefresh()
       }
       search.oninput=draw;draw();
-      if(kind==='item'||clearLabel)footer.append(button(clearLabel||'Clear selection',()=>{d.close();callback('')}));
+      if(kind==='item'||clearLabel)footer.append(button(clearLabel||'Clear selection',()=>{d.close();choose('')}));
       footer.append(button('Cancel',()=>d.close()));
     },opener)
   }
@@ -529,7 +537,14 @@
       // Suggested heroes first, then favorites (ordered once per draw, so tiles never jump while picking).
       const first=suggest?suggest(picked.slice()):new Map(),rank=h=>first.has(h.id)?0:favs.has(h.id)?1:2;
       for(const h of heroes.filter(x=>matches(q,heroText(x))).map((h,i)=>[h,i]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(x=>x[0])){
-        const b=button('',()=>{if(picked.includes(h.id))picked=picked.filter(x=>x!==h.id);else if(picked.length<max)picked.push(h.id);sync()},'ux-team-pick');
+        const b=button('',()=>{
+          const removing=picked.includes(h.id);
+          if(removing)picked=picked.filter(x=>x!==h.id);
+          else if(picked.length<max)picked.push(h.id);
+          else return;
+          window.CompanionSounds?.heroPick(h.id,removing?'unselect':'select');
+          sync();
+        },'ux-team-pick');
         b.dataset.hero=h.id;b.dataset.name=h.name;b.innerHTML=teamIcon(h)+'<span>'+esc(h.name)+'</span>'+(out.has(h.id)?'<small class="ux-team-busy">Banned</small>':busy.has(h.id)?'<small class="ux-team-busy">Other team</small>':'');
         if(favs.has(h.id)){const st=el('span','ux-team-star');st.textContent='★';st.setAttribute('aria-hidden','true');b.append(st)}
         const f=feel?feel(h.id):null;

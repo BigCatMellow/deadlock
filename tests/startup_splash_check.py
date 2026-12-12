@@ -50,7 +50,9 @@ with sync_playwright() as p:
             figure: !!q('.dc-splash-art'), solo: r.classList.contains('is-solo'), lockIn: inView(box('.dc-splash-lockup')),
             lockW: box('.dc-splash-lockup').width / innerWidth, lockMid: (box('.dc-splash-lockup').left + box('.dc-splash-lockup').right) / 2 - innerWidth / 2,
             tag: q('.dc-splash-tag')?.textContent, z: getComputedStyle(r).zIndex, cover: document.elementFromPoint(innerWidth / 2, innerHeight / 2) === r || r.contains(document.elementFromPoint(innerWidth / 2, innerHeight / 2)),
-            dataUrls: [...r.querySelectorAll('img')].every(i => i.src.startsWith('data:image/'))};
+            dataUrls: [...r.querySelectorAll('img')].every(i => i.src.startsWith('data:image/')),
+            audioPrompt: !!q('button') || [...document.querySelectorAll('.dc-home-music')].some(b => b.getClientRects().length)
+          };
         }""")
         tag = f"[{width}]"
         check(info["count"] == 1 and info["hidden"] == "true" and info["fx"] == "startup-splash", f"{tag} one decorative splash, marked for export stripping")
@@ -61,6 +63,7 @@ with sync_playwright() as p:
         check(info["dataUrls"], f"{tag} splash art comes from the embedded copies (offline)")
         check(info["lockIn"] and info["tag"] == "Unofficial companion", f"{tag} lockup fully on screen and labelled unofficial")
         check(info["cover"], f"{tag} splash covers the page while it plays")
+        check(not info["audioPrompt"], f"{tag} no audio button during the splash")
         # It leaves the way it came, in reverse: mid-exit the line under the logo is gone, the
         # wordmark is erasing from its left edge, and the emblem has not started to go.
         mid = page.evaluate("""() => {
