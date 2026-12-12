@@ -95,6 +95,17 @@ with sync_playwright() as p:
             page.locator("#ux-team .ux-team-pick", has_text=name).first.click()
         page.locator("#ux-team .ux-dialog-footer button", has_text="Done").click()
         page.locator("#ux-team").wait_for(state="hidden")
+        portraits = page.locator("#team .tb-strip[data-hero]")
+        check(portraits.count() == 6 and portraits.evaluate_all("""cards => cards.every(card => {
+          const pic = card.querySelector('.tb-pic');
+          const role = pic.querySelector('.tb-role');
+          const name = card.querySelector('.tb-name');
+          if (!role || !name) return false;
+          const p = pic.getBoundingClientRect(), r = role.getBoundingClientRect();
+          return r.top >= p.top && r.top < p.top + 5 && r.bottom < p.top + p.height / 2 &&
+            role.scrollWidth <= role.clientWidth + 1 && name.getBoundingClientRect().top > p.top + p.height / 2 &&
+            card.getAttribute('aria-label').includes(role.textContent);
+        })"""), f"{tag} both teams show roles inside the top edge and names below")
         against = page.locator("#team .tb-card.is-enemy")
         check(against.locator('.tb-face img[data-art^="hero-icon:"]').count() > 0, f"{tag} enemy advice uses hero icons")
         check(against.locator(".tb-line").count() >= 1 and against.locator(".tb-item").count() >= 1, f"{tag} Against them names threats and an item")

@@ -141,7 +141,8 @@
     const mark = plate(n), name = el('span', 'tb-name');
     if (mark) { const im = el('img', 'tb-plate'); im.alt = ''; im.src = mark; im.addEventListener('error', () => { name.textContent = h.name; im.remove(); }, { once: true }); name.append(im); }
     else name.textContent = h.name;
-    b.append(pic, name, el('b', 'tb-role', r));
+    pic.append(el('b', 'tb-role', r));
+    b.append(pic, name);
     return b;
   }
 
