@@ -620,7 +620,11 @@ with sync_playwright() as p:
         assert not tip.is_visible(), "keyboard focus opened a pop-up on an Items tile"
         assert not page.locator("#itemDialog").is_visible()
         page.evaluate("go('items')")
-        assert page.evaluate("artSet(true); artCandidates('item:extendedmagazine').includes('../docs/wiki/art/game/items/extended-magazine.png')")
+        candidates = page.evaluate("artSet(true); artCandidates('item:extendedmagazine')")
+        native = "../docs/wiki/art/game/shop-items/extended-magazine.png"
+        legacy = "../docs/wiki/art/game/items/extended-magazine.png"
+        assert native in candidates and legacy in candidates
+        assert candidates.index(native) < candidates.index(legacy)
         page.evaluate("artSet(false)")
         page.evaluate("go('learn/section-4')")
         page.wait_for_function("location.hash==='#learn/fundamentals-8'")
