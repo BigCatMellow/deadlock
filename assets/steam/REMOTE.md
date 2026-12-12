@@ -1,5 +1,7 @@
 # Assets for agents working from GitHub
 
+For the additional property icons, critical expressions, buttons, and panels, see the [Companion interface artwork](../../docs/wiki/art/game/companion-ui/README.md) and its [178-file manifest](../../docs/wiki/art/game/companion-ui/manifest.csv). The same folder tracks the 21 remaining clean cutouts.
+
 Start with [repo-assets.csv](repo-assets.csv). Each row points to a file in the checkout and records its source, byte count, and SHA-256. It covers 138 converted visuals, four audio clips, and 132 hero images across the card, icon, and minimap sets.
 
 | Need | Where to look |
