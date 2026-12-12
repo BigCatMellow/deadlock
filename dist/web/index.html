@@ -2464,10 +2464,6 @@ html.art-disabled .native-ui-glyph{display:none}
 #profile .bp-inspector .bp-return{margin-inline-start:5px}
 @media(min-width:1001px){#profile .bp-inspector .bp-return{display:none}}
 
-#profile .bp-order-icon{width:15px;height:15px}
-@supports(mask:url("") center/contain no-repeat){
-  html:not(.art-disabled) #profile .bp-order-fallback{display:none}
-}
 /* Build Planner: cost ledger, category mix, quick add, saved builds and build codes. */
 #profile .bp-order-head .bp-actions{align-items:center}
 #profile .bp-start{min-height:44px;max-width:220px}
@@ -2489,9 +2485,22 @@ html.art-disabled .native-ui-glyph{display:none}
 #profile .bp-order-item[data-color="Orange"]{--bp-edge:var(--orange)}
 #profile .bp-order-item[data-color="Green"]{--bp-edge:var(--green)}
 #profile .bp-order-item[data-color="Purple"]{--bp-edge:var(--purple)}
-#profile .bp-order-item[draggable="true"]{cursor:grab}
-#profile .bp-order-item.is-dragging{opacity:.45}
-#profile .bp-order-item.is-drop{outline:2px dashed var(--accent);outline-offset:2px}
+#profile .bp-order-item{user-select:none;-webkit-user-select:none}
+@media(hover:hover) and (pointer:fine){#profile .bp-order-item{cursor:grab}#profile .bp-order-item .bp-link{cursor:pointer}}
+#profile .bp-order-list.is-sorting,#profile .bp-order-list.is-sorting *{cursor:grabbing}
+#profile .bp-order-item.is-placeholder{opacity:.3;outline:2px dashed var(--accent);outline-offset:-2px}
+#profile .bp-order-item.is-placeholder>*{visibility:hidden}
+#profile .bp-order-item.is-lifted{outline:2px solid var(--accent);outline-offset:2px;transform:translateY(-3px)}
+#profile .bp-ghost{position:fixed;left:0;top:0;z-index:1000;margin:0;pointer-events:none;opacity:.95;
+  box-shadow:0 14px 34px #000a;outline:2px solid var(--accent);transform-origin:center}
+#profile .bp-ghost .bp-order-number{visibility:hidden}
+#profile .bp-order-actions{justify-content:space-between}
+#profile .bp-grip{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;color:var(--muted);cursor:grab;touch-action:none}
+#profile .bp-grip[aria-pressed="true"]{color:var(--accent)}
+#profile .bp-grip-dots{width:12px;height:18px;background:radial-gradient(circle,currentColor 1.6px,transparent 2px) 0 0/6px 6px}
+@media(hover:hover){#profile .bp-root .bp-grip:hover{background:var(--bp-hover-bg);color:var(--bp-hover-fg)}}
+#profile .bp-drag-hint{margin:6px 0 0;color:var(--muted);font-size:.78rem}
+@media(pointer:coarse){#profile .bp-drag-hint::after{content:" On touch, drag by the dotted grip."}}
 #profile .bp-order-item.is-absorbed{opacity:.72}
 #profile .bp-order-item.is-covered{outline:1px solid var(--accent)}
 #profile .bp-cost{padding:0 6px 0 27px;color:var(--muted);font-size:.74rem}
@@ -8660,6 +8669,7 @@ window.CompanionQuickBuyData = {
     const totals = node('div','bp-totals');
     const library = node('section','bp-library');
     const status = node('p','bp-status');
+    const hintId = 'bp-drag-hint-'+hero.id;
     status.setAttribute('role','status');
     browser.append(node('h3','qb-title','Browse items'),group,toolbar,results);
     aside.append(totals,inspector,library);
@@ -8802,20 +8812,208 @@ window.CompanionQuickBuyData = {
       }
       artRefresh();
     }
-    function orderTool(text, label, action) {
-      const tool = node('button','bp-order-tool',text);
+    function removeTool(name, index) {
+      const tool = node('button','bp-order-tool bp-remove','×');
       tool.type = 'button';
-      tool.title = label;
-      tool.setAttribute('aria-label',label);
-      const key = text==='←' ? 'nav-arrow-west' : text==='→' ? 'nav-arrow-east' : null;
-      const icon = key && window.CompanionNativeUI?.icon(key,'bp-order-icon');
-      if (icon) {
-        const fallback = node('span','bp-order-fallback',text);
-        fallback.setAttribute('aria-hidden','true');
-        tool.replaceChildren(icon,fallback);
-      }
-      tool.addEventListener('click',action);
+      tool.title = 'Remove '+name;
+      tool.setAttribute('aria-label','Remove '+name+' from draft');
+      tool.addEventListener('click',()=>{
+        changeOrder(saved.order.filter(item=>item!==name),name+' removed. Undo is available.');
+        order.querySelector('[data-bp-order="'+index+'"] .bp-link, .bp-actions button:not(:disabled)')?.focus();
+      });
       return tool;
+    }
+    // Drag to reorder. Mouse: drag the whole card. Touch and pen: drag the grip, so the page
+    // still scrolls under a finger. Keyboard: Space on the grip picks up, arrows move,
+    // Space or Enter drops, Escape cancels.
+    const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function sortable(list) {
+      const cards = () => [...list.children];
+      const names = () => cards().map(li=>li.dataset.bpName);
+      const scroller = (() => {
+        for (let el = list.parentElement; el && el !== document.body; el = el.parentElement) {
+          const style = getComputedStyle(el);
+          if (/(auto|scroll)/.test(style.overflowY) && el.scrollHeight > el.clientHeight) return el;
+        }
+        return document.scrollingElement;
+      })();
+      function renumber() {
+        cards().forEach((li,i)=>{li.querySelector('.bp-order-number').textContent = String(i+1)});
+      }
+      // Move a card in the DOM and slide its neighbours into place (FLIP).
+      function shift(li, before) {
+        if (li.nextElementSibling === before || li === before) return;
+        const first = new Map(cards().map(el=>[el,el.getBoundingClientRect()]));
+        list.insertBefore(li,before);
+        renumber();
+        if (reduced()) return;
+        for (const el of cards()) {
+          if (el === li && drag) continue;
+          const a = first.get(el), b = el.getBoundingClientRect();
+          const dx = a.left-b.left, dy = a.top-b.top;
+          if (!dx && !dy) continue;
+          el.style.transition = 'none';
+          el.style.transform = `translate(${dx}px,${dy}px)`;
+          requestAnimationFrame(()=>{el.style.transition = 'transform .16s ease';el.style.transform = ''});
+        }
+      }
+      function finish(name, original, keyboard) {
+        const next = names();
+        for (const el of cards()) { el.style.transition = ''; el.style.transform = ''; }
+        if (next.join('\n') === original.join('\n')) {
+          renumber();
+          status.textContent = keyboard ? name+' dropped at position '+(next.indexOf(name)+1)+'.' : '';
+          return;
+        }
+        changeOrder(next,name+' moved to position '+(next.indexOf(name)+1)+'.');
+        if (keyboard) order.querySelector(`[data-bp-name="${CSS.escape(name)}"] .bp-grip`)?.focus();
+      }
+
+      let drag = null;
+      function target(x, y) {
+        let best = null, distance = Infinity;
+        for (const el of cards()) {
+          if (el === drag.li) continue;
+          const r = el.getBoundingClientRect();
+          const dx = x < r.left ? r.left-x : x > r.right ? x-r.right : 0;
+          const dy = y < r.top ? r.top-y : y > r.bottom ? y-r.bottom : 0;
+          const d = dx*dx + dy*dy*4;
+          if (d < distance) { distance = d; best = {el,r}; }
+        }
+        if (!best) return;
+        const {el,r} = best;
+        const sameRow = y >= r.top && y <= r.bottom;
+        const after = sameRow ? x > r.left + r.width/2 : y > r.top + r.height/2;
+        shift(drag.li, after ? el.nextElementSibling : el);
+      }
+      function follow() {
+        if (!drag?.active) return;
+        // A transformed ancestor makes position:fixed relative to it, so measure the real origin.
+        const ghost = drag.ghost;
+        ghost.style.transform = 'none';
+        const origin = ghost.getBoundingClientRect();
+        ghost.style.transform = `translate(${drag.x-drag.dx-origin.left}px,${drag.y-drag.dy-origin.top}px)`;
+        target(drag.x,drag.y);
+      }
+      function autoscroll() {
+        if (!drag?.active) return;
+        const edge = 70, top = scroller === document.scrollingElement ? 0 : scroller.getBoundingClientRect().top;
+        const bottom = scroller === document.scrollingElement ? innerHeight : scroller.getBoundingClientRect().bottom;
+        const speed = drag.y < top+edge ? -(top+edge-drag.y)/4 : drag.y > bottom-edge ? (drag.y-bottom+edge)/4 : 0;
+        if (speed) { scroller.scrollTop += speed; follow(); }
+        drag.frame = requestAnimationFrame(autoscroll);
+      }
+      function begin() {
+        const {li} = drag;
+        const r = li.getBoundingClientRect();
+        drag.dx = drag.x - r.left; drag.dy = drag.y - r.top;
+        const ghost = li.cloneNode(true);
+        ghost.classList.add('bp-ghost');
+        ghost.removeAttribute('data-bp-name');
+        ghost.setAttribute('aria-hidden','true');
+        ghost.style.width = r.width+'px';
+        ghost.style.height = r.height+'px';
+        box.append(ghost);
+        drag.ghost = ghost;
+        drag.active = true;
+        li.classList.add('is-placeholder');
+        list.classList.add('is-sorting');
+        follow();
+        drag.frame = requestAnimationFrame(autoscroll);
+      }
+      function end(commit) {
+        if (!drag) return;
+        const {li,active,ghost,original,frame} = drag;
+        cancelAnimationFrame(frame);
+        removeEventListener('pointermove',move);
+        removeEventListener('pointerup',up);
+        removeEventListener('pointercancel',cancel);
+        ghost?.remove();
+        li.classList.remove('is-placeholder');
+        list.classList.remove('is-sorting');
+        drag = null;
+        if (!active) return;
+        // The pointer-up that ends a drag must not also open the item.
+        const blocker = event=>{event.stopPropagation();event.preventDefault()};
+        li.addEventListener('click',blocker,{capture:true,once:true});
+        setTimeout(()=>li.removeEventListener('click',blocker,{capture:true}),0);
+        if (!commit) {
+          for (const name of original) list.append(list.querySelector(`[data-bp-name="${CSS.escape(name)}"]`));
+          renumber();
+          return;
+        }
+        finish(li.dataset.bpName,original,false);
+      }
+      function move(event) {
+        if (!drag || event.pointerId !== drag.pointer) return;
+        drag.x = event.clientX; drag.y = event.clientY;
+        if (!drag.active && Math.hypot(drag.x-drag.sx,drag.y-drag.sy) > 6) begin();
+        if (drag.active) { event.preventDefault(); follow(); }
+      }
+      const up = event => { if (drag && event.pointerId === drag.pointer) end(true); };
+      const cancel = event => { if (drag && event.pointerId === drag.pointer) end(false); };
+      list.addEventListener('dragstart',event=>event.preventDefault());
+      for (const li of cards()) {
+        li.addEventListener('pointerdown',event=>{
+          if (drag || event.button !== 0 || event.target.closest('.bp-remove')) return;
+          const onGrip = Boolean(event.target.closest('.bp-grip'));
+          if (event.pointerType !== 'mouse' && !onGrip) return;
+          drag = {li,pointer:event.pointerId,x:event.clientX,y:event.clientY,sx:event.clientX,sy:event.clientY,
+            active:false,original:names()};
+          if (onGrip) event.preventDefault();
+          // Listen on window: the card moves in the DOM while dragging, which would drop pointer capture.
+          addEventListener('pointermove',move,{passive:false});
+          addEventListener('pointerup',up);
+          addEventListener('pointercancel',cancel);
+        });
+        const grip = li.querySelector('.bp-grip');
+        let lifted = null, moving = false;
+        const drop = (commit) => {
+          if (!lifted) return;
+          const original = lifted;
+          lifted = null;
+          li.classList.remove('is-lifted');
+          grip.setAttribute('aria-pressed','false');
+          if (!commit) {
+            for (const name of original) list.append(list.querySelector(`[data-bp-name="${CSS.escape(name)}"]`));
+            renumber();
+            status.textContent = 'Move cancelled. '+li.dataset.bpName+' is back at position '+(original.indexOf(li.dataset.bpName)+1)+'.';
+            grip.focus();
+            return;
+          }
+          finish(li.dataset.bpName,original,true);
+        };
+        grip.addEventListener('keydown',event=>{
+          const key = event.key;
+          if (key === ' ' || key === 'Enter') {
+            event.preventDefault();
+            if (lifted) { drop(true); return; }
+            lifted = names();
+            li.classList.add('is-lifted');
+            grip.setAttribute('aria-pressed','true');
+            status.textContent = 'Picked up '+li.dataset.bpName+', position '+(lifted.indexOf(li.dataset.bpName)+1)+
+              ' of '+lifted.length+'. Use arrow keys to move, Space to drop, Escape to cancel.';
+            return;
+          }
+          if (key === 'Escape' && lifted) { event.preventDefault(); drop(false); return; }
+          if (!lifted) return;
+          const all = cards(), index = all.indexOf(li);
+          let to = index;
+          if (key === 'ArrowLeft' || key === 'ArrowUp') to = index-1;
+          else if (key === 'ArrowRight' || key === 'ArrowDown') to = index+1;
+          else if (key === 'Home') to = 0;
+          else if (key === 'End') to = all.length-1;
+          else return;
+          event.preventDefault();
+          if (to < 0 || to >= all.length || to === index) return;
+          moving = true;
+          shift(li, to > index ? all[to].nextElementSibling : all[to]);
+          grip.focus();
+          moving = false;
+          status.textContent = li.dataset.bpName+', position '+(to+1)+' of '+all.length+'.';
+        });
+        grip.addEventListener('blur',()=>{ if (lifted && !moving) drop(true); });
+      }
     }
     function startOptions() {
       const start = node('select','bp-start');
@@ -8878,13 +9076,6 @@ window.CompanionQuickBuyData = {
       wrap.append(bar,legend);
       return wrap;
     }
-    function moveTo(from, to) {
-      if (from===to || to<0 || to>=saved.order.length) return;
-      const next = [...saved.order];
-      const [name] = next.splice(from,1);
-      next.splice(to,0,name);
-      changeOrder(next,name+' moved to position '+(to+1)+'.');
-    }
     function drawOrder() {
       const actions = node('div','bp-actions');
       const use = command('Use in Quick Buy',()=>{
@@ -8917,34 +9108,13 @@ window.CompanionQuickBuyData = {
           (slots!==saved.order.length ? ' · '+slots+' held after upgrades' : '')));
       if (saved.order.length) order.append(summary,drawMix(book.held));
       const list = node('ol','bp-order-list');
-      let dragging = -1;
       for (const [index,row] of book.rows.entries()) {
         const {name,item} = row;
         const li = node('li','bp-order-item');
         li.dataset.color = item.color;
+        li.dataset.bpName = name;
         if (row.into) li.classList.add('is-absorbed');
         if (row.covered) li.classList.add('is-covered');
-        li.draggable = true;
-        li.addEventListener('dragstart',event=>{
-          dragging = index;
-          li.classList.add('is-dragging');
-          event.dataTransfer.effectAllowed = 'move';
-          event.dataTransfer.setData('text/plain',name);
-        });
-        li.addEventListener('dragend',()=>{
-          dragging = -1;
-          list.querySelectorAll('.is-dragging,.is-drop').forEach(el=>el.classList.remove('is-dragging','is-drop'));
-        });
-        li.addEventListener('dragover',event=>{
-          if (dragging<0) return;
-          event.preventDefault();
-          list.querySelectorAll('.is-drop').forEach(el=>el.classList.remove('is-drop'));
-          if (dragging!==index) li.classList.add('is-drop');
-        });
-        li.addEventListener('drop',event=>{
-          event.preventDefault();
-          if (dragging>=0) moveTo(dragging,index);
-        });
         const open = browse(name,name);
         open.innerHTML = itemArt(item);
         open.append(node('span','',name));
@@ -8956,19 +9126,14 @@ window.CompanionQuickBuyData = {
           : row.into ? 'Becomes '+row.into
           : row.uses.length ? 'Upgrades '+row.uses.join(', ') : '';
         const controls = node('div','bp-order-actions');
-        for (const [offset,label] of [[-1,'Earlier'],[1,'Later']]) {
-          const move = orderTool(offset<0?'←':'→',label+': '+name,()=>{
-            moveTo(index,index+offset);
-            order.querySelector(`[data-bp-order="${index+offset}"] [data-bp-move="${offset}"]:not(:disabled)`)?.focus();
-          });
-          move.dataset.bpMove = offset;
-          move.disabled = !saved.order[index+offset];
-          controls.append(move);
-        }
-        controls.append(orderTool('×','Remove '+name+' from draft',()=>{
-          changeOrder(saved.order.filter(item=>item!==name),name+' removed. Undo is available.');
-          order.querySelector('[data-bp-order="'+index+'"] .bp-link, .bp-actions button:not(:disabled)')?.focus();
-        }));
+        const grip = node('button','bp-grip');
+        grip.type = 'button';
+        grip.title = 'Drag to reorder';
+        grip.setAttribute('aria-label','Reorder '+name);
+        grip.setAttribute('aria-describedby',hintId);
+        grip.setAttribute('aria-pressed','false');
+        grip.append(node('span','bp-grip-dots'));
+        controls.append(grip,removeTool(name,index));
         const number = node('span','bp-order-number',String(index+1));
         number.setAttribute('aria-hidden','true');
         li.dataset.bpOrder = index;
@@ -8977,7 +9142,12 @@ window.CompanionQuickBuyData = {
         li.append(controls);
         list.append(li);
       }
-      order.append(saved.order.length ? list : node('p','qb-note','Browse items to start a draft, or pick a starting build above.'));
+      if (saved.order.length) {
+        const hint = node('p','bp-drag-hint','Drag cards to change the buy order.');
+        hint.id = hintId;
+        order.append(hint,list);
+        sortable(list);
+      } else order.append(node('p','qb-note','Browse items to start a draft, or pick a starting build above.'));
     }
     function drawInspector() {
       inspector.replaceChildren();

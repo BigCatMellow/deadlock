@@ -1925,10 +1925,6 @@ html.art-disabled .native-ui-glyph{display:none}
 #profile .bp-inspector .bp-return{margin-inline-start:5px}
 @media(min-width:1001px){#profile .bp-inspector .bp-return{display:none}}
 
-#profile .bp-order-icon{width:15px;height:15px}
-@supports(mask:url("") center/contain no-repeat){
-  html:not(.art-disabled) #profile .bp-order-fallback{display:none}
-}
 /* Build Planner: cost ledger, category mix, quick add, saved builds and build codes. */
 #profile .bp-order-head .bp-actions{align-items:center}
 #profile .bp-start{min-height:44px;max-width:220px}
@@ -1950,9 +1946,22 @@ html.art-disabled .native-ui-glyph{display:none}
 #profile .bp-order-item[data-color="Orange"]{--bp-edge:var(--orange)}
 #profile .bp-order-item[data-color="Green"]{--bp-edge:var(--green)}
 #profile .bp-order-item[data-color="Purple"]{--bp-edge:var(--purple)}
-#profile .bp-order-item[draggable="true"]{cursor:grab}
-#profile .bp-order-item.is-dragging{opacity:.45}
-#profile .bp-order-item.is-drop{outline:2px dashed var(--accent);outline-offset:2px}
+#profile .bp-order-item{user-select:none;-webkit-user-select:none}
+@media(hover:hover) and (pointer:fine){#profile .bp-order-item{cursor:grab}#profile .bp-order-item .bp-link{cursor:pointer}}
+#profile .bp-order-list.is-sorting,#profile .bp-order-list.is-sorting *{cursor:grabbing}
+#profile .bp-order-item.is-placeholder{opacity:.3;outline:2px dashed var(--accent);outline-offset:-2px}
+#profile .bp-order-item.is-placeholder>*{visibility:hidden}
+#profile .bp-order-item.is-lifted{outline:2px solid var(--accent);outline-offset:2px;transform:translateY(-3px)}
+#profile .bp-ghost{position:fixed;left:0;top:0;z-index:1000;margin:0;pointer-events:none;opacity:.95;
+  box-shadow:0 14px 34px #000a;outline:2px solid var(--accent);transform-origin:center}
+#profile .bp-ghost .bp-order-number{visibility:hidden}
+#profile .bp-order-actions{justify-content:space-between}
+#profile .bp-grip{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;color:var(--muted);cursor:grab;touch-action:none}
+#profile .bp-grip[aria-pressed="true"]{color:var(--accent)}
+#profile .bp-grip-dots{width:12px;height:18px;background:radial-gradient(circle,currentColor 1.6px,transparent 2px) 0 0/6px 6px}
+@media(hover:hover){#profile .bp-root .bp-grip:hover{background:var(--bp-hover-bg);color:var(--bp-hover-fg)}}
+#profile .bp-drag-hint{margin:6px 0 0;color:var(--muted);font-size:.78rem}
+@media(pointer:coarse){#profile .bp-drag-hint::after{content:" On touch, drag by the dotted grip."}}
 #profile .bp-order-item.is-absorbed{opacity:.72}
 #profile .bp-order-item.is-covered{outline:1px solid var(--accent)}
 #profile .bp-cost{padding:0 6px 0 27px;color:var(--muted);font-size:.74rem}
