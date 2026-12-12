@@ -273,3 +273,11 @@ html:not(.art-disabled) .ux-hero-open{position:relative}
 /* Use the full transparent head in small slots. VS strips retain their existing portraits. */
 #team .tb-face .hero-art img,#ux-team .ux-team-pick .hero-art img{object-fit:contain;object-position:center;padding:2px;box-sizing:border-box}
 #team .tb-face .hero-art:has(img.ready) .art-fallback,#ux-team .ux-team-pick .hero-art:has(img.ready) .art-fallback{visibility:hidden}
+
+/* Keep the full tap target while letting the fill suggestions stand on their own. */
+#team .tb-faces.tb-fill{gap:3px}
+#team .tb-fill .tb-face+.tb-face{margin-left:0}
+#team .tb-fill .tb-add-face,#team .tb-fill .tb-add-face .hero-art{
+  border:0!important;border-radius:0!important;background:none!important;box-shadow:none
+}
+#team .tb-fill .tb-add-face:focus-visible{outline:2px solid var(--c,#bca477);outline-offset:2px}

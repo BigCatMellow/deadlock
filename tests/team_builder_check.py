@@ -114,6 +114,18 @@ with sync_playwright() as p:
         page.locator("#team .tb-bans .tb-clear").click()
         check(page.locator("#team .tb-bans .tb-ban[data-hero]").count() == 0, f"{tag} Clear empties the bans")
         page.locator("#team .tb-side").first.locator(".tb-clear").click()
+        page.locator("#team .tb-side").first.locator(".tb-strip").first.click()
+        team_picker(page, ["Haze"])
+        fill = page.locator("#team .tb-fill .tb-add-face")
+        check(fill.count() > 1 and fill.evaluate_all("""buttons => buttons.every((b,i) => {
+          const box = b.getBoundingClientRect();
+          const gap = i ? box.left - buttons[i-1].getBoundingClientRect().right : 3;
+          return gap >= 2 && gap <= 4 && box.height >= 44 &&
+            [b, b.querySelector('.hero-art')].every(node => {
+              const s = getComputedStyle(node);
+              return s.borderRadius === '0px' && s.borderTopWidth === '0px';
+            });
+        })"""), f"{tag} unframed fill icons with small gaps and full tap targets")
         # Phone: stacked; desktop: side by side.
         sides = page.locator("#team .tb-side")
         a, b = sides.nth(0).bounding_box(), sides.nth(1).bounding_box()

@@ -2497,6 +2497,14 @@ html:not(.art-disabled) .ux-hero-open{position:relative}
 #team .tb-face .hero-art img,#ux-team .ux-team-pick .hero-art img{object-fit:contain;object-position:center;padding:2px;box-sizing:border-box}
 #team .tb-face .hero-art:has(img.ready) .art-fallback,#ux-team .ux-team-pick .hero-art:has(img.ready) .art-fallback{visibility:hidden}
 
+/* Keep the full tap target while letting the fill suggestions stand on their own. */
+#team .tb-faces.tb-fill{gap:3px}
+#team .tb-fill .tb-face+.tb-face{margin-left:0}
+#team .tb-fill .tb-add-face,#team .tb-fill .tb-add-face .hero-art{
+  border:0!important;border-radius:0!important;background:none!important;box-shadow:none
+}
+#team .tb-fill .tb-add-face:focus-visible{outline:2px solid var(--c,#bca477);outline-offset:2px}
+
 </style>
 <style data-fx-src>
 /* Startup splash: a title card in the spirit of the game's own title screen.
@@ -6503,7 +6511,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       if (fill.length) {
         const open = SIZE - mine.length;
         const line = el('div', 'tb-line'); line.style.setProperty('--c', '#bca477');
-        const row = el('div', 'tb-row-line'), faces = el('span', 'tb-faces');
+        const row = el('div', 'tb-row-line'), faces = el('span', 'tb-faces tb-fill');
         fill.forEach(([id, why]) => faces.append(add(id, why[0])));
         row.append(faces, el('span', 'tb-to', '\u2192'), el('span', 'tb-note', open + ' more to pick'));
         line.append(el('b', '', mine.length >= 2 ? 'Balanced so far' : 'Fill the team'), row);
