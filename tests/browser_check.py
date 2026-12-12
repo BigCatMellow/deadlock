@@ -61,12 +61,14 @@ with sync_playwright() as p:
           return rect.top >= content.bottom - 1 && rect.bottom > innerHeight &&
             getComputedStyle(element).position !== 'fixed';
         }"""), "The footer follows the shop contents when the page scrolls"
+        page.evaluate("go('home')")
         nav = page.locator("#nav" if width > 760 else ".ux-mobile-nav")
         active_nav = nav.locator('[data-nav="home"]')
         inactive_nav = nav.locator('[data-nav="heroes"]')
         expect(active_nav.locator(".ux-nav-art img")).to_be_visible()
         expect(inactive_nav.locator(".ux-nav-art img")).to_be_visible()
-        assert active_nav.get_attribute("aria-current") == "page"
+        expect(active_nav).to_have_attribute("aria-current", "page")
+        assert active_nav.evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(229, 219, 196)"
         assert active_nav.locator("img").evaluate("e => !getComputedStyle(e).filter.includes('grayscale')")
         assert inactive_nav.locator("img").evaluate("e => getComputedStyle(e).filter.includes('grayscale')")
         page.evaluate("artSet(false)")
@@ -794,7 +796,18 @@ with sync_playwright() as p:
         assert queue.locator(".qb-command[data-qb-primary]").count() == 1
         for title in page.locator(".qb-card .qb-title").all():
             assert title.evaluate("e => getComputedStyle(e, '::after').borderTopWidth") == "1px"
-        assert queue.evaluate("e => getComputedStyle(e).borderTopWidth") == "0px"
+        frame = page.locator("#profileContent .panel:has(> .qb-root)")
+        assert frame.evaluate("""panel => {
+          const outer = getComputedStyle(panel);
+          const top = getComputedStyle(panel, '::before');
+          const right = getComputedStyle(panel, '::after');
+          return outer.borderLeftWidth === '2px' && outer.borderBottomWidth === '2px' &&
+            top.height === '2px' && parseFloat(top.right) > 0 &&
+            right.width === '2px' && parseFloat(right.top) > 0;
+        }"""), "Builds shares the interrupted frame of the hero tabs"
+        for section in page.locator(".qb-card").all():
+            assert section.evaluate("e => getComputedStyle(e).borderTopWidth") == "0px"
+        assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
         button_metrics = queue.locator(".qb-item.is-next .qb-bought").evaluate("""button => {
           const face = getComputedStyle(button, '::before');
           const control = getComputedStyle(button);
