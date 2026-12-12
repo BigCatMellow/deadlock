@@ -57,9 +57,9 @@
     const status = node('p','bp-status');
     status.setAttribute('role','status');
     browser.append(node('h3','qb-title','Browse items'),group,toolbar,results);
-    aside.append(inspector,order,totals);
+    aside.append(totals,inspector);
     layout.append(browser,aside);
-    box.append(heading,counter,layout,status);
+    box.append(heading,order,counter,layout,status);
 
     const relations = name => window.CompanionItemConnections?.relations(name);
     const stageItems = new Set(hero.stages.flatMap(stage => stage.items));
@@ -125,6 +125,27 @@
       }
       counter.append(list);
     }
+    function itemGrid(entries, suggested = false) {
+      const grid = node('div','ux-shop-items bp-grid');
+      for (const {item,reason} of entries) {
+        const cell = node('div','bp-cell');
+        const tile = art.shopTile(item);
+        tile.removeAttribute('data-item-tip');
+        tile.dataset.bpItem = item.name;
+        tile.setAttribute('aria-pressed',String(saved.selected===item.name));
+        tile.addEventListener('click',()=>select(item.name));
+        if (suggested) {
+          const badge = node('span','ux-team-suggest','Suggested');
+          badge.setAttribute('aria-hidden','true');
+          tile.querySelector('.ux-shop-mat').append(badge);
+        }
+        cell.append(tile);
+        const note = [saved.order.includes(item.name)?'In draft':'',reason].filter(Boolean).join(' · ');
+        if (note) cell.append(node('small','bp-reason',note));
+        grid.append(cell);
+      }
+      return grid;
+    }
     function drawCatalog() {
       results.replaceChildren();
       for (const button of group.querySelectorAll('button')) {
@@ -133,30 +154,43 @@
       const available = catalog().filter(isMatch)
         .map(item=>({item,reason:describe(item)}))
         .sort((a,b)=>Number(answers.has(b.item.name))-Number(answers.has(a.item.name)) ||
-          Number(Boolean(b.reason))-Number(Boolean(a.reason)) || a.item.tier-b.item.tier ||
-          a.item.name.localeCompare(b.item.name));
+          a.item.tier-b.item.tier || a.item.name.localeCompare(b.item.name));
       if (!available.length) {
         results.append(node('p','qb-note',saved.goal==='counters'&&!threats.team.length
           ? 'Pick the enemy team to filter for counters.' : 'No items match these filters.'));
         return;
       }
-      const grid = node('div','ux-shop-items bp-grid');
-      for (const {item,reason} of available.slice(0,saved.limit)) {
-        const cell = node('div','bp-cell');
-        const tile = art.shopTile(item);
-        tile.removeAttribute('data-item-tip');
-        tile.dataset.bpItem = item.name;
-        tile.setAttribute('aria-pressed',String(saved.selected===item.name));
-        tile.addEventListener('click',()=>select(item.name));
-        cell.append(tile);
-        const note = [saved.order.includes(item.name)?'In draft':'',reason].filter(Boolean).join(' · ');
-        if (note) cell.append(node('small','bp-reason',note));
-        grid.append(cell);
+      const suggested = available.filter(({item,reason})=>reason&&!saved.order.includes(item.name)).slice(0,6);
+      const featured = new Set(suggested.map(({item})=>item.id));
+      const rest = available.filter(({item})=>!featured.has(item.id));
+      if (suggested.length) {
+        const section = node('section','bp-suggested');
+        section.append(node('h4','qb-title bp-suggested-title','Suggested items'),itemGrid(suggested,true));
+        results.append(section);
       }
-      results.append(node('p','qb-note',available.length+' items'),grid);
-      if (available.length>saved.limit) {
+      if (rest.length) {
+        if (suggested.length) results.append(node('h4','qb-title bp-catalog-title','More items'));
+        results.append(itemGrid(rest.slice(0,saved.limit)));
+      }
+      if (rest.length>saved.limit) {
         results.append(command('Show more items',()=>{saved.limit+=18;drawCatalog()}));
       }
+      artRefresh();
+    }
+    function orderTool(text, label, action) {
+      const tool = node('button','bp-order-tool',text);
+      tool.type = 'button';
+      tool.title = label;
+      tool.setAttribute('aria-label',label);
+      const key = text==='←' ? 'nav-arrow-west' : text==='→' ? 'nav-arrow-east' : null;
+      const icon = key && window.CompanionNativeUI?.icon(key,'bp-order-icon');
+      if (icon) {
+        const fallback = node('span','bp-order-fallback',text);
+        fallback.setAttribute('aria-hidden','true');
+        tool.replaceChildren(icon,fallback);
+      }
+      tool.addEventListener('click',action);
+      return tool;
     }
     function drawOrder() {
       const actions = node('div','bp-actions');
@@ -167,7 +201,9 @@
       const clear = command('Clear draft',()=>changeOrder([],'Draft cleared.'));
       clear.disabled = !saved.order.length;
       actions.append(use,clear);
-      order.replaceChildren(node('h3','qb-title','Planned purchase order'),actions);
+      const heading = node('div','bp-order-head');
+      heading.append(node('h3','qb-title','Planned items'),actions);
+      order.replaceChildren(heading);
       const list = node('ol','bp-order-list');
       for (const [index,name] of saved.order.entries()) {
         const item = I.get(name);
@@ -177,19 +213,24 @@
         open.append(node('span','',name));
         const controls = node('div','bp-order-actions');
         for (const [offset,label] of [[-1,'Earlier'],[1,'Later']]) {
-          const move = command(label,()=>{
+          const move = orderTool(offset<0?'←':'→',label+': '+name,()=>{
             const next = [...saved.order];
             [next[index],next[index+offset]] = [next[index+offset],next[index]];
             changeOrder(next,name+' moved '+label.toLowerCase()+'.');
             order.querySelector(`[data-bp-order="${index+offset}"] [data-bp-move="${offset}"]:not(:disabled)`)?.focus();
-          },'',label+': '+name);
+          });
           move.dataset.bpMove = offset;
           move.disabled = !saved.order[index+offset];
           controls.append(move);
         }
-        controls.append(command('Remove',()=>changeOrder(saved.order.filter(item=>item!==name),name+' removed.'),'','Remove '+name+' from draft'));
+        controls.append(orderTool('×','Remove '+name+' from draft',()=>{
+          changeOrder(saved.order.filter(item=>item!==name),name+' removed.');
+          order.querySelector('[data-bp-order="'+index+'"] .bp-link, .bp-actions button:not(:disabled)')?.focus();
+        }));
+        const number = node('span','bp-order-number',String(index+1));
+        number.setAttribute('aria-hidden','true');
         row.dataset.bpOrder = index;
-        row.append(open,controls);
+        row.append(number,open,controls);
         list.append(row);
       }
       order.append(saved.order.length ? list : node('p','qb-note','Browse items to start a draft.'));
@@ -207,9 +248,12 @@
       const add = command('Add to draft',()=>{
         changeOrder([...saved.order,item.name],item.name+' added.');
         inspector.querySelector('h3').focus();
-      },'','Add '+item.name+' to draft',true);
+      },'bp-add','Add '+item.name+' to draft');
       add.disabled = saved.order.includes(item.name);
-      if (add.disabled) add.textContent = 'In draft';
+      if (add.disabled) {
+        add.textContent = 'In draft';
+        add.setAttribute('aria-label',item.name+' is in draft');
+      }
       const back = command('Back to items',()=>{
         const tile = [...results.querySelectorAll('[data-bp-item]')].find(el=>el.dataset.bpItem===item.name);
         (tile || search).focus();
@@ -243,11 +287,11 @@
       button.type = 'button';
       button.textContent = label;
       button.dataset.goal = id;
-      button.addEventListener('click',()=>{saved.goal=id;saved.limit=18;drawCatalog();artRefresh()});
+      button.addEventListener('click',()=>{saved.goal=id;saved.limit=18;drawCatalog()});
       group.append(button);
     }
-    search.addEventListener('input',()=>{saved.search=search.value;saved.limit=18;drawCatalog();artRefresh()});
-    filter.addEventListener('change',()=>{saved.category=filter.value;saved.limit=18;drawCatalog();artRefresh()});
+    search.addEventListener('input',()=>{saved.search=search.value;saved.limit=18;drawCatalog()});
+    filter.addEventListener('change',()=>{saved.category=filter.value;saved.limit=18;drawCatalog()});
     draw();
     return box;
   }

@@ -1069,7 +1069,12 @@ with sync_playwright() as p:
         assert healing.get_by_role("button", name="Healbane").is_visible()
         goal = planner.get_by_role("group", name="Build goal")
         goal.get_by_role("button", name="Counters").click()
-        assert planner.locator('[data-bp-item="Healbane"]').is_visible()
+        suggestions = planner.locator(".bp-suggested")
+        assert suggestions.get_by_role("heading", name="Suggested items").is_visible()
+        assert suggestions.locator('[data-bp-item="Healbane"] .ux-team-suggest').is_visible()
+        assert planner.locator('[data-bp-item="Healbane"]').count() == 1
+        assert planner.evaluate("""el => el.querySelector('.bp-order').getBoundingClientRect().bottom <=
+            el.querySelector('.bp-counters').getBoundingClientRect().top""")
         planner.get_by_role("button", name="Clear draft").click()
         goal.get_by_role("button", name="Abilities").click()
         search = planner.get_by_role("searchbox", name="Search build items")
@@ -1077,13 +1082,32 @@ with sync_playwright() as p:
         planner.locator('[data-bp-item="Extra Charge"]').click()
         inspector = planner.locator(".bp-inspector")
         assert inspector.get_by_role("button", name="Rapid Recharge").is_visible()
-        inspector.get_by_role("button", name="Add Extra Charge to draft").click()
+        add = inspector.get_by_role("button", name="Add Extra Charge to draft")
+        expect(add).to_be_enabled()
+        if width > 760:
+            page.evaluate("artSet(true)")
+            page.mouse.move(1, 1)
+            assert add.evaluate("e => getComputedStyle(e).color === getComputedStyle(e.closest('.bp-root')).color")
+            add.hover()
+            assert add.evaluate("""e => {
+              const face=getComputedStyle(e, '::before');
+              return face.backgroundColor==='rgb(229, 219, 196)' && face.maskImage!=='none' &&
+                getComputedStyle(e).color==='rgb(25, 27, 25)';
+            }""")
+        add.click()
         goal.get_by_role("button", name="Damage").click()
         search.fill("Rapid Rounds")
         planner.locator('[data-bp-item="Rapid Rounds"]').click()
         inspector.get_by_role("button", name="Add Rapid Rounds to draft").click()
         planner.get_by_role("button", name="Earlier: Rapid Rounds").click()
         assert planner.locator(".bp-totals dd", has_text="+9%").is_visible()
+        assert planner.locator(".bp-order-item").evaluate_all("""items=>{
+          const [first,second]=items.map(e=>e.getBoundingClientRect());
+          return Math.abs(first.top-second.top)<2 && second.left>first.right;
+        }""")
+        if width > 1000:
+            assert planner.evaluate("""el => el.querySelector('.bp-totals').getBoundingClientRect().left >
+                el.querySelector('.bp-catalog').getBoundingClientRect().right""")
         assert page.evaluate("companionMatchData.get().wraith || []") == []
         planner.get_by_role("button", name="Use in Quick Buy").click()
         expect(page.locator(".qb-shop .qb-item.is-next")).to_have_attribute("data-item-id", "rapid-rounds")
