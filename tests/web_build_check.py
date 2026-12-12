@@ -194,17 +194,23 @@ with sync_playwright() as p:
       window.tracks = {};
       HTMLMediaElement.prototype.play = function() {
         const key = this.src.includes('companion-title') ? 'title' : this.src.includes('companion-ambience') ? 'home' : '';
-        if (key && !navigator.userActivation.hasBeenActive)
+        if (key && !navigator.userActivation.hasBeenActive) {
+          if (key === 'title') window.blockedTitle = true;
           return Promise.reject(new DOMException('Autoplay denied','NotAllowedError'));
+        }
         if (key) tracks[key] = this;
         return play.call(this);
       };
     }""")
     page = ctx.new_page()
     page.goto(BASE + "/dist/web/#home", wait_until="domcontentloaded")
-    page.get_by_role("button", name="Play with sound", exact=True).click(timeout=8000)
+    page.wait_for_function("window.blockedTitle && window.CompanionSplash?.active")
+    check(page.get_by_role("button", name="Play with sound", exact=True).count() == 0, "blocked startup audio leaves the splash button-free")
+    page.locator(".dc-splash").wait_for(state="detached", timeout=10000)
+    page.evaluate("CompanionUX.openSettings ? CompanionUX.openSettings() : document.querySelector('.ux-settings-open')?.click()")
+    page.locator("#ux-settings").get_by_role("button", name="Replay", exact=True).click(timeout=8000)
     page.wait_for_function("tracks.title?.currentTime > .1", timeout=7000)
-    check(True, "a trusted click restarts blocked title music")
+    check(True, "the Settings replay starts the title music on a trusted click")
     page.keyboard.press("Escape")
     page.wait_for_function("tracks.home?.currentTime > .1", timeout=8000)
     page.locator(".dc-home-music").click()
