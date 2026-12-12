@@ -13,6 +13,10 @@ This unofficial fan guide uses a selection from [Deadlock on Steam](https://stor
 
 Counts refer to files. Internal names may include aliases or unused content. The sound selection excludes matching filenames from the companion sound manifest. No tutorial videos are included.
 
+## Working from GitHub
+
+See the [remote asset handoff](REMOTE.md) and [direct file index](repo-assets.csv) for assets available without a Steam install.
+
 ## Restore from Steam
 
 Run with Python 3.10+ from the repository root. Omit the argument for the default Windows Steam library.
@@ -31,4 +35,4 @@ The [derivative inventory](presentation.json) lists Valve source paths, output b
 
 With the pinned build installed, restore the local folder first. Run `python assets/steam/prepare.py` with Python 3.10+ and Pillow (generated with 13.0.0), then `python tests/build.py` and `python tests/check.py`. Use `node tests/presentation.test.js` for sound and splash model checks.
 
-The splash defaults to the centered title. Settings → Show character on intro enables a character and prefers favorites. The intro and plays the opening of the title track when the browser allows audio. Replay from Settings supplies a user gesture. Home ambience is off by default and loops a two-minute menu excerpt with a four-second equal-power crossfade. Both follow Game sounds. The vertical portraits appear in Compare, the expression variants in Draft and on favorites, and 43 matching backdrops on profiles and cards. Paige keeps the existing fallback. Keep tutorial videos out of this build.
+The splash defaults to the centered title. Settings → Show character on intro enables a character and prefers favorites. The intro plays the opening of the title track when the browser allows audio. Replay from Settings supplies a user gesture. Home ambience is off by default and loops a two-minute menu excerpt with a four-second equal-power crossfade. Both follow Game sounds. The vertical portraits appear in Compare, the expression variants in Draft and on favorites, and 43 matching backdrops on profiles and cards. Paige keeps the existing fallback. Keep tutorial videos out of this build.
