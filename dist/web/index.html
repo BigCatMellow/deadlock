@@ -2185,13 +2185,11 @@ html.companion-reduce-motion .fav-jolt{animation:none}
   .layout{
     --rail-width:clamp(220px,9.8vw,292px);
     --desktop-type:clamp(16px,calc(12px + .22vw),20px);
-    max-width:clamp(1600px,86vw,2640px);
     grid-template-columns:var(--rail-width) minmax(0,1fr);
     font-size:var(--desktop-type)
   }
   .layout #workspace{
-    max-width:none;
-    padding-inline:clamp(40px,2.5vw,80px);
+    padding-inline:clamp(32px,2vw,72px);
     padding-top:clamp(32px,1.65vw,54px)
   }
   #nav{padding-inline:clamp(14px,.8vw,26px);gap:clamp(6px,.36vw,12px)}
@@ -2230,6 +2228,19 @@ html.art-disabled #profile .mb-glyph-pair .mb-native-glyph{display:none}
 html.art-disabled #profile .mb-glyph-pair .mb-fallback-glyph{display:block}
 #profile .mb-slot-face img,#profile .mb-face img{object-fit:contain;object-position:center}
 @media(max-width:600px){#profile .mb-threat-ring .mb-glyph-pair{width:32px;height:32px}}
+
+
+/* Let the sidebar sit at the viewport edge. Short pages use any spare height
+   above the footer. Long pages keep the footer after the content. */
+@media screen{
+  #workspace{display:flex;flex-direction:column;min-height:100dvh}
+  #workspace > .page{flex:none}
+  #workspace > .footer{margin-top:auto;padding-top:26px;text-align:center}
+}
+@media screen and (min-width:761px){
+  .layout{max-width:none;margin:0}
+  .layout #workspace{max-width:none;margin:0;padding-bottom:clamp(18px,1.5vw,28px)}
+}
 
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.

@@ -44,6 +44,23 @@ with sync_playwright() as p:
           const style = getComputedStyle(el);
           return style.backgroundImage === 'none' && style.backgroundColor === 'rgb(229, 219, 196)';
         }"""), "The active sidebar item uses a solid cream background"
+        footer = page.locator("#workspace > .footer")
+        if width > 760:
+            page.evaluate("go('team')")
+            page.locator("#team .tb-board").wait_for()
+            assert footer.evaluate("""element => {
+              const rect = element.getBoundingClientRect();
+              const side = document.getElementById('nav').getBoundingClientRect();
+              return side.left === 0 && rect.bottom <= innerHeight && innerHeight - rect.bottom <= 30;
+            }"""), "The footer sits near the viewport bottom on a short page"
+        page.evaluate("go('items')")
+        page.locator("#itemGrid .ux-shop-tile").first.wait_for()
+        assert footer.evaluate("""element => {
+          const rect = element.getBoundingClientRect();
+          const content = document.getElementById('items').getBoundingClientRect();
+          return rect.top >= content.bottom - 1 && rect.bottom > innerHeight &&
+            getComputedStyle(element).position !== 'fixed';
+        }"""), "The footer follows the shop contents when the page scrolls"
         page.evaluate("artSet(false)")
         for route in ROUTES:
             page.evaluate("(r)=>go(r)", route)

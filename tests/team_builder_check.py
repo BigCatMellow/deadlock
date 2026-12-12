@@ -67,19 +67,19 @@ with sync_playwright() as p:
                   const box = s => document.querySelector(s).getBoundingClientRect();
                   const card = box('#team .tb-pic'), empty = box('#team .is-enemy .tb-strip');
                   const vs = box('#team .tb-vs');
-                  return [box('.layout').width,box('#nav').width,box('#team .tb-board').width,
+                  return [box('.layout').width,box('#nav').left,box('#nav').width,box('#team .tb-board').width,
                           card.width,card.height,Math.abs(card.top-empty.top),
                           Math.abs(vs.top+vs.height/2-card.top-card.height/2),
                           document.documentElement.scrollWidth <= innerWidth];
                 }""")
-                layout, rail, board, portrait, tall, offset, vs_error, fits = metrics
+                layout, rail_left, rail, board, portrait, tall, offset, vs_error, fits = metrics
                 print(f"{screen} desktop layout, rail, board, card, alignment: {metrics}")
-                check(abs(layout-min(screen*.86,2640))<2 and fits, f"{screen} wide layout stays within viewport")
-                check(abs(board-(layout-rail-2*min(80,screen*.025)))<3, f"{screen} team workspace uses available width")
+                check(abs(layout-screen)<2 and abs(rail_left)<1 and fits, f"{screen} desktop rail starts at the left edge and the layout fills the viewport")
+                check(abs(board-(layout-rail-2*min(72,max(32,screen*.02))))<3, f"{screen} team workspace uses available width")
                 check(offset<2 and vs_error<5, f"{screen} lineups and VS align when one team is empty")
                 check(abs(tall/portrait-22/9)<.05, f"{screen} portrait proportions preserved")
                 if screen == 2560:
-                    check(130 <= portrait <= 145 and 245 <= rail <= 255, "1440p wider portraits and sidebar")
+                    check(160 <= portrait <= 180 and 245 <= rail <= 255, "1440p wider portraits and sidebar")
             page.set_viewport_size({"width":width,"height":860})
         check_icons("team needs", 2)
         needs = page.locator("#team .tb-card").first.inner_text().lower()
