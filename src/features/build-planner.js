@@ -136,14 +136,12 @@
       return document.scrollingElement;
     })();
     let drag = null;
-    const renumber = () => cards().forEach((li,i)=>{li.querySelector('.bp-order-number').textContent = String(i+1)});
-    const restore = original => { for (const name of original) list.append(find(name)); renumber(); };
+    const restore = original => { for (const name of original) list.append(find(name)); };
     // Move a card in the DOM and slide its neighbours into place (FLIP).
     function shift(li, before) {
       if (li.nextElementSibling === before || li === before) return;
       const first = new Map(cards().map(el=>[el,el.getBoundingClientRect()]));
       list.insertBefore(li,before);
-      renumber();
       if (reduced()) return;
       for (const el of cards()) {
         if (el === li && drag) continue;
@@ -159,7 +157,6 @@
       for (const el of cards()) { el.style.transition = ''; el.style.transform = ''; }
       const next = names();
       if (next.join('\n') === original.join('\n')) {
-        renumber();
         if (keyboard) announce(name+' dropped at position '+(next.indexOf(name)+1)+'.');
         return;
       }
@@ -671,17 +668,15 @@
         tile.addEventListener('click',()=>{
           if (!connect(name,{flip:false})) announce(name+' is hidden by the shop filters.');
         });
-        // Corner notches, like the favourite star on hero cards: grip and buy position at the
-        // top left, remove at the top right.
+        // Corner notches, like the favourite star on hero cards: grip at the top left,
+        // remove at the top right.
         const grip = node('button','bp-grip');
         grip.type = 'button';
         grip.title = 'Drag to reorder';
         grip.setAttribute('aria-label','Reorder '+name);
         grip.setAttribute('aria-describedby',hintId);
         grip.setAttribute('aria-pressed','false');
-        const number = node('span','bp-order-number',String(index+1));
-        number.setAttribute('aria-hidden','true');
-        grip.append(node('span','bp-grip-dots'),number);
+        grip.append(node('span','bp-grip-dots'));
         const remove = node('button','bp-remove','×');
         remove.type = 'button';
         remove.title = 'Remove '+name;
