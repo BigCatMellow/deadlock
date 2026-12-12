@@ -160,7 +160,7 @@ with sync_playwright() as p:
     page.keyboard.press("Escape")
 
     page.evaluate("go('compare')")
-    page.locator("#compare .ux-cmp-name").nth(1).click()
+    page.locator('#compare .ux-cmp-name[data-compare-side="compareB"]').click()
     page.locator("#ux-picker button[data-hero='seven']").click()
     page.wait_for_function("__scheduled.length === 5")
     lines = page.evaluate("""() => [
