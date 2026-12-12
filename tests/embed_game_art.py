@@ -177,7 +177,7 @@ def pack_native_ui(root):
     for name, path in sources.items():
         file = (directory / path).resolve()
         assert file.is_relative_to(directory.resolve())
-        asset = manifest[file.relative_to(root.resolve()).as_posix()]
+        asset = manifest[(directory / path).relative_to(root).as_posix()]
         raw = canonical_bytes(file, {"bytes": int(asset["Bytes"])})
         assert len(raw) == int(asset["Bytes"]) and hashlib.sha256(raw).hexdigest() == asset["SHA256"], path
         if file.suffix == ".svg":
