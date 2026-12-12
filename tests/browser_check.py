@@ -403,7 +403,7 @@ with sync_playwright() as p:
         assert page.locator("#profile .proto-ability-cards :is(.itembtn,.ab-back,.ab-toggle,.ab-inner)").count()==0
         assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
         # Representative full card layouts, including art-off text fallback.
-        for hero in ("wraith", "haze", "victor", "deadman-danny"):
+        for hero in ("wraith", "haze", "victor", "deadman-danny", "sinclair"):
             page.evaluate("(h)=>go('hero/'+h+'/abilities')", hero)
             page.wait_for_function("(h)=>currentHero?.id===h && profileTab==='abilities'", arg=hero)
             rows=page.locator("#profile .proto-ability-cards .ability")
@@ -440,8 +440,20 @@ with sync_playwright() as p:
             layout = page.locator("#profile .proto-ability-cards")
             for desktop_width, columns in ((1080, 2), (2560, 4)):
                 page.set_viewport_size({"width": desktop_width, "height": height})
-                tracks = layout.evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').map(parseFloat)")
-                assert len(tracks) == columns and max(tracks) <= 320, (desktop_width, tracks)
+                desktop = layout.evaluate("""grid=>{
+                    const style = getComputedStyle(grid);
+                    const tracks = style.gridTemplateColumns.split(' ').map(parseFloat);
+                    const panel = grid.closest('.proto-ability-panel');
+                    const tabs = panel.previousElementSibling;
+                    const card = grid.querySelector('.proto-ability-art-field');
+                    return {
+                        tracks, ratio:getComputedStyle(card).aspectRatio,
+                        unused:grid.clientWidth-tracks.reduce((sum,w)=>sum+w,0)-parseFloat(style.columnGap)*(tracks.length-1),
+                        edge:panel.getBoundingClientRect().right-tabs.getBoundingClientRect().right
+                    };
+                }""")
+                assert len(desktop["tracks"]) == columns and desktop["ratio"] == "4 / 3", (desktop_width, desktop)
+                assert abs(desktop["unused"]) <= 2 and abs(desktop["edge"]) <= 2, (desktop_width, desktop)
             page.set_viewport_size({"width": width, "height": height})
         # Ability details remain accessible without turning the card over.
         page.evaluate("go('hero/wraith/abilities')")
