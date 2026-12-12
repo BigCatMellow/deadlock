@@ -1585,7 +1585,15 @@ html.art-disabled #profile .mb-root .mb-card .mb-art{aspect-ratio:auto;min-heigh
 #items .ux-shop-tile{--ux-w:4px;--ux-cream:#e9dfcb;position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;min-height:0;padding:0 0 2px;border:0;border-radius:0;background:none;color:inherit;text-align:center;overflow:visible;box-shadow:none}
 #items .ux-shop-mat{position:relative;display:grid;place-items:center;aspect-ratio:1;padding:10px 8px 22px;background:#171512;border:solid var(--ux-paint,var(--ux-color));border-width:var(--ux-w) var(--ux-w) 0}
 #items .ux-shop-tile .item-art{width:min(62%,64px);height:auto;aspect-ratio:1;margin:0;border-radius:6px;background:transparent;filter:drop-shadow(0 6px 14px #000a)}
+/* Fill the artwork window while keeping the tier mark and overlapping nameplate above it. */
+#items .ux-shop-mat>.item-art:has(img.ready){
+  position:absolute;inset:0;width:auto;height:auto;aspect-ratio:auto;border:0;border-radius:0;filter:none
+}
+#items .ux-shop-mat>.item-art img.ready{object-fit:cover}
 #items .ux-shop-mat .item-art:has(img.ready) .art-fallback{visibility:hidden}
+#items .ux-shop-mat:has(.item-art img.ready) .ux-shop-num{
+  padding:3px 4px;border-radius:3px;background:#151410da;color:#f2ede2
+}
 #items .ux-shop-num{position:absolute;left:7px;bottom:22px;font:800 .6rem/1 var(--game-head);letter-spacing:.04em;color:#e9dfcb59;pointer-events:none}
 #items .ux-shop-name{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:3em;margin:-16px -3px 0;padding:7px 4px;border-radius:3px;background:color-mix(in srgb,var(--ux-paint,var(--ux-color)) 30%,var(--ux-cream));color:#292622;box-shadow:0 8px 22px #0007;font:800 .74rem/1.12 var(--game-head);letter-spacing:.03em;text-transform:uppercase;overflow-wrap:normal;word-break:normal;hyphens:none}
 #items .ux-shop-tile:hover .ux-shop-mat{background:color-mix(in srgb,var(--ux-paint,var(--ux-color)) 14%,#171512)}
@@ -1711,7 +1719,7 @@ html:not(.companion-reduce-motion) #itemGrid .ux-shop-tile[data-rel="self"]{tran
   html:not(.companion-reduce-motion) #profile .mb-root .mb-card,html:not(.companion-reduce-motion) #profile .mb-root .mb-tile,html:not(.companion-reduce-motion) #items .ux-shop-tile{transition:transform .18s cubic-bezier(.2,.7,.3,1)}
   html:not(.companion-reduce-motion) #profile .mb-root .mb-card:has(.mb-open:hover),html:not(.companion-reduce-motion) #profile .mb-root .mb-tile:has(.mb-open:hover),html:not(.companion-reduce-motion) #items .ux-shop-tile:hover{transform:translateY(-3px)}
   html:not(.companion-reduce-motion) #profile .mb-root .mb-card .item-art,html:not(.companion-reduce-motion) #items .ux-shop-tile .item-art{transition:transform .22s cubic-bezier(.2,.7,.3,1)}
-  html:not(.companion-reduce-motion) #profile .mb-root .mb-card .mb-open:hover .item-art,html:not(.companion-reduce-motion) #items .ux-shop-tile:hover .item-art{transform:scale(1.05)}
+  html:not(.companion-reduce-motion) #profile .mb-root .mb-card .mb-open:hover .item-art{transform:scale(1.05)}
   html:not(.companion-reduce-motion) #profile .mb-root .mb-card .mb-priority{transition:transform .2s ease}
   html:not(.companion-reduce-motion) #profile .mb-root .mb-card:has(.mb-open:hover) .mb-priority{transform:rotate(-6deg) translateY(-1px)}
   }
