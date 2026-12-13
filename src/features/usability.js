@@ -512,6 +512,12 @@
   const top=document.querySelector('.top-controls');top.append(settingsButton);
   const searchButton=byId('globalButton');searchButton.textContent='Search';searchButton.setAttribute('aria-label','Search');searchButton.title='Search (Ctrl+K)';
   const glossaryButton=top.querySelector('.dl-glossary-open');if(glossaryButton){glossaryButton.textContent='?';glossaryButton.setAttribute('aria-label','Glossary');glossaryButton.title='Glossary'}
+  // Game icons on the three utility buttons; the text symbols stay as the artwork-off fallback.
+  const toolIcon=(node,name,fallback)=>{
+    const glyph=node&&window.CompanionNativeUI?.icon(name,'ux-tool-glyph');if(!glyph)return;
+    const text=el('span','ux-tool-fallback',fallback);text.setAttribute('aria-hidden','true');node.replaceChildren(glyph,text);
+  };
+  toolIcon(searchButton,'tool-search','⌕');toolIcon(settingsButton,'tool-settings','⚙');toolIcon(glossaryButton,'tool-glossary','?');
   // Rehome the original live controls, preserving listeners and keyboard shortcuts.
   const oldHeader=document.querySelector('header.top'),sidebar=byId('nav');
   const originalBrand=oldHeader.querySelector('.wordmark');

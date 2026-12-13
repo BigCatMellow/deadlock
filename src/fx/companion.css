@@ -217,6 +217,12 @@ html.ux-sidebar-layout{--top:0px;scroll-padding-top:64px}
 .ux-sidebar-layout #nav .ux-sidebar-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);flex-shrink:0}
 .ux-sidebar-layout #nav .ux-sidebar-tools button{width:100%;min-width:44px;min-height:44px;padding:5px}
 .ux-sidebar-layout #nav .ux-sidebar-tools button#theme{display:none!important}
+/* Game icons on the utility buttons (search, glossary, settings). */
+.top-controls button:has(.ux-tool-glyph){display:inline-flex;align-items:center;justify-content:center}
+.top-controls .ux-tool-glyph{width:22px;height:22px}
+.top-controls .ux-tool-fallback{font:700 20px/1 system-ui}
+.top-controls #globalButton:has(.ux-tool-glyph)::after{content:none}
+html:not(.art-disabled) .top-controls .ux-tool-glyph+.ux-tool-fallback{display:none}
 @media(max-width:760px){.ux-sidebar-layout #nav{display:none!important}.ux-sidebar-layout .layout{display:block}.ux-sidebar-layout #heroes .roster,.ux-sidebar-layout #items .roster{scroll-margin-top:0}}
 #items #itemSearch{width:100%;min-width:0;grid-column:auto}
 #itemFilterToggle{min-height:44px;white-space:nowrap;font-family:var(--game-head);font-weight:750;text-transform:uppercase}

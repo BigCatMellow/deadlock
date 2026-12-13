@@ -10,7 +10,10 @@
   "nav-arrow-east": "nav-icons/arrow-east.svg",
   "nav-arrow-west": "nav-icons/arrow-west.svg",
   "nav-graph": "nav-icons/graph.svg",
-  "nav-learn": "nav-icons/learn.svg"
+  "nav-learn": "nav-icons/learn.svg",
+  "tool-search": "nav-icons/search.svg",
+  "tool-settings": "nav-icons/gear.svg",
+  "tool-glossary": "nav-icons/book.svg"
 };
 
   function asset(name) {

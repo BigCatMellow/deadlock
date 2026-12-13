@@ -154,3 +154,15 @@ Credit: Valve Corporation. The title-screen, hero-lineup and panorama images in 
 ## Feedback polish UI credits
 
 The supplied feedback-polish design credits these [Uiverse.io](https://uiverse.io) components (MIT): 0xnihilism_cold-tiger-22 (empty eye), Fujitawa_slimy-vampirebat-16 (milestone), MijailVillegas_swift-fireant-79 (rank badge), NguyenHaiNam24082000_nervous-insect-23 (hazard stripes), ahmedyasserdev_wise-newt-71 (tooltip), Uncannypotato69_ugly-shrimp-58 (check mark), timlmit_stupid-mouse-79 (progress), PriyanshuGupta28_sour-rat-57 (toast), JohnnyCSilva_ugly-stingray-77 (telegram). Adapted to repository-local colors and consolidated styles; no external runtime assets added. The stamp is original to this companion. Credit and licence characterization are from the submitted design guide.
+
+## Utility button icons (2026-12-12)
+
+The sidebar Search, Glossary and Settings buttons use three game icons. Artwork belongs to Valve; use rests on the [Steam Subscriber Agreement §2.D](https://store.steampowered.com/subscriber_agreement/#2) basis above. The files are the converted SVGs served by the Deadlock API asset host, which mirrors the game's `panorama/images` tree; byte counts and SHA-256 are in the [companion UI manifest](wiki/art/game/companion-ui/manifest.csv).
+
+| Button | Local file | Source | Game path |
+|---|---|---|---|
+| Search | `docs/wiki/art/game/companion-ui/nav-icons/search.svg` | [assets-bucket.deadlock-api.com/…/icons/search.svg](https://assets-bucket.deadlock-api.com/assets-api-res/icons/search.svg) | `panorama/images/icons/search.vsvg_c` |
+| Settings | `docs/wiki/art/game/companion-ui/nav-icons/gear.svg` | [assets-bucket.deadlock-api.com/…/icons/icon_gear.svg](https://assets-bucket.deadlock-api.com/assets-api-res/icons/icon_gear.svg) | `panorama/images/icons/icon_gear.vsvg_c` |
+| Glossary | `docs/wiki/art/game/companion-ui/nav-icons/book.svg` | [assets-bucket.deadlock-api.com/…/icons/icon_book.svg](https://assets-bucket.deadlock-api.com/assets-api-res/icons/icon_book.svg) | `panorama/images/icons/icon_book.vsvg_c` |
+
+Each icon is a single-colour mask tinted with the button text colour. With artwork off, the buttons show their original ⌕, ? and ⚙ symbols. Alternative for Glossary: the in-game ping question mark (`images/hud/ping/ping_icon_question.svg` in the `deadlock-assets` fork).
