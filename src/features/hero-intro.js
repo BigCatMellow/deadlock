@@ -28,14 +28,15 @@
   // Roster and profile art are never used. `x`/`y`: anchor of the figure in its box,
   // `h`: figure height as a share of the viewport, `w`: box width (desktop) as a share of it.
   const ART = '../docs/wiki/art/';
+  const TRANSPARENT = new Set(['abrams', 'baba', 'bebop', 'celeste', 'deadman-danny', 'graves', 'holliday', 'infernus', 'lady-geist', 'mcginnis', 'nurse-harrow', 'paige', 'rat-king', 'shiv', 'silver', 'solomon', 'venator', 'victor', 'violet', 'wraith', 'yamato']);
   const hero = (id, look = {}) => ({
-    src: ART + 'hero-renders/' + id + '/render.webp',
+    src: ART + 'hero-renders/' + id + (TRANSPARENT.has(id) ? '/cutout.webp' : '/render.webp'),
     scene: ART + 'hero-intros/' + id + '/intro-background.webp',
     mark: ART + 'hero-wordmarks/' + id + '/name.svg',
     x: '62%', y: '100%', h: 1, w: 0.56, ...look
   });
   // All 44 guide heroes. Character layer: Graphical Library cutouts (23) or Deadlock Wiki
-  // renders (21; these carry the hero's backdrop shards). Defaults keep the name logo clear
+  // transparent portraits (21). Defaults keep the name logo clear
   // of the figure; wide or airborne poses sit higher, and a few use a narrower box (`w`).
   const HEROES = {
     abrams: hero('abrams', { w: 0.5 }),
@@ -84,12 +85,6 @@
     yamato: hero('yamato')
   };
 
-  // Character layers that are Deadlock Wiki renders carry the hero's backdrop shards, cut
-  // square at the top of the image. Fine on the intro's dark card; layers that sit over
-  // other art (startup splash, Compare stage) soften that top edge (`boxed`).
-  const BOXED = new Set(['abrams', 'baba', 'bebop', 'celeste', 'deadmandanny', 'graves', 'holliday', 'infernus', 'ladygeist', 'mcginnis',
-    'nurseharrow', 'paige', 'ratking', 'shiv', 'silver', 'solomon', 'venator', 'victor', 'violet', 'wraith', 'yamato']);
-  for (const n of BOXED) HEROES[n].boxed = true;
 
   const norm = x => String(x ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
   function targetOf(go) { const m = /^hero\/([a-z0-9-]+)(?:\/|$)/.exec(String(go || '')); return m ? m[1] : null; }
@@ -109,7 +104,7 @@
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { TIMING, STEPS, EXIT, HEROES, BOXED, STORE, norm, targetOf, currentHeroId, decide };
+    module.exports = { TIMING, STEPS, EXIT, HEROES, STORE, norm, targetOf, currentHeroId, decide };
     return;
   }
 

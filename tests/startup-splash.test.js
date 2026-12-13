@@ -25,15 +25,21 @@ assert.strictEqual(S.decide({ ...base, enabled: false }), 'setting-off');
 assert.strictEqual(S.decide({ ...base, artOn: false }), 'artwork-off');
 assert.strictEqual(S.decide({ ...base, hidden: true }), 'page-hidden');
 
-// Every splash scene has a web copy, and the intro's boxed list matches the Wiki renders.
+// Every splash scene has a web copy, and source and packaged intro art agree.
 const root = path.join(__dirname, '..');
 const web = JSON.parse(fs.readFileSync(path.join(root, 'docs/wiki/art/startup-splash/web/manifest.json'), 'utf8')).assets;
 assert.deepStrictEqual(S.SCENES.slice().sort(), web.filter(a => a.key.startsWith('splash-bg:')).map(a => a.key.slice(10)).sort());
 const intro = JSON.parse(fs.readFileSync(path.join(root, 'docs/wiki/art/hero-renders/intro-manifest.json'), 'utf8')).assets;
-const wiki = intro.filter(a => a.key.startsWith('intro:') && /deadlock\.wiki/.test(a.source)).map(a => S.norm(a.hero)).sort();
 const HI = require('../src/features/hero-intro.js');
-assert.deepStrictEqual([...HI.BOXED].sort(), wiki);
-assert.ok(wiki.every(n => HI.HEROES[n].boxed) && Object.keys(HI.HEROES).filter(n => HI.HEROES[n].boxed).length === wiki.length);
+const previews = require('../docs/wiki/art/hero-renders/cutout-previews/manifest.json').assets;
+assert.strictEqual(previews.length, 21);
+for (const image of previews) {
+  const key = S.norm(image.name);
+  const asset = intro.find(a => a.key === 'intro:' + key);
+  assert.strictEqual(asset.source_sha256, image.sha256);
+  assert.strictEqual(HI.HEROES[key].src, '../' + asset.path);
+  assert.ok(!HI.HEROES[key].boxed);
+}
 // The wordmark takes its time (about a second) and the line under it follows it.
 assert.ok(S.STEPS.word[1] - S.STEPS.word[0] >= 900 && S.STEPS.tag[0] >= S.STEPS.word[1] - 200 && S.STEPS.tag[1] < S.TIMING.hold);
 // The complete card holds about a second before anything leaves.
