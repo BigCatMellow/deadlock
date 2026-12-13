@@ -1166,6 +1166,23 @@ with sync_playwright() as p:
         expect(page.locator(".ux-rel-panel")).to_have_count(0)
         expect(page.locator(".qb-shop .qb-item.is-next")).to_have_attribute("data-item-id", "rapid-rounds")
         assert page.evaluate("companionMatchData.backupQueue().wraith") == ["rapid-rounds", "extra-charge"]
+        # Planner drafts and saved builds travel with Export / Import.
+        workspace.get_by_role("button", name="Build Planner").click()
+        planner.get_by_role("textbox", name="Saved build name").fill("Backup test")
+        planner.get_by_role("button", name="Save build with this name").click()
+        expect(planner.locator(".bp-build")).to_have_count(1)
+        planner_backup = page.evaluate("CompanionUX.exportData()")
+        assert planner_backup["extras"]["buildPlanner"]["wraith"]["builds"] == [
+            {"name": "Backup test", "items": ["rapid-rounds", "extra-charge"]}]
+        page.evaluate("CompanionBuildPlanner.restore({})")
+        workspace.get_by_role("button", name="Quick Buy").click()
+        workspace.get_by_role("button", name="Build Planner").click()
+        expect(planner.locator(".bp-build")).to_have_count(0)
+        page.evaluate("(b)=>{CompanionUX.validateBackup(b);CompanionUX.restoreExtras(b)}", planner_backup)
+        workspace.get_by_role("button", name="Quick Buy").click()
+        workspace.get_by_role("button", name="Build Planner").click()
+        expect(planner.locator(".bp-build")).to_have_count(1)
+        workspace.get_by_role("button", name="Quick Buy").click()
         assert page.evaluate("CompanionThreats.team") == ["kelvin"]
         page.evaluate("document.getElementById('exportData').click()")
         page.locator(".fx-telegram").wait_for(state="visible")

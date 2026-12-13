@@ -23,6 +23,26 @@
         out.quickBuy[h]=[...new Set(names.filter(itemExists))];
       }
     }
+    // Build Planner: per hero, an optional draft and up to 12 named builds of item references.
+    if(raw.buildPlanner!==undefined){
+      if(!raw.buildPlanner||typeof raw.buildPlanner!=='object'||Array.isArray(raw.buildPlanner))throw Error('Invalid Build Planner data');
+      const list=(names,what)=>{if(!Array.isArray(names)||names.some(n=>typeof n!=='string'))throw Error('Invalid '+what);return [...new Set(names.filter(itemExists))]};
+      out.buildPlanner={};
+      for(const [h,entry] of Object.entries(raw.buildPlanner)){
+        if(!heroExists(h))continue;
+        if(!entry||typeof entry!=='object'||Array.isArray(entry))throw Error('Invalid Build Planner hero entry');
+        const clean={};
+        if(entry.draft!==undefined)clean.draft=list(entry.draft,'Build Planner draft');
+        if(entry.builds!==undefined){
+          if(!Array.isArray(entry.builds))throw Error('Invalid saved builds');
+          clean.builds=entry.builds.slice(0,12).map(build=>{
+            if(!build||typeof build.name!=='string')throw Error('Invalid saved build');
+            return {name:build.name.trim().slice(0,40)||'Saved build',items:list(build.items,'saved build items')};
+          });
+        }
+        out.buildPlanner[h]=clean;
+      }
+    }
     return out;
   };
   function backupEnvelope(core,extras){return {version:4,core,extras}}
@@ -94,12 +114,14 @@
     return d;
   }
   const ux={};
-  ux.exportData=()=>backupEnvelope(state,{matchBuild:window.companionMatchData?.backup()||{},quickBuy:window.companionMatchData?.backupQueue?.()||{},artwork:artOn,learning:window.companionLearning?.get()||'standard'});
+  ux.exportData=()=>backupEnvelope(state,{matchBuild:window.companionMatchData?.backup()||{},quickBuy:window.companionMatchData?.backupQueue?.()||{},buildPlanner:window.CompanionBuildPlanner?.backup?.()||{},artwork:artOn,learning:window.companionLearning?.get()||'standard'});
   const knownItem=ref=>Boolean(findItem(ref));
   ux.validateBackup=raw=>backupCore(raw,validated,h=>H.has(h),knownItem);
   ux.restoreExtras=raw=>{
     if(raw.version===2)return;
     const x=cleanExtras(raw.extras,h=>H.has(h),knownItem);
+    // Restore planner data first so a mounted planner re-renders with it.
+    if(x.buildPlanner!==undefined)window.CompanionBuildPlanner?.restore?.(x.buildPlanner);
     window.companionMatchData?.set(x.matchBuild,x.quickBuy);artSet(x.artwork);window.companionLearning?.set(x.learning);
   };
   function settings(opener){

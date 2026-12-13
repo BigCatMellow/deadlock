@@ -822,5 +822,29 @@
     draw();
     return box;
   }
-  window.CompanionBuildPlanner = {render};
+  // Backup: item IDs per hero. Restore replaces all planner data; open drafts reload from it.
+  function backup() {
+    store = readStore();
+    const out = {};
+    for (const [heroId, value] of Object.entries(store)) {
+      if (!H.has(heroId) || !value || typeof value !== 'object') continue;
+      const clean = {};
+      if (Array.isArray(value.draft)) clean.draft = toIds(toNames(value.draft));
+      if (Array.isArray(value.builds)) clean.builds = savedBuilds(heroId).map(build=>({name:build.name,items:toIds(build.items)}));
+      if (Object.keys(clean).length) out[heroId] = clean;
+    }
+    return out;
+  }
+  function restore(table) {
+    store = {};
+    for (const [heroId, value] of Object.entries(table || {})) {
+      const clean = {};
+      if (Array.isArray(value?.draft)) clean.draft = toIds(value.draft);
+      if (Array.isArray(value?.builds)) clean.builds = value.builds.map(build=>({name:build.name,items:toIds(build.items)}));
+      if (Object.keys(clean).length) store[heroId] = clean;
+    }
+    try { localStorage.setItem(STORE, JSON.stringify(store)); } catch {}
+    drafts.clear();
+  }
+  window.CompanionBuildPlanner = {render, backup, restore};
 })();

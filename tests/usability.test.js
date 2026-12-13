@@ -11,6 +11,14 @@ assert.throws(()=>backupCore({version:99},valid,hasHero,hasItem));
 assert.throws(()=>cleanExtras({...extra,learning:'invalid'},hasHero,hasItem));
 assert.throws(()=>cleanExtras({...extra,matchBuild:{wraith:'bad'}},hasHero,hasItem));
 assert.throws(()=>cleanExtras({...extra,artwork:'false'},hasHero,hasItem));
+// Build Planner extras: optional; unknown heroes and items dropped; bad shapes rejected.
+const planner={wraith:{draft:[first,first,'removed item'],builds:[{name:'  Gun  ',items:[first,'removed item']},{name:'',items:[]}]},unknown:{draft:[first]}};
+assert.deepEqual(cleanExtras({...extra,buildPlanner:planner},hasHero,hasItem).buildPlanner,
+  {wraith:{draft:[first],builds:[{name:'Gun',items:[first]},{name:'Saved build',items:[]}]}});
+assert.equal(cleanExtras(extra,hasHero,hasItem).buildPlanner,undefined);
+assert.throws(()=>cleanExtras({...extra,buildPlanner:[]},hasHero,hasItem));
+assert.throws(()=>cleanExtras({...extra,buildPlanner:{wraith:{draft:'bad'}}},hasHero,hasItem));
+assert.throws(()=>cleanExtras({...extra,buildPlanner:{wraith:{builds:[{items:[]}]}}},hasHero,hasItem));
 const grouped=shopGroups(data.items).flatMap(g=>g.columns.flatMap(c=>c.items));
 assert.equal(grouped.length,data.items.length);assert.equal(new Set(grouped.map(i=>i.name)).size,data.items.length);
 assert.match(html,/location\.replace\('#heroes'\);page='heroes';\}\$\$\('\.page'\)\.forEach/);
