@@ -1,6 +1,6 @@
 # Transparent hero portrait previews
 
-This set contains the 21 approved transparent PNG previews. The [manifest](manifest.json) gives each path, source render, dimensions, and SHA-256. The current Companion art registry still uses the existing hero renders.
+This set contains the 21 approved transparent PNG previews. The [manifest](manifest.json) gives each path, source render, dimensions, and SHA-256. The Companion uses optimized cutout.webp copies for introductions and Compare. Original renders remain available for reference.
 
 Art belongs to Valve. The source artwork came from the Deadlock Wiki. These alternatives were prepared with image-assisted background removal for the unofficial noncommercial Companion. The editor sometimes shifted crop or changed edge details. Check each image at the intended splash and VS portrait sizes before enabling it.
 

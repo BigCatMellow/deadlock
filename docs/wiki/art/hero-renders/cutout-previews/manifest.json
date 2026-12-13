@@ -2,7 +2,7 @@
   "credit": "Valve Corporation. Source renders via the Deadlock Wiki.",
   "purpose": "Transparent portrait alternatives for the unofficial noncommercial Deadlock Companion.",
   "production": "Background removal with the built-in image editor. Crops and edge detail may differ from the source.",
-  "status": "Available for optional integration and visual review.",
+  "status": "Active in hero introductions via optimized WebP copies.",
   "assets": [
     {
       "name": "Abrams",

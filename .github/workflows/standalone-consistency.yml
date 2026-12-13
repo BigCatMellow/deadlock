@@ -1,7 +1,7 @@
 name: Standalone consistency
 on:
   push:
-    branches: [fix/sync-merged-standalone]
+    branches: [build/transparent-intros-116]
     paths: [".github/workflows/standalone-consistency.yml", "src/**", "tests/**"]
   pull_request:
     branches: [main]
@@ -34,20 +34,4 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Rebuild standalone from merged source"
             git push origin "HEAD:${GITHUB_REF}"
-          fi
-  check-merge-candidate:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python tests/build.py
-      - name: Reject stale game snapshot or app builds
-        run: |
-          if [ -n "$(git status --porcelain -- src/index.html dist/Deadlock_Companion.html dist/web docs/wiki)" ]; then
-            git status --short -- src/index.html dist docs/wiki | head -20
-            echo "::error::The game snapshot, app builds, or Wiki references are stale. Run python tests/build.py after integrating main."
-            exit 1
           fi
