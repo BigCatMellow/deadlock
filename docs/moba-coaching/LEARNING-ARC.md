@@ -12,11 +12,11 @@ The roadmap is capability-based, not a rigid rank syllabus. Revisit prerequisite
 | 6 | Objectives and team coordination | Choose between fighting, farming and objective pressure using team state and trade-offs; adapt to teammates' actual actions. |
 | 7 | Independent review and adaptation | Diagnose a decision or execution failure from match evidence, select a targeted correction and demonstrate transfer. |
 
-Current focus: stage 3 into stage 4. The active test is in [CHECKPOINT.md](CHECKPOINT.md). Do not jump ahead simply because advanced concepts are interesting.
+Current focus (December 16): use match evidence to prioritize timing, reassessment and preservation of advantages (stages 4–7 in parallel as evidence permits). See [CHECKPOINT.md](CHECKPOINT.md), [session notes](sessions/2026-12-16.md) and the [match archive](matches/README.md). The earlier sequence is a dependency map, not an order every lesson must follow. Written reasoning is not execution evidence.
 
 ## Practice progression
 
-Begin with clear hypothetical conditions and one decision. Change conditions to test transfer. Move to the actual battlefield map when routes and space matter. Then practice in a bot match with a single observable goal, such as reducing missed waves without taking unsafe risks. Review a replay or recorded observations when available. Increase pressure and complexity only after prerequisites hold.
+Start from actual gameplay evidence when available. Use a clear hypothetical or worked example only where it isolates a useful relationship. Compare changed conditions and use the actual battlefield map when routes and space matter. Introduce ordinary gameplay practice early with one observable target, then compare evidence across comparable opportunities and fade prompts. Increase challenge according to demonstrated ability; do not require completing every conceptual lesson before practical play. Follow the [delivery contract](AGENTS.md).
 
 Do not assume a novice can execute coordinated high-rank tactics in a low-rank lobby. Teach the principle, identify the conditions that make it applicable, and offer robust alternatives when teammates do not cooperate. Learn from elite play without requiring elite mechanics.
 
