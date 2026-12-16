@@ -1007,8 +1007,12 @@ with sync_playwright() as p:
         open_utility("Search","#globalButton")
         page.locator("#globalSearch").fill("heal")
         assert page.locator(".ux-search-group").count() >= 2
+        assert page.locator(".ux-search-group h3").first.text_content().startswith("Best match"), "a name prefix puts one best match first"
         page.locator("#globalSearch").press("ArrowDown")
         assert page.evaluate("document.activeElement.classList.contains('ux-search-result')")
+        if page.evaluate("Boolean(document.activeElement.dataset.item)"):
+            page.keyboard.press("Escape")  # an item row shows its tooltip; the first Escape dismisses it (item-tooltips.js)
+            assert page.locator("#globalSearch").input_value() == "heal"
         page.keyboard.press("Escape")
         assert page.locator("#globalSearch").input_value() == ""
         page.keyboard.press("Escape")

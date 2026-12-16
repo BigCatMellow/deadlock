@@ -10052,7 +10052,17 @@ window.CompanionQuickBuyData = {
   }
   // A lower-level choice is available only if the current item data contains a match.
   const shopAvailable=(list,filters)=>list.some(i=>shopMatches(i,filters));
-  if(typeof module==='object'&&module.exports){module.exports={cleanExtras,backupEnvelope,backupCore,shopGroups,shopMatches,shopPurposeOptions,shopAvailable};return}
+  // Global search helpers. One "Best match" row (exact name, else first name prefix) and, only when nothing
+  // matches at all, "Did you mean" names one edit away (5+ characters). Evidence: deadlock_lab search-heldout.
+  const searchNorm=v=>String(v??'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,' ').trim();
+  function oneEdit(a,b){
+    if(a===b)return true;if(Math.abs(a.length-b.length)>1)return false;
+    if(a.length===b.length){const d=[];for(let k=0;k<a.length;k++)if(a[k]!==b[k])d.push(k);return d.length===1||(d.length===2&&d[1]===d[0]+1&&a[d[0]]===b[d[1]]&&a[d[1]]===b[d[0]])}
+    if(a.length>b.length)[a,b]=[b,a];let j=0;while(j<a.length&&a[j]===b[j])j++;return a.slice(j)===b.slice(j+1)
+  }
+  function searchBestMatch(q,records){const n=searchNorm(q);if(!n)return null;return records.find(r=>searchNorm(r.name)===n)||(n.length>=2&&records.find(r=>searchNorm(r.name).startsWith(n)))||null}
+  function searchSuggestions(q,records,limit=5){const n=searchNorm(q);return n.length<5?[]:records.filter(r=>oneEdit(n,searchNorm(r.name))).slice(0,limit)}
+  if(typeof module==='object'&&module.exports){module.exports={cleanExtras,backupEnvelope,backupCore,shopGroups,shopMatches,shopPurposeOptions,shopAvailable,searchBestMatch,searchSuggestions,oneEdit};return}
   const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;n.dataset.fx='ux';return n};
   const button=(txt,fn,cls='')=>{const b=el('button',cls,txt);b.type='button';b.onclick=fn;return b};
   const byId=id=>document.getElementById(id);
@@ -10426,6 +10436,11 @@ window.CompanionQuickBuyData = {
     const guideResults=chapters.filter(c=>matches(q,c.textContent)).map(c=>({name:c.querySelector('summary>span:last-child')?.textContent.trim()||c.querySelector('summary').textContent.trim(),reason:'Matching guide chapter',go:'learn/'+c.id}));
     const termResults=(window.companionLearning?.search(q)||[]).map(t=>({name:t.name,reason:t.description,term:t.name}));
     const groups=[['Heroes',heroResults],['Items',itemResults],['Abilities',abilityResults],['Guide',guideResults],['Glossary',termResults]];
+    // Named records in group order; the best match and suggestions reuse the normal result rows.
+    const named=[...heroes.map(h=>({name:h.name,reason:h.weaponClass,art:heroArt(h),go:'hero/'+h.id})),...items.map(i=>({name:i.name,reason:i.effect,art:itemArt(i),item:i.name})),...heroes.flatMap(h=>h.abilities.map(a=>({name:a.name,reason:h.name+' — '+a.effect,art:heroArt(h),go:'hero/'+h.id+'/abilities'})))];
+    const best=searchBestMatch(q,named);
+    if(best)groups.unshift(['Best match',[best]]);
+    else if(groups.every(([,r])=>!r.length)){const near=searchSuggestions(q,named);if(near.length)groups.push(['Did you mean',near])}
     for(const [name,results] of groups){
       if(!results.length)continue;
       const section=el('section','ux-search-group');section.append(el('h3','',name+' · '+results.length));

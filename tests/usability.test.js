@@ -96,3 +96,18 @@ assert.deepEqual(abilityItems('wraith','Full Auto',()=>null),[]);
 assert.deepEqual(abilityItems('wraith','Full Auto',n=>itemLookup.get(n)).map(p=>p.item.name),['Titanic Magazine','Intensifying Magazine']);
 assert.ok(standalone.includes(fs.readFileSync(path.join(__dirname,'../src/features/prototype-ui.js'),'utf8').replace(/<\/script/g,'<\\/script')));
 console.log(abilityCount+' abilities and '+pairCount+' curated item pairings pass coverage, item validity and standalone checks.');
+
+// Global search: best match and one-edit suggestions.
+const {searchBestMatch,searchSuggestions,oneEdit}=require('../src/features/usability.js');
+const searchNamed=[...data.heroes.map(h=>({name:h.name,kind:'hero'})),...data.items.map(i=>({name:i.name,kind:'item'})),...data.heroes.flatMap(h=>h.abilities.map(a=>({name:a.name,kind:'ability'})))];
+assert.equal(searchBestMatch('Healbane',searchNamed).kind,'item','an exact item name is the best match even though heroes list it in builds');
+assert.equal(searchBestMatch('  extra stamina ',searchNamed).name,'Extra Stamina');
+assert.equal(searchBestMatch('Time Wall',searchNamed).kind,'ability');
+assert.equal(searchBestMatch('',searchNamed),null);
+assert.equal(searchBestMatch('x',searchNamed),null,'a single character never forces a best match');
+assert.ok(searchSuggestions('healbaine',searchNamed).some(r=>r.name==='Healbane'));
+assert.ok(searchSuggestions('warpstone',searchNamed).some(r=>r.name==='Warp Stone'),'a missing space is one edit');
+assert.deepEqual(searchSuggestions('wrai',searchNamed),[],'short queries get no suggestions');
+assert.deepEqual(searchSuggestions('qwzxv',searchNamed),[]);
+assert.ok(oneEdit('paradx','paradox')&&oneEdit('wriath','wraith')&&!oneEdit('abc','xyz'));
+console.log('Global search best match and suggestions pass.');
