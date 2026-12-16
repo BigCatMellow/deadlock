@@ -105,6 +105,8 @@ assert.equal(searchBestMatch('  extra stamina ',searchNamed).name,'Extra Stamina
 assert.equal(searchBestMatch('Time Wall',searchNamed).kind,'ability');
 assert.equal(searchBestMatch('',searchNamed),null);
 assert.equal(searchBestMatch('x',searchNamed),null,'a single character never forces a best match');
+assert.equal(searchBestMatch('Spirit',searchNamed,[{name:'Spirit'}]),null,'an exact glossary term or guide title is not overridden by a name prefix');
+assert.equal(searchBestMatch('Spirit',searchNamed,[{name:'Spirit power'}])?.name.startsWith('Spirit'),true);
 assert.ok(searchSuggestions('healbaine',searchNamed).some(r=>r.name==='Healbane'));
 assert.ok(searchSuggestions('warpstone',searchNamed).some(r=>r.name==='Warp Stone'),'a missing space is one edit');
 assert.deepEqual(searchSuggestions('wrai',searchNamed),[],'short queries get no suggestions');

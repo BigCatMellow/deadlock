@@ -1010,11 +1010,17 @@ with sync_playwright() as p:
         assert page.locator(".ux-search-group h3").first.text_content().startswith("Best match"), "a name prefix puts one best match first"
         page.locator("#globalSearch").press("ArrowDown")
         assert page.evaluate("document.activeElement.classList.contains('ux-search-result')")
-        if page.evaluate("Boolean(document.activeElement.dataset.item)"):
-            page.keyboard.press("Escape")  # an item row shows its tooltip; the first Escape dismisses it (item-tooltips.js)
-            assert page.locator("#globalSearch").input_value() == "heal"
+        assert page.evaluate("document.activeElement.dataset.item") == "Healbane", "the best match for 'heal' is the Healbane item"
+        page.keyboard.press("Escape")  # focusing an item row shows its tooltip; the first Escape dismisses it (item-tooltips.js)
+        assert page.locator("#globalSearch").input_value() == "heal"
         page.keyboard.press("Escape")
         assert page.locator("#globalSearch").input_value() == ""
+        page.keyboard.press("Escape")
+        assert not page.locator("#globalDialog").is_visible()
+        open_utility("Search","#globalButton")
+        page.locator("#globalSearch").fill("Spirit")
+        assert not page.locator(".ux-search-group h3").first.text_content().startswith("Best match"), "an exact glossary term is not overridden by a name prefix"
+        page.locator("#globalSearch").fill("")
         page.keyboard.press("Escape")
         assert not page.locator("#globalDialog").is_visible()
         page.keyboard.press("Control+k")

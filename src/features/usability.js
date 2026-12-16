@@ -90,7 +90,8 @@
     if(a.length===b.length){const d=[];for(let k=0;k<a.length;k++)if(a[k]!==b[k])d.push(k);return d.length===1||(d.length===2&&d[1]===d[0]+1&&a[d[0]]===b[d[1]]&&a[d[1]]===b[d[0]])}
     if(a.length>b.length)[a,b]=[b,a];let j=0;while(j<a.length&&a[j]===b[j])j++;return a.slice(j)===b.slice(j+1)
   }
-  function searchBestMatch(q,records){const n=searchNorm(q);if(!n)return null;return records.find(r=>searchNorm(r.name)===n)||(n.length>=2&&records.find(r=>searchNorm(r.name).startsWith(n)))||null}
+  // `exact` lists other results (guide chapters, glossary terms); if one of them is exactly the query, no best match overrides it.
+  function searchBestMatch(q,records,exact=[]){const n=searchNorm(q);if(!n||exact.some(r=>searchNorm(r.name)===n))return null;return records.find(r=>searchNorm(r.name)===n)||(n.length>=2&&records.find(r=>searchNorm(r.name).startsWith(n)))||null}
   function searchSuggestions(q,records,limit=5){const n=searchNorm(q);return n.length<5?[]:records.filter(r=>oneEdit(n,searchNorm(r.name))).slice(0,limit)}
   if(typeof module==='object'&&module.exports){module.exports={cleanExtras,backupEnvelope,backupCore,shopGroups,shopMatches,shopPurposeOptions,shopAvailable,searchBestMatch,searchSuggestions,oneEdit};return}
   const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;n.dataset.fx='ux';return n};
@@ -468,7 +469,7 @@
     const groups=[['Heroes',heroResults],['Items',itemResults],['Abilities',abilityResults],['Guide',guideResults],['Glossary',termResults]];
     // Named records in group order; the best match and suggestions reuse the normal result rows.
     const named=[...heroes.map(h=>({name:h.name,reason:h.weaponClass,art:heroArt(h),go:'hero/'+h.id})),...items.map(i=>({name:i.name,reason:i.effect,art:itemArt(i),item:i.name})),...heroes.flatMap(h=>h.abilities.map(a=>({name:a.name,reason:h.name+' — '+a.effect,art:heroArt(h),go:'hero/'+h.id+'/abilities'})))];
-    const best=searchBestMatch(q,named);
+    const best=searchBestMatch(q,named,[...guideResults,...termResults]);
     if(best)groups.unshift(['Best match',[best]]);
     else if(groups.every(([,r])=>!r.length)){const near=searchSuggestions(q,named);if(near.length)groups.push(['Did you mean',near])}
     for(const [name,results] of groups){
