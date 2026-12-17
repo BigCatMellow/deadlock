@@ -62,7 +62,7 @@ with sync_playwright() as p:
         }""")
         check(final["live"] == 0 and all(n in [str(v) for v in final["want"] if v is not None] for n in final["nums"]), f"{tag} counts end on the real numbers, nothing left running ({final['nums']})")
         # Swap: both cross again.
-        page.locator("button", has_text="Swap heroes").first.click()
+        page.evaluate("(()=>{const a=compareA,b=compareB,v=a.value;a.value=b.value;b.value=v;compare()})()")
         page.wait_for_function("window.__cm.length === 2")
         d = page.evaluate("window.__cm[1]")
         check(d["swapped"] and d["which"] == [True, True], f"{tag} swapping crosses both heroes ({d})")

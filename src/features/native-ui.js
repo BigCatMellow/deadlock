@@ -22,15 +22,25 @@
   "fire": "property-icons/fire_rate.svg",
   "ammo": "property-icons/ammo.svg",
   "antiheal": "property-icons/debuff_healing_reduction.svg",
+  "shred": "property-icons/armor_debuff_bullet_reduction.svg",
   "m1": "input-glyphs/mouse1.svg",
   "action": "buttons/btn_background.svg",
   "nav-arrow-east": "nav-icons/arrow-east.svg",
   "nav-arrow-west": "nav-icons/arrow-west.svg",
   "nav-graph": "nav-icons/graph.svg",
   "nav-learn": "nav-icons/learn.svg",
+  "nav-build": "property-icons/ammo_clip_size.svg",
   "tool-search": "nav-icons/search.svg",
   "tool-settings": "nav-icons/gear.svg",
-  "tool-glossary": "nav-icons/book.svg"
+  "tool-glossary": "nav-icons/book.svg",
+  "cmp-style": "nav-icons/hero-grid.svg",
+  "cmp-fires": "property-icons/ammo_reload_auto.svg",
+  "cmp-range": "property-icons/range.svg",
+  "cmp-gun": "property-icons/gun.svg",
+  "cmp-burst": "property-icons/bullet_velocity.svg",
+  "cmp-rhythm": "property-icons/duration.svg",
+  "cmp-spirit": "property-icons/spirit.svg",
+  "cmp-class": "property-icons/damage_weapon.svg"
 };
 
   function asset(name) {
@@ -58,7 +68,11 @@
   const navigationGlyphs = {
     compare: ['nav-arrow-east','nav-arrow-west'],
     tracker: ['nav-graph'],
-    learn: ['nav-learn']
+    learn: ['nav-learn'],
+    builder: ['nav-build'],
+    search: ['tool-search'],
+    glossary: ['tool-glossary'],
+    settings: ['tool-settings']
   };
   function navigationIcon(key) {
     if (!Object.hasOwn(navigationGlyphs,key)) return null;

@@ -10,6 +10,8 @@ Rung determines when and how much to help. The communication guide determines ho
 
 ## Instruction, not an interrogation
 
+Apply the [coaching-specific agent contract](AGENTS.md), especially its pre-send gate. The December 16 trajectory review changes delivery: use actual replay evidence early, connect concepts in challenging worked comparisons, use FPS analogies when informative, avoid redundant tables and routine comprehension questions, and advance when demonstrated evidence warrants. Keep learning and retention checks proportionate; asking one meaningful question is a ceiling for diagnostic turns, not a requirement to ask one every turn. See [session notes](sessions/2026-12-16.md).
+
 The learner explicitly asked for slightly more education and explanation than the earlier scenario-heavy coaching. Provide a substantive explanation of the mechanism, why it matters, and its strategic consequence before an application exercise when appropriate. Do not turn each response into a textbook chapter or a quiz with a predetermined answer. Use expert players such as Faker as conceptual illustrations, not as authorities for unverified Deadlock mechanics or substitutes for reasoning.
 
 A useful sequence:
@@ -20,7 +22,7 @@ A useful sequence:
 5. Test transfer in a changed case with less assistance.
 6. Record evidence and choose the next prerequisite or practice task.
 
-Keep the conversation natural. A correct answer may need only confirmation and the next useful challenge. Ask one meaningful question at a time. Do not require every turn to follow a visible template.
+Keep the conversation natural. A correct answer may need only confirmation and the next useful challenge. Ask at most one meaningful question when the answer changes the next step. Use a richer worked example or practical task when that is more useful. Do not require every turn to follow a visible template.
 
 ## Using the research
 
@@ -53,4 +55,4 @@ For abstract economy and damage-trade concepts, a simple hypothetical is suffici
 
 ## Resumption instruction
 
-Read [CHECKPOINT.md](CHECKPOINT.md), then the relevant foundation and strategic notes. Check for newer learner evidence in the active conversation. Resume at the first unresolved step unless evidence reveals a prerequisite gap. An archived unanswered exercise may already have a response. Do not restart the course, leak the answer, or advance merely because a section was explained. Preserve existing app and Wiki behavior.
+Read [AGENTS.md](AGENTS.md), [CHECKPOINT.md](CHECKPOINT.md), the linked current session notes and relevant [match evidence](matches/README.md), then the relevant foundation and strategic notes. Check for newer learner evidence in the active conversation. Resume at the highest-value current target supported by newer evidence; revisit a prerequisite only when evidence warrants. An archived unanswered exercise may already have a response. Do not restart the course, leak the answer, or advance merely because a section was explained. Preserve existing app and Wiki behavior.

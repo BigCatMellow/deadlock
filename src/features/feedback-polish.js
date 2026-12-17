@@ -64,8 +64,8 @@
   const emptyActions={
     homeHeroes:['Browse heroes',()=>go('heroes')],
     heroGrid:['Clear filters',()=>{clearFilters();window.CompanionUX?.syncRosterMode()}],
-    weaponGroups:['Clear filters',()=>clearFilters()],
-    history:['+ Log playtest',()=>{const log=document.querySelector('.ux-log');if(log)log.click();else byId('trackHero')?.focus()}]
+    weaponGroups:['Clear filters',()=>clearFilters()]
+    // Playtests: no second "+ Log playtest" in the empty box; the page's own button sits right above it.
   };
   function decorateEmpty(){
     document.querySelectorAll('.empty').forEach(e=>{
@@ -75,8 +75,8 @@
     });
   }
   document.addEventListener('companion:owned',e=>{
-    const d=e.detail||{};toast({key:'owned',title:d.name,sub:(d.owned?'Marked owned':'No longer owned')+' · '+d.done+' of '+d.total,img:d.img,icon:d.owned?'✓':'○',stamp:d.owned?{text:'Owned',ink:'var(--green)'}:undefined});
-    if(d.owned&&d.total&&d.done===d.total)window.dcMilestone({count:d.done+'/'+d.total,unit:'Items',deco:d.heroName,title:'Build complete',body:'Every item in this shortlist is marked owned.'});
+    const d=e.detail||{};toast({key:'owned',title:d.name,sub:(d.owned?'Bought':'Undone')+' · '+d.done+' of '+d.total,img:d.img,icon:d.owned?'✓':'○',stamp:d.owned?{text:'Bought',ink:'var(--green)'}:undefined,action:d.owned&&typeof d.undo==='function'?{label:'Undo',run:d.undo}:undefined});
+    if(d.owned&&d.total&&d.done===d.total)window.dcMilestone({count:d.done+'/'+d.total,unit:'Items',deco:d.heroName,title:'Build complete',body:'Every item in this build is bought.'});
   });
   let lastRead=null,learnState=state;
   function learnCount(){

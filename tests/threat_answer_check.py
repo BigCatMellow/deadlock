@@ -33,10 +33,11 @@ with sync_playwright() as p:
         tag = f"[{width}]"
         page.goto(HTML + "#hero/haze/builds")
         page.locator(".mb-root").wait_for()
-        # Tabs: Abilities, Builds, Overview.
-        check(page.locator("#profile .tabbar button").evaluate_all("bs => bs.map(b => b.dataset.tab)") == ["abilities", "builds", "overview"], f"{tag} tabs are Abilities, Builds, Overview")
+        # Tabs: Abilities, Build, Quick Buy, Overview (Build planner moved into the hero page, owner decision 2026-12-16).
+        check(page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button").evaluate_all("bs => bs.map(b => b.dataset.tab)") == ["abilities", "planner", "builds", "overview"], f"{tag} tabs are Abilities, Build, Quick Buy, Overview")
+
         # Empty team: one + slot and a short hint; the usual Buy next stays.
-        check(page.locator(".mb-team .mb-slot").count() == 1 and page.locator(".mb-threat-hint").is_visible() and page.locator(".qb-shop").count() == 1, f"{tag} empty team shows one + slot, a hint and Quick Buy")
+        check(page.locator(".mb-team .mb-slot").count() == 1 and page.locator(".lab-im-counter").count() == 0 and page.locator(".lab-im-next").count() == 1, f"{tag} empty team shows one + slot, no counter, and Buy next")
         # Pick the whole team in one go: tap Seven, Paige and Dynamo, then Done.
         page.locator(".mb-team .mb-slot:not(.is-on)").click()
         page.locator("#ux-team").wait_for(state="visible")
@@ -48,42 +49,38 @@ with sync_playwright() as p:
         team_picker(page, ["Dynamo"])
         page.wait_for_function("document.querySelectorAll('.mb-team .mb-slot.is-on').length === 3")
         check(page.evaluate("JSON.parse(localStorage.getItem('deadlock-enemy-team-v1')).team") == ["seven", "paige", "dynamo"], f"{tag} team is saved")
-        # The counter answer stays available below the purchase list.
-        ans = page.evaluate("""() => { const a = document.querySelector('.mb-answer'); return a && {
-          threat: a.querySelector('.mb-threat-what b').textContent, from: a.querySelectorAll('.mb-threat-src .mb-face').length,
-          item: a.querySelector('.mb-answer-card [data-item]').dataset.item, why: a.querySelector('.mb-answer-card .mb-effect')?.textContent,
-          queue: document.querySelectorAll('.qb-shop .qb-item.is-next').length,
-          top: a.getBoundingClientRect().top + scrollY, cardW: a.querySelector('.mb-answer-card').getBoundingClientRect().width }; }""")
+        # One counter card: the biggest threat, the enemies who bring it, the answer and an action.
+        ans = page.evaluate("""() => { const a = document.querySelector('.lab-im-counter'); return a && {
+          threat: a.querySelector('.lab-im-threat').textContent, from: a.querySelectorAll('.lab-im-who .lab-im-face').length,
+          item: a.querySelector('[data-item]').dataset.item, why: a.querySelector('.lab-im-why')?.textContent,
+          cards: document.querySelectorAll('.lab-im-counter').length, next: document.querySelectorAll('.lab-im-next .lab-im-name').length }; }""")
         check(ans and ans["threat"] == "Spirit" and ans["from"] == 3 and ans["item"] == "Spirit Resilience" and ans["why"] == "Take less spirit damage", f"{tag} biggest threat and its answer ({ans})")
-        check(ans["queue"] == 1, f"{tag} the counter advice leaves the Quick Buy queue available")
-        also = page.locator(".mb-also-item")
-        names = also.evaluate_all("bs => bs.map(b => b.querySelector('.mb-also-name').textContent)")
-        check(len(names) >= 2 and "Healing" in names and "Stuns" in names, f"{tag} the other threats are one tap away ({names})")
-        check(all(b["height"] >= 44 for b in also.evaluate_all("bs => bs.map(b => b.getBoundingClientRect())")) and page.locator(".mb-team .mb-slot").first.bounding_box()["height"] >= 44, f"{tag} touch targets at least 44 px")
-        # Native icons and local minimap heads must render in the offline build.
-        check(page.locator(".mb-threat-ring .mb-native-glyph").is_visible(), f"{tag} native threat glyph")
-        check(page.locator(".mb-threat-ring .mb-fallback-glyph").is_hidden(), f"{tag} fallback glyph hidden")
+        check(ans and ans["cards"] == 1 and ans["next"] == 1, f"{tag} exactly one counter, and Buy next stays")
+        check(page.locator(".lab-im-swap").bounding_box()["height"] >= 44 and page.locator(".lab-im-notnow").bounding_box()["height"] >= 44 and page.locator(".mb-team .mb-slot").first.bounding_box()["height"] >= 44, f"{tag} touch targets at least 44 px")
+        check(page.locator(".lab-im-swap").text_content() == "Buy Spirit Resilience next", f"{tag} the counter leads with the action")
         check(page.evaluate("Array.from(document.querySelectorAll('.mb-team .mb-slot-face img')).every(i => i.dataset.art.startsWith('hero-minimap:') && i.src.startsWith('data:image/png;'))"), f"{tag} local minimap head sources")
-        page.evaluate("document.documentElement.classList.add('art-disabled')")
-        check(page.locator(".mb-threat-ring .mb-native-glyph").is_hidden() and page.locator(".mb-threat-ring .mb-fallback-glyph").is_visible(), f"{tag} art disabled fallback")
-        page.evaluate("document.documentElement.classList.remove('art-disabled')")
-        # Tap Healing: it becomes the main answer, and stays after a reload.
-        also.filter(has_text="Healing").click()
-        page.wait_for_function("document.querySelector('.mb-threat-what b')?.textContent === 'Healing'")
-        check(page.locator(".mb-answer-card [data-item]").get_attribute("data-item") == "Healbane", f"{tag} tapping a threat makes it the main answer")
-        page.reload()
-        page.locator(".mb-answer").wait_for()
-        check(page.locator(".mb-threat-what b").text_content() == "Healing", f"{tag} the chosen threat is remembered")
-        # Marking the answer owned moves on to the next item for that threat.
-        page.locator(".mb-answer-card .mb-toggle").click()
-        page.wait_for_function("document.querySelector('.mb-answer-card [data-item]')?.dataset.item === 'Toxic Bullets'", timeout=4000)
-        check(True, f"{tag} owning the answer suggests the next item for it")
-        # Tap the card: its details open (click-only, like the build cards).
-        page.locator(".mb-answer-card .mb-open").click()
-        tip = page.locator("#companion-item-tooltip")
-        tip.wait_for(state="visible")
-        check(tip.locator("h3").text_content() == "Toxic Bullets", f"{tag} tapping the answer shows its details")
-        page.keyboard.press("Escape")
+        # Not now hides that threat; the next one takes its place (one at a time).
+        page.locator(".lab-im-notnow").click()
+        page.wait_for_function("document.querySelector('.lab-im-threat')?.textContent !== 'Spirit'")
+        check(page.locator(".lab-im-counter").count() == 1, f"{tag} Not now shows the next threat, still one card")
+        # Buy it next: it becomes Buy next, with the enemy faces as the reason, and the card goes.
+        item = page.locator(".lab-im-counter [data-item]").get_attribute("data-item")
+        page.locator(".lab-im-swap").click()
+        page.wait_for_function(f"document.querySelector('.lab-im-next .lab-im-name')?.textContent === {item!r}")
+        check(page.locator(".lab-im-next .lab-im-face").count() >= 1, f"{tag} Buy next shows who the counter is for")
+        # Bought: the threat is handled. It does not come back asking for its second answer.
+        threat = page.evaluate("document.querySelector('.lab-im-next .lab-im-for span')?.textContent")
+        page.locator(".lab-im-bought-main" if width >= 760 else ".lab-im-bought-dock").click()
+        page.wait_for_timeout(300)
+        shown = page.evaluate("document.querySelector('.lab-im-threat')?.textContent")
+        check(shown is None or shown + ":" != threat, f"{tag} a handled threat does not nag ({threat} -> {shown})")
+        # Tap the counter art: its details open.
+        if page.locator(".lab-im-counter").count():
+            page.locator(".lab-im-counter .lab-im-art").click()
+            tip = page.locator("#companion-item-tooltip")
+            tip.wait_for(state="visible")
+            check(tip.locator("h3").text_content() == page.locator(".lab-im-counter [data-item]").get_attribute("data-item"), f"{tag} tapping the answer shows its details")
+            page.keyboard.press("Escape")
         # Change the team: tap any face, tap Paige off, Done. Cancel changes nothing.
         page.locator(".mb-team .mb-slot.is-on").nth(1).click()
         team_picker(page, ["Paige"])
@@ -103,10 +100,11 @@ with sync_playwright() as p:
         page.wait_for_function("document.querySelectorAll('.mb-team .mb-slot.is-on').length === 2")
         check(page.evaluate("JSON.parse(localStorage.getItem('deadlock-enemy-team-v1')).team") == ["seven", "dynamo"], f"{tag} a hero can be removed")
         # Reset match clears the enemy team too.
+        page.locator(".lab-im-more-panel > summary").click()
         page.locator("[data-match-reset]").click()
         page.locator(".pol-confirm .pol-c-ok").click()
         page.wait_for_function("document.querySelectorAll('.mb-team .mb-slot.is-on').length === 0")
-        check(page.locator(".qb-shop").count() == 1, f"{tag} Reset match clears the enemy team and preserves Quick Buy")
+        check(page.locator(".lab-im-next").count() == 1 and page.locator(".lab-im-counter").count() == 0, f"{tag} Reset match clears the enemy team and keeps Buy next")
         # Overview is last and keeps the hero's tip against opponents.
         page.evaluate("go('hero/haze/overview')")
         page.wait_for_function("profileTab === 'overview'")

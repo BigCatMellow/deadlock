@@ -19,6 +19,7 @@
   // Styles are loaded once from fx/companion.css before rendering.
   const icons={team:'<path d="M4 5l5 1.5v6.2c0 3-2.1 5.3-5 6.3M20 5l-5 1.5v6.2c0 3 2.1 5.3 5 6.3M9 6.5 12 5l3 1.5M12 5v14"/>',home:'<path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M10 19.5v-5h4v5"/>',heroes:'<path d="M12 3c-3.6 0-6 2.6-6 6.2 0 2.4 1.1 4.3 2.6 5.4L9 21h6l.4-6.4c1.5-1.1 2.6-3 2.6-5.4C18 5.6 15.6 3 12 3zM9.2 10.2h1.6M13.2 10.2h1.6"/>',items:'<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',draft:'<rect x="3" y="7" width="7" height="12" rx="1" transform="rotate(-8 6.5 13)"/><rect x="8.5" y="5" width="7" height="12" rx="1"/><rect x="14" y="7" width="7" height="12" rx="1" transform="rotate(8 17.5 13)"/>',compare:'<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>',tracker:'<rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4V3h6v1M8.5 12.5l2.3 2.3 4.7-4.8"/>',learn:'<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5zM12 6v13.5"/>',more:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
   for(const a of document.querySelectorAll('#nav a,.ux-mobile-nav a,.ux-mobile-nav button')){
+    if(a.classList.contains('lab-mobile-search'))continue;
     const key=a.dataset.nav||'more',label=key==='draft'?'Draft':a.textContent.replace(a.querySelector('span')?.textContent||'','').trim();
     if(icons[key])a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[key]+'</svg>'+esc(label||'More');
   }
@@ -27,18 +28,16 @@
   (function navArt(){
     if(!artOn)return;
     const G='../docs/wiki/art/',slug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-    const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-    const favs=typeof state!=='undefined'&&Array.isArray(state.favorites)?state.favorites:[];
-    const pool=[...mix(heroes.filter(h=>favs.includes(h.id))),...mix(heroes.filter(h=>!favs.includes(h.id)))];
-    // Items: one of the painted (full-colour) item icons, also changing each visit.
-    const gear=mix(['blood-tribute','cloak-of-opportunity','counterspell','cultist-sacrifice','electric-slippers','eternal-gift','express-shot','indomitable','juggernaut','rebuttal','runed-gauntlets','shadow-strike','spellbreaker','spellslinger','transcendent-cooldown','unstable-concoction'])[0];
+    // Fixed game-art marks: recognition should not change between visits.
+    const pool=['abrams','wraith','dynamo'].map(id=>H.get(id)).filter(Boolean);
+    const gear='indomitable';
     const portrait=h=>['hero-icon:'+artNorm(h.name),G+'game/heroes/'+slug(h.name)+'/icon.png'];
-    const navigationHero=heroes[Math.floor(Math.random()*heroes.length)];
+    const navigationHero=H.get('wraith')||heroes[0];
     const art={
       home:[['splash-emblem',G+'startup-splash/web/emblem.webp']],
       heroes:[['hero-minimap:'+artNorm(navigationHero.name),G+'game/heroes/'+slug(navigationHero.name)+'/minimap.png']],
       items:[['item:'+artNorm(gear),G+'game/items/'+gear+'.png']],
-      team:pool.slice(1,4).map(portrait)
+      team:pool.map(portrait)
     };
     for(const a of document.querySelectorAll('#nav a[data-nav],.ux-mobile-nav a[data-nav]')){
       const key=a.dataset.nav;
@@ -70,7 +69,7 @@
     const groups=heroes.map(h=>{const trials=state.trials.filter(t=>t.hero===h.id);return {h,trials,scores:dimensions.map((_,i)=>trials.length?trials.reduce((sum,t)=>sum+t.ratings[i],0)/trials.length:0)}}).filter(g=>g.trials.length).sort((a,b)=>b.scores[4]-a.scores[4]);
     ranks.replaceChildren();
     if(!groups.length)return;
-    ranks.append(make('h3','zip-deco','Your favorites so far'));
+    ranks.append(make('h3','zip-deco','Heroes you enjoyed most'));
     groups.forEach((g,i)=>{
       const row=make('article','zip-trial'),rank=make('strong','',String(i+1)),portrait=make('div');portrait.innerHTML=heroArt(g.h);const art=portrait.firstElementChild;
       const name=make('div');name.append(make('h3','',g.h.name),make('p','muted small',g.trials.length+' playtest'+(g.trials.length===1?'':'s')+' · last: '+g.trials.at(-1).date));
@@ -203,7 +202,10 @@
 
     const mistake=make('section','zip-dossier-mistake');
     mistake.append(make('h3','zip-deco','Common mistake'),make('p','',hero.tags.includes('Support')?'Do not spend every defensive ability before the enemy commits.':hero.tags.includes('Mobility')?'Do not exhaust movement tools just to enter a fight; keep an exit available.':hero.tags.includes('Tank / brawler')?'Do not mistake durability for invulnerability. Retreat before being surrounded.':'Avoid forcing fights while your key abilities are unavailable.'));
-    p.replaceChildren(intro,pair,quick,mistake);
+    const brief=make('div','lab-field-brief');
+    brief.append(intro,mistake);
+    const reference=make('div','lab-hero-reference');reference.append(quick,pair);
+    p.replaceChildren(brief,reference);
     // The dossier shows the common mistake; drop the core panel's duplicate and its Builds pointer.
     for(const panel of profile.querySelectorAll('.panel')){
       if(panel.querySelector(':scope > h2')?.textContent!=='Against opponents')continue;

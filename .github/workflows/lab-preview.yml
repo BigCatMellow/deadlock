@@ -1,0 +1,60 @@
+name: Testing lab preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'experiment/**']
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    if: github.repository == 'BigCatMellow-Archive/deadlock_testing'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python tests/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lab-app-build-${{ github.sha }}
+          path: |
+            dist/Deadlock_Companion.html
+            dist/web/
+          if-no-files-found: error
+      - run: python tests/check.py
+      - name: Install Playwright
+        if: ${{ !cancelled() }}
+        id: playwright
+        run: pip install playwright
+      - name: Install browsers
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        id: browsers
+        run: python -m playwright install --with-deps chromium firefox
+      - name: Capture screenshots
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+        run: python tests/lab_capture.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab-visual-evidence-${{ github.sha }}
+          path: test-artifacts/lab-preview/
+          if-no-files-found: warn
+      - name: Verify overhaul behavior
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+        run: python tests/lab_overhaul_check.py
+      - name: Full browser regression
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+        run: python tests/browser_check.py
+      - name: Team builder regression
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+        run: python tests/team_builder_check.py

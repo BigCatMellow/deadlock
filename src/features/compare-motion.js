@@ -75,7 +75,9 @@
         const even = () => { if (im.naturalWidth && im.naturalHeight) im.style.setProperty('--plate-isr', String(1 / Math.sqrt(im.naturalWidth / im.naturalHeight))); };
         if (im.complete) even(); else im.addEventListener('load', even, { once: true });
         b.append(im); } else b.append(text);
-      b.append(make('span', 'ux-cmp-name-hint', 'Change hero'));
+      // A down arrow beside the name says it opens a list of heroes (owner request 2026-12-15).
+      const caret = make('span', 'ux-cmp-caret'); caret.setAttribute('aria-hidden', 'true'); b.append(caret);
+
       b.addEventListener('click', () => window.CompanionUX?.chooseCompare?.(ids[i], b, () => { refocus = ids[i]; }));
       return b;
     });

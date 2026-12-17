@@ -105,8 +105,9 @@ with sync_playwright() as p:
         else:
             nav.get_by_role("button", name="More").click()
             menu = page.get_by_role("dialog", name="More tools")
-            for _, label, glyph in navigation_art:
-                assert menu.get_by_role("button", name=label).locator(f'[data-native-glyph="{glyph}"]').is_visible()
+            # Compare left More for the Heroes switch (owner decision 2026-12-14).
+            for label, glyph in (("Playtests", "nav-graph"), ("Learn", "nav-learn")):
+                assert menu.get_by_role("button", name=label, exact=True).locator(f'[data-native-glyph="{glyph}"]').is_visible()
             menu.get_by_role("button", name="Done").click()
 
         page.evaluate("artSet(false)")
@@ -132,11 +133,7 @@ with sync_playwright() as p:
         page.wait_for_function("location.hash === '#heroes'")
         page.evaluate("go('compare')")
         pair = page.evaluate("[document.getElementById('compareA').value,document.getElementById('compareB').value]")
-        swap = page.get_by_role('button', name='Swap heroes', exact=True)
-        assert swap.locator('svg[aria-hidden="true"]').count() == 1
-        swap.locator('svg').click()
-        assert page.evaluate("[document.getElementById('compareA').value,document.getElementById('compareB').value]") == pair[::-1]
-        swap.click()
+        assert page.get_by_role('button', name='Swap heroes', exact=True).count() == 0  # owner decision 2026-12-14
         # Sidebar-only chrome: no top header, search starts in flow then pins at zero.
         def check_sidebar(route, selector, screen_width):
             page.evaluate("(r)=>go(r)", route)
@@ -177,16 +174,17 @@ with sync_playwright() as p:
             page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
             page.wait_for_function("window.scrollY===0")
             assert abs(bar.evaluate("e=>e.getBoundingClientRect().top")-start)<=2
-        for route,selector in [("heroes","#heroFilters"),("items","#items .stickyfilters")]:
+        # Heroes has no filter bar: Filters is a title-row button (owner decision 2026-12-16).
+        for route,selector in [("items","#items .stickyfilters")]:
             check_sidebar(route,selector,width)
         if width==390:
             page.set_viewport_size({"width":730,"height":height})
-            for route,selector in [("heroes","#heroFilters"),("items","#items .stickyfilters")]:
+            for route,selector in [("items","#items .stickyfilters")]:
                 check_sidebar(route,selector,730)
             page.set_viewport_size({"width":width,"height":height})
         def open_utility(name,desktop_selector):
             if width<=760:
-                page.locator(".ux-mobile-nav button").click()
+                page.locator(".ux-mobile-nav button.lab-more").click()
                 page.locator("#ux-more").get_by_role("button",name=name,exact=True).click()
             else:
                 page.locator(desktop_selector).click()
@@ -195,6 +193,7 @@ with sync_playwright() as p:
         page.keyboard.press("Escape")
         page.evaluate("go('heroes')")
         page.locator("#heroGrid .ux-hero").first.wait_for()
+        page.evaluate("CompanionUX.setRosterView('gallery')")
         assert page.locator("#heroGrid .ux-hero").count() == 44
         card = page.locator('#heroGrid .ux-hero[data-hero="wraith"]')
         assert card.locator(".ux-card-name").text_content() == "Wraith"
@@ -279,12 +278,13 @@ with sync_playwright() as p:
         # Opening a hero lands on Abilities, the first of three tabs in one row (Counters
         # became part of Builds; Overview is last).
         page.wait_for_function("profileTab === 'abilities'")
-        assert page.locator("#profile .tabbar button").evaluate_all("bs => bs.map(b => b.dataset.tab)") == ["abilities","builds","overview"]
-        assert page.locator("#profile .tabbar button[aria-pressed='true']").get_attribute("data-tab") == "abilities"
-        assert len(set(round(b["y"]) for b in [page.locator("#profile .tabbar button").nth(i).bounding_box() for i in range(3)])) == 1
-        # The three tabs share the full width equally.
-        bar = page.locator("#profile .tabbar").bounding_box()
-        widths = [page.locator("#profile .tabbar button").nth(i).bounding_box()["width"] for i in range(3)]
+        # Four tabs since the Build planner moved into the hero page (owner decision 2026-12-16).
+        assert page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button").evaluate_all("bs => bs.map(b => b.dataset.tab)") == ["abilities","planner","builds","overview"]
+        assert page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button[aria-pressed='true']").get_attribute("data-tab") == "abilities"
+        assert len(set(round(b["y"]) for b in [page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button").nth(i).bounding_box() for i in range(4)])) == 1
+        # The tabs share the full width equally.
+        bar = page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs)").bounding_box()
+        widths = [page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button").nth(i).bounding_box()["width"] for i in range(4)]
         assert max(widths) - min(widths) < 1.5 and sum(widths) > bar["width"] - 8, (widths, bar)
         page.evaluate("go('heroes')")
         card.locator('[data-go="hero/wraith/builds"]').click()
@@ -397,7 +397,7 @@ with sync_playwright() as p:
         page.keyboard.press("Shift+Tab")
         assert star.evaluate("(e)=>document.activeElement === e && e.matches(':focus-visible')")
         star.evaluate('(e)=>e.blur()')
-        page.locator("#profile .tabbar [data-tab='abilities']").click()
+        page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) [data-tab='abilities']").click()
         page.locator("#profile .proto-ability-panel").wait_for()
         assert page.locator("#profile .proto-ability-panel .ability").count() == 4
         assert page.locator("#profile .proto-ability-cards :is(.itembtn,.ab-back,.ab-toggle,.ab-inner)").count()==0
@@ -476,7 +476,7 @@ with sync_playwright() as p:
         assert page.locator(".proto-ability-cards .is-flipped").count()==0
         page.keyboard.press("Escape")
         page.evaluate("go('hero/wraith/abilities')")
-        page.locator("#profile .tabbar [data-tab='overview']").click()
+        page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) [data-tab='overview']").click()
         for hero in page.evaluate("heroes.map(h=>h.id)"):
             page.evaluate("(h)=>go('hero/'+h+'/overview')", hero)
             page.wait_for_function("(h)=>currentHero?.id===h", arg=hero)
@@ -534,7 +534,9 @@ with sync_playwright() as p:
         assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
         page.evaluate("artSet(false)")
 
-        assert page.locator(".ux-weapon-panel, .ux-modebar, .ux-active").count() == 0
+        assert page.locator(".ux-weapon-panel, .ux-modebar").count() == 0
+        assert page.locator("#heroActive").count() == 1
+        # The redesigned roster exposes removable selected filters, but choices remain modal.
         page.locator("#filterToggle").click()
         page.locator("#ux-filters").wait_for(state="visible")
         close = page.get_by_role('button', name='Close Filter heroes', exact=True)
@@ -609,10 +611,10 @@ with sync_playwright() as p:
         filters.get_by_role("button", name="Fire rate", exact=True).click()
         filters.get_by_role("button", name="Spirit", exact=True).click()
         fire = filters.get_by_role("button", name="Fire rate", exact=True)
-        for name, key in [("Fire rate","fire"), ("Ammo / reload","ammo"), ("Anti-heal","antiheal")]:
+        for name, key in [("Fire rate","fire"), ("Ammo / reload","ammo"), ("Stop healing","antiheal")]:
             control = filters.get_by_role("button", name=name, exact=True)
             assert control.locator(f'[data-native-glyph="{key}"][aria-hidden="true"]').count() == 1
-        assert filters.get_by_role("button", name="Resistances / defense", exact=True).locator(".native-ui-glyph").count() == 0
+        assert filters.get_by_role("button", name="Resistances / defense", exact=True).locator('[data-native-glyph="learn-bullet-resist"]').count() == 1  # in-game icons everywhere (owner 2026-12-14)
         assert fire.is_disabled()
         assert fire.get_attribute("aria-pressed") == "false"
         assert float(fire.evaluate("e => getComputedStyle(e).opacity")) <= 0.5
@@ -674,29 +676,28 @@ with sync_playwright() as p:
         tile.click()
         page.wait_for_timeout(450)
         assert tile.evaluate("t => t.classList.contains('is-flipped')")
-        # Details opens the full item window.
-        panel.locator(".ux-rel-details").click()
+        # Details on the picked card opens the full item window (no floating bar: owner decision 2026-12-14).
+        tile.locator(".ux-tile-details").click()
         page.locator("#itemDialog").wait_for(state="visible")
         assert page.locator("#itemDialogTitle").text_content() == "Extended Magazine"
         page.locator("#itemDialog [data-close='itemDialog']").first.click()
         page.locator("#itemDialog").wait_for(state="hidden")
-        # The panel starts tucked away; Show opens the list. Chips wrap, never scroll sideways.
+        # The connections panel is kept for screen readers only (visually hidden), so it is driven by script clicks.
         assert panel.evaluate("p => p.classList.contains('is-collapsed')")
-        panel.locator(".ux-rel-hide").click()
+        panel.locator(".ux-rel-hide").evaluate("e => e.click()")
         assert panel.locator(".ux-rel-groups").is_visible()
-        assert panel.locator(".ux-rel-list").evaluate_all("ls => ls.every(l => l.scrollWidth <= l.clientWidth + 1)")
-        panel.get_by_role("button", name="Titanic Magazine").click()
+        panel.get_by_role("button", name="Titanic Magazine").evaluate("e => e.click()")
         page.wait_for_function("document.querySelector('#itemGrid .ux-shop-tile[data-rel=self]')?.dataset.itemTip === 'Titanic Magazine'")
         assert page.locator("#itemGrid .ux-shop-tile[data-rel='from']").evaluate_all("ts => ts.map(t => t.dataset.itemTip)") == ["Extended Magazine"]
         # Following a connection moves the flip to the new card; the old one turns back.
         assert page.locator("#itemGrid .ux-shop-tile.is-flipped").evaluate_all("ts => ts.map(t => t.dataset.itemTip)") == ["Titanic Magazine"]
         # Hide tucks the list away but keeps the highlights; Show brings it back.
-        panel.locator(".ux-rel-hide").click()
+        panel.locator(".ux-rel-hide").evaluate("e => e.click()")
         assert panel.evaluate("p => p.classList.contains('is-collapsed')")
         assert not panel.locator(".ux-rel-groups").is_visible()
         assert page.evaluate("document.getElementById('itemGrid').classList.contains('ux-focus')")
         assert page.locator("#itemGrid .ux-shop-tile[data-rel='from']").count() == 1
-        panel.locator(".ux-rel-hide").click()
+        panel.locator(".ux-rel-hide").evaluate("e => e.click()")
         assert panel.locator(".ux-rel-groups").is_visible()
         page.keyboard.press("Escape")
         page.wait_for_function("!document.getElementById('itemGrid').classList.contains('ux-focus') && !document.querySelector('.ux-rel-panel')")
@@ -773,9 +774,9 @@ with sync_playwright() as p:
         assert page.locator("#chapters .chapter details").count() == 0
         assert page.locator(".zip-toc [data-chapter='fundamentals-8']").get_attribute("aria-current") == "page"
         assert page.evaluate("CompanionHandbook.completed().length === 0")
-        page.locator(".hb-complete button").click()
+        page.locator(".hb-complete button[aria-pressed]").click()
         assert page.evaluate("CompanionHandbook.completed().includes('fundamentals-8')")
-        page.locator(".hb-complete button").click()
+        page.locator(".hb-complete button[aria-pressed]").click()
         assert page.evaluate("CompanionHandbook.completed().length === 0")
         page.locator(".hb-group[data-group='Advanced']").click()
         page.locator("#advanced-1:visible").wait_for()
@@ -841,141 +842,39 @@ with sync_playwright() as p:
         page.evaluate("go('draft')")
         page.wait_for_function("location.hash==='#heroes' && !document.getElementById('heroes').hidden")
         assert not page.locator("#draft").is_visible()
+        # Quick Buy is the in-match view (owner decisions 2026-12-14/15: one Buy next with a solid
+        # Bought button, Then row, Bought shelf). tests/lab_overhaul_check.py covers it in depth;
+        # this keeps the routing, data and backup contract.
         page.evaluate("go('hero/wraith/builds')")
-        queue = page.locator(".qb-shop")
-        queue.wait_for()
-        assert queue.get_by_role("heading", name="Quick Buy").is_visible()
-        page.evaluate("artSet(true)")
-        quick_buy_actions = [
-            queue.get_by_role("button", name="Edit queue"),
-            page.get_by_role("button", name="Include queued bonuses"),
-            queue.locator(".qb-item.is-next .qb-bought"),
-        ]
-        masks = []
-        for action in quick_buy_actions:
-            metrics = action.evaluate("""b => {
-              const control = getComputedStyle(b);
-              const face = getComputedStyle(b, '::before');
-              return [face.maskImage, face.maskSize, control.borderTopWidth, control.boxShadow];
-            }""")
-            assert metrics[1:] == ["100% auto", "0px", "none"], metrics[1:]
-            masks.append(metrics[0])
-        assert masks[0].startswith('url("data:image/svg+xml') and len(set(masks)) == 1
-        assert queue.locator(".qb-command[data-qb-primary]").count() == 1
-        for title in page.locator(".qb-card .qb-title").all():
-            assert title.evaluate("e => getComputedStyle(e, '::after').borderTopWidth") == "1px"
-        frame = page.locator("#profileContent .panel:has(> .qb-root)")
-        assert frame.evaluate("""panel => {
-          const outer = getComputedStyle(panel);
-          const top = getComputedStyle(panel, '::before');
-          const right = getComputedStyle(panel, '::after');
-          return outer.borderLeftWidth === '2px' && outer.borderBottomWidth === '2px' &&
-            top.height === '2px' && parseFloat(top.right) > 0 &&
-            right.width === '2px' && parseFloat(right.top) > 0;
-        }"""), "Builds shares the interrupted frame of the hero tabs"
-        for section in page.locator(".qb-card").all():
-            assert section.evaluate("e => getComputedStyle(e).borderTopWidth") == "0px"
+        next_name = page.locator(".lab-im-next .lab-im-name")
+        expect(next_name).to_have_text("Rapid Rounds")
+        assert page.locator(".lab-im-tile").count() >= 3
         assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
-        button_metrics = queue.locator(".qb-item.is-next .qb-bought").evaluate("""button => {
-          const face = getComputedStyle(button, '::before');
-          const control = getComputedStyle(button);
-          const bounds = button.getBoundingClientRect();
-          const row = button.closest('.qb-item').getBoundingClientRect();
-          const label = button.closest('.qb-item').querySelector('.qb-item-label').getBoundingClientRect();
-          return {
-            masked:face.maskImage.includes('data:image/svg+xml'),position:control.position,top:control.top,
-            faceWidth:parseFloat(face.width),faceHeight:parseFloat(face.height),
-            buttonWidth:bounds.width,buttonHeight:bounds.height,
-            rowWidth:row.width,labelGap:bounds.left-label.right,
-            topGap:bounds.top-row.top,bottomGap:row.bottom-bounds.bottom
-          };
-        }""")
-        assert button_metrics["masked"] and button_metrics["position"] == "relative", button_metrics
-        assert button_metrics["top"] in ("auto", "0px"), button_metrics
-        assert 0 < button_metrics["faceWidth"] <= button_metrics["buttonWidth"], button_metrics
-        assert 0 < button_metrics["faceHeight"] <= button_metrics["buttonHeight"], button_metrics
-        assert button_metrics["buttonWidth"] < button_metrics["rowWidth"]/2, button_metrics
-        assert all(button_metrics[key] >= -1 for key in ("labelGap", "topGap", "bottomGap")), button_metrics
-        page.evaluate("artSet(false)")
-        assert queue.locator(".qb-item:visible").count() == 3
-        assert queue.locator(".qb-item.is-next").get_attribute("data-item-id") == "rapid-rounds"
-        assert queue.locator(".qb-more").count() == 1
-        assert not queue.locator(".qb-more").evaluate("e=>e.open")
-        assert page.locator(".qb-bonuses").inner_text().find("Mark a purchase") >= 0
-        # Old Counters links land on Builds; Overview keeps the hero's tip against opponents.
+        # Old Counters links land on Quick Buy; Overview keeps the hero's tip against opponents.
         page.evaluate("go('hero/wraith/counters')")
         page.wait_for_function("profileTab==='builds'")
-        assert page.locator("#profile .tabbar [data-tab='counters']").count() == 0
+        assert page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) [data-tab='counters']").count() == 0
         page.evaluate("go('hero/wraith/overview')")
         page.wait_for_function("profileTab==='overview'")
         assert page.locator("#profile h2", has_text="Against opponents").is_visible()
         page.evaluate("go('hero/wraith/builds')")
-        page.locator(".mb-root").wait_for()
-        match_tile = page.locator(".mb-open[data-item]").first
-        match_tile.scroll_into_view_if_needed()
-        page.mouse.move(1, 1)
-        page.wait_for_timeout(150)
-        # Build cards: no hover pop-up; a click opens the details, which stay put while
-        # the mouse moves away, and a second click on the card closes them.
-        match_tile.hover()
-        page.wait_for_timeout(800)
-        assert not tip.is_visible(), "build card opened a hover pop-up"
-        match_tile.click()
-        tip.wait_for(state="visible")
-        assert tip.locator("h3").text_content() == match_tile.get_attribute("data-item")
-        assert tip.locator('dt [data-native-glyph="fire"][aria-hidden="true"]').count() == 1
-        assert tip.locator("dd", has_text="+9%").count() == 1
-        page.mouse.move(1, 1)
-        page.wait_for_timeout(400)
-        assert tip.is_visible(), "details closed when the mouse left the card"
-        match_tile.click()
-        tip.wait_for(state="hidden")
-        match_tile.hover()
-        match_tile.click()
-        tip.wait_for(state="visible")
-        # No separate info buttons: tapping the card opens details, which offer Mark as owned.
-        assert page.locator(".mb-root .mb-info").count() == 0
-        page.mouse.move(1, 1)
-        page.wait_for_timeout(300)
-        name = match_tile.get_attribute("data-item")
-        if not tip.is_visible():
-            match_tile.click()
-        tip.wait_for(state="visible")
-        own = tip.locator(".tip-own")
-        assert own.inner_text().lower() == "mark as owned"
-        own.click()
-        page.wait_for_function("n => (companionMatchData.get().wraith || []).includes(n)", arg=name)
-        assert not tip.is_visible()
-        assert page.locator(".qb-item.is-next").get_attribute("data-item-id") == "extended-magazine"
-        assert page.locator(".qb-bonuses dt", has_text="Fire rate").is_visible()
-        assert page.locator(".qb-bonuses dd", has_text="+9%").is_visible()
-        assert page.locator(".qb-bonuses img.qb-stat-icon").first.get_attribute("src").startswith("data:image/svg+xml")
-        page.locator(".qb-owned summary").click()
-        undo = page.locator('.qb-owned .qb-bought[data-match-name="Rapid Rounds"]')
-        assert undo.inner_text() == "Undo"
-        undo.click()
-        assert page.locator(".qb-item.is-next").get_attribute("data-item-id") == "rapid-rounds"
-
-        page.locator(".qb-add summary").click()
+        expect(next_name).to_have_text("Rapid Rounds")
+        # Add an item from More, then mark the next buy bought.
+        page.locator(".lab-im-more-panel > summary").click()
+        page.locator(".qb-add > summary").click()
         page.get_by_role("searchbox", name="Search Quick Buy items").fill("Extra Health")
         page.get_by_role("button", name="Queue Extra Health", exact=True).click()
-        assert page.locator(".qb-item.is-next").get_attribute("data-item-id") == "extra-health"
-        page.get_by_role("button", name="Edit queue", exact=True).click()
-        page.get_by_role("button", name="Move later: Extra Health", exact=True).click()
-        page.get_by_role("button", name="Done editing queue", exact=True).click()
-        assert page.locator(".qb-item.is-next").get_attribute("data-item-id") == "rapid-rounds"
-        first_buy = page.locator(".qb-item.is-next .qb-bought")
-        assert first_buy.inner_text() == "Bought" and first_buy.bounding_box()["height"] >= 44
-        first_buy.click()
-        assert page.locator(".qb-item.is-next").get_attribute("data-item-id") == "extra-health"
-        page.locator(".qb-item.is-next .qb-bought").click()
-        assert page.locator(".qb-bonuses dd", has_text="+210").is_visible()
-        page.get_by_role("button", name="Include queued bonuses").click()
-        assert page.locator(".qb-bonuses").get_by_text("Bought + queued items").is_visible()
-        page.get_by_role("button", name="Show bought bonuses").click()
+        expect(next_name).to_have_text("Extra Health")
+        bought = page.locator(".lab-im-bought-main") if width >= 760 else page.locator(".lab-im-bought-dock")
+        bought.click()
+        page.wait_for_function("(companionMatchData.get().wraith || []).includes('Extra Health')")
+        expect(next_name).to_have_text("Rapid Rounds")
+        bought.click()
+        page.wait_for_function("(companionMatchData.get().wraith || []).includes('Rapid Rounds')")
+        page.evaluate("artSet(false)")
         backup = page.evaluate("CompanionUX.exportData()")
         assert backup["version"] == 4 and "rapid-rounds" in backup["extras"]["matchBuild"]["wraith"]
-        assert backup["extras"]["quickBuy"]["wraith"][:2] == ["rapid-rounds", "extra-health"]
+        assert backup["extras"]["quickBuy"]["wraith"][0] == "extra-health"
         assert backup["extras"]["artwork"] is False
         page.evaluate("(b)=>{CompanionUX.validateBackup(b);CompanionUX.restoreExtras(b)}", backup)
         open_utility("Settings",".ux-settings-open")
@@ -985,7 +884,7 @@ with sync_playwright() as p:
             raise AssertionError({"viewport":width,"errors":errors,"dialogs":page.evaluate("Array.from(document.querySelectorAll('dialog')).map(d=>({id:d.id,open:d.open}))"),"tooltip":tip.is_visible()})
         switch = page.get_by_role("switch", name="Game artwork")
         assert switch.get_attribute("aria-checked") == "false"
-        assert page.locator("#ux-settings .ux-escape-hint").is_visible()
+        assert page.locator("#ux-settings .ux-escape-hint").count() == 0  # no Esc/Back chip (owner decision 2026-12-15)
         motion = page.get_by_role("switch", name="Reduce motion")
         motion.click()
         assert page.evaluate("CompanionUX.exportData().core.reduceMotion === true")
@@ -1009,6 +908,10 @@ with sync_playwright() as p:
         assert page.locator(".ux-search-group").count() >= 2
         page.locator("#globalSearch").press("ArrowDown")
         assert page.evaluate("document.activeElement.classList.contains('ux-search-result')")
+        # Items lead the results now; a focused item result shows its tooltip, and the first Escape closes that.
+        if tip.is_visible():
+            page.keyboard.press("Escape")
+            tip.wait_for(state="hidden")
         page.keyboard.press("Escape")
         assert page.locator("#globalSearch").input_value() == ""
         page.keyboard.press("Escape")
@@ -1021,19 +924,20 @@ with sync_playwright() as p:
         assert page.locator("#profile [data-learning-key]").count() == 0
         if width == 390:
             assert page.locator(".ux-mobile-nav").is_visible()
-            page.locator(".ux-mobile-nav button").click()
+            page.locator(".ux-mobile-nav button.lab-more").click()
             page.locator("#ux-more").wait_for(state="visible")
             page.keyboard.press("Escape")
         page.evaluate("go('learn/fundamentals-1')")
         page.wait_for_function("CompanionHandbook.current() === 'fundamentals-1'")
         page.evaluate("go('home')")
-        page.locator(".ux-continue").wait_for(state="visible")
+        page.locator(".ux-continue:not(.lab-resume)").wait_for(state="visible")
         assert page.locator("#home .hero-banner .actions button.primary").evaluate("""e => getComputedStyle(e).backgroundColor === getComputedStyle(document.querySelector("#nav a[aria-current=page]")).backgroundColor""")
         # Feedback regression: save/delete/undo and modal safety.
         page.evaluate("go('tracker')")
         page.wait_for_function("!document.getElementById('tracker').hidden")
         page.evaluate("state.trials=[];persist();history()")
-        page.locator("#history .pol-empty-act").wait_for(state="visible")
+        page.locator("#history .empty").wait_for(state="visible")
+        assert page.locator("#history .pol-empty-act").count() == 0  # no second "+ Log playtest" (owner decision 2026-12-15)
         page.evaluate("document.getElementById('saveTrial').click()")
         page.locator(".pol-mile").get_by_text("First playtest logged").wait_for()
         page.locator(".pol-mile button").click()
@@ -1047,9 +951,10 @@ with sync_playwright() as p:
         assert page.evaluate("state.trials.length") == 1
         page.locator(".pol-rank").wait_for()
         page.evaluate("go('hero/wraith/builds')")
+        # In the in-match view Reset match sits under the Bought shelf and shows only once something is bought.
+        if page.locator("[data-match-reset]").count() == 0:
+            (page.locator(".lab-im-bought-main") if width >= 760 else page.locator(".lab-im-bought-dock")).click()
         page.locator("[data-match-reset]").wait_for()
-        if page.locator("[data-match-reset]").is_disabled():
-            page.locator(".mb-toggle[data-match-name]").first.click()
         marks_before_reset = page.evaluate("companionMatchData.get().wraith || []")
         assert marks_before_reset
         page.locator("[data-match-reset]").click()
@@ -1065,11 +970,11 @@ with sync_playwright() as p:
         dialog.get_by_role("button", name="Reset match", exact=True).click()
         # Wait for the asynchronous confirmation and resulting rerender, not just the click.
         dialog.wait_for(state="detached")
-        expect(page.locator("[data-match-reset]")).to_be_disabled()
+        expect(page.locator("[data-match-reset]:not([disabled])")).to_have_count(0)
         assert page.evaluate("companionMatchData.get().wraith || []") == []
         # Planner decisions are separate from purchases until sent to Quick Buy.
-        workspace = page.get_by_role("group", name="Build workspace")
-        workspace.get_by_role("button", name="Build Planner").click()
+        # The Build planner is the hero's Build tab (owner decision 2026-12-16).
+        page.evaluate("go('hero/wraith/planner')")
         planner = page.locator(".bp-root")
         shop = planner.locator(".bp-shop")
         # The planner shop is the Items tab grid: tier sections with three category columns.
@@ -1079,7 +984,7 @@ with sync_playwright() as p:
         team_dialog.locator('[data-hero="kelvin"]').click()
         team_dialog.get_by_role("button", name="Done").click()
         healing = planner.locator(".bp-threat", has=page.get_by_role("heading", name="Healing", exact=True))
-        assert healing.get_by_text("Kelvin", exact=True).is_visible()
+        assert healing.get_by_label("Kelvin", exact=True).first.is_visible()  # inline heroes are minimap heads (owner decision 2026-12-14)
         assert healing.get_by_role("button", name="Healbane").is_visible()
         goal = planner.get_by_role("group", name="Build goal")
         goal.get_by_role("button", name="Counters").click()
@@ -1088,8 +993,9 @@ with sync_playwright() as p:
         assert suggestions.get_by_role("button", name=re.compile(r"^Add Healbane to build")).is_visible()
         assert shop.locator('[data-item-tip="Healbane"] .bp-suggest').is_visible()
         assert shop.locator('[data-item-tip="Healbane"]').count() == 1
-        assert planner.evaluate("""el => el.querySelector('.bp-top').getBoundingClientRect().bottom <=
-            el.querySelector('.bp-counters').getBoundingClientRect().top""")
+        # Lab layout: enemy counters sit above the build list, and suggestions follow it.
+        assert planner.evaluate("""el => el.querySelector('.bp-counters').getBoundingClientRect().bottom <=
+            el.querySelector('.bp-top').getBoundingClientRect().top""")
         planner.get_by_role("button", name="Clear build").click()
         assert planner.locator(".bp-order-item").count() == 0
         planner.get_by_role("button", name="Undo last build change").click()
@@ -1108,17 +1014,17 @@ with sync_playwright() as p:
             }""")
         clear.click()
         goal.get_by_role("button", name="All items").click()
-        # Build mode (on by default): tapping shop tiles adds them in order and lights connections.
-        expect(planner.get_by_role("button", name="Build mode")).to_have_attribute("aria-pressed", "true")
+        # With a mouse a click only looks; right-click adds in order and lights connections.
+        expect(planner.get_by_role("button", name="Build mode")).to_be_hidden()
         search = planner.get_by_role("searchbox", name="Search build items")
         search.fill("Extra Charge")
-        shop.locator('[data-item-tip="Extra Charge"]').click()
+        shop.locator('[data-item-tip="Extra Charge"]').click(button="right")
         panel = page.locator(".ux-rel-panel")
         expect(panel.locator("h3")).to_have_text("Extra Charge")
         expect(panel.get_by_role("button", name="Remove Extra Charge from build")).to_be_visible()
         expect(shop.locator('[data-item-tip="Extra Charge"] .bp-in-build')).to_have_text("1")
         search.fill("Rapid Rounds")
-        shop.locator('[data-item-tip="Rapid Rounds"]').click()
+        shop.locator('[data-item-tip="Rapid Rounds"]').click(button="right")
         expect(planner.locator(".bp-order-item")).to_have_count(2)
         assert planner.locator(".bp-totals dd", has_text="+9%").is_visible()
         expect(planner.locator(".bp-summary strong")).to_have_text("1,600 souls")
@@ -1154,13 +1060,12 @@ with sync_playwright() as p:
         page.keyboard.press("Home")
         page.keyboard.press("Enter")
         expect(cards.first).to_have_attribute("data-bp-name", "Rapid Rounds")
-        # Build mode off: tapping shows the item like the Items tab; the panel can still add it.
-        planner.get_by_role("button", name="Build mode").click()
+        # A plain click shows the item like the Items tab; the (screen-reader) panel can still add it.
         search.fill("Extra Spirit")
         shop.locator('[data-item-tip="Extra Spirit"]').click()
         expect(shop.locator('[data-item-tip="Extra Spirit"]')).to_have_class(re.compile(r"\bis-flipped\b"))
         expect(cards).to_have_count(2)
-        panel.get_by_role("button", name="Add Extra Spirit to build").click()
+        panel.get_by_role("button", name="Add Extra Spirit to build").evaluate("e => e.click()")
         expect(planner.locator(".bp-summary strong")).to_have_text("2,400 souls")
         planner.get_by_role("button", name="Remove Extra Spirit from build").first.click()
         expect(cards).to_have_count(2)
@@ -1173,27 +1078,28 @@ with sync_playwright() as p:
             assert planner.evaluate("""el => el.querySelector('.bp-totals').getBoundingClientRect().left >
                 el.querySelector('.bp-order').getBoundingClientRect().right""")
         assert page.evaluate("companionMatchData.get().wraith || []") == []
-        planner.get_by_role("button", name="Use in Quick Buy").click()
+        planner.get_by_role("button", name="Save as Quick Buy").click()
+        page.evaluate("go('hero/wraith/builds')")
         expect(page.locator(".ux-rel-panel")).to_have_count(0)
-        expect(page.locator(".qb-shop .qb-item.is-next")).to_have_attribute("data-item-id", "rapid-rounds")
+        expect(page.locator(".lab-im-next .lab-im-name")).to_have_text("Rapid Rounds")
         assert page.evaluate("companionMatchData.backupQueue().wraith") == ["rapid-rounds", "extra-charge"]
         # Planner drafts and saved builds travel with Export / Import.
-        workspace.get_by_role("button", name="Build Planner").click()
-        planner.get_by_role("textbox", name="Saved build name").fill("Backup test")
-        planner.get_by_role("button", name="Save build with this name").click()
+        page.evaluate("go('hero/wraith/planner')")
+        planner.get_by_role("textbox", name="Variant name").fill("Backup test")
+        planner.get_by_role("button", name="Save this build as a named variant").click()
         expect(planner.locator(".bp-build")).to_have_count(1)
         planner_backup = page.evaluate("CompanionUX.exportData()")
         assert planner_backup["extras"]["buildPlanner"]["wraith"]["builds"] == [
             {"name": "Backup test", "items": ["rapid-rounds", "extra-charge"]}]
         page.evaluate("CompanionBuildPlanner.restore({})")
-        workspace.get_by_role("button", name="Quick Buy").click()
-        workspace.get_by_role("button", name="Build Planner").click()
+        page.evaluate("go('hero/wraith/builds')")
+        page.evaluate("go('hero/wraith/planner')")
         expect(planner.locator(".bp-build")).to_have_count(0)
         page.evaluate("(b)=>{CompanionUX.validateBackup(b);CompanionUX.restoreExtras(b)}", planner_backup)
-        workspace.get_by_role("button", name="Quick Buy").click()
-        workspace.get_by_role("button", name="Build Planner").click()
+        page.evaluate("go('hero/wraith/builds')")
+        page.evaluate("go('hero/wraith/planner')")
         expect(planner.locator(".bp-build")).to_have_count(1)
-        workspace.get_by_role("button", name="Quick Buy").click()
+        page.evaluate("go('hero/wraith/builds')")
         assert page.evaluate("CompanionThreats.team") == ["kelvin"]
         page.evaluate("document.getElementById('exportData').click()")
         page.locator(".fx-telegram").wait_for(state="visible")

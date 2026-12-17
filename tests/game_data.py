@@ -124,7 +124,71 @@ def load():
             for item in stage["items"]:
                 if not isinstance(item, str) or item not in ids:
                     raise ValueError(f"{context}: {stage['label']} references unknown item {item!r}")
-    return {"heroes": heroes, "items": items}
+    meta = load_meta_builds({hero["id"] for hero in heroes}, ids)
+    attach_item_details(items, ids)
+    attach_ability_upgrades(heroes)
+    return {"heroes": heroes, "items": items, **({"metaBuilds": meta} if meta else {})}
+
+
+def attach_item_details(items, item_ids):
+    """Optional snapshot of in-game item numbers (tests/fetch_item_details.py), shown by Details."""
+    path = SOURCE / "item-details.json"
+    if not path.exists():
+        return
+    snapshot = json.loads(path.read_text(encoding="utf-8"))
+    found = snapshot.get("items", {})
+    unknown = sorted(set(found) - item_ids)
+    if unknown:
+        raise ValueError(f"item-details.json: unknown items {unknown}")
+    for item in items:
+        record = found.get(item["id"])
+        if not record:
+            continue
+        for section in record.get("sections", []):
+            if section.get("kind") not in ("innate", "passive", "active"):
+                raise ValueError(f"item-details.json: {item['id']}: unknown section {section.get('kind')!r}")
+            for row in section.get("stats", []):
+                if not isinstance(row, list) or len(row) not in (2, 3) or not all(isinstance(t, str) and t for t in row):
+                    raise ValueError(f"item-details.json: {item['id']}: stats must be [value, label(, scaling)]")
+        item["details"] = {"sections": record["sections"], "fetchedOn": snapshot.get("fetchedOn", "")}
+
+
+def attach_ability_upgrades(heroes):
+    """Optional snapshot of in-game ability upgrade text (tests/fetch_ability_upgrades.py), shown on Abilities."""
+    path = SOURCE / "ability-upgrades.json"
+    if not path.exists():
+        return
+    found = json.loads(path.read_text(encoding="utf-8")).get("heroes", {})
+    known = {hero["id"]: hero for hero in heroes}
+    unknown = sorted(set(found) - set(known))
+    if unknown:
+        raise ValueError(f"ability-upgrades.json: unknown heroes {unknown}")
+    for hero_id, abilities in found.items():
+        by_id = {ability["id"]: ability for ability in known[hero_id]["abilities"]}
+        for ability_id, tiers in abilities.items():
+            if ability_id not in by_id:
+                raise ValueError(f"ability-upgrades.json: {hero_id}: unknown ability {ability_id!r}")
+            if not isinstance(tiers, list) or len(tiers) != 3 or not all(isinstance(t, str) and t for t in tiers):
+                raise ValueError(f"ability-upgrades.json: {hero_id}/{ability_id}: expected three upgrade texts")
+            by_id[ability_id]["upgrades"] = tiers
+
+
+def load_meta_builds(hero_ids, item_ids):
+    """Optional snapshot of popular in-game published builds (tests/fetch_meta_builds.py)."""
+    path = SOURCE / "meta-builds.json"
+    if not path.exists():
+        return None
+    meta = json.loads(path.read_text(encoding="utf-8"))
+    for build in meta.get("builds", []):
+        context = f"meta-builds.json: {build.get('hero')} {build.get('buildId')}"
+        if build.get("hero") not in hero_ids:
+            raise ValueError(f"{context}: unknown hero")
+        if not text_fields(build, ("name", "updated")) or not isinstance(build.get("items"), list) or not build["items"]:
+            raise ValueError(f"{context}: expected a name, updated date and items")
+        unknown = [key for key in build["items"] if key not in item_ids]
+        if unknown:
+            raise ValueError(f"{context}: unknown items {unknown}")
+    return meta
 
 
 def render(html, snapshot=None):
@@ -135,7 +199,11 @@ def render(html, snapshot=None):
         {**hero, "stages": [{**stage, "items": [names[key] for key in stage["items"]]} for stage in hero["stages"]]}
         for hero in snapshot["heroes"]
     ]
-    data = json.dumps({**snapshot, "heroes": heroes}, ensure_ascii=False).replace("</", r"<\/")
+    extra = {}
+    if snapshot.get("metaBuilds"):
+        meta = snapshot["metaBuilds"]
+        extra["metaBuilds"] = {**meta, "builds": [{**b, "items": [names[key] for key in b["items"]]} for b in meta["builds"]]}
+    data = json.dumps({**snapshot, "heroes": heroes, **extra}, ensure_ascii=False).replace("</", r"<\/")
     result, count = DATA_BLOCK.subn(lambda match: match[1] + data + match[2], html)
     if count != 1:
         raise ValueError(f"Expected one game data block in src/index.html, found {count}")

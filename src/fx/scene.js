@@ -389,7 +389,14 @@
   new MutationObserver(records => {
     for (const record of records) {
       for (const node of record.addedNodes) {
-        if (node.nodeType === Node.ELEMENT_NODE && !node.hasAttribute('data-fx')) enhance(node);
+        if (node.nodeType !== Node.ELEMENT_NODE) continue;
+        if (!node.hasAttribute('data-fx')) enhance(node);
+        // Feature-built pages (Build planner, Playtests) mark their nodes data-fx; their page
+        // title still gets the same emblem as every other page.
+        else if (!node.dataset.fx.startsWith('scene')) {
+          if (node.matches(headingSelector)) addTitle(node);
+          node.querySelectorAll(headingSelector).forEach(addTitle);
+        }
       }
     }
   }).observe(document.body, { childList: true, subtree: true });

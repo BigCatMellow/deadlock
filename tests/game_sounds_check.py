@@ -74,22 +74,22 @@ with sync_playwright() as p:
     # Marking an item owned plays the buy sound for its category.
     page.evaluate("window.__played=[]")
     page.locator(".mb-root").wait_for()
-    circle = page.locator(".qb-item.is-next .qb-bought").first
-    color = page.evaluate("n=>I.get(n).color", circle.get_attribute("data-match-name"))
+    # In-match Quick Buy: one solid Bought button for the Buy next item (owner decision 2026-12-14).
+    circle = page.locator(".lab-im-bought-main")
+    color = page.evaluate("n=>I.get(n).color", page.locator(".lab-im-next .lab-im-name").text_content())
     circle.click()
     page.wait_for_timeout(100)
     assert page.evaluate("window.__played") == ["own." + color], page.evaluate("window.__played")
     # Un-marking is silent.
     page.wait_for_timeout(1200)
     page.evaluate("window.__played=[]")
-    page.locator(".qb-owned summary").click()
-    page.locator(".qb-owned .qb-bought[aria-pressed='true']").first.click()
+    page.locator(".lab-im-owned-item").first.click()
     page.wait_for_timeout(100)
     assert page.evaluate("window.__played") == []
 
     # Confirming Reset match.
     page.wait_for_timeout(1200)
-    page.locator(".qb-item.is-next .qb-bought").first.click()
+    page.locator(".lab-im-bought-main").click()
     page.wait_for_timeout(1200)
     page.evaluate("window.__played=[]")
     page.locator("[data-match-reset]").click()

@@ -51,7 +51,7 @@
     "yamato": {"Power Slash":[["Mystic Burst","Add damage when a Spirit hit meets the item threshold."],["Extra Spirit","Increase Spirit power; check the ability's scaling."]],"Flying Slash":[["Close Quarters","Follow up the close-range ability with stronger gunfire."],["Extra Stamina","Keep stamina available for entry, repositioning or escape."]],"Crimson Slash":[["Healing Booster","Improve recovery from the ability's healing."],["Spirit Lifesteal","Recover health from eligible Spirit damage."]],"Shadow Transformation":[["Diviner's Kevlar","Gain defenses when using an eligible ultimate."],["Unstoppable","Use protection from many disables before a vulnerable commitment; check timing."]]}
   };
   function abilityItems(hero,ability,lookup){
-    return (abilityPairings[hero]?.[ability]||[]).map(([name,reason])=>({item:lookup(name),reason})).filter(x=>x.item&&!x.item.limited);
+    return (abilityPairings[hero]?.[ability]||[]).map(([name,reason])=>({item:lookup(name),reason})).filter(x=>x.item);
   }
   if(typeof module==='object'&&module.exports){module.exports={abilityItems,abilityPairings};return}
   const make=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;n.dataset.fx='prototype-ui';return n};
@@ -68,6 +68,8 @@
   const profile=document.getElementById('profileContent');
   function enhance(){
     if(!profile||!currentHero)return;
+    profile.dataset.labTab=profileTab;
+    document.getElementById('profile').dataset.labTab=profileTab;
     const header=profile.querySelector('.profile-head');
     if(!header||header.classList.contains('proto-profile'))return;
     const h=currentHero,copy=Array.from(header.children).find(n=>n.querySelector('h1'));
@@ -138,12 +140,21 @@
           }
           trigger.append(art);trigger.onclick=()=>window.CompanionItemTips?.activate(trigger);
           copy.classList.add('proto-ability-copy');
+          trigger.setAttribute('aria-describedby','lab-ability-effect-'+i);
+          const effectCopy=copy.querySelector('p');if(effectCopy)effectCopy.id='lab-ability-effect-'+i;
           const name=copy.querySelector('h3');name.classList.add('proto-ability-name');
           const caption=make('div','proto-ability-caption');caption.append(name);
           const artField=make('div','proto-ability-art-field');artField.append(trigger);
           const number=make('span','ab-num',String(i+1));number.setAttribute('aria-hidden','true');artField.append(number);
           artField.prepend(caption);
-          header.append(artField,copy);row.replaceChildren(header);cards.append(row);
+          header.append(artField,copy);row.replaceChildren(header);
+          // What each upgrade tier does, as the game words it (src/data/ability-upgrades.json).
+          if(ability.upgrades?.length===3){
+            const list=make('ol','proto-ability-upgrades');list.setAttribute('aria-label',ability.name+' upgrades');
+            ability.upgrades.forEach((text,t)=>{const li=make('li');const tier=make('span','ab-tier','T'+(t+1));li.append(tier,make('span','',text));list.append(li)});
+            row.append(list);
+          }
+          cards.append(row);
         });
       }
       if(profileTab==='overview'){

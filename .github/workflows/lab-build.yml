@@ -1,0 +1,52 @@
+name: Rebuild testing app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'tests/build.py'
+      - 'tests/game_data.py'
+      - 'tests/game_wiki.py'
+      - 'tests/embed_game_art.py'
+      - 'docs/wiki/art/**'
+      - '.github/workflows/lab-build.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lab-rebuild-main
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    if: github.repository == 'BigCatMellow-Archive/deadlock_testing' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python tests/build.py
+      - run: python tests/check.py
+      - name: Commit the rebuilt app on main
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- src/index.html dist docs/wiki
+          if git diff --cached --quiet; then
+            echo "App build already matches source"
+          else
+            git commit -m "Rebuild testing companion from main"
+            git push origin HEAD:main
+          fi
+          git rev-parse HEAD
+          git status --short

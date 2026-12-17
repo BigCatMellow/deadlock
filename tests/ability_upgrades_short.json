@@ -1,0 +1,682 @@
+{
+ "abrams/shoulder-charge/3": {
+  "game": "-18s Cooldown On Hero Collide: +1.5 Weapon Damage for 6s",
+  "short": "-18s Cooldown; hero hit: +1.5 Weapon Damage 6s"
+ },
+ "abrams/seismic-impact/3": {
+  "game": "On cast, become Unstoppable for 5s and +6m Impact Radius",
+  "short": "Unstoppable 5s on cast, +6m Radius"
+ },
+ "apollo/disengaging-sigil/1": {
+  "game": "Gain +25% Fire Rate and +25% Bullet Speed for 8s",
+  "short": "+25% Fire Rate, +25% Bullet Speed 8s"
+ },
+ "apollo/disengaging-sigil/2": {
+  "game": "On Player Hit: +1 stamina restored and resets Air Jump/Dash limit",
+  "short": "Hit: +1 Stamina, resets air jump/dash"
+ },
+ "apollo/riposte/3": {
+  "game": "Gain 75% Bullet, Spirit & Melee Lifesteal against the Riposte target for 13s",
+  "short": "75% Lifesteal vs Riposte target 13s"
+ },
+ "apollo/flawless-advance/2": {
+  "game": "-12s Cooldown. Gain +60% Bullet Resist during lunge",
+  "short": "-12s Cooldown, +60% Bullet Resist in lunge"
+ },
+ "apollo/flawless-advance/3": {
+  "game": "+65 Perfect Damage with improved Spirit scaling. Increased lunge speed & distance.",
+  "short": "+65 Perfect Damage, faster longer lunge"
+ },
+ "bebop/exploding-uppercut/2": {
+  "game": "On Hero Hit: Gain fast spin-up time, 2x weapon range and +30% weapon damage for 9s",
+  "short": "Hero hit: 2x range, +30% weapon damage 9s"
+ },
+ "bebop/exploding-uppercut/3": {
+  "game": "On Hero Hit: Set Grapple Arm cooldown to 0 and restores +18% of your missing health",
+  "short": "Hero hit: Grapple Arm ready, heal 18% missing HP"
+ },
+ "bebop/sticky-bomb/3": {
+  "game": "On Cast: +5m Move Speed and +25% Debuff Resistance for 6s",
+  "short": "On cast: +5m Move Speed, +25% Debuff Resist 6s"
+ },
+ "bebop/grapple-arm/1": {
+  "game": "+20% weapon damage against victims for 6s",
+  "short": "+20% weapon damage vs target 6s"
+ },
+ "bebop/hyper-beam/3": {
+  "game": "Hyper Beam heals Bebop for 65% of its damage on Heroes. 20% on non-hero",
+  "short": "Heals 65% of hero damage (20% non-hero)"
+ },
+ "billy/bashdown/3": {
+  "game": "-3.0s Charge Time Now deals 50% Heavy Melee Damage",
+  "short": "-3s Charge Time, 50% Heavy Melee Damage"
+ },
+ "billy/blasted/1": {
+  "game": "While Blasted: +2.25m/s bonus move speed",
+  "short": "While Blasted: +2.25m/s Move Speed"
+ },
+ "billy/blasted/2": {
+  "game": "+1 Bashdown Charge on use and +7% Wrecked Bullet Amp",
+  "short": "+1 Bashdown Charge, +7% Wrecked Bullet Amp"
+ },
+ "billy/chain-gang/3": {
+  "game": "+5m Range +1.3s of Unstoppable Per Hero pulled in",
+  "short": "+5m Range, +1.3s Unstoppable per hero pulled"
+ },
+ "calico/gloom-bombs/2": {
+  "game": "Per Bomb Touch : -6% Melee Resist for 6s",
+  "short": "-6% Melee Resist per bomb 6s"
+ },
+ "calico/leaping-slash/2": {
+  "game": "Heroes killed within 3s grant +200 souls",
+  "short": "Kill within 3s: +200 souls"
+ },
+ "calico/leaping-slash/3": {
+  "game": "+100 Damage & On Hero Hit: 60% Cooldown Refund",
+  "short": "+100 Damage, hero hit: 60% cooldown refund"
+ },
+ "calico/ava/3": {
+  "game": "Gain Damage Amp over time, up to 18%. Lingers for 8s",
+  "short": "Damage Amp builds to 18%, lingers 8s"
+ },
+ "calico/return-to-shadows/3": {
+  "game": "On Completion: Heal for 450 and refund all ability cooldowns",
+  "short": "On finish: heal 450, refresh all cooldowns"
+ },
+ "celeste/dazzling-trick/2": {
+  "game": "+70 Barrier and Increased Barrier Spirit Scaling",
+  "short": "+70 Barrier"
+ },
+ "celeste/dazzling-trick/3": {
+  "game": "+0.75 Silence Duration and -20s Cooldown. Allows Shining Wonder Bounce.",
+  "short": "+0.75s Silence, -20s Cooldown, bounces"
+ },
+ "celeste/radiant-daggers/3": {
+  "game": "+5% Spirit Amp per Stack, +9% Fire Rate per Stack",
+  "short": "Per stack: +5% Spirit Amp, +9% Fire Rate"
+ },
+ "deadman-danny/chimera-mk1/2": {
+  "game": "On Hero Hit: Heal and take no self damage",
+  "short": "Hero hit: heal, no self damage"
+ },
+ "deadman-danny/chimera-mk1/3": {
+  "game": "On Hero Hit: -50% Cooldown and +120 Spirit Damage",
+  "short": "Hero hit: -50% Cooldown, +120 Spirit Damage"
+ },
+ "deadman-danny/jettison-fuel/2": {
+  "game": "+60 Burst Damage On Backblast Hit: +18% Fire Rate for 7s",
+  "short": "+60 Damage; backblast hit: +18% Fire Rate"
+ },
+ "deadman-danny/jettison-fuel/3": {
+  "game": "-10% Bullet Resist Shred On Backblast Hit: Apply a Mark",
+  "short": "-10% Bullet Resist; backblast hit marks"
+ },
+ "drifter/rend/3": {
+  "game": "Deals 55% Heavy Melee Damage Silences enemies for 2s if close range",
+  "short": "55% Heavy Melee Damage, 2s Silence up close"
+ },
+ "drifter/bloodscent/1": {
+  "game": "+3m/s Move Speed when around an isolated enemy hero",
+  "short": "+3m/s Move Speed near isolated enemy"
+ },
+ "drifter/bloodscent/2": {
+  "game": "On isolated hero death: Heal 24% of your missing health and restores 2 Stamina",
+  "short": "Isolated kill: heal 24% missing HP, +2 Stamina"
+ },
+ "dynamo/kinetic-pulse/2": {
+  "game": "On Hit: -15% Bullet Resist and -24% Move Speed for 4s",
+  "short": "Hit: -15% Bullet Resist, -24% Move Speed 4s"
+ },
+ "dynamo/quantum-entanglement/3": {
+  "game": "Reduces non-ult debuffs by 50% Replenishes 1 Charge",
+  "short": "-50% non-ult debuffs, +1 Charge"
+ },
+ "dynamo/rejuvenating-aurora/1": {
+  "game": "Aura provides +4m Move Speed during channel",
+  "short": "+4m Move Speed while channeling"
+ },
+ "dynamo/rejuvenating-aurora/3": {
+  "game": "Full move and ability use and additionally heals +2.5% of Max Health per second",
+  "short": "Move and cast freely, +2.5% Max HP heal/s"
+ },
+ "graves/jar-of-dead/1": {
+  "game": "Collecting death heals 5 health per pickup",
+  "short": "Pickups heal 5 HP"
+ },
+ "graves/grasping-hands/3": {
+  "game": "+1 Ghouls Raised -14s Cooldown +0.75s Immobilize Duration",
+  "short": "+1 Ghoul, -14s Cooldown, +0.75s Immobilize"
+ },
+ "graves/essence-theft/3": {
+  "game": "+1 Max Steal Targets All Summons now apply Essence Theft",
+  "short": "+1 Steal Target, summons apply it"
+ },
+ "graves/borrowed-decree/3": {
+  "game": "On Death: Deal +5% Current Health as Damage -0.3s Time To Spawn",
+  "short": "On death: 5% current HP damage, -0.3s spawn"
+ },
+ "grey-talon/charged-shot/3": {
+  "game": "Improved damage scaling Ricochets once off walls, floors, and ceilings",
+  "short": "Ricochets off walls, floors, ceilings"
+ },
+ "grey-talon/rain-of-arrows/1": {
+  "game": "While airborne, +3 Weapon Damage and weapon damage applies 24% movement slow for 1.5s",
+  "short": "Airborne: +3 Weapon Damage, 24% slow 1.5s"
+ },
+ "grey-talon/rain-of-arrows/3": {
+  "game": "While airborne, +30% Bullet Lifesteal, +30% Spirit Lifesteal and +30% Bullet Evasion",
+  "short": "Airborne: +30% Lifesteal, +30% Bullet Evasion"
+ },
+ "grey-talon/guided-owl/3": {
+  "game": "After hit, kills enemies that are below 22% Health",
+  "short": "Kills hit enemies below 22% HP"
+ },
+ "haze/sleep-dagger/1": {
+  "game": "-10.0% Bullet Resist Reduction for 6.0s on wake-up",
+  "short": "-10% Bullet Resist 6s on wake"
+ },
+ "haze/sleep-dagger/2": {
+  "game": "+1s Sleep Duration Applies 15.0 Fixation Stacks",
+  "short": "+1s Sleep, applies 15 Fixation stacks"
+ },
+ "haze/sleep-dagger/3": {
+  "game": "-17.0s Cooldown -40% Move and Dash Speed for 3s on wake-up",
+  "short": "-17s Cooldown, -40% Move/Dash Speed 3s on wake"
+ },
+ "haze/smoke-bomb/3": {
+  "game": "Dispels non-ult debuffs Grants +50% Bullet Lifesteal for 5s",
+  "short": "Dispels debuffs, +50% Bullet Lifesteal 5s"
+ },
+ "haze/fixation/1": {
+  "game": "40.0 Spirit damage and 12% slow for 2s to target every 20 stacks",
+  "short": "Every 20 stacks: 40 Spirit damage, 12% slow 2s"
+ },
+ "haze/fixation/3": {
+  "game": "+0.11/ per Stack Scales with Weapon Damage",
+  "short": "Scales with Weapon Damage"
+ },
+ "holliday/powder-keg/3": {
+  "game": "+40 Impact Damage +13.3333 Burn Damage per Second -5s Charge Time Improved Spirit Scaling",
+  "short": "+40 Impact Damage, +13 Burn DPS, -5s Charge Time"
+ },
+ "holliday/bounce-pad/2": {
+  "game": "You and allies gain a +4m/s move speed bonus for 4s on landing",
+  "short": "Landing: +4m/s Move Speed 4s for team"
+ },
+ "holliday/crackshot/3": {
+  "game": "-6s Cooldown on Hero Headshots. -3s on NPC Headshots",
+  "short": "Headshot: -6s Cooldown (-3s on NPCs)"
+ },
+ "infernus/napalm/3": {
+  "game": "Napalm Effect: +17% Damage Taken and -33% Healing",
+  "short": "+17% Damage Taken, -33% Healing"
+ },
+ "infernus/flame-dash/3": {
+  "game": "Enable 2 Ability Charges with 14s Recharge time",
+  "short": "2 charges, 14s recharge"
+ },
+ "infernus/concussive-combustion/2": {
+  "game": "-65.0s Cooldown and +100.0% Explosion Lifesteal",
+  "short": "-65s Cooldown, +100% Explosion Lifesteal"
+ },
+ "ivy/entangling-thorns/2": {
+  "game": "+2m Radius and increased DPS Spirit scaling",
+  "short": "+2m Radius"
+ },
+ "ivy/entangling-thorns/3": {
+  "game": "Enemies caught in thorns for 2.0s are Immobilized for +1.6s",
+  "short": "Held 2s: Immobilized +1.6s"
+ },
+ "ivy/stone-form/3": {
+  "game": "-25s Cooldown and increased Damage spirit scaling",
+  "short": "-25s Cooldown"
+ },
+ "ivy/air-drop/2": {
+  "game": "On Fly End : 300 Barrier to Ivy and ally that scales with Spirit",
+  "short": "On landing: 300 Barrier to Ivy and ally"
+ },
+ "ivy/air-drop/3": {
+  "game": "Silence for 3s on enemies hit. Increases damage and barrier scaling.",
+  "short": "3s Silence on hit"
+ },
+ "kelvin/frost-grenade/2": {
+  "game": "-10 Cooldown and debuff now freezes Stamina Regen",
+  "short": "-10s Cooldown, freezes Stamina Regen"
+ },
+ "kelvin/frost-grenade/3": {
+  "game": "+2m Radius. Damage and Heal Spirit Scaling increased.",
+  "short": "+2m Radius"
+ },
+ "kelvin/ice-path/1": {
+  "game": "+2m Move Speed and +35% Bullet Resist for Kelvin while on Ice Path",
+  "short": "On path: +2m/s Speed, +35% Bullet Resist"
+ },
+ "kelvin/ice-path/3": {
+  "game": "+30% Spirit and +20 Spirit for Kelvin while on Ice Path",
+  "short": "On path: +30% Spirit, +20 Spirit"
+ },
+ "kelvin/arctic-beam/3": {
+  "game": "-13s Cooldown and Fires 2 additional Arctic Beams within 10m of the last target hit.",
+  "short": "-13s Cooldown, 2 extra beams chain"
+ },
+ "kelvin/frozen-shelter/3": {
+  "game": "Purges non-ult debuffs for you and your allies. +75 Health Regen and increased Spirit Scaling",
+  "short": "Purges team debuffs, +75 Health Regen"
+ },
+ "lady-geist/essence-bomb/3": {
+  "game": "Bombs leave a toxic mess on the ground, dealing 30.0% of the original damage per second, for 6s.",
+  "short": "Leaves a pool: 30% damage/s for 6s"
+ },
+ "lady-geist/soul-exchange/3": {
+  "game": "On cast, +60 Spirit Power, +40% Fire Rate and +50% Spirit Resistance for 8s.",
+  "short": "On cast: +60 Spirit, +40% Fire Rate, +50% Spirit Resist"
+ },
+ "lash/ground-strike/2": {
+  "game": "Struck enemies are knocked up and slowed by 40% for 3s",
+  "short": "Knocks up, 40% slow 3s"
+ },
+ "lash/grapple/2": {
+  "game": "+20m Cast Range and gain +7.0 Weapon Damage for 6s",
+  "short": "+20m Cast Range, +7 Weapon Damage 6s"
+ },
+ "lash/grapple/3": {
+  "game": "+1 Charges OnCast : +1 Stamina and +60% Air Control +4m Jump Velocity",
+  "short": "+1 Charge; on cast: +1 Stamina, +60% Air Control"
+ },
+ "lash/death-slam/3": {
+  "game": "Stun enemies in Radius for 1.2s +6m Cast Range",
+  "short": "1.2s Stun, +6m Cast Range"
+ },
+ "mcginnis/medicinal-specter/2": {
+  "game": "-20.0s Cooldown and provides +100.0% Stamina Recovery",
+  "short": "-20s Cooldown, +100% Stamina Recovery"
+ },
+ "mcginnis/medicinal-specter/3": {
+  "game": "+2.0% Max HP Regen +3m Heal Radius +40% Spirit Resist",
+  "short": "+2% Max HP Regen, +3m Radius, +40% Spirit Resist"
+ },
+ "mcginnis/spectral-wall/1": {
+  "game": "Amplifies McGinnis's damage by +20% on hit enemies for 7s",
+  "short": "+20% damage to hit enemies 7s"
+ },
+ "mcginnis/spectral-wall/3": {
+  "game": "Deploy 2 Mini Turrets near the wall for 8s +24% Slow",
+  "short": "2 Mini Turrets at wall 8s, +24% Slow"
+ },
+ "mcginnis/heavy-barrage/1": {
+  "game": "Applies 24% movement and dash slow for 1s",
+  "short": "24% move and dash slow 1s"
+ },
+ "mina/rake/3": {
+  "game": "+7.0% Missing health damage and increased Heal per Kill Spirit scaling",
+  "short": "+7% Missing Health damage"
+ },
+ "mina/sanguine-retreat/1": {
+  "game": "On Cast: Gain +25% Fire Rate for 8s and add 8 bullets",
+  "short": "On cast: +25% Fire Rate 8s, +8 bullets"
+ },
+ "mina/love-bites/2": {
+  "game": "+3.0 Spirit Damage per Bullet & +45.0 Bonus Damage with increased Spirit scaling",
+  "short": "+3 Spirit Damage per bullet, +45 Bonus Damage"
+ },
+ "mina/love-bites/3": {
+  "game": "-5 Cooldown On Proc: +25% Fire Rate for 5s",
+  "short": "-5s Cooldown; on proc: +25% Fire Rate 5s"
+ },
+ "mina/nox-nostra/3": {
+  "game": "On Hit: Deal +0.5% Current Health as Damage",
+  "short": "Hit: 0.5% current HP damage"
+ },
+ "mirage/djinn-s-mark/1": {
+  "game": "On Proc: Apply a fading 48% Slow for 0.8s",
+  "short": "On proc: 48% slow 0.8s"
+ },
+ "mirage/djinn-s-mark/3": {
+  "game": "-0.75s Cooldown +1 Max Marks Stun Victim for 0.5s on Max Marks",
+  "short": "-0.75s Cooldown, +1 Max Mark, stun at max"
+ },
+ "mirage/traveler/3": {
+  "game": "Cannot be interrupted by damage Barrier gains Spirit Scaling",
+  "short": "Damage can't interrupt"
+ },
+ "mo-krill/scorn/3": {
+  "game": "Adds a debuff to enemies that lets Mo & Krill deal +15% Damage to them. Stacks and lasts 16s.",
+  "short": "Stacking debuff: +15% damage taken from you 16s"
+ },
+ "mo-krill/sand-blast/2": {
+  "game": "Slow targets by -28% and reduces dash distances by -28%",
+  "short": "-28% Move Speed and dash distance"
+ },
+ "nurse-harrow/leech-therapy/1": {
+  "game": "Leeches drain stamina and restore it to you on pickup",
+  "short": "Leeches steal stamina"
+ },
+ "nurse-harrow/leech-therapy/2": {
+  "game": "-10s Cooldown +4 Spirit Power Per Leech",
+  "short": "-10s Cooldown, +4 Spirit Power per Leech"
+ },
+ "nurse-harrow/wretched-vapors/3": {
+  "game": "+20% Rush Speed Dispels non-ult debuffs",
+  "short": "+20% Rush Speed, dispels debuffs"
+ },
+ "nurse-harrow/healing-needles/2": {
+  "game": "+16 Heal Per Shot Shots restore 0.6 stamina",
+  "short": "+16 Heal per shot, +0.6 Stamina"
+ },
+ "nurse-harrow/healing-needles/3": {
+  "game": "+0.4 Spirit Scaling Shots extend non-ultimate buff durations by 6%, up to their max duration",
+  "short": "Shots extend ally buffs 6%"
+ },
+ "nurse-harrow/lurking-terrors/3": {
+  "game": "+3.0s Channel Time +0.5 Spirit Scaling Takes 50% Reduced Damage while channeling",
+  "short": "+3s Channel, 50% less damage taken"
+ },
+ "paige/captivating-read/3": {
+  "game": "+2m Radius On Hit: Reduce Spirit Resist by -18% for 6s",
+  "short": "+2m Radius; hit: -18% Spirit Resist 6s"
+ },
+ "paige/rallying-charge/2": {
+  "game": "Increase width by +4 Steeds -45 Cooldown",
+  "short": "+4 Steeds wide, -45s Cooldown"
+ },
+ "paige/rallying-charge/3": {
+  "game": "+160.0 Damage +0.5s Stun Duration +70% Max Amp",
+  "short": "+160 Damage, +0.5s Stun, +70% Max Amp"
+ },
+ "paradox/time-wall/2": {
+  "game": "Silences enemies for 2.3s +35.0% Weapon Damage",
+  "short": "2.3s Silence, +35% Weapon Damage"
+ },
+ "paradox/kinetic-carbine/3": {
+  "game": "+2s Charge Hold Duration and +40% Damage Scaling",
+  "short": "+2s Charge Hold"
+ },
+ "paradox/paradoxical-swap/3": {
+  "game": "Swaps all enemies within 7m of hit target and +10% Max Health Damage",
+  "short": "Swaps all enemies within 7m, +10% Max HP Damage"
+ },
+ "pocket/enchanter-s-satchel/3": {
+  "game": "+1.5s Duration +4m Radius -32% Move Speed and Fire Rate for 4.0s",
+  "short": "+1.5s Duration, +4m Radius, -32% Speed/Fire Rate"
+ },
+ "rat-king/scrap-grenade/3": {
+  "game": "Add an additional final Bigger Detonation",
+  "short": "Extra final big detonation"
+ },
+ "rat-king/rat-swarm/2": {
+  "game": "Increased Swarm Size +4s Debuff Duration",
+  "short": "Bigger swarm, +4s Debuff Duration"
+ },
+ "rat-king/royal-pestments/2": {
+  "game": "-8s Cooldown +20% Bullet Return Chance",
+  "short": "-8s Cooldown, +20% Bullet Return"
+ },
+ "rat-king/royal-pestments/3": {
+  "game": "Reduce all damage to a max of 250 +10% Max Health as Barrier",
+  "short": "Damage capped at 250, +10% Max HP Barrier"
+ },
+ "rem/tag-along/2": {
+  "game": "35% Bonus Item Range, Duration, and Barrier Effectiveness while napping",
+  "short": "Napping: +35% item range, duration, barrier"
+ },
+ "rem/tag-along/3": {
+  "game": "+15% Spirit Power and +35 Spirit Power while napping and for 10s after napping Improved Spirit Scaling",
+  "short": "+15% Spirit Power; +35 while napping (+10s)"
+ },
+ "rem/lil-helpers/2": {
+  "game": "+1 Helper +15% Trooper Damage and Resist",
+  "short": "+1 Helper, +15% Trooper Damage/Resist"
+ },
+ "rem/naptime/1": {
+  "game": "-1 Stamina On Wake and no Stamina Regen while sleeping",
+  "short": "-1 Stamina on wake, no Stamina Regen asleep"
+ },
+ "rem/naptime/3": {
+  "game": "-55s cooldown Reduced damage and unstoppable while channeling",
+  "short": "-55s Cooldown, Unstoppable, less damage"
+ },
+ "seven/lightning-ball/2": {
+  "game": "-28% move speed on hit targets and +1s Lifetime",
+  "short": "-28% Move Speed on hit, +1s Lifetime"
+ },
+ "seven/power-surge/3": {
+  "game": "+10s Duration Applies -15% Spirit Resist",
+  "short": "+10s Duration, -15% Spirit Resist"
+ },
+ "seven/storm-cloud/1": {
+  "game": "+55% Bullet Resist while channeling Storm Cloud",
+  "short": "+55% Bullet Resist while channeling"
+ },
+ "seven/storm-cloud/2": {
+  "game": "+7s Channel Time +10m Final Radius +5m Initial Radius",
+  "short": "+7s Channel, +10m Final / +5m Start Radius"
+ },
+ "shiv/slice-and-dice/3": {
+  "game": "-4% Spirit Resist -2s Cooldown per Hero hit.",
+  "short": "Per hero hit: -4% Spirit Resist, -2s Cooldown"
+ },
+ "shiv/killing-blow/2": {
+  "game": "+16% Full Rage Bonus Damage -25s Cooldown",
+  "short": "+16% Full Rage Damage, -25s Cooldown"
+ },
+ "silver/slam-fire/3": {
+  "game": "If you hit all shots, deal +7% current health as damage",
+  "short": "All shots hit: 7% current HP damage"
+ },
+ "silver/boot-kick/3": {
+  "game": "+80 Bonus Damage and kicked enemies deal -35% Damage for 5s",
+  "short": "+80 Damage; kicked deal -35% damage 5s"
+ },
+ "silver/entangling-bola/3": {
+  "game": "+0.75s Debuff Duration. Bola ricochets to 2 additional targets",
+  "short": "+0.75s Debuff, ricochets to 2 more"
+ },
+ "silver/lycan-curse/3": {
+  "game": "On Hero Kill: Refresh abilities and duration",
+  "short": "Hero kill: refresh abilities and duration"
+ },
+ "solomon/setup-bishop/3": {
+  "game": "+1 Square Range Impacts reduce Spirit Resist by -5%, stacking 5 times",
+  "short": "+1 Square Range; -5% Spirit Resist per hit (x5)"
+ },
+ "solomon/kingside-knight/3": {
+  "game": "Can target two allies within radius. On Self: Remove all debuffs after a move",
+  "short": "Targets 2 allies; self: cleanse after move"
+ },
+ "solomon/rook-battery/3": {
+  "game": "+1 Wall Reflects -10s Cooldown +0.5s Immobilize Duration",
+  "short": "+1 Reflect, -10s Cooldown, +0.5s Immobilize"
+ },
+ "the-doorman/call-bell/2": {
+  "game": "+30 Impact Damage +40 Explosion Damage",
+  "short": "+30 Impact Damage, +40 Explosion Damage"
+ },
+ "the-doorman/doorway/2": {
+  "game": "Grants a Barrier first time traveling through doors",
+  "short": "Barrier on first trip through"
+ },
+ "the-doorman/luggage-cart/2": {
+  "game": "+25m Cast Range +90 Damage on wall impact",
+  "short": "+25m Cast Range, +90 wall-hit Damage"
+ },
+ "the-doorman/luggage-cart/3": {
+  "game": "-18s Cooldown and 1.25s stun on wall impact",
+  "short": "-18s Cooldown, 1.25s wall-hit Stun"
+ },
+ "the-doorman/hotel-guest/2": {
+  "game": "+150 Damage +1.5s Stun on Failure to Check Out",
+  "short": "Failed check-out: +150 Damage, +1.5s Stun"
+ },
+ "the-doorman/hotel-guest/3": {
+  "game": "Unstoppable while the Baroness is occupied. 15s Cooldown on Failure to Check Out.",
+  "short": "Unstoppable while inside; 15s Cooldown on fail"
+ },
+ "venator/consecrating-grenade/3": {
+  "game": "-20% Incoming Healing and allow Charges",
+  "short": "-20% Incoming Healing, charges"
+ },
+ "venator/gutshot/2": {
+  "game": "-10s Ability Cooldown and +0.4s Stun Duration",
+  "short": "-10s Cooldown, +0.4s Stun"
+ },
+ "venator/gutshot/3": {
+  "game": "On Wall Stun: Your next heavy melee is blessed",
+  "short": "Wall stun: next heavy melee blessed"
+ },
+ "venator/hex-lined-snap-trap/3": {
+  "game": "+1 Charge Deal +30% damage against revealed targets",
+  "short": "+1 Charge, +30% damage vs revealed"
+ },
+ "venator/ira-domini/2": {
+  "game": "-15s Ability Cooldown and +65 Bonus Damage",
+  "short": "-15s Cooldown, +65 Bonus Damage"
+ },
+ "victor/pain-battery/3": {
+  "game": "On Hero Hit: Heal for 15% of your missing health and increased Spirit scaling",
+  "short": "Hero hit: heal 15% missing HP"
+ },
+ "victor/shocking-reanimation/1": {
+  "game": "While On Cooldown: Gain +15% Fire Rate and 6.0 Spirit Damage per Bullet",
+  "short": "On cooldown: +15% Fire Rate, +6 Spirit/bullet"
+ },
+ "vindicta/stake/3": {
+  "game": "+0.75s Tether Duration and +2m Capture Radius",
+  "short": "+0.75s Tether, +2m Capture Radius"
+ },
+ "vindicta/flight/3": {
+  "game": "Hero Kills Refresh Duration. +10.0 Spirit Damage with increased Spirit scaling",
+  "short": "Hero kills refresh it, +10 Spirit Damage"
+ },
+ "vindicta/crow-familiar/3": {
+  "game": "+2s Duration -8% Bullet Resist -8% Spirit Resist",
+  "short": "+2s Duration, -8% Bullet/Spirit Resist"
+ },
+ "violet/living-ink/1": {
+  "game": "-4s Cooldown +15m Max Drawing Distance",
+  "short": "-4s Cooldown, +15m Drawing Distance"
+ },
+ "violet/living-ink/2": {
+  "game": "On Empower: Gain +10% Fire Rate for 10s, stacking 5 times",
+  "short": "On empower: +10% Fire Rate 10s (x5)"
+ },
+ "violet/living-ink/3": {
+  "game": "+45% Bullet Damage +1s Cooldown Reduction Per Hit Increased Spirit Damage Scaling",
+  "short": "+45% Bullet Damage, -1s Cooldown per hit"
+ },
+ "violet/flow-state/2": {
+  "game": "-6s Cooldown +8m Flick Range +4s Trail Duration",
+  "short": "-6s Cooldown, +8m Flick Range, +4s Trail"
+ },
+ "violet/flow-state/3": {
+  "game": "On Slide: Gain Damage Amp over time, up to 20% for 6s",
+  "short": "On slide: Damage Amp builds to 20%, 6s"
+ },
+ "violet/still-life/1": {
+  "game": "While Drawing: Gain 15 Health Regen, refreshed for 4s on pickup",
+  "short": "Drawing: +15 Health Regen"
+ },
+ "violet/still-life/2": {
+  "game": "While Drawing: Subjects deal -35% Damage",
+  "short": "Drawing: subjects deal -35% damage"
+ },
+ "violet/still-life/3": {
+  "game": "+20% Move Speed -11s Cooldown +0.45s Stun Duration",
+  "short": "+20% Move Speed, -11s Cooldown, +0.45s Stun"
+ },
+ "violet/abstract-landscape/2": {
+  "game": "On Buff: +25% Spirit Lifesteal +15 Spirit Power",
+  "short": "On buff: +25% Spirit Lifesteal, +15 Spirit Power"
+ },
+ "violet/abstract-landscape/3": {
+  "game": "+1.25s Silence Duration +4s Ability Duration",
+  "short": "+1.25s Silence, +4s Duration"
+ },
+ "viscous/the-cube/1": {
+  "game": "Increases Move Speed and Stamina Recovery",
+  "short": "+Move Speed and Stamina Recovery"
+ },
+ "viscous/the-cube/3": {
+  "game": "Removes all non-ult Debuffs and -20.0s Cooldown",
+  "short": "Cleanses debuffs, -20s Cooldown"
+ },
+ "viscous/puddle-punch/3": {
+  "game": "-14.0s Cooldown and now deals Heavy Melee Damage",
+  "short": "-14s Cooldown, Heavy Melee Damage"
+ },
+ "vyper/screwjab-dagger/2": {
+  "game": "On Hit: -8% Bullet Resist and -6% Bullet Resist per Stack",
+  "short": "Hit: -8% Bullet Resist, -6% per stack"
+ },
+ "vyper/screwjab-dagger/3": {
+  "game": "+2 Max Stacks -2s Charge Delay On Hit: Refund 55% Charge Cooldown",
+  "short": "+2 Max Stacks, -2s Delay, 55% refund on hit"
+ },
+ "vyper/petrifying-bola/3": {
+  "game": "+1.0s Petrify Duration. Petrifies all enemies in the area.",
+  "short": "+1s Petrify, hits whole area"
+ },
+ "warden/alchemical-flask/3": {
+  "game": "-7s Cooldown and +2m Radius Applies -30% Fire Rate",
+  "short": "-7s Cooldown, +2m Radius, -30% Fire Rate"
+ },
+ "warden/binding-word/1": {
+  "game": "Warden deals +20% more Bullet Damage to trapped Heroes for 5s",
+  "short": "+20% Bullet Damage to trapped heroes 5s"
+ },
+ "warden/binding-word/3": {
+  "game": "-14s Cooldown Silences enemies until they escape or are immobilized",
+  "short": "-14s Cooldown, Silences until freed"
+ },
+ "warden/last-stand/2": {
+  "game": "+40.0 DPS -40.0s Cooldown +20% Hero Lifesteal",
+  "short": "+40 DPS, -40s Cooldown, +20% Hero Lifesteal"
+ },
+ "warden/last-stand/3": {
+  "game": "+4s Duration Unstoppable and +30% Resists while channeling",
+  "short": "+4s Duration, Unstoppable, +30% Resists"
+ },
+ "wraith/card-trick/3": {
+  "game": "All suits are improved and higher chance for Jokers +8% Card Summon Rate",
+  "short": "Better suits, more Jokers, +8% Summon Rate"
+ },
+ "wraith/telekinesis/3": {
+  "game": "+1.5s Debuff Duration and +6m Throw and Cast Range",
+  "short": "+1.5s Debuff, +6m Throw/Cast Range"
+ },
+ "yamato/flying-slash/3": {
+  "game": "Alt-Cast to Grapple allies +8m Cast Range Gains 1 extra charge",
+  "short": "Grapple allies, +8m Cast Range, +1 Charge"
+ },
+ "yamato/shadow-transformation/3": {
+  "game": "+3.0s Duration +30% Bullet Resist +30% Spirit Resist",
+  "short": "+3s Duration, +30% Bullet/Spirit Resist"
+ },
+ "lash/ground-strike/3": {
+  "game": "Damage Per Meter +120% and improved scaling",
+  "short": "+120% Damage per Meter"
+ },
+ "pocket/affliction/3": {
+  "game": "Prevents all healing +13.0 DPS with increased Spirit scaling",
+  "short": "Blocks all healing, +13 DPS"
+ },
+ "victor/pain-battery/1": {
+  "game": "On Hit: Apply 32% Slow for 2ss",
+  "short": "Hit: 32% Slow 2s"
+ },
+ "sinclair/audience-participation/1": {
+  "game": "Upgrade the Copy.",
+  "short": "Copied ult gets its T1"
+ },
+ "sinclair/audience-participation/2": {
+  "game": "Upgrade the Copy AGAIN!",
+  "short": "Copied ult gets its T2"
+ },
+ "sinclair/audience-participation/3": {
+  "game": "Upgrade the Copy ONCE AGAIN!",
+  "short": "Copied ult gets its T3"
+ },
+ "lady-geist/life-drain/3": {
+  "game": "Enables and Grants +2 Charges. Increases spirit scaling.",
+  "short": "+2 Charges"
+ }
+}

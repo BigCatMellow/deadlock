@@ -55,15 +55,12 @@ def expect_rename(browser, url):
     page.goto(url + "#hero/wraith/builds")
     page.evaluate("localStorage.setItem('deadlock-match-build-v1', JSON.stringify({wraith:['Rapid Rounds']}))")
     page.reload()
-    toggle = page.locator(f'.qb-owned [data-match-name="{ITEM}"]')
-    expect(toggle).to_have_attribute("aria-pressed", "true")
-    item = page.locator(f'.qb-owned [data-item="{ITEM}"]')
-    expect(item.locator("img")).to_have_attribute("data-art", "item:rapidrounds")
+    # Quick Buy's in-match view: bought items sit on the Bought shelf (owner decision 2026-12-14).
+    toggle = page.locator(f'.lab-im-owned-item[aria-label="Undo purchase of {ITEM}"]')
+    expect(toggle).to_have_count(1)
+    expect(toggle.locator("img")).to_have_attribute("data-art", "item:rapidrounds")
+    page.locator(".lab-im-more-panel > summary").click()
     expect(page.locator(".qb-bonuses")).to_contain_text("+10%")
-    page.locator(".qb-owned summary").click()
-    item.click()
-    expect(page.locator("#companion-item-tooltip")).to_contain_text("+10%")
-    page.keyboard.press("Escape")
     page.evaluate("""() => {
         const legacy=CompanionUX.exportData();
         legacy.version=3;
@@ -71,11 +68,11 @@ def expect_rename(browser, url):
         CompanionUX.validateBackup(legacy);
         CompanionUX.restoreExtras(legacy);
     }""")
-    expect(toggle).to_have_attribute("aria-pressed", "true")
+    expect(toggle).to_have_count(1)
     assert page.evaluate("CompanionUX.exportData().extras.matchBuild.wraith") == ["rapid-rounds"]
     assert page.evaluate("JSON.parse(localStorage.getItem('deadlock-match-build-v2')).wraith") == ["rapid-rounds"]
     page.reload()
-    expect(toggle).to_have_attribute("aria-pressed", "true")
+    expect(toggle).to_have_count(1)
     page.evaluate("go('items')")
     page.locator(f'.ux-shop-tile[data-item-tip="{ITEM}"]').click()
     expect(page.locator(".ux-rel-panel")).to_contain_text(ITEM)

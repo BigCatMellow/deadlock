@@ -63,7 +63,7 @@ with sync_playwright() as p:
         page.locator("#ux-team .ux-dialog-footer button", has_text="Cancel").click()
         check(foe == "rgb(199, 127, 113)" and ally != foe, f"{tag} your picks are not enemy red ({ally} vs {foe})")
         # Headings: Team builder uses the shared uppercase page title.
-        check(page.locator("#team > h1").evaluate("h => getComputedStyle(h).textTransform") == "uppercase", f"{tag} Team builder heading uses the page-title style")
+        check(page.locator("#team h1").first.evaluate("h => getComputedStyle(h).textTransform") == "uppercase", f"{tag} Team builder heading uses the page-title style")
         # Tabs: Learn level tabs match hero tabs (inactive = underline, no box).
         page.goto(HTML + "#learn")
         inactive = page.locator("#learn .hb-group:not([aria-pressed='true'])").first

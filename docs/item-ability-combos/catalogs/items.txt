@@ -1,0 +1,1807 @@
+## Extra Charge [spirit T1 $800] active=False class=upgrade_extra_charge
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusAbilityCharges=1 (Bonus Ability Charges) MV_BONUS_ABILITY_CHARGES
+    BonusSpiritForChargedAbilities=7 (Bonus Spirit Power for Charged Abilities) MV_TECH_POWER
+## Extra Spirit [spirit T1 $800] active=False class=upgrade_improved_spirit
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechPower=10 (Spirit Power) MV_TECH_POWER
+## Golden Goose Egg [spirit T1 $800] active=True class=upgrade_goose_egg
+  [active] Hatch the egg, gaining souls and permanent buffs. The value of the egg grows the longer you hold onto it. Gain a permanent buff per 80 Souls accrued when hatched.
+    AbilityUnitTargetLimit=1
+    AbilityChannelTime=2s (Channel Duration)  scale:EChannelDuration,ETechDuration
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusGoldPerMinute=80 (Soul Value per Minute)
+    OutgoingDamagePenaltyPercent=-12% (Damage Penalty) MV_ALL_DAMAGE_MULTIPLIER
+    ThinkRate=3
+    BonusSprintSpeed=1mm (Sprint Speed) MV_SPRINT_SPEED_BONUS
+    OutOfCombatHealthRegen=1 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+    StartingGold=400
+    BonusBuffsPerGold=80
+## Mystic Burst [spirit T1 $800] active=False class=upgrade_magic_burst
+  [passive] Charges up over time with bonus spirit damage, causing abilities dealing more than 80 damage to deal additional damage.
+    AbilityCooldown=14s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    Damage=40 (Bonus Damage)
+    MinimumDamage=80
+    AbilityChargeUpTime=14s (Charge-Up Time)
+## Mystic Expansion [spirit T1 $800] active=False class=upgrade_magic_reach
+  [passive] Imbue an ability to increase its range and effect radius.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechRangeMultiplier=20% (Ability Range) MV_TECH_RANGE_PERCENT
+    TechRadiusMultiplier=20% (Radius) MV_TECH_RADIUS_PERCENT
+## Mystic Regeneration [spirit T1 $800] active=False class=upgrade_mystic_regeneration
+  [passive] Dealing spirit damage to enemy Heroes grants you Bonus regeneration. Stacks when dealing damage to different heroes.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    Regeneration=4 HP/s (Regeneration)  scale:EHealingOutput
+    RegenerationDuration=7s (Regeneration Duration)
+    BonusHealth=50 (Bonus Health) MV_HEALTH_MAX
+## Rusted Barrel [spirit T1 $800] active=True class=upgrade_withering_whip
+  [active] Target an enemy to reduce their Fire Rate and Bullet Resistance.
+    AbilityCooldown=16.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=5s (Duration)  scale:ETechDuration
+    AbilityCastRange=32mm (Cast Range)  scale:ETechRange
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.1s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    FireRateSlow=32% (Fire Rate) MV_FIRE_RATE_SLOW
+    BonusHealth=60 (Bonus Health) MV_HEALTH_MAX
+    BonusSprintSpeed=0.5mm (Sprint Speed) MV_SPRINT_SPEED_BONUS
+    BulletArmorReduction=-8% (Bullet Resist) MV_BULLET_AND_MELEE_RESIST_REDUCTION
+## Spirit Strike [spirit T1 $800] active=False class=upgrade_acolytes_glove
+  [passive] When you perform a Light or Heavy Melee attack against a hero, deal extra spirit damage with the attack and reduce the target's Spirit Resist. Cooldown is 2x longer for Light Melee hits.
+    AbilityCooldown=8.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=6s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    LightMeleeCooldownMult=2
+    SpiritDamage=40 (Spirit Damage)  scale:ETechPowerx0.372
+    TechArmorDamageReduction=-6% (Spirit Resist) MV_TECH_RESIST_REDUCTION
+## Arcane Surge [spirit T2 $1600] active=False class=upgrade_arcane_surge
+  [passive] After you Dash-Jump, the next ability you use within 7s will have bonus Range, Duration, and Spirit Power.
+    AbilityDuration=7s (Cast Window)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusAbilityDurationPercent=15% (Ability Duration) MV_BONUS_ABILITY_DURATION_PERCENTAGE
+    SpiritPower=20 (Spirit Power) MV_TECH_POWER
+    TechRadiusMultiplierBuff=12% (Radius) MV_TECH_RADIUS_PERCENT
+    TechRangeMultiplierBuff=12% (Ability Range) MV_TECH_RANGE_PERCENT
+    Stamina=1 (Stamina) MV_STAMINA
+    StaminaCooldownReduction=12% (Stamina Recovery) MV_STAMINA_REGEN_PER_SECOND_PERCENTAGE
+## Bullet Resist Shredder [spirit T2 $1600] active=False class=upgrade_bullet_resist_shredder
+  [passive] Reduces Bullet Resist on enemies when you deal spirit damage.
+    AbilityDuration=8s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BulletArmorReduction=-10% (Bullet Resist) MV_BULLET_AND_MELEE_RESIST_REDUCTION
+    BaseAttackDamagePercent=9% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+    BulletResist=9% (Bullet Resist) MV_BULLET_ARMOR_DAMAGE_RESIST
+## Cold Front [spirit T2 $1600] active=True class=upgrade_cold_front
+  [active] Release an expanding ice blast that deals spirit damage and Slows targets it hits.
+    AbilityCooldown=25.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=4s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    SpreadDuration=0.6s
+    StartRadius=2m   scale:ETechRange
+    EndRadius=10mm (End Radius)  scale:ETechRange
+    MovementSpeedSlow=48% (Move Speed) MV_MOVEMENT_SPEED_SLOW_PERCENT
+    Damage=95 (Damage)  scale:ETechPowerx0.465
+    DamageHeight=7m
+    NPCDamageMult=1
+    TechResist=6% (Spirit Resist) MV_TECH_RESIST
+## Compress Cooldown [spirit T2 $1600] active=False class=upgrade_magic_tempo
+  [passive] Imbue an ability to reduce its Cooldown.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    CooldownReduction=18% (Ability Cooldown Reduction) MV_COOLDOWN_REDUCTION_PERCENTAGE
+## Duration Extender [spirit T2 $1600] active=False class=upgrade_arcane_extension
+  [passive] Imbue an ability to increase its Duration.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusAbilityDurationPercent=22% (Ability Duration) MV_BONUS_ABILITY_DURATION_PERCENTAGE
+## Improved Spirit [spirit T2 $1600] active=False class=upgrade_soaring_spirit
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechPower=18 (Spirit Power) MV_TECH_POWER
+    BonusSprintSpeed=1mm (Sprint Speed) MV_SPRINT_SPEED_BONUS
+    BonusHealth=75 (Bonus Health) MV_HEALTH_MAX
+    OutOfCombatHealthRegen=1.5 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+## Mystic Slow [spirit T2 $1600] active=False class=upgrade_magic_slow
+  [passive] When the target takes spirit damage, they have their Move Speed reduced.
+    AbilityDuration=2s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    MovementSpeedSlow=24% (Move Speed) MV_MOVEMENT_SPEED_SLOW_PERCENT
+    GroundDashReductionPercent=-12% (Dash Distance) MV_MOVEMENT_GROUND_DASH_REDUCTION_PERCENT
+    BonusSprintSpeed=0.75mm (Sprint Speed) MV_SPRINT_SPEED_BONUS
+    BonusHealth=50 (Bonus Health) MV_HEALTH_MAX
+## Mystic Vulnerability [spirit T2 $1600] active=False class=upgrade_magic_vulnerability
+  [passive] When an enemy takes spirit damage, they have their spirit resist reduced.
+    AbilityDuration=7s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechArmorDamageReduction=-8% (Spirit Resist) MV_TECH_RESIST_REDUCTION
+    TechResist=8% (Spirit Resist) MV_TECH_RESIST
+## Quicksilver Reload [spirit T2 $1600] active=False class=upgrade_quick_silver
+  [passive] Your imbued ability charges up over time with bonus spirit damage, bonus fire rate, and reloads bullets on use.
+    AbilityCooldown=18s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusFireRate=10% (Fire Rate) MV_FIRE_RATE
+    BuffDuration=12s (Buff Duration)
+    Damage=44 (Damage)  scale:ETechPowerx0.16
+    AmmoReloadPercent=100% (Bullets Reloaded)
+    AbilityChargeUpTime=18s (Charge-Up Time)
+## Slowing Hex [spirit T2 $1600] active=True class=upgrade_containment
+  [active] Slows movement of enemy target. Also Silences their movement-based items and abilities. Increases the target's gravity. Does not affect target's stamina usage.
+    AbilityCooldown=29s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=3.5s (Duration)  scale:ETechDuration
+    AbilityCastRange=25mm (Cast Range)  scale:ETechRange
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.1s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    SlowPercent=16% (Move Speed) MV_MOVEMENT_SPEED_SLOW_PERCENT
+    GroundDashReductionPercent=-26% (Dash Distance) MV_MOVEMENT_GROUND_DASH_REDUCTION_PERCENT
+    BonusSprintSpeed=0.5mm (Sprint Speed) MV_SPRINT_SPEED_BONUS
+## Spirit Sap [spirit T2 $1600] active=True class=upgrade_spirit_sap
+  [active] Target an enemy to reduce their Spirit Resist and Spirit Power.
+    AbilityCooldown=22s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=12s (Duration)  scale:ETechDuration
+    AbilityCastRange=35mm (Cast Range)  scale:ETechRange
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.1s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    MagicResistReduction=-9% (Spirit Resist) MV_TECH_RESIST_REDUCTION
+    BonusHealth=50 (Bonus Health) MV_HEALTH_MAX
+    TechPowerReduction=-30 (Spirit Power) MV_TECH_POWER
+## Suppressor [spirit T2 $1600] active=False class=upgrade_suppressor
+  [passive] When you deal spirit damage to enemies, you also reduce their Fire Rate.
+    AbilityDuration=4.5s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechPower=6 (Spirit Power) MV_TECH_POWER
+    FireRateSlow=28% (Fire Rate) MV_FIRE_RATE_SLOW
+    BulletResist=8% (Bullet Resist) MV_BULLET_ARMOR_DAMAGE_RESIST
+## Decay [spirit T3 $3200] active=True class=upgrade_rupture
+  [active] Inflict damage over time to a target, dealing damage based on their current health. Decay's damage is non-lethal and does not apply item procs.
+    AbilityCooldown=30.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=12s (Duration)  scale:ETechDuration
+    AbilityCastRange=20mm (Cast Range)  scale:ETechPowerx0.1
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.1s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechPower=8 (Spirit Power) MV_TECH_POWER
+    HealAmpReceivePenaltyPercent=-55% (Incoming Healing) MV_HEAL_AMP_RECEIVE_PERCENT
+    HealAmpRegenPenaltyPercent=-55% (Incoming Healing) MV_HEAL_AMP_REGEN_PERCENT
+    TickRate=1.0
+    DotHealthPercent=1.95% DPS (Bleed Damage)  scale:ETechPowerx0.003
+    BonusHealth=65 (Bonus Health) MV_HEALTH_MAX
+## Disarming Hex [spirit T3 $3200] active=True class=upgrade_greater_withering_whip
+  [active] Disarms enemy target and reduces their Bullet Resist.
+    AbilityCooldown=16.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=4.25s (Duration)  scale:ETechDuration
+    AbilityCastRange=32mm (Cast Range)  scale:ETechRange
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.1s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusSprintSpeed=0.75mm (Sprint Speed) MV_SPRINT_SPEED_BONUS
+    BonusHealth=75 (Bonus Health) MV_HEALTH_MAX
+    BulletArmorReduction=-13% (Bullet Resist) MV_BULLET_AND_MELEE_RESIST_REDUCTION
+## Greater Expansion [spirit T3 $3200] active=False class=upgrade_tech_range
+  [passive] Increases the range and effect radius of your abilities and items.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechRangeMultiplier=30% (Ability Range) MV_TECH_RANGE_PERCENT
+    TechRadiusMultiplier=30% (Radius) MV_TECH_RADIUS_PERCENT
+    TechResist=10% (Spirit Resist) MV_TECH_RESIST
+## Knockdown [spirit T3 $3200] active=True class=upgrade_target_stun
+  [active] Apply a Stun after 2s. Stun duration is increased against airborne targets. Increases the target's gravity for the duration of the stun.
+    AbilityCooldown=35.0s (Cooldown)  scale:EItemCooldown
+    AbilityCastRange=45mm (Cast Range)  scale:ETechRange
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.1s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    StunDelay=2s (Stun Delay)
+    StunDuration=0.5s (Stun Duration)
+    VisualContractRadius=3m
+    BonusHealth=75 (Bonus Health) MV_HEALTH_MAX
+    MaxBonusDuration=1.5
+    MaxHeightForBonus=30m
+    TechRangeMultiplier=5% (Ability Range) MV_TECH_RANGE_PERCENT
+    TechRadiusMultiplier=5% (Radius) MV_TECH_RADIUS_PERCENT
+## Radiant Regeneration [spirit T3 $3200] active=False class=upgrade_resonant_healing
+  [passive] Dealing spirit damage to enemy Heroes grants you Bonus regeneration. Stacks when dealing damage to different heroes.
+  [None] While in-combat, Heal and gain bonus Movement Speed for a short duration when you cast an ability.
+    AbilityCooldown=6.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=3s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    HealingPerCast=40 (Healing on Ability Cast)  scale:x1.4
+    BonusMoveSpeed=1.75m m (Move Speed) MV_MOVEMENT_SPEED_MAX
+    Regeneration=4 HP/s (Regeneration)  scale:x0.025
+    RegenerationDuration=7s (Regeneration Duration)
+    BonusHealth=90 (Bonus Health) MV_HEALTH_MAX
+## Rapid Recharge [spirit T3 $3200] active=False class=upgrade_rapid_recharge
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    CooldownBetweenChargeReduction=30% (Faster Time Between Charges) MV_COOLDOWN_BETWEEN_CHARGE_REDUCTION_PERCENTAGE
+    BonusAbilityCharges=2 (Bonus Ability Charges) MV_BONUS_ABILITY_CHARGES
+    CooldownReductionOnChargedAbilities=14% (Cooldown Reduction For Charged Abilities) MV_COOLDOWN_REDUCTION_PERCENTAGE
+    BonusSpiritForChargedAbilities=14 (Bonus Spirit Power for Charged Abilities) MV_TECH_POWER
+## Silence Wave [spirit T3 $3200] active=True class=upgrade_targeted_silence
+  [active] Launch an expanding projectile which Silences enemies for a short duration and deals impact damage. Silence does not interrupt channeling abilities.
+    AbilityCooldown=42.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=3s (Silence Duration)  scale:ETechDuration
+    AbilityCastRange=40mm (Cast Range)  scale:ETechRange
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.1s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusHealth=90 (Bonus Health) MV_HEALTH_MAX
+    CooldownOnMiss=30.0
+    HeightOffGround=1m
+    GrowthPerMeter=0.15m
+    InitialWidth=5.0m
+    Damage=75 (Damage)  scale:ETechPowerx0.7
+## Spirit Snatch [spirit T3 $3200] active=False class=upgrade_spirit_snatch
+  [passive] When you perform a Light or Heavy Melee attack against a hero, the attack deals extra spirit damage and steals Spirit Resist and Spirit Power. Effects are reduced by 30% for Light Melee hits.
+    AbilityCooldown=6.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=10s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    LightMeleeReduction=30
+    SpiritDamage=50 (Spirit Damage)  scale:ETechPowerx0.84
+    TechArmorDamageReduction=-12% (Spirit Resist) MV_TECH_RESIST_REDUCTION
+    TechArmorGain=12% (Spirit Resist Steal) MV_TECH_RESIST
+    TechPowerReduction=-25 (Spirit Power) MV_TECH_POWER
+    TechPowerGain=25 (Spirit Power Steal) MV_TECH_POWER
+    BonusMeleeDamagePercent=7% (Melee Damage) MV_MELEE_DAMAGE_INCREASE
+    BonusHealth=75 (Bonus Health) MV_HEALTH_MAX
+## Superior Cooldown [spirit T3 $3200] active=False class=upgrade_cooldown_reduction
+  [passive] Reduces the Cooldown of your abilities.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    CooldownReduction=20% (Ability Cooldown Reduction) MV_COOLDOWN_REDUCTION_PERCENTAGE
+    OutOfCombatHealthRegen=4 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+## Superior Duration [spirit T3 $3200] active=False class=upgrade_imbued_duration_extender
+  [passive] Increases the duration of your abilities and items.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusAbilityDurationPercent=28% (Ability Duration) MV_BONUS_ABILITY_DURATION_PERCENTAGE
+    BulletResist=8% (Bullet Resist) MV_BULLET_ARMOR_DAMAGE_RESIST
+## Surge of Power [spirit T3 $3200] active=False class=upgrade_magic_storm
+  [passive] Imbue an ability with permanent Spirit Power. When that ability is used, gain bonus Move Speed and maintain full speed while attacking.
+    AbilityCooldown=14.0s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    ImbuedTechPower=28 (Imbued Ability Spirit Power) MV_TECH_POWER
+    FireRateBonus=20% (Fire Rate Bonus) MV_FIRE_RATE
+    BonusMoveSpeed=1.75m m (Move Speed) MV_MOVEMENT_SPEED_MAX
+    MovementSpeedBonusDuration=8s (Move Speed Duration)
+    MoveWhileShootingSpeedPenaltyReductionPercent=100  MV_MOVEMENT_SPEED_WHILE_SHOOTING_PENALTY_REDUCTION_PERCENT
+    MoveWhileZoomedSpeedPenaltyReductionPercent=100  MV_MOVEMENT_SPEED_WHILE_ZOOMED_PENALTY_REDUCTION_PERCENT
+## Tankbuster [spirit T3 $3200] active=False class=upgrade_magic_shock
+  [passive] Charges up over time with bonus spirit damage, causing abilities dealing more than 165 damage to deal additional damage. Ignores Spirit Resistance.
+    AbilityCooldown=14s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    MinimumDamage=165
+    ReProcLockoutTime=5
+    WatcherMaxDuration=30
+    CurrentHealthDamage=7.5% (Current Health Bonus Damage)
+    Damage=40 (Damage)
+    AbilityChargeUpTime=14s (Charge-Up Time)
+    BonusHealth=50 (Bonus Health) MV_HEALTH_MAX
+## Torment Pulse [spirit T3 $3200] active=False class=upgrade_tech_damage_pulse
+  [passive] Periodically deals spirit damage to the closest two enemies nearby.
+    AbilityCooldown=1.4s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusHealth=100 (Bonus Health) MV_HEALTH_MAX
+    DamagePulseAmount=25 (Pulse Damage)  scale:ETechPowerx0.23
+    DamagePulseRadius=9mm (Pulse Radius)  scale:ETechRange
+    MeleeResistPercent=22% (Melee Resist) MV_MELEE_RESIST
+## Arctic Blast [spirit T4 $6400] active=True class=upgrade_arctic_blast
+  [active] Release an expanding ice blast that deals spirit damage, Freezing and then Slowing targets it hits. Slowed targets have their stamina regen frozen
+    AbilityCooldown=24.0s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    SpreadDuration=0.6s
+    StartRadius=2m   scale:ETechRange
+    EndRadius=16mm (End Radius)  scale:ETechRange
+    SlowPercent=48% (Move Speed) MV_MOVEMENT_SPEED_SLOW_PERCENT
+    SlowDuration=4s (Slow Duration)
+    Damage=175 (Damage)  scale:ETechPowerx0.6975
+    DamageHeight=7m
+    NPCDamageMult=1
+    TechResist=10% (Spirit Resist) MV_TECH_RESIST
+    FreezeDuration=1s (Freeze Duration)
+## Boundless Spirit [spirit T4 $6400] active=False class=upgrade_boundless_spirit
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechPower=30 (Spirit Power) MV_TECH_POWER
+    BonusHealth=75 (Bonus Health) MV_HEALTH_MAX
+    OutOfCombatHealthRegen=4 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+    TechPowerPercent=15% (Spirit Power) MV_TECH_POWER_PERCENT
+## Cursed Relic [spirit T4 $6400] active=True class=upgrade_glitch
+  [active] Curses an enemy - interrupting, Silencing, Disarming, and preventing item usage. Removes all non-ultimate buffs. Your own Damage Output is reduced for the duration.
+    AbilityCooldown=55.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=3.25s (Duration)  scale:ETechDuration
+    AbilityCastRange=20mm (Cast Range)  scale:ETechRange
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.1s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    SkipFrames=6  MV_ANIMATION_FRAME_SKIP_RATE
+    OutgoingDamagePenaltyPercent=-25% (Damage Penalty) MV_ALL_DAMAGE_MULTIPLIER
+## Echo Shard [spirit T4 $6400] active=True class=upgrade_ability_power_shard
+  [active] Reset the cooldown of the imbued non-ultimate ability. This item's cooldown is increased by the cooldown of the imbued ability.
+    AbilityCooldown=30.0s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityPostCastDuration=0.2
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechResist=5% (Spirit Resist) MV_TECH_RESIST
+    BulletResist=5% (Bullet Resist) MV_BULLET_ARMOR_DAMAGE_RESIST
+    ImbuedCooldownMultiplier=100% (Imbued Ability Cooldown)
+## Escalating Exposure [spirit T4 $6400] active=False class=upgrade_escalating_exposure
+  [passive] Dealing spirit damage applies a stacking Spirit Amp that increases your spirit damage to the target.
+    AbilityDuration=12s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    ProcCooldown=0.7s (Max Frequency Per Target)  scale:EItemCooldown
+    MagicIncreasePerStack=4.5% (Spirit Amp per Stack)
+    TechResist=17% (Spirit Resist) MV_TECH_RESIST
+    MaxStacks=12 (Max Stacks)
+    TechArmorDamageReduction=-8% (Spirit Resist On Spirit Damage) MV_TECH_RESIST_REDUCTION
+## Ethereal Shift [spirit T4 $6400] active=True class=upgrade_self_bubble
+  [active] Instantly enter a void state and become Invulnerable for a short duration.
+  [active] Afterwards, gain a variety of temporary buffs:
+    AbilityCooldown=37.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=4.0s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BuffDuration=5s (Buff Duration)
+    TechResist=30% (Spirit Resist) MV_TECH_RESIST
+    DampingFactor=3
+    LiftHeight=200
+    BonusSpirit=20 (Spirit Power) MV_TECH_POWER  cond:after proc
+    FloatMoveSpeed=2.5m m (Float Speed) MV_MOVE_SPEED_LIMIT
+    BonusMoveSpeed=3m m (Move Speed) MV_MOVEMENT_SPEED_MAX
+## Focus Lens [spirit T4 $6400] active=True class=upgrade_focus_lens
+  [active] Target an enemy to Silence them. A portion of all damage dealt during the silence gets applied to the target when the silence wears off.
+    AbilityCooldown=40s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=4.5s (Duration)  scale:ETechDuration
+    AbilityCastRange=25mm (Cast Range)  scale:ETechRange
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.1s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    PercentDamage=35% (Damage On Expire)
+    BonusFireRate=10% (Fire Rate) MV_FIRE_RATE
+    MagicResistReduction=-9% (Spirit Resist) MV_TECH_RESIST_REDUCTION
+    TechPowerReduction=-30 (Spirit Power) MV_TECH_POWER
+    ResistReductionDuration=12s (Resist Reduction Duration)
+## Lightning Scroll [spirit T4 $6400] active=False class=upgrade_ultimate_burst
+  [passive] Damage from your ultimate applies a stun and deals bonus spirit damage after a short delay.
+  [passive] This effect can only trigger once per target per ultimate.
+  [passive] Mystic Slow effects
+    AbilityDuration=2s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    Damage=150 (Damage)  scale:ETechPowerx0.35
+    SlowPercent=64% (Move Speed) MV_MOVEMENT_SPEED_SLOW_PERCENT
+    BonusHealth=50 (Bonus Health) MV_HEALTH_MAX
+    StunDuration=0.75s (Stun Duration)
+    DelayBeforeStun=3s (Delay Before Effect)
+    BonusSprintSpeed=0.75mm (Sprint Speed) MV_SPRINT_SPEED_BONUS
+    MovementSpeedSlow=24% (Move Speed on Spirit Damage) MV_MOVEMENT_SPEED_SLOW_PERCENT
+    GroundDashReductionPercent=-12% (Dash Distance) MV_MOVEMENT_GROUND_DASH_REDUCTION_PERCENT
+## Magic Carpet [spirit T4 $6400] active=True class=upgrade_magic_carpet
+  [active] Summon a Magic Carpet that will fly you away. While flying you are immune to slows and doing any action will dismiss the carpet. Cannot use abilities while the carpet is being summoned.
+    AbilityCooldown=32.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=12s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.2s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechPower=14 (Spirit Power) MV_TECH_POWER
+    SummonDuration=1.3s (Summon Duration)
+    FlyMoveSpeed=7mm (Bonus Fly Speed) MV_MOVEMENT_SPEED_MAX
+    BonusAbilityDurationPercent=15% (Ability Duration) MV_BONUS_ABILITY_DURATION_PERCENTAGE
+    AirControlPercent=25% (Air Control) MV_AIR_CONTROL_PERCENT
+    GravityScale=-15% (Gravity Scale)
+    BonusHealth=125 (Bonus Health) MV_HEALTH_MAX
+## Mercurial Magnum [spirit T4 $6400] active=False class=upgrade_ethereal_bullets
+  [passive] Your imbued ability charges up over time with bonus spirit damage, bonus fire rate, and reloads bullets on use. Until your next reload, your bullets deal bonus spirit damage based on your Spirit Power.
+    AbilityCooldown=15s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechPower=7 (Spirit Power) MV_TECH_POWER
+    BonusFireRate=22% (Fire Rate) MV_FIRE_RATE
+    BuffDuration=12s (Buff Duration)
+    Damage=60 (Damage)  scale:ETechPowerx0.16
+    AmmoReloadPercent=100% (Bullets Reloaded)
+    AbilityChargeUpTime=14s (Charge-Up Time)
+    BulletsBonusMagicDamage=20% (Base Bullet Damage)  scale:ETechPowerx0.38
+    BonusClipSizePercent=20% (Max Ammo) MV_AMMO_CLIP_SIZE_PERCENT
+## Mystic Reverb [spirit T4 $6400] active=False class=upgrade_mystic_reverb
+  [passive] Imbue an ability with Lifesteal and to apply slow on a hit target and deal an additional percentage of the damage dealt to enemies around the target after a short delay.
+    AbilityCooldown=6.25s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechDamagePercent=50% (Damage) MV_TECH_DAMAGE_MULTIPLIER
+    DelayDuration=3s (Delay Duration)
+    MinimumDamage=100
+    Radius=16mm (Radius)  scale:ETechRange
+    AbilityLifestealPercentHero=8% (Spirit Lifesteal) MV_TECH_LIFESTEAL scale:EHealingOutput
+    ImbueAbilityLifesteal=22% (Imbued Lifesteal) MV_TECH_LIFESTEAL scale:EHealingOutput
+    MovementSpeedSlow=32% (Move Speed) MV_MOVEMENT_SPEED_SLOW_PERCENT
+    MaxHealthDamage=10% (Current Health Bonus Damage)
+## Refresher [spirit T4 $6400] active=True class=upgrade_ability_refresher
+  [active] Reset the cooldown of all your abilities and restore all your charges.
+    AbilityCooldown=300s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.6s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechResist=14% (Spirit Resist) MV_TECH_RESIST
+    BulletResist=15% (Bullet Resist) MV_BULLET_ARMOR_DAMAGE_RESIST
+## Scourge [spirit T4 $6400] active=True class=upgrade_discord
+  [active] Apply Spirit Resist, Debuff Resist and an aura on a friendly target that deals damage to enemies proportional to their max health. Existing debuffs on the target are reduced. Can be self cast.
+    AbilityCooldown=35.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=10s (Duration)  scale:ETechDuration
+    AbilityCastRange=35mm (Cast Range)  scale:ETechRange
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.25s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TickRate=0.25
+    MaxHealthPercentAsDPS=2.3% (Max Health per second)  scale:ETechPowerx0.0055
+    AuraRadius=10mm (Radius)  scale:ETechRange
+    TechResist=40% (Spirit Resist) MV_TECH_RESIST
+    BonusHealth=100 (Bonus Health) MV_HEALTH_MAX
+    StatusResistancePercent=20% (Debuff Resist) MV_STATUS_RESISTANCE
+## Spirit Burn [spirit T4 $6400] active=False class=upgrade_spirit_burn
+  [passive] Dealing significant spirit damage to an enemy within 5s causes an explosion dealing damage and a burn to that enemy. While burning, enemies take damage over time and receive reduced healing. The cooldown is per enemy, so each target can only be burned once per cooldown. Deals half-damage on non-heroes.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechRangeMultiplier=6% (Ability Range) MV_TECH_RANGE_PERCENT
+    TechRadiusMultiplier=6% (Radius) MV_TECH_RADIUS_PERCENT
+    DamageThreshold=500 (Damage Threshold)
+    DamageThresholdDuration=5
+    ExplosionDamage=50 (Explosion Damage)
+    ExplosionRadius=3mm (Explosion Radius)
+    DPS=24 (Damage Per Second)  scale:ETechPowerx0.06
+    DebuffDuration=7s (Debuff Duration)
+    HealAmpReceivePenaltyPercent=-70% (Incoming Healing) MV_HEAL_AMP_RECEIVE_PERCENT
+    HealAmpRegenPenaltyPercent=-70% (Incoming Healing) MV_HEAL_AMP_REGEN_PERCENT
+    TickRate=0.5
+    ImmunityDuration=20s (Immunity Duration)  scale:EItemCooldown
+    DamagePctVsNonHeroes=50
+## Transcendent Cooldown [spirit T4 $6400] active=False class=upgrade_transcendent_cooldown
+  [passive] Reduces the Cooldown of your abilities and items.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    CooldownReduction=25% (Ability Cooldown Reduction) MV_COOLDOWN_REDUCTION_PERCENTAGE
+    ItemCooldownReduction=25% (Item Cooldown Reduction) MV_ITEM_COOLDOWN_REDUCTION_PERCENTAGE
+    OutOfCombatHealthRegen=4 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+## Vortex Web [spirit T4 $6400] active=True class=upgrade_aoe_root
+  [active] Throw a vacuum grenade, pulling all enemies into a small area and applying Slowing Hex. Alt Cast to Target Unit Directly.
+    AbilityCooldown=42.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=4.0s (Duration)  scale:ETechDuration
+    AbilityCastRange=30mm (Cast Range)  scale:ETechRange
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.2s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    CaptureRadius=12mm (Capture Radius)  scale:ETechRange
+    TetherDuration=0.5s (Tether Duration)
+    TetherRadius=1mm
+    SlowPercent=28% (Move Speed) MV_MOVEMENT_SPEED_SLOW_PERCENT
+    GroundDashReductionPercent=-36% (Dash Distance) MV_MOVEMENT_GROUND_DASH_REDUCTION_PERCENT
+    TechRangeMultiplier=8% (Ability Range) MV_TECH_RANGE_PERCENT
+    TechRadiusMultiplier=8% (Radius) MV_TECH_RADIUS_PERCENT
+    BonusSprintSpeed=0.75mm (Sprint Speed) MV_SPRINT_SPEED_BONUS
+## Frostbite Charm [spirit T5 $9999] active=False class=upgrade_shivas_bracelet
+  [active] Imbued ability has its Cooldown reduced and gains Spirit Power. When the ability deals damage, freeze the target and apply bonus damage. Cooldown is per target.
+    AbilityCooldown=10.0s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    ImbuedCooldownReduction=50% (Imbued Ability Cooldown Reduction) MV_COOLDOWN_REDUCTION_PERCENTAGE
+    ImbuedTechPower=70 (Imbued Ability Spirit Power) MV_TECH_POWER
+    Damage=200 (Damage)
+    FreezeDuration=1s (Freeze Duration)
+## Mystic Conduit [spirit T5 $9999] active=False class=upgrade_patrons_blessing
+  [passive] Provides yourself and allies with a powerful spirit focused aura. Has reduced values on allies.
+  [passive] Dealing significant Damage to an enemy Hero within 5s causes you to heal yourself and nearby allies.
+    AbilityCooldown=25s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechPower=40 (Spirit Power) MV_TECH_POWER
+    Radius=25mm (Radius)  scale:ETechRange
+    TechRangeMultiplier=40% (Ability Range) MV_TECH_RANGE_PERCENT
+    TechRadiusMultiplier=40% (Radius) MV_TECH_RADIUS_PERCENT
+    CooldownReduction=40% (Ability Cooldown Reduction) MV_COOLDOWN_REDUCTION_PERCENTAGE
+    AllyPercentage=50% (Ally Percentage)
+    HealAmount=700 (Heal Amount)  scale:EHealingOutput
+    HealRadius=35mm (Heal Radius)  scale:ETechRange
+    DamageThreshold=300 (Damage Threshold)
+    DamageThresholdDuration=5
+## Mystical Piano [spirit T5 $9999] active=True class=upgrade_mystical_piano
+  [active] After a short delay, enemies in the target area will be stunned and have their stamina depleted. After the stun they will be temporarily dazed.
+    AbilityCooldown=23.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=1.7s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.2s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    StunDelay=1.7s (Stun Delay)
+    StunDuration=2.0s (Stun Duration)
+    DazeMoveSpeed=2m  MV_MOVE_SPEED_LIMIT
+    DazeDuration=2.0s (Daze Duration)
+    Radius=12mm (Radius)  scale:ETechRange
+## Omnicharge Signet [spirit T5 $9999] active=False class=upgrade_omnicharge_pendant
+  [passive] Imbue any active non-ultimate ability with Bonus Ability Charges. Already charged abilities receive more bonus charges.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    CooldownBetweenChargeReduction=70% (Faster Time Between Charges) MV_COOLDOWN_BETWEEN_CHARGE_REDUCTION_PERCENTAGE
+    BonusAbilityCharges=4 (Charged Ability)
+    BonusAbilityChargesNonCharge=2 (Non Charged Ability)
+    EnableAbilityCharges=1  MV_ENABLE_CHARGES
+    CooldownReductionOnChargedAbilities=30% (Cooldown Reduction For Charged Abilities) MV_COOLDOWN_REDUCTION_PERCENTAGE
+    BonusSpiritForChargedAbilities=50 (Bonus Spirit Power for Charged Abilities) MV_TECH_POWER
+## Prism Blast [spirit T5 $9999] active=True class=upgrade_prism_blast
+  [active] You enter a void state and become untargetable and invincible for a short duration, during which lasers blast out and rotate around you.
+    AbilityCooldown=40.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=6.0s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BeamLength=30mm (Beam Length)  scale:ETechRange
+    BeamWidth=2.9mm (Beam Width)
+    DPS=270 (Damage Per Second)  scale:ETechPowerx1.75
+    DampingFactor=3
+    LiftHeight=100
+    FloatMoveSpeed=2.5m m (Float Speed) MV_MOVE_SPEED_LIMIT
+## Shrink Ray [spirit T5 $9999] active=True class=upgrade_shrink_ray
+  [active] Reduces Model Size and grants Move Speed to the target. Allows usage of tunnels in this mode. Can be self-cast.
+    AbilityCooldown=30s (Cooldown)  scale:EItemCooldown
+    AbilityCastRange=40mm (Cast Range)  scale:ETechRange
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.2s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    ShrinkDuration=60s (Shrink Duration)  scale:ETechDuration
+    BonusMoveSpeed=5.0m m (Move Speed) MV_MOVEMENT_SPEED_MAX
+    ModelScaleGrowth=0.5
+    ModelScaleGrowthTooltip=-50% (Model Scale)
+    BonusFireRate=20% (Fire Rate) MV_FIRE_RATE
+## Unstable Concoction [spirit T5 $9999] active=True class=upgrade_unstable_concoction
+  [active] Consume a concoction that grants you Unstoppable and increased speed, health, spirit and weapon damage. After a short duration you die and explode, stunning nearby enemies and dealing damage based on your maximum health. Dying this way reduces your respawn time by 50%.
+    AbilityCooldown=25.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=4.0s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechPower=150 (Spirit Power) MV_TECH_POWER
+    BonusMoveSpeed=10m m (Move Speed) MV_MOVEMENT_SPEED_MAX
+    BonusHealth=3000 (Bonus Health) MV_HEALTH_MAX
+    BaseAttackDamagePercent=150% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+    MaxHPDamage=30% (Max Health Damage)
+    StunDuration=3.0s (Stun Duration)
+    Radius=22mm (Radius)
+    RespawnTimeMod=50
+## Extra Health [vitality T1 $800] active=False class=upgrade_health
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusHealth=210 (Bonus Health) MV_HEALTH_MAX
+## Extra Regen [vitality T1 $800] active=False class=upgrade_endurance
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusHealthRegen=2.5 (Health Regen) MV_HEALTH_REGEN_PER_SECOND
+    OutOfCombatHealthRegen=1.5 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+## Extra Stamina [vitality T1 $800] active=False class=upgrade_improved_stamina
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    Stamina=1 (Stamina) MV_STAMINA
+    StaminaCooldownReduction=12% (Stamina Recovery) MV_STAMINA_REGEN_PER_SECOND_PERCENTAGE
+## Grit [vitality T1 $800] active=True class=upgrade_grit
+  [active] Gain a Barrier for a short duration.
+    AbilityCooldown=60s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    CombatBarrier=200 (Barrier) MV_BARRIER_HEALTH
+    OutOfCombatHealthRegen=1.0 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+    BarrierDuration=4s (Barrier Duration)
+## Healing Rite [vitality T1 $800] active=True class=upgrade_health_stimpak
+  [active] Grant Regen and Sprint Speed to the target. Gets dispelled if you take damage from enemy players or objectives. Can be self-cast.
+    AbilityCooldown=70s (Cooldown)  scale:EItemCooldown
+    AbilityCastRange=30mm (Cast Range)  scale:ETechRange
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.2s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TotalHealthRegen=300 (Total HP Regen)  scale:x1.1
+    RegenDuration=20s (Regen Duration)
+    BonusSprintSpeed=2mm (Sprint Speed) MV_SPRINT_SPEED_BONUS
+## Melee Lifesteal [vitality T1 $800] active=False class=upgrade_lifestrike_gauntlets
+  [passive] Your next Melee attack heals you. This heal is 30% effective vs non-heroes. Cooldown is 1.5x as long for Light Melee hits.
+    AbilityCooldown=8s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    LightMeleeCooldownMult=1.5
+    BonusMeleeDamagePercent=12% (Melee Damage) MV_MELEE_DAMAGE_INCREASE
+    LifestrikeHeal=100 (Heal on Melee Hit)  scale:EHealingOutput
+    NonHeroHealPct=30
+## Rebuttal [vitality T1 $800] active=False class=upgrade_melee_rebuttal
+  [passive] On a successful Parry against an enemy Hero, Heal yourself for the damage parried and returns that damage to the target, and temporarily gain increased damage.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusHealth=75 (Bonus Health) MV_HEALTH_MAX
+    ParryCooldownReduction=1.25s (Parry Cooldown) MV_PARRY_COOLDOWN_REDUCTION_FIXED
+    BuffDuration=6s (Buff Duration)
+    BonusDamagePercent=30% (Bonus Damage) MV_ALL_DAMAGE_MULTIPLIER
+    ParrySuccessHealPercentage=100% (Damage Parried as Heal)  scale:EHealingOutput
+    MeleeResistPercent=18% (Melee Resist) MV_MELEE_RESIST
+## Sprint Boots [vitality T1 $800] active=False class=upgrade_sprint_booster
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusSprintSpeed=2.0mm (Sprint Speed) MV_SPRINT_SPEED_BONUS
+    OutOfCombatHealthRegen=2 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+## Battle Vest [vitality T2 $1600] active=False class=upgrade_regenerating_bullet_shield
+  [passive] While you are above 65% health, gain weapon damage and bonus fire rate.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BulletResist=18% (Bullet Resist) MV_BULLET_ARMOR_DAMAGE_RESIST
+    OutOfCombatHealthRegen=3 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+    LifeThreshold=65%
+    BaseAttackDamagePercent=22% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+    BonusFireRate=7% (Fire Rate) MV_FIRE_RATE
+## Bullet Lifesteal [vitality T2 $1600] active=False class=upgrade_vampire
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BulletLifestealPercent=15% (Bullet Lifesteal) MV_BULLET_LIFESTEAL scale:EHealingOutput
+    BonusHealth=90 (Bonus Health) MV_HEALTH_MAX
+    BaseAttackDamagePercent=10% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+## Debuff Reducer [vitality T2 $1600] active=False class=upgrade_debuff_reducer
+  [passive] Reduces the duration of all negative effects applied to you.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    StatusResistancePercent=25% (Debuff Resist) MV_STATUS_RESISTANCE
+    BonusHealth=90 (Bonus Health) MV_HEALTH_MAX
+## Enchanter's Emblem [vitality T2 $1600] active=False class=upgrade_magic_shield
+  [passive] While you are above 65% health, gain bonus Spirit and Cooldown Reduction.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechPower=15 (Spirit Power) MV_TECH_POWER
+    TechResist=18% (Spirit Resist) MV_TECH_RESIST
+    OutOfCombatHealthRegen=2 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+    LifeThreshold=65%
+    CooldownReduction=5% (Ability Cooldown Reduction) MV_COOLDOWN_REDUCTION_PERCENTAGE
+## Enduring Speed [vitality T2 $1600] active=False class=upgrade_cardio_calibrator
+  [passive] Reduces the effect of enemy Move Speed penalties.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusMoveSpeed=2.0m m (Move Speed) MV_MOVEMENT_SPEED_MAX
+    SlowResistancePercent=25% (Slow Resist) MV_MOVEMENT_SLOW_RESISTANCE
+    OutOfCombatHealthRegen=2 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+## Guardian Ward [vitality T2 $1600] active=True class=upgrade_guardian_ward
+  [active] Provide the target with a Barrier and temporary Move Speed. Can be self-cast. Cooldown is reduced by half when cast on someone else.
+    AbilityCooldown=60s (Cooldown)  scale:EItemCooldown
+    AbilityCastRange=40mm (Cast Range)  scale:ETechRange
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.2s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    CooldownReductionPctOnOthers=50
+    OutOfCombatHealthRegen=1.5 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+    BuffDuration=6s (Buff Duration)
+    GuardianWardCombatBarrier=250 (Barrier) MV_BARRIER_HEALTH
+    BonusMoveSpeed=2.75m m (Move Speed) MV_MOVEMENT_SPEED_MAX
+    TechRangeMultiplier=8% (Ability Range) MV_TECH_RANGE_PERCENT
+    TechRadiusMultiplier=8% (Radius) MV_TECH_RADIUS_PERCENT
+## Healbane [vitality T2 $1600] active=False class=upgrade_healbane
+  [passive] Your spirit damage reduces the enemy's Incoming Healing. If an enemy hero dies under this effect, you receive a large heal.
+    AbilityDuration=8s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechPower=7 (Spirit Power) MV_TECH_POWER
+    HealAmpReceivePenaltyPercent=-35% (Incoming Healing) MV_HEAL_AMP_RECEIVE_PERCENT
+    HealAmpRegenPenaltyPercent=-35% (Incoming Healing) MV_HEAL_AMP_REGEN_PERCENT
+    StackingPenaltyAnchorPercent=80
+    HealOnKill=170 (Heal On Hero Kill)  scale:x3.0
+## Healing Booster [vitality T2 $1600] active=False class=upgrade_healing_booster
+  [passive] Increases the effectiveness of your healing.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    HealAmpCastPercent=20% (Outgoing Healing) MV_HEAL_AMP_CAST_PERCENT
+    HealAmpRegenPercent=20%  MV_HEAL_AMP_REGEN_PERCENT
+    OutOfCombatHealthRegen=2 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+## Reactive Barrier [vitality T2 $1600] active=False class=upgrade_vex_barrier
+  [passive] Gain a Barrier when you are Stunned, Chained, Immobilized, Slept or Silenced.
+    AbilityCooldown=55s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=10s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    VexBarrierCombatBarrier=325 (Barrier) MV_BARRIER_HEALTH scale:ETechPowerx1.8
+    OutOfCombatHealthRegen=1.0 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+## Restorative Locket [vitality T2 $1600] active=True class=upgrade_restorative_locket
+  [active] When an enemy uses an ability within 32mm range from you, store one Restoration Stack. Consume all stacks to heal yourself and replenish up to 3 stamina based on how many stacks you have.
+    AbilityCooldown=20.0s (Cooldown)  scale:EItemCooldown
+    AbilityCastRange=32mm (Cast Range)  scale:ETechRange
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.1s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    Radius=32mm (Radius)
+    TechResist=8% (Spirit Resist) MV_TECH_RESIST
+    HealPerStack=16 (Heal Per Stack)  scale:x0.45
+    MaxStacks=25 (Max Stacks)
+    MaxStaminaRestore=3 (Max Stamina Restore)
+## Return Fire [vitality T2 $1600] active=True class=upgrade_return_fire
+  [active] Automatically fire a bullet towards any attacker who damages you with their abilities or weapon.
+    AbilityCooldown=23.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=6.5s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BulletDamageReflectedPct=65% (Bullet Damage Returned)
+    SpiritDamageReflectedPct=25% (Spirit Damage Returned)
+    BulletResist=10% (Bullet Resist) MV_BULLET_ARMOR_DAMAGE_RESIST
+## Spirit Lifesteal [vitality T2 $1600] active=False class=upgrade_health_stealing_magic
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechPower=8 (Spirit Power) MV_TECH_POWER
+    AbilityLifestealPercentHero=15% (Spirit Lifesteal) MV_TECH_LIFESTEAL scale:EHealingOutput
+    NonHeroAbilityLifestealTooltipOnly=3%
+    BonusHealth=90 (Bonus Health) MV_HEALTH_MAX
+## Spirit Shielding [vitality T2 $1600] active=False class=upgrade_spirit_bubble
+  [passive] Gain a Barrier whenever you take significant spirit damage from enemy Heroes in a small time frame.
+    AbilityCooldown=45s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    DamageWindow=3.5s (Time Frame)
+    DamageThreshold=225 (Damage Threshold)
+    CombatBarrier=300 (Barrier) MV_BARRIER_HEALTH scale:ELevelUpBoonsx5.0
+    OutOfCombatHealthRegen=2.5 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+    BarrierDuration=8s (Barrier Duration)
+    TechResist=15% (Spirit Resist) MV_TECH_RESIST
+## Trophy Collector [vitality T2 $1600] active=False class=upgrade_trophy_collector
+  [passive] Whenever you score an assist or kill, gain extra sprint, ability range and passive soul generation. This effect stacks and persists through death.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusSprintSpeed=2.0mm (Sprint Speed) MV_SPRINT_SPEED_BONUS
+    OutOfCombatHealthRegen=2 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+    StackingBonusSprintSpeed=0.15mm (Sprint Speed)
+    StackingTechRangeMultiplier=0.75% (Ability Range)
+    StackingTechRadiusMultiplier=0.75
+    StackingGoldPerMinute=16 (Souls per Minute)
+    ThinkRate=3
+    MaxStacks=16 (Max Stacks)
+    NonPlayerBonusWeaponPower=-15% (Weapon Damage vs. NPCs) MV_WEAPON_DAMAGE_TO_NPC_INCREASE  cond:against NPCs
+## Weapon Shielding [vitality T2 $1600] active=False class=upgrade_weapon_shielding
+  [passive] Gain a Barrier whenever you take significant weapon damage from enemy Heroes in a small time frame.
+    AbilityCooldown=35s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    DamageWindow=4.0s (Time Frame)
+    DamageThreshold=250 (Damage Threshold)
+    CombatBarrier=300 (Barrier) MV_BARRIER_HEALTH scale:ELevelUpBoonsx5.0
+    OutOfCombatHealthRegen=2.5 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+    BarrierDuration=8s (Barrier Duration)
+    BulletResist=18% (Bullet Resist) MV_BULLET_ARMOR_DAMAGE_RESIST
+## Bullet Resilience [vitality T3 $3200] active=False class=upgrade_improved_bullet_armor
+  [passive] When below 50% health, gain additional Bullet Resist.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BulletResist=35% (Bullet Resist) MV_BULLET_ARMOR_DAMAGE_RESIST
+    HealthThreshold=50
+    BulletResistBelowThreshold=15% (Bullet Resist)
+    OutOfCombatHealthRegen=5 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+## Counterspell [vitality T3 $3200] active=False class=upgrade_counterspell
+  [passive] Your next parry protects you from the damage and effects of enemy abilities and items. On a successful spell parry heal and gain move speed and Spirit.
+    AbilityCooldown=23.0s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    SpiritPower=20 (Spirit Power) MV_TECH_POWER
+    BonusMoveSpeed=1.75m m (Move Speed) MV_MOVEMENT_SPEED_MAX
+    BuffDuration=6s (Buff Duration)
+    SpellParryDuration=0.8s (Spell Parry Duration)
+    BonusHealth=50 (Bonus Health) MV_HEALTH_MAX
+    SpiritPowerInnate=5 (Spirit Power) MV_TECH_POWER
+    HealOnSuccess=150 (Healing)  scale:EHealingOutput
+## Dispel Magic [vitality T3 $3200] active=True class=upgrade_reduce_debuff_duration
+  [active] Purge all non-ultimate negative effects currently applied to you. If any effects were removed, heal yourself and gain a move speed bonus. Cannot be used while Stunned or Slept.
+    AbilityCooldown=52.0s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechResist=10% (Spirit Resist) MV_TECH_RESIST
+    ActiveBonusMoveSpeed=2mm (Move Speed) MV_MOVEMENT_SPEED_MAX
+    BuffDuration=3s (Buff Duration)
+    HealOnActivate=250 (Heal Amount)  scale:EHealingOutput
+## Fortitude [vitality T3 $3200] active=False class=upgrade_chonky
+  [passive] After not taking damage for a period, gain health regen.
+  [passive] When you are above 75% health, you have bonus Move Speed.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    RestoreDelay=10 s (Restore Delay)
+    HealLifePercentOutOfCombat=2.25 % (Max Health Regen)
+    HealthThreshold=75
+    BonusMoveSpeed=1.5m m (Move Speed) MV_MOVEMENT_SPEED_MAX
+    BonusHealth=375 (Bonus Health) MV_HEALTH_MAX
+## Fury Trance [vitality T3 $3200] active=True class=upgrade_fury_trance
+  [active] Grants Fire Rate, Spirit Resistance and Move Speed, and removes the Move Speed penalty while shooting, but Silences you and disables stamina usage and regeneration.
+    AbilityCooldown=18.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=6.5s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BulletLifestealPercent=15% (Bullet Lifesteal) MV_BULLET_LIFESTEAL scale:EHealingOutput
+    ActiveBonusFireRate=32% (Fire Rate)
+    TechResist=40% (Spirit Resist) MV_TECH_RESIST
+    BonusHealth=100 (Bonus Health) MV_HEALTH_MAX
+    BaseAttackDamagePercent=10% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+    ActiveBonusMoveSpeed=1.5mm (Move Speed) MV_MOVEMENT_SPEED_MAX
+    MoveWhileShootingSpeedPenaltyReductionPercent=100  MV_MOVEMENT_SPEED_WHILE_SHOOTING_PENALTY_REDUCTION_PERCENT
+## Healing Nova [vitality T3 $3200] active=True class=upgrade_health_nova
+  [active] Heal yourself and nearby allies.
+    AbilityCooldown=60s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.25s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TotalHealthRegen=325 (Total HP Regen)  scale:x1.25
+    RegenDuration=2s (Regen Duration)
+    AuraRadius=18mm (Radius)  scale:ETechRange
+    SpiritPower=8 (Spirit Power) MV_TECH_POWER
+    TechRangeMultiplier=5% (Ability Range) MV_TECH_RANGE_PERCENT
+    TechRadiusMultiplier=5% (Radius) MV_TECH_RADIUS_PERCENT
+## Lifestrike [vitality T3 $3200] active=False class=upgrade_boxing_glove
+  [passive] Your Melee Attack applies Movement Slow and heals you for a percentage of the Melee Damage dealt plus a fixed amount. This heal is 40% effective vs non-heroes. Cooldown is 1.5x as long for Light Melee hits.
+    AbilityCooldown=4.0s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    LightMeleeCooldownMult=1.5
+    SlowPercent=48% (Move Speed) MV_MOVEMENT_SPEED_SLOW_PERCENT
+    SlowDuration=2.5s (Slow Duration)
+    BonusMeleeDamagePercent=16% (Melee Damage) MV_MELEE_DAMAGE_INCREASE
+    LifestealHeal=120 (Heal on Melee Hit)  scale:x1.75
+    LifestealHealPercent=35% (Melee Hit Heal)  scale:x0.5
+    BonusHealth=125 (Bonus Health) MV_HEALTH_MAX
+    NonHeroHealPct=40
+## Majestic Leap [vitality T3 $3200] active=True class=upgrade_rocket_booster
+  [active] Launch yourself high into the air and grant yourself a Barrier. While in the air, you can use the active again to drop down faster. Cannot be used for 5s if attacked by enemy Hero.
+    AbilityCooldown=45s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    JumpVelocityHidden=27m
+    InterruptCooldown=5s (Interrupt Cooldown)
+    AirControlPercent=100% (Air Control) MV_AIR_CONTROL_PERCENT
+    AirControlPercentBarrier=50% (Air Control) MV_AIR_CONTROL_PERCENT
+    SlamDownRadius=10mm   scale:ETechRange
+    VerticalDifferenceTolerance=2m
+    TossSpeed=500
+    SlowPercent=32% (Move Speed) MV_MOVEMENT_SPEED_SLOW_PERCENT
+    SlowDuration=2.5s (Slow Duration)
+    DropDownSpeed=35m
+    MaxLandingSpeed=20m
+    ImpactHeight=2m
+    MinAimAngle=30
+    CombatBarrier=200 (Barrier) MV_BARRIER_HEALTH scale:ELevelUpBoonsx12.0
+    BarrierDuration=8s (Barrier Duration)
+## Metal Skin [vitality T3 $3200] active=True class=upgrade_metal_skin
+  [active] Become immune to bullets.
+    AbilityCooldown=24.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=5.0s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BulletResist=12% (Bullet Resist) MV_BULLET_ARMOR_DAMAGE_RESIST
+    ActiveMoveSpeedPenalty=-1.5mm (Active Movespeed Penalty) MV_MOVEMENT_SPEED_MAX
+    GroundDashReductionPercent=-20% (Dash Distance) MV_MOVEMENT_GROUND_DASH_REDUCTION_PERCENT
+    GravityScale=20% (Gravity Scale) MV_GRAVITY_SCALE
+## Rescue Beam [vitality T3 $3200] active=True class=upgrade_rescue_beam
+  [active] Heals a target allied hero and yourself for a percentage of Max Health. Once while healing, you can Pull the target towards you. Can be self-cast.
+    AbilityCooldown=60.0s (Cooldown)  scale:EItemCooldown
+    AbilityCastRange=35mm (Cast Range)  scale:ETechRange
+    AbilityUnitTargetLimit=1
+    AbilityChannelTime=2.5s (Channel Duration)  scale:EChannelDuration,ETechDuration
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    HealPercentAmount=20% (Heal Amount)  scale:EHealingOutput
+    HealInterval=0.2s (Heal Interval)
+    BonusMoveSpeed=0m m (Move Speed) MV_MOVEMENT_SPEED_MAX
+    BonusSprintSpeed=0.75mm (Sprint Speed) MV_SPRINT_SPEED_BONUS
+    SelfModifier=100%
+    TechRangeMultiplier=6% (Ability Range) MV_TECH_RANGE_PERCENT
+    TechRadiusMultiplier=6% (Radius) MV_TECH_RADIUS_PERCENT
+## Spirit Resilience [vitality T3 $3200] active=False class=upgrade_tech_purge
+  [passive] When below 50% health, gain additional Spirit Resist.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechResist=30% (Spirit Resist) MV_TECH_RESIST
+    HealthThreshold=50
+    TechResistBelowThreshold=15% (Spirit Resist)
+    OutOfCombatHealthRegen=3 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+## Stamina Mastery [vitality T3 $3200] active=False class=upgrade_superior_stamina
+  [passive] Allows an additional use of Air Jump or Air Dash before landing.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    Stamina=2 (Stamina) MV_STAMINA
+    StaminaCooldownReduction=18% (Stamina Recovery) MV_STAMINA_REGEN_PER_SECOND_PERCENTAGE
+    AirMoveIncreasePercent=23% (Air Jump/Dash Distance) MV_AIR_MOVE_DISTANCE_INCREASE_PERCENT
+## Veil Walker [vitality T3 $3200] active=False class=upgrade_veil_walker
+  [passive] Walking through a cosmic veil grants you Stealth, Heal and increased Move Speed.
+    AbilityCooldown=15.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=16s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    InvisAlertWhenFading=1
+    InvisFadeToDuration=0.25s (Fade Time)
+    SpottedRadius=20mm (Spot Radius)
+    RevealOnDamageDuration=0.5
+    RevealOnSpottedDuration=1.25
+    BonusSprintSpeed=0mm (Sprint Speed) MV_SPRINT_SPEED_BONUS
+    BonusHealth=125 (Bonus Health) MV_HEALTH_MAX
+    SpiritPower=6 (Spirit Power) MV_TECH_POWER
+    InvisDuration=8s (Invisibility Duration)
+    BonusMoveSpeed=3.5mm (Invis Move Speed) MV_MOVEMENT_SPEED_MAX
+    HealOnVeil=85 (Heal)  scale:x8.0
+## Warp Stone [vitality T3 $3200] active=True class=upgrade_warp_stone
+  [active] Teleport straight ahead, gaining Bullet Resist.
+    AbilityCooldown=16.0s (Cooldown)  scale:EItemCooldown
+    AbilityCastRange=11mm (Teleport Range)  scale:ETechRange
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BulletResist=30% (Bullet Resist) MV_BULLET_ARMOR_DAMAGE_RESIST
+    CasterBuffDuration=6s (Buff Duration)
+## Cheat Death [vitality T4 $6400] active=False class=upgrade_cheat_death
+  [passive] When you would take lethal damage, instead become temporarily death immune and remove all non-stun debuffs. While death immune, you deal reduced damage and have reduced healing.
+    AbilityCooldown=105.0s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    DeathImmunityDuration=4.5s (Death Immunity Duration)
+    BonusHealth=200 (Bonus Health) MV_HEALTH_MAX
+    BulletResist=15% (Bullet Resist) MV_BULLET_ARMOR_DAMAGE_RESIST
+    DeathImmunityDamageReduction=-60% (Damage Reduction) MV_ALL_DAMAGE_MULTIPLIER
+    HealAmpReceivePenaltyPercent=-60% (Incoming Healing) MV_HEAL_AMP_RECEIVE_PERCENT
+    HealAmpRegenPenaltyPercent=-60% (Incoming Healing) MV_HEAL_AMP_REGEN_PERCENT
+    BonusMoveSpeed=0m m (Move Speed) MV_MOVEMENT_SPEED_MAX
+## Colossus [vitality T4 $6400] active=True class=upgrade_colossus
+  [active] Grow larger in size, gaining bullet resist, spirit resist, and melee damage. Nearby enemies suffer from slow and have reduced dash speed.
+    AbilityCooldown=37.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=7s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusBaseHealth=25% (Base Health) MV_BASE_HEALTH_PERCENT
+    BaseAttackDamagePercent=15% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+    BuffBulletResist=35% (Bullet Resist) MV_BULLET_ARMOR_DAMAGE_RESIST
+    BuffTechResist=35% (Spirit Resist) MV_TECH_RESIST
+    SlowPercent=24% (Move Speed) MV_MOVEMENT_SPEED_SLOW_PERCENT
+    GroundDashReductionPercent=-22% (Dash Distance) MV_MOVEMENT_GROUND_DASH_REDUCTION_PERCENT
+    Radius=14mm (Radius)  scale:ETechRange
+    ModelScaleGrowth=1.2
+    ModelScaleGrowthTooltip=20% (Model Scale)
+    BonusMeleeDamagePercent=30% (Melee Damage) MV_MELEE_DAMAGE_INCREASE
+## Divine Barrier [vitality T4 $6400] active=True class=upgrade_divine_barrier
+  [active] Remove all non-stun debuffs from the target and provide them with a Barrier and Move Speed. Can be self-cast. Cooldown is reduced by half when cast on someone else.
+    AbilityCooldown=55s (Cooldown)  scale:EItemCooldown
+    AbilityCastRange=40mm (Cast Range)  scale:ETechRange
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.2s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    OutOfCombatHealthRegen=1.5 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+    CooldownReductionPctOnOthers=50
+    BuffDuration=6s (Buff Duration)
+    CombatBarrier=600 (Barrier) MV_BARRIER_HEALTH
+    BonusMoveSpeed=2.75m m (Move Speed) MV_MOVEMENT_SPEED_MAX
+    TechRangeMultiplier=10% (Ability Range) MV_TECH_RANGE_PERCENT
+    TechRadiusMultiplier=10% (Radius) MV_TECH_RADIUS_PERCENT
+## Diviner's Kevlar [vitality T4 $6400] active=False class=upgrade_diviners_kevlar
+  [passive] Upon casting an ultimate ability gain a Barrier and temporary Spirit Power.
+    AbilityCooldown=40.0s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechPower=40 (Spirit Power) MV_TECH_POWER
+    CombatBarrier=1000 (Barrier) MV_BARRIER_HEALTH
+    BuffDuration=20s (Buff Duration)
+    BonusAbilityDurationPercent=15% (Ability Duration) MV_BONUS_ABILITY_DURATION_PERCENTAGE
+    UltimateCooldownReduction=10% (Ultimate Cooldown Reduction) MV_ULTIMATE_COOLDOWN_REDUCTION_PERCENTAGE
+## Healing Tempo [vitality T4 $6400] active=False class=upgrade_healbuff
+  [None] Applying heal to yourself or an ally grants the target bonus fire rate and bonus move speed. Does not apply on innate Regen or passive Bullet/Spirit Lifesteals.
+    AbilityCooldown=1s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusFireRate=35% (Fire Rate) MV_FIRE_RATE
+    BuffDuration=7s (Buff Duration)
+    BonusMoveSpeed=1.25m m (Move Speed) MV_MOVEMENT_SPEED_MAX
+    MinimumHealAmount=1
+    TechResist=10% (Spirit Resist) MV_TECH_RESIST
+    BonusHealthRegen=6 (Health Regen) MV_HEALTH_REGEN_PER_SECOND
+    HealAmpCastPercent=25% (Outgoing Healing) MV_HEAL_AMP_CAST_PERCENT
+    HealAmpRegenPercent=25%  MV_HEAL_AMP_REGEN_PERCENT
+    OutOfCombatHealthRegen=4 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+## Indomitable [vitality T4 $6400] active=False class=upgrade_auto_cleanse
+  [None] The next Stun, Chain, Immobilize, Sleep, Silence or Fear is automatically cleansed. When this happens, you gain a barrier and all your ability cooldowns get reduced by 20%.
+    AbilityCooldown=55s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=10s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BulletResist=10% (Bullet Resist) MV_BULLET_ARMOR_DAMAGE_RESIST
+    TechResist=10% (Spirit Resist) MV_TECH_RESIST
+    CooldownReductionOnProc=20s (Cooldown Reduction)
+    VexBarrierCombatBarrier=325 (Barrier) MV_BARRIER_HEALTH scale:ETechPowerx2.0
+    OutOfCombatHealthRegen=2.0 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+## Infuser [vitality T4 $6400] active=True class=upgrade_infuser
+  [active] Gain Spirit Lifesteal and Spirit Power.
+    AbilityCooldown=30.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=7s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechPower=8 (Spirit Power) MV_TECH_POWER
+    BonusHealth=100 (Bonus Health) MV_HEALTH_MAX
+    BonusSpirit=30 (Spirit Power) MV_TECH_POWER  cond:after proc
+    AbilityLifestealPercentHero=75% (Spirit Lifesteal) MV_TECH_LIFESTEAL scale:EHealingOutput
+    TechResist=10% (Spirit Resist) MV_TECH_RESIST
+    AbilityLifestealPercentHeroPassive=15% (Spirit Lifesteal) MV_TECH_LIFESTEAL scale:EHealingOutput
+    NonHeroAbilityLifestealTooltipOnly=3%
+## Inhibitor [vitality T4 $6400] active=False class=upgrade_inhibitor
+  [passive] Your bullets build up to reduce the target's outgoing damage and apply healing reduction.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusHealth=150 (Bonus Health) MV_HEALTH_MAX
+    DebuffDuration=5s (Debuff Duration)
+    BuildUpPerShot=0.77% (Buildup Per Shot)  scale:EBuildUpRate
+    BuildUpDuration=5s (Buildup Decay Time)
+    OutgoingDamagePenaltyPercent=-30% (Damage Penalty) MV_ALL_DAMAGE_MULTIPLIER
+    BaseAttackDamagePercent=10% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+    HealAmpReceivePenaltyPercent=-40% (Incoming Healing) MV_HEAL_AMP_RECEIVE_PERCENT
+    HealAmpRegenPenaltyPercent=-40% (Incoming Healing) MV_HEAL_AMP_REGEN_PERCENT
+## Juggernaut [vitality T4 $6400] active=False class=upgrade_juggernaut
+  [None] Enemies that shoot you have their Fire Rate slowed.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    MeleeResistPercent=25% (Melee Resist) MV_MELEE_RESIST
+    SlowResistancePercent=50% (Slow Resist) MV_MOVEMENT_SLOW_RESISTANCE
+    FireRateSlow=40% (Fire Rate) MV_FIRE_RATE_SLOW
+    BonusHealthRegen=15 (Health Regen) MV_HEALTH_REGEN_PER_SECOND
+    BonusMoveSpeed=2.5m m (Move Speed) MV_MOVEMENT_SPEED_MAX
+    FireRateSlowDuration=4s (Duration)
+## Leech [vitality T4 $6400] active=False class=upgrade_damage_recycler
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechPower=12 (Spirit Power) MV_TECH_POWER
+    AbilityLifestealPercentHero=30% (Spirit Lifesteal) MV_TECH_LIFESTEAL scale:EHealingOutput
+    BulletLifestealPercent=30% (Bullet Lifesteal) MV_BULLET_LIFESTEAL scale:EHealingOutput
+    BaseAttackDamagePercent=12% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+    BonusHealth=180 (Bonus Health) MV_HEALTH_MAX
+## Phantom Strike [vitality T4 $6400] active=True class=upgrade_phantom_strike
+  [active] Teleport to an enemy target and pull them to the ground. Dealing damage, Move speed reduction and Disarm.
+    AbilityCooldown=35.0s (Cooldown)  scale:EItemCooldown
+    AbilityCastRange=25mm (Cast Range)  scale:ETechRange
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.35s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    ChannelMoveSpeed=1.3mm
+    TechPower=8 (Spirit Power) MV_TECH_POWER
+    BaseAttackDamagePercent=15% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+    SlowPercent=40% (Move Speed) MV_MOVEMENT_SPEED_SLOW_PERCENT
+    SlowDuration=3s (Debuff Duration)
+    ImpactDamage=75 (Impact Damage)  scale:ETechPowerx0.93
+## Plated Armor [vitality T4 $6400] active=False class=upgrade_deflecting_armor
+  [passive] Gain a chance to either deflect incoming bullets, preventing all weapon damage or prevent all on-hit effects from bullets.
+    AbilityCooldown=1s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    DeflectionPercent=30% (Deflection Percent)
+    BulletProcDeflectionPercent=50% (On-Hit Prevention Percent)
+    DeflectionRandomness=1
+    BonusHealth=130 (Bonus Health) MV_HEALTH_MAX
+## Siphon Bullets [vitality T4 $6400] active=False class=upgrade_siphon_bullets
+  [passive] Your bullets temporarily steal Max HP from enemies. Enemies regain their stolen health when the debuff expires.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BaseAttackDamagePercent=15% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+    BulletResist=10% (Bullet Resist) MV_BULLET_ARMOR_DAMAGE_RESIST
+    StealPerHit=1
+    StealPerKill=1
+    StackLostPerDeath=2
+    MaxStacks=9999 (Max Stacks)
+    StealDuration=17s (Steal Duration)
+    ProcCooldown=1.2s (Max Frequency)  scale:EItemCooldown
+    HealthStealPctHero=2.5% (Max HP Steal)
+    ParticleRadius=1m   scale:ETechRange
+## Spellbreaker [vitality T4 $6400] active=False class=upgrade_spellbreaker
+  [passive] The next instance of high spirit damage you take is significantly reduced.
+    AbilityCooldown=9s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechResist=18% (Spirit Resist) MV_TECH_RESIST
+    StatusResistancePercent=25% (Debuff Resist) MV_STATUS_RESISTANCE
+    DamageThreshold=175 (Damage Threshold)
+    SpiritDamageReductionProc=65% (Spirit Damage Reduction)
+    BonusHealth=90 (Bonus Health) MV_HEALTH_MAX
+## Unstoppable [vitality T4 $6400] active=True class=upgrade_unstoppable
+  [active] Temporarily suppress negative status effects and become immune to Stun, Silence, Sleep, Root, and Disarm. Cannot be used while Stunned or Slept.
+    AbilityCooldown=60.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=5.5s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusHealth=125 (Bonus Health) MV_HEALTH_MAX
+    StatusResistancePercent=25% (Debuff Resist) MV_STATUS_RESISTANCE
+## Vampiric Burst [vitality T4 $6400] active=True class=upgrade_surging_power
+  [active] Grants Lifesteal, Fire Rate, and Ammo. This added Ammo is not limited by your max magazine size.
+    AbilityCooldown=30.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=5s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    ActiveBonusFireRate=34% (Fire Rate)
+    ActiveBonusLifesteal=75% (Bullet Lifesteal) MV_BULLET_LIFESTEAL scale:EHealingOutput
+    BonusHealth=100 (Bonus Health) MV_HEALTH_MAX
+    ActiveReloadPercent=75% (Ammo)
+    BulletResist=10% (Bullet Resist) MV_BULLET_ARMOR_DAMAGE_RESIST
+    BulletLifestealPercent=15% (Bullet Lifesteal) MV_BULLET_LIFESTEAL scale:EHealingOutput
+    BaseAttackDamagePercent=10% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+## Witchmail [vitality T4 $6400] active=False class=upgrade_absorbing_armor
+  [None] Taking heavy hits of spirit damage from an enemy reduces a random ability cooldown.
+    AbilityCooldown=1s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechPower=14 (Spirit Power) MV_TECH_POWER
+    TechResist=22% (Spirit Resist) MV_TECH_RESIST
+    CooldownReductionPerHit=4s (Cooldown Reduction per Hit)
+    CooldownReduction=7% (Ability Cooldown Reduction) MV_COOLDOWN_REDUCTION_PERCENTAGE
+    DamageThreshold=75 (Damage Threshold)
+## Celestial Blessing [vitality T5 $9999] active=True class=upgrade_celestial_guidance
+  [active] Applies an extremely powerful cleanse that replenishes your allies globally.
+    AbilityCooldown=30s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    MinHeal=400 (Min. Heal)
+    HealPercentAmount=60% (Heal Amount)
+    Radius=999mm (Radius)  scale:ETechRange
+    BuffDuration=6s (Buff Duration)
+    StaminaCooldownReduction=100% (Stamina Recovery) MV_STAMINA_REGEN_PER_SECOND_PERCENTAGE
+    BuffMoveSpeedBonus=5mm (Move Speed) MV_MOVEMENT_SPEED_MAX
+## Cloak of Opportunity [vitality T5 $9999] active=False class=upgrade_cloak_of_opportunity
+  [passive] Block the next debuff that would apply movement lock, Stun, Chained, Immobilize, Sleep, or Fear and become Unstoppable. Also gain a Barrier and bonus move speed
+    AbilityCooldown=12.0s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    CombatBarrier=500 (Barrier) MV_BARRIER_HEALTH
+    BonusMoveSpeed=3m m (Move Speed) MV_MOVEMENT_SPEED_MAX
+    BuffDuration=6s (Buff Duration)
+    StatusImmuneDuration=4s (Unstoppable Duration)
+## Electric Slippers [vitality T5 $9999] active=False class=upgrade_electric_slippers
+  [passive] When sliding, evade bullets, gain fire rate and deal damage to enemies around you. Cooldown is per target.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    Radius=12mm (Radius)  scale:ETechRange
+    ProcCooldown=0.3s (Max Frequency)  scale:EItemCooldown
+    Damage=100 (Damage)
+    SlideScale=80% (Slide Distance) MV_MOVEMENT_SLIDE_DISTANCE_SCALE
+    SlideTurnScale=100  MV_MOVEMENT_SLIDE_TURN_SCALE
+    EvasionWhileSliding=60 (Evasion While Sliding)
+    Stamina=2 (Stamina) MV_STAMINA
+    FireRateWhileSliding=60% (Fire Rate While Sliding) MV_FIRE_RATE
+## Eternal Gift [vitality T5 $9999] active=False class=upgrade_eternal_gift
+  [passive] Periodically gain a random permanent stat buff.
+  [passive] Reduces your next death's respawn timer.
+    AbilityCooldown=165s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    RespawnTime=-70% (Respawn Time) MV_RESPAWN_TIME_PERCENTAGE
+    BuffFrequency=2s (Buff Frequency)
+## Nullification Burst [vitality T5 $9999] active=True class=upgrade_nullification_aura
+  [active] Removes any positive buffs and prevents stamina usage and healing effects on enemies.
+    AbilityCooldown=18.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=7s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    SpreadDuration=0.5s
+    StartRadius=2m   scale:ETechRange
+    EndRadius=20mm (End Radius)  scale:ETechRange
+    Damage=250 (Damage)  scale:ETechPowerx0.465
+    DamageHeight=4m
+    BonusHealth=300 (Bonus Health) MV_HEALTH_MAX
+    StatusResistancePercent=40% (Debuff Resist) MV_STATUS_RESISTANCE
+## Seraphim Wings [vitality T5 $9999] active=False class=upgrade_icarus_wings
+  [None] When Airborne, You deal more damage and take reduced damage. Allows unlimited Air Dash and Jumping.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    AirBonusDamageGiven=40% (In Air Damage)
+    AirBonusDamageTaken=-40% (In Air Damage Received)
+    StaminaCooldownReduction=120% (Stamina Recovery) MV_STAMINA_REGEN_PER_SECOND_PERCENTAGE
+    GravityScale=-70% (Gravity Scale)
+    AirControlPercent=100% (Air Control) MV_AIR_CONTROL_PERCENT
+    AirControlAccelPercent=50% (Air Acceleration) MV_AIR_CONTROL_ACCEL_PERCENT
+## Shadow Strike [vitality T5 $9999] active=False class=upgrade_shadow_strike
+  [active] Go Invisible on Stamina use with no detection range. Doing a melee attack while invisible will cause you to steal bullet and spirit resistance from them and deal damage over time.
+    AbilityDuration=3s (Invisibility Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    InvisAlertWhenFading=1
+    InvisFadeToDuration=0.2s (Fade Time)
+    SpottedRadius=0mm (Spot Radius)
+    RevealOnDamageDuration=1.5
+    RevealOnSpottedDuration=0.25
+    ResistStealAmount=40% (Resist Stolen)
+    TickRate=1
+    DPS=125 (Damage Per Second)  scale:ETechPowerx0.4
+    MaxStacks=1 (Max Stacks)
+    StealDuration=6s (Steal Duration)
+    Stamina=3 (Stamina) MV_STAMINA
+    BonusHealth=350 (Bonus Health) MV_HEALTH_MAX
+## Close Quarters [weapon T1 $800] active=False class=upgrade_close_range
+  [passive] Deal additional Weapon Damage when in close range to your target.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    CloseRangeBonusWeaponPower=20% (Weapon Damage) MV_CLOSE_RANGE_WEAPON_DAMAGE_INCREASE  cond:within Range
+    CloseRangeBonusDamageRange=15mm (Close Range) MV_BONUS_WEAPON_DAMAGE_CLOSE_RANGE_MAX_RANGE
+    MeleeResistPercent=20% (Melee Resist) MV_MELEE_RESIST
+## Extended Magazine [weapon T1 $800] active=False class=upgrade_clip_size
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusClipSizePercent=30% (Max Ammo) MV_AMMO_CLIP_SIZE_PERCENT
+    BaseAttackDamagePercent=8% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+## Headshot Booster [weapon T1 $800] active=False class=upgrade_headshot_booster
+  [passive] Your next headshot against an enemy Hero deals bonus weapon damage.
+    AbilityCooldown=9.0s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    HeadShotBonusDamage=45 (Head Shot Bonus Damage)
+    BonusHealth=30 (Bonus Health) MV_HEALTH_MAX
+    ProcChance=100% (Proc Chance)
+## High-Velocity Rounds [weapon T1 $800] active=False class=upgrade_high_velocity_mag
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusBulletSpeedPercent=45% (Bullet Velocity) MV_BONUS_BULLET_SPEED_PERCENT
+    BaseAttackDamagePercent=8% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+## Monster Rounds [weapon T1 $800] active=False class=upgrade_non_player_bonus
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    NonPlayerBonusWeaponPower=25% (Weapon Damage vs. NPCs) MV_WEAPON_DAMAGE_TO_NPC_INCREASE  cond:against NPCs
+    OutOfCombatHealthRegen=1 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+    NonPlayerBulletResist=25% (Bullet Resist vs. NPCs) MV_BULLET_RESIST_NON_HERO  cond:against NPCs
+## Rapid Rounds [weapon T1 $800] active=False class=upgrade_rapid_rounds
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusFireRate=9% (Fire Rate) MV_FIRE_RATE
+## Restorative Shot [weapon T1 $800] active=False class=upgrade_medic_bullets
+  [None] Your next bullet will heal you based on what target you hit.
+    AbilityCooldown=6s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    Radius=1mm (Radius)  scale:ETechRange
+    ProcChance=100% (Proc Chance)
+    HealFromHero=50 (Healing From Heroes)  scale:EHealingOutput
+    HealFromNPC=20 (Healing From NPCs / Orbs)  scale:EHealingOutput
+    BaseAttackDamagePercent=6% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+## Active Reload [weapon T2 $1600] active=False class=upgrade_active_reload
+  [passive] While reloading, pressing Reload during the highlighted portion will instantly finish your reload and grant you Fire Rate, Bullet Lifesteal and Move Speed.
+    AbilityCooldown=12s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=7s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BulletLifestealPercent=16% (Bullet Lifesteal) MV_BULLET_LIFESTEAL scale:EHealingOutput
+    BonusFireRate=25% (Fire Rate) MV_FIRE_RATE
+    BonusClipSizePercent=20% (Max Ammo) MV_AMMO_CLIP_SIZE_PERCENT
+    BonusMoveSpeed=0.75m m (Move Speed) MV_MOVEMENT_SPEED_MAX
+## Fleetfoot [weapon T2 $1600] active=True class=upgrade_fleetfoot_boots
+  [passive] Removes the Move Speed penalty while shooting.
+  [active] Gain bonus Move Speed and Slow Resistance.
+    AbilityCooldown=16.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=5s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    MoveWhileShootingSpeedPenaltyReductionPercent=100  MV_MOVEMENT_SPEED_WHILE_SHOOTING_PENALTY_REDUCTION_PERCENT
+    MoveWhileZoomedSpeedPenaltyReductionPercent=100  MV_MOVEMENT_SPEED_WHILE_ZOOMED_PENALTY_REDUCTION_PERCENT
+    ActiveBonusMoveSpeed=3.0mm (Move Speed) MV_MOVEMENT_SPEED_MAX
+    SlideScale=35% (Slide Distance) MV_MOVEMENT_SLIDE_DISTANCE_SCALE
+    BulletResist=6% (Bullet Resist) MV_BULLET_ARMOR_DAMAGE_RESIST
+    SlowResistancePercent=40% (Slow Resist) MV_MOVEMENT_SLOW_RESISTANCE
+    BaseAttackDamagePercent=6% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+## Intensifying Magazine [weapon T2 $1600] active=False class=upgrade_intensifying_clip
+  [passive] Increases Weapon Damage as you continuously fire your weapon.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusClipSizePercent=20% (Max Ammo) MV_AMMO_CLIP_SIZE_PERCENT
+    ShootDurationForMax=2.5s (Time for Max Damage)
+    BaseAttackDamagePercentAtMaxDuration=45% (Max Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+## Kinetic Dash [weapon T2 $1600] active=False class=upgrade_kinetic_sash
+  [passive] When you Dash-Jump you gain Fire Rate and bonus Ammo until your next reload. Lasts up to 7s.
+    AbilityDuration=7s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusFireRate=25% (Fire Rate) MV_FIRE_RATE
+    BonusClipSize=6 (Temporary Ammo) MV_AMMO_CLIP_SIZE
+    Stamina=1 (Stamina) MV_STAMINA
+    StaminaCooldownReduction=12% (Stamina Recovery) MV_STAMINA_REGEN_PER_SECOND_PERCENTAGE
+## Long Range [weapon T2 $1600] active=False class=upgrade_long_range
+  [passive] Deal additional Weapon Damage when beyond a minimum distance from your target.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    LongRangeBonusWeaponPower=40% (Weapon Damage) MV_LONG_RANGE_BULLET_DAMAGE_INCREASE  cond:beyond Range
+    LongRangeBonusWeaponPowerMinRange=15mm (Min. Distance) MV_BONUS_BULLET_DAMAGE_LONG_RANGE_MIN_RANGE
+    BonusSprintSpeed=0.75mm (Sprint Speed) MV_SPRINT_SPEED_BONUS
+    BonusAttackRangePercent=8% (Weapon Fall-off Range) MV_BONUS_ATTACK_RANGE_PERCENT
+## Melee Charge [weapon T2 $1600] active=False class=upgrade_melee_charge
+  [passive] Your next Heavy Melee attack against an enemy deals increased damage.
+    AbilityCooldown=5s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BulletResist=6% (Bullet Resist) MV_BULLET_ARMOR_DAMAGE_RESIST
+    BonusMeleeDamagePercent=10% (Melee Damage) MV_MELEE_DAMAGE_INCREASE
+    MeleeDistanceScale=50% (Heavy Melee Distance) MV_MELEE_TRAVEL_DISTANCE_PERCENTAGE
+    BonusHeavyMeleeDamage=25% (Bonus Heavy Damage)
+## Mystic Shot [weapon T2 $1600] active=False class=upgrade_crackshot
+  [None] Your next bullet deals bonus spirit damage.
+    AbilityCooldown=8s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    Radius=1mm (Radius)
+    ProcChance=100% (Proc Chance)
+    ProcCooldown=1s (Max Frequency)  scale:EItemCooldown
+    ProcBonusMagicDamage=40 (Spirit Damage)  scale:ETechPowerx0.9
+    SpiritPower=7 (Spirit Power) MV_TECH_POWER
+## Opening Rounds [weapon T2 $1600] active=False class=upgrade_pristine_emblem
+  [passive] Your attacks have additional Weapon Damage against enemies above 50% health.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechPower=7 (Spirit Power) MV_TECH_POWER
+    EnemyLifeThreshold=50%
+    BonusBulletSpeedPercent=60% (Bullet Velocity) MV_BONUS_BULLET_SPEED_PERCENT
+    BaseAttackDamagePercent=8% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+    BaseAttackDamagePercentBonus=25% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+## Recharging Rush [weapon T2 $1600] active=False class=upgrade_rechargingbullets
+  [None] Dealing significant weapon damage replenishes a charge for each of your charged abilities.
+    AbilityCooldown=25s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusClipSizePercent=20% (Max Ammo) MV_AMMO_CLIP_SIZE_PERCENT
+    BaseAttackDamagePercent=10% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+    DamageThreshold=200 (Damage Threshold)
+    DamageWindow=3.5s (Time Frame)
+## Slowing Bullets [weapon T2 $1600] active=False class=upgrade_slowing_bullets
+  [passive] Your bullets build up a Movement Slow on enemies.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    SlowPercent=24% (Move Speed) MV_MOVEMENT_SPEED_SLOW_PERCENT
+    GroundDashReductionPercent=-20% (Dash Distance) MV_MOVEMENT_GROUND_DASH_REDUCTION_PERCENT
+    SlowDuration=3.5s (Slow Duration)
+    BuildUpDuration=5s (Buildup Decay Time)
+    BuildUpPerShot=0.7% (Buildup Per Shot)  scale:EBuildUpRate
+## Spirit Shredder [weapon T2 $1600] active=False class=upgrade_tech_defense_shredders
+  [passive] Your bullets apply a debuff that reduces the Spirit Resist of the target and grants you and your allies Spirit Lifesteal against them.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechArmorDamageReduction=-8% (Spirit Resist) MV_TECH_RESIST_REDUCTION
+    DebuffDuration=8s (Debuff Duration)
+    AbilityLifestealPercentHero=10% (Spirit Lifesteal) MV_TECH_DAMAGE_TAKEN_HEALS_ATTACKER scale:EHealingOutput
+## Split Shot [weapon T2 $1600] active=True class=upgrade_split_shot
+  [active] Make your weapon fire multishot. Hitting more than one Hero per attack will grant a stacking weapon damage bonus. Targets can only be hit once per multishot.
+    AbilityCooldown=27s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusShotsDuration=5s (Buff Duration)
+    BulletSplitShot=5 (Weapon Multishot)
+    SpreadAngleDegrees=45
+    WeaponDamageBonusDuration=12s (Stack Duration)
+    WeaponDamagePerStack=8% (Weapon Damage per Stack)
+    MaxStacks=5 (Max Stacks)
+## Stalker [weapon T2 $1600] active=False class=upgrade_weapon_backstabber
+  [None] Dealing weapon damage at close range opens a wound and grants you bonus move speed. Wounded enemies take spirit damage over time, have reduced bullet resist, and are revealed through walls.
+    AbilityCooldown=6s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=5s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusHealth=50 (Bonus Health) MV_HEALTH_MAX
+    DPS=17 (Damage Per Second)
+    TickRate=0.5
+    ProcRadius=8mm (Close Range)  scale:ETechRange
+    DebuffRadius=25mm (Bonus Radius)  scale:ETechRange
+    BulletResistReduction=-6% (Bullet Resist) MV_BULLET_AND_MELEE_RESIST_REDUCTION
+    DebuffDuration=5s (Debuff Duration)
+    BonusMoveSpeed=1.5m m (Move Speed) MV_MOVEMENT_SPEED_MAX
+    ReduceFootstepSound=-50% (Footstep Sound Distance)
+## Swift Striker [weapon T2 $1600] active=False class=upgrade_blitz_bullets
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusFireRate=20% (Fire Rate) MV_FIRE_RATE
+    BonusSprintSpeed=0.75mm (Sprint Speed) MV_SPRINT_SPEED_BONUS
+## Titanic Magazine [weapon T2 $1600] active=False class=upgrade_titan_round
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusClipSizePercent=100% (Max Ammo) MV_AMMO_CLIP_SIZE_PERCENT
+    BaseAttackDamagePercent=14% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+## Weakening Headshot [weapon T2 $1600] active=False class=upgrade_headshot_booster2
+  [passive] Landing a Headshot reduces their Bullet Resist.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BulletResistReduction=-12% (Bullet Resist) MV_BULLET_AND_MELEE_RESIST_REDUCTION
+    DebuffDuration=12s (Debuff Duration)
+    DiminishingMultiplier=0.5
+    BonusHealth=60 (Bonus Health) MV_HEALTH_MAX
+## Alchemical Fire [weapon T3 $3200] active=True class=upgrade_thermal_detonator
+  [active] Throw a flask that explodes on contact, creating an area that does increasing spirit damage per second and reduces enemy Bullet Resist. 50% less effective vs non-heroes.
+    AbilityCooldown=30.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=5s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.2s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    DPS=45 (Damage Per Second)  scale:ETechPowerx0.2
+    DPSIncrease=7   scale:ETechPowerx0.04
+    DPSMax=95 (Max DPS)  scale:ETechPowerx0.4
+    NonHeroReductionPercent=50
+    Radius=10mm (Radius)  scale:ETechRange
+    HeightOffGround=50
+    TickRate=0.5
+    BulletArmorReduction=-7% (Bullet Resist) MV_BULLET_AND_MELEE_RESIST_REDUCTION scale:ETechPowerx-0.055
+    SpiritPower=10 (Spirit Power) MV_TECH_POWER
+## Ballistic Enchantment [weapon T3 $3200] active=False class=upgrade_bulletshredimbue
+  [passive] Imbue an ability with increased range. Dealing damage with that ability grants you increased weapon damage per unique hero hit. Has reduced effect on non-heroes.
+    AbilityDuration=20s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechRangeMultiplier=22% (Ability Range) MV_TECH_RANGE_PERCENT
+    TechRadiusMultiplier=22% (Radius) MV_TECH_RADIUS_PERCENT
+    WeaponPowerPerStack=20% (Weapon Damage per Stack) MV_WEAPON_DAMAGE_INCREASE
+    WeaponPowerPerStackNonHero=5% (Non-Hero Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+    NonHeroStackLimit=8 (Non-Hero Stack Limit)
+## Berserker [weapon T3 $3200] active=False class=upgrade_berserker
+  [None] Your Weapon Damage increases as you take sustained damage.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    DamageDuration=10s (Duration)
+    DamageToStack=120 (Damage taken to Stack)
+    WeaponPowerPerStack=7% (Weapon Damage per Stack)
+    MaxStacks=10.0 (Max Stacks)
+    BulletResist=8% (Bullet Resist) MV_BULLET_ARMOR_DAMAGE_RESIST
+## Blood Tribute [weapon T3 $3200] active=True class=upgrade_blood_tribute
+  [active] Toggle: Continually sacrifice Health to improve fire rate, Debuff Resistance and Move Speed.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechResist=8% (Spirit Resist) MV_TECH_RESIST
+    HealthDrainedPerSecond=50/s (Health Drain)
+    TickRate=0.1
+    BonusFireRate=35% (Fire Rate) MV_FIRE_RATE
+    StatusResistancePercent=35% (Debuff Resist) MV_STATUS_RESISTANCE
+    InnateStatusResistancePercent=8% (Debuff Resist) MV_STATUS_RESISTANCE
+    BonusMoveSpeed=2.0m m (Move Speed) MV_MOVEMENT_SPEED_MAX
+    OutOfCombatHealthRegen=4 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+## Burst Fire [weapon T3 $3200] active=False class=upgrade_burst_fire
+  [None] Briefly gain Fire Rate and Move Speed when one of your bullets hits a hero.
+    AbilityCooldown=9.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=4.5s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusFireRate=10% (Fire Rate) MV_FIRE_RATE
+    ActivatedFireRate=32% (Fire Rate) MV_FIRE_RATE
+    SlideScale=50% (Slide Distance) MV_MOVEMENT_SLIDE_DISTANCE_SCALE
+    BonusMoveSpeed=1.25m m (Move Speed) MV_MOVEMENT_SPEED_MAX
+## Cultist Sacrifice [weapon T3 $3200] active=True class=upgrade_non_player_bonus_sacrifice
+  [active] Target an enemy NPC and consume it for 170% Bonus Souls and grants a powerful long lasting buff.
+    AbilityCooldown=270s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=160s (Duration)  scale:ETechDuration
+    AbilityCastRange=7mm (Cast Range)  scale:ETechRange
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    NonPlayerBonusWeaponPower=30% (Weapon Damage vs. NPCs) MV_WEAPON_DAMAGE_TO_NPC_INCREASE  cond:against NPCs
+    OutOfCombatHealthRegen=2 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+    NonPlayerBulletResist=30% (Bullet Resist vs. NPCs) MV_BULLET_RESIST_NON_HERO  cond:against NPCs
+    BonusSoulsPct=170% (Bonus Souls)
+    BonusHealth=50 (Bonus Health) MV_HEALTH_MAX scale:ELevelUpBoonsx4.0
+    BaseAttackDamagePercent=10% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE scale:ELevelUpBoonsx0.8
+    BonusAbilityCharges=1 (Bonus Ability Charges) MV_BONUS_ABILITY_CHARGES
+    TechRangeMultiplier=12% (Ability Range) MV_TECH_RANGE_PERCENT
+    TechRadiusMultiplier=12% (Radius) MV_TECH_RADIUS_PERCENT
+## Escalating Resilience [weapon T3 $3200] active=False class=upgrade_reinforcing_casings
+  [passive] Grants Bullet Resist when your bullets hit a hero. Each shot can only grant one stack.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    MaxArmorStacks=30% (Max Bullet Resist)
+    BulletResistPerStack=2% (Bullet Resist per Stack) MV_BULLET_ARMOR_DAMAGE_RESIST
+    BulletResistDuration=24s (Stack Duration)
+    BaseAttackDamagePercent=18% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+    BonusHealth=75 (Bonus Health) MV_HEALTH_MAX
+    BonusClipSizePercent=35% (Max Ammo) MV_AMMO_CLIP_SIZE_PERCENT
+## Express Shot [weapon T3 $3200] active=False class=upgrade_express_shot
+  [passive] Your next attack will fire twice in quick succession with increased damage and velocity. This attack consumes extra ammo.
+    AbilityCooldown=8s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusBulletSpeedPercent=60% (Bullet Velocity) MV_BONUS_BULLET_SPEED_PERCENT
+    BaseAttackDamagePercent=8% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+    ProcAmmoConsumed=2 (Extra Ammo Consumed)
+    ProcBulletVelocity=100% (Bullet Velocity) MV_BONUS_BULLET_SPEED_PERCENT
+    ProcBaseAttackDamagePercent=125% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE scale:ELevelUpBoonsx2.0
+    ProcBaseAttackDamagePercentAltFire=38% (Secondary Fire Weapon Damage) MV_WEAPON_DAMAGE_INCREASE scale:ELevelUpBoonsx1.12
+## Headhunter [weapon T3 $3200] active=False class=upgrade_headhunter
+  [passive] Your next headshot against an enemy Hero deals bonus weapon damage, heal you, and briefly grants bonus move speed.
+    AbilityCooldown=8s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    HeadShotBonusDamage=75 (Head Shot Bonus Damage)  scale:ELevelUpBoonsx4.0
+    BaseAttackDamagePercent=5% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+    BonusHealth=50 (Bonus Health) MV_HEALTH_MAX
+    HealPercentPerHeadshot=4% (Heal Per Headshot)  scale:x0.06
+    BonusMoveSpeed=1.75m m (Move Speed) MV_MOVEMENT_SPEED_MAX
+    MovementSpeedBonusDuration=3s (Move Speed Duration)
+    ProcChance=100% (Proc Chance)
+## Heroic Aura [weapon T3 $3200] active=True class=upgrade_dps_aura
+  [passive] Provides Bullet Resist to nearby friendly units.
+  [active] Provides move speed and fire rate to you and nearby allies. Minions get double value.
+    AbilityCooldown=22.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=7s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusFireRate=26% (Fire Rate) MV_FIRE_RATE
+    Radius=35mm (Radius)  scale:ETechRange
+    ActiveRadius=35mm (Active Radius)  scale:ETechRange
+    ActiveBonusMoveSpeed=2.25mm (Move Speed) MV_MOVEMENT_SPEED_MAX
+    BulletResist=17% (Bullet Resist) MV_BULLET_ARMOR_DAMAGE_RESIST
+    NonHeroMult=2
+    BonusSprintSpeed=1.5mm (Sprint Speed) MV_SPRINT_SPEED_BONUS
+## Hollow Point [weapon T3 $3200] active=False class=upgrade_hollow_point_rounds
+  [passive] When you are above 65% health, deal additional Weapon Damage and your bullets reduce enemy Bullet Resist.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    LifeThreshold=65%
+    BaseAttackDamagePercent=35% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+    OutOfCombatHealthRegen=4.5 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+    BonusHealth=125 (Bonus Health) MV_HEALTH_MAX
+    BulletArmorReduction=-10% (Bullet Resist) MV_BULLET_AND_MELEE_RESIST_REDUCTION
+    DebuffDuration=8s (Debuff Duration)
+## Hunter's Aura [weapon T3 $3200] active=False class=upgrade_bullet_armor_reduction_aura
+  [passive] Reduces nearby enemies' Bullet Resist and Fire Rate. If there is only one enemy hero nearby, this effect is doubled.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusHealth=100 (Bonus Health) MV_HEALTH_MAX
+    Radius=15mm (Radius)  scale:ETechRange
+    BulletArmorReduction=-10% (Bullet Resist)
+    FireRateSlow=15% (Fire Rate) MV_FIRE_RATE_SLOW
+    SingleTargetPlayerMultiplier=2
+    BonusSprintSpeed=0.75mm (Sprint Speed) MV_SPRINT_SPEED_BONUS
+## Point Blank [weapon T3 $3200] active=False class=upgrade_close_quarter_combat
+  [passive] When in close range to your target, gain Weapon Damage and your bullets apply a Movement Slow.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    CloseRangeBonusWeaponPower=50% (Weapon Damage) MV_CLOSE_RANGE_WEAPON_DAMAGE_INCREASE  cond:within Range
+    SlowPercent=20% (Move Speed) MV_MOVEMENT_SPEED_SLOW_PERCENT
+    SlowDuration=2.5s (Slow Duration)
+    CloseRangeBonusDamageRange=15mm (Close Range) MV_BONUS_WEAPON_DAMAGE_CLOSE_RANGE_MAX_RANGE
+    MeleeResistPercent=30% (Melee Resist) MV_MELEE_RESIST
+    BonusHealth=75 (Bonus Health) MV_HEALTH_MAX
+## Shadow Weave [weapon T3 $3200] active=True class=upgrade_cloaking_device_active
+  [active] Become Stealthed. Whenever you take damage while Stealthed you get briefly revealed.
+  [active] Attacking or using an ability will end your stealth and start an ambush, temporarily granting you bonus Weapon Damage and Spirit Power.
+    AbilityCooldown=37.0s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=13s (Stealth Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    InvisAlertWhenFading=1
+    InvisCancelOnDamage=1
+    InvisFadeToDuration=0.6s (Fade Time)
+    InvisMoveSpeedMod=5mm (Invis Sprint Speed)
+    SpottedRadius=20mm (Spot Radius)
+    RevealOnDamageDuration=1.5
+    RevealOnSpottedDuration=1.5
+    FullInvisDistance=30m
+    AmbushDuration=5s (Ambush Duration)
+    AmbushBuildUpDuration=6s (Time to Full Ambush)
+    AmbushBonusWeaponDamage=50% (Ambush Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+    AmbushBonusTechPower=25 (Ambush Spirit Power) MV_TECH_POWER
+    OutOfCombatHealthRegen=5 (Out of Combat Regen) MV_OUT_OF_COMBAT_HEALTH_REGEN
+    BonusSprintSpeed=2mm (Sprint Speed) MV_SPRINT_SPEED_BONUS
+## Sharpshooter [weapon T3 $3200] active=False class=upgrade_sharpshooter
+  [passive] Deal additional Weapon Damage when beyond a minimum distance from your target.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BaseAttackDamagePercent=10% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+    LongRangeBonusWeaponPower=60% (Weapon Damage) MV_LONG_RANGE_BULLET_DAMAGE_INCREASE  cond:beyond Range
+    LongRangeBonusWeaponPowerMinRange=15mm (Min. Distance) MV_BONUS_BULLET_DAMAGE_LONG_RANGE_MIN_RANGE
+    BonusAttackRangePercent=18% (Weapon Fall-off Range) MV_BONUS_ATTACK_RANGE_PERCENT
+    BonusZoomPercent=25% (Weapon Zoom) MV_ZOOM_INCREASE_PERCENT
+    BonusMoveSpeed=-0.7m m (Move Speed) MV_MOVEMENT_SPEED_MAX
+    BonusSprintSpeed=1.0mm (Sprint Speed) MV_SPRINT_SPEED_BONUS
+    BonusBulletSpeedPercent=60% (Bullet Velocity) MV_BONUS_BULLET_SPEED_PERCENT
+## Spirit Rend [weapon T3 $3200] active=False class=upgrade_spellslinger_headshots
+  [None] Your bullets apply a debuff that reduces the Spirit Resist of the target and grants you and your allies Spirit Lifesteal against them.
+  [passive] Landing headshots against the target reduces their Spirit Resist further.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    ProcCooldown=2s (Max Frequency)  scale:EItemCooldown
+    BonusHealth=75 (Bonus Health) MV_HEALTH_MAX
+    MaxStacks=4 (Max Stacks)
+    AbilityLifestealPercentHero=10% (Spirit Lifesteal) MV_TECH_DAMAGE_TAKEN_HEALS_ATTACKER scale:EHealingOutput
+    MagicResistReduction=-7% (Spirit Resist on Headshot) MV_TECH_RESIST_REDUCTION
+    TechArmorDamageReduction=-8% (Spirit Resist) MV_TECH_RESIST_REDUCTION
+    DebuffDuration=8s (Debuff Duration)
+## Tesla Bullets [weapon T3 $3200] active=False class=upgrade_chain_lightning
+  [passive] Your bullets have a chance to shock your target. The shock will jump to a nearby enemy.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    ProcCooldown=0.2s (Max Frequency)  scale:EItemCooldown
+    DamagePerChain=33 (Shock Damage)  scale:ETechPowerx0.19
+    BonusPerChain=33 (Damage on Jump)  scale:ETechPowerx0.19
+    ChainRadius=8mm (Jump Radius)  scale:ETechRange
+    ProcChance=15% (Proc Chance)
+    ChainCount=4 (Max Jumps)
+    ChainTickRate=0.4
+## Toxic Bullets [weapon T3 $3200] active=False class=upgrade_toxic_bullets
+  [None] Your bullets build up a Bleed on enemies, causing them to lose a percentage of their Max Health over time. Also reduces Incoming Healing on the bleeding target.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    DotHealthPercent=1.9% DPS (Bleed Damage)  scale:ETechPowerx0.006
+    DotDuration=4s (Duration)
+    BuildUpPerShot=1.28% (Buildup Per Shot)  scale:EBuildUpRate
+    BuildUpDuration=5s (Buildup Decay Time)
+    TickRate=0.5
+    HealAmpReceivePenaltyPercent=-40% (Incoming Healing) MV_HEAL_AMP_RECEIVE_PERCENT
+    HealAmpRegenPenaltyPercent=-40% (Incoming Healing) MV_HEAL_AMP_REGEN_PERCENT
+    DotMultiplerTroopers=0.5
+## Weighted Shots [weapon T3 $3200] active=False class=upgrade_weighted_shots
+  [passive] Your bullets build up a Movement Slow on enemies.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BaseAttackDamagePercent=30% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+    StatusResistancePercent=22% (Debuff Resist) MV_STATUS_RESISTANCE
+    StaminaCooldownReduction=-14% (Stamina Recovery) MV_STAMINA_REGEN_PER_SECOND_PERCENTAGE
+    SlowPercent=24% (Move Speed) MV_MOVEMENT_SPEED_SLOW_PERCENT
+    GroundDashReductionPercent=-20% (Dash Distance) MV_MOVEMENT_GROUND_DASH_REDUCTION_PERCENT
+    SlowDuration=3.5s (Slow Duration)
+    BonusMoveSpeed=-0.5m m (Move Speed) MV_MOVEMENT_SPEED_MAX
+    BuildUpDuration=5s (Buildup Decay Time)
+    BuildUpPerShot=0.7% (Buildup Per Shot)  scale:EBuildUpRate
+## Armor Piercer [weapon T4 $6400] active=False class=upgrade_aprounds
+  [None] Your Bullets have a chance to become unavoidable, piercing through enemies and ignoring their Bullet Resistance.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusBulletSpeedPercent=60% (Bullet Velocity) MV_BONUS_BULLET_SPEED_PERCENT
+    ProcChance=60% (Proc Chance)
+    BaseAttackDamagePercent=8% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+## Capacitor [weapon T4 $6400] active=True class=upgrade_capacitor
+  [passive] Your bullets have a chance to shock your target. The shock will jump to a nearby enemy.
+  [active] Launch a projectile that deals damage, applies a strong slow that recovers over time, prevents Stamina usage and Silences their movement-based items and abilities.
+    AbilityCooldown=40s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCastDelay=0.2s (Cast Delay)
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    ProcCooldown=0.2s (Max Frequency)  scale:EItemCooldown
+    DamagePerChain=37 (Shock Damage)  scale:ETechPowerx0.19
+    BonusPerChain=37 (Damage on Jump)  scale:ETechPowerx0.19
+    ChainRadius=10mm (Jump Radius)  scale:ETechRange
+    ProcChance=20% (Proc Chance)
+    ChainCount=6 (Max Jumps)
+    ChainTickRate=0.4
+    Damage=100 (Damage)
+    MaxSlowPercent=60% (Max Move Speed)
+    SlowDuration=3s (Slow Duration)
+    BonusFireRate=5% (Fire Rate) MV_FIRE_RATE
+## Crippling Headshot [weapon T4 $6400] active=False class=upgrade_banshee_slugs
+  [passive] Landing a Headshot will reduce their Bullet, Spirit Resist, and Incoming Healing.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusHealth=125 (Bonus Health) MV_HEALTH_MAX
+    BulletResistReduction=-16% (Bullet Resist) MV_BULLET_AND_MELEE_RESIST_REDUCTION
+    MagicResistReduction=-16% (Spirit Resist) MV_TECH_RESIST_REDUCTION
+    HealAmpReceivePenaltyPercent=-40% (Incoming Healing) MV_HEAL_AMP_RECEIVE_PERCENT
+    HealAmpRegenPenaltyPercent=-40% (Incoming Healing) MV_HEAL_AMP_REGEN_PERCENT
+    DebuffDuration=12s (Debuff Duration)
+    DiminishingMultiplier=0.5
+## Crushing Fists [weapon T4 $6400] active=False class=upgrade_crushing_fists
+  [passive] Your next Heavy Melee attack against an enemy deals increased damage.
+  [passive] Your melee damage will restore ammo and apply a stacking bullet resist debuff on enemies. Heavy melee applies 2 stacks. If the target reaches max stacks, they will be stunned.
+    AbilityCooldown=5s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BulletResist=12% (Bullet Resist) MV_BULLET_ARMOR_DAMAGE_RESIST
+    BonusMeleeDamagePercent=22% (Melee Damage) MV_MELEE_DAMAGE_INCREASE
+    MeleeDistanceScale=60% (Heavy Melee Distance) MV_MELEE_TRAVEL_DISTANCE_PERCENTAGE
+    BonusHeavyMeleeDamage=25% (Bonus Heavy Damage)
+    MaxStacks=6 (Max Stacks)
+    DebuffDuration=8s (Debuff Duration)
+    StunDuration=0.75s (Stun Duration)
+    LightMeleeStacks=1
+    LightMeleeAmmo=15% (Ammo)
+    HeavyMeleeMultiplier=2x (Heavy Melee Bonus)
+    BulletResistReduction=-5% (Bullet Resist) MV_BULLET_AND_MELEE_RESIST_REDUCTION
+## Frenzy [weapon T4 $6400] active=False class=upgrade_fervor
+  [passive] While you are below 50% health, you gain stat bonuses for a duration and existing debuffs on you are reduced.
+    AbilityCooldown=16s (Cooldown)  scale:EItemCooldown
+    AbilityDuration=10s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    LowHealthThreshold=50% (Health Threshold)
+    BonusHealth=160 (Bonus Health) MV_HEALTH_MAX
+    BonusFireRate=15% (Fire Rate) MV_FIRE_RATE
+    BulletLifestealPercent=10% (Bullet Lifesteal) MV_BULLET_LIFESTEAL scale:EHealingOutput
+    FervorMovespeed=4m m/s (Move Speed) MV_MOVEMENT_SPEED_MAX
+    FervorFireRate=40% (Fire Rate) MV_FIRE_RATE
+    FervorStatusResistancePercent=40% (Debuff Resist) MV_STATUS_RESISTANCE
+## Glass Cannon [weapon T4 $6400] active=False class=upgrade_glass_cannon
+  [passive] Each hero kill grants permanent Fire Rate (up to a max of 8 times). Death results in the loss of 1 stack.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BaseAttackDamagePercent=85% (Weapon Damage) MV_WEAPON_DAMAGE_INCREASE
+    MaxHealthLossPercent=-13% (Max Health) MV_HEALTH_MAX_PERCENT
+    BonusClipPerKill=2 (Bonus Ammo Per Kill)
+    FireRatePerKill=7% (Fire Rate per Kill) MV_FIRE_RATE
+    MaxStacks=8 (Max Stacks)
+    SlowPercent=30% (Bullet Slow Proc) MV_MOVEMENT_SPEED_SLOW_PERCENT
+    SlowDuration=3s (Slow Duration)
+    BuildUpDuration=2s (Buildup Decay Time)
+    BuildUpPerShot=1.2% (Buildup Per Shot)  scale:EBuildUpRate
+## Lucky Shot [weapon T4 $6400] active=False class=upgrade_critshot
+  [None] Your bullets have a chance to be empowered, causing them to deal bonus weapon damage on hit. Bonus damage cannot Crit.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    Radius=1mm (Radius)  scale:ETechRange
+    ProcChance=25% (Proc Chance)
+    CritDamagePercent=100% (Bonus Weapon Damage)
+    BonusClipSizePercent=30% (Max Ammo) MV_AMMO_CLIP_SIZE_PERCENT
+## Ricochet [weapon T4 $6400] active=False class=upgrade_ricochet
+  [None] Your bullets will ricochet on enemies near your target, applying any bullet procs and dealing a percentage of the original damage.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    RicochetDamagePercent=65% (Ricochet Damage)
+    RicochetRadius=13mm (Ricochet Range)  scale:ETechRange
+    RicochetTargets=2 (Ricochet Targets)
+    BonusFireRate=18% (Fire Rate) MV_FIRE_RATE
+## Silencer [weapon T4 $6400] active=False class=upgrade_proc_silence
+  [passive] Your bullets reduce the target's outgoing spirit damage.
+  [passive] Your bullets build up to a Silence. Victims are immune to the build up for 10s after silence expires.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechResist=12% (Spirit Resist) MV_TECH_RESIST
+    TechDamageReduction=-25% (Spirit Damage Reduction) MV_TECH_DAMAGE_MULTIPLIER
+    SilenceDuration=2.5s (Silence Duration)
+    DebuffDuration=6s (Debuff Duration)
+    ImmunityDuration=10s (Immunity Duration)
+    BuildUpPerShot=1.04% (Buildup Per Shot)  scale:EBuildUpRate
+    BuildUpDuration=5s (Buildup Decay Time)
+## Spellslinger [weapon T4 $6400] active=False class=upgrade_enchanted_holsters
+  [passive] While in-combat whenever you cast an ability or item, gain a stacking buff that improves fire rate and reload speed. Each stack refreshes the duration.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    CooldownReduction=5% (Ability Cooldown Reduction) MV_COOLDOWN_REDUCTION_PERCENTAGE
+    BonusFireRate=11% (Fire Rate) MV_FIRE_RATE
+    ReloadSpeedMultipler=-10% (Reload Time) MV_RELOAD_SPEED
+    BuffDuration=18s (Buff Duration)
+    MaxStacks=6 (Max Stacks)
+## Spiritual Overflow [weapon T4 $6400] active=False class=upgrade_tech_overflow
+  [passive] Gain bonus Fire Rate, Spirit Power and Spirit Lifesteal by charging up when shooting heroes.
+    AbilityDuration=15s (Duration)  scale:ETechDuration
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    TechPower=8 (Spirit Power) MV_TECH_POWER
+    AbilityLifestealPercentHero=15% (Spirit Lifesteal) MV_TECH_LIFESTEAL scale:EHealingOutput
+    NonHeroAbilityLifestealTooltipOnly=3%
+    BonusHealth=90 (Bonus Health) MV_HEALTH_MAX
+    BonusFireRate=25% (Fire Rate) MV_FIRE_RATE
+    BonusSpirit=30 (Spirit Power) MV_TECH_POWER  cond:after proc
+    BonusSpiritLifesteal=10% (Spirit Lifesteal) MV_TECH_LIFESTEAL scale:EHealingOutput
+    BonusAbilityDurationPercent=13% (Ability Duration) MV_BONUS_ABILITY_DURATION_PERCENTAGE
+    BuildUpPerShot=1.08% (Buildup Per Shot)  scale:EBuildUpRate
+    BuildUpDuration=5s (Buildup Decay Time)
+## Haunting Shot [weapon T5 $9999] active=False class=upgrade_eldritch_shot
+  [None] Your next bullet applies a powerful debuff reducing the enemy's damage output, healing and movement speed. It also deals bonus spirit damage based on the target's current Health. The bullet is larger and penetrates through targets.
+    AbilityCooldown=2.5s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    Radius=1mm (Radius)
+    ProcChance=100% (Proc Chance)
+    ProcCooldown=1s (Max Frequency)  scale:EItemCooldown
+    BulletRadius=1.5mm (Bullet Radius)
+    DebuffDuration=4s (Debuff Duration)
+    HealthPctDamage=10% (Current Health Damage)
+    OutgoingDamagePenaltyPercent=-40% (Damage Penalty) MV_ALL_DAMAGE_MULTIPLIER
+    HealAmpReceivePenaltyPercent=-40% (Incoming Healing) MV_HEAL_AMP_RECEIVE_PERCENT
+    HealAmpRegenPenaltyPercent=-40% (Incoming Healing) MV_HEAL_AMP_REGEN_PERCENT
+    MovementSpeedSlow=32% (Move Speed) MV_MOVEMENT_SPEED_SLOW_PERCENT
+    GroundDashReductionPercent=-36% (Dash Distance) MV_MOVEMENT_GROUND_DASH_REDUCTION_PERCENT
+## Infinite Rounds [weapon T5 $9999] active=False class=upgrade_infinite_rounds
+  [None] Your Bullets have a chance to become unavoidable, piercing through enemies and ignoring their Bullet Resistance.
+  [None] You have infinite ammo.
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    BonusBulletSpeedPercent=200% (Bullet Velocity) MV_BONUS_BULLET_SPEED_PERCENT
+    ProcChance=65% (Proc Chance)
+    BonusFireRate=35% (Fire Rate) MV_FIRE_RATE
+## Runed Gauntlets [weapon T5 $9999] active=False class=upgrade_runed_gauntlets
+  [passive] Pierces through parry.
+  [passive] Every time you land a heavy melee, your existing cooldowns get reduced.
+    AbilityCooldown=10s (Cooldown)  scale:EItemCooldown
+    AbilityUnitTargetLimit=1
+    AbilityCooldownBetweenCharge=-1.0s (Charge Delay)
+    MeleeDistanceScale=150% (Heavy Melee Distance) MV_MELEE_TRAVEL_DISTANCE_PERCENTAGE
+    MeleeResistPercent=50% (Melee Resist) MV_MELEE_RESIST
+    BonusMeleeDamagePercent=30% (Melee Damage) MV_MELEE_DAMAGE_INCREASE
+    CooldownReductionOnHitMin=4s (Min Reduction)
+    CooldownReductionOnHitPct=16% (Cooldown Reduction on Hit)

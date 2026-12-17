@@ -658,7 +658,7 @@ html.art-disabled .ux-dialog-body::before{display:none}
    Minimal arrow + label reference: https://uiverse.io/Jedi-hongbin/modern-sloth-8
    Original glyph paths and styling; no third-party implementation copied. */
 #profile > .ux-nav-return,.ux-utility-control,.ux-dialog-head .ux-icon-control,
-.ux-compare-table [data-go],#home .ux-continue{
+.ux-compare-table [data-go],:is(#home,#heroes) .ux-continue{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;
   padding:8px 10px;border:1px solid transparent;background:transparent;color:var(--fg);
   font:700 .9rem/1.25 var(--game-head);text-transform:uppercase;letter-spacing:.065em;
@@ -671,19 +671,19 @@ html.art-disabled .ux-dialog-body::before{display:none}
 :is(.ux-nav-return,.ux-utility-control,.ux-icon-control) svg{
   width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;
 }
-.ux-compare-table [data-go],#home .ux-continue{border-bottom-color:var(--line);border-radius:0}
-.ux-compare-table [data-go]::after,#home .ux-continue::after{content:'\2192';font-size:1.15em}
+.ux-compare-table [data-go],:is(#home,#heroes) .ux-continue{border-bottom-color:var(--line);border-radius:0}
+.ux-compare-table [data-go]::after,:is(#home,#heroes) .ux-continue::after{content:'\2192';font-size:1.15em}
 @media(hover:hover){
   #profile > .ux-nav-return:hover,.ux-utility-control:hover,.ux-dialog-head .ux-icon-control:hover,
-  .ux-compare-table [data-go]:hover,#home .ux-continue:hover{background:var(--surface2);border-color:var(--game-frame);color:var(--fg);box-shadow:none;transform:none}
+  .ux-compare-table [data-go]:hover,:is(#home,#heroes) .ux-continue:hover{background:var(--surface2);border-color:var(--game-frame);color:var(--fg);box-shadow:none;transform:none}
 }
 #profile > .ux-nav-return:focus-visible,.ux-utility-control:focus-visible,.ux-dialog-head .ux-icon-control:focus-visible,
-.ux-compare-table [data-go]:focus-visible,#home .ux-continue:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ux-compare-table [data-go]:focus-visible,:is(#home,#heroes) .ux-continue:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){
-  .ux-nav-return,.ux-utility-control,.ux-dialog-head .ux-icon-control,.ux-compare-table [data-go],#home .ux-continue{transition:none}
+  .ux-nav-return,.ux-utility-control,.ux-dialog-head .ux-icon-control,.ux-compare-table [data-go],:is(#home,#heroes) .ux-continue{transition:none}
 }
 .companion-reduce-motion :is(.ux-nav-return,.ux-utility-control,.ux-icon-control),
-.companion-reduce-motion .ux-compare-table [data-go],.companion-reduce-motion #home .ux-continue{transition:none}
+.companion-reduce-motion .ux-compare-table [data-go],.companion-reduce-motion :is(#home,#heroes) .ux-continue{transition:none}
 
 /* item-tooltips */
 #companion-item-tooltip{position:fixed;inset:auto;margin:0;z-index:2147483647;width:min(340px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:13px 15px;border:1px solid var(--tip-ink,var(--game-frame));border-top:3px solid var(--tip-ink,var(--game-frame));border-radius:5px;background:var(--surface);color:var(--fg);box-shadow:0 8px 28px #0009,inset 0 0 0 1px var(--line);font:400 .88rem/1.45 system-ui,sans-serif;letter-spacing:normal;text-transform:none;text-align:left}
@@ -1468,15 +1468,15 @@ html.companion-reduce-motion .fav-jolt{animation:none}
 /* Builds: against the enemy team (threat-answer.js). Tap the enemy heroes; the biggest threat
    and the item for it show as one card, the other threats on one line underneath. */
 #profile .mb-threat{margin:0 0 16px}
-#profile .mb-team{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-#profile .mb-slot{display:grid;place-items:center;width:46px;height:46px;min-height:0!important;padding:0!important;border:2px solid #c77f71!important;border-radius:50%!important;overflow:hidden;background:#141311!important;color:var(--zip-brass,#bca477);font:700 1.5rem/1 var(--game-head)}
-#profile .mb-slot:not(.is-on){border-style:dashed!important;border-color:color-mix(in srgb,var(--zip-brass,#bca477) 60%,transparent)!important}
-#profile .mb-slot-face,#profile .mb-face{display:block;width:100%;height:100%;overflow:hidden;border-radius:50%}
-#profile .mb-slot-face .hero-art,#profile .mb-face .hero-art{width:100%;height:100%;margin:0;border:0;border-radius:0;box-shadow:none}
-#profile .mb-slot-face img,#profile .mb-face img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-#profile .mb-slot-face .art-fallback,#profile .mb-face .art-fallback{font-size:1rem}
-#profile .mb-team-label{margin-left:4px;font:800 .72rem/1 var(--game-head);letter-spacing:.14em;text-transform:uppercase;color:var(--zip-brass,#bca477)}
-#profile .mb-team-clear{min-height:44px;padding:0 8px!important;border:0!important;background:none!important;color:var(--muted);font:700 .72rem/1 var(--game-head);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:.25em}
+:is(#profile,#builder) .mb-team{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+:is(#profile,#builder) .mb-slot{display:grid;place-items:center;width:46px;height:46px;min-height:0!important;padding:0!important;border:2px solid #c77f71!important;border-radius:50%!important;overflow:hidden;background:#141311!important;color:var(--zip-brass,#bca477);font:700 1.5rem/1 var(--game-head)}
+:is(#profile,#builder) .mb-slot:not(.is-on){border-style:dashed!important;border-color:color-mix(in srgb,var(--zip-brass,#bca477) 60%,transparent)!important}
+:is(#profile,#builder) .mb-slot-face,:is(#profile,#builder) .mb-face{display:block;width:100%;height:100%;overflow:hidden;border-radius:50%}
+:is(#profile,#builder) .mb-slot-face .hero-art,:is(#profile,#builder) .mb-face .hero-art{width:100%;height:100%;margin:0;border:0;border-radius:0;box-shadow:none}
+:is(#profile,#builder) .mb-slot-face img,:is(#profile,#builder) .mb-face img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+:is(#profile,#builder) .mb-slot-face .art-fallback,:is(#profile,#builder) .mb-face .art-fallback{font-size:1rem}
+:is(#profile,#builder) .mb-team-label{margin-left:4px;font:800 .72rem/1 var(--game-head);letter-spacing:.14em;text-transform:uppercase;color:var(--zip-brass,#bca477)}
+:is(#profile,#builder) .mb-team-clear{min-height:44px;padding:0 8px!important;border:0!important;background:none!important;color:var(--muted);font:700 .72rem/1 var(--game-head);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:.25em}
 #profile .mb-threat-hint{margin:10px 0 0;color:var(--muted);font-size:.9rem}
 #profile .mb-answer{display:grid;grid-template-columns:auto auto minmax(0,300px);justify-content:start;align-items:center;gap:22px;margin-top:12px;padding:16px 22px;border:2px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--threat) 6%,var(--surface))}
 #profile .mb-threat-main{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--threat);text-align:center;min-width:150px}
@@ -1502,8 +1502,8 @@ html.companion-reduce-motion .fav-jolt{animation:none}
 #profile .mb-build-art .item-art{width:100%;height:100%;border:0;background:none;margin:0}
 #profile .mb-build-art img{width:100%;height:100%;object-fit:contain}
 @media(max-width:600px){
-  #profile .mb-team{gap:6px}
-  #profile .mb-slot{width:44px;height:44px}
+  :is(#profile,#builder) .mb-team{gap:6px}
+  :is(#profile,#builder) .mb-slot{width:44px;height:44px}
   #profile .mb-answer{grid-template-columns:1fr;justify-items:stretch;gap:10px;padding:12px}
   #profile .mb-threat-main{flex-direction:row;justify-content:center;gap:14px;min-width:0}
   #profile .mb-threat-ring{width:60px;height:60px}#profile .mb-threat-ring svg{width:32px;height:32px}
@@ -1670,7 +1670,7 @@ body.light [data-nav=home]:not([aria-current]) .ux-nav-art img{filter:brightness
 .ux-nav-glyph{display:none}
 @supports (mask: url("") center/contain no-repeat){
   html:not(.art-disabled) .ux-nav-glyph{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px}
-  html:not(.art-disabled) :is(#nav,.ux-mobile-nav) .ux-nav-glyph+svg{display:none}
+  html:not(.art-disabled) :is(#nav,.ux-mobile-nav) .ux-nav-glyph+:is(svg,span[aria-hidden]){display:none}
   .ux-nav-glyph .ux-nav-glyph-part{width:20px;height:20px}
   .ux-nav-glyph:has([data-native-glyph=nav-arrow-east]){flex-direction:column;gap:1px}
   .ux-nav-glyph :is([data-native-glyph=nav-arrow-east],[data-native-glyph=nav-arrow-west]){width:12px;height:11px}
@@ -1734,7 +1734,7 @@ body.light [data-nav=home]:not([aria-current]) .ux-nav-art img{filter:brightness
 #profile .mb-glyph-pair .mb-fallback-glyph{display:none}
 html.art-disabled #profile .mb-glyph-pair .mb-native-glyph{display:none}
 html.art-disabled #profile .mb-glyph-pair .mb-fallback-glyph{display:block}
-#profile .mb-slot-face img,#profile .mb-face img{object-fit:contain;object-position:center}
+:is(#profile,#builder) .mb-slot-face img,:is(#profile,#builder) .mb-face img{object-fit:contain;object-position:center}
 @media(max-width:600px){#profile .mb-threat-ring .mb-glyph-pair{width:32px;height:32px}}
 
 
@@ -1772,51 +1772,51 @@ html.art-disabled #profile .mb-glyph-pair .mb-fallback-glyph{display:block}
 }
 
 /* Builds uses the same double rules as the hero banner. */
-#profile .qb-root{gap:22px;--qb-rule:color-mix(in srgb,#bca477 72%,transparent)}
-#profile .qb-layout{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:clamp(18px,2.5vw,36px);align-items:start}
-#profile .qb-card,#profile .qb-owned{border:0;padding:0;background:none}
-#profile .qb-head{display:flex;align-items:center;gap:10px;min-height:44px}
-#profile .qb-title{
+:is(#profile,#builder) .qb-root{gap:22px;--qb-rule:color-mix(in srgb,#bca477 72%,transparent)}
+:is(#profile,#builder) .qb-layout{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:clamp(18px,2.5vw,36px);align-items:start}
+:is(#profile,#builder) .qb-card,:is(#profile,#builder) .qb-owned{border:0;padding:0;background:none}
+:is(#profile,#builder) .qb-head{display:flex;align-items:center;gap:10px;min-height:44px}
+:is(#profile,#builder) .qb-title{
   display:flex;align-items:center;flex:1;gap:10px;min-width:0;
   margin:0;color:var(--game-title);font:800 1.1rem/1.12 var(--game-head);
   text-transform:uppercase;letter-spacing:.05em
 }
-#profile .qb-title::after,#profile .qb-owned summary::after{
+:is(#profile,#builder) .qb-title::after,:is(#profile,#builder) .qb-owned summary::after{
   content:"";flex:1;min-width:8px;height:4px;
   border-block:1px solid var(--qb-rule)
 }
-#profile .qb-root .qb-note{margin:7px 0 5px;color:var(--muted);font-size:.8rem}
-#profile .qb-root details>summary{display:list-item;align-content:center;min-height:44px;font-weight:700;color:var(--fg)}
-#profile .qb-root .qb-owned>summary{display:flex;align-items:center;gap:10px}
-#profile .qb-owned summary::-webkit-details-marker{display:none}
-#profile .qb-owned summary::before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(-45deg)}
-#profile .qb-owned[open] summary::before{transform:rotate(45deg)}
-#profile .qb-add{margin:4px 0}
-#profile .qb-search{width:100%;min-height:44px;margin-bottom:5px}
-#profile .qb-root .qb-item{
+:is(#profile,#builder) .qb-root .qb-note{margin:7px 0 5px;color:var(--muted);font-size:.8rem}
+:is(#profile,#builder) .qb-root details>summary{display:list-item;align-content:center;min-height:44px;font-weight:700;color:var(--fg)}
+:is(#profile,#builder) .qb-root .qb-owned>summary{display:flex;align-items:center;gap:10px}
+:is(#profile,#builder) .qb-owned summary::-webkit-details-marker{display:none}
+:is(#profile,#builder) .qb-owned summary::before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(-45deg)}
+:is(#profile,#builder) .qb-owned[open] summary::before{transform:rotate(45deg)}
+:is(#profile,#builder) .qb-add{margin:4px 0}
+:is(#profile,#builder) .qb-search{width:100%;min-height:44px;margin-bottom:5px}
+:is(#profile,#builder) .qb-root .qb-item{
   margin:0;align-items:center;gap:6px;padding-block:3px;overflow:visible;
   border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent!important
 }
-#profile .qb-item-main{min-width:0;flex:1}
-#profile .qb-item-art{flex:none}
-#profile .qb-item-art .item-art{width:42px;height:42px;border-radius:4px;border:0;background:transparent}
-#profile .qb-item-label{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
-#profile .qb-item-label small{color:var(--muted);font-size:.75rem}
-#profile .qb-edit-actions{display:flex;justify-content:flex-end;gap:4px;flex-wrap:wrap}
-#profile .qb-edit-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-block:7px}
-#profile .qb-stats{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 9px;margin:10px 0}
-#profile .qb-stats dt{display:flex;min-width:0;align-items:center;gap:8px;font-size:.86rem}
-#profile .qb-stats dd{margin:0;text-align:right;color:var(--game-title);font-weight:750;font-variant-numeric:tabular-nums}
-#profile .qb-stat-icon{width:20px;height:20px;object-fit:contain;flex:none}
-body.light #profile .qb-stat-icon{filter:brightness(.35)}
+:is(#profile,#builder) .qb-item-main{min-width:0;flex:1}
+:is(#profile,#builder) .qb-item-art{flex:none}
+:is(#profile,#builder) .qb-item-art .item-art{width:42px;height:42px;border-radius:4px;border:0;background:transparent}
+:is(#profile,#builder) .qb-item-label{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+:is(#profile,#builder) .qb-item-label small{color:var(--muted);font-size:.75rem}
+:is(#profile,#builder) .qb-edit-actions{display:flex;justify-content:flex-end;gap:4px;flex-wrap:wrap}
+:is(#profile,#builder) .qb-edit-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-block:7px}
+:is(#profile,#builder) .qb-stats{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 9px;margin:10px 0}
+:is(#profile,#builder) .qb-stats dt{display:flex;min-width:0;align-items:center;gap:8px;font-size:.86rem}
+:is(#profile,#builder) .qb-stats dd{margin:0;text-align:right;color:var(--game-title);font-weight:750;font-variant-numeric:tabular-nums}
+:is(#profile,#builder) .qb-stat-icon{width:20px;height:20px;object-fit:contain;flex:none}
+body.light :is(#profile,#builder) .qb-stat-icon{filter:brightness(.35)}
 html.art-disabled #profile :is(.qb-stat-icon,.qb-item-art){display:none}
-#profile .qb-footer{display:flex;justify-content:flex-end}
-#profile .qb-root .mb-threat{padding:0;border:0;background:none}
-#profile .qb-counter-title{margin-bottom:10px}
-#profile .qb-root .mb-answer{grid-template-columns:auto auto minmax(0,420px);padding:8px 0;border:0;border-radius:0;background:none}
+:is(#profile,#builder) .qb-footer{display:flex;justify-content:flex-end}
+:is(#profile,#builder) .qb-root .mb-threat{padding:0;border:0;background:none}
+:is(#profile,#builder) .qb-counter-title{margin-bottom:10px}
+:is(#profile,#builder) .qb-root .mb-answer{grid-template-columns:auto auto minmax(0,420px);padding:8px 0;border:0;border-radius:0;background:none}
 
 /* One action treatment for the entire Builds workspace, including its text fallback. */
-#profile .qb-root :is(.qb-command,.qb-item .qb-command.mb-toggle){
+:is(#profile,#builder) .qb-root :is(.qb-command,.qb-item .qb-command.mb-toggle){
   position:relative;inset:auto;isolation:isolate;overflow:hidden;display:inline-flex;
   flex:none;align-items:center;justify-content:center;
   width:auto;height:auto;min-width:var(--qb-command-width,112px)!important;min-height:44px!important;
@@ -1824,18 +1824,18 @@ html.art-disabled #profile :is(.qb-stat-icon,.qb-item-art){display:none}
   box-shadow:none!important;background:var(--qb-button-bg,var(--surface2))!important;color:var(--qb-button-fg,var(--fg));
   font:750 .85rem/1.15 var(--game-head);letter-spacing:.035em;white-space:nowrap
 }
-#profile .qb-root :is(.qb-command,.qb-item .qb-command.mb-toggle)[data-qb-primary]{
+:is(#profile,#builder) .qb-root :is(.qb-command,.qb-item .qb-command.mb-toggle)[data-qb-primary]{
   background:var(--game-active)!important;color:var(--game-active-text)
 }
-#profile .qb-root :is(.qb-edit-actions,.qb-results){--qb-command-width:58px;--qb-command-padding:8px}
-#profile .qb-root button:focus-visible,#profile .qb-root summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media(max-width:1050px){#profile .qb-layout{grid-template-columns:minmax(0,1fr)}}
+:is(#profile,#builder) .qb-root :is(.qb-edit-actions,.qb-results){--qb-command-width:58px;--qb-command-padding:8px}
+:is(#profile,#builder) .qb-root button:focus-visible,:is(#profile,#builder) .qb-root summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:1050px){:is(#profile,#builder) .qb-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
-  #profile .qb-item:has(.qb-edit-actions){flex-wrap:wrap}
-  #profile .qb-item .qb-edit-actions{flex-basis:100%}
-  #profile .qb-item-art .item-art{width:36px;height:36px}
-  #profile .qb-root .mb-answer{grid-template-columns:minmax(0,1fr)}
-  #profile .qb-root .mb-answer .mb-answer-card{width:100%}
+  :is(#profile,#builder) .qb-item:has(.qb-edit-actions){flex-wrap:wrap}
+  :is(#profile,#builder) .qb-item .qb-edit-actions{flex-basis:100%}
+  :is(#profile,#builder) .qb-item-art .item-art{width:36px;height:36px}
+  :is(#profile,#builder) .qb-root .mb-answer{grid-template-columns:minmax(0,1fr)}
+  :is(#profile,#builder) .qb-root .mb-answer .mb-answer-card{width:100%}
 }
 
 /* Glyphs supplement the existing labels and keep their active-state contrast. */
@@ -1850,16 +1850,16 @@ html.art-disabled .native-ui-glyph{display:none}
 
 /* Keep the angular SVG's aspect ratio inside the larger touch target. */
 @supports (mask: url("") center/contain no-repeat){
-  html:not(.art-disabled) #profile .qb-root :is(.qb-command,.qb-item .qb-command.mb-toggle)[data-native-button]{
+  html:not(.art-disabled) :is(#profile,#builder) .qb-root :is(.qb-command,.qb-item .qb-command.mb-toggle)[data-native-button]{
     background:transparent!important;--qb-action-face:var(--qb-svg-face,color-mix(in srgb,var(--game-active) 24%,var(--surface2)))
   }
-  html:not(.art-disabled) #profile .qb-root .qb-command[data-native-button]:is(:hover,[aria-pressed="true"]){
+  html:not(.art-disabled) :is(#profile,#builder) .qb-root .qb-command[data-native-button]:is(:hover,[aria-pressed="true"]){
     --qb-svg-face:color-mix(in srgb,var(--game-active) 34%,var(--surface2))
   }
-  html:not(.art-disabled) #profile .qb-root .qb-command[data-native-button][data-qb-primary]{
+  html:not(.art-disabled) :is(#profile,#builder) .qb-root .qb-command[data-native-button][data-qb-primary]{
     --qb-svg-face:var(--game-active)
   }
-  html:not(.art-disabled) #profile .qb-root .qb-command[data-native-button]::before{
+  html:not(.art-disabled) :is(#profile,#builder) .qb-root .qb-command[data-native-button]::before{
     content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
     background:var(--qb-action-face);
     mask:var(--native-ui-image) center/100% auto no-repeat
@@ -1867,144 +1867,144 @@ html.art-disabled .native-ui-glyph{display:none}
 }
 
 /* The planner shares item cards and keeps the counters above the catalog. */
-#profile .qb-modes{justify-self:start}
-#profile .bp-root{display:grid;min-width:0;gap:24px;--bp-hover-bg:#e5dbc4;--bp-hover-fg:#191b19}
+:is(#profile,#builder) .qb-modes{justify-self:start}
+:is(#profile,#builder) .bp-root{display:grid;min-width:0;gap:24px;--bp-hover-bg:#e5dbc4;--bp-hover-fg:#191b19}
 /* Build Planner. Your build (big shop tiles in buy order) sits beside its bonuses and saved
    builds; the item shop below is the Items tab grid with a Build mode switch. */
-#profile .bp-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:clamp(16px,2vw,30px);align-items:start}
-#profile .bp-side{display:grid;gap:20px;min-width:0}
-#profile .bp-counters{display:grid;gap:8px}
-#profile .bp-threats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
-#profile .bp-threat{min-width:0;padding:10px 12px;border-inline-start:3px solid var(--threat);background:var(--surface2)}
-#profile .bp-threat :is(h4,p){margin:0 0 6px}
-#profile .bp-threat-name{display:flex;align-items:center;gap:8px;color:var(--fg)}
-#profile .bp-threat-name .mb-also-glyph{color:var(--threat)}
-#profile .bp-threat[data-covered="true"] .bp-threat-state{color:var(--fg);font-weight:700}
-#profile .bp-threat[data-covered="true"] .bp-threat-state::before{content:"✓ "}
-#profile :is(.bp-toolbar,.bp-actions,.bp-links){display:flex;flex-wrap:wrap;gap:6px}
-#profile .bp-toolbar{margin:10px 0}
-#profile .bp-search{flex:1;min-width:140px}
-#profile .bp-toolbar :is(input,select),#profile .bp-start{min-height:44px}
-#profile :is(.bp-goals,.bp-links){margin-top:8px}
-#profile .bp-links .bp-link{min-height:44px;padding:5px 8px;font-size:.82rem}
-#profile .bp-status:empty{display:none}
-#profile .bp-root .qb-command:disabled{opacity:.5;cursor:not-allowed}
+:is(#profile,#builder) .bp-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:clamp(16px,2vw,30px);align-items:start}
+:is(#profile,#builder) .bp-side{display:grid;gap:20px;min-width:0}
+:is(#profile,#builder) .bp-counters{display:grid;gap:8px}
+:is(#profile,#builder) .bp-threats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+:is(#profile,#builder) .bp-threat{min-width:0;padding:10px 12px;border-inline-start:3px solid var(--threat);background:var(--surface2)}
+:is(#profile,#builder) .bp-threat :is(h4,p){margin:0 0 6px}
+:is(#profile,#builder) .bp-threat-name{display:flex;align-items:center;gap:8px;color:var(--fg)}
+:is(#profile,#builder) .bp-threat-name .mb-also-glyph{color:var(--threat)}
+:is(#profile,#builder) .bp-threat[data-covered="true"] .bp-threat-state{color:var(--fg);font-weight:700}
+:is(#profile,#builder) .bp-threat[data-covered="true"] .bp-threat-state::before{content:"✓ "}
+:is(#profile,#builder) :is(.bp-toolbar,.bp-actions,.bp-links){display:flex;flex-wrap:wrap;gap:6px}
+:is(#profile,#builder) .bp-toolbar{margin:10px 0}
+:is(#profile,#builder) .bp-search{flex:1;min-width:140px}
+:is(#profile,#builder) .bp-toolbar :is(input,select),:is(#profile,#builder) .bp-start{min-height:44px}
+:is(#profile,#builder) :is(.bp-goals,.bp-links){margin-top:8px}
+:is(#profile,#builder) .bp-links .bp-link{min-height:44px;padding:5px 8px;font-size:.82rem}
+:is(#profile,#builder) .bp-status:empty{display:none}
+:is(#profile,#builder) .bp-root .qb-command:disabled{opacity:.5;cursor:not-allowed}
 
 /* Your build */
-#profile .bp-order-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-#profile .bp-order-head .qb-title{flex-basis:160px}
-#profile .bp-order-head .bp-actions{align-items:center;margin-top:0}
-#profile .bp-start{max-width:220px}
-#profile .bp-summary{margin:8px 0 0;color:var(--muted)}
-#profile .bp-summary strong{color:var(--fg);font:800 1.15rem/1 var(--game-head);letter-spacing:.03em}
-#profile .bp-mix{display:grid;gap:6px;max-width:560px;margin:8px 0 4px}
-#profile .bp-mix-bar{position:relative;display:flex;height:8px;background:var(--surface2);border-radius:2px;overflow:hidden}
-#profile .bp-mix-part{flex:0 0 var(--bp-share);background:var(--bp-color)}
-#profile .bp-mix-target{position:absolute;inset:0;pointer-events:none}
-#profile .bp-mix-target span{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:var(--fg);opacity:.7}
-#profile .bp-mix-legend{display:flex;flex-wrap:wrap;gap:2px 16px;margin:0;font-size:.82rem}
-#profile .bp-mix-legend dt{display:flex;align-items:center;gap:6px;color:var(--muted)}
-#profile .bp-mix-legend dt::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--bp-color)}
-#profile .bp-mix-legend dd{margin:0 0 0 -10px;font-weight:700;color:var(--fg)}
-#profile .bp-mix-legend dd small{font-weight:400;color:var(--muted)}
-#profile .bp-mix-legend dd[data-off]::after{content:" ▲";color:var(--accent);font-size:.7rem}
-#profile .bp-mix-legend dd[data-off="low"]::after{content:" ▼"}
-#profile .bp-drag-hint{margin:6px 0 0;color:var(--muted);font-size:.78rem}
-@media(pointer:coarse){#profile .bp-drag-hint::after{content:" On touch, drag by the dotted grip."}}
-#profile .bp-order-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,112px),1fr));gap:16px 10px;margin:12px 0 0;padding:0;list-style:none}
-#profile .bp-order-item{position:relative;display:grid;align-content:start;gap:4px;min-width:0;user-select:none;-webkit-user-select:none}
-#profile .bp-order-item[data-color]{--ux-paint:var(--ux-color)}
-#profile .bp-order-item .ux-shop-tile[data-color="Orange"],#profile .bp-chip[data-color="Orange"]{--ux-paint:#efa64a}
-#profile .bp-order-item .ux-shop-tile[data-color="Green"],#profile .bp-chip[data-color="Green"]{--ux-paint:#82d5a0}
-#profile .bp-order-item .ux-shop-tile[data-color="Purple"],#profile .bp-chip[data-color="Purple"]{--ux-paint:#b495ed}
-#profile .bp-order-item .ux-shop-tile{width:100%}
-#profile .bp-cost{margin:2px 0 0;text-align:center;font-size:.74rem;line-height:1.1;color:var(--muted)}
-#profile .bp-cost-paid{color:var(--fg);font:800 .9rem/1.1 var(--game-head);letter-spacing:.03em}
+:is(#profile,#builder) .bp-order-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+:is(#profile,#builder) .bp-order-head .qb-title{flex-basis:160px}
+:is(#profile,#builder) .bp-order-head .bp-actions{align-items:center;margin-top:0}
+:is(#profile,#builder) .bp-start{max-width:220px}
+:is(#profile,#builder) .bp-summary{margin:8px 0 0;color:var(--muted)}
+:is(#profile,#builder) .bp-summary strong{color:var(--fg);font:800 1.15rem/1 var(--game-head);letter-spacing:.03em}
+:is(#profile,#builder) .bp-mix{display:grid;gap:6px;max-width:560px;margin:8px 0 4px}
+:is(#profile,#builder) .bp-mix-bar{position:relative;display:flex;height:8px;background:var(--surface2);border-radius:2px;overflow:hidden}
+:is(#profile,#builder) .bp-mix-part{flex:0 0 var(--bp-share);background:var(--bp-color)}
+:is(#profile,#builder) .bp-mix-target{position:absolute;inset:0;pointer-events:none}
+:is(#profile,#builder) .bp-mix-target span{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:var(--fg);opacity:.7}
+:is(#profile,#builder) .bp-mix-legend{display:flex;flex-wrap:wrap;gap:2px 16px;margin:0;font-size:.82rem}
+:is(#profile,#builder) .bp-mix-legend dt{display:flex;align-items:center;gap:6px;color:var(--muted)}
+:is(#profile,#builder) .bp-mix-legend dt::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--bp-color)}
+:is(#profile,#builder) .bp-mix-legend dd{margin:0 0 0 -10px;font-weight:700;color:var(--fg)}
+:is(#profile,#builder) .bp-mix-legend dd small{font-weight:400;color:var(--muted)}
+:is(#profile,#builder) .bp-mix-legend dd[data-off]::after{content:" ▲";color:var(--accent);font-size:.7rem}
+:is(#profile,#builder) .bp-mix-legend dd[data-off="low"]::after{content:" ▼"}
+:is(#profile,#builder) .bp-drag-hint{margin:6px 0 0;color:var(--muted);font-size:.78rem}
+@media(pointer:coarse){:is(#profile,#builder) .bp-drag-hint::after{content:" On touch, drag by the dotted grip."}}
+:is(#profile,#builder) .bp-order-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,112px),1fr));gap:16px 10px;margin:12px 0 0;padding:0;list-style:none}
+:is(#profile,#builder) .bp-order-item{position:relative;display:grid;align-content:start;gap:4px;min-width:0;user-select:none;-webkit-user-select:none}
+:is(#profile,#builder) .bp-order-item[data-color]{--ux-paint:var(--ux-color)}
+:is(#profile,#builder) .bp-order-item .ux-shop-tile[data-color="Orange"],:is(#profile,#builder) .bp-chip[data-color="Orange"]{--ux-paint:#efa64a}
+:is(#profile,#builder) .bp-order-item .ux-shop-tile[data-color="Green"],:is(#profile,#builder) .bp-chip[data-color="Green"]{--ux-paint:#82d5a0}
+:is(#profile,#builder) .bp-order-item .ux-shop-tile[data-color="Purple"],:is(#profile,#builder) .bp-chip[data-color="Purple"]{--ux-paint:#b495ed}
+:is(#profile,#builder) .bp-order-item .ux-shop-tile{width:100%}
+:is(#profile,#builder) .bp-cost{margin:2px 0 0;text-align:center;font-size:.74rem;line-height:1.1;color:var(--muted)}
+:is(#profile,#builder) .bp-cost-paid{color:var(--fg);font:800 .9rem/1.1 var(--game-head);letter-spacing:.03em}
 /* Corner notches cut into the tile frame, like the favourite star on hero cards. */
-#profile :is(.bp-grip,.bp-remove){position:absolute;z-index:3;top:4px;display:flex;align-items:center;justify-content:center;gap:5px;width:24px;height:24px;min-width:0;min-height:0;padding:0;border:0;background:#1715124d;color:#f2ede2;box-shadow:none;text-shadow:0 1px 3px #000c;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
-#profile .bp-grip{left:4px;border-radius:0 0 6px 0;cursor:grab;touch-action:none}
-#profile .bp-remove{right:4px;border-radius:0 0 0 6px;font-size:.95rem;line-height:1}
+:is(#profile,#builder) :is(.bp-grip,.bp-remove){position:absolute;z-index:3;top:4px;display:flex;align-items:center;justify-content:center;gap:5px;width:24px;height:24px;min-width:0;min-height:0;padding:0;border:0;background:#1715124d;color:#f2ede2;box-shadow:none;text-shadow:0 1px 3px #000c;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+:is(#profile,#builder) .bp-grip{left:4px;border-radius:0 0 6px 0;cursor:grab;touch-action:none}
+:is(#profile,#builder) .bp-remove{right:4px;border-radius:0 0 0 6px;font-size:.95rem;line-height:1}
 /* Small to look at, with a slightly larger invisible tap area. */
-#profile :is(.bp-grip,.bp-remove)::before{content:"";position:absolute;inset:-4px}
-@media(pointer:coarse){#profile :is(.bp-grip,.bp-remove){width:28px;height:28px}#profile :is(.bp-grip,.bp-remove)::before{inset:-6px}}
-#profile .bp-grip-dots{width:7px;height:11px;flex:none;background:radial-gradient(circle,currentColor 1.1px,transparent 1.5px) 0 0/3.5px 3.8px;filter:drop-shadow(0 1px 2px #000c)}
-#profile .bp-grip[aria-pressed="true"]{color:var(--accent)}
-#profile :is(.bp-grip,.bp-remove):focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-@media(hover:hover){#profile .bp-root :is(.bp-grip,.bp-remove):hover{background:#e9dfcbd9;color:#191b19;text-shadow:none}}
-#profile .bp-order-note{color:var(--muted);font-size:.72rem;line-height:1.2;text-align:center;font-style:italic}
-#profile .bp-order-item.is-absorbed .ux-shop-mat{opacity:.6}
-#profile .bp-order-item.is-covered .bp-order-note{color:var(--accent);font-style:normal;font-weight:700}
-@media(hover:hover) and (pointer:fine){#profile .bp-order-item .ux-shop-tile{cursor:grab}}
-#profile .bp-order-list.is-sorting,#profile .bp-order-list.is-sorting *{cursor:grabbing}
-#profile .bp-order-item.is-placeholder{outline:2px dashed var(--accent);outline-offset:3px}
-#profile .bp-order-item.is-placeholder>*{visibility:hidden}
-#profile .bp-order-item.is-lifted{outline:2px solid var(--accent);outline-offset:3px}
-#profile .bp-ghost{position:fixed;left:0;top:0;z-index:1000;margin:0;pointer-events:none;filter:drop-shadow(0 14px 22px #000b);list-style:none}
-#profile .bp-ghost .ux-shop-tile{transform:rotate(-2deg) scale(1.04)}
+:is(#profile,#builder) :is(.bp-grip,.bp-remove)::before{content:"";position:absolute;inset:-4px}
+@media(pointer:coarse){:is(#profile,#builder) :is(.bp-grip,.bp-remove){width:28px;height:28px}:is(#profile,#builder) :is(.bp-grip,.bp-remove)::before{inset:-6px}}
+:is(#profile,#builder) .bp-grip-dots{width:7px;height:11px;flex:none;background:radial-gradient(circle,currentColor 1.1px,transparent 1.5px) 0 0/3.5px 3.8px;filter:drop-shadow(0 1px 2px #000c)}
+:is(#profile,#builder) .bp-grip[aria-pressed="true"]{color:var(--accent)}
+:is(#profile,#builder) :is(.bp-grip,.bp-remove):focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media(hover:hover){:is(#profile,#builder) .bp-root :is(.bp-grip,.bp-remove):hover{background:#e9dfcbd9;color:#191b19;text-shadow:none}}
+:is(#profile,#builder) .bp-order-note{color:var(--muted);font-size:.72rem;line-height:1.2;text-align:center;font-style:italic}
+:is(#profile,#builder) .bp-order-item.is-absorbed .ux-shop-mat{opacity:.6}
+:is(#profile,#builder) .bp-order-item.is-covered .bp-order-note{color:var(--accent);font-style:normal;font-weight:700}
+@media(hover:hover) and (pointer:fine){:is(#profile,#builder) .bp-order-item .ux-shop-tile{cursor:grab}}
+:is(#profile,#builder) .bp-order-list.is-sorting,:is(#profile,#builder) .bp-order-list.is-sorting *{cursor:grabbing}
+:is(#profile,#builder) .bp-order-item.is-placeholder{outline:2px dashed var(--accent);outline-offset:3px}
+:is(#profile,#builder) .bp-order-item.is-placeholder>*{visibility:hidden}
+:is(#profile,#builder) .bp-order-item.is-lifted{outline:2px solid var(--accent);outline-offset:3px}
+:is(#profile,#builder) .bp-ghost{position:fixed;left:0;top:0;z-index:1000;margin:0;pointer-events:none;filter:drop-shadow(0 14px 22px #000b);list-style:none}
+:is(#profile,#builder) .bp-ghost .ux-shop-tile{transform:rotate(-2deg) scale(1.04)}
 
 /* Saved builds and sharing */
-#profile .bp-library{display:grid;gap:8px}
-#profile :is(.bp-save,.bp-code-row){display:flex;gap:6px;flex-wrap:wrap}
-#profile :is(.bp-save-name,.bp-code,.bp-paste){flex:1;min-width:120px;min-height:44px}
-#profile .bp-build-list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
-#profile .bp-build{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 4px 4px 10px;background:var(--surface2);border-radius:3px}
-#profile .bp-build-name{display:grid;flex:1 1 120px;min-width:0}
-#profile .bp-build-name strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#profile .bp-build-name small{color:var(--muted);font-size:.74rem}
-#profile .bp-share summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--fg);font-weight:700}
-#profile .bp-share[open]{display:grid;gap:6px}
-#profile .bp-code{font-family:ui-monospace,monospace;font-size:.78rem}
+:is(#profile,#builder) .bp-library{display:grid;gap:8px}
+:is(#profile,#builder) :is(.bp-save,.bp-code-row){display:flex;gap:6px;flex-wrap:wrap}
+:is(#profile,#builder) :is(.bp-save-name,.bp-code,.bp-paste){flex:1;min-width:120px;min-height:44px}
+:is(#profile,#builder) .bp-build-list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+:is(#profile,#builder) .bp-build{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 4px 4px 10px;background:var(--surface2);border-radius:3px}
+:is(#profile,#builder) .bp-build-name{display:grid;flex:1 1 120px;min-width:0}
+:is(#profile,#builder) .bp-build-name strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(#profile,#builder) .bp-build-name small{color:var(--muted);font-size:.74rem}
+:is(#profile,#builder) .bp-share summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--fg);font-weight:700}
+:is(#profile,#builder) .bp-share[open]{display:grid;gap:6px}
+:is(#profile,#builder) .bp-code{font-family:ui-monospace,monospace;font-size:.78rem}
 
 /* Item shop: Build mode switch, suggestions and in-build marks on the shared shop tiles */
-#profile .bp-mode-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
-#profile .bp-builder{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px 6px 8px;border:2px solid var(--zip-brass,#bca477);border-radius:3px;background:transparent;color:var(--fg);font:800 .86rem/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
-#profile .bp-builder-box{position:relative;width:36px;height:20px;border-radius:10px;background:var(--surface2);box-shadow:inset 0 0 0 1px var(--line)}
-#profile .bp-builder-box::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--muted);transition:transform .15s ease}
-#profile .bp-builder[aria-pressed="true"]{background:var(--zip-brass,#bca477);color:#191b19}
-#profile .bp-builder[aria-pressed="true"] .bp-builder-box{background:#191b19}
-#profile .bp-builder[aria-pressed="true"] .bp-builder-box::after{transform:translateX(16px);background:#e9dfcb}
-@media(prefers-reduced-motion:reduce){#profile .bp-builder-box::after{transition:none}}
-#profile .bp-mode-help{margin:0;color:var(--muted);font-size:.84rem}
-#profile .bp-suggested-title{font-size:.92rem;margin:6px 0 8px}
-#profile .bp-chips{display:flex;flex-wrap:wrap;gap:8px}
-#profile .bp-chip{display:flex;align-items:center;gap:8px;min-height:48px;max-width:260px;padding:4px 10px 4px 4px;border:0;border-inline-start:4px solid var(--ux-paint);border-radius:3px;background:var(--surface2);color:var(--fg);text-align:start;cursor:pointer}
-#profile .bp-chip .item-art{width:36px;height:36px;flex:none}
-#profile .bp-chip-text{display:grid;min-width:0}
-#profile .bp-chip-text strong{font-size:.84rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#profile .bp-chip-text small{font-size:.72rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#profile .bp-chip-add{font:800 1.2rem/1 var(--game-head);color:var(--muted)}
-#profile .bp-shop .ux-shop-tile .bp-suggest{z-index:2;text-align:center}
-#profile .bp-shop .ux-shop-tile.is-in-build .ux-shop-mat{box-shadow:inset 0 0 0 3px var(--ux-paint,var(--ux-color))}
-#profile .bp-shop .ux-shop-tile.is-in-build .ux-shop-name{background:var(--ux-paint,var(--ux-color))}
-#profile .bp-in-build{position:absolute;right:6px;bottom:22px;z-index:2;display:grid;place-items:center;min-width:24px;height:24px;padding:0 5px;border-radius:12px;background:var(--ux-paint,var(--ux-color));color:#191b19;font:800 .8rem/1 var(--game-head);pointer-events:none}
-#profile .bp-in-build::before{content:"✓";margin-right:3px;font-size:.7rem}
-#profile .bp-shop.is-building .ux-shop-tile{cursor:copy}
-#profile .bp-shop.is-building .ux-shop-tile.is-in-build{cursor:pointer}
+:is(#profile,#builder) .bp-mode-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+:is(#profile,#builder) .bp-builder{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px 6px 8px;border:2px solid var(--zip-brass,#bca477);border-radius:3px;background:transparent;color:var(--fg);font:800 .86rem/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+:is(#profile,#builder) .bp-builder-box{position:relative;width:36px;height:20px;border-radius:10px;background:var(--surface2);box-shadow:inset 0 0 0 1px var(--line)}
+:is(#profile,#builder) .bp-builder-box::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--muted);transition:transform .15s ease}
+:is(#profile,#builder) .bp-builder[aria-pressed="true"]{background:var(--zip-brass,#bca477);color:#191b19}
+:is(#profile,#builder) .bp-builder[aria-pressed="true"] .bp-builder-box{background:#191b19}
+:is(#profile,#builder) .bp-builder[aria-pressed="true"] .bp-builder-box::after{transform:translateX(16px);background:#e9dfcb}
+@media(prefers-reduced-motion:reduce){:is(#profile,#builder) .bp-builder-box::after{transition:none}}
+:is(#profile,#builder) .bp-mode-help{margin:0;color:var(--muted);font-size:.84rem}
+:is(#profile,#builder) .bp-suggested-title{font-size:.92rem;margin:6px 0 8px}
+:is(#profile,#builder) .bp-chips{display:flex;flex-wrap:wrap;gap:8px}
+:is(#profile,#builder) .bp-chip{display:flex;align-items:center;gap:8px;min-height:48px;max-width:260px;padding:4px 10px 4px 4px;border:0;border-inline-start:4px solid var(--ux-paint);border-radius:3px;background:var(--surface2);color:var(--fg);text-align:start;cursor:pointer}
+:is(#profile,#builder) .bp-chip .item-art{width:36px;height:36px;flex:none}
+:is(#profile,#builder) .bp-chip-text{display:grid;min-width:0}
+:is(#profile,#builder) .bp-chip-text strong{font-size:.84rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(#profile,#builder) .bp-chip-text small{font-size:.72rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(#profile,#builder) .bp-chip-add{font:800 1.2rem/1 var(--game-head);color:var(--muted)}
+:is(#profile,#builder) .bp-shop .ux-shop-tile .bp-suggest{z-index:2;text-align:center}
+:is(#profile,#builder) .bp-shop .ux-shop-tile.is-in-build .ux-shop-mat{box-shadow:inset 0 0 0 3px var(--ux-paint,var(--ux-color))}
+:is(#profile,#builder) .bp-shop .ux-shop-tile.is-in-build .ux-shop-name{background:var(--ux-paint,var(--ux-color))}
+:is(#profile,#builder) .bp-in-build{position:absolute;right:6px;bottom:22px;z-index:2;display:grid;place-items:center;min-width:24px;height:24px;padding:0 5px;border-radius:12px;background:var(--ux-paint,var(--ux-color));color:#191b19;font:800 .8rem/1 var(--game-head);pointer-events:none}
+:is(#profile,#builder) .bp-in-build::before{content:"✓";margin-right:3px;font-size:.7rem}
+:is(#profile,#builder) .bp-shop.is-building .ux-shop-tile{cursor:copy}
+:is(#profile,#builder) .bp-shop.is-building .ux-shop-tile.is-in-build{cursor:pointer}
 .ux-rel-head:has(.bp-rel-actions){flex-wrap:wrap}
 .ux-rel-head .bp-rel-actions{order:10;display:flex;gap:6px;flex-basis:100%}
 .ux-rel-head .bp-rel-actions button{flex:1}
-#profile .bp-shop.ux-focus .ux-shop-tile.is-in-build:not([data-rel]){opacity:.6;filter:none}
+:is(#profile,#builder) .bp-shop.ux-focus .ux-shop-tile.is-in-build:not([data-rel]){opacity:.6;filter:none}
 .ux-rel-head .bp-rel-add{background:var(--zip-brass,#bca477);color:#191b19;font-weight:800}
 
 @media(hover:hover){
-  #profile .bp-root .qb-command:not(:disabled):hover{
+  :is(#profile,#builder) .bp-root .qb-command:not(:disabled):hover{
     --qb-button-bg:var(--bp-hover-bg);--qb-button-fg:var(--bp-hover-fg)
   }
-  html:not(.art-disabled) #profile .qb-root .bp-root .qb-command[data-native-button]:not(:disabled):hover{
+  html:not(.art-disabled) :is(#profile,#builder) .qb-root .bp-root .qb-command[data-native-button]:not(:disabled):hover{
     --qb-svg-face:var(--bp-hover-bg)
   }
-  #profile .bp-root :is(.bp-link,.bp-goals button,.bp-chip):not(:disabled):hover,
-  #profile .bp-root .ux-shop-tile:hover .ux-shop-name{
+  :is(#profile,#builder) .bp-root :is(.bp-link,.bp-goals button,.bp-chip):not(:disabled):hover,
+  :is(#profile,#builder) .bp-root .ux-shop-tile:hover .ux-shop-name{
     background:var(--bp-hover-bg);color:var(--bp-hover-fg)
   }
 }
 @media(max-width:1000px){
-  #profile .bp-top{grid-template-columns:minmax(0,1fr)}
+  :is(#profile,#builder) .bp-top{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:520px){
-  #profile .bp-start{max-width:none;flex:1 1 100%}
-  #profile .bp-order-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}
-  #profile .bp-chip{max-width:none;flex:1 1 100%}
+  :is(#profile,#builder) .bp-start{max-width:none;flex:1 1 100%}
+  :is(#profile,#builder) .bp-order-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}
+  :is(#profile,#builder) .bp-chip{max-width:none;flex:1 1 100%}
 }
 
 /* Keep minimap silhouettes fully visible inside tactical markers. */
@@ -2051,3 +2051,970 @@ html.art-disabled #learn .hb-case-item-art{display:none}
 
 #learn .hb-quiz-scene{margin:12px 0;padding:12px;border:1px solid var(--line);min-width:0}
 #learn .hb-quiz-scene>figcaption{font:700 .9rem/1.4 var(--game-head);margin-bottom:8px}
+
+/* === Testing lab: coherent tactical/editorial redesign ===
+   Deliberately isolated override layer. Existing game assets, accessibility, themes,
+   and the original components' interaction contracts remain in use. */
+:root{
+  --lab-gap-xs:4px;--lab-gap-sm:8px;--lab-gap-md:16px;--lab-gap-lg:24px;
+  --lab-rule:color-mix(in srgb,var(--game-title,var(--fg)) 28%,var(--line));
+  --lab-quiet:color-mix(in srgb,var(--surface2) 72%,var(--surface));
+}
+.lab-kicker{display:block;font:750 .75rem/1.2 var(--game-head);letter-spacing:.09em;text-transform:uppercase;color:var(--game-title,var(--fg))}
+
+
+
+
+
+
+
+
+.lab-active-filters[hidden]{display:none!important}
+.lab-active-filters{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;align-items:center}
+.lab-active-filters button{border-radius:2px!important;min-height:40px;padding:5px 10px;line-height:1.2;font-size:.8rem}
+.lab-active-filters .lab-filter-chip{background:var(--lab-quiet);border:1px solid var(--lab-rule);color:var(--fg);max-width:100%;overflow-wrap:anywhere}
+.lab-active-filters .lab-filter-reset{background:none;border-color:transparent;text-decoration:underline;color:var(--muted)}
+.lab-needs{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 18px;padding:10px 0;border-block:1px solid var(--lab-rule)}
+.lab-needs>.lab-kicker{margin-inline-end:6px}
+.lab-needs .lab-need{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:2px;border:1px solid var(--lab-rule);font-size:.8rem}
+.lab-needs .lab-need[aria-pressed=true]{background:var(--game-active);color:var(--game-active-text);border-color:var(--game-active)}
+.lab-needs .lab-need:disabled{opacity:.5}
+:is(#profile,#builder) .qb-root{gap:16px}
+:is(#profile,#builder) .qb-root .qb-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+:is(#profile,#builder) .qb-root .lab-next-purchase{padding:10px 12px 4px;border-inline-start:3px solid var(--game-title);background:var(--lab-quiet);margin:12px 0}
+:is(#profile,#builder) .qb-root .lab-next-purchase .qb-item.is-next{border-bottom:0;min-height:76px}
+#profile .lab-next-purchase .qb-item-art .item-art{width:52px;height:52px}
+#profile .lab-next-purchase .qb-item-label strong{font-size:1.1rem;line-height:1.15}
+#profile .lab-upcoming{margin:14px 0 4px}
+:is(#profile,#builder) .qb-root .mb-threat{margin:0;min-width:0;border-inline-start:1px solid var(--lab-rule);padding-inline-start:24px}
+:is(#profile,#builder) .qb-root .mb-answer{grid-template-columns:minmax(0,1fr);gap:8px;justify-items:stretch}
+:is(#profile,#builder) .qb-root .mb-threat-main{flex-direction:row;justify-content:flex-start;min-width:0;gap:12px;text-align:start}
+:is(#profile,#builder) .qb-root .mb-threat-ring{width:48px;height:48px;flex:none;border-width:2px}
+:is(#profile,#builder) .qb-root .mb-threat-ring :is(svg,.mb-glyph-pair){max-width:28px;max-height:28px}
+:is(#profile,#builder) .qb-root .mb-threat-what{align-items:flex-start;min-width:0;gap:4px}
+:is(#profile,#builder) .qb-root .mb-threat-what b{font-size:1.05rem;overflow-wrap:anywhere}
+:is(#profile,#builder) .qb-root .mb-threat-src{flex-wrap:wrap}
+:is(#profile,#builder) .qb-root .mb-threat-arrow{display:none}
+:is(#profile,#builder) .qb-root .mb-answer .mb-answer-card{width:100%;max-width:none;justify-self:stretch;background:var(--lab-quiet)!important;border-inline-start:3px solid var(--threat);padding:8px}
+#profile .lab-counter-context{color:var(--muted);font-size:.8rem;margin:10px 0 0}
+#profile .lab-build-secondary{border-block-start:1px solid var(--lab-rule);padding-top:8px;display:grid;gap:8px;min-width:0}
+#profile .lab-bonus-details{min-width:0}
+#profile .lab-bonus-details>.qb-card{padding-block:8px}
+#profile .lab-bonus-details>.qb-card .qb-title{font-size:1rem}
+:is(#profile,#builder) .qb-root .mb-also-item{min-height:44px}
+#team .lab-team-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+#team .lab-team-head h1{margin:0;font:800 clamp(1.4rem,2.5vw,2.3rem)/1.05 var(--game-head);text-transform:uppercase;color:var(--game-title)}
+#team .lab-team-views button{min-height:44px}
+#team.lab-team-compact .tb-board{gap:14px;align-items:start}
+#team.lab-team-compact .tb-vs{align-self:center;margin:0;font-size:1rem}
+#team.lab-team-compact .tb-strip{min-height:96px;padding:6px 3px!important;justify-content:flex-start;background:var(--lab-quiet)!important;border:1px solid var(--lab-rule)!important;border-radius:3px!important}
+#team.lab-team-compact .tb-strip.is-empty{aspect-ratio:auto;min-height:96px;justify-content:center;border-style:dashed!important}
+#team.lab-team-compact .tb-compact-face{display:grid;place-items:center;width:min(100%,64px);aspect-ratio:1;overflow:hidden}
+#team.lab-team-compact .tb-compact-face .hero-art{width:100%;height:100%;min-height:0;margin:0;border:0;border-radius:0;aspect-ratio:1}
+#team.lab-team-compact .tb-compact-face img{width:100%;height:100%;object-fit:contain}
+#team.lab-team-compact .tb-compact-name{font:750 .77rem/1.15 var(--game-head);max-width:100%;overflow-wrap:anywhere;color:var(--fg)}
+#team.lab-team-compact .tb-compact-role{font:600 .65rem/1.2 system-ui,sans-serif;color:var(--muted);max-width:100%;overflow-wrap:anywhere}
+#team.lab-team-compact .tb-add-label{letter-spacing:0;font-size:.65rem}
+#team.lab-team-compact .tb-strip:is(:hover,:focus-visible){border-color:var(--game-title)!important}
+#team.lab-team-compact .is-enemy .tb-strip{border-color:color-mix(in srgb,#c77f71 50%,var(--line))!important}
+#team .tb-notes{margin-top:18px}
+#team .tb-card{border:0;border-block-start:2px solid var(--lab-rule);border-radius:0;padding:14px 0;background:transparent}
+#team .tb-card.is-enemy{border-block-start-color:#c77f71}
+#team .lab-team-reason{margin:0;color:var(--muted);font-size:.83rem;line-height:1.35}
+#team .tb-bans{margin-top:18px;padding-top:12px;border-block-start:1px solid var(--lab-rule)}
+#profile .zip-dossier-intro{margin-bottom:0}
+#profile .zip-dossier-mistake{margin-block:0 16px}
+#profile .zip-dossier-mistake p{font-size:.93rem;line-height:1.5}
+#profile .zip-dossier-loop p,#profile .zip-play-role{line-height:1.5}
+#profile .proto-ability-copy{font-size:.9rem;line-height:1.5}
+#profile .proto-ability-copy p{overflow-wrap:anywhere}
+:is(#profile,#builder) .bp-top{gap:20px}
+:is(#profile,#builder) .bp-toolbar{gap:8px}
+:is(#profile,#builder) .bp-root .bp-threat{border-radius:0}
+#compare .ux-compare-table td{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#compare .ux-compare-table th{font-size:.76rem}
+#compare .ux-compare-table tr:nth-child(2) td{font-size:.84rem;line-height:1.35}
+#tracker .zip-trial{border-radius:2px}
+#tracker .zip-rating{font-variant-numeric:tabular-nums}
+#learn .hb-body{line-height:1.65}
+#learn .hb-body p,#learn .hb-body li{max-width:78ch}
+#learn .hb-worked-example,#learn .hb-quiz-scene{border-inline-start:3px solid var(--game-title);padding:12px 16px;background:var(--lab-quiet)}
+#learn .lab-learning-note{font-size:.8rem;color:var(--muted);margin:6px 0;flex-basis:100%}
+#companion-item-tooltip .lab-tip-reason{padding:8px 10px;border-inline-start:2px solid var(--game-title);background:var(--lab-quiet)}
+:is(#nav,.ux-mobile-nav) a[aria-current=page]{transform:none}
+.lab-mobile-search svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1050px){
+  :is(#profile,#builder) .qb-root .qb-layout{grid-template-columns:minmax(0,1fr)}
+  :is(#profile,#builder) .qb-root .mb-threat{border-inline-start:0;padding-inline-start:0;border-block-start:1px solid var(--lab-rule);padding-top:14px}
+}
+@media(max-width:760px){
+  .ux-mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;padding-inline:2px}
+  .ux-mobile-nav a,.ux-mobile-nav button{font-size:.66rem;min-height:48px;gap:2px}
+  .ux-mobile-nav .lab-mobile-search svg{width:21px;height:21px}
+  .ux-mobile-nav .lab-mobile-search span{font-size:inherit;line-height:inherit} /* label matches the other tabs */
+  
+  
+  
+  
+  .lab-needs{gap:6px;margin:8px 0 12px;padding:8px 0}
+  .lab-needs>.lab-kicker{flex-basis:100%}
+  .lab-needs .lab-need{font-size:.73rem;padding:6px 8px}
+  #team.lab-team-compact .tb-row{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  #team.lab-team-compact .tb-strip,#team.lab-team-compact .tb-strip.is-empty{min-height:84px}
+  #team.lab-team-compact .tb-compact-name{font-size:.67rem}
+  #team.lab-team-compact .tb-compact-role{font-size:.57rem}
+  #team .tb-row-line{flex-wrap:wrap;gap:8px}
+  :is(#profile,#builder) .qb-root .lab-next-purchase{padding:8px 8px 4px}
+  #profile .lab-next-purchase .qb-item-art .item-art{width:40px;height:40px}
+  #learn .hb-body{line-height:1.55}
+}
+@media(max-width:350px){#team.lab-team-compact .tb-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.lab-launch-link,.lab-filter-chip,.lab-need{transition:none}}
+
+
+/* Dispatch edition — structural, task-specific layouts with retained game identity. */
+:root{--dispatch-rule:var(--lab-rule);--dispatch-gutter:clamp(12px,1.8vw,28px)}
+.lab-edition{color:var(--muted);font-size:.68rem;letter-spacing:.055em;text-transform:uppercase;padding:0 8px 12px;text-align:center;border-bottom:1px solid var(--line)}
+.lab-mobile-edition{display:none}
+#home .lab-dispatch{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);border:1px solid var(--dispatch-rule);background:var(--surface);align-items:stretch;margin-bottom:28px;min-width:0}
+#home .lab-dispatch .hero-banner,#home .lab-dispatch .hero-banner:has(>[data-fx="city-scene"].ready){min-height:clamp(300px,33vw,480px);height:100%;margin:0;border:0;border-radius:0;box-shadow:none}
+
+
+
+
+
+
+
+#home .lab-home-shelf{min-width:0;margin:0 0 24px}
+.lab-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid var(--dispatch-rule);padding-bottom:9px;margin-bottom:12px}
+.lab-section-head h2{margin:0}
+.lab-text-link{color:var(--game-title);font-size:.82rem;text-underline-offset:3px}
+.lab-roster-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;margin:0 0 12px}
+.lab-roster-views button{min-height:44px}
+#heroes[data-lab-roster="index"] #heroGrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:8px 14px;align-items:stretch}
+#heroes[data-lab-roster="index"] #heroGrid .tile.ux-hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto auto;gap:5px!important;padding:8px!important;border-radius:2px!important;border:1px solid var(--line)!important;background:var(--surface)!important;box-shadow:none;overflow:visible}
+#heroes[data-lab-roster="index"] #heroGrid .ux-hero>.ux-hero-open{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;align-content:start;gap:5px;min-width:0}
+#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage{height:100px;aspect-ratio:auto;background:var(--lab-quiet);border-radius:0;overflow:hidden}
+#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage::after{inset:0 0 0 88px;height:auto;background:linear-gradient(90deg,transparent,var(--surface2) 28%);opacity:.6}
+#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage .hero-art.ux-card-portrait{inset:0 auto 0 0;width:100px;height:100%;border-radius:0;z-index:1}
+#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage .hero-art.ux-card-portrait img{object-position:50% 12%;object-fit:cover}
+#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage .ux-card-name{inset:0 44px 0 100px;display:flex;align-items:center;justify-content:flex-start;padding:8px 10px;background:none;color:var(--fg);text-shadow:none;font:800 1.05rem/1.15 var(--game-head);text-transform:uppercase;overflow-wrap:anywhere;z-index:3}
+#heroes[data-lab-roster="index"] #heroGrid .ux-card-name .hero-name-img.ready,#heroes[data-lab-roster="index"] #heroGrid .ux-card-name .hero-name-img.ready.tall{height:auto;max-height:36px;max-width:100%;width:auto;object-fit:contain}
+#heroes[data-lab-roster="index"] #heroGrid .ux-hero>.star{top:8px;right:8px;border-radius:0!important;background:var(--surface)!important}
+#heroes[data-lab-roster="index"] #heroGrid .ux-stamps{min-height:0;margin:0;justify-content:flex-start;gap:5px;flex-wrap:wrap}
+#heroes[data-lab-roster="index"] #heroGrid .ux-stamp{font-size:.72rem;border:0;box-shadow:none;background:none;padding:3px 4px;color:var(--fg);text-transform:none;font-family:system-ui,sans-serif}
+#heroes[data-lab-roster="index"] #heroGrid .ux-stamp+.ux-stamp{border-inline-start:1px solid var(--line);border-radius:0}
+#heroes[data-lab-roster="index"] #heroGrid .ux-decoline{margin:0!important;height:auto;min-height:18px;justify-content:flex-start;white-space:normal;flex-wrap:wrap;font-size:.7rem;text-align:left;color:var(--muted)}
+#heroes[data-lab-roster="index"] #heroGrid .ux-decoline::before,#heroes[data-lab-roster="index"] #heroGrid .ux-decoline::after{display:none}
+#heroes[data-lab-roster="index"] #heroGrid .ux-mix{height:3px;margin:2px 0}
+#heroes[data-lab-roster="index"] #heroGrid .ux-hero-actions button{border-radius:2px!important;min-height:44px;box-shadow:none!important}
+#heroes[data-lab-roster="index"] #heroGrid .ux-hero-actions [data-go$="/builds"]{background:var(--game-active);color:var(--game-active-text);border-color:var(--game-active)}
+#heroes[data-lab-roster="index"] #heroGrid .ux-hero-actions [data-ux-quick]{background:transparent}
+#profile .lab-field-brief{display:grid;gap:14px;background:var(--surface);border-top:3px solid var(--game-title);padding:16px;margin:0 0 22px;min-width:0}
+#profile .lab-field-brief .zip-dossier-intro{gap:16px}
+#profile .lab-field-brief .zip-dossier-play,#profile .lab-field-brief .zip-dossier-mistake{margin:0}
+#profile .lab-field-brief .zip-dossier-loop p{font-size:1rem;line-height:1.6}
+#profile .lab-field-brief .zip-dossier-mistake{border:0!important;border-inline-start:2px solid var(--game-title)!important;background:var(--lab-quiet);padding:10px 12px;min-width:0}
+#profile .lab-field-brief .zip-dossier-mistake::before,#profile .lab-field-brief .zip-dossier-mistake::after{display:none}
+#profile .lab-match-status{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--dispatch-rule);padding:0 0 10px;font-size:.82rem;color:var(--muted)}
+#profile .lab-match-status strong{color:var(--fg)}
+:is(#profile,#builder) .qb-root .qb-layout{grid-template-areas:"next counter" "tail counter";grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 24px}
+:is(#profile,#builder) .qb-root .qb-shop{grid-area:next;min-width:0}
+:is(#profile,#builder) .qb-root .mb-threat{grid-area:counter;min-width:0}
+:is(#profile,#builder) .qb-root .lab-queue-tail{grid-area:tail;min-width:0}
+:is(#profile,#builder) .qb-root .lab-next-purchase{border:1px solid var(--dispatch-rule);border-inline-start:4px solid var(--game-title);padding:14px;margin:12px 0 0;background:var(--lab-quiet)}
+:is(#profile,#builder) .qb-root .lab-next-purchase .qb-item{min-height:64px}
+#profile .lab-buy-effect{margin:8px 0 3px;font-size:.85rem;line-height:1.4;color:var(--muted)}
+#profile .lab-queue-tail .qb-item{min-height:52px}
+
+
+
+
+
+
+
+#items .lab-item-context[hidden]{display:none}
+#items .lab-item-context{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:14px 0;border-bottom:1px solid var(--dispatch-rule);margin:0 0 18px}
+#items .lab-item-context strong{font:800 1.25rem/1.1 var(--game-head);color:var(--game-title)}
+#items .lab-item-context span{color:var(--muted);font-size:.8rem}
+#items #itemGrid.lab-problem-view .ux-shop-row{grid-template-columns:1fr;gap:12px}
+#items #itemGrid.lab-problem-view .ux-shop-col:not(:has(.ux-shop-tile)){display:none}
+#items #itemGrid.lab-problem-view .ux-shop-items{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px}
+#items #itemGrid.lab-problem-view .ux-shop-tile{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto 1fr;gap:4px 10px;min-height:96px;padding:10px;background:var(--surface);border:1px solid var(--line);border-inline-start:3px solid var(--ux-paint,var(--ux-color));text-align:left}
+#items #itemGrid.lab-problem-view .ux-shop-mat{grid-row:1/3;align-self:start;width:64px;aspect-ratio:1;border:0;padding:0;background:transparent}
+#items #itemGrid.lab-problem-view .ux-shop-mat .item-art{width:100%;height:100%;margin:0}
+#items #itemGrid.lab-problem-view .ux-shop-name{grid-column:2;min-height:0;padding:0;margin:0;justify-content:flex-start;text-align:left;background:none;color:var(--fg);box-shadow:none;font-size:.9rem;line-height:1.2}
+#items #itemGrid.lab-problem-view .lab-item-effect{grid-column:2;font-size:.79rem;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
+#items #itemGrid.lab-problem-view .ux-shop-tile:hover{border-color:var(--game-title)}
+#team.lab-team-compact .tb-row.lab-team-slots{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#team.lab-team-compact .tb-strip{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;min-height:64px;padding:6px!important;text-align:left}
+#team.lab-team-compact .tb-compact-face{grid-row:1/3;width:44px}
+#team.lab-team-compact .tb-compact-name{grid-column:2;font-size:.83rem;line-height:1.15}
+#team.lab-team-compact .tb-compact-role{grid-column:2;font-size:.69rem}
+#team.lab-team-compact .tb-strip.is-empty{display:flex;flex-direction:row;gap:6px;min-height:64px;justify-content:center}
+#team.lab-team-compact .tb-side{min-width:0}
+#team.lab-team-compact .tb-board{padding:14px;border:1px solid var(--dispatch-rule);background:var(--surface)}
+#team.lab-team-compact .tb-side-head{letter-spacing:.06em}
+#compare .lab-compare-intro{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:2px solid var(--dispatch-rule);padding:0 0 12px;margin-bottom:12px}
+#compare .lab-compare-intro strong{font:800 1.3rem/1 var(--game-head);color:var(--game-title)}
+#compare .lab-compare-intro span{font-size:.8rem;color:var(--muted)}
+#compare .lab-compare-panel .ux-compare-table th{border-inline:1px solid var(--line);background:var(--surface2)}
+#compare .lab-compare-panel .ux-compare-table tr:nth-child(2n) td{background:color-mix(in srgb,var(--surface2) 40%,transparent)}
+#compare .lab-compare-panel .ux-compare-table td{padding-block:12px}
+#tracker .zip-rank-list{border-top:2px solid var(--dispatch-rule);padding-top:14px}
+#tracker .zip-trial{border:0;border-bottom:1px solid var(--line);background:transparent;padding:14px 0}
+.lab-rating-progress{padding:10px;border-bottom:1px solid var(--dispatch-rule);color:var(--muted);font-size:.85rem}
+#learn .lab-contents{min-width:0;padding:0 12px 12px 0;border-inline-end:1px solid var(--dispatch-rule)}
+#learn .lab-contents>summary{min-height:44px;align-content:center;cursor:pointer;font:750 .85rem/1.2 var(--game-head);text-transform:uppercase;color:var(--game-title)}
+#learn .zip-learn-shell{grid-template-columns:minmax(180px,240px) minmax(0,1fr);gap:24px}
+#learn .zip-reader .chapter{border:0;border-top:3px solid var(--game-title);border-radius:0;padding:clamp(16px,3vw,36px);background:var(--surface)}
+#learn .zip-reader .hb-body{max-width:80ch;margin:auto}
+#learn .hb-body>h2,#learn .hb-body>h3{margin-top:1.7em;line-height:1.2}
+#learn .hb-body .hb-worked-example{margin-block:24px}
+#learn .zip-toc button[aria-current="page"]{border-inline-start:3px solid var(--game-title);font-weight:750}
+
+@media(max-width:1050px){#home .lab-dispatch{grid-template-columns:1fr}:is(#profile,#builder) .qb-root .qb-layout{grid-template-columns:1fr;grid-template-areas:"next" "counter" "tail"}#profile .lab-queue-tail{border-top:1px solid var(--dispatch-rule);padding-top:10px}#team.lab-team-compact .tb-strip{grid-template-columns:36px minmax(0,1fr)}#team.lab-team-compact .tb-compact-face{width:36px}}
+@media(max-width:760px){.lab-mobile-edition{display:block;font-size:.65rem;color:var(--muted);margin:0 0 10px;text-align:end;text-transform:uppercase;letter-spacing:.08em}#home .lab-dispatch .hero-banner,#home .lab-dispatch .hero-banner:has(>[data-fx="city-scene"].ready){min-height:240px;height:auto}#home .lab-dispatch{margin-bottom:20px}#heroes[data-lab-roster="index"] #heroGrid{grid-template-columns:1fr}#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage{height:88px}#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage .hero-art.ux-card-portrait{width:88px}#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage .ux-card-name{left:88px}#profile .lab-field-brief{padding:10px}#team.lab-team-compact .tb-board{padding:8px}#team.lab-team-compact .tb-strip{min-height:74px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;justify-items:center;text-align:center}#team.lab-team-compact .tb-compact-face{grid-row:1;grid-column:1;width:32px}#team.lab-team-compact .tb-compact-name,#team.lab-team-compact .tb-compact-role{grid-column:1}#team.lab-team-compact .tb-strip.is-empty{min-height:74px}#learn .zip-learn-shell{grid-template-columns:1fr;gap:8px}#learn .lab-contents{border-inline-end:0;padding:0 0 8px;border-bottom:1px solid var(--line)}#learn .zip-toc{max-height:220px}#learn .zip-reader .chapter{padding:12px}#compare .lab-compare-panel .ux-compare-table td{padding-block:8px}}
+
+/* Illustrated roster refinement: retain the art-led gallery, share its visual grammar
+   with favorites. The dense index remains an opt-in representation. */
+.lab-mix-legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-width:0;font-size:.72rem;color:var(--muted)}
+.lab-mix-caption{font-family:var(--game-head);font-weight:750;text-transform:uppercase;letter-spacing:.04em;color:var(--fg)}
+.lab-mix-key{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.lab-mix-swatch{width:9px;height:9px;border-radius:2px;flex:none}
+.lab-mix-swatch.orange{background:#efa64a}
+.lab-mix-swatch.green{background:#82d5a0}
+.lab-mix-swatch.purple{background:#b495ed}
+:is(#heroGrid,#homeHeroes) .ux-card-stage .ux-card-name,:is(#heroGrid,#homeHeroes) .ux-card-stage:has(.hero-art img.ready) .ux-card-name{padding:12px clamp(9px,1.1vw,15px) 11px;min-height:54px;display:flex;align-items:flex-end;justify-content:flex-start;line-height:1.05}
+:is(#heroGrid,#homeHeroes) .ux-card-name .hero-name-img.ready,:is(#heroGrid,#homeHeroes) .ux-card-name .hero-name-img.ready.tall{height:calc(68px * var(--name-isr,.58));max-height:44px;max-width:100%;object-fit:contain;object-position:left bottom}
+:is(#heroGrid,#homeHeroes) .ux-card-stage::after{height:43%;background:linear-gradient(transparent,#0b0d11e6)}
+:is(#heroGrid,#homeHeroes) .ux-hero>.ux-hero-open>.ux-stamps{margin-top:9px}
+:is(#heroGrid,#homeHeroes) .ux-hero .ux-mix{border-radius:2px}
+:is(#heroGrid,#homeHeroes) .ux-hero .ux-mix span+span{box-shadow:inset 1px 0 var(--surface)}
+:is(#heroGrid,#homeHeroes) .ux-hero .ux-hero-actions{gap:6px}
+:is(#heroGrid,#homeHeroes) .ux-hero .ux-hero-actions button[data-go$="/builds"]{border-color:var(--game-title);color:var(--game-title)}
+:is(#heroGrid,#homeHeroes) .ux-hero .ux-hero-actions button[data-ux-quick]{background:transparent}
+@media(hover:hover){:is(#heroGrid,#homeHeroes) .tile.ux-hero:hover{border-color:var(--game-title)!important}:is(#heroGrid,#homeHeroes) .ux-hero .ux-hero-actions button[data-go$="/builds"]:hover{background:var(--game-active);color:var(--game-active-text)}}
+:is(#heroGrid,#homeHeroes) .ux-hero :is(button,a):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage .ux-card-name{min-height:0;align-items:center;padding:8px 10px}
+#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage::after{height:auto;background:linear-gradient(90deg,transparent,var(--surface2) 28%)}
+@media(max-width:700px){.lab-roster-toolbar{gap:6px}.lab-mix-legend{gap:5px 8px;font-size:.68rem}:is(#heroGrid,#homeHeroes) .ux-card-stage .ux-card-name{min-height:40px;padding:8px}:is(#heroGrid,#homeHeroes) .ux-card-name .hero-name-img.ready,:is(#heroGrid,#homeHeroes) .ux-card-name .hero-name-img.ready.tall{max-height:34px}}
+
+/* Refined edition — one visual language, different density for different player jobs.
+   Shared art and semantic colors remain the established Deadlock companion identity. */
+:root{--refine-space:clamp(12px,1.5vw,22px);--refine-rule:color-mix(in srgb,var(--game-frame) 75%,var(--game-title));--refine-inset:color-mix(in srgb,var(--surface) 85%,var(--surface2))}
+#home .lab-dispatch{display:flex;flex-direction:column;background:none;border:0;gap:12px;margin-bottom:24px}
+#home .lab-dispatch .hero-banner,#home .lab-dispatch .hero-banner:has(>[data-fx="city-scene"].ready){height:auto;min-height:clamp(260px,32vw,420px);border:1px solid var(--game-frame);border-radius:6px;overflow:hidden}
+
+
+
+
+
+
+
+
+#home .lab-home-shelf{margin-top:4px}
+#home .lab-home-shelf .lab-section-head{margin-bottom:14px}
+#profile .proto-overview .lab-field-brief{background:transparent;border:0;padding:0;gap:12px;margin-bottom:20px}
+#profile .lab-field-brief .zip-dossier-intro{gap:var(--refine-space)}
+#profile .lab-field-brief .zip-dossier-mistake{border:0!important;border-inline-start:2px solid var(--game-title)!important;border-radius:0;background:var(--refine-inset);padding:12px 16px}
+#profile .lab-field-brief .zip-dossier-mistake>h3{margin:0 0 6px;font-size:.9rem}
+#profile .lab-field-brief .zip-dossier-mistake>p{margin:0;line-height:1.5}
+#profile .lab-hero-reference{display:grid;gap:20px}
+#profile .lab-hero-reference>.zip-dossier-pair{margin:0}
+#profile .lab-hero-reference>.zip-dossier-abilities{margin:0}
+#profile .zip-ability-entry{min-width:0}
+#profile .zip-ability-copy p{line-height:1.48;overflow-wrap:anywhere}
+#profile .proto-ability-panel .proto-ability-copy p{line-height:1.33;letter-spacing:.015em;text-wrap:pretty}
+#profile .proto-ability-detail:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#profile .lab-match-status{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;padding:8px 0;margin-bottom:6px}
+#profile .lab-match-tally{display:flex;gap:12px;align-items:baseline;font-variant-numeric:tabular-nums}
+#profile .lab-match-enemy-count{white-space:nowrap}
+:is(#profile,#builder) .qb-root .qb-layout{gap:14px var(--refine-space)}
+:is(#profile,#builder) .qb-root .lab-next-purchase{border:1px solid var(--game-frame);border-inline-start:3px solid var(--game-title);border-radius:4px;background:var(--refine-inset);padding:12px}
+#profile .lab-next-purchase .qb-item-label strong{font-size:clamp(1rem,1.55vw,1.25rem)}
+#profile .lab-buy-effect{font-size:.84rem;line-height:1.42;margin:8px 0 0}
+#profile .lab-upcoming{font:750 .85rem/1.2 var(--game-head);text-transform:uppercase;letter-spacing:.06em;color:var(--game-title);margin:0 0 6px}
+#profile .lab-counter-empty{padding:14px 0}
+#profile .lab-counter-empty strong{font-size:.94rem;color:var(--fg)}
+#profile .lab-counter-empty p{margin:5px 0 10px}
+#profile .lab-counter-pick{min-height:44px;padding:8px 12px;border:1px solid var(--game-title);border-radius:3px;background:transparent;color:var(--game-title);font-weight:700}
+#profile .lab-counter-pick:hover{background:var(--game-active);color:var(--game-active-text)}
+#profile .lab-alternative-label{display:block;flex-basis:100%;font-size:.74rem;color:var(--muted);margin:4px 0}
+#profile .lab-build-secondary{margin-top:10px;border-top:1px solid var(--game-frame)}
+#profile .lab-build-secondary>details>summary{min-height:44px;align-content:center}
+
+
+
+:is(#profile,#builder) .bp-order-list .bp-order-item{border-bottom:1px solid var(--line)}
+:is(#itemGrid,.bp-shop) .lab-tier-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 0 9px;border-bottom:1px solid var(--game-frame);margin-bottom:10px}
+:is(#itemGrid,.bp-shop) .lab-tier-head h2{margin:0!important}
+.lab-tier-cost{font-size:.77rem;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+#items .lab-empty{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:22px 0;line-height:1.4}
+#items .lab-empty p{margin:0 0 4px}
+#items .lab-needs{gap:6px}
+#items .lab-need{border-radius:3px!important}
+#items .lab-item-context{border-bottom:1px solid var(--game-frame);padding-bottom:10px}
+#team .lab-team-brief{margin:0 0 16px;color:var(--muted);font-size:.88rem;line-height:1.4;max-width:75ch}
+#team .tb-board{border-radius:4px}
+#team .tb-card{border-top:2px solid var(--game-frame);padding-top:12px}
+#team .tb-card h3{margin-bottom:10px}
+#team .tb-line{padding-block:12px;border-bottom:1px solid var(--line)}
+#team .tb-line:last-child{border-bottom:0}
+#team .lab-team-reason{padding-inline-start:10px;border-inline-start:2px solid var(--c,var(--game-frame));line-height:1.4}
+#team .tb-item{border-radius:3px!important;max-width:100%;text-align:left;white-space:normal}
+#compare .lab-compare-intro{align-items:baseline;border-bottom:1px solid var(--game-frame)}
+#compare .lab-compare-panel .ux-compare-table td{font-variant-numeric:tabular-nums;line-height:1.4}
+#compare .lab-compare-panel .ux-compare-table tr:nth-child(2n) td{background:transparent}
+#compare .lab-compare-panel .ux-compare-table th{background:var(--refine-inset);border-inline:0}
+#compare .lab-compare-panel .ux-compare-table tr{border-bottom:1px solid var(--line)}
+#tracker .zip-trial{padding:12px 0;gap:12px}
+#tracker .zip-trial-bars{font-variant-numeric:tabular-nums}
+#tracker .zip-trial .zip-rating{color:var(--game-title)}
+#learn .lab-reading-status{display:flex;align-items:center;gap:14px;margin:8px 0 14px}
+#learn .lab-reading-status .zip-progress{margin:0;flex:1}
+#learn .lab-reading-meter{width:min(26%,130px);height:6px;accent-color:var(--game-title)}
+#learn .lab-contents>summary{padding:8px 0;border-bottom:1px solid var(--game-frame)}
+#learn .zip-reader .chapter{border-top-width:2px;padding:clamp(14px,2.3vw,26px)}
+#learn .hb-body>p,#learn .hb-body>ul,#learn .hb-body>ol{line-height:1.6}
+#learn .hb-body .hb-worked-example,#learn .hb-body .hb-quiz-scene{border-inline-start-width:2px}
+#learn .hb-complete{border-top:1px solid var(--game-frame);padding-top:10px}
+#companion-item-tooltip .tip-head{border-bottom:1px solid var(--game-frame);padding-bottom:10px}
+#companion-item-tooltip .lab-tip-effect{line-height:1.45;font-size:.91rem;margin:10px 0}
+#companion-item-tooltip .lab-tip-stats{border-top:1px solid var(--game-frame);padding-top:9px;margin-top:10px}
+#companion-item-tooltip .lab-tip-stats .lab-kicker{color:inherit;margin-bottom:6px}
+#companion-item-tooltip .tip-stats{font-variant-numeric:tabular-nums}
+.ux-dialog-head,.dialog-head{border-bottom:1px solid var(--game-frame);padding-bottom:10px}
+.ux-dialog-footer{border-top:1px solid var(--game-frame);padding-top:10px;gap:8px}
+.ux-dialog-body{min-width:0}
+.ux-search-result{min-height:44px;border-radius:3px!important}
+:is(.ux-dialog,.dialog-head,#workspace) :is(button,input,select,a):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:760px){
+ #home .lab-dispatch .hero-banner,#home .lab-dispatch .hero-banner:has(>[data-fx="city-scene"].ready){min-height:230px}
+ 
+ 
+ 
+ 
+ #profile .lab-match-status{font-size:.78rem}
+ #profile .lab-match-tally{gap:8px}
+ 
+ #learn .lab-reading-status{gap:8px}
+ #team .lab-team-reason{font-size:.8rem}
+}
+
+/* Playskool live tools: one obvious purchase, one conditional response. */
+:is(#profile,#builder) .qb-root .lab-next-purchase{background:var(--surface)!important;border:1px solid var(--game-frame);border-inline-start:4px solid var(--game-title);padding:14px;margin-top:10px}
+:is(#profile,#builder) .qb-root .lab-next-purchase>.lab-kicker,#profile .lab-counter-response>.lab-kicker{font-size:.82rem;letter-spacing:.05em;margin-bottom:9px;color:var(--game-title)}
+:is(#profile,#builder) .qb-root :is(.lab-next-purchase,.lab-counter-response) .qb-item-main{align-items:center;min-width:0;gap:12px;text-align:left}
+:is(#profile,#builder) .qb-root :is(.lab-next-purchase,.lab-counter-response) .qb-item{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0;padding:8px 0;border:0}
+:is(#profile,#builder) .qb-root :is(.lab-next-purchase,.lab-counter-response) .qb-item-art .item-art{width:64px;height:64px;margin:0}
+:is(#profile,#builder) .qb-root :is(.lab-next-purchase,.lab-counter-response) .qb-item-label strong{font-size:clamp(1.15rem,1.9vw,1.5rem);line-height:1.15;letter-spacing:0}
+:is(#profile,#builder) .qb-root :is(.lab-next-purchase,.lab-counter-response) .qb-price{font-size:.86rem;line-height:1.25;color:var(--fg)}
+:is(#profile,#builder) .qb-root :is(.lab-next-purchase,.lab-counter-response) .qb-bought{width:100%;min-height:52px!important;max-width:none;justify-self:stretch;font-size:.96rem;white-space:normal;line-height:1.15}
+:is(#profile,#builder) .qb-root .lab-next-purchase .qb-bought[data-qb-primary]{color:var(--game-active-text);background:var(--game-active)}
+:is(#profile,#builder) .qb-root .lab-counter-response{background:var(--surface);border:1px solid var(--game-frame);border-inline-start:4px solid var(--threat);padding:12px;min-width:0}
+:is(#profile,#builder) .qb-root .lab-counter-response>.lab-kicker{color:var(--threat)}
+:is(#profile,#builder) .qb-root .mb-answer .lab-counter-response .mb-answer-card{background:none!important;border:0;padding:0;min-width:0;max-width:none;width:100%}
+:is(#profile,#builder) .qb-root .lab-counter-response .mb-effect{display:block;font-size:.95rem;color:var(--fg);line-height:1.35;margin-top:4px}
+:is(#profile,#builder) .qb-root .mb-threat-main{align-items:flex-start;gap:10px;padding:6px 0}
+:is(#profile,#builder) .qb-root .mb-threat-ring{width:42px;height:42px}
+:is(#profile,#builder) .qb-root .mb-threat-what b{font-size:1.1rem;letter-spacing:0}
+:is(#profile,#builder) .qb-root .mb-threat-src{flex-wrap:wrap;gap:7px;margin-top:5px}
+#profile .lab-threat-hero{display:flex;flex-direction:column;align-items:center;gap:3px;width:52px;text-align:center}
+#profile .lab-threat-hero .mb-face{width:42px;height:42px;flex:none}
+#profile .lab-threat-name{font-size:.7rem;line-height:1.1;overflow-wrap:anywhere;color:var(--fg)}
+:is(#profile,#builder) .mb-team .mb-slot{width:48px;height:48px}
+:is(#profile,#builder) .qb-root .lab-counter-pick{min-height:52px;width:100%;font-size:.92rem}
+:is(#profile,#builder) .qb-root .mb-also-item{min-height:48px;flex:1 1 170px;letter-spacing:0;font-size:.82rem}
+:is(#profile,#builder) .qb-root .mb-also-art{width:34px;height:34px;flex:none}
+:is(#profile,#builder) .qb-root .lab-queue-tail .qb-item-art .item-art{width:42px;height:42px}
+:is(#profile,#builder) .qb-root .lab-queue-tail .qb-item-label strong{font-size:.93rem}
+:is(#profile,#builder) .qb-root .lab-queue-tail .qb-bought{min-height:44px}
+:is(#profile,#builder) .qb-root .lab-match-status{min-height:44px;gap:8px;margin:0;padding:4px 0 8px}
+:is(#profile,#builder) .qb-root .lab-undo-buy{min-height:44px;font-size:.82rem}
+:is(#profile,#builder) .qb-root .lab-match-tally{gap:12px;font-size:.84rem}
+:is(#profile,#builder) .qb-root .lab-build-secondary>details>summary{min-height:48px}
+#items .lab-needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 0 12px}
+#items .lab-needs>.lab-kicker{grid-column:1/-1;margin:0 0 2px;font-size:.85rem}
+#items .lab-needs .lab-need{display:flex;align-items:center;justify-content:flex-start;gap:9px;min-height:56px;text-align:left;font-size:.94rem;line-height:1.15;white-space:normal;padding:8px 10px}
+#items .lab-need .native-filter-glyph{width:25px;height:25px;flex:none}
+.lab-picker-selection{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid var(--game-frame);font-size:.85rem}
+.lab-picker-chosen{border:1px solid var(--game-frame);padding:4px 8px;border-radius:3px}
+#ux-team .ux-team-grid.is-enemy .ux-team-pick{min-height:86px;font-size:.8rem}
+#ux-team .ux-team-grid.is-enemy .ux-team-pick[aria-pressed="true"]{border-color:#c77f71!important;box-shadow:inset 0 0 0 1px #c77f71}
+@media(max-width:760px){
+ #items .lab-needs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #items .lab-needs .lab-need{font-size:.9rem;padding:8px;min-height:54px}
+ /* Typing a name means you know what you want: fold the need grid so results start on the first screen. */
+ #items:has(#itemSearch:not(:placeholder-shown)):not(:has(.lab-need[aria-pressed="true"])) .lab-needs{display:none}
+ :is(#profile,#builder) .qb-root .lab-next-purchase,:is(#profile,#builder) .qb-root .lab-counter-response{padding:10px}
+ :is(#profile,#builder) .qb-root :is(.lab-next-purchase,.lab-counter-response) .qb-item-art .item-art{width:56px;height:56px}
+ :is(#profile,#builder) .qb-root :is(.lab-next-purchase,.lab-counter-response) .qb-item-label strong{font-size:1.22rem}
+ :is(#profile,#builder) .qb-root .mb-also-item{flex:1 1 100%}
+}
+
+/* Live purchase — the Items shop's recognizable framed icon + useful context.
+   Connections have explicit relationship labels; no inferred relation is presented as an upgrade. */
+:is(#profile,#builder) .qb-root .lab-buy-detail{grid-template-columns:minmax(96px,124px) minmax(0,1fr)!important;align-items:start;gap:12px!important}
+:is(#profile,#builder) .qb-root .lab-buy-detail>.lab-live-tile{align-items:stretch;text-align:center;gap:0;align-self:start;width:100%;min-width:0}
+:is(#profile,#builder) .qb-root .lab-buy-detail>.qb-item-label{display:flex;flex-direction:column;gap:7px;align-self:center;min-width:0}
+:is(#profile,#builder) .qb-root .lab-buy-detail>.qb-bought{grid-column:1/-1}
+:is(#profile,#builder) .qb-root .lab-live-tile[data-color="Orange"]{--ux-paint:#efa64a;--ux-color:#efa64a}
+:is(#profile,#builder) .qb-root .lab-live-tile[data-color="Green"]{--ux-paint:#82d5a0;--ux-color:#82d5a0}
+:is(#profile,#builder) .qb-root .lab-live-tile[data-color="Purple"]{--ux-paint:#b495ed;--ux-color:#b495ed}
+:is(#profile,#builder) .qb-root .lab-buy-detail>.lab-live-tile .ux-shop-mat>.item-art{width:min(88%,86px);height:auto}
+:is(#profile,#builder) .qb-root .lab-live-tile .ux-shop-name{font-size:.78rem;min-height:2.7em;overflow-wrap:anywhere}
+#profile .lab-live-effect{font-size:1.02rem;line-height:1.3;font-weight:700;margin:0;color:var(--fg)}
+#profile .lab-live-stats{display:flex;gap:5px;flex-wrap:wrap;font-size:.79rem;font-variant-numeric:tabular-nums}
+#profile .lab-live-stats>span{border:1px solid var(--game-frame);padding:4px 6px;border-radius:3px}
+#profile .lab-live-why{display:flex;flex-direction:column;gap:4px;line-height:1.35;font-size:.87rem}
+:is(#profile,#builder) .qb-root .lab-buy-detail .lab-live-why>strong{font:800 .77rem/1.1 var(--game-head);text-transform:uppercase;letter-spacing:.045em;color:var(--game-title)}
+#profile .lab-live-why>span{color:var(--fg)}
+#profile .lab-connected-table{margin-top:12px;padding-top:10px;border-top:1px solid var(--game-frame);min-width:0}
+#profile .lab-connection-root{font:750 .78rem/1.3 var(--game-head);text-align:center;color:var(--game-title);margin:0;letter-spacing:.02em}
+#profile .lab-connection-lines{display:block;width:100%;height:28px;overflow:visible}
+#profile .lab-connection-lines path{fill:none;stroke:var(--game-title);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+#profile .lab-connection-lines path:is([data-kind="works"],[data-kind="similar"]){stroke-dasharray:4 4;opacity:.72}
+#profile .lab-connection-grid{display:grid;grid-template-columns:repeat(var(--connection-count),minmax(0,1fr));gap:10px}
+#profile .lab-connection-cell{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:0;text-align:center}
+#profile .lab-connection-label{font:750 .7rem/1.2 var(--game-head);text-transform:uppercase;color:var(--game-title);min-height:2.3em;display:grid;place-items:center}
+#profile .lab-connection-cell[data-kind="works"] .lab-connection-label,#profile .lab-connection-cell[data-kind="similar"] .lab-connection-label{color:var(--muted)}
+#profile .lab-connection-cell .lab-live-tile{width:min(100%,108px);align-self:center;min-width:0}
+#profile .lab-connection-cell .ux-shop-mat{padding:6px 5px 16px}
+#profile .lab-connection-cell .ux-shop-mat .item-art{width:min(76%,58px);height:auto}
+#profile .lab-connection-cell .ux-shop-name{font-size:.72rem;min-height:3em}
+#profile .lab-connection-caption{font-size:.74rem;color:var(--muted)}
+#profile .lab-connection-cell[data-state="Bought"] .lab-connection-caption{font-weight:700;color:var(--game-title)}
+#profile .lab-connection-queue{min-height:44px;font-size:.8rem;padding:5px;border-radius:3px;background:transparent;color:var(--game-title);border:1px solid var(--game-frame)}
+#profile .lab-connection-queue:hover{border-color:var(--game-title)}
+#profile .lab-connection-note{font-size:.72rem;color:var(--muted);margin:9px 0 0;text-align:center}
+@media(max-width:760px){:is(#profile,#builder) .qb-root .lab-buy-detail{grid-template-columns:96px minmax(0,1fr)!important;gap:10px!important}#profile .lab-live-effect{font-size:.98rem}#profile .lab-live-why{font-size:.84rem}#profile .lab-connection-grid{gap:6px}#profile .lab-connection-cell .ux-shop-name{font-size:.68rem}}
+html.art-disabled :is(#profile,#builder) .qb-root .lab-buy-detail{grid-template-columns:minmax(0,1fr)!important}
+html.art-disabled #profile .lab-live-tile .ux-shop-mat{height:0!important;min-height:0;padding:0;border:0;overflow:hidden}
+html.art-disabled #profile .lab-live-tile .ux-shop-name{margin:0}
+
+/* ---------- In match (2026-12-14): one decision at a time ----------
+   Buy next is the biggest thing; one labelled action; amber = counter, used nowhere else here. */
+:is(#profile,#builder) .qb-root{--im-amber:#e0a33c;--im-amber-ink:#2a1d05;--im-gap:20px}
+body.light :is(#profile,#builder) .qb-root{--im-amber:#9a6412;--im-amber-ink:#fff8e7}
+:is(#profile,#builder) .qb-root .lab-im{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--im-gap);align-items:start;margin-top:14px}
+:is(#profile,#builder) .qb-root .lab-im-enemies{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:0 0 14px;margin:0;border:0;border-bottom:1px solid var(--lab-rule)}
+:is(#profile,#builder) .qb-root .lab-im-enemy-label{color:#d29783;margin:0}
+body.light :is(#profile,#builder) .qb-root .lab-im-enemy-label{color:#8d4433}
+:is(#profile,#builder) .qb-root .lab-im-main,:is(#profile,#builder) .qb-root .lab-im-side{display:grid;gap:var(--im-gap);min-width:0}
+:is(#profile,#builder) .qb-root .lab-im-next{margin:0;padding:20px;border:2px solid var(--fg);border-radius:4px;background:var(--surface)}
+:is(#profile,#builder) .qb-root .lab-im-next>.lab-kicker{margin-bottom:12px}
+:is(#profile,#builder) .qb-root .lab-im-row{display:flex;align-items:center;gap:18px;min-width:0;padding:0;border:0;min-height:0}
+:is(#profile,#builder) .qb-root .lab-im-art{flex:none;padding:0!important;min-height:0!important;border:0!important;border-radius:4px!important;background:none!important;line-height:0;cursor:pointer}
+:is(#profile,#builder) .qb-root .lab-im-art .item-art,:is(#profile,#builder) .qb-root .lab-im-tile-art .item-art,:is(#profile,#builder) .qb-root .lab-im-owned-item .item-art{width:100%;height:100%;border-radius:4px}
+:is(#profile,#builder) .qb-root .lab-im-art-big{width:112px;height:112px}
+:is(#profile,#builder) .qb-root .lab-im-art-mid{width:76px;height:76px}
+:is(#profile,#builder) .qb-root [data-color=Orange] .item-art,:is(#profile,#builder) .qb-root .lab-im-art[data-color=Orange]{box-shadow:0 0 0 3px var(--orange)}
+:is(#profile,#builder) .qb-root [data-color=Green] .item-art,:is(#profile,#builder) .qb-root .lab-im-art[data-color=Green]{box-shadow:0 0 0 3px var(--green)}
+:is(#profile,#builder) .qb-root [data-color=Purple] .item-art,:is(#profile,#builder) .qb-root .lab-im-art[data-color=Purple]{box-shadow:0 0 0 3px var(--purple)}
+:is(#profile,#builder) .qb-root .lab-im-art[data-color] .item-art{box-shadow:none}
+:is(#profile,#builder) .qb-root .lab-im-label{display:grid;gap:4px;min-width:0}
+:is(#profile,#builder) .qb-root .lab-im-name{font:800 clamp(1.5rem,2.6vw,2.1rem)/1.05 var(--game-head);color:var(--fg);overflow-wrap:anywhere}
+:is(#profile,#builder) .qb-root .lab-im-counter .lab-im-name{font-size:1.45rem}
+:is(#profile,#builder) .qb-root .lab-im-price{display:inline-flex;align-items:center;gap:6px;font:800 1.25rem/1 var(--game-head);color:var(--game-title);font-variant-numeric:tabular-nums}
+:is(#profile,#builder) .qb-root .lab-im-soul{width:.7em;height:.7em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e8f6ff,#64b5d8 60%,#2a6f8f);flex:none}
+:is(#profile,#builder) .qb-root .lab-im-why{font-size:1.05rem;color:var(--fg)}
+:is(#profile,#builder) .qb-root .lab-im-for{display:flex;align-items:center;gap:4px;font-size:.85rem;color:var(--im-amber);font-weight:700}
+:is(#profile,#builder) .qb-root .lab-im-face{width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid #d29783;display:inline-grid;place-items:center;background:#141311}
+:is(#profile,#builder) .qb-root .lab-im-face :is(.hero-art,img){width:100%;height:100%;object-fit:cover;min-height:0;margin:0;border:0}
+/* The one action. Solid fill: never depends on mask artwork for contrast. */
+:is(#profile,#builder) .qb-root .lab-im-bought{display:flex!important;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px!important;margin:18px 0 0;padding:0 16px!important;border:0!important;border-radius:4px!important;background:var(--game-active)!important;color:var(--game-active-text)!important;font:850 1.35rem/1 var(--game-head);letter-spacing:.03em;text-transform:uppercase}
+:is(#profile,#builder) .qb-root .lab-im-bought:hover{filter:brightness(1.07)}
+:is(#profile,#builder) .qb-root .lab-im-check{font-size:1.5rem}
+:is(#profile,#builder) .qb-root .lab-im-minor{display:flex;justify-content:space-between;gap:8px;margin-top:6px}
+:is(#profile,#builder) .qb-root .lab-im-link{min-height:44px!important;padding:0 4px!important;border:0!important;background:none!important;color:var(--muted);font:700 .9rem/1 system-ui,sans-serif;text-decoration:underline;text-underline-offset:.25em}
+:is(#profile,#builder) .qb-root .lab-im-link:disabled{opacity:.4;text-decoration:none}
+:is(#profile,#builder) .qb-root .lab-im-empty{font-size:1.05rem;margin:4px 0 12px}
+:is(#profile,#builder) .qb-root .lab-im-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+:is(#profile,#builder) .qb-root .lab-im-head .lab-kicker{margin:0}
+:is(#profile,#builder) .qb-root .lab-im-hint{color:var(--muted);font-size:.85rem}
+:is(#profile,#builder) .qb-root .lab-im-chain{display:flex;align-items:flex-start;gap:6px;list-style:none;margin:0;padding:0}
+:is(#profile,#builder) .qb-root .lab-im-step{display:flex;align-items:flex-start;margin:0}
+:is(#profile,#builder) .qb-root .lab-im-step+.lab-im-step::before,:is(#profile,#builder) .qb-root .lab-im-more::before{content:"›";color:var(--muted);font-size:1.6rem;line-height:1;padding:24px 6px 0 0}
+:is(#profile,#builder) .qb-root .lab-im-more{display:flex;gap:4px;align-items:flex-start;margin:0;padding-top:28px;color:var(--muted);font-weight:700;line-height:1;white-space:nowrap}
+:is(#profile,#builder) .qb-root .lab-im-more::before{padding:0;margin-top:-6px}
+:is(#profile,#builder) .qb-root .lab-im-tile{display:grid;justify-items:center;gap:4px;width:98px;min-height:0!important;padding:4px!important;border:0!important;background:none!important;border-radius:4px!important;text-align:center}
+:is(#profile,#builder) .qb-root .lab-im-tile:hover .lab-im-tile-name{text-decoration:underline}
+:is(#profile,#builder) .qb-root .lab-im-tile-art{position:relative;width:76px;height:76px;display:block}
+:is(#profile,#builder) .qb-root .lab-im-tile-name{font:650 .82rem/1.2 system-ui,sans-serif;color:var(--fg);overflow-wrap:anywhere}
+:is(#profile,#builder) .qb-root .lab-im-tile-price{font:800 .85rem/1 var(--game-head);color:var(--game-title)}
+:is(#profile,#builder) .qb-root .lab-im-upgrade{position:absolute;top:-7px;right:-9px;padding:3px 5px;border-radius:2px;background:var(--fg);color:var(--bg);font:850 .6rem/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase}
+/* Counter: amber, action-first, at most one. */
+:is(#profile,#builder) .qb-root .lab-im-counter{display:grid;gap:12px;margin:0;padding:18px;border:2px solid var(--im-amber);border-radius:4px;background:var(--surface)}
+:is(#profile,#builder) .qb-root .lab-im-counter .lab-kicker{color:var(--im-amber)}
+:is(#profile,#builder) .qb-root .lab-im-counter-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+:is(#profile,#builder) .qb-root .lab-im-counter-head .lab-kicker{flex-basis:100%;margin:0}
+:is(#profile,#builder) .qb-root .lab-im-threat{font:800 1rem/1 var(--game-head);text-transform:uppercase;letter-spacing:.05em;color:var(--fg)}
+:is(#profile,#builder) .qb-root .lab-im-who{display:flex;gap:4px}
+:is(#profile,#builder) .qb-root .lab-im-glyph{color:var(--im-amber);display:inline-flex}
+:is(#profile,#builder) .qb-root .lab-im-counter .mb-answer-card{background:none!important;padding:0;border:0}
+:is(#profile,#builder) .qb-root .lab-im-counter-actions{display:flex;gap:10px;align-items:center}
+:is(#profile,#builder) .qb-root .lab-im-swap{flex:1;min-height:52px!important;border:2px solid var(--im-amber)!important;border-radius:4px!important;background:var(--im-amber)!important;color:var(--im-amber-ink)!important;font:850 1.05rem/1.1 var(--game-head);letter-spacing:.03em;text-transform:uppercase}
+:is(#profile,#builder) .qb-root .lab-im-next .lab-im-swap{flex:none;width:100%;border-color:var(--game-active)!important;background:var(--game-active)!important;color:var(--game-active-text)!important}
+:is(#profile,#builder) .qb-root .lab-im-notnow{min-height:52px!important;border:1px solid var(--line)!important;border-radius:4px!important;background:none!important;color:var(--muted);font:700 .95rem/1 system-ui,sans-serif;padding:0 14px!important}
+:is(#profile,#builder) .qb-root .lab-im-shelf{margin:0;padding-top:14px;border-top:1px solid var(--lab-rule)}
+:is(#profile,#builder) .qb-root .lab-im-owned{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+:is(#profile,#builder) .qb-root .lab-im-owned-item{position:relative;width:52px;height:52px;min-height:0!important;padding:0!important;border:0!important;background:none!important;line-height:0}
+:is(#profile,#builder) .qb-root .lab-im-owned-item .item-art{opacity:.55;filter:saturate(.35)}
+:is(#profile,#builder) .qb-root .lab-im-owned-check{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--fg);color:var(--bg);font:900 .75rem/20px system-ui;text-align:center}
+:is(#profile,#builder) .qb-root .lab-im-owned-item:hover .item-art{opacity:.9}
+:is(#profile,#builder) .qb-root .lab-im-more-panel{margin-top:22px;border-top:1px solid var(--lab-rule);padding-top:8px}
+:is(#profile,#builder) .qb-root .lab-im-more-panel>summary{color:var(--muted);font-weight:700}
+:is(#profile,#builder) .qb-root .lab-im-dock{display:none}
+html.art-disabled :is(#profile,#builder) .qb-root :is(.lab-im-art,.lab-im-tile-art,.lab-im-owned-item){width:auto;height:auto}
+:is(#profile,#builder) .qb-root .lab-im-owned-name{display:none}
+html.art-disabled :is(#profile,#builder) .qb-root .lab-im-owned-item{display:inline-flex;align-items:center;gap:6px;width:auto;height:auto;padding:6px 10px!important;border:1px solid var(--line)!important;line-height:1.2;color:var(--fg)}
+html.art-disabled :is(#profile,#builder) .qb-root .lab-im-owned-check{position:static}
+html.art-disabled :is(#profile,#builder) .qb-root .lab-im-owned-name{display:inline}
+/* Bug fix: primary native buttons keep a solid face, so the label stays readable if the mask art fails. */
+@supports (mask: url("") center/contain no-repeat){
+  html:not(.art-disabled) :is(#profile,#builder) .qb-root .qb-command[data-native-button][data-qb-primary]{background:var(--game-active)!important;color:var(--game-active-text)!important}
+}
+@media(max-width:1050px){
+  :is(#profile,#builder) .qb-root .lab-im{grid-template-columns:minmax(0,1fr)}
+  /* One column: counter sits right under Buy next, before the longer-term queue. */
+  :is(#profile,#builder) .qb-root :is(.lab-im-main,.lab-im-side){display:contents}
+  :is(#profile,#builder) .qb-root .lab-im-next{order:1}:is(#profile,#builder) .qb-root .lab-im-counter{order:2}
+  :is(#profile,#builder) .qb-root .lab-im-then{order:3}:is(#profile,#builder) .qb-root .lab-im-shelf{order:4}
+}
+@media(max-width:760px){
+  :is(#profile,#builder) .qb-root .lab-im{gap:14px}
+  :is(#profile,#builder) .qb-root .lab-im-next{padding:14px}
+  :is(#profile,#builder) .qb-root .lab-im-art-big{width:84px;height:84px}
+  :is(#profile,#builder) .qb-root .lab-im-art-mid{width:60px;height:60px}
+  :is(#profile,#builder) .qb-root .lab-im-row{gap:14px}
+  :is(#profile,#builder) .qb-root .lab-im-next .lab-im-bought-main{display:none!important}
+  :is(#profile,#builder) .qb-root .lab-im-tile{width:76px}
+  :is(#profile,#builder) .qb-root .lab-im-tile-art{width:60px;height:60px}
+  :is(#profile,#builder) .qb-root .lab-im-tile-name{display:block;font-size:.68rem;line-height:1.15;text-align:center} /* names, not just prices */
+  :is(#profile,#builder) .qb-root .lab-im-step+.lab-im-step::before{padding-top:18px}
+  :is(#profile,#builder) .qb-root .lab-im-dock{display:block;position:sticky;z-index:24;bottom:calc(70px + env(safe-area-inset-bottom));margin-top:16px}
+  :is(#profile,#builder) .qb-root .lab-im-dock .lab-im-bought{margin:0;min-height:58px!important;font-size:1.05rem;box-shadow:0 8px 24px #0009}
+  /* Phone order, fixed so nothing jumps: decision (Buy next, counter), what comes after (Then),
+     then the inputs that change it (enemies, needs), then the Bought shelf. */
+  :is(#profile,#builder) .qb-root .lab-im-then{order:3}
+  :is(#profile,#builder) .qb-root .lab-im-enemies{order:4}
+  :is(#profile,#builder) .qb-root .lab-im-needs{order:5}
+  :is(#profile,#builder) .qb-root .lab-im-shelf{order:6}
+  /* Toasts sit above the pinned Bought button, never on it. */
+  body:has(#profile:not([hidden]) .qb-root .lab-im-dock:not(:empty)) .fx-toasts{bottom:calc(142px + env(safe-area-inset-bottom))}
+}
+:is(#profile,#builder) .qb-root .lab-im-shelf-foot{margin-top:12px}
+:is(#profile,#builder) .qb-root .lab-im-shelf-foot:empty{display:none}
+
+/* ---------- Build planner page (#builder) ---------- */
+#builder .lab-bp-head h1{margin:0 0 4px;font:800 clamp(1.6rem,3vw,2.4rem)/1.05 var(--game-head);text-transform:uppercase;color:var(--game-title)}
+#builder .lab-bp-lede{color:var(--muted);margin:0 0 18px}
+#builder .lab-bp-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;padding:12px 0;border-block:1px solid var(--lab-rule);margin-bottom:14px}
+#builder .lab-bp-choice{min-width:min(100%,320px)}
+#builder .lab-bp-link{min-height:44px;padding:0 6px;border:0;background:none;color:var(--fg);font:700 .95rem/1 system-ui,sans-serif;text-decoration:underline;text-underline-offset:.25em}
+#builder .lab-bp-saved{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:10px 14px;border-inline-start:3px solid var(--green);background:var(--lab-quiet);font-weight:700}
+#profile .qb-root .lab-im-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#profile .qb-root .lab-im-top .qb-title{margin:0}
+/* Quick Buy reuses the Items page "Filter by need" row. */
+#profile .qb-root .lab-im-needs{grid-column:1/-1;margin:-8px 0 0;border-top:0;padding-top:0}
+#profile .qb-root .lab-im-glyph .native-ui-glyph,#profile .qb-root .lab-im-glyph.native-ui-glyph{width:1.4em;height:1.4em}
+
+/* Quick Buy hero icons (owner request 2026-12-14): the minimap cutout itself, a black outline,
+   no ring or disc behind it. The "+" add button keeps its dashed ring because it is a control. */
+:is(#profile,#builder) .mb-slot.is-on,
+:is(#profile,#builder) .qb-root .lab-im-face{border:0!important;border-radius:0!important;background:none!important;overflow:visible!important}
+:is(#profile,#builder) .mb-slot.is-on .mb-slot-face,
+:is(#profile,#builder) .qb-root .lab-im-face .mb-face,
+:is(#profile,#builder) .qb-root .lab-im-face{border-radius:0;overflow:visible}
+:is(#profile,#builder) :is(.mb-slot.is-on,.qb-root .lab-im-face) img{object-fit:contain!important;object-position:center!important;
+  filter:drop-shadow(1.5px 0 0 #000) drop-shadow(-1.5px 0 0 #000) drop-shadow(0 1.5px 0 #000) drop-shadow(0 -1.5px 0 #000)}
+:is(#profile,#builder) .mb-slot.is-on:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:is(#profile,#builder) :is(.mb-slot.is-on,.qb-root .lab-im-face) .hero-art{background:none!important;box-shadow:none!important;border:0!important}
+:is(#profile,#builder) :is(.mb-slot.is-on,.qb-root .lab-im-face) .hero-art:has(img.ready) .art-fallback{display:none}
+/* Light theme: toast action (Undo) needs a darker brass to stay readable on cream. */
+:is(html.light,body.light) .fx-toast .fx-toast-act{color:#6e4f14}
+:is(#profile,#builder) .qb-root .lab-im-done{margin:6px 0 4px;font:800 1.6rem/1.1 var(--game-head);color:var(--green)}
+:is(#profile,#builder) .mb-team-meta{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+/* Quick Buy "Filter by need" (owner request 2026-12-14): equal boxes that fill the row, no ragged gaps. */
+:is(#profile,#builder) .qb-root .lab-im-needs{display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));align-items:stretch;gap:8px}
+:is(#profile,#builder) .qb-root .lab-im-needs>.lab-kicker{align-self:center;margin:0 6px 0 0}
+:is(#profile,#builder) .qb-root .lab-im-needs .lab-need{width:100%;min-width:0;justify-content:center;text-align:center;white-space:normal;line-height:1.15}
+@media(max-width:1050px){
+  :is(#profile,#builder) .qb-root .lab-im-needs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  :is(#profile,#builder) .qb-root .lab-im-needs>.lab-kicker{grid-column:1/-1;margin:0}
+}
+@media(max-width:480px){
+  :is(#profile,#builder) .qb-root .lab-im-needs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is(#profile,#builder) .qb-root .lab-im-needs .lab-need{justify-content:flex-start;text-align:left;min-height:48px}
+}
+/* Need buttons, take 2 (owner request): caps, centered, bigger icon stacked above the label. */
+:is(#profile,#builder) .qb-root .lab-im-needs .lab-need{flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:72px;padding:8px 6px;text-align:center;
+  font:750 .78rem/1.1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase}
+:is(#profile,#builder) .qb-root .lab-im-needs .lab-need .native-filter-glyph{width:28px;height:28px;flex:none}
+@media(max-width:480px){
+  :is(#profile,#builder) .qb-root .lab-im-needs .lab-need{justify-content:center;text-align:center;min-height:76px;font-size:.8rem}
+}
+/* Touch screens have no Esc key: drop the keyboard hint so the dialog buttons get the row. */
+@media(hover:none) and (pointer:coarse){.ux-escape-hint{display:none!important}}
+/* Search results (owner request): icon as tall as the name + description, with clear space before the text. */
+#globalResults .ux-search-result{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:14px;padding:10px 12px}
+#globalResults .ux-search-result>:first-child:not(:last-child){width:56px!important;height:56px!important;min-width:56px;margin:0!important;align-self:center}
+#globalResults .ux-search-result>:first-child:not(:last-child) img{width:100%;height:100%;object-fit:cover}
+#globalResults .ux-search-result>span:last-child{grid-column:2}
+#globalResults .ux-search-result>span:only-child{grid-column:1/-1}
+#globalResults .ux-search-result small{margin-top:3px;line-height:1.3}
+
+/* Hero name plate (owner choice 2026-12-14): every hero chooser and every "picked hero" button.
+   Game background + official name logo + close-up of the splash cutout's head on the right.
+   Inline hero mentions (suggestions, enemy faces, counters) keep the outlined minimap icons. */
+.lab-plate{--ph:84px;position:relative!important;isolation:isolate;overflow:hidden!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+  gap:0!important;text-align:left;height:var(--ph)!important;min-height:0!important;aspect-ratio:auto!important;width:100%;
+  padding:0 calc(var(--ph)*1.6) 0 calc(var(--ph)*.2)!important;background:#111 var(--plate-scene,none) center 35%/cover no-repeat!important;
+  border:1px solid #000a!important;border-radius:4px!important;box-shadow:none!important;color:#fff}
+.lab-plate::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#000c 0,#0007 45%,#0000 80%);pointer-events:none}
+.lab-plate>.hero-art,.lab-plate>.ux-team-icon,.lab-plate>.mb-face{display:none!important}
+.lab-plate.has-mark>.lab-plate-name{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lab-plate:not(.has-mark)>.lab-plate-name{font-weight:800;text-transform:uppercase;font-size:calc(var(--ph)*.24);letter-spacing:.03em;text-shadow:0 2px 4px #000}
+.lab-plate-mark{height:calc(var(--ph)*.46);width:auto;max-width:100%;object-fit:contain;object-position:left center;filter:drop-shadow(0 2px 4px #000c);position:relative;z-index:1}
+.lab-plate-closeup{position:absolute;right:0;top:0;bottom:0;width:calc(var(--ph)*2.1);overflow:hidden;pointer-events:none;z-index:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.lab-plate-closeup img{position:absolute;left:55%;top:50%;width:calc(var(--ph) * 78 / var(--hs));max-width:none;height:auto;
+  transform:translate(calc(var(--hx) * -1%),calc(var(--hy) * -1%));filter:drop-shadow(0 4px 10px #000c)}
+.lab-plate:hover,.lab-plate:focus-visible{border-color:var(--accent)!important}
+.lab-plate[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:-3px}
+.is-enemy .lab-plate[aria-pressed="true"]{outline-color:var(--red,#e06a5b)}
+.lab-plate:disabled{opacity:.35;filter:grayscale(1)}
+.lab-plate>:is(.ux-team-star,.ux-team-order,.ux-team-suggest,.ux-team-busy,.ux-team-feel){position:absolute!important;z-index:3;margin:0!important}
+.lab-plate>.ux-team-star{left:6px;top:4px;color:var(--accent);text-shadow:0 1px 2px #000}
+.lab-plate>.ux-team-order{right:6px;top:6px}
+.lab-plate>.ux-team-suggest{left:6px;bottom:5px}
+.lab-plate>.ux-team-busy{left:6px;bottom:5px}
+.lab-plate>.ux-team-feel{right:6px;bottom:5px}
+.lab-plate.is-suggested{border-color:var(--accent)!important;border-style:dashed!important}
+/* Chooser grids: 3 plates per row on desktop, 2 on phone; dialogs widen to fit. */
+.ux-dialog:has(:is(.ux-hero-picker,.ux-team-grid) .lab-plate){width:min(980px,96vw)!important;max-width:min(980px,96vw)!important}
+:is(.ux-hero-picker,.ux-team-grid):has(.lab-plate){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+:is(.ux-hero-picker,.ux-team-grid) .lab-plate{--ph:80px}
+/* The picked hero (Log playtest, Build planner): one wide plate. */
+.ux-selection.lab-plate{--ph:96px}
+#builder .lab-bp-choice.lab-plate{--ph:112px;padding-left:24px!important}
+@media(max-width:760px){
+  :is(.ux-hero-picker,.ux-team-grid):has(.lab-plate){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  :is(.ux-hero-picker,.ux-team-grid) .lab-plate{--ph:62px;padding-right:calc(var(--ph)*1.3)!important}
+  :is(.ux-hero-picker,.ux-team-grid) .lab-plate .lab-plate-closeup{width:calc(var(--ph)*1.7)}
+  .ux-selection.lab-plate{--ph:80px}
+  #builder .lab-bp-choice.lab-plate{--ph:84px;padding-left:16px!important}}
+
+/* Round 9 (fresh-eyes fixes) */
+/* Quick Buy toasts sit at the top, away from the Buy next / counter / dock buttons. */
+@media(min-width:701px){body:has(#profile:not([hidden]) .qb-root) .fx-toasts{top:20px;bottom:auto!important}}
+/* Phone: stays just above the dock, but compact (one line, no stamp) so it covers as little as possible. */
+@media(max-width:700px){body:has(#profile:not([hidden]) .qb-root) .fx-toasts .fx-toast .fx-stamp{display:none}
+  body:has(#profile:not([hidden]) .qb-root) .fx-toasts .fx-toast{padding-block:6px;min-height:0}}
+/* Search: an item result carries a one-tap "Buy next" for your current hero. */
+#globalResults .lab-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+#globalResults .lab-search-row>.ux-search-result{min-width:0}
+#globalResults .lab-search-buy{align-self:stretch;min-width:92px;padding:0 14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:.8rem;border:1px solid var(--accent);color:var(--accent);background:transparent}
+#globalResults .lab-search-buy:hover,#globalResults .lab-search-buy:focus-visible{background:var(--accent);color:#14110c}
+/* Quick Buy nav entry: the hero's outlined minimap head, like Quick Buy's own hero icons. */
+.lab-nav-qb .lab-nav-qb-art .hero-art{width:100%;height:100%;margin:0;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+.lab-nav-qb .lab-nav-qb-art img{object-fit:contain!important;filter:drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000)}
+.lab-nav-qb .lab-nav-qb-art .hero-art:has(img.ready) .art-fallback{display:none}
+/* Items list view (need filter): the effect is already written beside the art, so the tile doesn't flip its tiny art box into text. */
+#items #itemGrid.lab-problem-view .ux-shop-tile .ux-shop-back{display:none!important}
+#items #itemGrid.lab-problem-view .ux-shop-tile.is-flipped :is(.item-art,.item-art img){opacity:1!important;visibility:visible!important;transform:none!important}
+/* Team counters: which one Quick Buy is showing now, and which are already handled. */
+#team .tb-now{margin-left:8px;padding:1px 6px;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);border-radius:3px;vertical-align:middle}
+#team .tb-done{margin-left:8px;font-size:.7rem;color:var(--green,#7fd49b);text-transform:uppercase;letter-spacing:.06em}
+#team .tb-line.is-handled{opacity:.55}
+/* Phone dock search: the game's search glyph (line glyph only when art is off). */
+.ux-mobile-nav .lab-mobile-search .lab-dock-glyph{width:24px;height:24px}
+html:not(.art-disabled) .ux-mobile-nav .lab-mobile-search svg.ux-tool-fallback{display:none}
+html.art-disabled .ux-mobile-nav .lab-mobile-search .lab-dock-glyph{display:none}
+/* Team counters carry the same threat glyph as Quick Buy's counter card. */
+#team .tb-line>b{display:inline-flex;align-items:center;gap:6px}
+#team .tb-line>b .mb-also-glyph{display:inline-flex;width:20px;height:20px}
+#team .tb-line>b .mb-also-glyph svg{width:20px;height:20px}
+/* More sheet: cloned sidebar art sized like the glyphs beside it. */
+.ux-dialog .ux-selection>.ux-nav-art{width:26px;height:26px;flex:0 0 26px;display:inline-flex}
+.ux-dialog .ux-selection>.ux-nav-art img{width:100%;height:100%;object-fit:contain}
+/* Team page inline heroes: outlined minimap heads (same as Quick Buy), no ring or disc. */
+#team .tb-face.is-mini{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible!important}
+#team .tb-face.is-mini :is(.hero-art){background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+#team .tb-face.is-mini .hero-art:has(img.ready) .art-fallback{display:none}
+#team .tb-face.is-mini img{object-fit:contain!important;filter:drop-shadow(1.5px 0 0 #000) drop-shadow(-1.5px 0 0 #000) drop-shadow(0 1.5px 0 #000) drop-shadow(0 -1.5px 0 #000)}
+#team .tb-add-face.is-mini:hover img,#team .tb-add-face.is-mini:focus-visible img{filter:drop-shadow(1.5px 0 0 #000) drop-shadow(-1.5px 0 0 #000) drop-shadow(0 1.5px 0 #000) drop-shadow(0 -1.5px 0 #000) drop-shadow(0 0 6px var(--accent))}
+/* Team builder (compact): picked heroes are name plates; the role sits bottom-left. */
+#team .lab-plate{--ph:64px;padding-right:calc(var(--ph)*1.5)!important}
+#team .lab-plate>.tb-compact-face{display:none!important}
+#team .lab-plate>.tb-compact-role{position:absolute;left:calc(var(--ph)*.2);bottom:4px;z-index:2;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:#ddd;text-shadow:0 1px 2px #000}
+#team .lab-plate>.lab-plate-mark{height:calc(var(--ph)*.4);margin-bottom:8px}
+.lab-plate>.lab-plate-mark{min-width:0;flex:0 1 auto}
+#team .lab-plate{padding-right:calc(var(--ph)*1.1)!important}
+#team .lab-plate .lab-plate-closeup{width:calc(var(--ph)*1.7)}
+@media(max-width:760px){#team .lab-plate{--ph:58px;padding-left:8px!important;padding-right:calc(var(--ph)*.9)!important}#team .lab-plate>.tb-compact-role{left:8px;font-size:.56rem}}
+.lab-plate>.lab-plate-mark{max-width:62%!important}
+#team .lab-plate>.lab-plate-mark{max-width:60%!important}
+.ux-dialog .ux-selection>.ux-nav-art{width:44px;height:26px;flex:0 0 44px;overflow:hidden;position:relative}
+.ux-dialog .ux-selection>.ux-nav-art img{position:static!important;width:100%!important;height:100%!important;object-fit:contain}
+/* Planner counters: minimap heads for who brings it, item art on the answers, one glyph per threat. */
+#builder .bp-threat-who{display:flex;flex-wrap:wrap;gap:2px;align-items:center;margin:4px 0}
+#builder .bp-threat-who .mb-face{width:30px;height:30px;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible}
+#builder .bp-threat-who .mb-face .hero-art{width:100%;height:100%;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+#builder .bp-threat-who .mb-face .hero-art:has(img.ready) .art-fallback{display:none}
+#builder .bp-threat-who img{object-fit:contain!important;filter:drop-shadow(1.2px 0 0 #000) drop-shadow(-1.2px 0 0 #000) drop-shadow(0 1.2px 0 #000) drop-shadow(0 -1.2px 0 #000)}
+#builder .bp-link-item{display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 4px}
+#builder .bp-link-item .item-art{width:30px;height:30px;min-width:30px;margin:0}
+html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{display:none}
+/* Items "Filter by need" matches Quick Buy (owner request 2026-12-14); the Build planner's
+   "Shop for" row uses the same look but keeps its own categories (owner decision 2026-12-15): one even row of caps boxes, bigger icon above the label. */
+:is(#items .lab-needs,#builder .bp-goals.lab-needs){display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));align-items:stretch;gap:8px}
+:is(#items .lab-needs,#builder .bp-goals.lab-needs)>.lab-kicker{grid-column:auto;align-self:center;margin:0 6px 0 0}
+:is(#items .lab-needs,#builder .bp-goals.lab-needs) .lab-need{width:100%;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:72px;padding:8px 6px;text-align:center;white-space:normal;
+  font:750 .78rem/1.1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase}
+:is(#items .lab-needs,#builder .bp-goals.lab-needs) .lab-need .native-filter-glyph{width:28px;height:28px;flex:none}
+@media(max-width:1050px){
+  :is(#items .lab-needs,#builder .bp-goals.lab-needs){grid-template-columns:repeat(3,minmax(0,1fr))}
+  :is(#items .lab-needs,#builder .bp-goals.lab-needs)>.lab-kicker{grid-column:1/-1;margin:0}
+}
+@media(max-width:480px){
+  :is(#items .lab-needs,#builder .bp-goals.lab-needs){grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is(#items .lab-needs,#builder .bp-goals.lab-needs) .lab-need{min-height:76px;font-size:.8rem;padding:8px 6px}
+}
+/* Bigger chooser name plates (owner request 2026-12-14): desktop 3 per row at a taller plate;
+   phone one plate per row, full width, so the logo and head both read at a glance. No search box. */
+:is(.ux-hero-picker,.ux-team-grid) .lab-plate{--ph:108px}
+@media(max-width:760px){
+  :is(.ux-hero-picker,.ux-team-grid):has(.lab-plate){grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+  :is(.ux-hero-picker,.ux-team-grid) .lab-plate{--ph:96px;padding-right:calc(var(--ph)*1.9)!important}
+  :is(.ux-hero-picker,.ux-team-grid) .lab-plate .lab-plate-closeup{width:calc(var(--ph)*2.1)}
+}
+/* More sheet: Quick Buy row's hero art lines its label up with the other rows. */
+.ux-dialog .ux-selection>.lab-nav-qb-art{width:30px!important;height:30px!important;min-width:30px;margin:0!important;flex:none}
+.ux-dialog .ux-selection>.lab-nav-qb-art img{width:100%;height:100%;object-fit:contain}
+/* No filler instructions (owner decision 2026-12-14): the screen should explain itself.
+   The planner's drag hint stays for screen readers (aria-describedby) but isn't shown. */
+#builder .bp-mode-help{display:none!important}
+#builder .bp-drag-hint{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.qb-source{text-align:right;font-size:.75rem;opacity:.7}
+/* Phone bar (owner request 2026-12-14): five equal tabs across the full width; icons scaled up
+   (about 1.4x) to fill each tab, each keeping its own proportions. */
+@media(max-width:760px){
+  .ux-mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  .ux-mobile-nav a,.ux-mobile-nav button{min-height:62px;font-size:.72rem;gap:3px}
+  .ux-mobile-nav .has-art>.ux-nav-art{height:40px!important;width:100%}
+  .ux-mobile-nav a,.ux-mobile-nav button{min-height:66px!important;justify-content:center}
+  .ux-mobile-nav .lab-more svg{margin-block:3px}
+  .ux-mobile-nav .ux-nav-art img{height:40px;max-width:100%}
+  .ux-mobile-nav [data-nav=items] .ux-nav-art img{height:36px}
+  .ux-mobile-nav .ux-nav-art.is-group img{height:30px;margin-left:-11px;max-width:none}
+  .ux-mobile-nav .ux-nav-art.is-group img:first-child{margin-left:0}
+  .ux-mobile-nav .ux-nav-art.is-group img:nth-child(2){height:37px}
+  .ux-mobile-nav .lab-more svg{width:34px;height:34px}
+}
+/* Removed hints leave no gap (owner request 2026-12-14): an empty selection row collapses. */
+.lab-picker-selection:empty{display:none!important}
+/* Phone bar: six tabs (Home, Heroes, Items, Build, Team, More) across the full width. */
+@media(max-width:760px){
+  .ux-mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  .ux-mobile-nav .ux-nav-art.is-group img{height:25px;margin-left:-10px}
+  .ux-mobile-nav .ux-nav-art.is-group img:nth-child(2){height:32px}
+}
+@media(max-width:760px){
+  .ux-mobile-nav a>.ux-nav-glyph{width:40px!important;height:40px!important}
+  .ux-mobile-nav a>.ux-nav-glyph .native-ui-glyph{width:34px!important;height:34px!important;margin:3px}
+}
+/* Explore | Build switch on Items and the Build planner (owner decision 2026-12-14). */
+.lab-items-switch{display:grid!important;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:6px 0 14px;max-width:640px}
+.lab-items-switch button{min-height:48px;font:800 .9rem/1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:760px){.lab-items-switch{max-width:none}
+  .ux-mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  .ux-mobile-nav .ux-nav-art.is-group img{height:30px;margin-left:-11px}
+  .ux-mobile-nav .ux-nav-art.is-group img:nth-child(2){height:37px}}
+/* Items: no floating selection bar (owner decision 2026-12-14). The picked card carries
+   "Details ›" on its turned face and a ✕ in the corner (same ✕ as Quick Buy cards); the bar
+   stays in the page for screen readers only. Build planner the same since 2026-12-15. */
+.ux-rel-panel.is-inline{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;padding:0!important;border:0!important;bottom:auto!important}
+:is(#itemGrid,.bp-shop) .ux-shop-tile{position:relative}
+:is(#itemGrid,.bp-shop) .ux-tile-x{pointer-events:auto;position:absolute;top:-8px;right:-8px;z-index:3;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;
+  background:var(--game-active,#e9dfcb);color:var(--game-active-text,#1b1a17);font:800 .85rem/1 system-ui;box-shadow:0 2px 6px #0008;cursor:pointer}
+:is(#itemGrid,.bp-shop) .ux-tile-details{pointer-events:auto;position:relative;z-index:2;display:block;padding:6px 4px;margin-top:6px;font:800 .72rem/1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+/* Phone: scroll inside body so the address bar doesn't slide and the bottom bar stays locked (owner request 2026-12-14). */
+@media(max-width:760px){
+  html.lab-inner-scroll{height:100%;overflow:hidden}
+  html.lab-inner-scroll body{height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:none;scroll-padding-top:100px}
+}
+/* Consistency pass 2 (2026-12-15): every page title uses the same game font, weight and
+   spacing as Heroes/Items/Compare, and Team builder + Build planner + Playtests carry the same
+   emblem. Team builder cards stay in their own column when the other is empty. The hero page's
+   Explore / Build / Quick Buy switch is the same width as on Items and the Build planner. */
+.page:not(#home):not(#profile):is(#team,#builder) :is(.lab-team-head,.lab-bp-head) h1{font-family:var(--game-head)!important;font-weight:750!important;letter-spacing:.03em!important;font-size:clamp(1.65rem,4vw,2.4rem)!important;line-height:1.1}
+@media(min-width:761px){#team .tb-card.is-enemy{grid-column:2}}
+#profile .qb-root>.qb-modes:has(>.lab-items-switch){justify-self:stretch!important;width:100%}
+.qb-modes>.lab-items-switch{flex:1 1 100%;width:100%;max-width:640px}
+/* Search uses the same ✕ close control as every other dialog (was a "Close" text button). */
+#globalDialog .dialog-head .ux-icon-control{display:inline-grid;place-items:center;width:44px;height:44px;min-height:44px;padding:10px;flex:none;border:1px solid transparent;background:transparent;color:var(--fg);box-shadow:none;transform:none}
+@media(hover:hover){#globalDialog .dialog-head .ux-icon-control:hover{background:var(--surface2);border-color:var(--game-frame)}}
+#globalDialog .dialog-head .ux-icon-control:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* Build planner "Shop for" row: same box look as Filter by need, sitting on its own row. */
+#builder .bp-goals.lab-needs{margin:8px 0 12px;padding:10px 0 12px;border-block:1px solid var(--lab-rule)}
+#builder .bp-goals.lab-needs .lab-need{border:1px solid var(--lab-rule);border-radius:3px;background:var(--surface,transparent);color:var(--fg)}
+#builder .bp-goals.lab-needs .lab-need[aria-pressed=true]{background:var(--game-active);color:var(--game-active-text);border-color:var(--game-active)}
+/* Build planner suggested items (owner request 2026-12-15): the same cards as the tiers below,
+   + in the top-right corner (mirrors the build's ×), effect on the back. No extra text. */
+:is(#profile,#builder) .bp-sug-list{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px;padding:0;list-style:none}
+:is(#profile,#builder) .bp-sug-item{position:relative;width:var(--bp-sug-w,115px);min-width:0}
+:is(#profile,#builder) .bp-sug-item .ux-shop-tile{width:100%}
+:is(#profile,#builder) .bp-sug-add{font-size:1.1rem!important;font-weight:800}
+:is(#profile,#builder) .bp-sug-item .ux-shop-tile.is-flipped .ux-shop-mat{background:color-mix(in srgb,var(--ux-paint,var(--ux-color,#e9dfcb)) 12%,#171512)}
+:is(#profile,#builder) .bp-suggested{overflow:visible}
+:is(#profile,#builder) .bp-sug-item .ux-shop-tile[data-color="Orange"]{--ux-paint:#efa64a;--ux-color:var(--orange)}
+:is(#profile,#builder) .bp-sug-item .ux-shop-tile[data-color="Green"]{--ux-paint:#82d5a0;--ux-color:var(--green)}
+:is(#profile,#builder) .bp-sug-item .ux-shop-tile[data-color="Purple"]{--ux-paint:#b495ed;--ux-color:var(--purple)}
+:is(#profile,#builder) .bp-sug-item .ux-shop-tile.is-flipped .ux-shop-name{background:var(--ux-paint)}
+/* Card backs everywhere (owner request 2026-12-15): effect text starts at the top (fine if the
+   + or ✕ corner overlaps it a little), and the soul cost is larger and bold. */
+:is(#items,.bp-shopview) .ux-shop-tile.is-flipped .ux-shop-back{justify-content:flex-start;padding-top:7px}
+:is(#items,.bp-shopview) .ux-shop-cost{font-size:clamp(10px,9.5cqi,12.5px);font-weight:900;margin-top:auto;padding-bottom:4px}
+/* The + is only on the front of a suggested card (owner request 2026-12-15). */
+:is(#profile,#builder) .bp-sug-item:has(>.ux-shop-tile.is-flipped) .bp-sug-add{display:none}
+/* Filter by need has 8 needs (owner request 2026-12-15: + More damage, Kill tanks). One even row on
+   desktop, 4 per row on tablets, 2 per row on phones; the planner's 6 "Shop for" boxes keep 3 per row. */
+:is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs){grid-template-columns:auto repeat(8,minmax(0,1fr))}
+@media(max-width:1050px){:is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){:is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Quick build sheet (owner request 2026-12-15): shared dialog, .ux-segments, Filter by need grid. */
+#ux-quickbuild .qb-quick-part{margin:0 0 16px}
+#ux-quickbuild .qb-quick-part>.lab-kicker{display:block;margin:0 0 8px}
+#ux-quickbuild .qb-quick-style{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#ux-quickbuild .qb-quick-style button{min-height:48px;font:800 .85rem/1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase}
+#ux-quickbuild .qb-quick-needs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:0;border:0}
+#ux-quickbuild .qb-quick-needs .lab-need{width:100%;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:72px;padding:8px 6px;text-align:center;white-space:normal;
+  font:750 .78rem/1.1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--lab-rule);border-radius:3px}
+#ux-quickbuild .qb-quick-needs .lab-need .native-filter-glyph{width:28px;height:28px;flex:none}
+#ux-quickbuild .qb-quick-needs .lab-need[aria-pressed=true]{background:var(--game-active);color:var(--game-active-text);border-color:var(--game-active)}
+#ux-quickbuild .qb-quick-vs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0 0;font:750 .78rem/1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#ux-quickbuild .qb-quick-vs .lab-im-face{width:34px;height:34px}
+#ux-quickbuild .qb-quick-builds{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+#ux-quickbuild .qb-quick-builds li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--lab-rule)}
+#ux-quickbuild .qb-quick-name{display:grid;flex:1;min-width:0}
+#ux-quickbuild .qb-quick-name strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ux-quickbuild .qb-quick-name small{color:var(--muted)}
+@media(max-width:560px){#ux-quickbuild .qb-quick-style,#ux-quickbuild .qb-quick-needs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:is(#profile,#builder) .qb-root .lab-im-enemies .lab-im-quick{margin-inline-start:auto}
+/* Enemies in the sheet: the same outlined minimap heads as Quick Buy's enemy row (owner rule). */
+#ux-quickbuild .qb-quick-vs .lab-im-face{width:36px;height:36px;display:inline-grid;place-items:center;border:0;background:none;overflow:visible}
+#ux-quickbuild .qb-quick-vs .lab-im-face .hero-art{width:100%;height:100%;min-height:0;margin:0;border:0!important;background:none!important;box-shadow:none!important}
+#ux-quickbuild .qb-quick-vs .lab-im-face .hero-art:has(img.ready) .art-fallback{display:none}
+#ux-quickbuild .qb-quick-vs .lab-im-face img{width:100%;height:100%;object-fit:contain!important;filter:drop-shadow(1.2px 0 0 #000) drop-shadow(-1.2px 0 0 #000) drop-shadow(0 1.2px 0 #000) drop-shadow(0 -1.2px 0 #000)}
+#ux-quickbuild [data-qb-primary]{background:var(--game-active);color:var(--game-active-text);border-color:var(--game-active)}
+#ux-quickbuild .ux-dialog-footer .qb-command{min-height:44px}
+@media(max-width:560px){#ux-quickbuild .ux-dialog-footer{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ux-quickbuild .ux-dialog-footer [data-qb-primary]{grid-column:1/-1;order:-1}}
+:is(#profile,#builder) .qb-root .lab-im-enemies .lab-im-quick{min-height:44px;padding-inline:14px}
+
+/* Compare: one row per ability pair, tops aligned (owner request 2026-12-15). */
+#compare .ux-compare-table tr.ux-cmp-ability td{vertical-align:top}
+#compare .ux-compare-table tr.ux-cmp-ability th{vertical-align:top}
+#compare .ux-compare-table tr.ux-cmp-ability .ability{border-bottom:0;padding:4px 0}
+
+/* Compare row labels: in-game icon only; the word stays for screen readers (owner request 2026-12-15). */
+#compare .ux-compare-table th .ux-cmp-label{display:inline-flex;justify-content:center;width:100%}
+#compare .ux-compare-table th .ux-cmp-icon{width:30px;height:30px;color:var(--game-title,#e8dcc4)}
+#compare .ux-compare-table th .ux-cmp-word{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.art-disabled #compare .ux-compare-table th .ux-cmp-word{position:static!important;width:auto;height:auto;clip:auto}
+#compare .ux-compare-table th{width:14%}
+#compare .ux-compare-table td{width:43%}
+/* Need filter on Items: same cards, empty colour columns dropped (owner request 2026-12-15). */
+#itemGrid.is-need .ux-shop-col:not(:has(.ux-shop-tile)){display:none}
+/* Compare icon labels are buttons that open the shared tooltip; no button chrome. */
+#compare .ux-compare-table th button.ux-cmp-label{background:none;border:0;box-shadow:none;padding:4px;min-height:44px;min-width:44px;cursor:help;color:inherit;align-items:center}
+#compare .ux-compare-table th button.ux-cmp-label:hover .ux-cmp-icon{color:var(--zip-brass,#bca477)}
+/* Name-only tooltip (Compare row icons): just the label, no divider or spare space. */
+#companion-item-tooltip.is-name-only{padding:8px 12px;min-width:0;width:auto}
+#companion-item-tooltip.is-name-only .tip-head{border:0;margin:0;padding:0}
+#companion-item-tooltip.is-name-only h3{margin:0;font-size:.95rem}
+/* Quick build: Popular builds source line. */
+#ux-quickbuild .qb-quick-source{margin:6px 0 0;font-size:.75rem;color:var(--muted)}
+/* Compare names: a down arrow beside each name shows it opens the hero list (owner request 2026-12-15). */
+#compare .ux-cmp-name{flex-direction:row;justify-content:center;gap:10px}
+#compare .ux-cmp-caret{flex:none;width:12px;height:12px;border-right:3px solid var(--zip-brass,#bca477);border-bottom:3px solid var(--zip-brass,#bca477);transform:translateY(-3px) rotate(45deg)}
+#compare .ux-cmp-name:hover .ux-cmp-caret{border-color:#f2ede2}
+/* Compare face-off (owner request 2026-12-15): the left side is mirrored so it fills its half like the
+   right one — scene art and hero both flipped, the hero facing the VS. Bigger name plates. */
+#compare .ux-cmp-bg.is-left img{scale:-1 1}
+#compare .ux-cmp-fig.is-left img{scale:-1 1}
+#compare .ux-cmp-plate{--plate-base:clamp(96px,13vw,170px)}
+@media(max-width:520px){#compare .ux-cmp-plate{--plate-base:84px}}
+#compare .ux-cmp-caret{width:clamp(10px,1.1vw,18px);height:clamp(10px,1.1vw,18px);border-width:0 clamp(2px,.25vw,4px) clamp(2px,.25vw,4px) 0}
+@media(max-width:520px){#compare .ux-cmp-plate{--plate-base:70px}#compare .ux-cmp-name{gap:6px;padding-inline:4px}}
+
+/* Sticky hero bar (owner choice 2026-12-16): slim name plate + the four hero tabs, after the portrait card scrolls away. */
+.lab-hero-sticky{position:fixed;top:0;z-index:40;display:grid;gap:6px;padding:8px 0;background:#141311;box-shadow:0 6px 18px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .16s ease,transform .16s ease,visibility 0s .16s}
+.lab-hero-sticky.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .16s ease,transform .16s ease}
+.lab-hero-sticky .lab-hero-sticky-plate.lab-bp-choice{--ph:72px;display:flex;width:100%;min-width:0;margin:0;padding-left:20px!important}
+#profile .lab-hero-sticky .tabbar.lab-hero-sticky-tabs{margin:0}
+#profile .lab-hero-sticky .tabbar.lab-hero-sticky-tabs button{min-height:40px}
+:is(html,body):has(#profile:not([hidden])){scroll-padding-top:calc(var(--hero-sticky-h,0px) + 8px)}
+@media(max-width:760px){
+  .lab-hero-sticky{padding:6px 8px}
+  .lab-hero-sticky .lab-hero-sticky-plate.lab-bp-choice{--ph:56px;padding-left:12px!important}
+  #profile .lab-hero-sticky .tabbar.lab-hero-sticky-tabs button{min-height:44px;padding:0 4px;font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.lab-hero-sticky,.lab-hero-sticky.is-on{transform:none;transition:opacity .12s ease,visibility 0s}}
+
+/* Minimap hero heads about 15% bigger everywhere they appear (owner request 2026-12-16).
+   Matches by the image's art key, so every inline hero head (Quick Buy, Build planner, Team builder,
+   Learn, dialogs) grows together; nav glyphs are not hero heads and are unchanged.
+   zoom scales the whole face box (layout included); the outer face only, so nothing doubles up. */
+:is(.mb-slot,.mb-face,.lab-im-face,.tb-face,.hb-portrait):has(img[data-art^="hero-minimap:"]):not(:is(.mb-slot,.mb-face,.lab-im-face,.tb-face,.hb-portrait) *){zoom:1.15}
+/* Empty enemy slots (+) match the bigger faces beside them. */
+.mb-team>.mb-slot:not(:has(img[data-art^="hero-minimap:"])){zoom:1.15}
+/* Phone/desktop trim (owner request 2026-12-16).
+   Heroes: no search row, legend or Gallery/Index row; Filters sits on the title row beside the count. */
+#heroes #heroFilters{display:none!important}
+#heroes .lab-hero-title{display:flex;align-items:center;gap:10px}
+#heroes .lab-hero-title>#filterToggle{display:inline-flex;align-items:center;margin-inline-start:auto;min-height:40px;padding:8px 16px;font-size:.8rem}
+#heroes .lab-hero-title>#filterToggle+#heroCount{margin-inline-start:0}
+/* Filter by need on phones: one compact 4 x 2 block, everything visible, no sideways scroll. */
+@media(max-width:480px){
+  :is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs,#ux-quickbuild .qb-quick-needs){grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  #items .lab-needs>.lab-kicker{display:none}
+  :is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs,#ux-quickbuild .qb-quick-needs) .lab-need{min-height:64px;padding:6px 2px;gap:4px;font-size:.6rem;line-height:1.1;letter-spacing:.02em}
+  :is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs,#ux-quickbuild .qb-quick-needs) .lab-need .native-filter-glyph{width:26px;height:26px}
+}
+/* Learn contents: one page scroll, never a box that scrolls inside the page. Phone summary names the lesson. */
+#learn .zip-toc,#learn .hb-toc{max-height:none!important;overflow:visible!important}
+#learn .lab-contents>summary .lab-contents-current,#learn .lab-contents>summary .lab-contents-all{display:none}
+@media(max-width:760px){
+  #learn .lab-contents>summary{display:flex;align-items:center;gap:8px}
+  #learn .lab-contents>summary .lab-contents-label{display:none}
+  #learn .lab-contents>summary .lab-contents-current{display:inline;text-transform:none;letter-spacing:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #learn .lab-contents>summary .lab-contents-all{display:inline;margin-inline-start:auto;opacity:.65;flex:none}
+}
+
+/* Item Details dialog: the item's own in-game numbers, grouped like the in-game shop tooltip. */
+#itemDialogBody .item-sec{clear:both;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--game-frame,#3a3631)}
+#itemDialogBody .item-sec h3{margin:0 0 6px;font:800 .82rem/1 var(--game-head,inherit);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#itemDialogBody .item-sec-active h3{color:#e9c46a}
+#itemDialogBody .item-sec p{margin:0 0 10px;line-height:1.45}
+#itemDialogBody .item-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0}
+#itemDialogBody .item-stats>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:3px;padding:8px 10px;border-radius:4px;background:rgba(255,255,255,.04);border:1px solid var(--game-frame,#3a3631)}
+#itemDialogBody .item-stats dt{font-size:.8rem;color:var(--muted);line-height:1.25}
+#itemDialogBody .item-stats dd{margin:0;font-weight:800;font-size:1.15rem;color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap}
+#itemDialogBody .item-scale{font-size:.72rem;font-weight:700;color:#c9a2f2;margin-left:4px}
+#itemDialogBody .item-links{flex-wrap:wrap}
+#itemDialogBody .item-dialog-foot{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center;margin-top:18px;font-size:.85rem}
+
+/* + on every Build tab shop card (owner request 2026-12-17), same corner button as Suggested items; front only. */
+:is(#profile,#builder) .bp-shop-cell{position:relative;display:block;min-width:0}
+:is(#profile,#builder) .bp-shop-cell>.ux-shop-tile{width:100%}
+:is(#profile,#builder) .bp-shop-cell:has(>.ux-shop-tile:is(.is-flipped,.is-in-build,[aria-pressed=true])) .bp-shop-add{display:none}
+
+/* Ability upgrades: T1/T2/T3 lines under each ability card, in the game's own words.
+   Subgrid keeps the cream bands and the upgrade lists lined up across a row of cards. */
+#profile .proto-ability-cards{grid-auto-rows:auto}
+#profile .proto-ability-cards>.ability:has(.proto-ability-upgrades){grid-row:span 2;display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:0}
+#profile .proto-ability-upgrades{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;text-align:left}
+#profile .proto-ability-upgrades li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:10px;padding:7px 10px;border-radius:3px;background:rgba(233,223,203,.05);border:1px solid #e9dfcb26;font-size:.9rem;line-height:1.35;color:var(--fg);overflow-wrap:break-word}
+#profile .proto-ability-upgrades .ab-tier{min-width:2.2em;padding:3px 5px;border-radius:2px;background:var(--ab-line);color:#292622;font:800 .78rem/1 var(--game-head,inherit);letter-spacing:.04em;text-align:center}
+@media(max-width:760px){#profile .proto-ability-upgrades li{font-size:.95rem}}
