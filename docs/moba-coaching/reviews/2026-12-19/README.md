@@ -1,5 +1,7 @@
 # Five games, four decisions
 
+**Follow-up.** [When should you leave a push?](PUSH-REVIEW.md) compares two decisions in game D with 18 human matches. [Try the offline exercise](practice.html) before reading the outcomes.
+
 December 19, 2026 · Unofficial Deadlock coaching review
 
 **Practice deciding when to leave a push.** In two losses the learner stayed deep in the opposing base without nearby support, died and had little time left to defend. In the second loss the learner still led the lobby in souls at the finish. More farm alone would have missed the problem.
