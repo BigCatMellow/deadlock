@@ -1,4 +1,8 @@
-# Current coaching checkpoint — December 15, 2026
+# Coaching checkpoint — December 19, 2026
+
+[December 19 match review](reviews/2026-12-19/README.md) adds five private bot games to the December 15 discussion. Practice recognizing when to leave a push across heroes. The player’s intent and independent execution in a fresh situation remain unverified. The original exercise below is still unanswered.
+
+## December 15 session
 
 Status: paused at the learner's request to preserve the material. Resume from the current exercise below.
 
