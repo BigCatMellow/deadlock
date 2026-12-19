@@ -1,5 +1,7 @@
 # Five games, four decisions
 
+[Anticipation study](ANTICIPATION.md) and [six offline forecasts](forecast.html) test which defenders can arrive in the next 15 seconds across 39 human matches.
+
 **Follow-up.** [When should you leave a push?](PUSH-REVIEW.md) compares two decisions in game D with 18 human matches. [Try the offline exercise](practice.html) before reading the outcomes.
 
 December 19, 2026 · Unofficial Deadlock coaching review

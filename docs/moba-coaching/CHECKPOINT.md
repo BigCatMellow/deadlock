@@ -1,5 +1,7 @@
 # Coaching checkpoint — December 19, 2026
 
+[Forecast practice](reviews/2026-12-19/forecast.html) hides defenders until the learner predicts an arrival. Use the [anticipation study](reviews/2026-12-19/ANTICIPATION.md) to distinguish forecasting from the choice to stay or leave. Independent performance is still unverified.
+
 [Push review and practice](reviews/2026-12-19/PUSH-REVIEW.md) compares two decisions from the same game. Ask the learner to name an achievable gain and a way back to support before revealing the outcome. Track the next five games separately from the worked examples.
 
 [December 19 match review](reviews/2026-12-19/README.md) adds five private bot games to the December 15 discussion. Practice recognizing when to leave a push across heroes. The player’s intent and independent execution in a fresh situation remain unverified. The original exercise below is still unanswered.

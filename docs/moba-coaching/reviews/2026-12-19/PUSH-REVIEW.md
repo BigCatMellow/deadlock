@@ -1,5 +1,7 @@
 # When should you leave a push?
 
+[Follow-up on anticipation](ANTICIPATION.md) checks what warning a player could have before opponents reached the area.
+
 [Try the two decisions first](practice.html) · [Five-game review](README.md) · [Entry data](entries.csv) · [Contact data](contacts.csv)
 
 Download the exercise with **Download raw file** and open it locally. Before revealing the next 45 seconds, pick a route and name one observation that could change your decision. The diagrams show both teams after the fact. In play, replace any hidden defender with uncertainty.
