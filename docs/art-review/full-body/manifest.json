@@ -1,0 +1,1195 @@
+{
+  "credit": "Unofficial AI-assisted review set. Valve Corporation. Source cutouts via Lovely and Deadlock Wiki, models via Deadlock API. No production approval implied.",
+  "margins": "Pixels to alpha >= 128 from left, top, right, bottom",
+  "edgeRuns": "Longest contiguous alpha >= 128 along top, bottom, left, right bounding lines",
+  "heroes": [
+    {
+      "hero": "abrams",
+      "size": [
+        1163,
+        1352
+      ],
+      "margins": [
+        71,
+        25,
+        62,
+        14
+      ],
+      "edgeRuns": [
+        11,
+        17,
+        7,
+        10
+      ],
+      "name": "Abrams",
+      "src": "cutouts/abrams.png",
+      "ref": "reference/abrams.webp",
+      "note": "The revolver and book frame a new stride. The long coat and two-tone shoes follow the model.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/abrams/abrams/hero_select.glb",
+      "originalSHA256": "a7d5f18656635dec126e45298a4f91506cf3c3758c95553126f9817bd9c4051f",
+      "modelSHA256": "2452120f25ab56927d1a079b36f1365f708965c5b3843c5f90f1e4c78777b03a",
+      "cutoutSHA256": "60671574ffe32f3bcb9975f65ff7357f33d986aca27d0d12be4c11f1bbc43c25"
+    },
+    {
+      "hero": "apollo",
+      "size": [
+        1536,
+        1024
+      ],
+      "margins": [
+        132,
+        3,
+        180,
+        16
+      ],
+      "edgeRuns": [
+        2,
+        1,
+        1,
+        10
+      ],
+      "name": "Apollo",
+      "src": "cutouts/apollo.png",
+      "ref": "reference/apollo.webp",
+      "note": "The rapier reaches a point. The rear leg now extends farther back than in the source.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/fencer/fencer/hero_select.glb",
+      "originalSHA256": "bc5fec713bb5b838977f05b8e2fabea3ea5a77cfcb771ff466a168afc7427951",
+      "modelSHA256": "c653cc0a460a9cd60b35ebc936454e8a156991dcc643a14aa8562795a75f363d",
+      "cutoutSHA256": "8630532b15895f7d18ef529f1f84e9715742ce7e06f4b56d17e74d4f70ceae16"
+    },
+    {
+      "hero": "baba",
+      "size": [
+        1268,
+        1240
+      ],
+      "margins": [
+        137,
+        5,
+        145,
+        15
+      ],
+      "edgeRuns": [
+        6,
+        2,
+        8,
+        4
+      ],
+      "name": "Baba",
+      "src": "cutouts/baba.png",
+      "ref": "reference/baba.webp",
+      "note": "The bench has two jointed legs. The birds partly obscure the seat and the left joint.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/baba/baba/hero_select.glb",
+      "originalSHA256": "d2d7a66e7ed0a57b4b3b1572076c8594fe9e6cbf7dec7f14ed4a7fd31f91791f",
+      "modelSHA256": "44af70a464f4f6b237df5b0be2bb59683b3a9d0f612dc06ad17535f0d0cccda6",
+      "cutoutSHA256": "f66bcdba8272247227266a7e946ff4aa7be5eef5aa73dc3e99e1f81a1adcdae0"
+    },
+    {
+      "hero": "bebop",
+      "size": [
+        1136,
+        1384
+      ],
+      "margins": [
+        136,
+        27,
+        52,
+        23
+      ],
+      "edgeRuns": [
+        12,
+        23,
+        8,
+        4
+      ],
+      "name": "Bebop",
+      "src": "cutouts/bebop.png",
+      "ref": "reference/bebop.webp",
+      "note": "The right arm ends in a spiked weight. The hardware and numeral have been redrawn.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_staging/bebop/bebop/hero_select.glb",
+      "originalSHA256": "4154540fe7815eeab2df61f8a28f9c52d60da3bb170f8d9926c5c1c4eb8814d4",
+      "modelSHA256": "a0353cea920e9fffe91c01fd43e8a2fa24b9e2df1afc8ca18767361f05a2ea74",
+      "cutoutSHA256": "a72522e7973d3882543f8cc8ad7bdbd6fc407538f62bfb592beed84320ab72c0"
+    },
+    {
+      "hero": "billy",
+      "size": [
+        1024,
+        1536
+      ],
+      "margins": [
+        21,
+        9,
+        44,
+        15
+      ],
+      "edgeRuns": [
+        32,
+        37,
+        3,
+        5
+      ],
+      "name": "Billy",
+      "src": "cutouts/billy.png",
+      "ref": "reference/billy.webp",
+      "note": "Both horns and the hand weapon are visible. The horn curves differ from the model.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/punkgoat/punkgoat/hero_select.glb",
+      "originalSHA256": "f9060e1078332d434c770908d2335947fec4ac276d776cc13e3718b97000cdf6",
+      "modelSHA256": "ea8db35d9c35a7822f17894942bce37bb42424f82c879bae6c13da86b48353d2",
+      "cutoutSHA256": "ce10e494842324d999b733b8d878f936b60c202b9fd5dcc941aa4814b9058c54"
+    },
+    {
+      "hero": "calico",
+      "size": [
+        1024,
+        1536
+      ],
+      "margins": [
+        158,
+        4,
+        153,
+        12
+      ],
+      "edgeRuns": [
+        5,
+        21,
+        2,
+        4
+      ],
+      "name": "Calico",
+      "src": "cutouts/calico.png",
+      "ref": "reference/calico.webp",
+      "note": "The cat stays on her shoulder. The trouser cuffs, heels and coat lining follow the model.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_staging/nano/nano_v2/nano/hero_select.glb",
+      "originalSHA256": "93ce8330cd01408afd9bdb42c14c4d9892312df52376d5d4e1aab7e9a18e3e70",
+      "modelSHA256": "e8758f5fa803f73328a7c0bfe72384cb42dc49e6165e524e5eec3ed79cdb3376",
+      "cutoutSHA256": "d0dda784bf89691d67bfe3530a8a5c8920ef5608294ad6f8a9e5387d82985102"
+    },
+    {
+      "hero": "celeste",
+      "size": [
+        1024,
+        1536
+      ],
+      "margins": [
+        41,
+        14,
+        57,
+        11
+      ],
+      "edgeRuns": [
+        5,
+        13,
+        19,
+        2
+      ],
+      "name": "Celeste",
+      "src": "cutouts/celeste.png",
+      "ref": "reference/celeste.webp",
+      "note": "The patterned tights and boots follow the model. The skirt and wand glow have been reinterpreted.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/unicorn/unicorn/hero_select.glb",
+      "originalSHA256": "712a232ca6f0406d44710fe1cfeaae08d8441907a16b14e10a81a474f76a12c2",
+      "modelSHA256": "c509d6f247426354f033c5e2f131f381cbc9da5b819937c9552610dc55c68d48",
+      "cutoutSHA256": "b82567bd74f63ecb74200f565764f133d487401d7315009e97e8e87478d941e8"
+    },
+    {
+      "hero": "deadman-danny",
+      "size": [
+        1265,
+        1244
+      ],
+      "margins": [
+        32,
+        4,
+        184,
+        8
+      ],
+      "edgeRuns": [
+        5,
+        11,
+        6,
+        15
+      ],
+      "name": "Deadman Danny",
+      "src": "cutouts/deadman-danny.png",
+      "ref": "reference/deadman-danny.webp",
+      "note": "The boots and jetpack read clearly. The new legs change the original compact flight silhouette.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/deadpack/deadpack/hero_select.glb",
+      "originalSHA256": "da987ce0a79cf2e04a4044ed56c71c32968fc1855d8ded187599d6931b690c2f",
+      "modelSHA256": "56e26d30c5782619335c95cf9f71795beca0a810a0db99fe7bce9e7f3eb32cc2",
+      "cutoutSHA256": "54eb230b49cdea5be729413fd1765a03723c8daac7a4bb1040d6833be2094a5a"
+    },
+    {
+      "hero": "drifter",
+      "size": [
+        1402,
+        1122
+      ],
+      "margins": [
+        204,
+        9,
+        204,
+        10
+      ],
+      "edgeRuns": [
+        34,
+        31,
+        16,
+        15
+      ],
+      "name": "Drifter",
+      "src": "cutouts/drifter.png",
+      "ref": "reference/drifter.webp",
+      "note": "The torn knee and flared boot tops follow the model. The cap and claws have sharper contours.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/drifter/drifter/hero_select.glb",
+      "originalSHA256": "97aee4f292575e45c61faf1a5fce42788d28e992e4bfaedf9d308cd59ae3a8f9",
+      "modelSHA256": "2c3d425e3cc5a6fd9d1bd697ca7428440073edd38aa639a0b9988f6119ab355f",
+      "cutoutSHA256": "3269a1aed14c1a6eda45d385a7f0add027eaf382489b006bde103b878fd1a138"
+    },
+    {
+      "hero": "dynamo",
+      "size": [
+        1096,
+        1435
+      ],
+      "margins": [
+        160,
+        6,
+        119,
+        22
+      ],
+      "edgeRuns": [
+        20,
+        44,
+        16,
+        9
+      ],
+      "name": "Dynamo",
+      "src": "cutouts/dynamo.png",
+      "ref": "reference/dynamo.webp",
+      "note": "The pistol and tiny feet now fit. The glowing head floats separately, as in the splash.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/dynamo/dynamo/hero_select.glb",
+      "originalSHA256": "d51377e30c3d71edcd913c329c1dd2d5ecf5e240272cb210245dba3c1b96c6dd",
+      "modelSHA256": "f1e88c23b31c153a0b8130185aaccb4d5100968d3a5114446eb529d9d75198e4",
+      "cutoutSHA256": "7a4d9f884e88791b82e1299875d64473350abab3cd83bea3cd904940c7198e52"
+    },
+    {
+      "hero": "graves",
+      "size": [
+        1024,
+        1536
+      ],
+      "margins": [
+        117,
+        10,
+        193,
+        29
+      ],
+      "edgeRuns": [
+        11,
+        40,
+        8,
+        3
+      ],
+      "name": "Graves",
+      "src": "cutouts/graves.png",
+      "ref": "reference/graves.webp",
+      "note": "The layered hem, dark tights and heavy boots follow the model. The backpack reads differently from this angle.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/necro/necro/hero_select.glb",
+      "originalSHA256": "5398281ca03fb50f7523027d6dd0410487f502bb570617eb82f30d5b14ff106b",
+      "modelSHA256": "c9cf1b4c647f5c10d94b41a3d7975319a155d73987e62d7a5aa494e89f345cc3",
+      "cutoutSHA256": "bd5f8243f355e490fc1d2a64c3d8da1505199878f5831d9ee27575d9e55ba591"
+    },
+    {
+      "hero": "grey-talon",
+      "size": [
+        1024,
+        1536
+      ],
+      "margins": [
+        97,
+        12,
+        105,
+        19
+      ],
+      "edgeRuns": [
+        4,
+        61,
+        16,
+        57
+      ],
+      "name": "Grey Talon",
+      "src": "cutouts/grey-talon.png",
+      "ref": "reference/grey-talon.webp",
+      "note": "The bow and ghost bird fit inside the canvas. The braid, quiver and bow details differ from the source.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_staging/archer/archer/hero_select.glb",
+      "originalSHA256": "6d1cd94dbfda6e8babf2b1c6afeb0034dc5040ecd001756d782700dcc7e57233",
+      "modelSHA256": "67d0ba4030f8cff21f994e9c3bd56dbb9b5ed32c0e6e5da3767e796cfc09be3b",
+      "cutoutSHA256": "ab69510d621acf4e205f359eb88a2b83919e7da15f1667621888841ab2d1aedf"
+    },
+    {
+      "hero": "haze",
+      "size": [
+        1024,
+        1536
+      ],
+      "margins": [
+        118,
+        22,
+        124,
+        24
+      ],
+      "edgeRuns": [
+        24,
+        14,
+        9,
+        8
+      ],
+      "name": "Haze",
+      "src": "cutouts/haze.png",
+      "ref": "reference/haze.webp",
+      "note": "Both muzzles are visible. The trouser shape and holsters are more pronounced than in the model.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_staging/haze/haze/hero_select.glb",
+      "originalSHA256": "ca9e3f1dcc908b601d2609ad9e682e43efa56304d13e4c50ef0bd17744791a75",
+      "modelSHA256": "386f471f2d048b781b6d8441730bfd321b2c2bfc24c1406d148929b990dd6748",
+      "cutoutSHA256": "6358e2019ea5ae88aee38f67b1eb067d9b904cdd1197e4155be6dcbab4d5354a"
+    },
+    {
+      "hero": "holliday",
+      "size": [
+        1170,
+        1344
+      ],
+      "margins": [
+        86,
+        46,
+        74,
+        26
+      ],
+      "edgeRuns": [
+        6,
+        6,
+        9,
+        1
+      ],
+      "name": "Holliday",
+      "src": "cutouts/holliday.png",
+      "ref": "reference/holliday.webp",
+      "note": "The wide stance, rope and tall boots follow the model. The holster has been redrawn.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_staging/astro/astro/hero_select.glb",
+      "originalSHA256": "525a55afb2695e55bf72288880ba8afce95c1afa60bc9a9c8555587c432923bd",
+      "modelSHA256": "30ff96f67d01099bc2433b12acb9e8a765137f378e4caf2aa0bed6dc34aad0dd",
+      "cutoutSHA256": "15401d33f77a3808324227d5619e6654a5add96dfa0baf9cf23763aa166e4bf7"
+    },
+    {
+      "hero": "infernus",
+      "size": [
+        1385,
+        1136
+      ],
+      "margins": [
+        193,
+        24,
+        221,
+        14
+      ],
+      "edgeRuns": [
+        9,
+        4,
+        6,
+        4
+      ],
+      "name": "Infernus",
+      "src": "cutouts/infernus.png",
+      "ref": "reference/infernus.webp",
+      "note": "The pointed hand stays prominent. The trailing leg extends farther than in the original pose.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/inferno/inferno/hero_select.glb",
+      "originalSHA256": "d9a247fd772eefb9948cd31c4b2bc82c54abd6e1432e35109e08da31cd8c745f",
+      "modelSHA256": "255a0d8b2cba85fdd019dc6202a96a3da245d6058b68eb17ef05aafcc0472d1f",
+      "cutoutSHA256": "4d123b87e31468ef9c0cd5f433a1f3cc4c53f810e58701ed195c9df465ac4ede"
+    },
+    {
+      "hero": "ivy",
+      "size": [
+        1281,
+        1228
+      ],
+      "margins": [
+        26,
+        13,
+        25,
+        14
+      ],
+      "edgeRuns": [
+        4,
+        4,
+        6,
+        3
+      ],
+      "name": "Ivy",
+      "src": "cutouts/ivy.png",
+      "ref": "reference/ivy.webp",
+      "note": "Both wing tips, segmented tail and clawed feet are visible. The new face and wing contours differ from the original.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/ivy/ivy/hero_select.glb",
+      "originalSHA256": "bd6f950a0d6674650895e9dd26aa707feedc91a22b58d06ca19522a789aecbb5",
+      "modelSHA256": "f24779703de9106e47f4c6e231108a5e7611819dae4dbd9ee731591fbcf74263",
+      "cutoutSHA256": "2ef60a6095dce8fd790fc80c5ca106ec552a1e79cb87425a94b19e0bf0ac6fe5"
+    },
+    {
+      "hero": "kelvin",
+      "size": [
+        1086,
+        1448
+      ],
+      "margins": [
+        136,
+        13,
+        110,
+        17
+      ],
+      "edgeRuns": [
+        4,
+        7,
+        27,
+        16
+      ],
+      "name": "Kelvin",
+      "src": "cutouts/kelvin.png",
+      "ref": "reference/kelvin.webp",
+      "note": "The bedroll and fur boots follow the model. The original cold blue light has softened.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_staging/kelvin_v2/kelvin/hero_select.glb",
+      "originalSHA256": "228d754144e1fcf345bdccc61d4ac2dacf98a4b85a9f1206a02746d4d7f70078",
+      "modelSHA256": "e6bf35efbf8e85f56f89651bb64777d6a9df33b521331477f2c7c1ae871dee0c",
+      "cutoutSHA256": "941daf9cfd7f4b5ad65f237cf1adb0cd363fd3a3934701a67f98b5a3ebba7136"
+    },
+    {
+      "hero": "lady-geist",
+      "size": [
+        1024,
+        1536
+      ],
+      "margins": [
+        165,
+        11,
+        147,
+        11
+      ],
+      "edgeRuns": [
+        1,
+        15,
+        8,
+        14
+      ],
+      "name": "Lady Geist",
+      "src": "cutouts/lady-geist.png",
+      "ref": "reference/lady-geist.webp",
+      "note": "The long split skirt and heels follow the model. The pistol is now visible behind the green hand.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/geist/geist/hero_select.glb",
+      "originalSHA256": "839bb3edcbab2c2f894d98b9ec35868f0844d1fa2695c73421ae77f756ae35ab",
+      "modelSHA256": "7a139191160886c13a8eaf9b2003ea76ed856ed7f1604b6f2f12aaef0dd7d597",
+      "cutoutSHA256": "c7305fd2f08d4769be27382174ae0655509971f57dea5a22b79ed6f29c19984f"
+    },
+    {
+      "hero": "lash",
+      "size": [
+        1290,
+        1219
+      ],
+      "margins": [
+        56,
+        6,
+        88,
+        25
+      ],
+      "edgeRuns": [
+        10,
+        24,
+        19,
+        1
+      ],
+      "name": "Lash",
+      "src": "cutouts/lash.png",
+      "ref": "reference/lash.webp",
+      "note": "Both boots are complete. The gauntlet and belt gear have been reinterpreted.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/lash/lash/hero_select.glb",
+      "originalSHA256": "3bf6903265e05c648ff1187cb2af54aabb3c2915cc83cf8b34b9e583cd9f8343",
+      "modelSHA256": "a5ca6995c039233f0b4725118786bdc32ced23c13547e5c47a0d0e2292f35c00",
+      "cutoutSHA256": "5cf15d0ca9307709fe0e261ff6f37313b32b27a0f2eddeb3f0b1b22f00b6a74c"
+    },
+    {
+      "hero": "mcginnis",
+      "size": [
+        1130,
+        1392
+      ],
+      "margins": [
+        28,
+        22,
+        13,
+        15
+      ],
+      "edgeRuns": [
+        2,
+        12,
+        7,
+        3
+      ],
+      "name": "McGinnis",
+      "src": "cutouts/mcginnis.png",
+      "ref": "reference/mcginnis.webp",
+      "note": "The gun has a slotted housing and projecting barrels. The yellow flap, wider trousers and cuffs follow the model.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/mcginnis/mcginnis/hero_select.glb",
+      "originalSHA256": "10a17fd00963e6c782ae6a6c37c3486b0ed04634593e8f8c0e9161b2c7bc564e",
+      "modelSHA256": "a439be09ae8acfd9726c7107c6d45edb1e05d17936b09d0b6b869d9925815a3c",
+      "cutoutSHA256": "23ef9307ef72c892ff7b0b1da172bbc03966e474a7646612c4bcc9433eb8086f"
+    },
+    {
+      "hero": "mina",
+      "size": [
+        1024,
+        1536
+      ],
+      "margins": [
+        120,
+        8,
+        152,
+        15
+      ],
+      "edgeRuns": [
+        1,
+        28,
+        3,
+        2
+      ],
+      "name": "Mina",
+      "src": "cutouts/mina.png",
+      "ref": "reference/mina.webp",
+      "note": "The parasol, red bats and coat tails are visible. The wing-like hem differs slightly from the model.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/vampirebat/vampirebat/hero_select.glb",
+      "originalSHA256": "3a003c3013b0ba1cbb56f86cc9dabd0b76cd7161ac9ccb4d8b3a9c484e33d11f",
+      "modelSHA256": "870621c59ea3ff2b1267dfd87ec7dec62a58ffe5153855eab60bcc155b169690",
+      "cutoutSHA256": "f3d5fe0d0f2d6595d2a24612a40364699eb596d3d9a7e08640c749d0a77a3559"
+    },
+    {
+      "hero": "mirage",
+      "size": [
+        972,
+        1619
+      ],
+      "margins": [
+        169,
+        9,
+        157,
+        13
+      ],
+      "edgeRuns": [
+        17,
+        42,
+        4,
+        15
+      ],
+      "name": "Mirage",
+      "src": "cutouts/mirage.png",
+      "ref": "reference/mirage.webp",
+      "note": "The upper muzzle and tall boots are complete. The sash and layered trouser folds have been redrawn.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_staging/mirage_v2/mirage/hero_select.glb",
+      "originalSHA256": "90be32b98b99d51daf729d70b9087e66618431b8ab1bf7a6c6d77d8b66f9b250",
+      "modelSHA256": "45609ad6303f66ff25b4aef0630bdf92c8ecf76b4e59bcf818b50706de90ac6e",
+      "cutoutSHA256": "da70c3b0c7dd4d0eb0b74a7f41a20c37ed256a11dc3e0ad460526f08937fba11"
+    },
+    {
+      "hero": "mo-krill",
+      "size": [
+        1402,
+        1122
+      ],
+      "margins": [
+        106,
+        11,
+        37,
+        18
+      ],
+      "edgeRuns": [
+        6,
+        10,
+        16,
+        9
+      ],
+      "name": "Mo & Krill",
+      "src": "cutouts/mo-krill.png",
+      "ref": "reference/mo-krill.webp",
+      "note": "Both characters remain in the same diving pose. The rider and small equipment details merit a close look.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_staging/digger/digger/hero_select.glb",
+      "originalSHA256": "c26d11824e8d063918edf747ec9d9b4c367bf5d3af46d683ddc4a58b344578d8",
+      "modelSHA256": "aaf111661c031595763ab19004d86432b47ca9d10b083b71be6f2998bc28044f",
+      "cutoutSHA256": "0298957ae80f5acb35a603ffa97ab46b58836646513b071f6b577c79a55bd7f4"
+    },
+    {
+      "hero": "nurse-harrow",
+      "size": [
+        1024,
+        1536
+      ],
+      "margins": [
+        33,
+        13,
+        101,
+        15
+      ],
+      "edgeRuns": [
+        8,
+        28,
+        1,
+        2
+      ],
+      "name": "Nurse Harrow",
+      "src": "cutouts/nurse-harrow.png",
+      "ref": "reference/nurse-harrow.webp",
+      "note": "The lower dress follows the model. The warm lighting and case retain the splash palette.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/nurse/nurse/hero_select.glb",
+      "originalSHA256": "c3a29182bc356b519ef03dc60d0147da7d904b80411c0f440728cf0fab4732bb",
+      "modelSHA256": "d102c0ef187ce847ed3377f8ab771becf54ffae01cc6b1118ed86939dedde1cb",
+      "cutoutSHA256": "b3ba7cc29507289dfbb78fa32f2f6fae12f5fabea0a9991733c89aca070c11f6"
+    },
+    {
+      "hero": "paige",
+      "size": [
+        1024,
+        1536
+      ],
+      "margins": [
+        143,
+        31,
+        81,
+        31
+      ],
+      "edgeRuns": [
+        10,
+        31,
+        17,
+        11
+      ],
+      "name": "Paige",
+      "src": "cutouts/paige.png",
+      "ref": "reference/paige.webp",
+      "note": "The pleated skirt, green socks and shoes follow the model. Book edges and magical details have shifted.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/bookworm/bookworm/hero_select.glb",
+      "originalSHA256": "1e3547d81895a702ce510a05879a4846fe6705bef44e70a953400ca0443ee67d",
+      "modelSHA256": "ad98b8a72d8303137d1bbf7c0895725c4fdc1005b51955e7eb922ee31f385c12",
+      "cutoutSHA256": "2184ca6bc512e9d2e40ce0e6e81a623572cde81920b77708ad4fe9361d48ad2c"
+    },
+    {
+      "hero": "paradox",
+      "size": [
+        1198,
+        1313
+      ],
+      "margins": [
+        51,
+        9,
+        72,
+        22
+      ],
+      "edgeRuns": [
+        25,
+        5,
+        4,
+        9
+      ],
+      "name": "Paradox",
+      "src": "cutouts/paradox.png",
+      "ref": "reference/paradox.webp",
+      "note": "The long coat flares behind the legs. The airborne pose shortens its apparent length compared with the standing model.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_staging/chrono/chrono/hero_select.glb",
+      "originalSHA256": "ab912892f51dc7b95bd36b2a4e3a6758f50efc8e852c6bc3b5d06bdb453e79dc",
+      "modelSHA256": "33e3bbeeaf9b3bf032bf09eba32b55fa3d73b54364310a91cc0ff4b2fd92bfd3",
+      "cutoutSHA256": "12a996ab43eedcbda63e94870a914eadb809fd41d3a1ce20d06007c90f2c0b00"
+    },
+    {
+      "hero": "pocket",
+      "size": [
+        1170,
+        1344
+      ],
+      "margins": [
+        70,
+        17,
+        80,
+        19
+      ],
+      "edgeRuns": [
+        10,
+        50,
+        7,
+        20
+      ],
+      "name": "Pocket",
+      "src": "cutouts/pocket.png",
+      "ref": "reference/pocket.webp",
+      "note": "The weapon strap and case are complete. The scarf ends and coat have been reinterpreted.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/pocket/pocket/hero_select.glb",
+      "originalSHA256": "c36d0f8b95628e41bdcc55e00b856f7ed3ec6b3be658ade13d576d8d26079e37",
+      "modelSHA256": "f803d3712f0dd3f9b0b53e8a79791034670e4c07391c9d1fc1e25fb15bb2e298",
+      "cutoutSHA256": "04a99067d8206866c5e17d51e6240aa912f87b961942bc8cf32b3c61bf6debc5"
+    },
+    {
+      "hero": "rat-king",
+      "size": [
+        1317,
+        1194
+      ],
+      "margins": [
+        27,
+        11,
+        24,
+        20
+      ],
+      "edgeRuns": [
+        2,
+        1,
+        7,
+        1
+      ],
+      "name": "Rat King",
+      "src": "cutouts/rat-king.png",
+      "ref": "reference/rat-king.webp",
+      "note": "The chair comes from the splash. Its base and the seated tail are inferred because the model stands.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/ratking/ratking/hero_select.glb",
+      "originalSHA256": "bc30c3b48600367b01955ad903161905d89188b501e6ca74e6673c53139f34a5",
+      "modelSHA256": "f7660e43a5d67fa186f7aa885d6577f2053e2500fb1e9baca3293cdef18a4717",
+      "cutoutSHA256": "d9ad61389e65690c3286ee03b03425524afe2f816f99cfeec478b2f6e3e3d4e2"
+    },
+    {
+      "hero": "rem",
+      "size": [
+        1024,
+        1536
+      ],
+      "margins": [
+        51,
+        6,
+        83,
+        20
+      ],
+      "edgeRuns": [
+        7,
+        1,
+        7,
+        2
+      ],
+      "name": "Rem",
+      "src": "cutouts/rem.png",
+      "ref": "reference/rem.webp",
+      "note": "The raised prop and tail fit. The companions are retained from the splash, without the seasonal hat.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/familiar/familiar_wip/hero_select.glb",
+      "originalSHA256": "f9c5d9a540ae6a479fd638e5e64a32803239f29024c2f661cf148b8edace72a0",
+      "modelSHA256": "f486a890ffd6c2155c1320632d9e905da19a0a989eb2827d9ad2df0c2f4c4ec6",
+      "cutoutSHA256": "ef3ecb28f3644c8c86beebb0877e23961d6633438e930e82fb1d0ec551ca1e15"
+    },
+    {
+      "hero": "seven",
+      "size": [
+        1024,
+        1536
+      ],
+      "margins": [
+        46,
+        4,
+        86,
+        4
+      ],
+      "edgeRuns": [
+        5,
+        10,
+        5,
+        7
+      ],
+      "name": "Seven",
+      "src": "cutouts/seven.png",
+      "ref": "reference/seven.webp",
+      "note": "The headpiece, chains and boots are visible. The weapon and hanging details are reconstructed.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_staging/gigawatt_prisoner/gigawatt_prisoner/hero_select.glb",
+      "originalSHA256": "d750fac54d2eb2102acd25d0aad2c133e7904c804c0e29e8803b609d4b710a3f",
+      "modelSHA256": "39ab0376710e6e1568661593bdc5e7139e9c208f9736b28bfd17fda8e1d81000",
+      "cutoutSHA256": "ec9176acde6b4bbef75e765980cae6b62729222c20ed1247475960821ad81fea"
+    },
+    {
+      "hero": "shiv",
+      "size": [
+        1404,
+        1120
+      ],
+      "margins": [
+        31,
+        11,
+        35,
+        26
+      ],
+      "edgeRuns": [
+        6,
+        6,
+        5,
+        10
+      ],
+      "name": "Shiv",
+      "src": "cutouts/shiv.png",
+      "ref": "reference/shiv.webp",
+      "note": "The extended boot and sole complete the kick. The angle of the raised leg is inferred.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_staging/shiv/shiv/hero_select.glb",
+      "originalSHA256": "93824a92d61ebd95b8a1527c785092ae4b5e4ec52f05551565228158e1b5c233",
+      "modelSHA256": "c154da01bab2b033de31dfc724673d4de0547640c5484cfc6eac438d88fd61a6",
+      "cutoutSHA256": "269f125ab1b9184933935e8d8c0810d66ece3f0044ff0ac6b312bad4100b7263"
+    },
+    {
+      "hero": "silver",
+      "size": [
+        1179,
+        1334
+      ],
+      "margins": [
+        138,
+        16,
+        16,
+        72
+      ],
+      "edgeRuns": [
+        14,
+        12,
+        10,
+        17
+      ],
+      "name": "Silver",
+      "src": "cutouts/silver.png",
+      "ref": "reference/silver.webp",
+      "note": "The tail curls behind the crouch. The muzzle and boots are visible in the new pose.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/werewolf/werewolf/hero_select.glb",
+      "originalSHA256": "e0adc260a27566d3dd94398c6bafac1e41853be982ffa95f3e93f8d5e34d6f26",
+      "modelSHA256": "0f9ff6c67b18e1efe5f078ee7753ba74f4cbe772df1a4102cf7813588add84b5",
+      "cutoutSHA256": "58410ad73ec70afef854550a5a6aa0345d925daa80213bf9538b0b3b14bcb2ba"
+    },
+    {
+      "hero": "sinclair",
+      "size": [
+        1024,
+        1536
+      ],
+      "margins": [
+        148,
+        13,
+        244,
+        14
+      ],
+      "edgeRuns": [
+        4,
+        36,
+        9,
+        5
+      ],
+      "name": "Sinclair",
+      "src": "cutouts/sinclair.png",
+      "ref": "reference/sinclair.webp",
+      "note": "The wand, shoes and formal tails are complete. The dark coat retains the exaggerated shoulder line.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_staging/magician_v2/magician/hero_select.glb",
+      "originalSHA256": "0f9db3dd04faf7c9f59b3e735d0762fa2decc8e5ce2107163aec8eb333c13b85",
+      "modelSHA256": "4bce32491f9a2b67e419aee3b3cd598087e764814aad60ae2a82c82ad3226e32",
+      "cutoutSHA256": "68f91a07926f6a7bad2a69def7b3a75c8af34a230070cf2acbed4ca573061ee0"
+    },
+    {
+      "hero": "solomon",
+      "size": [
+        1197,
+        1314
+      ],
+      "margins": [
+        32,
+        11,
+        32,
+        9
+      ],
+      "edgeRuns": [
+        2,
+        5,
+        12,
+        15
+      ],
+      "name": "Solomon",
+      "src": "cutouts/solomon.png",
+      "ref": "reference/solomon.webp",
+      "note": "The lower robes frame the crossed legs. Individual chess pieces may differ from the original.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/chessmaster/chessmaster/hero_select.glb",
+      "originalSHA256": "749441596d0de658894a8e136a26ffd57ee2e3eb4fd5e77630f24945ea7edf78",
+      "modelSHA256": "c71b92630c62f06c4ab98ddc27e075cbe04a63479493e6bec735af6334e4c150",
+      "cutoutSHA256": "f5de165f4c5481b7c55507dc181a768b1d26c664f44616410ae824469b6a175f"
+    },
+    {
+      "hero": "the-doorman",
+      "size": [
+        1206,
+        1305
+      ],
+      "margins": [
+        64,
+        8,
+        80,
+        7
+      ],
+      "edgeRuns": [
+        15,
+        3,
+        8,
+        14
+      ],
+      "name": "The Doorman",
+      "src": "cutouts/the-doorman.png",
+      "ref": "reference/the-doorman.webp",
+      "note": "The key ring and extended shoe are visible. The back foot overlaps the other leg in flight.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/doorman_v2/doorman/hero_select.glb",
+      "originalSHA256": "a97671f62b3c5556702d87b27fc40dd1187d8590a18b0c185650fce5fa1695b0",
+      "modelSHA256": "721d77266ab069691d11babd3019f3280706615cdba44383801b4a4f86a1bd35",
+      "cutoutSHA256": "ed3744d225234ebda8eba7897fcddacb5fcf2277f00ee75b98e605b074fc69ff"
+    },
+    {
+      "hero": "venator",
+      "size": [
+        1136,
+        1385
+      ],
+      "margins": [
+        116,
+        20,
+        131,
+        17
+      ],
+      "edgeRuns": [
+        9,
+        15,
+        2,
+        6
+      ],
+      "name": "Venator",
+      "src": "cutouts/venator.png",
+      "ref": "reference/venator.webp",
+      "note": "The rear weapon, coat and boots now fit. The small equipment details differ from the model.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/priest/priest/hero_select.glb",
+      "originalSHA256": "c16b36f4cfe734b420139c5dbab86d28180349908d725c16e2b54ab8b1143c6d",
+      "modelSHA256": "3f1e2efb470321bf8157572048e8bebe78f43fe01c31914d1a697403c62bece3",
+      "cutoutSHA256": "d781e19550e4e7111829b2579ac6898ecea0e2f0de0d648a67f4977ebc0e5cd1"
+    },
+    {
+      "hero": "victor",
+      "size": [
+        1024,
+        1536
+      ],
+      "margins": [
+        263,
+        25,
+        241,
+        45
+      ],
+      "edgeRuns": [
+        12,
+        15,
+        9,
+        7
+      ],
+      "name": "Victor",
+      "src": "cutouts/victor.png",
+      "ref": "reference/victor.webp",
+      "note": "The heavy boots and trousers follow the model. The back-facing pose hides some of the gear.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/frank/frank/hero_select.glb",
+      "originalSHA256": "2cbf8960e3aa725fac64e915138c50113d16c25dfdde05861a403c4b9b2db48e",
+      "modelSHA256": "6e3faaa2b126ca4c413eab7b1d92add671c7c5444397f6c799c4b4ad1d61a6f1",
+      "cutoutSHA256": "45da2b3a23654de13e9a4798f52efd5c6e7f130dcc90a2524f4d41a65d70c025"
+    },
+    {
+      "hero": "vindicta",
+      "size": [
+        1308,
+        1203
+      ],
+      "margins": [
+        111,
+        15,
+        68,
+        15
+      ],
+      "edgeRuns": [
+        7,
+        8,
+        9,
+        6
+      ],
+      "name": "Vindicta",
+      "src": "cutouts/vindicta.png",
+      "ref": "reference/vindicta.webp",
+      "note": "The ragged hem and pale bare feet follow the model. The original rear-facing silhouette is retained.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_staging/hornet_v3/hornet/hero_select.glb",
+      "originalSHA256": "e006374e0f2fce15c956fd76e884a2e917b3689afa2e9458963572e880db369c",
+      "modelSHA256": "8938cc4cfcb1636a1c7b767acf69e72226af2bde407930aa7e7f90ae10e74d82",
+      "cutoutSHA256": "16521be30399affb9d0f132a3afc8349ab67e65df8d071940e8de9ebefe3a520"
+    },
+    {
+      "hero": "violet",
+      "size": [
+        1199,
+        1312
+      ],
+      "margins": [
+        41,
+        9,
+        120,
+        13
+      ],
+      "edgeRuns": [
+        3,
+        3,
+        23,
+        3
+      ],
+      "name": "Violet",
+      "src": "cutouts/violet.png",
+      "ref": "reference/violet.webp",
+      "note": "The brush arc, coat tails and boots fit. The model\u2019s separated prop was excluded.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/artist/artist/hero_select.glb",
+      "originalSHA256": "ad33c2f91ffb07c8e289afdc5d18cbae5783d5d30ab5f47b945ead7dda12e1c1",
+      "modelSHA256": "37c74c46630e5533e0b322633e63cfd96bdd60e342476b2bd2606110b6203ece",
+      "cutoutSHA256": "9cf47cf0cc6fed0f563b9520994b8309ced2eeee8fc9444461db0c7246cc9e95"
+    },
+    {
+      "hero": "viscous",
+      "size": [
+        1024,
+        1536
+      ],
+      "margins": [
+        178,
+        46,
+        139,
+        45
+      ],
+      "edgeRuns": [
+        21,
+        20,
+        25,
+        29
+      ],
+      "name": "Viscous",
+      "src": "cutouts/viscous.png",
+      "ref": "reference/viscous.webp",
+      "note": "Both feet are visible. The bright green suit uses the splash shading because the model has simplified materials.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_staging/viscous/viscous/hero_select.glb",
+      "originalSHA256": "a249876af1650725f852aed29de5e8bc33f5d548eaf87ae36c7dff2dcf8e9dca",
+      "modelSHA256": "d4e8b35db1f82d24ce1dda3a9a1513b78b431b398e933b5faf41c26990fbabae",
+      "cutoutSHA256": "6332ba19b70de694b23897abed468dbd511fbe5a2e8496701475bb7fd027f78c"
+    },
+    {
+      "hero": "vyper",
+      "size": [
+        1561,
+        1008
+      ],
+      "margins": [
+        70,
+        17,
+        43,
+        25
+      ],
+      "edgeRuns": [
+        2,
+        2,
+        5,
+        37
+      ],
+      "name": "Vyper",
+      "src": "cutouts/vyper.png",
+      "ref": "reference/vyper.webp",
+      "note": "The long tail and clawed legs follow the model. The suspended model artifact was excluded.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_staging/viper/viper/hero_select.glb",
+      "originalSHA256": "8bb2b328964decd30db5d3c5eeff7bf92c87b4114fdc351970eeb2427d85fdbd",
+      "modelSHA256": "f9f6a024fbd46ce8f6853ead743a3638b6ecb0fc3fad5d0d63e967c2b17a2e0d",
+      "cutoutSHA256": "7219a025ec3bd50f52153dcf765a431f22305ea6bd2ffefbb094965c0bcdae21"
+    },
+    {
+      "hero": "warden",
+      "size": [
+        1024,
+        1536
+      ],
+      "margins": [
+        85,
+        7,
+        55,
+        13
+      ],
+      "edgeRuns": [
+        6,
+        38,
+        13,
+        10
+      ],
+      "name": "Warden",
+      "src": "cutouts/warden.png",
+      "ref": "reference/warden.webp",
+      "note": "The boots and belt equipment follow the model. The shoulder weapon is redrawn.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_staging/warden/warden/hero_select.glb",
+      "originalSHA256": "ed71b3f83b2f188cd1dda80c2e6e3c3aab40987e2484c50a70a503ecbe3a9e8d",
+      "modelSHA256": "99355aeed4b466403056a456c5492e9daa13b805e5e38f564c7eacd59b888cd7",
+      "cutoutSHA256": "8378e77214c4823fef5e9734b4b44a31e3cda709e68fa0fb6bb314ba5b1bdcfe"
+    },
+    {
+      "hero": "wraith",
+      "size": [
+        1109,
+        1419
+      ],
+      "margins": [
+        118,
+        14,
+        142,
+        26
+      ],
+      "edgeRuns": [
+        2,
+        12,
+        4,
+        36
+      ],
+      "name": "Wraith",
+      "src": "cutouts/wraith.png",
+      "ref": "reference/wraith.webp",
+      "note": "The hat, floating cards and weapon come from the splash. The extra arms are partly obscured in this pose.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_wip/wraith/wraith/hero_select.glb",
+      "originalSHA256": "c5d15d6ef551bf04baf4b45938a461d102e9e5e74ca87b4acfdfe95d76594ab6",
+      "modelSHA256": "355bfe698287068b2590b96fd473818edff56c15ec68d10fcc4bd117569eaf7b",
+      "cutoutSHA256": "119cfe2bd7dd0a733de8a424d0e93d058d1aa634e7e34527413347d6e7666760"
+    },
+    {
+      "hero": "yamato",
+      "size": [
+        1022,
+        1538
+      ],
+      "margins": [
+        125,
+        10,
+        93,
+        12
+      ],
+      "edgeRuns": [
+        12,
+        25,
+        4,
+        2
+      ],
+      "name": "Yamato",
+      "src": "cutouts/yamato.png",
+      "ref": "reference/yamato.webp",
+      "note": "The full pleated skirt, sandals and swords follow the model. The gold trim is interpreted.",
+      "model": "https://assets-bucket.deadlock-api.com/assets-api-res/models/heroes_staging/yamato_v2/yamato/hero_select.glb",
+      "originalSHA256": "0be06b0f53c8fd6be8f64352d81fe48fb5c8ccd727f0363afc6de20440a1a1ef",
+      "modelSHA256": "cd31e0f55c996c53edfa628b50a5bc28b7e206de39bbec0a1bbf84b2ad2a889e",
+      "cutoutSHA256": "d8f15594a18a578d2590a46f13b00f4a46d28270a3b1ea74b82f288b18e49514"
+    }
+  ]
+}
