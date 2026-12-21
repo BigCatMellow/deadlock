@@ -170,3 +170,7 @@ Each icon is a single-colour mask tinted with the button text colour. With artwo
 ## Learn minimap — 2026-12-12
 
 The Learn battlefield and map-decision examples reuse Valve’s in-game minimap, delivered by [Deadlock API map metadata](https://api.deadlock-api.com/v1/assets/map). The [source image](https://assets-bucket.deadlock-api.com/assets-api-res/images/maps/minimap_midtown_mid.png) is stored at `docs/wiki/art/game/learn/battlefield.png`; its dimensions, byte count and SHA-256 are recorded in `docs/wiki/art/game/manifest.json`. Use follows the repository’s owner-approved noncommercial fan-art policy; Valve retains ownership. The three lane overlays are drawn from the same API snapshot’s zipline paths. Hero positions in teaching examples are explicitly illustrative. The Wiki image endpoint was unavailable, so no Wiki image was copied.
+
+## Full-body cutout review
+
+[Open the review guide](art-review/full-body/README.md) for the 44 unofficial AI-assisted reconstructions. The [review manifest](art-review/full-body/manifest.json) records each PNG, comparison strip, model URL, hashes and review note. Match `originalSHA256` to `sha256` in the [intro manifest](wiki/art/hero-renders/intro-manifest.json) for the original path, source and credit. The guide records the noncommercial permission basis. The app still uses the existing intro artwork.
