@@ -1,8 +1,10 @@
 # MOBA coaching for Deadlock
 
-A standalone learning resource and resumable coaching session. December 14–16, 2026. The goal is to develop independent decision-making, not memorize a build or copy professional play.
+A standalone learning resource and resumable coaching session. December 14–20, 2026. The goal is to develop independent decision-making, not memorize a build or copy professional play.
 
 ## Start here
+
+- [December 20 · When is the fight over?](sessions/2026-12-20.md) covers 11 bot games, two late-game decisions, a beginner guide to denying and a nine-game practice plan.
 
 - [Agent instructions](AGENTS.md): coaching-specific operating contract, delivery safeguards and recordkeeping.
 - [Coaching method](COACHING-METHOD.md): detailed teaching approach.
