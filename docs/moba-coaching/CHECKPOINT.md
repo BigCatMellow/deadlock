@@ -1,8 +1,18 @@
-# Current coaching checkpoint — December 16, 2026
+# Current coaching checkpoint — December 20, 2026
 
-**Resume here.** The prior [December 15 checkpoint](sessions/2026-12-15.md) is historical, not the next exercise. The learner asked to restart the approach, not repeat their education, and subsequently reported that the new coaching again became dry. See [AGENTS.md](AGENTS.md) for the required delivery safeguard and [December 16 session notes](sessions/2026-12-16.md).
+[Session notes and practice card](sessions/2026-12-20.md) · [Related five-game review](https://github.com/BigCatMellow/deadlock/pull/146)
 
-## Current learning target
+**Next decision.** When a building falls, can a living teammate reach the player before the defenders do? Compare Vindicta at 29:46 in E with the surviving finish in H. Ask for a reachable gain and a route back before revealing the outcome. Keep the earlier unanswered exercises available. No new exercise response or live skill check was recorded.
+
+**Evidence.** In eight standard bot games the player led the team in objective damage six times. Deep deaths occurred in wins and losses. Check comparable opportunities to stay and leave before attributing them to awareness or intent. Performance against people remains unknown.
+
+**Teaching correction.** The player asked what denying means and requested shorter notes. Explain unfamiliar terms through a visible cue and one action. Start the next income drill with the orange orb above a dying friendly soldier. Fourteen recorded denies do not establish deliberate use. Practice one goal per game.
+
+## December 16 baseline and earlier teaching notes
+
+**Earlier context.** The prior [December 15 checkpoint](sessions/2026-12-15.md) is historical, not the next exercise. The learner asked to restart the approach, not repeat their education, and subsequently reported that the new coaching again became dry. See [AGENTS.md](AGENTS.md) for the required delivery safeguard and [December 16 session notes](sessions/2026-12-16.md).
+
+## December 16 learning target
 
 Use combat successes to create lasting team advantages and keep those advantages when circumstances change. The immediate subskill is recognizing the deadline for a useful action and reassessing the plan before commitment or during travel. The alternative of staying or resetting can be correct.
 
