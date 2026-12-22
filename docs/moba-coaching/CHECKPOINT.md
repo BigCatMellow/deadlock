@@ -1,4 +1,12 @@
-# Current coaching checkpoint — December 20, 2026
+# Current coaching checkpoint — December 21, 2026
+
+**Latest game.** [Vindicta win, 27 / 3 / 7](sessions/2026-12-21.md) against Medium bots. All three deaths began below half health. Start with 23:14–23:36, when allies left the enemy base and the player stayed, then contrast the safe exit at 13:00.
+
+**Current cue.** When a building falls, check your health and your nearest teammate.
+
+**Mode disputed.** The player believes this was Street Brawl. The match record says standard. Confirm before comparing its farming, denies or shopping with other games.
+
+## December 20 checkpoint
 
 [Session notes and practice card](sessions/2026-12-20.md) · [Related five-game review](https://github.com/BigCatMellow/deadlock/pull/146)
 
