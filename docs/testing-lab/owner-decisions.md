@@ -6,6 +6,15 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2026-12-21 | Hero page poster | Every hero page opens as the full-page "Introducing" poster (scene, cutout, name logo, role stickers, ability discs, Plan a build / Quick Buy, gun stamps), then the themed tabs. Owner picked "All heroes" after a short park | see git log 2026-12-21 |
+| 2026-12-21 | Hero page theme | Every hero page is themed in that hero's in-game colour (`hero-themed`: accent ring and ground, tab bar, panel edges, ability cards, Buy next, sticky bar). Owner: "I love the theming." The full-page poster it came from is parked (docs/testing-lab/parked/hero-poster.md) | see git log 2026-12-21 |
+| 2026-12-21 | Hero Abilities tab | No "Level-up order" row. Owner: "its really not needed" | see git log 2026-12-21 |
+| 2026-12-21 | Hero page tabs | Abilities/Build/Quick Buy/Overview labels bigger and scale with screen width (about 13.5px on small phone up to 24px on wide desktop). Owner asked | see git log 2026-12-21 |
+| 2026-12-21 | Hero intro splash | Uses the full-body figure (whole character, feet on the floor, no bottom fade), same as the hero page poster. Waist-up cutout is only a fallback and for close-ups. Owner: "its weird seeing Ivys wing cut off" | see git log 2026-12-21 |
+| 2026-12-21 | Hero page title block | Name logo, role tags, ability discs and stamps sit with the name 1/4 of the way up the full-body figure, over its legs, with a soft dark fade on stacked layouts. Owner picked 1/4 over 1/3 from mockups | see git log 2026-12-21 |
+| 2026-12-21 | Hero gallery size | Portrait cards grow with the screen (min width clamp(220px,12.5vw,420px)): 6 across on a 2560 screen instead of a 9-wide wall; 1440 and below unchanged. Owner asked | see git log 2026-12-21 |
+| 2026-12-21 | Hero gallery cards | Cards in the hero's colour (ring behind the portrait, coloured edge). No Quick view / Quick Buy buttons and no game role tags on cards: small space, less is more; the card opens the hero. Owner | see git log 2026-12-21 |
+| 2026-12-21 | Ability cards | T1-T3 upgrades and "Scales with" items fold under an "Upgrades and items" toggle, closed by default; opening one opens all four, remembered. Owner asked | see git log 2026-12-21 |
 | 2026-12-17 | Abilities tab | Each ability card lists T1 / T2 / T3 under the cream band: cream tier tag + short upgrade line (only the relevant info: numbers, no scaling filler; hand-shortened lines in tests/ability_upgrades_short.json, owner 2026-12-17). Cards stay lined up across a row (subgrid). Data from tests/fetch_ability_upgrades.py | 4e089be |
 | 2026-12-17 | Build tab shop | Every shop card has the + in the top-right corner (same button as Suggested items): front only, hidden when the card is turned over, picked or already in the build | a58109e |
 | 2026-12-17 | Hero page sticky bar | Bar appears as soon as the portrait card starts scrolling off the top (was: only once fully gone, which short tabs on big monitors never reached) | a58109e |

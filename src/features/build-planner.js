@@ -120,6 +120,28 @@
   // Popular in-game published builds (snapshot from tests/fetch_meta_builds.py, read offline).
   const META = (() => { try { return JSON.parse(document.getElementById('data').textContent).metaBuilds || null; } catch { return null; } })();
   const metaBuilds = heroId => (META?.builds || []).filter(build => build.hero === heroId);
+  // Match-data facts (tests/fetch_game_insights.py): the average soul curve marks where a build
+  // reaches Lane / Mid / Late, like the minute ranges on in-game and site builds.
+  const INSIGHTS = (() => { try { return JSON.parse(document.getElementById('data').textContent).insights || null; } catch { return null; } })();
+  function phaseAt(souls) {
+    const curve = INSIGHTS?.soulCurve || [], phases = INSIGHTS?.phases || [];
+    if (!curve.length || !phases.length) return null;
+    const minute = (curve.find(([, worth]) => worth >= souls) || curve[curve.length - 1])[0];
+    return phases.find(p => minute >= p.from && (p.to == null || minute < p.to)) || phases[phases.length - 1];
+  }
+  const phaseLabel = p => p.name + ' · ' + (p.to == null ? p.from + '+ min' : p.from + '–' + p.to + ' min');
+  // Core: in the opening dozen of nearly all this hero's popular builds (4 of 5). Notes: the build authors' own item notes,
+  // from the popular build closest to this one.
+  function buildHints(heroId, order) {
+    const builds = metaBuilds(heroId), count = new Map();
+    // Only the opening dozen of each build counts (later entries are situational picks).
+    for (const b of builds) for (const name of new Set(b.items.slice(0, 12))) count.set(name, (count.get(name) || 0) + 1);
+    const need = Math.max(3, builds.length - 1);
+    const mine = new Set(order);
+    const ranked = [...builds].sort((a, b) => b.items.filter(n => mine.has(n)).length - a.items.filter(n => mine.has(n)).length);
+    const note = name => { for (const b of ranked) { const t = b.notes?.[name]; if (t) return {text: t, build: b.name}; } return null; };
+    return {core: name => builds.length >= 3 && (count.get(name) || 0) >= need, note};
+  }
   const savedBuilds = heroId => (Array.isArray(entry(heroId).builds) ? entry(heroId).builds : [])
     .filter(build => build && typeof build.name === 'string')
     .map(build => ({name: build.name, items: toNames(build.items) || []}));
@@ -542,41 +564,44 @@
       // Suggested items are shop cards, like the tiers (owner request 2026-12-15): tap to turn the
       // card over and read what it does, + in the corner adds it. The reason stays in the tooltip.
       const row = node('ul','bp-sug-list');
-      for (const {item,reason} of picks) {
-        const li = node('li','bp-sug-item');
-        const tile = ux.shopTile(item);
-        tile.removeAttribute('data-item-tip');
-        tile.title = reason;
-        tile.setAttribute('aria-label',tile.getAttribute('aria-label')+'. '+reason+'. Show what it does');
-        tile.addEventListener('click',()=>{
-          const show = !tile.classList.contains('is-flipped');
-          for (const other of row.querySelectorAll('.ux-shop-tile.is-flipped')) if (other!==tile) other.classList.remove('is-flipped');
-          if (show && !tile.querySelector('.ux-shop-back')) {
-            const back = node('span','ux-shop-back');
-            const fx = node('span','ux-shop-effect',item.effect||'');
-            if (fx.textContent.length>56) fx.classList.add('is-long');
-            back.append(fx);
-            if (item.tier<5) back.append(node('span','ux-shop-cost',[800,1600,3200,6400][item.tier-1].toLocaleString()+' souls'));
-            tile.querySelector('.ux-shop-mat').append(back);
-          }
-          tile.classList.toggle('is-flipped',show);
-          tile.setAttribute('aria-pressed',String(show));
-        });
-        const addOne = () => {
-          toggleItem(item.name);
-          connect(item.name,{flip:false});
-          suggestions.querySelector('.bp-sug-add')?.focus();
-        };
-        tile.addEventListener('contextmenu',e=>{ e.preventDefault(); addOne(); });
-        const add = node('button','bp-remove bp-sug-add','+');
-        add.type = 'button';
-        add.title = 'Add '+item.name;
-        add.setAttribute('aria-label','Add '+item.name+' to build');
-        add.addEventListener('click',addOne);
-        li.append(tile,add);
-        row.append(li);
-      }
+      for (const {item,reason} of picks) row.append(suggestionCard(item,reason,row,()=>suggestions.querySelector('.bp-sug-add')?.focus()));
       suggestions.append(row);
+    }
+    // One suggestion: a shop card that turns over to show what it does, + in the corner adds it.
+    // Shared by Suggested items and Pairs with your build.
+    function suggestionCard(item, reason, row, refocus) {
+      const li = node('li','bp-sug-item');
+      const tile = ux.shopTile(item);
+      tile.removeAttribute('data-item-tip');
+      tile.title = reason;
+      tile.setAttribute('aria-label',tile.getAttribute('aria-label')+'. '+reason+'. Show what it does');
+      tile.addEventListener('click',()=>{
+        const show = !tile.classList.contains('is-flipped');
+        for (const other of row.querySelectorAll('.ux-shop-tile.is-flipped')) if (other!==tile) other.classList.remove('is-flipped');
+        if (show && !tile.querySelector('.ux-shop-back')) {
+          const back = node('span','ux-shop-back');
+          const fx = node('span','ux-shop-effect',item.effect||'');
+          if (fx.textContent.length>56) fx.classList.add('is-long');
+          back.append(fx);
+          if (item.tier<5) back.append(node('span','ux-shop-cost',[800,1600,3200,6400][item.tier-1].toLocaleString()+' souls'));
+          tile.querySelector('.ux-shop-mat').append(back);
+        }
+        tile.classList.toggle('is-flipped',show);
+        tile.setAttribute('aria-pressed',String(show));
+      });
+      const addOne = () => {
+        toggleItem(item.name);
+        connect(item.name,{flip:false});
+        refocus();
+      };
+      tile.addEventListener('contextmenu',e=>{ e.preventDefault(); addOne(); });
+      const add = node('button','bp-remove bp-sug-add','+');
+      add.type = 'button';
+      add.title = 'Add '+item.name;
+      add.setAttribute('aria-label','Add '+item.name+' to build');
+      add.addEventListener('click',addOne);
+      li.append(tile,add);
+      return li;
     }
     function drawShop() {
       for (const button of group.querySelectorAll('button')) {
@@ -732,6 +757,7 @@
       order.replaceChildren(head);
       if (!saved.order.length) {
         order.append(node('p','qb-note','Turn on Build mode and tap items in the shop, or pick a starting build above.'));
+        drawSynergy();
         return;
       }
       const summary = node('p','bp-summary');
@@ -743,6 +769,8 @@
       hint.id = hintId;
       order.append(summary,drawMix(book.held),hint);
       const list = node('ol','bp-order-list');
+      const hints = buildHints(hero.id, saved.order);
+      let lastPhase = null;
       for (const [index,row] of book.rows.entries()) {
         const {name,item} = row;
         const li = node('li','bp-order-item');
@@ -785,13 +813,86 @@
           : row.into ? 'Becomes '+row.into
           : row.uses.length ? 'Upgrades '+row.uses.join(', ') : '';
         if (note) li.append(node('small','bp-order-note',note));
+        // Phase mark where the running total reaches the next phase of a typical game.
+        const phase = phaseAt(row.total);
+        if (phase) {
+          li.dataset.phase = phase.name.toLowerCase();
+          if (phase !== lastPhase) { li.classList.add('bp-phase-start'); li.prepend(node('span','bp-phase',phaseLabel(phase))); }
+          lastPhase = phase;
+        }
+        if (hints.core(name)) { const core = node('span','bp-core','Core'); core.title = 'In most popular builds for '+hero.name; li.append(core); }
+        const author = hints.note(name);
+        // Author notes stay folded: one small toggle per item, the note opens on tap.
+        if (author) {
+          const toggle = node('button','bp-note-toggle','Author note');
+          toggle.type = 'button';
+          const text = node('small','bp-author-note','“'+author.text+'”');
+          text.id = hintId+'-note-'+index; text.hidden = true; text.title = 'From '+author.build;
+          toggle.setAttribute('aria-expanded','false'); toggle.setAttribute('aria-controls',text.id);
+          toggle.addEventListener('click',e => { e.stopPropagation(); const open = text.hidden; text.hidden = !open; toggle.setAttribute('aria-expanded',String(open)); });
+          li.append(toggle,text);
+        }
         list.append(li);
       }
       order.append(list);
+      drawSynergy();
       sortable(list,box,{announce,commit(next,name,keyboard) {
         changeOrder(next,name+' moved to position '+(next.indexOf(name)+1)+'.');
         if (keyboard) order.querySelector(`[data-bp-name="${CSS.escape(name)}"] .bp-grip`)?.focus();
       }});
+    }
+    // From the item combo research: items that work with what the build has, and pairs that clash.
+    function drawSynergy() {
+      const syn = window.CompanionSynergy;
+      // The hosted page loads this code and the combo data after the page; draw once they arrive.
+      if (!syn?.ready()) { addEventListener('companion-combos',()=>{ if (order.isConnected) drawOrder(); },{once:true}); return; }
+      const build = saved.order.map(resolve);
+      const box = node('div','bp-synergy');
+      for (const {a,b,text} of syn.clashes(build)) {
+        const warn = node('p','bp-clash');
+        warn.append(node('strong','','Clash: '+a.name+' + '+b.name),document.createTextNode(' '+text));
+        box.append(warn);
+      }
+      const picks = syn.pairs(book.held.map(resolve),3,build);
+      if (picks.length) {
+        box.append(node('h4','qb-title bp-suggested-title','Pairs with your build'));
+        const row = node('ul','bp-sug-list');
+        for (const {item,with:partners} of picks) {
+          const li = suggestionCard(item,'Pairs with '+partners[0].name,row,()=>order.querySelector('.bp-synergy .bp-sug-add')?.focus());
+          li.append(node('small','bp-pair-with','+ '+partners[0].name));
+          row.append(li);
+        }
+        box.append(row);
+      }
+      // Buy together: the research's best three items for the whole kit, the gun and each ability.
+      const sets = syn.bundles(hero);
+      if (sets.length) {
+        box.append(node('h4','qb-title bp-suggested-title','Buy together'));
+        const grid = node('ul','bp-bundles');
+        sets.forEach(({label,items:three,gains},n) => {
+          const li = node('li','bp-bundle');
+          const head = node('div','bp-bundle-head');
+          const missing = three.filter(item=>!saved.order.includes(item.name));
+          const all = command(missing.length ? 'Add all '+three.length : 'In build',()=>{
+            changeOrder([...saved.order,...missing.map(item=>item.name)],missing.map(item=>item.name).join(', ')+' added to the build.');
+            order.querySelectorAll('.bp-bundle .bp-bundle-head button')[n]?.focus();
+          },'bp-bundle-add','Add '+three.map(item=>item.name).join(', ')+' to build');
+          all.disabled = !missing.length;
+          head.append(node('strong','bp-bundle-name',label),all);
+          const row = node('ul','bp-sug-list');
+          for (const item of three) {
+            const card = suggestionCard(item,'Buy together for '+label,row,()=>order.querySelectorAll('.bp-bundle .bp-bundle-head button')[n]?.focus());
+            if (saved.order.includes(item.name)) card.classList.add('is-in-build');
+            row.append(card);
+          }
+          const list = node('ul','bp-bundle-gains');
+          for (const gain of gains) list.append(node('li','',gain));
+          li.append(head,row,list);
+          grid.append(li);
+        });
+        box.append(grid);
+      }
+      if (box.childNodes.length) order.append(box);
     }
     function drawLibrary() {
       const builds = savedBuilds(hero.id);

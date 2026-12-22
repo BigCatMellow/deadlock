@@ -85,3 +85,33 @@
 @media (prefers-reduced-motion: reduce){.dc-intro{display:none!important}}
 html.companion-reduce-motion .dc-intro,html.art-disabled .dc-intro{display:none!important}
 @media print{.dc-intro{display:none!important}}
+
+/* In-game splash role tags ("Morbid · Area Denial · Necromancer"): slapped-on stickers in the
+   hero's accent colour. Shared by the introduction card and the hero page banner. */
+.dc-stickers{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0;padding:0}
+.dc-sticker{display:inline-block;padding:.34em .62em .28em;background:var(--hero-accent,#e9dfcb);color:var(--hero-accent-ink,#15130f);
+  font:800 1rem/1 var(--game-head,"Bahnschrift SemiCondensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;
+  box-shadow:0 3px 0 #0007;transform:rotate(-2deg)}
+.dc-sticker:nth-child(2){transform:rotate(1.2deg) translateY(4px)}
+.dc-sticker:nth-child(3){transform:rotate(-.6deg) translateY(-2px)}
+.dc-intro-copy>.dc-stickers{margin-top:2.4vh;will-change:transform,opacity}
+.dc-intro-copy>.dc-stickers .dc-sticker{font-size:clamp(14px,1.45vw,28px)}
+@media (max-aspect-ratio:1/1),(max-width:700px){
+  .dc-intro-copy>.dc-stickers{justify-content:center;margin-top:1.6vh}
+  .dc-intro-copy>.dc-stickers .dc-sticker{font-size:clamp(13px,3.6vw,22px)}
+}
+
+/* Full-body figures (owner, 2026-12-21): the whole character stands on the floor, nothing
+   cut off, so no per-hero crop and no bottom fade. Landscape: right half, feet near the
+   bottom. Portrait and phone: centred above the name logo. */
+.dc-intro.is-full .dc-intro-art{left:auto;right:3vw;top:7vh;bottom:4vh;width:52vw;height:auto}
+.dc-intro.is-full .dc-intro-art img{object-position:50% 100%;-webkit-mask:none;mask:none}
+@media (min-width:1200px) and (orientation:landscape){
+  .dc-intro.is-full .dc-intro-art{top:5vh;bottom:3vh;width:54vw;height:auto}
+}
+@media (min-width:761px) and (orientation:portrait){
+  .dc-intro.is-full .dc-intro-art{left:6vw;right:6vw;top:4vh;bottom:auto;width:auto;height:66vh}
+}
+@media (max-width:760px){
+  .dc-intro.is-full .dc-intro-art{left:5vw;right:5vw;top:4vh;bottom:auto;width:auto;height:60vh}
+}

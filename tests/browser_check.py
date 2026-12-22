@@ -39,6 +39,14 @@ with sync_playwright() as p:
         assert page.locator("#home .hero-banner .primary").evaluate("(e)=>getComputedStyle(e).backgroundColor") == "rgb(229, 219, 196)"
         assert page.locator("head style[data-fx]").count() == 0
         page.wait_for_function("Boolean(window.CompanionUX)")
+        # Every hero opens as the full-page poster (owner pick 2026-12-21); the checks below are
+        # about the normal banner, which the poster hides, so switch the poster off after this.
+        page.evaluate("location.hash = '#hero/wraith'")
+        page.locator("#profile .hp-poster .hp-mark").wait_for(state="visible")
+        assert page.locator("#profile .hp-poster .hp-disc").count() == 4
+        assert page.locator("#profile .profile-head").is_hidden()
+        page.evaluate("CompanionHeroPoster.off(); location.hash = '#home'")
+        page.wait_for_function("location.hash === '#home'")
         active = page.locator('#nav a[aria-current="page"]').first
         assert active.evaluate("""el => {
           const style = getComputedStyle(el);
@@ -229,7 +237,7 @@ with sync_playwright() as p:
         # The play-style line uses the same condensed uppercase type as the hero banner.
         deco_style = card.locator(".ux-decoline").evaluate("(e)=>{const s=getComputedStyle(e);return [s.fontFamily,s.textTransform]}")
         assert not deco_style[0].startswith("Georgia") and deco_style[1] == "uppercase", deco_style
-        # Every card in a row has the same height, so Quick view / Builds line up.
+        # Every card in a row has the same height.
         assert page.evaluate("""()=>{const rows={};for(const c of document.querySelectorAll('#heroGrid .ux-hero')){const r=c.getBoundingClientRect();(rows[Math.round(r.top)]??=[]).push(r.height)}return Object.values(rows).every(v=>Math.max(...v)-Math.min(...v)<=1.5)}""")
         assert card.evaluate("(e)=>getComputedStyle(e,'::before').display") == "none"
         assert card.evaluate("(e)=>getComputedStyle(e).borderLeftWidth") == "1px"
@@ -237,9 +245,10 @@ with sync_playwright() as p:
         assert card.locator(".ux-mix [style]").count() == 3
         assert card.locator(".ux-card-portrait img").get_attribute("data-art") == "roster:hero:wraith"
         assert card.locator(".ux-card-name").evaluate("(e)=>getComputedStyle(e).textTransform") == "uppercase"
-        assert card.locator(".ux-hero-actions button").first.evaluate("(e)=>getComputedStyle(e).textTransform") == "uppercase"
+        # No Quick view / Quick Buy buttons on gallery cards (owner, 2026-12-21); the card is in the hero's colour.
+        assert card.locator(".ux-hero-actions").count() == 0
+        assert card.evaluate("(e)=>e.classList.contains('has-accent')")
         assert card.locator(".star").bounding_box()["width"] >= 44
-        assert card.locator(".ux-hero-actions button").first.bounding_box()["height"] >= 44
         columns = page.locator("#heroGrid").evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
         assert columns >= (4 if width == 1440 else 2), columns
         # Wraith is a default favorite. Normalize the initial state before testing both transitions.
@@ -284,10 +293,12 @@ with sync_playwright() as p:
         assert len(set(round(b["y"]) for b in [page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button").nth(i).bounding_box() for i in range(4)])) == 1
         # The tabs share the full width equally.
         bar = page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs)").bounding_box()
-        widths = [page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button").nth(i).bounding_box()["width"] for i in range(4)]
-        assert max(widths) - min(widths) < 1.5 and sum(widths) > bar["width"] - 8, (widths, bar)
-        page.evaluate("go('heroes')")
-        card.locator('[data-go="hero/wraith/builds"]').click()
+        boxes = [page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button").nth(i).bounding_box() for i in range(4)]
+        widths = [b["width"] for b in boxes]
+        # The hero-colour theme spaces the tabs apart, so measure the span, not the sum.
+        span = boxes[3]["x"] + boxes[3]["width"] - boxes[0]["x"]
+        assert max(widths) - min(widths) < 1.5 and span > bar["width"] - 8, (widths, bar)
+        page.evaluate("go('hero/wraith/builds')")
         page.locator(".mb-root").wait_for()
         assert page.locator("#profile .profile-head .hero-art img").get_attribute("data-art") == "profile:wraith"
         page.evaluate("go('hero/wraith')")
@@ -303,7 +314,7 @@ with sync_playwright() as p:
                 header = page.locator("#profile .profile-head.proto-profile")
                 header.wait_for(state="visible")
                 assert header.locator(".profile-illustration img").get_attribute("data-art") == "profile:wraith"
-                assert header.locator(".proto-abilities button:visible").count() == 0
+                assert header.locator(".proto-abilities button:visible").count() == 4  # in-game splash ability discs
                 assert header.locator("[data-fx='city-dossier-label']").count() == 0
                 assert "Character dossier" not in header.inner_text()
                 assert not header.evaluate("e=>e.classList.contains('zip-dossier-header')")
@@ -317,17 +328,20 @@ with sync_playwright() as p:
         page.locator("#profile .proto-profile").wait_for()
         assert page.locator("#profile .proto-stamps .proto-stamp").count() == 2
         assert page.locator("#profile .profile-head [data-fx='scene-roles']").count() == 0
-        assert page.locator("#profile .proto-deco").is_visible()
+        # In-game splash look: official role tags as stickers in the hero's accent colour.
+        stickers = page.locator("#profile .proto-copy > .dc-stickers .dc-sticker")
+        assert stickers.all_text_contents() == page.evaluate("currentHero.gameTags"), stickers.all_text_contents()
+        assert page.evaluate("getComputedStyle(document.querySelector('#profile')).getPropertyValue('--hero-accent').trim()") == page.evaluate("currentHero.accent")
         assert "saturate(0.74)" in page.locator("#profile .profile-head .hero-art img").evaluate("(e)=>getComputedStyle(e).filter")
         assert page.evaluate("getComputedStyle(document.body).getPropertyValue('--bg').trim()") == "#191918"
         assert page.evaluate("new Set(['--orange','--green','--purple'].map(k=>getComputedStyle(document.body).getPropertyValue(k))).size") == 3
         assert page.locator("#profile .profile-head [data-fx='city-dossier-role']").count() == 0
-        # Banner keeps the name logo and deco line; the role line moved to Overview > Playstyle.
+        # Banner: name logo, role tag stickers, ability discs; the role line moved to Overview > Playstyle.
         assert page.locator("#profile .profile-head .proto-role").count() == 0
         assert page.locator("#profile .proto-copy").evaluate("""e => {
             const kids = [...e.children].filter(n => !n.hidden && getComputedStyle(n).display !== 'none');
             const title = kids.findIndex(n => n.tagName === 'H1');
-            return title >= 0 && kids[title+1]?.classList.contains('proto-deco');
+            return title >= 0 && kids[title+1]?.classList.contains('dc-stickers') && kids[title+2]?.classList.contains('proto-abilities');
         }""")
         role = page.locator("#profile .zip-dossier-play > .zip-play-role")
         assert role.count() == 1 and role.is_visible()
@@ -346,7 +360,7 @@ with sync_playwright() as p:
                 Math.abs((s.top + s.bottom)/2 - b.bottom) <= 4;
         }""")
         page.evaluate("artSet(false)")
-        assert page.locator("#profile .profile-head .proto-abilities button:visible").count() == 0
+        assert page.locator("#profile .profile-head .proto-abilities button:visible").count() == 4
         dossier = page.locator("#profile .proto-overview")
         dossier.locator(".zip-dossier-abilities").wait_for()
         assert dossier.locator(".zip-ability-entry").count() == 4
@@ -497,7 +511,7 @@ with sync_playwright() as p:
                 page.evaluate('artSet(false)')
             assert overview.locator(".zip-ability-entry").count() == 4
             assert overview.locator(".zip-ability-entry h3").all_text_contents() == page.evaluate("currentHero.abilities.map(a=>a.name)")
-            assert page.locator("#profile .profile-head .proto-abilities button:visible").count() == 0
+            assert page.locator("#profile .profile-head .proto-abilities button:visible").count() == 4
             assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
         assert page.locator("#nav .proto-group").count() == 3
         # Register distinct official-format fixture URLs through the actual catalog path.
@@ -574,9 +588,6 @@ with sync_playwright() as p:
         page.locator("#filterToggle").click()
         hero_filters.get_by_role("button", name="Reset", exact=True).click()
         hero_filters.get_by_role("button", name="Show "+str(page.evaluate("heroes.length"))+" heroes", exact=True).click()
-        page.locator("#heroGrid [data-ux-quick]").first.click()
-        page.locator("#ux-quick").wait_for(state="visible")
-        page.keyboard.press("Escape")
         page.evaluate("go('items')")
         assert page.locator(".ux-shop-filter").count() == 0
         page.locator("#itemFilterToggle").click()

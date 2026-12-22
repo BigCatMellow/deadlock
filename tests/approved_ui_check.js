@@ -237,13 +237,14 @@ async function outlined(p, sel, tag, what) {
     await open('team'); check(await p.evaluate(() => !document.getElementById('team').classList.contains('lab-team-compact') && document.querySelector('#team .lab-team-views button[aria-pressed=true]')?.textContent === 'Cinematic'), `${tag} Team builder opens in Cinematic`);
 
     // Approved 2026-12-15: hero header is one component — same size portrait, name and banner on every hero tab.
-    const head = async r => { await open(r); return p.evaluate(() => { const h = document.querySelector('#profile .profile-head'), a = h?.querySelector(':scope > .hero-art.large');
+    // Since 2026-12-21 every hero opens as the full-page poster, which stands in for the portrait card on every tab.
+    const head = async r => { await open(r); return p.evaluate(() => { const ps = document.querySelector('#profile .hp-poster'); const h = ps || document.querySelector('#profile .profile-head'), a = ps ? ps.querySelector('.hp-art') : h?.querySelector(':scope > .hero-art.large');
       return { h: Math.round(h?.getBoundingClientRect().height || 0), art: Math.round(a?.getBoundingClientRect().width || 0) }; }); };
     const ha = await head('hero/wraith/abilities'), hb = await head('hero/wraith/builds'), hc = await head('hero/wraith/planner');
     check(ha.art > 0 && Math.abs(ha.art - hb.art) <= 2 && Math.abs(ha.h - hb.h) <= 4, `${tag} hero header matches on Abilities and Quick Buy (${JSON.stringify([ha, hb])})`);
     check(Math.abs(ha.art - hc.art) <= 2 && Math.abs(ha.h - hc.h) <= 4, `${tag} hero header matches on Abilities and Build (${JSON.stringify([ha, hc])})`);
     // Approved 2026-12-16 (final): Build tab keeps the portrait card, no medium banner.
-    check(hc.art > 0, `${tag} Build tab shows the portrait card (${JSON.stringify(hc)})`);
+    check(hc.art > 0, `${tag} Build tab shows the same hero header as other tabs (${JSON.stringify(hc)})`);
     // Approved 2026-12-15: every page title has the same font, weight and emblem.
     const titles = [];
     for (const r of ['heroes', 'items', 'compare', 'team', 'tracker', 'learn']) {
