@@ -4,6 +4,7 @@ A standalone learning resource and resumable coaching session. December 14–21,
 
 ## Start here
 
+- [December 21 · A deathless Hard win](sessions/2026-12-21-hard-win.md) breaks down a Vindicta win phase by phase and records the player's reasoning.
 - [December 21 · Leave on low health](sessions/2026-12-21.md) reviews a Vindicta win, three low-health deaths and a disputed game mode.
 - [December 20 · When is the fight over?](sessions/2026-12-20.md) covers 11 bot games, two late-game decisions, a beginner guide to denying and a nine-game practice plan.
 

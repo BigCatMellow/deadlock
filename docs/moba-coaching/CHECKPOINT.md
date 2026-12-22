@@ -1,10 +1,16 @@
 # Current coaching checkpoint — December 21, 2026
 
-**Latest game.** [Vindicta win, 27 / 3 / 7](sessions/2026-12-21.md) against Medium bots. All three deaths began below half health. Start with 23:14–23:36, when allies left the enemy base and the player stayed, then contrast the safe exit at 13:00.
+**Latest game.** [Vindicta win, 12 / 0 / 22](sessions/2026-12-21-hard-win.md) against Hard bots, without a death and with 73% of the team's objective damage. At 13:45 all five allies were dead. The player took buildings alone and got out.
 
-**Current cue.** When a building falls, check your health and your nearest teammate.
+**Current cue.** After every fight, look for an Assassinate shot on someone hurt and running. It dealt no hero damage in the Hard game. Next: avoid Walker and Patron damage, stay for the finish, and heal and shop in one trip when below half health.
 
-**Mode disputed.** The player believes this was Street Brawl. The match record says standard. Confirm before comparing its farming, denies or shopping with other games.
+**Teaching note.** Ask why before calling a choice a mistake. The player's reason for few trooper kills, saving ammunition to deny, was sound in lane.
+
+**Earlier the same day.** [Vindicta win, 27 / 3 / 7](sessions/2026-12-21.md) against Medium bots. All three deaths began below half health. Start with 23:14–23:36, when allies left the enemy base and the player stayed, then contrast the safe exit at 13:00.
+
+**Earlier cue, still useful.** When a building falls, check your health and your nearest teammate.
+
+**Mode disputed.** The player believes the 27 / 3 / 7 game was Street Brawl. The match record says standard. Confirm before comparing its farming, denies or shopping with other games.
 
 ## December 20 checkpoint
 
