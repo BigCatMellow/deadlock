@@ -132,6 +132,10 @@ with sync_playwright() as p:
     check(charge.get_attribute("src") == packed["item:extracharge"], "Extra Charge uses the full-size Steam shop tile")
     for width, height in [(390, 844), (1440, 900)]:
         page.set_viewport_size({"width": width, "height": height})
+        # The art scales in when it loads and the page slides in: measure where they come to rest.
+        charge.evaluate("""image => Promise.all(document.getAnimations()
+            .filter(a => a.effect.target?.contains(image) && a.effect.getComputedTiming().endTime !== Infinity)
+            .map(a => a.finished.catch(() => {})))""")
         check(charge.evaluate("""image => {
             const mat = image.closest('.ux-shop-mat');
             const card = image.closest('.ux-shop-tile');
