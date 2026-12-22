@@ -191,8 +191,11 @@
 
     const quick=make('section','zip-dossier-abilities');
     quick.append(make('h2','','Ability quick reference'));
-    // Move the existing four ability controls rather than duplicate them.
+    // Move the existing four ability controls rather than duplicate them. The banner keeps a copy of the
+    // disc row (in-game splash look, same on every hero tab) whose discs press the moved controls.
+    const bannerDiscs=abilityGroup.cloneNode(true);abilityGroup.before(bannerDiscs);
     const abilityButtons=[...abilityGroup.querySelectorAll('button')];
+    [...bannerDiscs.querySelectorAll('button')].forEach((b,i)=>{b.onclick=()=>abilityButtons[i]?.click()});
     hero.abilities.forEach((a,i)=>{
       const control=abilityButtons[i];if(!control)return;
       const entry=make('div','zip-ability-entry'),copy=make('div','zip-ability-copy');

@@ -9,6 +9,7 @@
   "learn-melee": "property-icons/melee.svg",
   "learn-bullet-resist": "property-icons/armor_bullet_color.svg",
   "learn-spirit-resist": "property-icons/armor_spirit.svg",
+  "stat-range": "property-icons/range_aoe.svg",
   "learn-lifesteal": "property-icons/health_steal.svg",
   "learn-stamina": "property-icons/move_stamina.svg",
   "learn-movement": "property-icons/move_speed.svg",

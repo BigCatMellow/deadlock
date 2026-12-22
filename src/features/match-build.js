@@ -534,6 +534,18 @@
           const li = node('li','');
           const text = node('span','qb-quick-name');
           text.append(node('strong','',build.name),node('small','',[build.tag,build.matches30d.toLocaleString()+' games',build.winRate+'% wins'].filter(Boolean).join(' · ')));
+          // The in-game build code: search it in the game's build browser instead of retyping the build.
+          if (build.buildId) {
+            const code = node('span','qb-quick-code');
+            code.append(node('small','','In-game code '),node('code','',String(build.buildId)));
+            const copy = command('Copy',async () => {
+              let ok = false;
+              try { await navigator.clipboard.writeText(String(build.buildId)); ok = true; } catch {}
+              window.dcToast?.({title:ok ? 'Copied build code '+build.buildId : 'Build code '+build.buildId});
+            },'qb-quick-copy','Copy in-game build code for '+build.name);
+            code.append(copy);
+            text.append(code);
+          }
           li.append(text,command('Use',() => use(build.items.filter(n => I.has(n)),build.name),'','Use '+build.name));
           list.append(li);
         }

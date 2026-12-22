@@ -68,7 +68,9 @@ def run(width, height, browser):
     layers = page.evaluate("""() => Object.fromEntries(['scene','art','copy'].map(k => {
         const i = document.querySelector('.dc-intro-' + k + ' img');
         return [k, i ? [i.naturalWidth > 0 ? i.naturalWidth : 0, i.src.slice(0, 18)] : null]; }))""")
-    assert layers["scene"] == [2048, "data:image/webp;ba"] and layers["art"] == [1200, "data:image/webp;ba"], layers
+    # Character layer = the full-body figure (owner, 2026-12-21), any width.
+    assert layers["scene"] == [2048, "data:image/webp;ba"] and layers["art"][0] > 0 and layers["art"][1] == "data:image/webp;ba", layers
+    assert page.evaluate("document.querySelector('.dc-intro').classList.contains('is-full')"), "full-body figure in the intro"
     assert layers["copy"][0] > 0 and layers["copy"][1] == "data:image/svg+xml", layers
     assert page.evaluate("location.hash") == "#hero/warden"
     page.wait_for_function("!document.getElementById('profile').hidden && document.querySelector('.dc-intro')", timeout=300)

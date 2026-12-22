@@ -270,6 +270,14 @@ if web.is_file():
                     raw = (SRC / rel).read_bytes()
                     check(rel in w and (web.parent / rel).read_bytes() == raw and
                           base64.b64encode(raw).decode() in dist, "offline and web audio match " + name)
+            elif f.name == "item-synergy.js":  # rides in item-combos.js with its data (page size)
+                check(body not in w and body in (web.parent / "item-combos.js").read_text(encoding="utf-8"),
+                      "web build loads current item-synergy.js from item-combos.js")
+            elif f.name == "hero-voice-data.js":  # own file on the hosted build (page size)
+                check(body not in w and w.count('<script src="hero-voice-data.js"></script>') == 1 and
+                      w.index('src="hero-voice-data.js"') < w.index("window.CompanionHeroVoiceData || {}") and
+                      (web.parent / f.name).read_text(encoding="utf-8") == f.read_text(encoding="utf-8"),
+                      "web build loads current hero-voice-data.js before the sounds code")
             elif f.name != "game-sounds-data.js":
                 check(body in w, f"web build includes current {f.name}")
 check((ROOT / "index.html").read_text(encoding="utf-8").count("dist/web/") >= 2, "site root opens the web build")

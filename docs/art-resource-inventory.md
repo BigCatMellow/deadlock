@@ -85,6 +85,7 @@ Use genuine concept art as references or editorial illustrations; do not label e
 ### Existing asset pipeline
 
 - [Deadlock API documentation](https://api.deadlock-api.com/docs/): hero assets, versioned asset indices and map metadata. The current app already uses API art hosts.
+- [Deadlock API hero data](https://api.deadlock-api.com/v1/assets/heroes): each hero's official role tags (the three words on the in-game "Introducing <hero>" splash, field `tags`) and accent colour (field `colors.style`), saved to `src/data/hero-tags.json` by `tests/fetch_hero_tags.py`. Text and colour data only, no images. Credit: Valve Corporation; permission basis [SSA 2.D](https://store.steampowered.com/subscriber_agreement/#2).
 - [deadlock-open-assets](https://github.com/0xThiagoAmaral/deadlock-open-assets): existing app source for hero card and item assets; icons and manifests are useful fallbacks, not verified full-body cutouts. Tooling licence does not license game art.
 - [Steam store](https://store.steampowered.com/app/1422450/Deadlock/): official shared art used by the existing runtime loader.
 
@@ -170,3 +171,11 @@ Each icon is a single-colour mask tinted with the button text colour. With artwo
 ## Learn minimap — 2026-12-12
 
 The Learn battlefield and map-decision examples reuse Valve’s in-game minimap, delivered by [Deadlock API map metadata](https://api.deadlock-api.com/v1/assets/map). The [source image](https://assets-bucket.deadlock-api.com/assets-api-res/images/maps/minimap_midtown_mid.png) is stored at `docs/wiki/art/game/learn/battlefield.png`; its dimensions, byte count and SHA-256 are recorded in `docs/wiki/art/game/manifest.json`. Use follows the repository’s owner-approved noncommercial fan-art policy; Valve retains ownership. The three lane overlays are drawn from the same API snapshot’s zipline paths. Hero positions in teaching examples are explicitly illustrative. The Wiki image endpoint was unavailable, so no Wiki image was copied.
+
+## Hero page poster full-body figures — 2026-12-21 (lab)
+
+44 full-body hero figures in `docs/wiki/art/hero-fullbody/` ([manifest](wiki/art/hero-fullbody/manifest.json)), shown on the hero page poster. They come from the AI-assisted review set in BigCatMellow/deadlock PR #150 (`docs/art-review/full-body/cutouts/`), trimmed, scaled to at most 1,100 px tall and saved as WebP. Each was checked against its original intro cutout and the Valve model views (face, hands, weapon) on 2026-12-21. Rat King's chair base is inferred. Valve Corporation owns the artwork and character designs. Original cutouts: Lovely (Deadlock Graphical Library) and Deadlock Wiki. Model views: Deadlock API. Noncommercial fan use under Steam Subscriber Agreement section 2.D; no ownership claimed. If a figure is missing, the poster falls back to the intro cutout.
+
+## Ability icons traced to SVG — 2026-12-21 (lab)
+
+The 176 in-game ability icons (`docs/wiki/art/game/abilities/`, 137 × 137 PNG from the Deadlock API, Valve Corporation, SSA §2.D) are white artwork on transparency (some parts see-through). Shown on the hero page's ability cards (up to about 200 device pixels) they looked soft, so each is traced from its own alpha channel, in stacked alpha bands so see-through parts stay see-through, into `docs/wiki/art/game/abilities-svg/` by `tests/vectorize_ability_icons.py` (potrace). `manifest.json` there records the source PNG and its sha256, method, and each SVG's sha256. The app uses the SVG and falls back to the PNG. Same artwork, same credit; no new source.

@@ -19,7 +19,7 @@ with sync_playwright() as p:
         page.goto(HTML + "#home")
         page.wait_for_function("Boolean(window.CompanionUX)")
         page.evaluate("artSet(true)")
-        assert page.evaluate("Object.keys(artEmbedded).filter(k=>!k.startsWith('intro')&&!k.startsWith('weapon:')&&!k.startsWith('splash-')&&!k.startsWith('hero-icon:')&&!k.startsWith('hero-minimap:')&&!k.startsWith('qb-icon:')&&!k.startsWith('native-ui:')).length") == 404  # 176 abilities + 173 items + 44 heroes + 11 page art
+        assert page.evaluate("Object.keys(artEmbedded).filter(k=>!k.startsWith('intro')&&!k.startsWith('weapon:')&&!k.startsWith('splash-')&&!k.startsWith('hero-icon:')&&!k.startsWith('hero-minimap:')&&!k.startsWith('qb-icon:')&&!k.startsWith('native-ui:')&&!k.startsWith('fullbody:')).length") == 404  # 176 abilities + 173 items + 44 heroes + 11 page art
         # Mobile bar portraits (one per hero).
         assert page.evaluate("Object.keys(artEmbedded).filter(k=>k.startsWith('hero-icon:')).length") == 44
         assert page.evaluate("Object.keys(artEmbedded).filter(k=>k.startsWith('hero-minimap:')).length") == 44

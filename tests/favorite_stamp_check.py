@@ -64,7 +64,7 @@ with sync_playwright() as p:
         # The hero page stamps its portrait.
         page.evaluate("go('hero/haze')")
         page.wait_for_timeout(3600)
-        page.locator("#profile [data-star]").click()
+        page.locator("#profile .hp-star").click()  # the poster's star drives the one on the portrait card
         page.wait_for_timeout(1000)
         check(page.evaluate("Boolean(document.querySelector('#profile .profile-head .hero-art .fav-stamp'))"), f"{tag} hero page stamps the portrait")
         check(not errors, f"{tag} no page errors {errors[:2]}")

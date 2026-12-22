@@ -27,6 +27,9 @@ DATA = ROOT / "src" / "data"
 OUT = DATA / "meta-builds.json"
 API = "https://api.deadlock-api.com/v1"
 MIN_ITEMS = 8
+NOTE_CHARS = 80    # author item notes: one short line each
+NOTE_ITEMS = 20    # notes only on the first 20 items
+NOTE_BUILDS = 1    # keep author notes for each hero's most-played build only (page weight)
 
 
 def get(path, **params):
@@ -71,6 +74,13 @@ def clean_name(raw, hero_name):
         name = pattern.sub(take, name)
     name = re.sub(r"\s+", " ", name).strip(" -|:·")
     return (name or hero_name + " build")[:60], " · ".join(dict.fromkeys(tags))
+
+
+def clean_text(raw, limit):
+    """Author text (section names, item notes): one line, trimmed, no links."""
+    text = re.sub(r"https?://\S+", "", str(raw or ""))
+    text = re.sub(r"\s+", " ", text).strip(" -|:·")
+    return text if len(text) <= limit else text[:limit - 1].rstrip() + "…"
 
 
 COST = {1: 800, 2: 1600, 3: 3200, 4: 6400}
@@ -137,13 +147,21 @@ def main():
             if not found:
                 continue
             hb = found[0]["hero_build"]
-            order, seen = [], set()
+            order, seen, sections, notes = [], set(), [], {}
             for category in hb.get("details", {}).get("mod_categories", []):
+                section = []
                 for mod in category.get("mods") or []:
                     key = ours_by_name.get(norm(api_items.get(mod["ability_id"], "")))
                     if key and key not in seen:
                         seen.add(key)
                         order.append(key)
+                        section.append(key)
+                        note = clean_text(mod.get("annotation"), NOTE_CHARS)
+                        if note:
+                            notes[key] = note
+                if section:
+                    # Items run in section order, so a count is enough to rebuild each section.
+                    sections.append({"name": clean_text(category.get("name"), 40) or "Items", "count": len(section)})
             if len(order) < MIN_ITEMS:
                 continue
             picks.append((hb.get("language", 0) != 0, len(picks), {
@@ -155,10 +173,20 @@ def main():
                 "matches30d": row["matches"],
                 "winRate": round(100 * row["wins"] / max(1, row["wins"] + row["losses"])),
                 "items": order,
+                # The author's own sections and per-item notes, as the in-game build editor shows them.
+                "sections": sections,
+                **({"notes": notes} if notes else {}),
             }))
         # English names first, then by matches played; keep the top few.
         kept = [p[2] for p in sorted(picks)[:args.per_hero]]
         kept.sort(key=lambda b: -b["matches30d"])
+        for b in kept[NOTE_BUILDS:]:  # author notes from the most-played builds only, to keep the page light
+            b.pop("notes", None)
+        for b in kept[:NOTE_BUILDS]:  # and only on the core of the build (its first NOTE_ITEMS items)
+            core = set(b["items"][:NOTE_ITEMS])
+            b["notes"] = {k: v for k, v in b.get("notes", {}).items() if k in core}
+            if not b["notes"]:
+                b.pop("notes")
         builds.extend(kept)
         print(f"{hero['name']}: {len(kept)} build(s)")
 

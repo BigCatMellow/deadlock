@@ -114,7 +114,7 @@
   }
   const profileReturn=byId('profile').querySelector(':scope > [data-go="heroes"]');
   profileReturn.classList.add('ux-nav-return');
-  controlGlyph(profileReturn,'M19 12H5m6-6-6 6 6 6','Hero browser');
+  controlGlyph(profileReturn,'M19 12H5m6-6-6 6 6 6','Hero browser');profileReturn.setAttribute('aria-label','Hero browser');
   // Styles are loaded once from fx/companion.css before rendering.
   // Shared native dialog: reusable, focus restoration, explicit close, no unsaved-form backdrop dismissal.
   function modal(id,title,build,opener=document.activeElement){
@@ -257,7 +257,9 @@
     const metadata=roster?'<span class="ux-stamps"><span class="ux-stamp '+(rosterInk[fire.toLowerCase()]||'')+'">'+esc(fire)+'</span>'+(range?'<span class="ux-stamp range">'+esc(range)+'</span>':'')+'</span><span class="ux-decoline">'+playstyle.map(v=>'<span>'+esc(v)+'</span>').join('<i aria-hidden="true">◆</i>')+'</span>':'<span class="ux-card-strips">'+strip('weapon-strip',handling)+strip('style-strip',playstyle)+'</span>';
     // Use the original image key and fallback; existing art loader handles all candidates.
     const portrait='<span class="hero-art ux-card-portrait"><span class="art-fallback" aria-hidden="true">'+esc(h.name[0])+'</span><img data-art="'+(roster?'roster:':'')+artKey('hero',h.name)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>';
-    return '<article class="tile ux-hero" data-hero="'+esc(h.id)+'" style="--card-ink:'+cardInk(h.id)+'"><button class="ux-hero-open" data-go="hero/'+esc(h.id)+'" aria-label="Open '+esc(h.name)+' profile"><span class="ux-card-stage">'+portrait+'<span class="ux-card-name">'+heroName(h)+'</span></span>'+metadata+'</button>'+star(h)+'<div class="ux-mix" role="img" title="'+esc('Suggested build mix: '+h.ratio.map((n,i)=>cats[i]+' '+n+'%').join(', '))+'" aria-label="'+esc(h.ratio.map((n,i)=>cats[i]+' '+n+'%').join(', '))+'">'+h.ratio.map((v,i)=>'<span class="'+colors[i].toLowerCase()+'" style="width:'+v+'%"></span>').join('')+'</div><div class="ux-hero-actions"><button data-ux-quick="'+esc(h.id)+'" aria-label="Quick view '+esc(h.name)+'">Quick view</button><button data-go="hero/'+esc(h.id)+'/builds" aria-label="Open '+esc(h.name)+'’s Quick Buy">Quick Buy</button></div></article>';
+    // Hero colour ring + edge like the hero pages; no Quick view / Quick Buy buttons, the card opens the hero (owner, 2026-12-21).
+    const accent=/^#[0-9a-f]{6}$/i.test(h.accent||'')?';--hero-accent:'+h.accent:'';
+    return '<article class="tile ux-hero'+(accent?' has-accent':'')+'" data-hero="'+esc(h.id)+'" style="--card-ink:'+cardInk(h.id)+accent+'"><button class="ux-hero-open" data-go="hero/'+esc(h.id)+'" aria-label="Open '+esc(h.name)+' profile"><span class="ux-card-stage">'+portrait+'<span class="ux-card-name">'+heroName(h)+'</span></span>'+metadata+'</button>'+star(h)+'<div class="ux-mix" role="img" title="'+esc('Suggested build mix: '+h.ratio.map((n,i)=>cats[i]+' '+n+'%').join(', '))+'" aria-label="'+esc(h.ratio.map((n,i)=>cats[i]+' '+n+'%').join(', '))+'">'+h.ratio.map((v,i)=>'<span class="'+colors[i].toLowerCase()+'" style="width:'+v+'%"></span>').join('')+'</div></article>';
   };
   function quick(h,opener){
     modal('quick',h.name,(body,footer)=>{
@@ -692,6 +694,10 @@
       const name=[...b.children].find(x=>x.tagName==='SPAN'&&x.textContent.trim()===H.get(id)?.name);
       name?.classList.add('lab-plate-name');
       if(a.mark){const i=el('img','lab-plate-mark');i.alt='';i.src=a.mark;i.setAttribute('aria-hidden','true');b.classList.add('has-mark');(name||b.firstChild)?.after?.(i)||b.prepend(i)}
+      // Hero chooser: the game's role tags as small stickers under the name logo, in the hero's colour.
+      const look=window.CompanionHeroSplash,h=H.get(id);
+      b.querySelector(':scope>.dc-stickers')?.remove();
+      if(look&&h&&b.closest('.ux-hero-picker')){const tags=look.stickers(h);if(tags){tags.removeAttribute('role');tags.removeAttribute('aria-label');tags.setAttribute('aria-hidden','true');look.paintAccent(b,h);b.classList.add('has-tags');(b.querySelector(':scope>.lab-plate-mark')||name)?.after(tags)}}
     }).catch(()=>{});
   };
   // One name for the in-match build everywhere: the hero tab reads "Quick Buy" like the nav and the card.
@@ -712,7 +718,9 @@
     const show=on=>{if(on===shown)return;shown=on;bar.classList.toggle('is-on',on);bar.inert=!on;place()};
     // Show as soon as the card starts scrolling off the top (5%), not only when it is fully gone:
     // on big monitors most tabs are too short to scroll the whole card away (owner report 2026-12-17).
-    const io=new IntersectionObserver(es=>{for(const e of es)if(e.target===watched)show(e.boundingClientRect.top<0&&e.intersectionRatio<0.95&&!prof.hidden)},{threshold:[0,.2,.4,.6,.8,.9,.95,1]});
+    // The hero poster is taller than the screen and already holds the same options, so with it the bar
+    // waits until the poster has almost left the screen (owner report 2026-12-21).
+    const io=new IntersectionObserver(es=>{for(const e of es)if(e.target===watched)show((e.target.classList.contains('hp-poster')?e.boundingClientRect.bottom<120:e.boundingClientRect.top<0&&e.intersectionRatio<0.95)&&!prof.hidden)},{threshold:[0,.02,.05,.1,.15,.2,.4,.6,.8,.9,.95,1]});
     function sync(){
       if(!bar.isConnected)prof.append(bar);
       const h=typeof currentHero!=='undefined'?currentHero:null;if(!h||prof.hidden){show(false);return}
@@ -722,7 +730,8 @@
       {const b=bar.firstElementChild;if(b&&!b.classList.contains('lab-plate'))ux.heroPlate(b,h.id)} // retried until the hero art layers have loaded
       const real=pc.querySelector(':scope>.tabbar');
       if(real)tabs.replaceChildren(...[...real.querySelectorAll('[data-tab]')].map(t=>{const c=el('button','',t.textContent);c.type='button';c.dataset.tab=t.dataset.tab;c.setAttribute('aria-pressed',t.getAttribute('aria-pressed'));return c}));
-      const head=pc.querySelector(':scope>.profile-head');if(head!==watched){if(watched)io.unobserve(watched);watched=head;if(head)io.observe(head);else show(false)}
+      // The hero poster (hero-poster.js), when shown, stands in for the card.
+      const head=pc.querySelector(':scope>.hp-poster')||pc.querySelector(':scope>.profile-head');if(head!==watched){if(watched)io.unobserve(watched);watched=head;if(head)io.observe(head);else show(false)}
     }
     // Switching from the bar: land at the top of the new tab, just under the bar.
     tabs.addEventListener('click',()=>setTimeout(()=>{const t=pc.querySelector(':scope>.tabbar');(t?.nextElementSibling||t)?.scrollIntoView({block:'start'})}));
@@ -790,7 +799,7 @@
   const heroTitle=byId('heroCount')?.parentElement;
   if(heroTitle){heroTitle.classList.add('lab-hero-title');byId('heroCount').before(byId('filterToggle'))}
   setRosterView('gallery');
-  // The lab's "Testing lab · Refined edition" label was dropped when the lab merged into the main site.
+  // No "Testing lab" label (owner, 2026-12-21): the lab should look exactly like the real site.
   // A returning browser keeps its scroll position without adding persisted storage.
   const browsePositions=new Map();
   let browseRoute=location.hash;
