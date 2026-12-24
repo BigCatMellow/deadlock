@@ -15918,7 +15918,8 @@ window.DeadlockHandbookSources={
     for (const url of urls) {
       const img = new Image();
       img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
-      try { img.src = url; await img.decode(); if (img.naturalWidth > 0) return url; } catch {}
+      try { img.src = url; await img.decode(); } catch {} // decode() can also refuse a good image when the browser is busy
+      if (img.complete && img.naturalWidth > 0) return url;
     }
     return null;
   }
