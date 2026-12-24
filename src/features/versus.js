@@ -145,7 +145,19 @@
     profile.append(panel);
     if (typeof artRefresh === 'function') artRefresh();
   }
-  if (profile) { new MutationObserver(() => queueMicrotask(overview)).observe(profile, { childList: true }); overview(); }
+  // An enemy's page has the same tabs as yours, so its Quick Buy is easily taken for your own:
+  // the way back to your build sits right under the tabs (same control as Home's).
+  function back() {
+    const h = typeof currentHero !== 'undefined' ? currentHero : null, mine = me(), bar = profile.querySelector(':scope>.tabbar');
+    const old = profile.querySelector(':scope>.vs-back');
+    if (!h || !mine || !bar || !team().includes(h.id)) { old?.remove(); return; }
+    if (old) return;
+    const b = el('button', 'ux-continue vs-back', 'Back to ' + mine.name + '’s Quick Buy'); b.type = 'button';
+    b.addEventListener('click', () => root.CompanionUX.goTo('hero/' + mine.id + '/builds'));
+    bar.after(b);
+  }
+  const onProfile = () => { overview(); back(); };
+  if (profile) { new MutationObserver(() => queueMicrotask(onProfile)).observe(profile, { childList: true }); onProfile(); }
   // "Watch out for": every place that shows the enemy team gets the same way in.
   function button(cls) {
     if (team().length < 2) return null;

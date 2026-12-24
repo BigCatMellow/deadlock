@@ -658,7 +658,7 @@ html.art-disabled .ux-dialog-body::before{display:none}
    Minimal arrow + label reference: https://uiverse.io/Jedi-hongbin/modern-sloth-8
    Original glyph paths and styling; no third-party implementation copied. */
 #profile > .ux-nav-return,.ux-utility-control,.ux-dialog-head .ux-icon-control,
-.ux-compare-table [data-go],:is(#home,#heroes) .ux-continue{
+.ux-compare-table [data-go],:is(#home,#heroes,#profile) .ux-continue{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;
   padding:8px 10px;border:1px solid transparent;background:transparent;color:var(--fg);
   font:700 .9rem/1.25 var(--game-head);text-transform:uppercase;letter-spacing:.065em;
@@ -671,19 +671,19 @@ html.art-disabled .ux-dialog-body::before{display:none}
 :is(.ux-nav-return,.ux-utility-control,.ux-icon-control) svg{
   width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;
 }
-.ux-compare-table [data-go],:is(#home,#heroes) .ux-continue{border-bottom-color:var(--line);border-radius:0}
-.ux-compare-table [data-go]::after,:is(#home,#heroes) .ux-continue::after{content:'\2192';font-size:1.15em}
+.ux-compare-table [data-go],:is(#home,#heroes,#profile) .ux-continue{border-bottom-color:var(--line);border-radius:0}
+.ux-compare-table [data-go]::after,:is(#home,#heroes,#profile) .ux-continue::after{content:'\2192';font-size:1.15em}
 @media(hover:hover){
   #profile > .ux-nav-return:hover,.ux-utility-control:hover,.ux-dialog-head .ux-icon-control:hover,
-  .ux-compare-table [data-go]:hover,:is(#home,#heroes) .ux-continue:hover{background:var(--surface2);border-color:var(--game-frame);color:var(--fg);box-shadow:none;transform:none}
+  .ux-compare-table [data-go]:hover,:is(#home,#heroes,#profile) .ux-continue:hover{background:var(--surface2);border-color:var(--game-frame);color:var(--fg);box-shadow:none;transform:none}
 }
 #profile > .ux-nav-return:focus-visible,.ux-utility-control:focus-visible,.ux-dialog-head .ux-icon-control:focus-visible,
-.ux-compare-table [data-go]:focus-visible,:is(#home,#heroes) .ux-continue:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ux-compare-table [data-go]:focus-visible,:is(#home,#heroes,#profile) .ux-continue:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){
-  .ux-nav-return,.ux-utility-control,.ux-dialog-head .ux-icon-control,.ux-compare-table [data-go],:is(#home,#heroes) .ux-continue{transition:none}
+  .ux-nav-return,.ux-utility-control,.ux-dialog-head .ux-icon-control,.ux-compare-table [data-go],:is(#home,#heroes,#profile) .ux-continue{transition:none}
 }
 .companion-reduce-motion :is(.ux-nav-return,.ux-utility-control,.ux-icon-control),
-.companion-reduce-motion .ux-compare-table [data-go],.companion-reduce-motion :is(#home,#heroes) .ux-continue{transition:none}
+.companion-reduce-motion .ux-compare-table [data-go],.companion-reduce-motion :is(#home,#heroes,#profile) .ux-continue{transition:none}
 
 /* item-tooltips */
 #companion-item-tooltip{position:fixed;inset:auto;margin:0;z-index:2147483647;width:min(340px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:13px 15px;border:1px solid var(--tip-ink,var(--game-frame));border-top:3px solid var(--tip-ink,var(--game-frame));border-radius:5px;background:var(--surface);color:var(--fg);box-shadow:0 8px 28px #0009,inset 0 0 0 1px var(--line);font:400 .88rem/1.45 system-ui,sans-serif;letter-spacing:normal;text-transform:none;text-align:left}
@@ -3237,3 +3237,14 @@ span[data-versus]{cursor:pointer}
   #ux-versus[open]{display:flex;flex-direction:column;height:min(560px,88dvh)}
   #ux-versus .ux-dialog-body{flex:1 0 auto}
 }
+/* Phone team picker: two plates across (owner, 2026-12-24). Choosing one hero keeps the full-width plate. */
+@media(max-width:760px){
+  #ux-team .ux-team-grid:has(.lab-plate){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #ux-team .ux-team-grid .lab-plate{--ph:72px;height:72px!important;min-height:72px!important;padding:0 0 0 8px!important}
+  #ux-team .ux-team-grid .lab-plate>.lab-plate-mark{height:26px;max-width:56%!important;align-self:flex-end;margin-bottom:8px}
+  #ux-team .ux-team-grid .lab-plate .lab-plate-closeup{width:100px}
+}
+.tb-quick{scroll-margin:16px 0 110px}
+.vs-back{margin:0 0 14px}
+/* The enemy faces stay put when the sheet's height changes between "All" and one hero. */
+@media(min-width:761px){#ux-versus{margin-top:8vh}}

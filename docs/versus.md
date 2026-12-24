@@ -31,6 +31,10 @@ heroes sampled, too little to call one enemy the dangerous one.
 | 2 | first version | 4 testers. Every question answered; most enemy answers took 1 to 3 taps |
 | 3 | after fixes | 3 testers. Every question answered |
 
-Still slow in every round: entering six enemies on a phone takes about a minute.
+Round 4 (2026-12-24, three new testers): every question answered, mostly in one or two taps. The phone team picker is now two plates across (owner choice). Fixed after it: the picker opened part-way down the list, "Watch out for" landed under the phone's bottom bar after Done, an enemy's Quick Buy tab looked like your own (their page now has "Back to your hero's Quick Buy" under the tabs), changing tab on desktop jumped up to the poster, and the enemy faces moved between "All" and one hero. The fixes were checked by script, not yet by new testers.
+
+Vyper is left out of the Stuns counter on purpose: Dispel Magic does not clear ultimates, and her petrify is one.
+
+Setting up a match (your hero and six enemies) still took the round 4 tester an estimated 40 to 45 seconds.
 
 Code: `src/features/versus.js`. Tests: `tests/versus.test.js`, `tests/threat_answer_check.py`.

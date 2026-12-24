@@ -129,7 +129,8 @@
     d.onclose=()=>{if(opener?.isConnected&&!opener.closest('[hidden]'))opener.focus({preventScroll:true})};
     build(body,footer,d);
     
-    d.showModal();(body.querySelector('input[type="search"]')||close).focus({preventScroll:true});artRefresh();
+    d.showModal();d.scrollTop=0; // a reused dialog keeps its old scroll position
+    (body.querySelector('input[type="search"]')||close).focus({preventScroll:true});artRefresh();
     return d;
   }
   const ux={};
@@ -747,7 +748,10 @@
   // Hero tabs are real routes, so Back and the Quick Buy link land on the tab you were using.
   document.addEventListener('click',e=>{
     const t=e.target.closest?.('#profile [data-tab]');if(!t||!currentHero)return;
-    setTimeout(()=>{const want='#hero/'+currentHero.id+'/'+profileTab;if(location.hash!==want){const y=scrollY;location.replace(want);requestAnimationFrame(()=>scrollTo({top:y,left:0,behavior:'instant'}))}syncQuickBuy()});
+    const y=scrollY; // before the page is rebuilt: a shorter page would clamp it
+    setTimeout(()=>{const want='#hero/'+currentHero.id+'/'+profileTab;if(location.hash!==want){
+      // The page scrolls to the top when the address changes; put it back right after that, however late it comes.
+      window.addEventListener('hashchange',()=>scrollTo({top:y,left:0,behavior:'instant'}),{once:true});location.replace(want)}syncQuickBuy()});
   },true);
   // A toast belongs to the page it came from.
   let toastPage=location.hash.split('/').slice(0,2).join('/');

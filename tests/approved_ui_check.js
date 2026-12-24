@@ -118,8 +118,8 @@ async function outlined(p, sel, tag, what) {
       const r = await p.evaluate(() => { const d = document.querySelector('dialog[open]'), t = [...d.querySelectorAll('button.lab-plate')].filter(b => b.offsetParent), g = t[0]?.parentElement.getBoundingClientRect();
         return { search: d.querySelectorAll('input[type=search]').length, h: Math.min(...t.map(b => b.getBoundingClientRect().height)), w: t[0] ? t[0].getBoundingClientRect().width / g.width : 0 }; });
       check(r.search === 0, `${tag} ${route} hero chooser has no search box`);
-      check(r.h >= (desk ? 100 : 90), `${tag} ${route} name plates are big (${Math.round(r.h)}px)`);
-      if (!desk) check(r.w > 0.95, `${tag} ${route} one plate per row on phone`);
+      check(r.h >= (desk ? 100 : route === "team" ? 70 : 90), `${tag} ${route} name plates are big (${Math.round(r.h)}px)`);
+      if (!desk) check(route === "team" ? r.w > 0.45 && r.w < 0.5 : r.w > 0.95, `${tag} ${route} phone plates: team picker two across, single hero full width (${r.w})`);
       await p.keyboard.press('Escape');
     }
     // Approved 2026-12-14: no filler instructions and no Play music button.

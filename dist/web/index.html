@@ -1197,7 +1197,7 @@ html.art-disabled .ux-dialog-body::before{display:none}
    Minimal arrow + label reference: https://uiverse.io/Jedi-hongbin/modern-sloth-8
    Original glyph paths and styling; no third-party implementation copied. */
 #profile > .ux-nav-return,.ux-utility-control,.ux-dialog-head .ux-icon-control,
-.ux-compare-table [data-go],:is(#home,#heroes) .ux-continue{
+.ux-compare-table [data-go],:is(#home,#heroes,#profile) .ux-continue{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;
   padding:8px 10px;border:1px solid transparent;background:transparent;color:var(--fg);
   font:700 .9rem/1.25 var(--game-head);text-transform:uppercase;letter-spacing:.065em;
@@ -1210,19 +1210,19 @@ html.art-disabled .ux-dialog-body::before{display:none}
 :is(.ux-nav-return,.ux-utility-control,.ux-icon-control) svg{
   width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;
 }
-.ux-compare-table [data-go],:is(#home,#heroes) .ux-continue{border-bottom-color:var(--line);border-radius:0}
-.ux-compare-table [data-go]::after,:is(#home,#heroes) .ux-continue::after{content:'\2192';font-size:1.15em}
+.ux-compare-table [data-go],:is(#home,#heroes,#profile) .ux-continue{border-bottom-color:var(--line);border-radius:0}
+.ux-compare-table [data-go]::after,:is(#home,#heroes,#profile) .ux-continue::after{content:'\2192';font-size:1.15em}
 @media(hover:hover){
   #profile > .ux-nav-return:hover,.ux-utility-control:hover,.ux-dialog-head .ux-icon-control:hover,
-  .ux-compare-table [data-go]:hover,:is(#home,#heroes) .ux-continue:hover{background:var(--surface2);border-color:var(--game-frame);color:var(--fg);box-shadow:none;transform:none}
+  .ux-compare-table [data-go]:hover,:is(#home,#heroes,#profile) .ux-continue:hover{background:var(--surface2);border-color:var(--game-frame);color:var(--fg);box-shadow:none;transform:none}
 }
 #profile > .ux-nav-return:focus-visible,.ux-utility-control:focus-visible,.ux-dialog-head .ux-icon-control:focus-visible,
-.ux-compare-table [data-go]:focus-visible,:is(#home,#heroes) .ux-continue:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ux-compare-table [data-go]:focus-visible,:is(#home,#heroes,#profile) .ux-continue:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){
-  .ux-nav-return,.ux-utility-control,.ux-dialog-head .ux-icon-control,.ux-compare-table [data-go],:is(#home,#heroes) .ux-continue{transition:none}
+  .ux-nav-return,.ux-utility-control,.ux-dialog-head .ux-icon-control,.ux-compare-table [data-go],:is(#home,#heroes,#profile) .ux-continue{transition:none}
 }
 .companion-reduce-motion :is(.ux-nav-return,.ux-utility-control,.ux-icon-control),
-.companion-reduce-motion .ux-compare-table [data-go],.companion-reduce-motion :is(#home,#heroes) .ux-continue{transition:none}
+.companion-reduce-motion .ux-compare-table [data-go],.companion-reduce-motion :is(#home,#heroes,#profile) .ux-continue{transition:none}
 
 /* item-tooltips */
 #companion-item-tooltip{position:fixed;inset:auto;margin:0;z-index:2147483647;width:min(340px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:13px 15px;border:1px solid var(--tip-ink,var(--game-frame));border-top:3px solid var(--tip-ink,var(--game-frame));border-radius:5px;background:var(--surface);color:var(--fg);box-shadow:0 8px 28px #0009,inset 0 0 0 1px var(--line);font:400 .88rem/1.45 system-ui,sans-serif;letter-spacing:normal;text-transform:none;text-align:left}
@@ -3776,6 +3776,17 @@ span[data-versus]{cursor:pointer}
   #ux-versus[open]{display:flex;flex-direction:column;height:min(560px,88dvh)}
   #ux-versus .ux-dialog-body{flex:1 0 auto}
 }
+/* Phone team picker: two plates across (owner, 2026-12-24). Choosing one hero keeps the full-width plate. */
+@media(max-width:760px){
+  #ux-team .ux-team-grid:has(.lab-plate){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #ux-team .ux-team-grid .lab-plate{--ph:72px;height:72px!important;min-height:72px!important;padding:0 0 0 8px!important}
+  #ux-team .ux-team-grid .lab-plate>.lab-plate-mark{height:26px;max-width:56%!important;align-self:flex-end;margin-bottom:8px}
+  #ux-team .ux-team-grid .lab-plate .lab-plate-closeup{width:100px}
+}
+.tb-quick{scroll-margin:16px 0 110px}
+.vs-back{margin:0 0 14px}
+/* The enemy faces stay put when the sheet's height changes between "All" and one hero. */
+@media(min-width:761px){#ux-versus{margin-top:8vh}}
 
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
@@ -8316,7 +8327,19 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     profile.append(panel);
     if (typeof artRefresh === 'function') artRefresh();
   }
-  if (profile) { new MutationObserver(() => queueMicrotask(overview)).observe(profile, { childList: true }); overview(); }
+  // An enemy's page has the same tabs as yours, so its Quick Buy is easily taken for your own:
+  // the way back to your build sits right under the tabs (same control as Home's).
+  function back() {
+    const h = typeof currentHero !== 'undefined' ? currentHero : null, mine = me(), bar = profile.querySelector(':scope>.tabbar');
+    const old = profile.querySelector(':scope>.vs-back');
+    if (!h || !mine || !bar || !team().includes(h.id)) { old?.remove(); return; }
+    if (old) return;
+    const b = el('button', 'ux-continue vs-back', 'Back to ' + mine.name + '’s Quick Buy'); b.type = 'button';
+    b.addEventListener('click', () => root.CompanionUX.goTo('hero/' + mine.id + '/builds'));
+    bar.after(b);
+  }
+  const onProfile = () => { overview(); back(); };
+  if (profile) { new MutationObserver(() => queueMicrotask(onProfile)).observe(profile, { childList: true }); onProfile(); }
   // "Watch out for": every place that shows the enemy team gets the same way in.
   function button(cls) {
     if (team().length < 2) return null;
@@ -8576,6 +8599,8 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       const open = b => root.CompanionUX?.pickTeam?.(ids, b, value => {
         if (key === 'enemy') setTheirs(value); else { mine = clean(value, x => H.has(x)); saveMine(); }
         render();
+        // The next step (Watch out for, Quick Buy) must be on screen, not hidden under the phone's bottom bar.
+        if (key === 'enemy') page().querySelector('.tb-quick')?.scrollIntoView({ block: 'nearest' });
       }, key === 'enemy' ? { max: SIZE, title: label, taken: mine, banned: bans, tone: 'enemy' } : {
         max: SIZE, title: label, taken: enemy, banned: bans, feel: id => feel(typeof state !== 'undefined' ? state.trials : [], id),
         // Suggestions follow your picks as you make them.
@@ -12671,7 +12696,8 @@ window.CompanionQuickBuyData = {
     d.onclose=()=>{if(opener?.isConnected&&!opener.closest('[hidden]'))opener.focus({preventScroll:true})};
     build(body,footer,d);
     
-    d.showModal();(body.querySelector('input[type="search"]')||close).focus({preventScroll:true});artRefresh();
+    d.showModal();d.scrollTop=0; // a reused dialog keeps its old scroll position
+    (body.querySelector('input[type="search"]')||close).focus({preventScroll:true});artRefresh();
     return d;
   }
   const ux={};
@@ -13289,7 +13315,10 @@ window.CompanionQuickBuyData = {
   // Hero tabs are real routes, so Back and the Quick Buy link land on the tab you were using.
   document.addEventListener('click',e=>{
     const t=e.target.closest?.('#profile [data-tab]');if(!t||!currentHero)return;
-    setTimeout(()=>{const want='#hero/'+currentHero.id+'/'+profileTab;if(location.hash!==want){const y=scrollY;location.replace(want);requestAnimationFrame(()=>scrollTo({top:y,left:0,behavior:'instant'}))}syncQuickBuy()});
+    const y=scrollY; // before the page is rebuilt: a shorter page would clamp it
+    setTimeout(()=>{const want='#hero/'+currentHero.id+'/'+profileTab;if(location.hash!==want){
+      // The page scrolls to the top when the address changes; put it back right after that, however late it comes.
+      window.addEventListener('hashchange',()=>scrollTo({top:y,left:0,behavior:'instant'}),{once:true});location.replace(want)}syncQuickBuy()});
   },true);
   // A toast belongs to the page it came from.
   let toastPage=location.hash.split('/').slice(0,2).join('/');

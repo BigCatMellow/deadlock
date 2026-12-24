@@ -234,6 +234,8 @@
       const open = b => root.CompanionUX?.pickTeam?.(ids, b, value => {
         if (key === 'enemy') setTheirs(value); else { mine = clean(value, x => H.has(x)); saveMine(); }
         render();
+        // The next step (Watch out for, Quick Buy) must be on screen, not hidden under the phone's bottom bar.
+        if (key === 'enemy') page().querySelector('.tb-quick')?.scrollIntoView({ block: 'nearest' });
       }, key === 'enemy' ? { max: SIZE, title: label, taken: mine, banned: bans, tone: 'enemy' } : {
         max: SIZE, title: label, taken: enemy, banned: bans, feel: id => feel(typeof state !== 'undefined' ? state.trials : [], id),
         // Suggestions follow your picks as you make them.
