@@ -131,5 +131,5 @@
   window.addEventListener('hashchange', () => setTimeout(sync));
   sync();
   // off(true) shows the normal banner instead (used by tests/browser_check.py, which checks the banner).
-  window.CompanionHeroPoster = { heroes: POSTER, sync, off(v = true) { sync.off = !!v; sync(); } };
+  window.CompanionHeroPoster = { heroes: POSTER, sync, off(v = true) { sync.off = !!v; html.classList.toggle('hero-poster-off', sync.off); sync(); } };
 })();

@@ -9,6 +9,11 @@ html.hero-themed body{background:
 html.hero-themed [data-fx="scene-wallpaper"],html.hero-themed [data-fx="scene-atmosphere"],html.hero-themed [data-fx="city-wall"]{display:none!important}
 html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]:not(.hp-keep){display:none!important}
 #profile.has-poster .profile-head{display:none!important}
+/* The old banner never paints while the poster is on its way (owner, 2026-12-24: it flashed
+   for a split second). Hidden from the start on every hero page unless the poster is off
+   (artwork off, or CompanionHeroPoster.off()), not only once the poster is in. */
+html:not(.hero-poster-off):not(.art-disabled) #profile .profile-head{display:none!important}
+html:not(.hero-poster-off):not(.art-disabled):has(#profile:not([hidden])) :is(.city-scene-layer,[data-fx="city-scene"]:not(.hp-keep)){display:none!important}
 /* Back to the hero browser: arrow only on the poster, so it never sits over a face (owner, 2026-12-21). */
 #profile.has-poster>.ux-nav-return{position:absolute;z-index:5;top:14px;left:14px;width:42px;height:42px;min-height:0;padding:0;margin:0;justify-content:center;border-radius:50%;background:#0b0b0acc;color:#f2ede2;box-shadow:0 3px 0 #000}
 #profile.has-poster>.ux-nav-return span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
