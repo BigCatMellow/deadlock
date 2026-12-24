@@ -34,7 +34,8 @@
     row.append(disc(h, ability), words);
     return row;
   }
-  function itemRow([id, why], redraw) {
+  let justQueued = '';
+  function itemRow([id, why], redraw, foe) {
     const item = itemById(id), hero = me(), qb = root.CompanionQuickBuy;
     const row = el('div', 'vs-item'), words = el('div', 'vs-words');
     const art = el('button', 'vs-item-art');
@@ -53,7 +54,16 @@
         // One button, two steps: queue it, then record it.
         const b = el('button', 'vs-buy' + (next ? ' is-next' : ''), next ? 'I bought it' : 'Buy next'); b.type = 'button';
         b.setAttribute('aria-label', next ? 'Mark bought: ' + item.name : 'Make ' + item.name + ' the next buy for ' + hero.name);
-        b.addEventListener('click', () => { if (next) qb.buy(hero, item.name); else qb.buyNext(hero, item.name); redraw(); });
+        // A quick second tap must not record a purchase: the button says what just happened first.
+        if (next && justQueued === item.name) {
+          b.textContent = '✓ Next up'; b.setAttribute('aria-disabled', 'true');
+          setTimeout(() => { justQueued = ''; b.textContent = 'I bought it'; b.removeAttribute('aria-disabled'); }, 1200);
+        }
+        b.addEventListener('click', () => {
+          if (b.getAttribute('aria-disabled')) return;
+          if (next) qb.buy(hero, item.name); else { justQueued = item.name; qb.buyNext(hero, item.name, foe); }
+          redraw();
+        });
         row.append(b);
       }
     }
@@ -64,7 +74,7 @@
     const box = el('div', 'vs-card');
     box.append(el('p', 'vs-plan', h.versus.plan));
     const watch = el('div', 'vs-list'); h.versus.watch.forEach(w => watch.append(watchRow(h, w)));
-    const buy = el('div', 'vs-list vs-items'); h.versus.items.forEach(w => buy.append(itemRow(w, redraw)));
+    const buy = el('div', 'vs-list vs-items'); h.versus.items.forEach(w => buy.append(itemRow(w, redraw, h.id)));
     box.append(watch, buy);
     return box;
   }
@@ -167,12 +177,23 @@
     b.setAttribute('aria-label', 'Watch out for: the ability to respect from each enemy');
     return b;
   }
+  // A new match in one go, with the usual pickers: you, then them, then what to buy.
+  function start(opener) {
+    const ux = root.CompanionUX;
+    ux.pickHero('', opener, id => {
+      if (!H.has(id)) return;
+      setTimeout(() => ux.pickTeam([], opener, ids => { root.CompanionThreats.setTeam(ids); root.CompanionQuickBuy.reset(H.get(id)); ux.goTo('hero/' + id + '/builds'); }, { title: 'Enemy team', taken: [id], tone: 'enemy' }));
+    }, 'Who are you playing?');
+  }
   // Home: one tap to the enemies while a match is on (only when a team is set).
   function home() {
     const page = doc.getElementById('home'), after = page?.querySelector('.lab-resume') || page?.querySelector('.lab-dispatch');
-    page?.querySelector('.vs-open')?.remove();
-    const b = after && !page.hidden ? button() : null;
-    if (b) { after.after(b); if (typeof artRefresh === 'function') artRefresh(); }
+    page?.querySelectorAll('.vs-open').forEach(b => b.remove());
+    if (!after || page.hidden) return;
+    const watch = button(), fresh = el('button', 'vs-open', 'New match'); fresh.type = 'button';
+    fresh.addEventListener('click', () => start(fresh));
+    after.after(...(watch ? [watch, fresh] : [fresh]));
+    if (typeof artRefresh === 'function') artRefresh();
   }
   root.addEventListener('hashchange', () => queueMicrotask(home));
   if (doc.readyState === 'complete') home(); else root.addEventListener('load', home, { once: true });

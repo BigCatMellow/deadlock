@@ -1086,7 +1086,7 @@
     "tier": 1,
     "url": "https://deadlock.wiki/Mystic_Burst",
     "tags": "spirit damage burst",
-    "effect": "Reward sufficiently large individual Spirit hits.",
+    "effect": "Extra damage when one Spirit hit is big enough.",
     "limited": false
   },
   {
