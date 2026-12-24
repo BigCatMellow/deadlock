@@ -867,7 +867,7 @@ with sync_playwright() as p:
         assert page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) [data-tab='counters']").count() == 0
         page.evaluate("go('hero/wraith/overview')")
         page.wait_for_function("profileTab==='overview'")
-        assert page.locator("#profile h2", has_text="Against opponents").is_visible()
+        assert page.locator("#profile h2", has_text="struggles").is_visible()
         page.evaluate("go('hero/wraith/builds')")
         expect(next_name).to_have_text("Rapid Rounds")
         # Add an item from More, then mark the next buy bought.

@@ -81,15 +81,28 @@ with sync_playwright() as p:
             tip.wait_for(state="visible")
             check(tip.locator("h3").text_content() == page.locator(".lab-im-counter [data-item]").get_attribute("data-item"), f"{tag} tapping the answer shows its details")
             page.keyboard.press("Escape")
-        # Change the team: tap any face, tap Paige off, Done. Cancel changes nothing.
-        page.locator(".mb-team .mb-slot.is-on").nth(1).click()
+        # Tapping an enemy answers "how do I fight them?" (versus.js).
+        page.locator(".mb-team .mb-slot.is-on").first.click()
+        sheet = page.locator("#ux-versus")
+        sheet.wait_for(state="visible")
+        check(sheet.locator("h2").inner_text().lower() == "against seven" and sheet.locator(".vs-watch").count() == 2 and sheet.locator(".vs-item").count() == 2, f"{tag} an enemy opens how to fight them")
+        check(sheet.evaluate("d => d.scrollHeight <= d.clientHeight + 1 && d.scrollWidth <= d.clientWidth + 1"), f"{tag} the enemy sheet fits without scrolling")
+        sheet.locator(".vs-tab").first.click()
+        check(sheet.locator(".vs-row").count() == 3, f"{tag} All lists one ability per enemy")
+        sheet.locator(".vs-row").nth(1).click()
+        check(sheet.locator("h2").inner_text().lower() == "against paige", f"{tag} a row opens that enemy")
+        sheet.locator(".vs-item", has_text="Healbane").locator(".vs-buy").click()
+        check(sheet.locator(".vs-buy.is-next").inner_text().lower() == "i bought it", f"{tag} Buy next becomes I bought it")
+        page.keyboard.press("Escape")
+        # Change the team: Edit, tap Paige off, Done. Cancel changes nothing.
+        page.locator(".mb-team .mb-team-edit").click()
         team_picker(page, ["Paige"])
         page.wait_for_function("document.querySelectorAll('.mb-team .mb-slot.is-on').length === 2")
-        page.locator(".mb-team .mb-slot.is-on").first.click()
+        page.locator(".mb-team .mb-team-edit").click()
         team_picker(page, ["Haze", "Wraith"], done=False)
         check(page.locator(".mb-team .mb-slot.is-on").count() == 2, f"{tag} Cancel leaves the team as it was")
         # A full team: six picks, then the rest are disabled.
-        page.locator(".mb-team .mb-slot").first.click()
+        page.locator(".mb-team .mb-team-edit").click()
         page.locator("#ux-team").wait_for(state="visible")
         for name in ("Haze", "Wraith", "Abrams", "Mina"):
             page.locator("#ux-team .ux-team-pick", has_text=name).first.click()
@@ -108,7 +121,7 @@ with sync_playwright() as p:
         # Overview is last and keeps the hero's tip against opponents.
         page.evaluate("go('hero/haze/overview')")
         page.wait_for_function("profileTab === 'overview'")
-        check(page.locator("#profile h2", has_text="Against opponents").is_visible(), f"{tag} Overview keeps the tip against opponents")
+        check(page.locator("#profile h2", has_text="When Haze struggles").is_visible() and page.locator(".vs-panel h2", has_text="Playing against Haze").is_visible(), f"{tag} Overview has the hero's own tip and how to play against them")
         page.evaluate("go('hero/haze/counters')")
         page.wait_for_function("profileTab === 'builds'")
         check(True, f"{tag} old Counters links open Builds")

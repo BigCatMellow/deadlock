@@ -300,6 +300,8 @@ check("['abilities','planner','builds','overview']" in html and "Adapt to oppone
 if ta.is_file() and node:
     r = subprocess.run([node, "--check", str(ta)], capture_output=True, text=True)
     check(r.returncode == 0, "threat answer parses " + r.stderr.strip()[:200])
+    r = subprocess.run([node, str(ROOT / "tests" / "versus.test.js")], capture_output=True, text=True)
+    check(r.returncode == 0, "versus model tests" + ("" if r.returncode == 0 else ": " + r.stderr[-400:]))
     r = subprocess.run([node, str(ROOT / "tests" / "threat-answer.test.js")], capture_output=True, text=True)
     check(r.returncode == 0, "threat answer model tests " + (r.stdout + r.stderr).strip()[:300])
 

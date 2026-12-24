@@ -25,7 +25,8 @@
     if (!h) return [];
     const tags = h?.tags || [], [weapon = 0, , spirit = 0] = h?.ratio || [];
     const out = [];
-    if (tags.includes('Healing')) out.push('heal');
+    // Healers, and heroes who live off their own healing (their versus advice says to cut it).
+    if (tags.includes('Healing') || h.versus?.items?.some(([id]) => id === 'healbane')) out.push('heal');
     // Main damage type: whichever share is larger (both when even). Every hero deals damage,
     // so every hero counts once toward Gunfire or Spirit; hybrids no longer count twice.
     if (weapon >= spirit) out.push('gun');
@@ -112,9 +113,10 @@
     team.forEach(id => {
       const b = el('button', 'mb-slot is-on'); b.type = 'button';
       b.append(face(id, 'mb-slot-face'));
-      b.setAttribute('aria-label', 'Enemy: ' + H.get(id).name + '. Change enemy team');
+      b.setAttribute('aria-label', 'Enemy: ' + H.get(id).name + '. How to play against them');
       b.title=H.get(id).name;
-      b.addEventListener('click', () => open(b));
+      // Tapping an enemy answers "how do I fight them?"; Edit changes the team.
+      if (H.get(id).versus) b.dataset.versus = id; else b.addEventListener('click', () => open(b));
       row.append(b);
     });
     if (team.length < TEAM_SIZE) {
@@ -129,6 +131,11 @@
     meta.append(label);
     row.append(meta);
     if (team.length) {
+      const edit = el('button', 'mb-team-clear mb-team-edit', 'Edit');
+      edit.type = 'button';
+      edit.setAttribute('aria-label', 'Edit the enemy team');
+      edit.addEventListener('click', () => open(edit));
+      meta.append(edit);
       const clear = el('button', 'mb-team-clear', 'Clear');
       clear.type = 'button';
       clear.setAttribute('aria-label', 'Clear the enemy team');

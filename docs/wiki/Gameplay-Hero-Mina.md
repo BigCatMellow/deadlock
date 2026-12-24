@@ -10,7 +10,7 @@ Build purpose: Support the combat goal below. Adjust purchases for the threats i
 <!-- game-data-reference:start -->
 | Ability | Function |
 |---|---|
-| 1 — Rake | Close-range offensive ability; check current tooltip. |
+| 1 — Rake | Short-range hit: extra damage to wounded heroes, heals her on a kill. |
 | 2 — Sanguine Retreat | Briefly become untargetable and reposition. |
 | 3 — Love Bites | Ability hits build a Spirit burst while bullets add Spirit damage. |
 | 4 — Nox Nostra | Release silencing bats; bites grow the swarm. |

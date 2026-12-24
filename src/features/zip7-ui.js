@@ -211,7 +211,7 @@
     p.replaceChildren(brief,reference);
     // The dossier shows the common mistake; drop the core panel's duplicate and its Builds pointer.
     for(const panel of profile.querySelectorAll('.panel')){
-      if(panel.querySelector(':scope > h2')?.textContent!=='Against opponents')continue;
+      if(!/^When .+ struggles$/.test(panel.querySelector(':scope > h2')?.textContent||''))continue;
       const h3=[...panel.children].find(n=>n.tagName==='H3'&&/common mistake/i.test(n.textContent));
       if(h3){h3.nextElementSibling?.tagName==='P'&&h3.nextElementSibling.remove();h3.remove()}
       panel.querySelector(':scope > p.muted.small')?.remove();
