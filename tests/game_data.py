@@ -130,6 +130,7 @@ def load():
     combos = load_item_combos(ids, heroes)
     attach_ability_upgrades(heroes)
     attach_hero_tags(heroes)
+    attach_versus(heroes, ids)
     insights = attach_game_insights(heroes, items)
     return {"heroes": heroes, "items": items, **({"metaBuilds": meta} if meta else {}), **({"insights": insights} if insights else {}),
             **({"itemCombos": combos} if combos else {})}
@@ -239,6 +240,26 @@ def attach_hero_tags(heroes):
             known[hero_id]["gameTags"] = tags
         if color:
             known[hero_id]["accent"] = color.lower()
+
+
+def attach_versus(heroes, item_ids):
+    """How to play against each hero (src/data/versus.json, docs/versus.md), stored as hero["versus"]."""
+    found = json.loads((SOURCE / "versus.json").read_text(encoding="utf-8")).get("heroes", {})
+    known = {hero["id"]: hero for hero in heroes}
+    if set(found) != set(known):
+        raise ValueError(f"versus.json: heroes differ from heroes.json: {sorted(set(found) ^ set(known))}")
+    for hero_id, record in found.items():
+        context, abilities = f"versus.json: {hero_id}", {a["id"] for a in known[hero_id]["abilities"]}
+        if not text_fields(record, ("plan",)) or len(record["plan"]) > 62:
+            raise ValueError(f"{context}: plan must be one short line")
+        for field, ids in (("watch", abilities), ("items", item_ids)):
+            rows = record.get(field)
+            if not isinstance(rows, list) or len(rows) != 2:
+                raise ValueError(f"{context}: {field} needs two rows")
+            for row in rows:
+                if len(row) != 2 or row[0] not in ids or not row[1].strip() or len(row[1]) > 62:
+                    raise ValueError(f"{context}: bad {field} row {row!r}")
+        known[hero_id]["versus"] = {key: record[key] for key in ("plan", "watch", "items")}
 
 
 def attach_game_insights(heroes, items):

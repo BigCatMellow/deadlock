@@ -157,6 +157,8 @@
       if (root?.isConnected) render();
       return true;
     },
+    // The enemy sheet: record a purchase without leaving it.
+    buy(hero, name) { if (I.has(name) && !(bought[hero.id] || []).includes(name)) { mark(name, hero, hero.stages, ''); } },
     command: (...args) => command(...args),
     bonus: order => planBonus(order)
   };
@@ -224,7 +226,7 @@
         undo:() => { if (currentHero?.id === hero.id && (bought[hero.id]||[]).includes(name) === nowOwned) mark(name,hero,stages,image,focus); }}
     }));
     window.CompanionItemTips?.hide();
-    render(focus);
+    if (root?.isConnected) render(focus);
   }
 
   const contextFor = (item,hero,stages) => purchaseContext(
@@ -472,7 +474,7 @@
     const card = node('section','lab-im-counter');
     card.setAttribute('aria-label',(live.need ? 'You need '+live.name.toLowerCase()+': buy ' : 'Counter: buy ')+item.name+(live.need ? '' : ' against '+live.name.toLowerCase()));
     const who = node('div','lab-im-who');
-    live.from.forEach(id => who.append(window.CompanionThreats.face(id,'lab-im-face')));
+    live.from.forEach(id => { const f = window.CompanionThreats.face(id,'lab-im-face'); who.append(window.CompanionVersus?.link(f,id) || f); });
     const head = node('div','lab-im-counter-head');
     const glyph = live.need ? window.CompanionNativeUI?.icon(live.glyph,'native-filter-glyph') : window.CompanionThreats.icon?.(live.id);
     if (glyph) glyph.classList.add('lab-im-glyph');
@@ -627,6 +629,10 @@
     if (window.CompanionBuildPlanner?.quickBuild && window.CompanionUX?.modal) {
       const quick = focusControl(command('Quick build',() => openQuickBuild(hero,owned,quick),'lab-im-quick','Make a Quick Buy list for this match'),'quick');
       enemies.append(quick);
+    }
+    if (threats?.team?.length > 1 && window.CompanionVersus) {
+      const fight = focusControl(command('Watch out for',() => window.CompanionVersus.open('all',fight),'lab-im-fight','The ability to watch from each enemy'),'fight');
+      enemies.append(fight);
     }
     view.append(enemies);
     const ux = window.CompanionUX;

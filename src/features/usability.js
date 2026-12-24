@@ -648,12 +648,16 @@
   function syncReading(){const c=byId(currentLesson()||'');continueReading.hidden=!c;if(c)continueReading.textContent='Continue reading: '+(c.querySelector('summary>span:last-child')?.textContent.trim()||c.querySelector('summary').textContent.trim())}
   ux.syncReading=syncReading;
   // One tap back to the build you were using (same control as "Continue reading").
-  const resumeHome=button('',()=>go('hero/'+state.recent[0]+'/builds'),'ux-continue lab-resume'),resumeHeroes=button('',()=>go('hero/'+state.recent[0]+'/builds'),'ux-continue lab-resume');
+  // Your hero, not an enemy you just looked up.
+  // These buttons ask for the content, so land on it rather than on the hero's poster (playtest 2026-12-24).
+  ux.goTo=path=>{go(path);setTimeout(()=>{const t=document.querySelector('#profile .tabbar');if(t&&innerWidth>760&&t.getBoundingClientRect().top>innerHeight/2)t.scrollIntoView({block:'start',behavior:'auto'})},350)};
+  const resumeId=()=>window.CompanionVersus?.me()?.id;
+  const resumeHome=button('',()=>ux.goTo('hero/'+resumeId()+'/builds'),'ux-continue lab-resume'),resumeHeroes=button('',()=>ux.goTo('hero/'+resumeId()+'/builds'),'ux-continue lab-resume');
   function syncResume(){
     // Home's banner is built by a later script, so place the buttons lazily.
     if(!resumeHome.isConnected)document.querySelector('#home .lab-dispatch')?.after(resumeHome);
     if(!resumeHeroes.isConnected)document.querySelector('#heroes .page-title')?.after(resumeHeroes);
-    const id=state.recent?.[0],h=id&&H.has(id)?H.get(id):null;for(const b of [resumeHome,resumeHeroes]){b.hidden=!h;if(h){b.textContent='Back to '+h.name+'’s Quick Buy';b.setAttribute('aria-label','Back to '+h.name+'’s Quick Buy')}}}
+    const id=resumeId(),h=id?H.get(id):null;for(const b of [resumeHome,resumeHeroes]){b.hidden=!h;if(h){b.textContent='Back to '+h.name+'’s Quick Buy';b.setAttribute('aria-label','Back to '+h.name+'’s Quick Buy')}}}
   ux.syncResume=syncResume;
   // Quick Buy in the main navigation (sidebar and phone dock): your current hero's build, one tap from anywhere.
   const qbLinks=[];
@@ -846,11 +850,14 @@
     const favs=new Set(typeof state!=='undefined'&&Array.isArray(state.favorites)?state.favorites:[]);
     let hints=new Map();
     function sync(){
+      const listTop=grid.isConnected?grid.offsetTop:0;
       const full=picked.length>=max;
       hints=suggest?suggest(picked.slice()):new Map();
       count.textContent=picked.length+' / '+max+(full?' · team full':'');
       picks.replaceChildren();
-      if(picked.length)for(const id of picked){const h=H.get(id);const selected=el('span','lab-picker-chosen',h.name);picks.append(selected)}
+      if(picked.length)for(const id of picked){const h=H.get(id);const selected=button(h.name,()=>{picked=picked.filter(x=>x!==id);window.CompanionSounds?.heroPick(id,'unselect');sync()},'lab-picker-chosen');selected.setAttribute('aria-label','Remove '+h.name);selected.append(el('span','lab-picker-x','✕'));picks.append(selected)}
+      // The row of names grows and shrinks above the list: keep the list still under the finger.
+      if(listTop&&d.scrollTop>0)d.scrollTop+=grid.offsetTop-listTop;
 
       for(const b of grid.querySelectorAll('.ux-team-pick')){
         const on=picked.includes(b.dataset.hero);

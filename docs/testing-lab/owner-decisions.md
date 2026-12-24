@@ -6,6 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2026-12-24 | Playing against a hero | Tapping an enemy (Quick Buy, Team builder) opens how to fight them; Edit changes the team. "Watch out for" lists one ability per enemy, from Home, Team builder and Quick Buy. Owner asked for "a quick reference for who you are fighting against and how to play against them"; layout from fresh-tester rounds, pending his review | docs/versus.md |
 | 2026-12-21 | Hero page poster | Every hero page opens as the full-page "Introducing" poster (scene, cutout, name logo, role stickers, ability discs, Plan a build / Quick Buy, gun stamps), then the themed tabs. Owner picked "All heroes" after a short park | see git log 2026-12-21 |
 | 2026-12-21 | Hero page theme | Every hero page is themed in that hero's in-game colour (`hero-themed`: accent ring and ground, tab bar, panel edges, ability cards, Buy next, sticky bar). Owner: "I love the theming." The full-page poster it came from is parked (docs/testing-lab/parked/hero-poster.md) | see git log 2026-12-21 |
 | 2026-12-21 | Hero Abilities tab | No "Level-up order" row. Owner: "its really not needed" | see git log 2026-12-21 |

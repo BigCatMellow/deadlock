@@ -161,7 +161,7 @@ with sync_playwright() as p:
         check(page.locator("#team .tb-bans .tb-ban[data-hero]").count() == 2, f"{tag} bans show as crossed-out faces")
         check(page.locator('#team .tb-side').first.locator('.tb-strip[data-hero="haze"]').count() == 0, f"{tag} banning a picked hero takes them off the team")
         check(page.locator('#team .tb-add-face[data-hero="graves"], #team .tb-add-face[data-hero="haze"]').count() == 0, f"{tag} banned heroes are never suggested")
-        page.locator("#team .tb-side.is-enemy .tb-strip").first.click()
+        page.locator("#team .tb-side.is-enemy .tb-clear", has_text="Edit").click()
         page.locator("#ux-team").wait_for(state="visible")
         g = page.locator('#ux-team .ux-team-pick[data-hero="graves"]')
         check(g.is_disabled() and "banned" in g.inner_text().lower(), f"{tag} banned heroes are locked in the team picker")

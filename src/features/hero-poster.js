@@ -50,6 +50,8 @@
     copy.append(inkRow);
     // No Plan a build / Quick Buy buttons: the tabs right under the poster do that (owner, 2026-12-21).
     const more = el('span', 'hp-more', 'Abilities and builds'); more.setAttribute('aria-hidden', 'true');
+    // It looks like a button, so it works like one (playtest 2026-12-24).
+    more.addEventListener('click', () => document.querySelector('#profile .tabbar')?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
     const fav = head?.querySelector('.star');
     poster.append(scene, el('div', 'hp-left'), art, copy, more, el('div', 'hp-grain'));
     if (fav) { const f = fav.cloneNode(true); f.addEventListener('click', () => { fav.click(); f.textContent = fav.textContent; f.setAttribute('aria-pressed', fav.getAttribute('aria-pressed')); }); f.classList.add('hp-star'); poster.append(f); }

@@ -96,7 +96,9 @@
   const reduce = () => root.matchMedia('(prefers-reduced-motion: reduce)').matches || doc.documentElement.classList.contains('companion-reduce-motion');
   let mine = [];
   try { mine = clean(JSON.parse(root.localStorage.getItem(STORE) || '[]'), id => H.has(id)); } catch {}
-  const saveMine = () => { try { root.localStorage.setItem(STORE, JSON.stringify(mine)); } catch {} };
+  // One hero on your team is you: they become the hero the app shops for.
+  const saveMine = () => { if (mine.length === 1 && typeof state !== 'undefined' && state.recent[0] !== mine[0]) { state.recent = [mine[0], ...state.recent.filter(x => x !== mine[0])].slice(0, 8); persist(); }
+    try { root.localStorage.setItem(STORE, JSON.stringify(mine)); } catch {} };
   let bans = [];
   try { bans = clean(JSON.parse(root.localStorage.getItem(BAN_STORE) || '[]'), id => H.has(id)); } catch {}
   const saveBans = () => { try { root.localStorage.setItem(BAN_STORE, JSON.stringify(bans)); } catch {} };
@@ -117,7 +119,9 @@
     const b = el('button', 'tb-strip' + (id ? '' : ' is-empty'));
     b.type = 'button';
     b.style.setProperty('--i', String(i));
-    b.addEventListener('click', () => open(b));
+    // An enemy opens how to fight them; Edit in the heading changes the team.
+    if (id && side === 'enemy' && H.get(id).versus) b.dataset.versus = id;
+    else b.addEventListener('click', () => open(b));
     if (!id) {
       b.append(el('span', 'tb-add', '+'), el('small', 'tb-add-label', 'Add hero'));
       b.setAttribute('aria-label', 'Add heroes to ' + (side === 'enemy' ? 'the enemy team' : 'your team'));
@@ -125,7 +129,7 @@
     }
     const h = H.get(id), n = norm(h.name), [r, what] = role(h), cfg = root.CompanionHeroIntro?.HEROES?.[n];
     b.dataset.hero = id;
-    b.setAttribute('aria-label', h.name + ', ' + r + ': ' + what + '. Change ' + (side === 'enemy' ? 'the enemy team' : 'your team'));
+    b.setAttribute('aria-label', h.name + ', ' + r + ': ' + what + '. ' + (side === 'enemy' ? 'How to play against them' : 'Change your team'));
     if(compact){
       const portrait=el('span','tb-compact-face');
       portrait.setAttribute('aria-hidden','true');portrait.innerHTML=teamIcon(h);
@@ -217,6 +221,12 @@
         const clear = el('button', 'tb-clear', 'Clear'); clear.type = 'button';
         clear.setAttribute('aria-label', 'Clear ' + label.toLowerCase());
         clear.addEventListener('click', () => { if (key === 'enemy') setTheirs([]); else { mine = []; saveMine(); } render(); });
+        if (key === 'enemy') {
+          const edit = el('button', 'tb-clear', 'Edit'); edit.type = 'button';
+          edit.setAttribute('aria-label', 'Edit the enemy team');
+          edit.addEventListener('click', () => open(edit));
+          h.append(edit);
+        }
         h.append(clear);
       }
       const row = el('div', 'tb-row');
@@ -231,6 +241,16 @@
       });
       for (let i = 0; i < SIZE; i++) row.append(strip(ids[i], i, key, open));
       box.append(h, row);
+      if (key === 'enemy') {
+        const quick = el('div', 'tb-quick'), watch = root.CompanionVersus?.button(), hero = root.CompanionVersus?.me();
+        if (watch) quick.append(watch);
+        if (watch && hero) {
+          const buy = el('button', 'vs-open', hero.name + '’s Quick Buy'); buy.type = 'button';
+          buy.addEventListener('click', () => root.CompanionUX.goTo('hero/' + hero.id + '/builds'));
+          quick.append(buy);
+        }
+        if (quick.children.length) box.append(quick);
+      }
       return box;
     };
     const vs = el('div', 'tb-vs', 'VS'); vs.setAttribute('aria-hidden', 'true');
@@ -281,7 +301,7 @@
     const against = el('section', 'tb-card is-enemy'); against.append(el('h3', '', 'Against them'));
     const T = root.CompanionThreats;
     // Same ranking Quick Buy uses, with what you've already bought or skipped this match.
-    const qb = root.CompanionQuickBuy, me = (state.recent || []).map(id => H.get(id)).find(Boolean);
+    const qb = root.CompanionQuickBuy, me = root.CompanionVersus?.me();
     const owned = new Set(me && qb ? qb.bought(me) : []), skip = me && qb?.skipped ? qb.skipped(me) : new Set();
     const ranked = T?.ranked ? T.ranked(owned, skip) : [];
     const firstLive = ranked.find(r => !r.handled);
@@ -290,7 +310,7 @@
     for (const r of rows) {
       const line = el('div', 'tb-line'); line.style.setProperty('--c', r.t.color);
       const row = el('div', 'tb-row-line'), faces = el('span', 'tb-faces');
-      r.from.forEach(id => faces.append(face(id)));
+      r.from.forEach(id => { const f = face(id); faces.append(root.CompanionVersus?.link(f, id) || f); });
       row.append(faces, el('span', 'tb-to', '→'));
       const title = el('b', '', '');
       if (T.icon) title.append(T.icon(r.t.id));
@@ -338,8 +358,8 @@
         { opacity: 1, transform: 'none' }], { duration: 520, delay, easing: 'cubic-bezier(.2,.8,.3,1.2)', fill: 'backwards' });
     });
   }
-  const go = () => render();
-  root.addEventListener('hashchange', go);
-  if (doc.readyState === 'complete') go(); else root.addEventListener('load', go, { once: true });
+  const show = () => render();
+  root.addEventListener('hashchange', show);
+  if (doc.readyState === 'complete') show(); else root.addEventListener('load', show, { once: true });
   root.CompanionTeamBuilder = { role, gaps, render, get mine() { return mine.slice(); } };
 })(typeof window !== 'undefined' ? window : globalThis);
