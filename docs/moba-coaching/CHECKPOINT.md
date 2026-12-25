@@ -22,6 +22,14 @@
 
 **Teaching correction.** The player asked what denying means and requested shorter notes. Explain unfamiliar terms through a visible cue and one action. Start the next income drill with the orange orb above a dying friendly soldier. Fourteen recorded denies do not establish deliberate use. Practice one goal per game.
 
+## December 19 checkpoint
+
+[Forecast practice](reviews/2026-12-19/forecast.html) hides defenders until the learner predicts an arrival. Use the [anticipation study](reviews/2026-12-19/ANTICIPATION.md) to distinguish forecasting from the choice to stay or leave. Independent performance is still unverified.
+
+[Push review and practice](reviews/2026-12-19/PUSH-REVIEW.md) compares two decisions from the same game. Ask the learner to name an achievable gain and a way back to support before revealing the outcome. Track the next five games separately from the worked examples.
+
+[December 19 match review](reviews/2026-12-19/README.md) adds five private bot games to the December 15 discussion. Practice recognizing when to leave a push across heroes. The player’s intent and independent execution in a fresh situation remain unverified. The original [December 15 exercise](sessions/2026-12-15.md) is still unanswered.
+
 ## December 16 baseline and earlier teaching notes
 
 **Earlier context.** The prior [December 15 checkpoint](sessions/2026-12-15.md) is historical, not the next exercise. The learner asked to restart the approach, not repeat their education, and subsequently reported that the new coaching again became dry. See [AGENTS.md](AGENTS.md) for the required delivery safeguard and [December 16 session notes](sessions/2026-12-16.md).

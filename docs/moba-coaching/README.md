@@ -1,5 +1,7 @@
 # MOBA coaching for Deadlock
 
+[Five games and four pro comparisons](reviews/2026-12-19/README.md) cover when to leave a push, regroup after respawning and keep earning souls while rotating. Includes two offline maps.
+
 A standalone learning resource and resumable coaching session. December 14–21, 2026. The goal is to develop independent decision-making, not memorize a build or copy professional play.
 
 ## Start here
