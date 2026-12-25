@@ -31,9 +31,12 @@ const roster=uxSource.slice(uxSource.indexOf('  const FILTER_IDS='),uxSource.ind
 assert.match(roster,/modal\('filters','Filter heroes'/);
 assert.match(roster,/filterGroups\(body,rosterFilterIds\(\),redraw\)/);
 assert.match(roster,/byId\('filterToggle'\)\.onclick=\(\)=>openFilters/);
-assert.doesNotMatch(roster,/ux-weapon-panel|ux-modebar|ux-active|heroFilters\.(before|after)/,'no inline roster filter controls');
-assert.match(roster,/byId\('heroActive'\)\.classList\.add\('ux-hidden'\)/);
-console.log('Roster filters are modal-only in source and standalone.');
+assert.doesNotMatch(roster,/ux-weapon-panel|ux-modebar|heroFilters\.(before|after)/,'filter choices still live in the dialog');
+assert.match(roster,/const active=byId\('heroActive'\)/);
+assert.match(roster,/active\.classList\.remove\('ux-hidden'\)/);
+assert.match(roster,/active\.hidden=!ids\.length/);
+assert.match(roster,/setSelect\(select,''\)/,'active filters can be removed without opening the dialog');
+console.log('Roster filter choices remain modal; selected filters are visible and removable.');
 assert.doesNotMatch(roster,/const styleFilter=|const allowed=/,'No playstyle allowlist may discard database tags');
 assert.ok(data.heroes.some(h=>h.tags.includes('Healing')&&!h.tags.includes('Support')),'Healing includes non-support heroes');
 

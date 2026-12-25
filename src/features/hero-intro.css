@@ -39,6 +39,32 @@
 .dc-intro-grain{position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.2 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
+/* Big desktops (owner request 2026-12-15): the character cutout and name logo fill more
+   of the screen. The figure grows past the bottom edge (its fade hides the cut) and the
+   logo column widens. Under 1200px wide and on phones nothing changes. */
+@media (min-width:1200px) and (orientation:landscape){
+  .dc-intro-art{width:calc(var(--intro-w,.62) * 112vw);height:calc(var(--intro-h,1) * 124vh);bottom:-18vh}
+  .dc-intro-copy{left:5vw;width:38vw}
+  .dc-intro-mark{max-height:32vh}
+}
+
+/* Portrait (vertical) monitors (owner request 2026-12-15): stacked like the phone layout,
+   character big across the top, name logo below, scaled to the taller screen. */
+@media (min-width:761px) and (orientation:portrait){
+  .dc-intro-bg{background:
+    repeating-radial-gradient(circle at 50% 80%,transparent 0 120px,rgba(255,255,255,.035) 121px 122px),
+    radial-gradient(ellipse 120% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.45) 100%),
+    var(--intro-base)}
+  .dc-intro-scene{bottom:auto;height:76vh;
+    -webkit-mask:linear-gradient(180deg,#000 72%,transparent 100%);mask:linear-gradient(180deg,#000 72%,transparent 100%)}
+  .dc-intro-scene img{object-position:72% 50%}
+  .dc-intro-art{left:0;right:0;top:2vh;bottom:auto;width:100%;height:calc(var(--intro-h,1) * 72vh)}
+  .dc-intro-art img{object-position:50% 100%}
+  .dc-intro-copy{left:10vw;right:10vw;width:auto;top:auto;bottom:7vh;transform:none}
+  .dc-intro-mark{max-height:15vh;margin:0 auto;object-position:50% 50%}
+  .dc-intro-name{text-align:center;font-size:clamp(48px,11vw,160px)}
+}
+
 /* Mobile: background art and character on top, logo below; nothing clipped, no scroll. */
 @media (max-width:760px){
   .dc-intro-bg{background:
@@ -59,3 +85,33 @@
 @media (prefers-reduced-motion: reduce){.dc-intro{display:none!important}}
 html.companion-reduce-motion .dc-intro,html.art-disabled .dc-intro{display:none!important}
 @media print{.dc-intro{display:none!important}}
+
+/* In-game splash role tags ("Morbid · Area Denial · Necromancer"): slapped-on stickers in the
+   hero's accent colour. Shared by the introduction card and the hero page banner. */
+.dc-stickers{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0;padding:0}
+.dc-sticker{display:inline-block;padding:.34em .62em .28em;background:var(--hero-accent,#e9dfcb);color:var(--hero-accent-ink,#15130f);
+  font:800 1rem/1 var(--game-head,"Bahnschrift SemiCondensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;
+  box-shadow:0 3px 0 #0007;transform:rotate(-2deg)}
+.dc-sticker:nth-child(2){transform:rotate(1.2deg) translateY(4px)}
+.dc-sticker:nth-child(3){transform:rotate(-.6deg) translateY(-2px)}
+.dc-intro-copy>.dc-stickers{margin-top:2.4vh;will-change:transform,opacity}
+.dc-intro-copy>.dc-stickers .dc-sticker{font-size:clamp(14px,1.45vw,28px)}
+@media (max-aspect-ratio:1/1),(max-width:700px){
+  .dc-intro-copy>.dc-stickers{justify-content:center;margin-top:1.6vh}
+  .dc-intro-copy>.dc-stickers .dc-sticker{font-size:clamp(13px,3.6vw,22px)}
+}
+
+/* Full-body figures (owner, 2026-12-21): the whole character stands on the floor, nothing
+   cut off, so no per-hero crop and no bottom fade. Landscape: right half, feet near the
+   bottom. Portrait and phone: centred above the name logo. */
+.dc-intro.is-full .dc-intro-art{left:auto;right:3vw;top:7vh;bottom:4vh;width:52vw;height:auto}
+.dc-intro.is-full .dc-intro-art img{object-position:50% 100%;-webkit-mask:none;mask:none}
+@media (min-width:1200px) and (orientation:landscape){
+  .dc-intro.is-full .dc-intro-art{top:5vh;bottom:3vh;width:54vw;height:auto}
+}
+@media (min-width:761px) and (orientation:portrait){
+  .dc-intro.is-full .dc-intro-art{left:6vw;right:6vw;top:4vh;bottom:auto;width:auto;height:66vh}
+}
+@media (max-width:760px){
+  .dc-intro.is-full .dc-intro-art{left:5vw;right:5vw;top:4vh;bottom:auto;width:auto;height:60vh}
+}

@@ -60,7 +60,7 @@
   const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
   function clear(){
     selected='';const g=grid();if(g){g.classList.remove('ux-focus');}
-    for(const t of tiles()){delete t.dataset.rel;t.style.removeProperty('--rel-i');t.setAttribute('aria-pressed','false');t.querySelector('.ux-rel')?.remove();unback(t)}
+    for(const t of tiles()){t.querySelector('.ux-tile-x')?.remove();delete t.dataset.rel;t.style.removeProperty('--rel-i');t.setAttribute('aria-pressed','false');t.querySelector('.ux-rel')?.remove();unback(t)}
     lines?.remove();lines=null;panel?.remove();panel=null;document.body.classList.remove('ux-rel-open');
     host=null;opts={};hostWatch?.disconnect();hostWatch=null;
   }
@@ -118,10 +118,15 @@
     for(const t of tiles()){
       const k=kinds.get(t.dataset.itemTip);t.setAttribute('aria-pressed',String(k==='self'));
       if(!k)continue;t.dataset.rel=k;t.style.setProperty('--rel-i',String(lit++));
-      if(k==='self'){back(t,all.get(name));if(flip)turn(t,true,animate);else flipped=false}
+      if(k==='self'){back(t,all.get(name));if(flip)turn(t,true,animate);else flipped=false;
+        // Items page (owner decision 2026-12-14): no floating bar; the picked card carries Details and a ✕.
+        // Build planner too (owner request 2026-12-15): no bar there either; no + on the back.
+        {const x=make('span','ux-tile-x','✕');x.setAttribute('aria-hidden','true');t.append(x);
+          const back_=t.querySelector('.ux-shop-back');
+          back_?.append(make('span','ux-tile-details','Details ›'))}}
       if(k!=='self'){const tag=make('span','ux-rel',LABEL[k]);tag.setAttribute('aria-hidden','true');t.querySelector('.ux-shop-mat')?.append(tag)}
     }
-    panel=make('section','ux-rel-panel');panel.setAttribute('aria-label','Connections for '+name);
+    panel=make('section','ux-rel-panel is-inline');panel.setAttribute('aria-label','Connections for '+name);
     const head=make('div','ux-rel-head');
     const title=make('h3','',name);
     const details=make('button','ux-rel-details','Details');details.type='button';details.addEventListener('click',()=>{if(typeof openItem==='function')openItem(name)});
@@ -145,12 +150,26 @@
     if(scroll){const t=tiles().find(x=>x.dataset.itemTip===name);t?.scrollIntoView({block:'center',behavior:reduce()?'auto':'smooth'});t?.focus({preventScroll:true})}
     opts.onSelect?.(name);
   }
+  // The picked card's own ✕ and Details (capture, so nothing else treats it as a card tap).
+  document.addEventListener('click',e=>{
+    const t=e.target instanceof Element&&e.target.closest('#itemGrid .ux-shop-tile, .bp-shop .ux-shop-tile');if(!t||t.dataset.itemTip!==selected)return;
+    const x=e.target.closest('.ux-tile-x'),d=e.target.closest('.ux-tile-details'),a=e.target.closest('.ux-tile-act');if(!x&&!d&&!a)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    if(x){clear();t.focus()}else if(a)opts.toggle?.(selected);else if(typeof openItem==='function')openItem(selected);
+  },true);
   document.addEventListener('click',e=>{
     const t=e.target instanceof Element&&e.target.closest('#itemGrid .ux-shop-tile');if(!t)return;
     const name=t.dataset.itemTip;if(!name)return;
     // Tapping the selected card turns it over again; the connections stay.
     if(selected===name){turn(t,!flipped);return}
     select(name,false);
+  });
+  // Clicking off the cards (empty space, text, the page background) unselects (owner request).
+  // Controls keep the selection so filters, the panel and the build list still work with it.
+  document.addEventListener('click',e=>{
+    if(!selected||e.button!==0||!(e.target instanceof Element))return;
+    if(e.target.closest('.ux-shop-tile,.ux-rel-panel,button,a,input,select,textarea,label,summary,[role="button"],[tabindex]:not([tabindex="-1"]),dialog,.fx-toasts,.bp-order-item'))return;
+    clear();
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selected&&!document.querySelector('dialog[open]')){const t=tiles().find(x=>x.dataset.itemTip===selected);clear();t?.focus()}});
   const leave=()=>{if(selected)clear()};

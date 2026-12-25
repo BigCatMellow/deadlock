@@ -90,11 +90,28 @@ def web_page(out):
     # Repository-relative fallbacks (../docs/...) do not exist next to the hosted page; every layer
     # it needs is in art/ above, so nothing else changes. Offer the complete offline file instead of
     # re-packing artwork in the browser.
+    # Item combo notes are a big block only Details reads: load them as their own file.
+    combos = re.search(r'<script id="item-combos" type="application/json">(.*?)</script>', out, re.S)
+    assert combos, "item-combos block missing"
+    combos_js = "window.CompanionItemCombos=" + combos.group(1) + ";\n"
+    # The code that reads it (Pairs, Buy together, Scales with) rides along, keeping the page under 2 MB.
+    synergy = (SRC / "features" / "item-synergy.js").read_text(encoding="utf-8")
+    inline = "<script data-fx-src>\n" + synergy.replace("</script", "<\\/script") + "\n</script>"
+    combos_js += synergy
+    out = out[:combos.start()] + '<script src="item-combos.js" defer onload="window.dispatchEvent(new Event(\'companion-combos\'))"></script>' + out[combos.end():]
+    assert inline in out, "item-synergy block missing"
+    out = out.replace(inline, "", 1)
+    # Voice line timings are the largest pure-data script: its own file at the same place in the load order.
+    voices = (SRC / "features" / "hero-voice-data.js").read_text(encoding="utf-8")
+    inline = "<script data-fx-src>\n" + voices.replace("</script", "<\\/script") + "\n</script>"
+    assert inline in out, "hero-voice-data block missing"
+    out = out.replace(inline, '<script src="hero-voice-data.js"></script>', 1)
+    scripts = {"item-combos.js": combos_js, "hero-voice-data.js": voices}
     meta = '<meta name="companion-offline-file" content="../Deadlock_Companion.html?offline">'
     out = out.replace('<meta charset="utf-8"/>', '<meta charset="utf-8"/>' + meta, 1)
     assert meta in out
     audio = {f.name: f.read_bytes() for f in (SRC / "audio").glob("*.mp3")}
-    return out, files, audio
+    return out, files, audio, scripts
 
 
 DIST.mkdir(exist_ok=True)
@@ -103,7 +120,10 @@ dst = DIST / "Deadlock_Companion.html"
 dst.write_text(standalone, encoding="utf-8")
 print(f"built {dst} ({dst.stat().st_size:,} bytes)")
 
-web, art, audio = web_page(page(audio_inline=False))
+web, art, audio, scripts = web_page(page(audio_inline=False))
+WEB.mkdir(parents=True, exist_ok=True)
+for name, body in scripts.items():
+    (WEB / name).write_text(body, encoding="utf-8")
 sync(WEB / "art", art)
 sync(WEB / "audio", audio)
 (WEB / "index.html").write_text(web, encoding="utf-8")

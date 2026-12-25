@@ -1,0 +1,1546 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--fg);background:var(--bg)}
+body.light{--fg:#1f2328;--bg:#fff;--muted:#f6f8fa;--border:#d1d9e0;--link:#0969da}
+body.dark{--fg:#e6edf3;--bg:#0d1117;--muted:#161b22;--border:#30363d;--link:#58a6ff}
+main{max-width:980px;margin:auto;padding:24px 32px}img{max-width:100%;height:auto;vertical-align:middle}
+a{color:var(--link);text-decoration:none}h1,h2{line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:.3em;margin:24px 0 16px}
+h1{font-size:2em}h2{font-size:1.5em}h3{font-size:1.25em;margin:24px 0 16px}
+p,table,ul,ol,blockquote,details{margin:0 0 16px}table{border-spacing:0;border-collapse:collapse;display:block;width:max-content;max-width:100%;overflow:auto}
+td,th{padding:6px 13px;border:1px solid var(--border);vertical-align:middle}tr:nth-child(2n){background:var(--muted)}th{font-weight:600}
+blockquote{border-left:4px solid var(--border);padding:0 16px}summary{cursor:pointer;font-weight:600}details[open]>summary{margin-bottom:16px}
+pre{background:var(--muted);padding:16px;overflow:auto}code{font-size:85%}hr{border:0;border-top:1px solid var(--border);margin:24px 0}
+@media(max-width:500px){main{padding:16px}}
+</style></head><body class="light"><main><!-- deadlock-companion: managed gameplay wiki page -->
+<h1 id="moba-fundamentals--learn-deadlock-from-zero">MOBA Fundamentals — Learn Deadlock from zero</h1>
+<p><strong>Audience:</strong> Players with no MOBA experience. <strong>Mode:</strong> Standard.</p>
+<p>This guide uses the writing principles of ASD-STE100, Issue 9. It uses short sentences, consistent terms, definitions, and direct instructions. It does not have formal STE dictionary verification. Game terms remain in use. The game is in development. Check current tooltips and rules for exact values.</p>
+<p><a href="Guide">Gameplay guide</a> · <a href="Definitions">Definitions</a> · <a href="Sources-and-verification">Sources and verification</a></p>
+<h2 id="choose-what-to-practice-first">Choose what to practice first</h2>
+<p>You do not need to read all 75 sections before playing. Use this page as a reference while you build the basic skills.</p>
+<p>Start with <a href="Start-here#12-learn-the-game">the six-stage learning path</a>. Use <a href="Practice-and-evaluation#151-progress-by-readiness">practice goals and readiness checks</a> to choose one task for your next match.</p>
+<p>Learn the reason for an advanced play before copying its execution. Check that the required allies, information, and escape options exist in your match.</p>
+<p>For example, a coordinated team can follow a catch with damage. If your allies are elsewhere, the same catch may leave you fighting alone.</p>
+<p>Sections 4–14 expand when you need them. The opening foundations and learning curriculum remain visible.</p>
+<h2 id="contents">Contents</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Subject</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="#part-1--understand-the-game">Understand the game</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="#part-2--understand-the-map">Understand the map</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="#part-3--the-economy">The economy</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#part-4--the-laning-phase">The laning phase</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="#part-5--movement-between-lanes">Movement between lanes</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="#part-6--heroes-and-team-roles">Heroes and team roles</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="#part-7--items-and-progression">Items and progression</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="#part-8--combat">Combat</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="#part-9--match-phases-and-objectives">Match phases and objectives</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="#part-10--macro-and-micro">Macro and micro</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="#part-11--team-fights">Team fights</a></td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="#part-12--play-from-behind">Play from behind</a></td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="#part-13--make-decisions">Make decisions</a></td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="#part-14--terminology">Terminology</a></td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="#part-15--learn-deadlock">Learn Deadlock</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-1--understand-the-game">Part 1 — Understand the game</h2>
+<h3 id="1-what-is-a-moba">1. What is a MOBA?</h3>
+<p>MOBA means multiplayer online battle arena. Two teams compete. Each player controls one hero. The primary objective is to destroy the enemy base.</p>
+<p>Deadlock combines a shooter, a role-playing game, a strategy game, and a team game. Use weapons and movement to fight. Collect resources to increase hero strength. Control territory and work with allies to complete objectives.</p>
+<h3 id="2-differences-from-a-traditional-shooter">2. Differences from a traditional shooter</h3>
+<table>
+<thead>
+<tr>
+<th>Traditional shooter</th>
+<th>MOBA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Equipment often has fixed statistics during combat.</td>
+<td>Heroes acquire items and upgrades during the match.</td>
+</tr>
+<tr>
+<td>Kills or round objectives determine the result.</td>
+<td>Kills usually help you acquire resources and objectives.</td>
+</tr>
+<tr>
+<td>Aim is a primary skill.</td>
+<td>Aim and decisions are both important.</td>
+</tr>
+<tr>
+<td>Players often start each fight with similar equipment.</td>
+<td>Differences in resources can cause large differences in strength.</td>
+</tr>
+</tbody>
+</table>
+<p>Better aim does not guarantee a victory against a hero with more health, damage, or stronger abilities.</p>
+<h3 id="3-the-primary-game-cycle">3. The primary game cycle</h3>
+<pre><code class="language-text">Collect resources
+       |
+       v
+Purchase items and upgrade abilities
+       |
+       v
+Get an advantage in combat and territory
+       |
+       v
+Destroy defenses and secure objectives
+       |
+       v
+Destroy the enemy base
+</code></pre>
+<p>Kills give your team opportunities. They are not the final objective.</p>
+<h3 id="4-snowballing">4. Snowballing</h3>
+<p>Snowballing is an advantage that increases over time. Player A collects more resources than Player B. Player A purchases better items and forces Player B away from the wave. Player A can then collect more resources.</p>
+<table>
+<thead>
+<tr>
+<th>Time (example only)</th>
+<th style="text-align:right">Player A</th>
+<th style="text-align:right">Player B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 min</td>
+<td style="text-align:right">3,500</td>
+<td style="text-align:right">3,000</td>
+</tr>
+<tr>
+<td>10 min</td>
+<td style="text-align:right">8,000</td>
+<td style="text-align:right">6,000</td>
+</tr>
+<tr>
+<td>15 min</td>
+<td style="text-align:right">13,500</td>
+<td style="text-align:right">9,000</td>
+</tr>
+<tr>
+<td>20 min</td>
+<td style="text-align:right">20,000</td>
+<td style="text-align:right">12,000</td>
+</tr>
+</tbody>
+</table>
+<p>Small early mistakes can have effects later. A team can also recover from a disadvantage.</p>
+<h2 id="part-2--understand-the-map">Part 2 — Understand the map</h2>
+<h3 id="5-the-battlefield">5. The battlefield</h3>
+<p>Standard Deadlock has two teams of six players and three lanes. Two players usually start in each lane.</p>
+<pre><code class="language-text">                 ENEMY BASE
+                 /    |    \
+           defense defense defense
+              |       |       |
+           LEFT --- MIDDLE --- RIGHT
+              |  jungle  jungle |
+           defense defense defense
+                 \    |    /
+                  ALLY BASE
+</code></pre>
+<p>This is a conceptual map, not a map of actual building positions.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lane</td>
+<td>Primary route between bases.</td>
+</tr>
+<tr>
+<td>Jungle</td>
+<td>Areas between and around lanes.</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>Protected area where a team starts.</td>
+</tr>
+<tr>
+<td>Spawn</td>
+<td>Area where heroes return after death.</td>
+</tr>
+<tr>
+<td>Mid</td>
+<td>Central area of the map.</td>
+</tr>
+<tr>
+<td>Side lane</td>
+<td>Lane on either side of mid.</td>
+</tr>
+<tr>
+<td>High ground</td>
+<td>Elevated position.</td>
+</tr>
+<tr>
+<td>Choke point</td>
+<td>Narrow route that limits movement.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6-what-is-a-lane">6. What is a lane?</h3>
+<p>A lane supplies resources, gives a route to the enemy base, and contains defenses. Control of a lane gives your team access to resources and territory.</p>
+<h3 id="7-troopers-and-waves">7. Troopers and waves</h3>
+<p>Troopers are units that the game controls. Other MOBAs call these units minions or creeps. Both teams automatically produce groups of troopers. A group is a <strong>wave</strong>. Waves move along lanes and fight enemy units and structures.</p>
+<pre><code class="language-text">Ally defense   A A A A &gt; &lt; E E E E   Enemy defense
+                  ally     enemy
+                  wave     wave
+</code></pre>
+<p>Troopers are a primary source of souls. Do not ignore troopers to fight enemy heroes.</p>
+<h3 id="8-how-to-win">8. How to win</h3>
+<p>The usual objective sequence is Guardian, Walker, Base Guardians, Shrines, Patron, and Weakened Patron. Destroy the weakened enemy Patron to win. You do not need to destroy every lane defense. Open a route to the enemy base and remove the necessary protections.</p>
+<p>See <a href="Game-modes-and-objectives">Game modes and objectives</a>.</p>
+<h2 id="part-3--the-economy">Part 3 — The economy</h2>
+<h3 id="9-souls">9. Souls</h3>
+<p>Souls are the primary resource. They let you purchase items and reach hero progression thresholds. Other MOBAs often separate currency and experience. Deadlock uses soul progression for both purposes.</p>
+<p>Sources include troopers, enemy heroes, neutral enemies, structures, and other objectives. The economy is the collection, expenditure, and management of these resources.</p>
+<h3 id="10-farming">10. Farming</h3>
+<p>Farming is repeated collection of resources.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lane farming</td>
+<td>Kill troopers and collect souls.</td>
+</tr>
+<tr>
+<td>Jungle farming</td>
+<td>Kill neutral enemies.</td>
+</tr>
+<tr>
+<td>Enemy jungle farming</td>
+<td>Collect resources in enemy territory.</td>
+</tr>
+<tr>
+<td>Safe farming</td>
+<td>Collect resources in protected areas.</td>
+</tr>
+</tbody>
+</table>
+<p>Continue to farm when it is safe throughout the match.</p>
+<h3 id="11-last-hits-confirms-and-denies">11. Last hits, confirms, and denies</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Last hit</td>
+<td>Attack that kills a unit.</td>
+</tr>
+<tr>
+<td>Confirm</td>
+<td>Secure a friendly floating soul orb.</td>
+</tr>
+<tr>
+<td>Deny</td>
+<td>Shoot an enemy floating soul orb to prevent enemy income.</td>
+</tr>
+<tr>
+<td>Secure</td>
+<td>Successfully acquire a resource.</td>
+</tr>
+</tbody>
+</table>
+<p>Kill enemy troopers. Shoot friendly floating orbs when necessary. Move near friendly ground orbs. Deny enemy floating orbs when it is safe. A melee final hit can secure the floating portion. Trooper rewards can also occur without your last hit. Check current sharing and collection rules. Do not risk death for one orb.</p>
+<h3 id="12-net-worth">12. Net worth</h3>
+<p>Net worth is a measure of economic progress. Use soul totals to estimate hero strength. An enemy with 21,000 souls can have an advantage over a hero with 15,000 souls. An enemy with 11,000 souls can have a disadvantage. Items, health, abilities, position, and allies also affect the result.</p>
+<h3 id="13-opportunity-cost">13. Opportunity cost</h3>
+<p>Opportunity cost is the value of an activity that you cannot do because you do a different activity. If you chase a hero for 30 seconds and the hero escapes, you can lose an entire wave of souls. Time is a resource.</p>
+<h3 id="14-secured-and-haunted-souls">14. Secured and haunted souls</h3>
+<p>Some neutral activities give haunted souls. Death can cause you to lose these souls until you secure or spend them. Avoid unnecessary combat after you collect a large quantity.</p>
+<p>See <a href="Souls-and-the-economy">Souls and the economy</a>.</p>
+<h2 id="part-4--the-laning-phase">Part 4 — The laning phase</h2>
+<details>
+<summary>Open this reference section</summary>
+<h3 id="15-laning">15. Laning</h3>
+<p>Laning is the phase when players primarily operate in their assigned lanes. Collect souls, prevent enemy income, protect your Guardian, and prepare for later phases. You can win a lane without killing an enemy hero.</p>
+<h3 id="16-lane-pressure">16. Lane pressure</h3>
+<p>Pressure is a threat that causes the enemy to change its actions. If you damage an enemy repeatedly, the enemy can move away from the wave. You can then collect resources with less interference.</p>
+<h3 id="17-trading">17. Trading</h3>
+<p>A trade is an exchange of damage or resources. If you retain 85% health and the enemy retains 45%, the damage trade is usually favorable. If you retain 35% health and the enemy retains 80%, it is usually unfavorable. Include healing, cooldowns, and lost resources in the evaluation.</p>
+<h3 id="18-poke-and-harassment">18. Poke and harassment</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Poke</td>
+<td>Damage an enemy from a relatively safe position.</td>
+</tr>
+<tr>
+<td>Harass</td>
+<td>Repeatedly damage or threaten an enemy.</td>
+</tr>
+<tr>
+<td>All-in</td>
+<td>Use most available resources to try to defeat an enemy.</td>
+</tr>
+<tr>
+<td>Sustain</td>
+<td>Restore health or maintain the ability to fight.</td>
+</tr>
+</tbody>
+</table>
+<p>Decrease enemy health with safe attacks. Do not start an all-in attack each time you see an enemy.</p>
+<h3 id="19-zoning">19. Zoning</h3>
+<p>Zoning is the use of a threat to prevent an enemy from entering an area. Stand where you can safely threaten an enemy that approaches the wave. You can deny access to resources without continuous combat.</p>
+<h3 id="20-wave-management">20. Wave management</h3>
+<p>Wave management is control of the movement and position of trooper waves.</p>
+<pre><code class="language-text">ALLY                                            ENEMY
+|------------------ A &gt; &lt; E -----------------------| Neutral
+|-------------------------------- A &gt; &lt; E ---------| Pushing
+|-------- A &gt; &lt; E ---------------------------------| Incoming
+|------ A &gt; &lt; E -----------------------------------| Near ally defense
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Push</td>
+<td>Move the friendly wave toward the enemy base.</td>
+</tr>
+<tr>
+<td>Shove</td>
+<td>Push a wave quickly.</td>
+</tr>
+<tr>
+<td>Clear</td>
+<td>Kill the units in a wave.</td>
+</tr>
+<tr>
+<td>Freeze</td>
+<td>Try to maintain the wave in approximately the same position.</td>
+</tr>
+<tr>
+<td>Slow push</td>
+<td>Let a wave advance slowly and possibly increase in size.</td>
+</tr>
+<tr>
+<td>Crash</td>
+<td>Cause the friendly wave to reach an enemy defense.</td>
+</tr>
+<tr>
+<td>Overextend</td>
+<td>Advance too far from protection.</td>
+</tr>
+<tr>
+<td>Wave clear</td>
+<td>Ability to kill a wave quickly.</td>
+</tr>
+</tbody>
+</table>
+<p>Freezing works differently in different MOBAs. Deadlock does not necessarily permit an indefinite freeze.</p>
+<h3 id="21-push-before-you-leave">21. Push before you leave</h3>
+<p>Clear the enemy wave if it is safe. Your wave advances. The enemy must respond or risk losing resources and structure health. Use this time to purchase an item, farm a camp, or help an ally. <strong>Tempo</strong> is an advantage in time and initiative.</p>
+</details>
+<h2 id="part-5--movement-between-lanes">Part 5 — Movement between lanes</h2>
+<details>
+<summary>Open this reference section</summary>
+<h3 id="22-rotation">22. Rotation</h3>
+<p>A rotation is movement to a different area for a specific objective. Your initial lane is not a permanent assignment.</p>
+<pre><code class="language-text">          LEFT    MID    RIGHT
+Before     2:2    2:2     2:2
+After      1:2    3:2     2:2
+</code></pre>
+<p>The first number is the number of allies. One ally moves from left to mid. Mid gets a temporary numerical advantage, but left becomes weaker. Check the wave and the safety of your lane partner before you leave.</p>
+<h3 id="23-gank">23. Gank</h3>
+<p>A gank is a surprise attack, usually with assistance from another area. Move to a lane where two allies fight two enemies. Approach from an unexpected direction. Your team can then fight three against two.</p>
+<p>Create favorable conditions before you attack.</p>
+<h3 id="24-movement-terms">24. Movement terms</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Roam</td>
+<td>Move between areas to find opportunities.</td>
+</tr>
+<tr>
+<td>Lane swap</td>
+<td>Exchange lane assignments with an ally.</td>
+</tr>
+<tr>
+<td>Flank</td>
+<td>Approach from the side or rear.</td>
+</tr>
+<tr>
+<td>Collapse</td>
+<td>Move toward a target from multiple directions.</td>
+</tr>
+<tr>
+<td>Counter-gank</td>
+<td>Intercept an enemy gank.</td>
+</tr>
+<tr>
+<td>Reset</td>
+<td>Stop an activity to recover, purchase items, or reorganize.</td>
+</tr>
+<tr>
+<td>Back</td>
+<td>Return toward a protected area.</td>
+</tr>
+<tr>
+<td>Group</td>
+<td>Move together with allies.</td>
+</tr>
+<tr>
+<td>Regroup</td>
+<td>Assemble again after separation.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="25-when-to-rotate">25. When to rotate</h3>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your Guardian is under attack.</td>
+<td>Defend if safe.</td>
+</tr>
+<tr>
+<td>Your wave approaches the enemy defense.</td>
+<td>Look for a rotation.</td>
+</tr>
+<tr>
+<td>An ally needs help.</td>
+<td>Assist if you can arrive safely and in time.</td>
+</tr>
+<tr>
+<td>An enemy structure has low health.</td>
+<td>Consider an attack.</td>
+</tr>
+<tr>
+<td>Your lane has no available resources.</td>
+<td>Collect safe resources elsewhere.</td>
+</tr>
+<tr>
+<td>A major objective is available.</td>
+<td>Prepare to assist.</td>
+</tr>
+<tr>
+<td>An enemy wave approaches an undefended structure.</td>
+<td>Intercept if safe.</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="Lane-movement-and-map-control">Lane movement and map control</a>.</p>
+</details>
+<h2 id="part-6--heroes-and-team-roles">Part 6 — Heroes and team roles</h2>
+<details>
+<summary>Open this reference section</summary>
+<h3 id="26-roles">26. Roles</h3>
+<p>A role is the primary function of a hero. Deadlock roles are flexible. A hero can perform multiple functions. Items can change these functions.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tank / frontline</td>
+<td>Absorb damage, protect allies, and control dangerous areas.</td>
+</tr>
+<tr>
+<td>Carry / damage dealer</td>
+<td>Cause damage. Often becomes more effective with resources.</td>
+</tr>
+<tr>
+<td>Bruiser / fighter</td>
+<td>Combine damage and survivability in extended fights.</td>
+</tr>
+<tr>
+<td>Assassin</td>
+<td>Eliminate vulnerable enemies quickly.</td>
+</tr>
+<tr>
+<td>Caster</td>
+<td>Use abilities as a primary source of damage or control.</td>
+</tr>
+<tr>
+<td>Support</td>
+<td>Heal, protect, move, or otherwise assist allies.</td>
+</tr>
+<tr>
+<td>Initiator</td>
+<td>Start fights under favorable conditions.</td>
+</tr>
+<tr>
+<td>Controller</td>
+<td>Restrict enemy movement, abilities, or access.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="27-carry-and-support">27. Carry and support</h3>
+<p>A carry hero can become very powerful with resources. To carry a match means to make an unusually large contribution to victory. A hard carry depends heavily on resources and can become particularly effective later. To enable an ally means to help that ally perform its function. A support can carry a match without many kills.</p>
+<h3 id="28-team-composition">28. Team composition</h3>
+<p>Team composition (comp) is the combination of heroes. Useful team capabilities include damage, survivability, control, initiation, protection, wave clear, objective damage, and mobility. Six damage dealers can have difficulty protecting allies or starting fights.</p>
+<h3 id="29-synergy">29. Synergy</h3>
+<p>Synergy is increased effectiveness when capabilities work together. One hero immobilizes an enemy. A second hero uses a powerful ability that is difficult to aim. The first ability makes the second more effective.</p>
+<h3 id="30-matchups-and-counters">30. Matchups and counters</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Matchup</td>
+<td>Interaction between opposing heroes and capabilities.</td>
+</tr>
+<tr>
+<td>Favorable matchup</td>
+<td>Gives your hero an advantage.</td>
+</tr>
+<tr>
+<td>Unfavorable matchup</td>
+<td>Gives the enemy an advantage.</td>
+</tr>
+<tr>
+<td>Counter</td>
+<td>Hero, item, or technique that decreases enemy effectiveness.</td>
+</tr>
+<tr>
+<td>Hard counter</td>
+<td>Decreases enemy effectiveness significantly.</td>
+</tr>
+<tr>
+<td>Soft counter</td>
+<td>Gives a smaller or conditional advantage.</td>
+</tr>
+</tbody>
+</table>
+<p>In an unfavorable matchup, change your tactics. Collect resources safely until you can be more effective elsewhere.</p>
+<p>See <a href="Hero-selection">Hero selection</a>.</p>
+</details>
+<h2 id="part-7--items-and-progression">Part 7 — Items and progression</h2>
+<details>
+<summary>Open this reference section</summary>
+<h3 id="31-builds">31. Builds</h3>
+<p>A build is the combination of items and ability upgrades. A weapon-focused build improves weapon performance. A spirit-focused build improves abilities. A defensive build improves survivability. These functions can overlap.</p>
+<h3 id="32-item-categories">32. Item categories</h3>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Typical function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weapon</td>
+<td>Weapon damage, fire rate, ammunition, and weapon effects.</td>
+</tr>
+<tr>
+<td>Vitality</td>
+<td>Health, resistance, healing, stamina, and protection.</td>
+</tr>
+<tr>
+<td>Spirit</td>
+<td>Spirit power, cooldowns, range, and special effects.</td>
+</tr>
+</tbody>
+</table>
+<p>An item can have effects outside its category.</p>
+<h3 id="33-item-tiers">33. Item tiers</h3>
+<p>The December 2026 reference lists primary price tiers of 800, 1,600, 3,200, and 6,400 souls. Legendary items also exist. Check current shop prices. More expensive items are not always more useful. A low-cost item can correct an immediate problem.</p>
+<h3 id="34-inventory-and-flex-slots">34. Inventory and Flex Slots</h3>
+<p>The December 2026 reference describes nine initial slots and three additional Flex Slots. Objective progression can unlock more slots. Check current requirements in the game. A team can have resources but insufficient space for additional items if it does not destroy defenses.</p>
+<h3 id="35-item-terminology">35. Item terminology</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active item</td>
+<td>Item that you manually activate.</td>
+</tr>
+<tr>
+<td>Passive item</td>
+<td>Item that operates automatically under specified conditions.</td>
+</tr>
+<tr>
+<td>Proc</td>
+<td>Activation of an effect when a condition occurs.</td>
+</tr>
+<tr>
+<td>Stack</td>
+<td>One unit of an effect that can accumulate.</td>
+</tr>
+<tr>
+<td>Core item</td>
+<td>Item important to the primary function of a build.</td>
+</tr>
+<tr>
+<td>Situational item</td>
+<td>Item useful under specific match conditions.</td>
+</tr>
+<tr>
+<td>Counter-item</td>
+<td>Item that decreases enemy effectiveness.</td>
+</tr>
+<tr>
+<td>Stat</td>
+<td>Numerical value that describes a capability.</td>
+</tr>
+<tr>
+<td>Investment bonus</td>
+<td>Additional statistics from expenditure in an item category.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="36-itemization">36. Itemization</h3>
+<p>Itemization is the selection of items for current conditions. Use a build guide as a starting plan, not a mandatory procedure.</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Capability to examine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Too much bullet damage</td>
+<td>Bullet resistance</td>
+</tr>
+<tr>
+<td>Too much spirit damage</td>
+<td>Spirit resistance</td>
+</tr>
+<tr>
+<td>Enemies heal too quickly</td>
+<td>Healing reduction</td>
+</tr>
+<tr>
+<td>Enemies escape</td>
+<td>Slows or movement control</td>
+</tr>
+<tr>
+<td>You cannot escape</td>
+<td>Mobility or stamina</td>
+</tr>
+<tr>
+<td>Control effects prevent actions</td>
+<td>Debuff reduction, dispel, or immunity</td>
+</tr>
+<tr>
+<td>You die too quickly</td>
+<td>Health or defensive items</td>
+</tr>
+<tr>
+<td>You survive but cause too little damage</td>
+<td>Offensive items</td>
+</tr>
+</tbody>
+</table>
+<h3 id="37-ability-progression">37. Ability progression</h3>
+<p>Each hero has four primary abilities. The fourth is usually the ultimate. Soul progression gives ability unlocks, ability points, and Boons.</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ability unlock</td>
+<td>Make an ability available.</td>
+</tr>
+<tr>
+<td>Ability point (AP)</td>
+<td>Resource for ability upgrades.</td>
+</tr>
+<tr>
+<td>Boon</td>
+<td>Increase in statistics from progression.</td>
+</tr>
+<tr>
+<td>Ultimate (Ult)</td>
+<td>Fourth primary ability.</td>
+</tr>
+<tr>
+<td>Max an ability</td>
+<td>Purchase all available upgrades for an ability.</td>
+</tr>
+<tr>
+<td>Ability order</td>
+<td>Sequence of unlocks and upgrades.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="38-scaling">38. Scaling</h3>
+<p>Scaling is the change in effectiveness as statistics increase. An example ability has 100 base damage and gains 1.5 damage per Spirit Power point.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Spirit Power</th>
+<th style="text-align:right">Total damage (example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">100</td>
+</tr>
+<tr>
+<td style="text-align:right">50</td>
+<td style="text-align:right">175</td>
+</tr>
+<tr>
+<td style="text-align:right">100</td>
+<td style="text-align:right">250</td>
+</tr>
+<tr>
+<td style="text-align:right">200</td>
+<td style="text-align:right">400</td>
+</tr>
+</tbody>
+</table>
+<p>Not all abilities scale in the same way. Examine each ability's statistics.</p>
+<h3 id="39-power-spikes">39. Power spikes</h3>
+<p>A power spike is a significant increase in effectiveness. Examples include an important item, ultimate unlock, ability upgrade, or statistical bonus. Look for favorable fights after your power spike. Avoid unnecessary combat immediately after an enemy gets a large advantage.</p>
+<p>See <a href="Items-and-build-colors">Items and build colors</a> and <a href="Item-reference">Item reference</a>.</p>
+</details>
+<h2 id="part-8--combat">Part 8 — Combat</h2>
+<details>
+<summary>Open this reference section</summary>
+<h3 id="40-damage-types">40. Damage types</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weapon damage</td>
+<td>Damage from weapon attacks and related effects.</td>
+</tr>
+<tr>
+<td>Bullet damage</td>
+<td>Damage type commonly associated with weapon fire.</td>
+</tr>
+<tr>
+<td>Spirit damage</td>
+<td>Damage type commonly associated with abilities.</td>
+</tr>
+<tr>
+<td>Melee damage</td>
+<td>Damage from close-range physical attacks.</td>
+</tr>
+<tr>
+<td>True damage</td>
+<td>Damage that ignores applicable resistance.</td>
+</tr>
+<tr>
+<td>DPS</td>
+<td>Damage per second.</td>
+</tr>
+<tr>
+<td>Burst damage</td>
+<td>Large amount of damage in a short time.</td>
+</tr>
+<tr>
+<td>Sustained damage</td>
+<td>Damage that continues over a longer period.</td>
+</tr>
+<tr>
+<td>DoT</td>
+<td>Damage over time.</td>
+</tr>
+<tr>
+<td>AoE</td>
+<td>Area of effect. Effect that operates in an area.</td>
+</tr>
+</tbody>
+</table>
+<p>A damage source and a damage type are not always the same. A weapon effect can cause Spirit Damage.</p>
+<h3 id="41-health-and-protection">41. Health and protection</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HP</td>
+<td>Health points.</td>
+</tr>
+<tr>
+<td>Max HP</td>
+<td>Maximum health points.</td>
+</tr>
+<tr>
+<td>Regeneration</td>
+<td>Automatic restoration of health over time.</td>
+</tr>
+<tr>
+<td>Lifesteal</td>
+<td>Restore health when you cause eligible damage.</td>
+</tr>
+<tr>
+<td>Barrier</td>
+<td>Protection that absorbs applicable damage.</td>
+</tr>
+<tr>
+<td>Resistance</td>
+<td>Decreases a specified type of damage.</td>
+</tr>
+<tr>
+<td>Effective HP (EHP)</td>
+<td>Incoming damage a hero can survive after applicable protection.</td>
+</tr>
+<tr>
+<td>Anti-heal</td>
+<td>Decreases enemy healing.</td>
+</tr>
+<tr>
+<td>Shred</td>
+<td>Decreases resistance to damage.</td>
+</tr>
+</tbody>
+</table>
+<p>More health does not always mean greater survivability. Include resistance.</p>
+<h3 id="42-crowd-control">42. Crowd control</h3>
+<p>Crowd control (CC) restricts enemy actions or movement.</p>
+<table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>Typical function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stun</td>
+<td>Prevents most actions and movement.</td>
+</tr>
+<tr>
+<td>Root</td>
+<td>Prevents movement but can permit other actions.</td>
+</tr>
+<tr>
+<td>Slow</td>
+<td>Decreases a specified speed.</td>
+</tr>
+<tr>
+<td>Silence</td>
+<td>Prevents use of applicable abilities.</td>
+</tr>
+<tr>
+<td>Disarm</td>
+<td>Prevents weapon use.</td>
+</tr>
+<tr>
+<td>Knockback</td>
+<td>Moves a target away.</td>
+</tr>
+<tr>
+<td>Pull</td>
+<td>Moves a target toward a location.</td>
+</tr>
+<tr>
+<td>Knock-up</td>
+<td>Moves a target into the air.</td>
+</tr>
+<tr>
+<td>Sleep</td>
+<td>Prevents actions until the effect ends or is interrupted.</td>
+</tr>
+<tr>
+<td>Displacement</td>
+<td>Forces a change in position.</td>
+</tr>
+</tbody>
+</table>
+<p>Read each effect description for exact restrictions.</p>
+<h3 id="43-buffs-and-debuffs">43. Buffs and debuffs</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Buff</td>
+<td>Beneficial effect. Also a game update that increases strength.</td>
+</tr>
+<tr>
+<td>Debuff</td>
+<td>Effect that decreases capabilities.</td>
+</tr>
+<tr>
+<td>Cleanse</td>
+<td>Remove specified harmful effects.</td>
+</tr>
+<tr>
+<td>Dispel</td>
+<td>Remove applicable effects.</td>
+</tr>
+<tr>
+<td>Immunity</td>
+<td>Protection against specified effects.</td>
+</tr>
+<tr>
+<td>Aura</td>
+<td>Effect in an area around its source.</td>
+</tr>
+<tr>
+<td>Nerf</td>
+<td>Game update that decreases effectiveness.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-cooldowns">44. Cooldowns</h3>
+<p>A cooldown is a period when you cannot use an ability or item again. A 30-second base cooldown with a hypothetical 20% reduction becomes 24 seconds. Actual stacking rules can differ. A <strong>cooldown window</strong> is an opportunity after an enemy uses an important ability.</p>
+<h3 id="45-combat-movement">45. Combat movement</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kite</td>
+<td>Move away while you continue to attack.</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Maintain a distance that gives an advantage.</td>
+</tr>
+<tr>
+<td>Chase</td>
+<td>Follow an enemy that tries to escape.</td>
+</tr>
+<tr>
+<td>Dive</td>
+<td>Enter a dangerous or protected area to attack.</td>
+</tr>
+<tr>
+<td>Disengage</td>
+<td>Stop fighting and move away.</td>
+</tr>
+<tr>
+<td>Peel</td>
+<td>Protect an ally by controlling or attacking its pursuer.</td>
+</tr>
+<tr>
+<td>Commit</td>
+<td>Use resources or enter a position that makes withdrawal difficult.</td>
+</tr>
+<tr>
+<td>Bait</td>
+<td>Cause an enemy action that gives your team an advantage.</td>
+</tr>
+<tr>
+<td>Juke</td>
+<td>Use unexpected movement to avoid an attack or pursuer.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="46-kiting-and-spacing">46. Kiting and spacing</h3>
+<p>If your weapon is effective at a longer distance than the enemy's attacks, move away while you shoot. Maintain a distance that lets you attack and limits the enemy's attacks.</p>
+<h3 id="47-stamina">47. Stamina</h3>
+<p>Stamina is a movement and combat resource. Do not use all stamina to enter a fight without a sufficient advantage. Keep enough stamina to avoid attacks or escape.</p>
+<h3 id="48-melee-and-parry">48. Melee and parry</h3>
+<p>A parry is a defensive action that can counter a melee attack and temporarily disable the attacker. Heavy melee can cause significant damage. Do not use predictable heavy melee attacks repeatedly against an enemy that can parry.</p>
+<p>See <a href="Movement-and-controls">Movement and controls</a>.</p>
+</details>
+<h2 id="part-9--match-phases-and-objectives">Part 9 — Match phases and objectives</h2>
+<details>
+<summary>Open this reference section</summary>
+<h3 id="49-early-middle-and-late-game">49. Early, middle, and late game</h3>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Primary task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Early</td>
+<td>Build economy, collect souls, protect Guardian, purchase initial items.</td>
+</tr>
+<tr>
+<td>Middle</td>
+<td>Rotate, collect resources, control territory, destroy Walkers.</td>
+</tr>
+<tr>
+<td>Late</td>
+<td>Coordinate fights, protect your base, destroy the enemy base.</td>
+</tr>
+</tbody>
+</table>
+<p>Phases depend on the condition of the match. They do not start at fixed times.</p>
+<h3 id="50-mid-game-objectives">50. Mid-game objectives</h3>
+<table>
+<thead>
+<tr>
+<th>Objective</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Haunts</td>
+<td>Neutral enemies that provide souls.</td>
+</tr>
+<tr>
+<td>Soul Urn</td>
+<td>Transport objective that gives resources.</td>
+</tr>
+<tr>
+<td>Unstable Rift</td>
+<td>Contested capture objective with rewards.</td>
+</tr>
+<tr>
+<td>Mid-Boss</td>
+<td>Powerful neutral enemy.</td>
+</tr>
+<tr>
+<td>Rejuvenator</td>
+<td>Mid-Boss reward that provides team benefits.</td>
+</tr>
+<tr>
+<td>Walker</td>
+<td>Lane defense that protects territory and contributes to objective progression.</td>
+</tr>
+</tbody>
+</table>
+<p>Check current objective rewards and rules in the game.</p>
+<h3 id="51-jungle">51. Jungle</h3>
+<p>Collect jungle resources between waves, during rotations, or when lanes are unsafe. Do not farm jungle while an enemy wave destroys an undefended allied structure.</p>
+<p>Example route: clear a wave, collect a nearby camp, collect a second available camp, then move to the next lane that needs attention. Decrease time without resources or objectives.</p>
+<h3 id="52-soul-urn">52. Soul Urn</h3>
+<p>One player transports the Urn. Allies can protect the carrier, control the route, or prevent enemy interference. Not every ally must move to the Urn. Pressure in another lane can prevent enemies from contesting it.</p>
+<h3 id="53-mid-boss">53. Mid-Boss</h3>
+<p>Defeat the Mid-Boss to make the Rejuvenator available. The enemy can contest the reward. Attack when enough enemies are dead, far away, or unable to contest. Control the surrounding area first. Use the reward to complete objectives.</p>
+<h3 id="54-objective-terms">54. Objective terms</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contest</td>
+<td>Interfere with enemy completion of an objective.</td>
+</tr>
+<tr>
+<td>Secure</td>
+<td>Successfully acquire an objective.</td>
+</tr>
+<tr>
+<td>Steal</td>
+<td>Acquire an objective the enemy tried to complete.</td>
+</tr>
+<tr>
+<td>Objective trade</td>
+<td>Give up one objective to acquire a different objective.</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>Ability to act first because of an existing advantage.</td>
+</tr>
+<tr>
+<td>Map pressure</td>
+<td>Threats that cause enemies to respond in different areas.</td>
+</tr>
+<tr>
+<td>Siege</td>
+<td>Repeatedly apply pressure to a defended structure.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2 id="part-10--macro-and-micro">Part 10 — Macro and micro</h2>
+<details>
+<summary>Open this reference section</summary>
+<h3 id="55-two-types-of-skill">55. Two types of skill</h3>
+<table>
+<thead>
+<tr>
+<th>Macro</th>
+<th>Micro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decide what to do and where.</td>
+<td>Perform the action effectively.</td>
+</tr>
+<tr>
+<td>Map awareness, economy, rotations, objectives, fight selection, team strategy.</td>
+<td>Aim, movement, ability timing, melee, parry, dodging.</td>
+</tr>
+</tbody>
+</table>
+<p>A player can have excellent aim but poor macro. Shooter players must learn the unfamiliar macro decisions.</p>
+<h3 id="56-map-awareness">56. Map awareness</h3>
+<p>Examine the minimap frequently. Identify allies, visible enemies, missing enemies, undefended structures, advancing waves, and available objectives. An enemy that is not visible is still a threat.</p>
+<h3 id="57-information-terms">57. Information terms</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vision</td>
+<td>Information about units and areas.</td>
+</tr>
+<tr>
+<td>Fog of war</td>
+<td>Absence of information about enemy positions in unobserved areas.</td>
+</tr>
+<tr>
+<td>MIA / SS</td>
+<td>Warning that an enemy is missing.</td>
+</tr>
+<tr>
+<td>Ping</td>
+<td>Interface signal that communicates information.</td>
+</tr>
+<tr>
+<td>Face-check</td>
+<td>Enter an area without sufficient enemy information.</td>
+</tr>
+<tr>
+<td>Line of sight (LOS)</td>
+<td>Unobstructed visual path to a target.</td>
+</tr>
+</tbody>
+</table>
+<p>If multiple enemies are missing, decrease your exposure to unsafe areas.</p>
+<h3 id="58-map-control">58. Map control</h3>
+<p>Map control is the ability to operate in an area and prevent enemies from operating there safely. Destroying a Walker can give access to resources and movement routes. Control can produce an economic advantage without combat.</p>
+<h3 id="59-split-pushing">59. Split pushing</h3>
+<p>Split pushing means applying pressure in a separate lane while allies operate elsewhere. Five allies can apply pressure in mid while one ally attacks a side lane. The enemy must respond or accept possible structure damage. Do not split push if enemies can easily kill you or if allies cannot safely operate without you.</p>
+</details>
+<h2 id="part-11--team-fights">Part 11 — Team fights</h2>
+<details>
+<summary>Open this reference section</summary>
+<h3 id="60-purpose-of-team-fights">60. Purpose of team fights</h3>
+<p>A team fight is combat with multiple players from each team. Get a temporary advantage that your team can use to complete objectives. A fight far from useful objectives can cause resource losses without a benefit.</p>
+<h3 id="61-team-positioning">61. Team positioning</h3>
+<pre><code class="language-text">            Enemy backline
+            Enemy frontline
+          -------------------
+             Ally frontline       Ally flank
+             Ally backline
+</code></pre>
+<p>Frontline heroes protect allies and start fights. Backline heroes cause damage or support from safer positions. A flank attacks from an unexpected direction. High ground can improve observation or attacks. Use the position that lets your hero perform its function.</p>
+<h3 id="62-numerical-advantage">62. Numerical advantage</h3>
+<p>A numerical advantage means more available allies than enemies in an area. Six against four is usually favorable. Four against four is equal. Three against five is usually unfavorable. Health, items, abilities, position, and timing also affect the result.</p>
+<h3 id="63-target-priority">63. Target priority</h3>
+<p>Target priority is the order of importance of enemy targets. A vulnerable high-damage enemy can be more important than a tank. Do not enter an unsafe position to attack that enemy.</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Focus fire</td>
+<td>Multiple allies attack one target.</td>
+</tr>
+<tr>
+<td>Pick / pickoff</td>
+<td>Eliminate an isolated enemy.</td>
+</tr>
+<tr>
+<td>Squishy</td>
+<td>Hero with low survivability.</td>
+</tr>
+<tr>
+<td>Glass cannon</td>
+<td>Hero with high damage and low survivability.</td>
+</tr>
+<tr>
+<td>Clean up</td>
+<td>Eliminate remaining enemies after a fight.</td>
+</tr>
+<tr>
+<td>Team wipe</td>
+<td>Eliminate every enemy player.</td>
+</tr>
+<tr>
+<td>Stagger</td>
+<td>Cause enemies to die at different times so they cannot regroup quickly.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="64-after-you-win-a-fight">64. After you win a fight</h3>
+<ol>
+<li>Check enemy respawn timers.</li>
+<li>Check ally health and available objectives.</li>
+<li>Complete the most valuable safe objective.</li>
+<li>Withdraw before the enemy recovers.</li>
+</ol>
+<p>If allies leave or chase, recalculate with the players who remain. If no objective is practical, collect safe resources, buy, or regroup.</p>
+<p>Possible objectives include a Walker, the base, Mid-Boss, or territory. <strong>Conversion</strong> is the process of changing a temporary advantage into a more permanent advantage.</p>
+<h3 id="65-after-you-lose-a-fight">65. After you lose a fight</h3>
+<p>Do not return alone. <strong>Trickling</strong> is the arrival of allies separately, which can cause additional deaths. Wait for sufficient allies, protect your base, collect safe resources, and find a better opportunity.</p>
+</details>
+<h2 id="part-12--play-from-behind">Part 12 — Play from behind</h2>
+<details>
+<summary>Open this reference section</summary>
+<h3 id="66-play-from-behind">66. Play from behind</h3>
+<p>Playing from behind means operating while the enemy has an advantage. Do not repeatedly fight under the same unfavorable conditions. Use defenses, terrain, numerical advantages, isolated enemies, and enemy cooldowns.</p>
+<h3 id="67-feeding-and-inting">67. Feeding and inting</h3>
+<p>Feeding is repeated death that gives resources and opportunities to the enemy. Inting originally means intentional feeding. A player who makes mistakes is not necessarily feeding intentionally.</p>
+<h3 id="68-turtling">68. Turtling</h3>
+<p>Turtling means using defensive positions to decrease risk while you recover. It can prevent losses but can give the enemy control of the map. Use it to recover, not as the only plan to win.</p>
+<h3 id="69-avoid-a-fight-or-trade-objectives">69. Avoid a fight or trade objectives</h3>
+<p>Five enemies attack your left Walker. Only three allies are available. A direct attack can cause three more deaths. Consider defending a more important structure, pushing a different lane, or collecting safe resources. Accept a small loss when necessary to prevent a larger one.</p>
+</details>
+<h2 id="part-13--make-decisions">Part 13 — Make decisions</h2>
+<details>
+<summary>Open this reference section</summary>
+<h3 id="70-what-must-i-do-now">70. What must I do now?</h3>
+<p>Use this decision aid. It is not a fixed priority order for all situations.</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Immediate danger</td>
+<td>Withdraw and recover.</td>
+</tr>
+<tr>
+<td>Allied structure needs urgent defense</td>
+<td>Defend if safe. Do not attempt an impossible defense alone.</td>
+</tr>
+<tr>
+<td>Allies fight and you can safely influence the result</td>
+<td>Assist if you can arrive in time.</td>
+</tr>
+<tr>
+<td>Important objective is safe</td>
+<td>Complete it.</td>
+</tr>
+<tr>
+<td>Important item is affordable</td>
+<td>Purchase it at an appropriate time.</td>
+</tr>
+<tr>
+<td>Safe wave needs attention</td>
+<td>Clear it and check the map again.</td>
+</tr>
+<tr>
+<td>No immediate task</td>
+<td>Farm safely or reposition for the next objective.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="71-decision-cycle">71. Decision cycle</h3>
+<pre><code class="language-text">Observe -&gt; Evaluate -&gt; Decide -&gt; Act -&gt; Reassess
+   ^                                       |
+   +---------------------------------------+
+</code></pre>
+<p>Do not move without a purpose. After each action, examine the new conditions. Select the next useful action.</p>
+<h3 id="72-example-mid-game-sequence">72. Example mid-game sequence</h3>
+<ol>
+<li>Clear a wave in the left lane.</li>
+<li>Your wave advances toward the enemy Walker.</li>
+<li>Check the minimap. Two allies fight one enemy in mid.</li>
+<li>Check whether your help is needed and whether you can arrive in time. If the allies already control the fight, keep collecting resources or pressure a safe lane instead.</li>
+<li>Check the nearby Walker. It has low health.</li>
+<li>If allies join and the approach is safe, attack the Walker. Otherwise reassess before committing.</li>
+<li>Collect a nearby camp and purchase an item.</li>
+<li>Check the map. An enemy wave approaches your right Walker.</li>
+<li>Move to defend the right Walker.</li>
+</ol>
+<p>Every action has a purpose. Each action gives information or resources for the next action.</p>
+</details>
+<h2 id="part-14--terminology">Part 14 — Terminology</h2>
+<details>
+<summary>Open this reference section</summary>
+<h3 id="73-communication-and-player-slang">73. Communication and player slang</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADC</td>
+<td>Attack Damage Carry. Damage-focused role in other MOBAs.</td>
+</tr>
+<tr>
+<td>Jungler</td>
+<td>Player primarily responsible for jungle in some MOBAs. Deadlock does not require a dedicated jungler.</td>
+</tr>
+<tr>
+<td>CS</td>
+<td>Creep Score. Count of minions killed in some MOBAs.</td>
+</tr>
+<tr>
+<td>KDA</td>
+<td>Kills, deaths, and assists.</td>
+</tr>
+<tr>
+<td>GPM</td>
+<td>Gold per minute. Souls per minute is more relevant in Deadlock.</td>
+</tr>
+<tr>
+<td>AP</td>
+<td>Ability Points in Deadlock. Can mean Ability Power in other games.</td>
+</tr>
+<tr>
+<td>OP</td>
+<td>Overpowered.</td>
+</tr>
+<tr>
+<td>CD</td>
+<td>Cooldown.</td>
+</tr>
+<tr>
+<td>CC</td>
+<td>Crowd control.</td>
+</tr>
+<tr>
+<td>Ult</td>
+<td>Ultimate ability.</td>
+</tr>
+<tr>
+<td>AoE</td>
+<td>Area of effect.</td>
+</tr>
+<tr>
+<td>DoT</td>
+<td>Damage over time.</td>
+</tr>
+<tr>
+<td>DPS</td>
+<td>Damage per second.</td>
+</tr>
+<tr>
+<td>TP</td>
+<td>Teleport.</td>
+</tr>
+<tr>
+<td>NPC</td>
+<td>Non-player character.</td>
+</tr>
+<tr>
+<td>PvE</td>
+<td>Player versus environment.</td>
+</tr>
+<tr>
+<td>PvP</td>
+<td>Player versus player.</td>
+</tr>
+<tr>
+<td>Meta</td>
+<td>Strategies and selections considered effective under current rules.</td>
+</tr>
+<tr>
+<td>Off-meta</td>
+<td>Selection outside common strategies.</td>
+</tr>
+<tr>
+<td>One-trick</td>
+<td>Player who primarily uses one hero.</td>
+</tr>
+<tr>
+<td>Main</td>
+<td>Hero a player primarily uses.</td>
+</tr>
+<tr>
+<td>Pocket pick</td>
+<td>Hero a player can use effectively in specific conditions.</td>
+</tr>
+<tr>
+<td>Skill ceiling</td>
+<td>Potential effectiveness that increased skill can provide.</td>
+</tr>
+<tr>
+<td>Skill floor</td>
+<td>Minimum skill necessary for effective use.</td>
+</tr>
+<tr>
+<td>Skillshot</td>
+<td>Ability that requires aim and can miss.</td>
+</tr>
+<tr>
+<td>Combo</td>
+<td>Sequence of attacks or abilities that work together.</td>
+</tr>
+<tr>
+<td>On hit</td>
+<td>Effect that activates when an applicable attack hits.</td>
+</tr>
+<tr>
+<td>One-shot</td>
+<td>Eliminate a target with one attack, or informally with a very short combo.</td>
+</tr>
+<tr>
+<td>Outplay</td>
+<td>Defeat an opponent through better execution or decisions.</td>
+</tr>
+<tr>
+<td>Win condition</td>
+<td>Situation or strategy that provides a realistic path to victory.</td>
+</tr>
+<tr>
+<td>GG</td>
+<td>Good game.</td>
+</tr>
+<tr>
+<td>FF</td>
+<td>Forfeit.</td>
+</tr>
+<tr>
+<td>AFK</td>
+<td>Away from keyboard.</td>
+</tr>
+<tr>
+<td>Diff</td>
+<td>Informal comparison of player effectiveness.</td>
+</tr>
+</tbody>
+</table>
+<p>See also <a href="Definitions">Definitions</a>.</p>
+</details>
+<h2 id="part-15--learn-deadlock">Part 15 — Learn Deadlock</h2>
+<h3 id="74-learning-curriculum">74. Learning curriculum</h3>
+<p>Learn one primary skill at a time. Start with <a href="Practice-and-evaluation">practice goals and readiness checks</a>. Add complexity when the current task becomes manageable, rather than at a particular rank.</p>
+<ul>
+<li>[ ] Economy: Collect souls, confirm and deny orbs, and avoid unnecessary deaths.</li>
+<li>[ ] Laning: Learn trades, position, sustain, and pressure.</li>
+<li>[ ] Wave management: Learn when to push and when to let a wave approach.</li>
+<li>[ ] Map awareness: Identify missing enemies, resources, and threatened structures.</li>
+<li>[ ] Rotations: Move to another lane for a specific purpose.</li>
+<li>[ ] Itemization: Change a build to correct current problems.</li>
+<li>[ ] Team fighting: Learn numbers, positioning, target priority, and withdrawal.</li>
+<li>[ ] Conversion: Use successful fights to complete objectives.</li>
+<li>[ ] Advanced macro: Manage multiple lanes and identify the win condition.</li>
+</ul>
+<p>Practice in Standard mode against bots when possible. Use Street Brawl to practice combat, not the Standard economy.</p>
+<h3 id="75-ten-rules">75. Ten rules</h3>
+<ol>
+<li>Destroy the enemy Patron to win.</li>
+<li>Collect resources throughout the match.</li>
+<li>Prevent unnecessary deaths.</li>
+<li>Examine the minimap frequently.</li>
+<li>Clear waves before rotations when possible.</li>
+<li>Fight when you have an advantage.</li>
+<li>Do not chase enemies without a clear benefit.</li>
+<li>Purchase items that correct actual problems.</li>
+<li>Convert successful fights into objectives.</li>
+<li>Know why you are in your current location.</li>
+</ol>
+<p><strong>The fundamental change:</strong> Instead of asking how to kill an enemy, ask which action gives your team the greatest advantage at this time. Sometimes it is combat. Sometimes it is farming, movement, defense, purchasing an item, protecting an ally, or withdrawal.</p>
+<p><a href="Practice-and-evaluation">Practice and evaluation</a> · <a href="Guide">Complete gameplay guide</a></p>
+<p>Learning guidance revised: December 11, 2026. Game-data snapshot unchanged.</p>
+<h2 id="references-and-limitations">References and limitations</h2>
+<p>This beginner reference expands the repository's <a href="https://github.com/BigCatMellow/deadlock/blob/main/docs/Deadlock_STE_Guide.md">December 8, 2026 gameplay source</a>. See <a href="Sources-and-verification">Sources and verification</a> for the reference sources. Values and diagrams are examples unless identified as game data. Game-specific values can change. Check the current game for exact rules. This is an unofficial, noncommercial fan guide. Deadlock belongs to Valve Corporation.</p>
+</main></body></html>

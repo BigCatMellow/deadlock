@@ -96,7 +96,9 @@
   const reduce = () => root.matchMedia('(prefers-reduced-motion: reduce)').matches || doc.documentElement.classList.contains('companion-reduce-motion');
   let mine = [];
   try { mine = clean(JSON.parse(root.localStorage.getItem(STORE) || '[]'), id => H.has(id)); } catch {}
-  const saveMine = () => { try { root.localStorage.setItem(STORE, JSON.stringify(mine)); } catch {} };
+  // One hero on your team is you: they become the hero the app shops for.
+  const saveMine = () => { if (mine.length === 1 && typeof state !== 'undefined' && state.recent[0] !== mine[0]) { state.recent = [mine[0], ...state.recent.filter(x => x !== mine[0])].slice(0, 8); persist(); }
+    try { root.localStorage.setItem(STORE, JSON.stringify(mine)); } catch {} };
   let bans = [];
   try { bans = clean(JSON.parse(root.localStorage.getItem(BAN_STORE) || '[]'), id => H.has(id)); } catch {}
   const saveBans = () => { try { root.localStorage.setItem(BAN_STORE, JSON.stringify(bans)); } catch {} };
@@ -112,11 +114,14 @@
   const art = (key, fallback) => { const u = typeof artCandidates === 'function' ? artCandidates(key) : []; return u[0] || fallback || ''; };
   const plate = n => { const v = typeof artEmbedded !== 'undefined' ? artEmbedded['intro-name:' + n] : null; return typeof v === 'string' && /^(?:data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+|art\/[0-9a-f]{16}\.svg)$/.test(v) ? v : ''; };
 
+  let compact=false; // Cinematic is the default view (owner decision 2026-12-15)
   function strip(id, i, side, open) {
     const b = el('button', 'tb-strip' + (id ? '' : ' is-empty'));
     b.type = 'button';
     b.style.setProperty('--i', String(i));
-    b.addEventListener('click', () => open(b));
+    // An enemy opens how to fight them; Edit in the heading changes the team.
+    if (id && side === 'enemy' && H.get(id).versus) b.dataset.versus = id;
+    else b.addEventListener('click', () => open(b));
     if (!id) {
       b.append(el('span', 'tb-add', '+'), el('small', 'tb-add-label', 'Add hero'));
       b.setAttribute('aria-label', 'Add heroes to ' + (side === 'enemy' ? 'the enemy team' : 'your team'));
@@ -124,7 +129,17 @@
     }
     const h = H.get(id), n = norm(h.name), [r, what] = role(h), cfg = root.CompanionHeroIntro?.HEROES?.[n];
     b.dataset.hero = id;
-    b.setAttribute('aria-label', h.name + ', ' + r + ': ' + what + '. Change ' + (side === 'enemy' ? 'the enemy team' : 'your team'));
+    b.setAttribute('aria-label', h.name + ', ' + r + ': ' + what + '. ' + (side === 'enemy' ? 'How to play against them' : 'Change your team'));
+    if(compact){
+      const portrait=el('span','tb-compact-face');
+      portrait.setAttribute('aria-hidden','true');portrait.innerHTML=teamIcon(h);
+      const name=el('span','tb-compact-name',h.name);
+      const roleLabel=el('small','tb-compact-role',r);
+      b.append(portrait,name,roleLabel);
+      // Same hero name plate as every other picker (owner choice); the role stays as a small label.
+      root.CompanionUX?.heroPlate?.(b, id);
+      return b;
+    }
     const pic = el('span', 'tb-pic'); pic.setAttribute('aria-hidden', 'true');
     const scene = art('intro-scene:' + n, cfg?.scene), fig = art('intro:' + n, cfg?.src);
     if (scene) { const s = el('img', 'tb-scene'); s.alt = ''; s.decoding = 'async'; s.src = scene; pic.append(s); }
@@ -157,9 +172,18 @@
     const before = mine.length;
     mine = mine.filter(id => !enemy.includes(id) && !bans.includes(id));
     if (mine.length !== before) saveMine();
-    p.replaceChildren();
+    p.replaceChildren();p.classList.toggle('lab-team-compact',compact);
     // Heading straight under the page, so it gets the shared page-title style.
-    const head = [el('h1', '', 'Team builder')];
+    const heading=el('div','lab-team-head');
+    heading.append(el('h1','','Team builder'));
+    const views=el('div','ux-segments lab-team-views');views.setAttribute('role','group');views.setAttribute('aria-label','Team layout');
+    for(const [label,value] of [['Compact',true],['Cinematic',false]]){
+      const control=el('button','',label);control.type='button';control.setAttribute('aria-pressed',String(compact===value));
+      control.addEventListener('click',()=>{if(compact===value)return;compact=value;render();p.querySelector('.lab-team-views button[aria-pressed="true"]')?.focus({preventScroll:true})});
+      views.append(control);
+    }
+    heading.append(views);
+    const head=[heading];
     // Bans: tap + to mark the heroes banned this match.
     const banRow = el('section', 'tb-bans'); banRow.setAttribute('aria-label', 'Banned heroes');
     const banHead = el('h2', 'tb-side-head');
@@ -181,8 +205,7 @@
       plus.addEventListener('click', () => openBans(plus));
       banList.append(plus);
     }
-    if (!bans.length) banList.append(el('span', 'tb-ban-hint', 'Banned heroes won\u2019t be suggested.'));
-    else {
+    if (bans.length) {
       const clear = el('button', 'tb-clear', 'Clear'); clear.type = 'button'; clear.setAttribute('aria-label', 'Clear bans');
       clear.addEventListener('click', () => { bans = []; saveBans(); render(); });
       banList.append(clear);
@@ -198,12 +221,21 @@
         const clear = el('button', 'tb-clear', 'Clear'); clear.type = 'button';
         clear.setAttribute('aria-label', 'Clear ' + label.toLowerCase());
         clear.addEventListener('click', () => { if (key === 'enemy') setTheirs([]); else { mine = []; saveMine(); } render(); });
+        if (key === 'enemy') {
+          const edit = el('button', 'tb-clear', 'Edit'); edit.type = 'button';
+          edit.setAttribute('aria-label', 'Edit the enemy team');
+          edit.addEventListener('click', () => open(edit));
+          h.append(edit);
+        }
         h.append(clear);
       }
       const row = el('div', 'tb-row');
+      if(compact)row.classList.add('lab-team-slots');
       const open = b => root.CompanionUX?.pickTeam?.(ids, b, value => {
         if (key === 'enemy') setTheirs(value); else { mine = clean(value, x => H.has(x)); saveMine(); }
         render();
+        // The next step (Watch out for, Quick Buy) must be on screen, not hidden under the phone's bottom bar.
+        if (key === 'enemy') page().querySelector('.tb-quick')?.scrollIntoView({ block: 'nearest' });
       }, key === 'enemy' ? { max: SIZE, title: label, taken: mine, banned: bans, tone: 'enemy' } : {
         max: SIZE, title: label, taken: enemy, banned: bans, feel: id => feel(typeof state !== 'undefined' ? state.trials : [], id),
         // Suggestions follow your picks as you make them.
@@ -213,15 +245,25 @@
       box.append(h, row);
       return box;
     };
+    // With the enemies in, the next step comes first: no scrolling past both teams for it.
+    const quick = el('div', 'tb-quick'), watch = root.CompanionVersus?.button(), hero = root.CompanionVersus?.me();
+    if (watch) quick.append(watch);
+    if (watch && hero) {
+      const buy = el('button', 'vs-open', hero.name + '’s Quick Buy'); buy.type = 'button';
+      buy.addEventListener('click', () => root.CompanionUX.goTo('hero/' + hero.id + '/builds'));
+      quick.append(buy);
+    }
     const vs = el('div', 'tb-vs', 'VS'); vs.setAttribute('aria-hidden', 'true');
     board.append(side('Your team', mine, 'mine'), vs, side('Enemy team', enemy, 'enemy'));
     // Notes: your gaps, and what to buy against them.
     const notes = el('div', 'tb-notes');
-    const face = id => { const f = el('span', 'tb-face'); f.innerHTML = teamIcon(H.get(id)); return f; };
+    // Inline mentions use the outlined minimap heads, exactly like Quick Buy's enemy row (owner rule).
+    const mini = (host, id) => { const f = root.CompanionThreats?.face?.(id, 'tb-mini'); if (f) host.append(...f.childNodes); else host.innerHTML = teamIcon(H.get(id)); };
+    const face = id => { const f = el('span', 'tb-face is-mini'); mini(f, id); return f; };
     // A suggested hero's face adds them to your team.
     const add = (id, why) => {
-      const b = el('button', 'tb-face tb-add-face'); b.type = 'button'; b.dataset.hero = id;
-      b.innerHTML = teamIcon(H.get(id)) + '<span class="tb-plus" aria-hidden="true">+</span>';
+      const b = el('button', 'tb-face tb-add-face is-mini'); b.type = 'button'; b.dataset.hero = id;
+      mini(b, id); b.insertAdjacentHTML('beforeend', '<span class="tb-plus" aria-hidden="true">+</span>');
       const full = mine.length >= SIZE;
       b.disabled = full;
       b.title = H.get(id).name + ' · ' + why;
@@ -233,8 +275,8 @@
     const needs = el('section', 'tb-card'); needs.append(el('h3', '', 'Your team needs'));
     const taken = new Set([...mine, ...enemy, ...bans]);
     const g = gaps(mine.map(id => H.get(id)), heroes, taken);
-    if (!mine.length) needs.append(el('p', 'tb-hint', 'Add your heroes.'));
-    else if (mine.length >= SIZE && !g.length) needs.append(el('p', 'tb-hint', 'Team full. No obvious gaps.'));
+
+    if (mine.length >= SIZE && !g.length) needs.append(el('p', 'tb-hint', 'Team full. No obvious gaps.'));
     for (const x of g) {
       const line = el('div', 'tb-line'); line.style.setProperty('--c', x.color);
       const row = el('div', 'tb-row-line'), faces = el('span', 'tb-faces');
@@ -258,20 +300,31 @@
     }
     const against = el('section', 'tb-card is-enemy'); against.append(el('h3', '', 'Against them'));
     const T = root.CompanionThreats;
-    const rows = T ? T.THREATS.map(t => ({ t, from: enemy.filter(id => T.heroThreats(H.get(id)).includes(t.id)) })).filter(r => r.from.length && r.t.items.length).sort((a, b) => b.from.length - a.from.length).slice(0, 3) : [];
-    if (!enemy.length) against.append(el('p', 'tb-hint', 'Add enemy heroes.'));
-    else if (!rows.length) against.append(el('p', 'tb-hint', 'No clear threat from these heroes.'));
+    // Same ranking Quick Buy uses, with what you've already bought or skipped this match.
+    const qb = root.CompanionQuickBuy, me = root.CompanionVersus?.me();
+    const owned = new Set(me && qb ? qb.bought(me) : []), skip = me && qb?.skipped ? qb.skipped(me) : new Set();
+    const ranked = T?.ranked ? T.ranked(owned, skip) : [];
+    const firstLive = ranked.find(r => !r.handled);
+    const rows = ranked.slice(0, 3).map(r => ({ t: r, from: r.from, item: r.answer, handled: r.handled, now: r === firstLive }));
+    if (enemy.length && !rows.length) against.append(el('p', 'tb-hint', 'No clear threat from these heroes.'));
     for (const r of rows) {
       const line = el('div', 'tb-line'); line.style.setProperty('--c', r.t.color);
       const row = el('div', 'tb-row-line'), faces = el('span', 'tb-faces');
-      r.from.forEach(id => faces.append(face(id)));
+      r.from.forEach(id => { const f = face(id); faces.append(root.CompanionVersus?.link(f, id) || f); });
       row.append(faces, el('span', 'tb-to', '→'));
-      line.append(el('b', '', r.t.name), row);
-      const item = el('button', 'tb-item'); item.type = 'button'; item.dataset.item = r.t.items[0]; item.dataset.tipHover = 'off';
-      item.setAttribute('aria-label', r.t.items[0] + ': ' + r.t.why + '. Show details');
-      item.innerHTML = itemArt(I.get(r.t.items[0]));
-      item.append(el('span', '', r.t.items[0]));
+      const title = el('b', '', '');
+      if (T.icon) title.append(T.icon(r.t.id));
+      title.append(document.createTextNode(r.t.name));
+      if (r.now && me) { const tag = el('span', 'tb-now', 'In Quick Buy'); tag.title = 'This is the counter ' + me.name + '’s Quick Buy shows right now'; title.append(tag); }
+      if (r.handled) { line.classList.add('is-handled'); title.append(el('span', 'tb-done', owned.has(r.item) || r.t.items.some(n => owned.has(n)) ? '✓ Bought' : 'Skipped')); }
+      line.append(title, row);
+      const item = el('button', 'tb-item'); item.type = 'button'; item.dataset.item = r.item; item.dataset.tipHover = 'off';
+      item.setAttribute('aria-label', r.item + ': ' + r.t.why + '. Show details');
+      item.dataset.counterReason=r.t.why;
+      item.innerHTML = itemArt(I.get(r.item));
+      item.append(el('span', '', r.item));
       row.append(item);
+      line.append(el('p','lab-team-reason',r.t.why));
       // Or bring a hero who handles it.
       const answer = ANSWERS[r.t.id];
       const bring = answer ? heroes.filter(h => !taken.has(h.id) && answer.test(h)).sort((a, b) => prefer(b.id) - prefer(a.id)).slice(0, 3) : [];
@@ -283,8 +336,10 @@
       }
       against.append(line);
     }
+    // An empty card is just a heading with nothing under it; show each once it has something to say.
+    needs.hidden = needs.children.length < 2; against.hidden = against.children.length < 2;
     notes.append(needs, against);
-    p.append(...head, banRow, board, notes);
+    p.append(...head, ...(quick.children.length ? [quick] : []), board, notes, banRow);
     if (typeof artRefresh === 'function') artRefresh();
     jump(p, entering);
     shown = { mine: mine.slice(), theirs: enemy.slice() };
@@ -292,7 +347,7 @@
   // Everyone jumps in at once, a little staggered: yours from the left, theirs from the
   // right. On a change only the new heroes jump.
   function jump(p, all) {
-    if (reduce()) return;
+    if (reduce() || compact) return;
     p.querySelectorAll('.tb-strip[data-hero]').forEach(s => {
       const enemy = !!s.closest('.is-enemy'), id = s.dataset.hero, k = Number(s.style.getPropertyValue('--i')) || 0;
       if (!all && (enemy ? shown.theirs : shown.mine).includes(id)) return;
@@ -303,8 +358,8 @@
         { opacity: 1, transform: 'none' }], { duration: 520, delay, easing: 'cubic-bezier(.2,.8,.3,1.2)', fill: 'backwards' });
     });
   }
-  const go = () => render();
-  root.addEventListener('hashchange', go);
-  if (doc.readyState === 'complete') go(); else root.addEventListener('load', go, { once: true });
+  const show = () => render();
+  root.addEventListener('hashchange', show);
+  if (doc.readyState === 'complete') show(); else root.addEventListener('load', show, { once: true });
   root.CompanionTeamBuilder = { role, gaps, render, get mine() { return mine.slice(); } };
 })(typeof window !== 'undefined' ? window : globalThis);

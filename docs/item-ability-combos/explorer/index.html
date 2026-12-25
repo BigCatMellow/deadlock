@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadlock combo explorer</title>
+<meta name="claude:search" content="A searchable explorer of item and ability combos for the game Deadlock, built from the game's own data. Pick a hero and an ability to see the best sets of 2 to 9 shop items, browse the most surprising item and ability pairs, look up what any item does for each hero, and see which items set each other off. Dark game-style page with weapon, vitality and spirit colour coding, like a build guide or theorycrafting database.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111315);--panel:light-dark(#f2f3f5,#1a1d21);--line:light-dark(#d9dce1,#2b3036);
+--ink:light-dark(#15171a,#ece9e2);--mute:light-dark(#555b64,#a3a7ad);
+--w:light-dark(#b8600f,#ec9a45);--v:light-dark(#4b8a1f,#86c158);--s:light-dark(#7a43c4,#b48af0);
+--acc:light-dark(#0b7f79,#3fd0c8);--accbg:light-dark(#e2f5f4,#12302f);--warn:light-dark(#9a5a00,#f2b45a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:linear-gradient(160deg,light-dark(#eef0f3,#181b1f),light-dark(#ffffff,#111315));border-bottom:1px solid var(--line)}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:6px}
+h3{font-size:22px}
+.sub{color:var(--mute);max-width:70ch;margin:8px 0 18px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.fig{border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.fig b{display:block;font:700 clamp(26px,3.6vw,36px)/1.05 "Barlow Condensed",sans-serif}
+.fig.hi{border-color:var(--acc)}.fig.hi b{color:var(--acc)}
+.fig span{color:var(--mute);font-size:14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.seg button,.chip{font:500 15px/1.2 Inter,sans-serif;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip{min-height:40px;padding:8px 12px;font-size:14px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.filters{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:18px}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.filters label.tog{flex-direction:row;align-items:center;gap:8px;font-size:15px;color:var(--ink);min-height:44px}
+select,input[type=search]{font:16px Inter,sans-serif;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+input[type=search]{width:min(320px,100%)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+#more-f{flex-basis:100%}
+.mf{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;padding-top:4px}
+.filters>label:not(.tog){flex:1 1 180px}
+.boost{font-size:15px;margin:8px 0 0}
+.hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+ul.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.row{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.rh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:6px}
+.who{font-weight:600}
+.who small,.it small{font-weight:500;color:var(--mute);font-size:13px;margin-left:6px}
+.plus{color:var(--mute)}
+.it{display:inline-flex;align-items:baseline;gap:0;padding:3px 10px;border-radius:999px;border:1.5px solid currentColor;font-weight:600;font-size:15px;background:var(--panel)}
+.it span{color:var(--ink)}
+.c-w{color:var(--w)}.c-v{color:var(--v)}.c-s{color:var(--s)}
+.tag{font-size:13px;padding:2px 8px;border-radius:6px;background:var(--panel);border:1px solid var(--line);color:var(--mute)}
+ul.fx{margin:0;padding:0 0 0 2px;list-style:none;display:grid;gap:4px}
+ul.fx li{font-size:15px;padding-left:14px;position:relative}
+ul.fx li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--line)}
+ul.fx li.b::before{background:var(--acc)}
+.fam{font-size:13px;color:var(--mute);margin-right:4px}
+.cf{font-size:12.5px;padding:1px 7px;border-radius:6px;margin-left:4px;white-space:nowrap;border:1px solid var(--line);color:var(--mute)}
+.cf-test{color:var(--warn);border-color:currentColor}
+.cf-wiki{color:var(--acc);border-color:currentColor}
+.new{font-size:12.5px;color:var(--acc);background:var(--accbg);padding:1px 7px;border-radius:6px;margin-left:4px;white-space:nowrap}
+.more{margin-top:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel);margin-bottom:22px}
+.kpick{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0}
+.kpick input{width:min(360px,100%);accent-color:var(--acc);height:44px}
+.kpick b{font:700 28px/1 "Barlow Condensed",sans-serif;min-width:5ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:10px 0 14px}
+.tile{border:1px solid var(--line);border-left:5px solid currentColor;border-radius:10px;padding:10px 12px;background:var(--bg)}
+.tile b{display:block;color:var(--ink);font-weight:600}
+.tile small{color:var(--mute);font-size:13px}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:currentColor}
+.meta{color:var(--mute);font-size:14px}
+.empty{color:var(--mute);padding:18px;border:1px dashed var(--line);border-radius:12px}
+.prog{height:8px;background:var(--panel);border-radius:4px;overflow:hidden;max-width:420px;margin-top:10px}
+.prog i{display:block;height:100%;width:0;background:var(--acc)}
+footer.band{border-top:1px solid var(--line);background:var(--panel)}
+footer p,footer li{max-width:75ch;color:var(--mute);font-size:15px}
+footer a{color:var(--acc)}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+@media(prefers-reduced-motion:no-preference){.row,.tile{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>Deadlock combo explorer</h1>
+  <p class="sub">Every shop item scored against every hero ability straight from the game files, then grown into sets of 2 to 9 items. Pick a hero to see what each ability can become, or browse the pairs that change how an ability or your gun behaves.</p>
+  <div class="figs">
+   <div class="fig"><b>30,448</b><span>item × ability pairs scored</span></div>
+   <div class="fig"><b>9,959</b><span>pairs that change something</span></div>
+   <div class="fig hi"><b>1,476</b><span>change how it behaves, not just a number</span></div>
+   <div class="fig"><b>773,661</b><span>sets of 2 to 9 items searched</span></div>
+  </div>
+ </div>
+</header>
+<main class="band">
+ <div class="wrap">
+  <nav class="seg" id="views" aria-label="Views">
+   <button data-v="top" aria-pressed="true">Top finds</button>
+   <button data-v="hero" aria-pressed="false">By hero</button>
+   <button data-v="item" aria-pressed="false">By item</button>
+   <button data-v="chains" aria-pressed="false">Item chains</button>
+  </nav>
+  <div class="filters" id="filters">
+   <label id="heroBox">Hero<select id="hero"><option value="">All heroes</option></select></label>
+   <label id="itemBox" hidden>Item<select id="item"></select></label>
+   <label>Search<input type="search" id="q" placeholder="Item, ability or effect" autocomplete="off"></label>
+   <label class="tog"><input type="checkbox" id="beh" checked> Behaviour changes only</label>
+   <details id="more-f"><summary>More filters</summary>
+    <div class="mf">
+     <label>Confidence<select id="conf"><option value="">Any</option><option value="data">Game data</option><option value="derived">Calculated</option><option value="wiki">Wiki</option><option value="test">Needs test</option></select></label>
+     <label class="tog"><input type="checkbox" id="sb"> Street Brawl items</label>
+     <div class="chips" id="fams" aria-label="Effect type"></div>
+    </div>
+   </details>
+  </div>
+  <section id="out" aria-live="polite">
+   <p>Loading data…</p>
+   <div class="prog"><i id="pbar"></i></div>
+   <p class="meta" id="ptxt"></p>
+  </section>
+ </div>
+</main>
+<footer class="band">
+ <div class="wrap">
+  <h2>How to read this</h2>
+  <p><b>Game data</b>: the number comes straight from the game files (deadlock-api asset dump, 17 Dec 2026). <b>Calculated</b>: worked out from game data with a simple rule, such as hits = duration ÷ pulse interval. <b>Wiki</b>: the wiki says it works this way. <b>Needs test</b>: the item text suggests it, but only an in-game test will confirm it. A teal dot marks an effect that changes behaviour, not just a number.</p>
+  <details>
+   <summary>Method and limits</summary>
+   <ul>
+    <li>Every ability is read at full upgrades, with 60 spirit from other sources. Conditional item stats count at 60%, active-item stats at 50%.</li>
+    <li>Ability duration, range and radius bonuses stack with diminishing returns (1 − the product of 1 − each bonus). Cooldown reduction is assumed to stack the same way. Spirit, fire rate and weapon damage add.</li>
+    <li>Weapon-damage scaling follows the wiki rule that the scaling value is added to the base. The size of that bonus is not confirmed, so those lines are marked Calculated.</li>
+    <li>Sets were grown one item at a time (beam search), keeping the best 10 to 16 at each size, and every pair of the top 36 items was checked. There are about 10<sup>14</sup> possible 9-item sets, so a better set can exist; these are strong, not proven best.</li>
+    <li>An upgrade and the item it is built from are never in the same set (buying the upgrade uses up the component). Street Brawl items ($9,999) are left out of sets.</li>
+    <li>Scores rank combos against each other. They are not damage per second, and the gun speed numbers assume no fire rate cap.</li>
+   </ul>
+  </details>
+  <p>Unofficial fan research for the Deadlock companion, not affiliated with Valve. Data: <a href="https://api.deadlock-api.com">api.deadlock-api.com</a>. Stacking rules: <a href="https://deadlock.wiki/Scaling">deadlock.wiki</a>.</p>
+ </div>
+</footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CONF={data:'Game data',derived:'Calculated',wiki:'Wiki',test:'Needs test'};
+const FAMS=['Bigger','Longer','More often','Stronger','Gun','Triggers'];
+const CK=[['item_trigger','Set each other off'],['item_scaling','Boost the other item'],['anti','Clash']];
+const TOTAL=3217970;
+const VIEWS=['top','hero','item','chains'];
+let R,P,B,C,byA,byI,BI,hay;
+const def={view:'top',hero:'',eng:'1',k:4,q:'',fam:[],conf:'',beh:true,sb:false,item:'',shown:40,ck:'item_trigger'};
+let st={...def};
+
+const fam=k=>R.meta.family[k]||'Other';
+const fmt=n=>n.toLocaleString('en-US');
+function itemChip(i){const it=R.items[i];return `<span class="it c-${it.c}"><span>${esc(it.n)}</span><small>T${it.t}${it.sb?' · Street Brawl':''}</small></span>`}
+function lines(L,n){return '<ul class="fx">'+L.slice(0,n||4).map(l=>`<li class="${l[4]?'b':''}"><span class="fam">${esc(fam(l[0]))}</span>${esc(l[2])}<span class="cf cf-${esc(l[1])}">${esc(CONF[l[1]]||l[1])}</span></li>`).join('')+'</ul>'}
+function pairRow(p){const a=R.abilities[p[0]];return `<li class="row"><div class="rh"><span class="who">${esc(a.h)} · ${esc(a.n)}${a.u?'<small>ultimate</small>':''}</span><span class="plus">+</span>${itemChip(p[1])}${p[3]?'<span class="tag">imbued on it</span>':''}</div>${lines(p[4])}</li>`}
+function passPair(p,useHero){
+ const it=R.items[p[1]],L=p[4];
+ if(it.sb&&!st.sb)return false;
+ if(st.beh&&!L.some(l=>l[4]))return false;
+ if(st.fam.length&&!L.some(l=>st.fam.includes(fam(l[0]))))return false;
+ if(st.conf&&!L.some(l=>l[1]===st.conf))return false;
+ if(useHero&&st.hero&&R.abilities[p[0]].h!==st.hero)return false;
+ if(st.q&&!hay.get(p).includes(st.q))return false;
+ return true;
+}
+let lastRows=[];
+function listOf(arr,row,label){
+ lastRows=arr;
+ if(!arr.length)return `<p class="empty">Nothing matches these filters. Try turning off “Behaviour changes only” or clearing the search.</p>`;
+ const shown=arr.slice(0,st.shown);
+ return `<p class="hint">${fmt(arr.length)} ${label}${arr.length>shown.length?`, showing ${shown.length}`:''}</p><ul class="list">${shown.map(row).join('')}</ul>`+
+  (arr.length>shown.length?`<button class="chip more" id="more">Show ${Math.min(40,arr.length-shown.length)} more</button>`:'');
+}
+
+function viewTop(){
+ const seen=new Map(),sa=new Map(),out=[],free=st.q||st.hero;
+ for(const p of P){
+  if(!passPair(p,true))continue;
+  const b=p[4].find(l=>l[4])||p[4][0];
+  const key=p[1]+'|'+b[0],n=seen.get(key)||0,m=sa.get(p[0])||0;
+  if(!free&&(n>=3||m>=2))continue;
+  seen.set(key,n+1);sa.set(p[0],m+1);out.push(p);
+ }
+ return `<h2>Most surprising pairs</h2><p class="hint">Ranked by how much an item changes an ability, with behaviour changes weighted above plain number boosts. Without a search or hero, each item shows at most 3 times per effect and each ability twice.</p>`+listOf(out,pairRow,'pairs');
+}
+
+function engines(h){
+ const abs=R.abilities.map((a,i)=>[a,i]).filter(([a])=>a.h===h).sort((x,y)=>x[0].s-y[0].s);
+ return abs.map(([a,i])=>({id:String(a.s),key:'a'+i,label:a.n,ai:[i]})).concat([
+  {id:'kit',key:'k:'+h,label:'Whole kit',ai:abs.map(x=>x[1])},{id:'gun',key:'g:'+h,label:'Gun speed',ai:abs.map(x=>x[1])}]);
+}
+function viewHero(){
+ const h=st.hero||R.heroes[0].n;
+ const E=engines(h);const e=E.find(x=>x.id===st.eng)||E[0];
+ const sets=BI[e.key]||{};const ks=Object.keys(sets).map(Number).sort((a,b)=>a-b);
+ let html=`<h2>${esc(h)}</h2><nav class="seg" aria-label="What to build around">`+E.map(x=>`<button data-eng="${esc(x.id)}" aria-pressed="${x.id===e.id}">${esc(x.label)}</button>`).join('')+`</nav>`;
+ if(!ks.length){return html+`<p class="empty">No item does enough for this one to build a set.</p>`}
+ const k=Math.min(Math.max(st.k,ks[0]),ks[ks.length-1]);const b=sets[k];
+ const pos=b.c.map(c=>Math.max(0,c)),tot=pos.reduce((a,c)=>a+c,0)||1;
+ const what=e.id==='kit'?'all four abilities together':e.id==='gun'?'raw fire rate, counting abilities that feed it':esc(e.label);
+ html+=`<div class="card"><div class="kpick"><label for="k">Items in the set</label><input type="range" id="k" min="${ks[0]}" max="${ks[ks.length-1]}" step="1" value="${k}"><b>${k} items</b></div>
+ <p class="meta">Best set found for ${what}. Bars show how much each item adds. Total cost ${fmt(b.cost)} souls.</p>
+ <div class="tiles">`+b.items.map((ii,j)=>{const it=R.items[ii];return `<div class="tile c-${it.c}"><b>${esc(it.n)}</b><small>T${it.t} · ${fmt(it.cost)} souls${it.imb?' · imbue':''}</small><div class="bar"><i style="width:${(pos[j]/tot*100).toFixed(0)}%"></i></div></div>`}).join('')+
+ `</div><h3>What changes</h3>${lines(b.lines,12)}</div>`;
+ const ps=e.ai.flatMap(ai=>byA[ai]).filter(p=>passPair(p,false)&&(e.id!=='gun'||p[4].some(l=>fam(l[0])==='Gun'))).sort((x,y)=>y[2]-x[2]);
+ return html+`<h2>Best single items</h2>`+listOf(ps,pairRow,'items do something here');
+}
+
+function viewItem(){
+ const ii=st.item!==''?+st.item:R.items.findIndex(x=>x.n==='Superior Duration');
+ const it=R.items[ii];
+ const ps=byI[ii].filter(p=>passPair(p,true)).sort((x,y)=>y[2]-x[2]);
+ const ch=C.filter(c=>(c[0]===ii||c[1]===ii)&&c[3]!=='item_scaling'&&(st.sb||(!R.items[c[0]].sb&&!R.items[c[1]].sb))).sort((x,y)=>Math.abs(y[2])-Math.abs(x[2]));
+ const out=C.filter(c=>c[0]===ii&&c[3]==='item_scaling'&&(st.sb||!R.items[c[1]].sb));
+ const inn=C.filter(c=>c[1]===ii&&c[3]==='item_scaling'&&(st.sb||!R.items[c[0]].sb));
+ const imb={imbue_active:'imbues any active ability',imbue_active_non_ult:'imbues a non-ultimate ability',imbue_modifier_value:'imbues an ability'}[it.imb]||'';
+ let html=`<h2>${esc(it.n)}</h2><p class="meta"><span class="c-${it.c}">${esc({w:'Weapon',v:'Vitality',s:'Spirit'}[it.c]||'')}</span> · tier ${it.t} · ${fmt(it.cost)} souls${it.act?' · active':''}${imb?' · '+imb:''}${it.sb?' · Street Brawl only':''}</p>`;
+ if(ch.length||out.length||inn.length){
+  html+=`<div class="card"><h3>With other items</h3>`;
+  if(ch.length)html+=`<ul class="fx">`+ch.map(c=>`<li class="b">${esc(c[5])}<span class="cf cf-${esc(c[4])}">${esc(CONF[c[4]]||c[4])}</span></li>`).join('')+`</ul>`;
+  if(out.length)html+=`<p class="boost"><b>Also boosts ${out.length} item${out.length>1?'s':''}:</b> `+out.map(c=>`${esc(R.items[c[1]].n)} (${esc(c[5].split(': ').pop())})`).join(', ')+`</p>`;
+  if(inn.length)html+=`<p class="boost"><b>Boosted by:</b> `+[...new Set(inn.map(c=>R.items[c[0]].n))].map(esc).join(', ')+`</p>`;
+  html+=`</div>`;
+ }
+ return html+`<h2>Abilities it does the most for</h2>`+listOf(ps,pairRow,'abilities');
+}
+
+function viewChains(){
+ const arr=C.filter(c=>c[3]===st.ck&&(st.sb||(!R.items[c[0]].sb&&!R.items[c[1]].sb))&&(!st.conf||c[4]===st.conf)&&
+  (!st.q||(R.items[c[0]].n+' '+R.items[c[1]].n+' '+c[5]).toLowerCase().includes(st.q)));
+ return `<h2>Item chains</h2><p class="hint">Pairs of items that work on each other, whatever the hero.</p><nav class="seg">`+CK.map(([k,l])=>`<button data-ck="${k}" aria-pressed="${k===st.ck}">${l}</button>`).join('')+`</nav>`+
+  listOf(arr,c=>`<li class="row"><div class="rh">${itemChip(c[0])}<span class="plus">+</span>${itemChip(c[1])}</div><ul class="fx"><li class="${c[3]!=='item_scaling'?'b':''}">${esc(c[5])}<span class="cf cf-${esc(c[4])}">${esc(CONF[c[4]]||c[4])}</span></li></ul></li>`,'chains');
+}
+
+function render(){
+ for(const b of document.querySelectorAll('#views button'))b.setAttribute('aria-pressed',b.dataset.v===st.view);
+ $('#itemBox').hidden=st.view!=='item';
+ $('#heroBox').hidden=st.view==='item'||st.view==='chains';
+ $('#hero').options[0].hidden=st.view==='hero';
+ if(st.view==='hero'&&!st.hero)st.hero=R.heroes[0].n;
+ $('#hero').value=st.hero;$('#q').value=st.q;$('#conf').value=st.conf;$('#beh').checked=st.beh;$('#sb').checked=st.sb;
+ $('#item').value=st.item!==''?st.item:String(R.items.findIndex(x=>x.n==='Superior Duration'));
+ $('#fams').innerHTML=FAMS.map(f=>`<button class="chip" data-fam="${f}" aria-pressed="${st.fam.includes(f)}">${f}</button>`).join('');
+ $('#out').innerHTML=({top:viewTop,hero:viewHero,item:viewItem,chains:viewChains}[st.view])();
+ save();
+}
+function save(){try{localStorage.setItem('dce-state',JSON.stringify({...st,shown:40}))}catch(e){}}
+function set(p){Object.assign(st,p);if(!('shown' in p))st.shown=40;render()}
+
+async function getJSON(url,tick){
+ const r=await fetch(url);if(!r.ok)throw new Error(url+' '+r.status);
+ const rd=r.body.getReader(),parts=[];let n=0;
+ for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;tick(value.length)}
+ const all=new Uint8Array(n);let o=0;for(const p of parts){all.set(p,o);o+=p.length}
+ return JSON.parse(new TextDecoder().decode(all));
+}
+function bind(){
+ document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.v){set({view:t.dataset.v});history.replaceState(null,'','#'+t.dataset.v)}
+  else if(t.dataset.eng)set({eng:t.dataset.eng});
+  else if(t.dataset.fam){const f=t.dataset.fam;set({fam:st.fam.includes(f)?st.fam.filter(x=>x!==f):[...st.fam,f]})}
+  else if(t.dataset.ck)set({ck:t.dataset.ck});
+  else if(t.id==='more'){set({shown:st.shown+40})}
+ });
+ $('#hero').addEventListener('change',e=>set({hero:e.target.value}));
+ $('#item').addEventListener('change',e=>set({item:e.target.value}));
+ $('#conf').addEventListener('change',e=>set({conf:e.target.value}));
+ $('#beh').addEventListener('change',e=>set({beh:e.target.checked}));
+ $('#sb').addEventListener('change',e=>set({sb:e.target.checked}));
+ let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>set({q:e.target.value.trim().toLowerCase()}),180)});
+ $('#out').addEventListener('input',e=>{if(e.target.id==='k'){st.k=+e.target.value;const y=scrollY;render();scrollTo(0,y);document.getElementById('k')?.focus()}});
+ addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.includes(v)&&v!==st.view)set({view:v})});
+ addEventListener('claude:export',e=>e.detail.setRows('#out',lastRows.map(r=>Array.isArray(r)&&r.length===5?
+  {Hero:R.abilities[r[0]].h,Ability:R.abilities[r[0]].n,Item:R.items[r[1]].n,Effects:r[4].map(l=>l[2]+' ('+(CONF[l[1]]||l[1])+')').join('; ')}:
+  {Item:R.items[r[0]].n,'Other item':R.items[r[1]].n,Effect:r[5],Confidence:CONF[r[4]]||r[4]})));
+}
+async function start(saved){
+ let got=0;const tick=n=>{got+=n;$('#pbar').style.width=Math.min(100,got/TOTAL*100)+'%';$('#ptxt').textContent=`${(got/1e6).toFixed(1)} of ${(TOTAL/1e6).toFixed(1)} MB`};
+ try{[R,P,B,C]=await Promise.all(['ref','pairs','builds','chains'].map(n=>getJSON('data/'+n+'.json',tick)))}
+ catch(err){$('#out').innerHTML=`<p class="empty">The data files did not load (${esc(err.message)}). Reload the page to try again.</p>`;return}
+ byA=R.abilities.map(()=>[]);byI=R.items.map(()=>[]);hay=new Map();
+ P.sort((x,y)=>y[2]-x[2]);
+ for(const p of P){byA[p[0]].push(p);byI[p[1]].push(p);const a=R.abilities[p[0]];hay.set(p,(a.h+' '+a.n+' '+R.items[p[1]].n+' '+p[4].map(l=>l[2]).join(' ')).toLowerCase())}
+ BI={};for(const b of B){(BI[b.e]=BI[b.e]||{})[b.k]=b}
+ $('#hero').insertAdjacentHTML('beforeend',R.heroes.map(h=>`<option value="${esc(h.n)}">${esc(h.n)}</option>`).join(''));
+ const cats={w:'Weapon',v:'Vitality',s:'Spirit'};
+ $('#item').innerHTML=Object.entries(cats).map(([c,l])=>`<optgroup label="${l}">`+R.items.map((it,i)=>[it,i]).filter(([it])=>it.c===c).sort((a,b)=>a[0].n.localeCompare(b[0].n)).map(([it,i])=>`<option value="${i}">${esc(it.n)}${it.sb?' (Street Brawl)':''}</option>`).join('')+'</optgroup>').join('');
+ let ls={};try{ls=JSON.parse(localStorage.getItem('dce-state')||'{}')}catch(e){}
+ st={...def,...ls,...(saved&&saved.view?saved:{})};
+ const hv=location.hash.slice(1);if(VIEWS.includes(hv))st.view=hv;
+ if(innerWidth>760)$('#more-f').open=true;
+ bind();render();
+ window.claude?.hot?.snapshot?.(()=>st);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

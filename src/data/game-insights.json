@@ -1,0 +1,1857 @@
+{
+ "source": "Deadlock match data, via api.deadlock-api.com",
+ "fetchedOn": "2026-12-21",
+ "phases": [
+  {
+   "name": "Lane",
+   "from": 0,
+   "to": 10
+  },
+  {
+   "name": "Mid",
+   "from": 10,
+   "to": 22
+  },
+  {
+   "name": "Late",
+   "from": 22,
+   "to": null
+  }
+ ],
+ "soulCurve": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   596
+  ],
+  [
+   2,
+   1193
+  ],
+  [
+   3,
+   1789
+  ],
+  [
+   4,
+   2403
+  ],
+  [
+   5,
+   3016
+  ],
+  [
+   6,
+   3630
+  ],
+  [
+   7,
+   4434
+  ],
+  [
+   8,
+   5239
+  ],
+  [
+   9,
+   6044
+  ],
+  [
+   10,
+   7008
+  ],
+  [
+   11,
+   7972
+  ],
+  [
+   12,
+   8936
+  ],
+  [
+   13,
+   10001
+  ],
+  [
+   14,
+   11067
+  ],
+  [
+   15,
+   12132
+  ],
+  [
+   16,
+   13251
+  ],
+  [
+   17,
+   14369
+  ],
+  [
+   18,
+   15488
+  ],
+  [
+   19,
+   16606
+  ],
+  [
+   20,
+   17725
+  ],
+  [
+   21,
+   19014
+  ],
+  [
+   22,
+   20304
+  ],
+  [
+   23,
+   21594
+  ],
+  [
+   24,
+   22884
+  ],
+  [
+   25,
+   24174
+  ],
+  [
+   26,
+   25557
+  ],
+  [
+   27,
+   26940
+  ],
+  [
+   28,
+   28323
+  ],
+  [
+   29,
+   29706
+  ],
+  [
+   30,
+   31089
+  ],
+  [
+   31,
+   32503
+  ],
+  [
+   32,
+   33917
+  ],
+  [
+   33,
+   35331
+  ],
+  [
+   34,
+   36745
+  ],
+  [
+   35,
+   38159
+  ],
+  [
+   36,
+   39667
+  ],
+  [
+   37,
+   41175
+  ],
+  [
+   38,
+   42683
+  ],
+  [
+   39,
+   44192
+  ],
+  [
+   40,
+   45700
+  ],
+  [
+   41,
+   47335
+  ],
+  [
+   42,
+   48970
+  ],
+  [
+   43,
+   50605
+  ],
+  [
+   44,
+   52240
+  ],
+  [
+   45,
+   53874
+  ]
+ ],
+ "abilityOrder": {
+  "abrams": {
+   "max": [
+    "shoulder-charge",
+    "seismic-impact",
+    "infernal-resilience",
+    "siphon-life"
+   ],
+   "path": [
+    "infernal-resilience",
+    "infernal-resilience",
+    "shoulder-charge",
+    "shoulder-charge",
+    "siphon-life",
+    "shoulder-charge",
+    "seismic-impact",
+    "shoulder-charge",
+    "seismic-impact",
+    "seismic-impact",
+    "seismic-impact",
+    "infernal-resilience",
+    "infernal-resilience",
+    "siphon-life",
+    "siphon-life"
+   ],
+   "matches": 235877
+  },
+  "apollo": {
+   "max": [
+    "flawless-advance",
+    "disengaging-sigil",
+    "itani-lo-sahn",
+    "riposte"
+   ],
+   "path": [
+    "flawless-advance",
+    "flawless-advance",
+    "disengaging-sigil",
+    "riposte",
+    "flawless-advance",
+    "itani-lo-sahn",
+    "flawless-advance",
+    "riposte",
+    "riposte",
+    "disengaging-sigil",
+    "disengaging-sigil",
+    "disengaging-sigil",
+    "itani-lo-sahn",
+    "itani-lo-sahn",
+    "itani-lo-sahn"
+   ],
+   "matches": 42281
+  },
+  "baba": {
+   "max": [
+    "threadsap",
+    "granny-long-legs",
+    "baba-s-brew",
+    "feed-the-birds"
+   ],
+   "path": [
+    "threadsap",
+    "threadsap",
+    "granny-long-legs",
+    "baba-s-brew",
+    "threadsap",
+    "granny-long-legs",
+    "feed-the-birds",
+    "granny-long-legs",
+    "threadsap",
+    "baba-s-brew",
+    "baba-s-brew",
+    "feed-the-birds",
+    "granny-long-legs",
+    "baba-s-brew",
+    "feed-the-birds"
+   ],
+   "matches": 17218
+  },
+  "bebop": {
+   "max": [
+    "grapple-arm",
+    "hyper-beam",
+    "sticky-bomb",
+    "exploding-uppercut"
+   ],
+   "path": [
+    "sticky-bomb",
+    "sticky-bomb",
+    "grapple-arm",
+    "exploding-uppercut",
+    "sticky-bomb",
+    "exploding-uppercut",
+    "hyper-beam",
+    "grapple-arm",
+    "grapple-arm",
+    "grapple-arm",
+    "hyper-beam",
+    "hyper-beam",
+    "hyper-beam",
+    "sticky-bomb",
+    "exploding-uppercut"
+   ],
+   "matches": 91127
+  },
+  "billy": {
+   "max": [
+    "bashdown",
+    "blasted",
+    "rising-ram",
+    "chain-gang"
+   ],
+   "path": [
+    "blasted",
+    "blasted",
+    "bashdown",
+    "rising-ram",
+    "blasted",
+    "rising-ram",
+    "chain-gang",
+    "rising-ram",
+    "bashdown",
+    "bashdown",
+    "bashdown",
+    "blasted",
+    "rising-ram",
+    "chain-gang",
+    "chain-gang"
+   ],
+   "matches": 114076
+  },
+  "calico": {
+   "max": [
+    "return-to-shadows",
+    "gloom-bombs",
+    "ava",
+    "leaping-slash"
+   ],
+   "path": [
+    "leaping-slash",
+    "gloom-bombs",
+    "ava",
+    "ava",
+    "ava",
+    "return-to-shadows",
+    "return-to-shadows",
+    "return-to-shadows",
+    "return-to-shadows",
+    "gloom-bombs",
+    "gloom-bombs",
+    "gloom-bombs",
+    "ava",
+    "leaping-slash",
+    "leaping-slash"
+   ],
+   "matches": 71382
+  },
+  "celeste": {
+   "max": [
+    "light-eater",
+    "dazzling-trick",
+    "shining-wonder",
+    "radiant-daggers"
+   ],
+   "path": [
+    "light-eater",
+    "light-eater",
+    "dazzling-trick",
+    "radiant-daggers",
+    "light-eater",
+    "radiant-daggers",
+    "shining-wonder",
+    "radiant-daggers",
+    "light-eater",
+    "dazzling-trick",
+    "dazzling-trick",
+    "dazzling-trick",
+    "shining-wonder",
+    "shining-wonder",
+    "shining-wonder"
+   ],
+   "matches": 98348
+  },
+  "deadman-danny": {
+   "max": [
+    "chimera-mk1",
+    "strix-salvo",
+    "close-the-deal",
+    "jettison-fuel"
+   ],
+   "path": [
+    "strix-salvo",
+    "strix-salvo",
+    "chimera-mk1",
+    "jettison-fuel",
+    "strix-salvo",
+    "chimera-mk1",
+    "close-the-deal",
+    "chimera-mk1",
+    "close-the-deal",
+    "chimera-mk1",
+    "strix-salvo",
+    "close-the-deal",
+    "close-the-deal",
+    "jettison-fuel",
+    "jettison-fuel"
+   ],
+   "matches": 45902
+  },
+  "drifter": {
+   "max": [
+    "rend",
+    "stalker-s-mark",
+    "eternal-night",
+    "bloodscent"
+   ],
+   "path": [
+    "rend",
+    "rend",
+    "stalker-s-mark",
+    "bloodscent",
+    "rend",
+    "stalker-s-mark",
+    "eternal-night",
+    "stalker-s-mark",
+    "bloodscent",
+    "rend",
+    "bloodscent",
+    "stalker-s-mark",
+    "eternal-night",
+    "eternal-night",
+    "eternal-night"
+   ],
+   "matches": 71366
+  },
+  "dynamo": {
+   "max": [
+    "kinetic-pulse",
+    "rejuvenating-aurora",
+    "quantum-entanglement",
+    "singularity"
+   ],
+   "path": [
+    "kinetic-pulse",
+    "kinetic-pulse",
+    "rejuvenating-aurora",
+    "quantum-entanglement",
+    "kinetic-pulse",
+    "singularity",
+    "kinetic-pulse",
+    "rejuvenating-aurora",
+    "quantum-entanglement",
+    "quantum-entanglement",
+    "rejuvenating-aurora",
+    "rejuvenating-aurora",
+    "quantum-entanglement",
+    "singularity",
+    "singularity"
+   ],
+   "matches": 57265
+  },
+  "graves": {
+   "max": [
+    "grasping-hands",
+    "essence-theft",
+    "jar-of-dead",
+    "borrowed-decree"
+   ],
+   "path": [
+    "jar-of-dead",
+    "jar-of-dead",
+    "grasping-hands",
+    "essence-theft",
+    "essence-theft",
+    "grasping-hands",
+    "borrowed-decree",
+    "grasping-hands",
+    "borrowed-decree",
+    "grasping-hands",
+    "essence-theft",
+    "essence-theft",
+    "jar-of-dead",
+    "jar-of-dead",
+    "borrowed-decree"
+   ],
+   "matches": 149535
+  },
+  "grey-talon": {
+   "max": [
+    "charged-shot",
+    "guided-owl",
+    "spirit-snare",
+    "rain-of-arrows"
+   ],
+   "path": [
+    "charged-shot",
+    "charged-shot",
+    "rain-of-arrows",
+    "spirit-snare",
+    "charged-shot",
+    "rain-of-arrows",
+    "guided-owl",
+    "rain-of-arrows",
+    "guided-owl",
+    "guided-owl",
+    "charged-shot",
+    "guided-owl",
+    "spirit-snare",
+    "spirit-snare",
+    "spirit-snare"
+   ],
+   "matches": 40823
+  },
+  "haze": {
+   "max": [
+    "sleep-dagger",
+    "smoke-bomb",
+    "fixation",
+    "bullet-dance"
+   ],
+   "path": [
+    "fixation",
+    "fixation",
+    "sleep-dagger",
+    "sleep-dagger",
+    "smoke-bomb",
+    "sleep-dagger",
+    "bullet-dance",
+    "fixation",
+    "sleep-dagger",
+    "smoke-bomb",
+    "smoke-bomb",
+    "bullet-dance",
+    "smoke-bomb",
+    "fixation",
+    "bullet-dance"
+   ],
+   "matches": 118507
+  },
+  "holliday": {
+   "max": [
+    "powder-keg",
+    "spirit-lasso",
+    "bounce-pad",
+    "crackshot"
+   ],
+   "path": [
+    "powder-keg",
+    "powder-keg",
+    "crackshot",
+    "bounce-pad",
+    "powder-keg",
+    "spirit-lasso",
+    "powder-keg",
+    "bounce-pad",
+    "spirit-lasso",
+    "spirit-lasso",
+    "spirit-lasso",
+    "bounce-pad",
+    "bounce-pad",
+    "crackshot",
+    "crackshot"
+   ],
+   "matches": 87686
+  },
+  "infernus": {
+   "max": [
+    "afterburn",
+    "napalm",
+    "flame-dash",
+    "concussive-combustion"
+   ],
+   "path": [
+    "afterburn",
+    "afterburn",
+    "flame-dash",
+    "flame-dash",
+    "napalm",
+    "afterburn",
+    "concussive-combustion",
+    "afterburn",
+    "napalm",
+    "flame-dash",
+    "napalm",
+    "napalm",
+    "flame-dash",
+    "concussive-combustion",
+    "concussive-combustion"
+   ],
+   "matches": 159939
+  },
+  "ivy": {
+   "max": [
+    "kudzu-connection",
+    "stone-form",
+    "air-drop",
+    "entangling-thorns"
+   ],
+   "path": [
+    "stone-form",
+    "stone-form",
+    "kudzu-connection",
+    "kudzu-connection",
+    "entangling-thorns",
+    "kudzu-connection",
+    "air-drop",
+    "kudzu-connection",
+    "stone-form",
+    "stone-form",
+    "air-drop",
+    "air-drop",
+    "air-drop",
+    "entangling-thorns",
+    "entangling-thorns"
+   ],
+   "matches": 22390
+  },
+  "kelvin": {
+   "max": [
+    "frost-grenade",
+    "arctic-beam",
+    "ice-path",
+    "frozen-shelter"
+   ],
+   "path": [
+    "frost-grenade",
+    "frost-grenade",
+    "arctic-beam",
+    "ice-path",
+    "frost-grenade",
+    "arctic-beam",
+    "frozen-shelter",
+    "ice-path",
+    "ice-path",
+    "frost-grenade",
+    "arctic-beam",
+    "arctic-beam",
+    "ice-path",
+    "frozen-shelter",
+    "frozen-shelter"
+   ],
+   "matches": 39067
+  },
+  "lady-geist": {
+   "max": [
+    "essence-bomb",
+    "life-drain",
+    "soul-exchange",
+    "malice"
+   ],
+   "path": [
+    "essence-bomb",
+    "essence-bomb",
+    "life-drain",
+    "malice",
+    "essence-bomb",
+    "soul-exchange",
+    "essence-bomb",
+    "life-drain",
+    "life-drain",
+    "life-drain",
+    "soul-exchange",
+    "malice",
+    "malice",
+    "soul-exchange",
+    "soul-exchange"
+   ],
+   "matches": 261719
+  },
+  "lash": {
+   "max": [
+    "ground-strike",
+    "flog",
+    "death-slam",
+    "grapple"
+   ],
+   "path": [
+    "ground-strike",
+    "ground-strike",
+    "flog",
+    "flog",
+    "grapple",
+    "flog",
+    "death-slam",
+    "ground-strike",
+    "ground-strike",
+    "flog",
+    "grapple",
+    "death-slam",
+    "death-slam",
+    "death-slam",
+    "grapple"
+   ],
+   "matches": 207947
+  },
+  "mcginnis": {
+   "max": [
+    "mini-turret",
+    "spectral-wall",
+    "medicinal-specter",
+    "heavy-barrage"
+   ],
+   "path": [
+    "mini-turret",
+    "mini-turret",
+    "medicinal-specter",
+    "spectral-wall",
+    "mini-turret",
+    "heavy-barrage",
+    "mini-turret",
+    "medicinal-specter",
+    "medicinal-specter",
+    "spectral-wall",
+    "spectral-wall",
+    "spectral-wall",
+    "medicinal-specter",
+    "heavy-barrage",
+    "heavy-barrage"
+   ],
+   "matches": 16707
+  },
+  "mina": {
+   "max": [
+    "rake",
+    "sanguine-retreat",
+    "love-bites",
+    "nox-nostra"
+   ],
+   "path": [
+    "love-bites",
+    "rake",
+    "rake",
+    "sanguine-retreat",
+    "rake",
+    "love-bites",
+    "nox-nostra",
+    "love-bites",
+    "rake",
+    "sanguine-retreat",
+    "sanguine-retreat",
+    "sanguine-retreat",
+    "love-bites",
+    "nox-nostra",
+    "nox-nostra"
+   ],
+   "matches": 125403
+  },
+  "mirage": {
+   "max": [
+    "djinn-s-mark",
+    "dust-devil",
+    "fire-scarabs",
+    "traveler"
+   ],
+   "path": [
+    "djinn-s-mark",
+    "djinn-s-mark",
+    "fire-scarabs",
+    "dust-devil",
+    "djinn-s-mark",
+    "traveler",
+    "djinn-s-mark",
+    "traveler",
+    "traveler",
+    "dust-devil",
+    "dust-devil",
+    "dust-devil",
+    "fire-scarabs",
+    "fire-scarabs",
+    "fire-scarabs"
+   ],
+   "matches": 56573
+  },
+  "mo-krill": {
+   "max": [
+    "burrow",
+    "scorn",
+    "combo",
+    "sand-blast"
+   ],
+   "path": [
+    "scorn",
+    "scorn",
+    "sand-blast",
+    "burrow",
+    "scorn",
+    "burrow",
+    "combo",
+    "burrow",
+    "burrow",
+    "combo",
+    "combo",
+    "scorn",
+    "combo",
+    "sand-blast",
+    "sand-blast"
+   ],
+   "matches": 73200
+  },
+  "nurse-harrow": {
+   "max": [
+    "leech-therapy",
+    "lurking-terrors",
+    "wretched-vapors",
+    "healing-needles"
+   ],
+   "path": [
+    "leech-therapy",
+    "leech-therapy",
+    "healing-needles",
+    "wretched-vapors",
+    "leech-therapy",
+    "lurking-terrors",
+    "leech-therapy",
+    "lurking-terrors",
+    "lurking-terrors",
+    "lurking-terrors",
+    "wretched-vapors",
+    "wretched-vapors",
+    "wretched-vapors",
+    "healing-needles",
+    "healing-needles"
+   ],
+   "matches": 46275
+  },
+  "paige": {
+   "max": [
+    "bookwyrm",
+    "plot-armor",
+    "captivating-read",
+    "rallying-charge"
+   ],
+   "path": [
+    "plot-armor",
+    "plot-armor",
+    "captivating-read",
+    "bookwyrm",
+    "bookwyrm",
+    "bookwyrm",
+    "rallying-charge",
+    "bookwyrm",
+    "captivating-read",
+    "captivating-read",
+    "rallying-charge",
+    "plot-armor",
+    "plot-armor",
+    "captivating-read",
+    "rallying-charge"
+   ],
+   "matches": 117457
+  },
+  "paradox": {
+   "max": [
+    "kinetic-carbine",
+    "paradoxical-swap",
+    "time-wall",
+    "pulse-grenade"
+   ],
+   "path": [
+    "pulse-grenade",
+    "pulse-grenade",
+    "kinetic-carbine",
+    "kinetic-carbine",
+    "time-wall",
+    "kinetic-carbine",
+    "paradoxical-swap",
+    "time-wall",
+    "time-wall",
+    "paradoxical-swap",
+    "paradoxical-swap",
+    "kinetic-carbine",
+    "paradoxical-swap",
+    "time-wall",
+    "pulse-grenade"
+   ],
+   "matches": 68697
+  },
+  "pocket": {
+   "max": [
+    "flying-cloak",
+    "barrage",
+    "enchanter-s-satchel",
+    "affliction"
+   ],
+   "path": [
+    "flying-cloak",
+    "flying-cloak",
+    "enchanter-s-satchel",
+    "enchanter-s-satchel",
+    "barrage",
+    "enchanter-s-satchel",
+    "affliction",
+    "flying-cloak",
+    "flying-cloak",
+    "barrage",
+    "barrage",
+    "barrage",
+    "enchanter-s-satchel",
+    "affliction",
+    "affliction"
+   ],
+   "matches": 78295
+  },
+  "rat-king": {
+   "max": [
+    "rat-swarm",
+    "rule-ratannia",
+    "royal-pestments",
+    "scrap-grenade"
+   ],
+   "path": [
+    "scrap-grenade",
+    "scrap-grenade",
+    "rat-swarm",
+    "royal-pestments",
+    "scrap-grenade",
+    "royal-pestments",
+    "rule-ratannia",
+    "royal-pestments",
+    "rat-swarm",
+    "rat-swarm",
+    "rat-swarm",
+    "rule-ratannia",
+    "rule-ratannia",
+    "rule-ratannia",
+    "royal-pestments"
+   ],
+   "matches": 45575
+  },
+  "rem": {
+   "max": [
+    "pillow-toss",
+    "lil-helpers",
+    "tag-along",
+    "naptime"
+   ],
+   "path": [
+    "pillow-toss",
+    "pillow-toss",
+    "tag-along",
+    "lil-helpers",
+    "lil-helpers",
+    "pillow-toss",
+    "naptime",
+    "lil-helpers",
+    "pillow-toss",
+    "tag-along",
+    "lil-helpers",
+    "naptime",
+    "tag-along",
+    "naptime",
+    "tag-along"
+   ],
+   "matches": 46274
+  },
+  "seven": {
+   "max": [
+    "power-surge",
+    "lightning-ball",
+    "storm-cloud",
+    "static-charge"
+   ],
+   "path": [
+    "power-surge",
+    "power-surge",
+    "static-charge",
+    "lightning-ball",
+    "power-surge",
+    "static-charge",
+    "storm-cloud",
+    "lightning-ball",
+    "storm-cloud",
+    "power-surge",
+    "lightning-ball",
+    "lightning-ball",
+    "storm-cloud",
+    "storm-cloud",
+    "static-charge"
+   ],
+   "matches": 101297
+  },
+  "shiv": {
+   "max": [
+    "serrated-knives",
+    "killing-blow",
+    "bloodletting",
+    "slice-and-dice"
+   ],
+   "path": [
+    "slice-and-dice",
+    "slice-and-dice",
+    "serrated-knives",
+    "bloodletting",
+    "slice-and-dice",
+    "serrated-knives",
+    "killing-blow",
+    "serrated-knives",
+    "serrated-knives",
+    "killing-blow",
+    "killing-blow",
+    "killing-blow",
+    "bloodletting",
+    "bloodletting",
+    "bloodletting"
+   ],
+   "matches": 107630
+  },
+  "silver": {
+   "max": [
+    "lycan-curse",
+    "slam-fire",
+    "boot-kick",
+    "entangling-bola"
+   ],
+   "path": [
+    "slam-fire",
+    "slam-fire",
+    "boot-kick",
+    "entangling-bola",
+    "slam-fire",
+    "boot-kick",
+    "lycan-curse",
+    "lycan-curse",
+    "boot-kick",
+    "lycan-curse",
+    "lycan-curse",
+    "slam-fire",
+    "boot-kick",
+    "entangling-bola",
+    "entangling-bola"
+   ],
+   "matches": 70080
+  },
+  "sinclair": {
+   "max": [
+    "vexing-bolt",
+    "audience-participation",
+    "rabbit-hex",
+    "spectral-assistant"
+   ],
+   "path": [
+    "spectral-assistant",
+    "vexing-bolt",
+    "vexing-bolt",
+    "rabbit-hex",
+    "vexing-bolt",
+    "spectral-assistant",
+    "audience-participation",
+    "vexing-bolt",
+    "spectral-assistant",
+    "audience-participation",
+    "audience-participation",
+    "audience-participation",
+    "rabbit-hex",
+    "rabbit-hex",
+    "rabbit-hex"
+   ],
+   "matches": 33649
+  },
+  "solomon": {
+   "max": [
+    "setup-bishop",
+    "kingside-knight",
+    "develop-queen",
+    "rook-battery"
+   ],
+   "path": [
+    "setup-bishop",
+    "setup-bishop",
+    "kingside-knight",
+    "rook-battery",
+    "setup-bishop",
+    "kingside-knight",
+    "develop-queen",
+    "setup-bishop",
+    "kingside-knight",
+    "develop-queen",
+    "develop-queen",
+    "kingside-knight",
+    "develop-queen",
+    "rook-battery",
+    "rook-battery"
+   ],
+   "matches": 39351
+  },
+  "the-doorman": {
+   "max": [
+    "doorway",
+    "luggage-cart",
+    "call-bell",
+    "hotel-guest"
+   ],
+   "path": [
+    "call-bell",
+    "call-bell",
+    "doorway",
+    "luggage-cart",
+    "call-bell",
+    "doorway",
+    "hotel-guest",
+    "doorway",
+    "doorway",
+    "luggage-cart",
+    "luggage-cart",
+    "luggage-cart",
+    "call-bell",
+    "hotel-guest",
+    "hotel-guest"
+   ],
+   "matches": 35028
+  },
+  "venator": {
+   "max": [
+    "ira-domini",
+    "gutshot",
+    "consecrating-grenade",
+    "hex-lined-snap-trap"
+   ],
+   "path": [
+    "gutshot",
+    "gutshot",
+    "consecrating-grenade",
+    "hex-lined-snap-trap",
+    "gutshot",
+    "ira-domini",
+    "ira-domini",
+    "ira-domini",
+    "ira-domini",
+    "gutshot",
+    "consecrating-grenade",
+    "consecrating-grenade",
+    "consecrating-grenade",
+    "hex-lined-snap-trap",
+    "hex-lined-snap-trap"
+   ],
+   "matches": 98520
+  },
+  "victor": {
+   "max": [
+    "pain-battery",
+    "aura-of-suffering",
+    "jumpstart",
+    "shocking-reanimation"
+   ],
+   "path": [
+    "pain-battery",
+    "pain-battery",
+    "jumpstart",
+    "aura-of-suffering",
+    "pain-battery",
+    "shocking-reanimation",
+    "shocking-reanimation",
+    "pain-battery",
+    "aura-of-suffering",
+    "aura-of-suffering",
+    "aura-of-suffering",
+    "jumpstart",
+    "jumpstart",
+    "jumpstart",
+    "shocking-reanimation"
+   ],
+   "matches": 105112
+  },
+  "vindicta": {
+   "max": [
+    "flight",
+    "assassinate",
+    "crow-familiar",
+    "stake"
+   ],
+   "path": [
+    "crow-familiar",
+    "crow-familiar",
+    "stake",
+    "flight",
+    "crow-familiar",
+    "assassinate",
+    "assassinate",
+    "assassinate",
+    "stake",
+    "stake",
+    "flight",
+    "flight",
+    "flight",
+    "assassinate",
+    "crow-familiar"
+   ],
+   "matches": 77117
+  },
+  "violet": {
+   "max": [
+    "living-ink",
+    "still-life",
+    "abstract-landscape",
+    "flow-state"
+   ],
+   "path": [
+    "still-life",
+    "still-life",
+    "living-ink",
+    "living-ink",
+    "flow-state",
+    "living-ink",
+    "abstract-landscape",
+    "living-ink",
+    "still-life",
+    "still-life",
+    "flow-state",
+    "abstract-landscape",
+    "abstract-landscape",
+    "abstract-landscape",
+    "flow-state"
+   ],
+   "matches": 45516
+  },
+  "viscous": {
+   "max": [
+    "splatter",
+    "the-cube",
+    "puddle-punch",
+    "goo-ball"
+   ],
+   "path": [
+    "splatter",
+    "splatter",
+    "the-cube",
+    "puddle-punch",
+    "splatter",
+    "goo-ball",
+    "splatter",
+    "puddle-punch",
+    "the-cube",
+    "the-cube",
+    "the-cube",
+    "puddle-punch",
+    "puddle-punch",
+    "goo-ball",
+    "goo-ball"
+   ],
+   "matches": 27567
+  },
+  "vyper": {
+   "max": [
+    "slither",
+    "lethal-venom",
+    "petrifying-bola",
+    "screwjab-dagger"
+   ],
+   "path": [
+    "slither",
+    "slither",
+    "lethal-venom",
+    "lethal-venom",
+    "screwjab-dagger",
+    "slither",
+    "petrifying-bola",
+    "slither",
+    "lethal-venom",
+    "lethal-venom",
+    "petrifying-bola",
+    "petrifying-bola",
+    "petrifying-bola",
+    "screwjab-dagger",
+    "screwjab-dagger"
+   ],
+   "matches": 34170
+  },
+  "warden": {
+   "max": [
+    "alchemical-flask",
+    "last-stand",
+    "willpower",
+    "binding-word"
+   ],
+   "path": [
+    "alchemical-flask",
+    "alchemical-flask",
+    "willpower",
+    "binding-word",
+    "alchemical-flask",
+    "last-stand",
+    "alchemical-flask",
+    "willpower",
+    "willpower",
+    "last-stand",
+    "last-stand",
+    "last-stand",
+    "willpower",
+    "binding-word",
+    "binding-word"
+   ],
+   "matches": 112247
+  },
+  "wraith": {
+   "max": [
+    "full-auto",
+    "card-trick",
+    "project-mind",
+    "telekinesis"
+   ],
+   "path": [
+    "card-trick",
+    "card-trick",
+    "full-auto",
+    "project-mind",
+    "card-trick",
+    "full-auto",
+    "telekinesis",
+    "full-auto",
+    "full-auto",
+    "project-mind",
+    "card-trick",
+    "project-mind",
+    "project-mind",
+    "telekinesis",
+    "telekinesis"
+   ],
+   "matches": 96740
+  },
+  "yamato": {
+   "max": [
+    "power-slash",
+    "crimson-slash",
+    "shadow-transformation",
+    "flying-slash"
+   ],
+   "path": [
+    "crimson-slash",
+    "flying-slash",
+    "flying-slash",
+    "power-slash",
+    "flying-slash",
+    "power-slash",
+    "shadow-transformation",
+    "power-slash",
+    "power-slash",
+    "crimson-slash",
+    "crimson-slash",
+    "crimson-slash",
+    "shadow-transformation",
+    "shadow-transformation",
+    "shadow-transformation"
+   ],
+   "matches": 101211
+  }
+ },
+ "itemTiming": {
+  "improved-spirit": {
+   "buyMin": 13,
+   "soldBy": 30
+  },
+  "melee-charge": {
+   "buyMin": 13,
+   "soldBy": 25
+  },
+  "quicksilver-reload": {
+   "buyMin": 11
+  },
+  "stalker": {
+   "buyMin": 8
+  },
+  "spirit-shielding": {
+   "buyMin": 16
+  },
+  "stamina-mastery": {
+   "buyMin": 21
+  },
+  "frenzy": {
+   "buyMin": 35
+  },
+  "spirit-burn": {
+   "buyMin": 32
+  },
+  "glass-cannon": {
+   "buyMin": 31
+  },
+  "compress-cooldown": {
+   "buyMin": 19,
+   "soldBy": 25
+  },
+  "active-reload": {
+   "buyMin": 11
+  },
+  "slowing-bullets": {
+   "buyMin": 16,
+   "soldBy": 20
+  },
+  "mystic-shot": {
+   "buyMin": 13
+  },
+  "torment-pulse": {
+   "buyMin": 19
+  },
+  "spirit-strike": {
+   "buyMin": 8,
+   "soldBy": 20
+  },
+  "lightning-scroll": {
+   "buyMin": 35
+  },
+  "bullet-lifesteal": {
+   "buyMin": 19,
+   "soldBy": 30
+  },
+  "majestic-leap": {
+   "buyMin": 20
+  },
+  "silence-wave": {
+   "buyMin": 27
+  },
+  "echo-shard": {
+   "buyMin": 27
+  },
+  "rapid-rounds": {
+   "buyMin": 9,
+   "soldBy": 15
+  },
+  "armor-piercer": {
+   "buyMin": 37
+  },
+  "refresher": {
+   "buyMin": 34
+  },
+  "express-shot": {
+   "buyMin": 19
+  },
+  "cultist-sacrifice": {
+   "buyMin": 12
+  },
+  "capacitor": {
+   "buyMin": 26
+  },
+  "mystic-expansion": {
+   "buyMin": 11,
+   "soldBy": 25
+  },
+  "rapid-recharge": {
+   "buyMin": 20
+  },
+  "crushing-fists": {
+   "buyMin": 28
+  },
+  "weapon-shielding": {
+   "buyMin": 16
+  },
+  "tesla-bullets": {
+   "buyMin": 15,
+   "soldBy": 25
+  },
+  "guardian-ward": {
+   "buyMin": 12
+  },
+  "leech": {
+   "buyMin": 32
+  },
+  "veil-walker": {
+   "buyMin": 19
+  },
+  "spirit-lifesteal": {
+   "buyMin": 18,
+   "soldBy": 30
+  },
+  "transcendent-cooldown": {
+   "buyMin": 33
+  },
+  "indomitable": {
+   "buyMin": 35
+  },
+  "extra-spirit": {
+   "buyMin": 7,
+   "soldBy": 15
+  },
+  "blood-tribute": {
+   "buyMin": 27
+  },
+  "monster-rounds": {
+   "buyMin": 4,
+   "soldBy": 20
+  },
+  "debuff-reducer": {
+   "buyMin": 27,
+   "soldBy": 35
+  },
+  "vampiric-burst": {
+   "buyMin": 30
+  },
+  "mystic-slow": {
+   "buyMin": 21
+  },
+  "silencer": {
+   "buyMin": 34
+  },
+  "spirit-shredder": {
+   "buyMin": 19,
+   "soldBy": 25
+  },
+  "arcane-surge": {
+   "buyMin": 12
+  },
+  "vortex-web": {
+   "buyMin": 29
+  },
+  "greater-expansion": {
+   "buyMin": 24
+  },
+  "spirit-sap": {
+   "buyMin": 20
+  },
+  "battle-vest": {
+   "buyMin": 11
+  },
+  "juggernaut": {
+   "buyMin": 34
+  },
+  "lifestrike": {
+   "buyMin": 19
+  },
+  "knockdown": {
+   "buyMin": 25
+  },
+  "siphon-bullets": {
+   "buyMin": 33
+  },
+  "surge-of-power": {
+   "buyMin": 20
+  },
+  "close-quarters": {
+   "buyMin": 5,
+   "soldBy": 25
+  },
+  "phantom-strike": {
+   "buyMin": 31
+  },
+  "metal-skin": {
+   "buyMin": 30
+  },
+  "lucky-shot": {
+   "buyMin": 32
+  },
+  "fury-trance": {
+   "buyMin": 21
+  },
+  "counterspell": {
+   "buyMin": 25
+  },
+  "berserker": {
+   "buyMin": 25
+  },
+  "healing-tempo": {
+   "buyMin": 32
+  },
+  "melee-lifesteal": {
+   "buyMin": 4,
+   "soldBy": 20
+  },
+  "mystic-regeneration": {
+   "buyMin": 7,
+   "soldBy": 20
+  },
+  "extended-magazine": {
+   "buyMin": 8,
+   "soldBy": 15
+  },
+  "reactive-barrier": {
+   "buyMin": 21
+  },
+  "divine-barrier": {
+   "buyMin": 30
+  },
+  "grit": {
+   "buyMin": 10,
+   "soldBy": 15
+  },
+  "healing-rite": {
+   "buyMin": 8,
+   "soldBy": 20
+  },
+  "recharging-rush": {
+   "buyMin": 17
+  },
+  "weakening-headshot": {
+   "buyMin": 20,
+   "soldBy": 30
+  },
+  "infuser": {
+   "buyMin": 30
+  },
+  "shadow-weave": {
+   "buyMin": 21
+  },
+  "rescue-beam": {
+   "buyMin": 20
+  },
+  "slowing-hex": {
+   "buyMin": 17
+  },
+  "suppressor": {
+   "buyMin": 14
+  },
+  "alchemical-fire": {
+   "buyMin": 23
+  },
+  "spellbreaker": {
+   "buyMin": 36
+  },
+  "cold-front": {
+   "buyMin": 11,
+   "soldBy": 30
+  },
+  "mystic-burst": {
+   "buyMin": 7,
+   "soldBy": 20
+  },
+  "headshot-booster": {
+   "buyMin": 4,
+   "soldBy": 20
+  },
+  "inhibitor": {
+   "buyMin": 37
+  },
+  "restorative-locket": {
+   "buyMin": 16
+  },
+  "disarming-hex": {
+   "buyMin": 26
+  },
+  "opening-rounds": {
+   "buyMin": 8
+  },
+  "mystic-vulnerability": {
+   "buyMin": 19,
+   "soldBy": 30
+  },
+  "point-blank": {
+   "buyMin": 21
+  },
+  "heroic-aura": {
+   "buyMin": 21
+  },
+  "tankbuster": {
+   "buyMin": 21
+  },
+  "focus-lens": {
+   "buyMin": 33
+  },
+  "sharpshooter": {
+   "buyMin": 17
+  },
+  "spirit-resilience": {
+   "buyMin": 27
+  },
+  "spellslinger": {
+   "buyMin": 32
+  },
+  "spiritual-overflow": {
+   "buyMin": 32
+  },
+  "titanic-magazine": {
+   "buyMin": 13
+  },
+  "intensifying-magazine": {
+   "buyMin": 12
+  },
+  "colossus": {
+   "buyMin": 35
+  },
+  "scourge": {
+   "buyMin": 35
+  },
+  "enduring-speed": {
+   "buyMin": 16
+  },
+  "golden-goose-egg": {
+   "buyMin": 4,
+   "soldBy": 25
+  },
+  "escalating-resilience": {
+   "buyMin": 24
+  },
+  "ricochet": {
+   "buyMin": 28
+  },
+  "hunter-s-aura": {
+   "buyMin": 20
+  },
+  "boundless-spirit": {
+   "buyMin": 29
+  },
+  "ethereal-shift": {
+   "buyMin": 36
+  },
+  "healing-booster": {
+   "buyMin": 16
+  },
+  "healbane": {
+   "buyMin": 16
+  },
+  "cursed-relic": {
+   "buyMin": 34
+  },
+  "hollow-point": {
+   "buyMin": 23
+  },
+  "superior-duration": {
+   "buyMin": 25
+  },
+  "burst-fire": {
+   "buyMin": 22
+  },
+  "magic-carpet": {
+   "buyMin": 29
+  },
+  "diviner-s-kevlar": {
+   "buyMin": 36
+  },
+  "extra-regen": {
+   "buyMin": 4
+  },
+  "rusted-barrel": {
+   "buyMin": 11,
+   "soldBy": 25
+  },
+  "radiant-regeneration": {
+   "buyMin": 19
+  },
+  "duration-extender": {
+   "buyMin": 19,
+   "soldBy": 25
+  },
+  "healing-nova": {
+   "buyMin": 21
+  },
+  "bullet-resist-shredder": {
+   "buyMin": 16
+  },
+  "escalating-exposure": {
+   "buyMin": 29
+  },
+  "witchmail": {
+   "buyMin": 35
+  },
+  "trophy-collector": {
+   "buyMin": 10
+  },
+  "high-velocity-rounds": {
+   "buyMin": 5,
+   "soldBy": 10
+  },
+  "bullet-resilience": {
+   "buyMin": 28
+  },
+  "decay": {
+   "buyMin": 18
+  },
+  "spirit-snatch": {
+   "buyMin": 18
+  },
+  "superior-cooldown": {
+   "buyMin": 25
+  },
+  "warp-stone": {
+   "buyMin": 22
+  },
+  "ballistic-enchantment": {
+   "buyMin": 22
+  },
+  "long-range": {
+   "buyMin": 12,
+   "soldBy": 15
+  },
+  "unstoppable": {
+   "buyMin": 34
+  },
+  "return-fire": {
+   "buyMin": 21
+  },
+  "cheat-death": {
+   "buyMin": 35
+  },
+  "sprint-boots": {
+   "buyMin": 10,
+   "soldBy": 15
+  },
+  "fleetfoot": {
+   "buyMin": 17
+  },
+  "plated-armor": {
+   "buyMin": 35
+  },
+  "mystic-reverb": {
+   "buyMin": 31
+  },
+  "fortitude": {
+   "buyMin": 18
+  },
+  "extra-health": {
+   "buyMin": 10,
+   "soldBy": 20
+  },
+  "split-shot": {
+   "buyMin": 17
+  },
+  "toxic-bullets": {
+   "buyMin": 22
+  },
+  "dispel-magic": {
+   "buyMin": 23
+  },
+  "extra-charge": {
+   "buyMin": 8,
+   "soldBy": 20
+  },
+  "weighted-shots": {
+   "buyMin": 22
+  },
+  "arctic-blast": {
+   "buyMin": 28
+  },
+  "restorative-shot": {
+   "buyMin": 3
+  },
+  "crippling-headshot": {
+   "buyMin": 34
+  },
+  "mercurial-magnum": {
+   "buyMin": 29
+  },
+  "enchanter-s-emblem": {
+   "buyMin": 14
+  },
+  "kinetic-dash": {
+   "buyMin": 12
+  },
+  "headhunter": {
+   "buyMin": 16
+  },
+  "spirit-rend": {
+   "buyMin": 26
+  },
+  "swift-striker": {
+   "buyMin": 12
+  },
+  "extra-stamina": {
+   "buyMin": 11,
+   "soldBy": 20
+  },
+  "rebuttal": {
+   "buyMin": 12
+  }
+ }
+}

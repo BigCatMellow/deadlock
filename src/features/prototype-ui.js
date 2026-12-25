@@ -51,7 +51,7 @@
     "yamato": {"Power Slash":[["Mystic Burst","Add damage when a Spirit hit meets the item threshold."],["Extra Spirit","Increase Spirit power; check the ability's scaling."]],"Flying Slash":[["Close Quarters","Follow up the close-range ability with stronger gunfire."],["Extra Stamina","Keep stamina available for entry, repositioning or escape."]],"Crimson Slash":[["Healing Booster","Improve recovery from the ability's healing."],["Spirit Lifesteal","Recover health from eligible Spirit damage."]],"Shadow Transformation":[["Diviner's Kevlar","Gain defenses when using an eligible ultimate."],["Unstoppable","Use protection from many disables before a vulnerable commitment; check timing."]]}
   };
   function abilityItems(hero,ability,lookup){
-    return (abilityPairings[hero]?.[ability]||[]).map(([name,reason])=>({item:lookup(name),reason})).filter(x=>x.item&&!x.item.limited);
+    return (abilityPairings[hero]?.[ability]||[]).map(([name,reason])=>({item:lookup(name),reason})).filter(x=>x.item);
   }
   if(typeof module==='object'&&module.exports){module.exports={abilityItems,abilityPairings};return}
   const make=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;n.dataset.fx='prototype-ui';return n};
@@ -68,6 +68,8 @@
   const profile=document.getElementById('profileContent');
   function enhance(){
     if(!profile||!currentHero)return;
+    profile.dataset.labTab=profileTab;
+    document.getElementById('profile').dataset.labTab=profileTab;
     const header=profile.querySelector('.profile-head');
     if(!header||header.classList.contains('proto-profile'))return;
     const h=currentHero,copy=Array.from(header.children).find(n=>n.querySelector('h1'));
@@ -79,7 +81,11 @@
     const stamps=make('div','proto-stamps');
     stamps.append(make('span','proto-stamp '+(ink[String(fire).toLowerCase()]||''),fire));
     if(gun?.range)stamps.append(make('span','proto-stamp range',gun.range+' range'));
-    const deco=make('div','proto-deco',h.tags.slice(0,2).join(' ◆ '));
+    // In-game splash look: official role tags as stickers in the hero's accent colour (hero-splash.js),
+    // falling back to the app's own two tags on the brass rule when the game data has none.
+    const look=window.CompanionHeroSplash;
+    look?.paintAccent(document.getElementById('profile'),h);
+    const deco=look?.stickers(h)||make('div','proto-deco',h.tags.slice(0,2).join(' ◆ '));
     // The role line lives in the Overview Playstyle box (zip7-ui adds it there when the banner has none).
     const existing=copy.querySelector('p.muted');if(existing)existing.hidden=true;
     const abilities=make('div','proto-abilities');abilities.setAttribute('role','group');abilities.setAttribute('aria-label','Hero abilities');
@@ -88,7 +94,16 @@
       const initial=make('span','proto-ability-initial',a.name[0]);initial.setAttribute('aria-hidden','true');
       const image=make('img');image.alt='';image.dataset.art=abilityKey(h,a);image.decoding='async';image.referrerPolicy='no-referrer';
       const key=make('small','',String(i+1));key.setAttribute('aria-hidden','true');
-      btn.append(initial,image,key);btn.onclick=()=>tabs.querySelector('[data-tab="abilities"]')?.click();abilities.append(btn);
+      btn.append(initial,image,key);
+      // Opens the Abilities tab at this ability's card.
+      btn.onclick=()=>{const t=tabs.querySelector('[data-tab="abilities"]'),switching=t&&t.getAttribute('aria-pressed')!=='true';if(switching)t.click();
+        // The tab renders on its own schedule, so look for the card for a few frames.
+        let tries=30;const find=()=>{const card=profile.querySelectorAll('.proto-ability-cards > .ability')[i];
+          if(!card){if(--tries>0)requestAnimationFrame(find);return}
+          card.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});card.querySelector('.proto-ability-detail')?.focus({preventScroll:true})};
+        // A tab switch routes and re-renders after the hash changes; start looking once that has settled.
+        if(switching)setTimeout(find,320);else requestAnimationFrame(find)};
+      abilities.append(btn);
     });
     copy.append(deco,abilities);
     // Ink stamps sit on the portrait's base line. The base box mirrors the portrait's grid cell
@@ -104,7 +119,9 @@
       if(profileTab==='abilities'){
         panel.classList.add('proto-ability-panel');
         const cards=make('div','proto-ability-cards');cards.setAttribute('role','list');cards.setAttribute('aria-label',h.name+' abilities');
-        panel.querySelector('h2')?.after(cards);
+        // No "Four core abilities" heading any more (owner, 2026-12-21): the cards open the panel.
+        const head=panel.querySelector(':scope > h2');if(head)head.after(cards);else panel.prepend(cards);
+        // No Level-up order row (owner, 2026-12-21: "not needed").
         [...panel.querySelectorAll('.ability')].forEach((row,i)=>{
           const ability=h.abilities[i];if(!ability)return;
           const [icon,copy]=row.children;
@@ -138,12 +155,28 @@
           }
           trigger.append(art);trigger.onclick=()=>window.CompanionItemTips?.activate(trigger);
           copy.classList.add('proto-ability-copy');
+          trigger.setAttribute('aria-describedby','lab-ability-effect-'+i);
+          const effectCopy=copy.querySelector('p');if(effectCopy)effectCopy.id='lab-ability-effect-'+i;
           const name=copy.querySelector('h3');name.classList.add('proto-ability-name');
           const caption=make('div','proto-ability-caption');caption.append(name);
           const artField=make('div','proto-ability-art-field');artField.append(trigger);
           const number=make('span','ab-num',String(i+1));number.setAttribute('aria-hidden','true');artField.append(number);
           artField.prepend(caption);
-          header.append(artField,copy);row.replaceChildren(header);cards.append(row);
+          header.append(artField,copy);row.replaceChildren(header);
+          // What each upgrade tier does, as the game words it (src/data/ability-upgrades.json).
+          // Upgrades and "Scales with" fold away under one toggle per card (owner, 2026-12-21).
+          // All cards open and close together, so cards side by side stay level; remembered.
+          const more=make('details','proto-ability-more');more.open=moreOpen();
+          const sum=make('summary','proto-ability-more-toggle','Upgrades and items');more.append(sum);
+          more.addEventListener('toggle',()=>{if(syncing)return;moreOpen(more.open);syncing=true;document.querySelectorAll('#profile .proto-ability-more').forEach(d=>{d.open=more.open});syncing=false});
+          if(ability.upgrades?.length===3){
+            const list=make('ol','proto-ability-upgrades');list.setAttribute('aria-label',ability.name+' upgrades');
+            ability.upgrades.forEach((text,t)=>{const li=make('li');const tier=make('span','ab-tier','T'+(t+1));li.append(tier,make('span','',text));list.append(li)});
+            more.append(list);
+          }
+          row.append(more);
+          row.dataset.scalesHero=h.id;row.dataset.scalesAbility=ability.id;scalesRow(row);
+          cards.append(row);
         });
       }
       if(profileTab==='overview'){
@@ -153,5 +186,25 @@
     }
     artRefresh();
   }
+  let syncing=false;const MORE='deadlock-ability-more-open';
+  function moreOpen(v){try{if(v===undefined)return localStorage.getItem(MORE)==='1';localStorage.setItem(MORE,v?'1':'0')}catch(_){return false}}
+  // "Scales with": the shop items this ability gets most from (item combo research, item-synergy.js),
+  // as small item chips with one word for the gain. Tapping one opens its Details, which says how.
+  function scalesRow(card){
+    if(card.querySelector('.proto-ability-scales'))return;
+    const picks=window.CompanionSynergy?.scales(card.dataset.scalesHero,card.dataset.scalesAbility)||[];
+    if(!picks.length)return;
+    const box=make('div','proto-ability-scales');box.append(make('h4','ab-scales-title','Scales with'));
+    const list=make('ul','ab-scales-list');
+    for(const {item,gain} of picks){
+      const li=make('li'),b=make('button','ab-scale');b.type='button';b.dataset.color=item.color;
+      b.setAttribute('aria-label',item.name+(gain?', '+gain:'')+'. Show item details');
+      b.innerHTML=itemArt(item);b.append(make('span','ab-scale-name',item.name));if(gain)b.append(make('small','ab-scale-gain',gain));
+      b.onclick=()=>openItem(item.name);li.append(b);list.append(li);
+    }
+    box.append(list);(card.querySelector(':scope>.proto-ability-more')||card).append(box);artRefresh();
+  }
+  // The hosted page loads the combo data after first paint.
+  addEventListener('companion-combos',()=>document.querySelectorAll('[data-scales-ability]').forEach(scalesRow));
   if(profile){new MutationObserver(enhance).observe(profile,{childList:true});enhance()}
 })();

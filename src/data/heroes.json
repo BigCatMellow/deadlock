@@ -1492,7 +1492,7 @@
     "abilities": [
       {
         "name": "Rake",
-        "effect": "Close-range offensive ability; check current tooltip",
+        "effect": "Short-range hit: extra damage to wounded heroes, heals her on a kill",
         "id": "rake"
       },
       {

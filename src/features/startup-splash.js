@@ -211,7 +211,8 @@
 
   function start() {
     const c = { enabled: enabled(), artOn: artIsOn(), hidden: doc.hidden, reducedMotion: reducedMotion() };
-    const verdict = decide(c);
+    const path=root.location.hash.replace(/^#/,'');
+    const verdict=path&&path!=='home'?'direct-route':decide(c);
     last = { verdict };
     if (verdict !== 'play' && verdict !== 'still') { ev('skip', { reason: verdict }); return verdict; }
     const heroes = root.CompanionHeroIntro?.HEROES || {};

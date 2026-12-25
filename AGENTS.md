@@ -1,5 +1,9 @@
 # deadlock-companion — agent contract
 
+## Testing lab history
+
+The experimental work from `BigCatMellow-Archive/deadlock_testing` (the "lab") was merged into this repository on 2026-12-17. Its records are kept here: [lab guide](docs/testing-lab/README.md), [experiment logs](docs/testing-lab/experiments/README.md), [owner decisions](docs/testing-lab/owner-decisions.md) and [December 13 design research](docs/design-research/2026-12-13/README.md). Existing push and publish approval rules below still apply.
+
 Created 2026-12-07 by duma, at bigboss's request. Separate from Breakpoint.
 
 This file governs work in this project. Team-wide conventions:
@@ -12,6 +16,14 @@ helper, compare, playtest tracker, learn guide). The starting point is bigboss's
 `Desktop\Deadlock_Companion_Art.html`, copied unchanged to `src\index.html`. The goal is
 to make it look and feel like a real companion app: more art, animation and polish,
 without breaking any existing feature.
+
+## Reuse established components (owner rule, 2026-12-14)
+
+Consistency has been a recurring problem. Before building any UI control, find the one the app already uses for that job and reuse it: the hero picker (`CompanionUX.pickHero` with a `.ux-selection` button, as on Compare and Draft), the team picker (`CompanionUX.pickTeam`), item shop tiles (`CompanionUX.shopTile`), dialogs (`dcConfirm`), segmented controls (`.ux-segments`) and toasts. Only invent a new component when nothing existing fits, and say why in the change notes.
+
+## Don't undo owner decisions (owner rule, 2026-12-14)
+
+Read [docs/testing-lab/owner-decisions.md](docs/testing-lab/owner-decisions.md) before changing any UI. A "consistency pass" or cleanup must keep every listed decision. Where two places differ, bring the older one up to the newer approved look, not the reverse. Add a row whenever James asks for a change.
 
 ## Overarching UI acceptance criterion (owner-approved)
 

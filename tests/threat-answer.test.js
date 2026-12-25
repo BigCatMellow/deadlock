@@ -16,7 +16,11 @@ assert.strictEqual(new Set(T.THREATS.map(t => t.id)).size, T.THREATS.length);
 // The rules read the hero's own tags and build mix.
 assert.deepStrictEqual(T.heroThreats(H.get('haze')), ['gun', 'dive']);
 assert.ok(T.heroThreats(H.get('dynamo')).includes('heal') && T.heroThreats(H.get('dynamo')).includes('stun') && T.heroThreats(H.get('dynamo')).includes('spirit'));
-assert.ok(T.heroThreats(H.get('seven')).includes('gun') && T.heroThreats(H.get('seven')).includes('spirit'));
+// Main damage type only: Seven (35 weapon / 50 spirit) is Spirit; an even split (Wraith 40/40) counts as both.
+assert.ok(T.heroThreats(H.get('seven')).includes('spirit') && !T.heroThreats(H.get('seven')).includes('gun'));
+assert.ok(T.heroThreats(H.get('wraith')).includes('gun') && T.heroThreats(H.get('wraith')).includes('spirit'));
+// Every hero counts toward at least one damage type.
+for (const h of H.values()) assert.ok(T.heroThreats(h).some(t => t === 'gun' || t === 'spirit'), h.id);
 assert.deepStrictEqual(T.heroThreats(undefined), []);
 
 // Ranking: most enemies first, then the fixed order; owned answers move on; covered threats drop.

@@ -132,6 +132,10 @@ with sync_playwright() as p:
     check(charge.get_attribute("src") == packed["item:extracharge"], "Extra Charge uses the full-size Steam shop tile")
     for width, height in [(390, 844), (1440, 900)]:
         page.set_viewport_size({"width": width, "height": height})
+        # The art scales in when it loads and the page slides in: measure where they come to rest.
+        charge.evaluate("""image => Promise.all(document.getAnimations()
+            .filter(a => a.effect.target?.contains(image) && a.effect.getComputedTiming().endTime !== Infinity)
+            .map(a => a.finished.catch(() => {})))""")
         check(charge.evaluate("""image => {
             const mat = image.closest('.ux-shop-mat');
             const card = image.closest('.ux-shop-tile');
@@ -215,11 +219,7 @@ with sync_playwright() as p:
     check(True, "the Settings replay starts the title music on a trusted click")
     page.keyboard.press("Escape")
     page.wait_for_function("tracks.home?.currentTime > .1", timeout=8000)
-    page.locator(".dc-home-music").click()
-    check(page.evaluate("tracks.home.paused"), "home music pauses directly")
-    page.locator(".dc-home-music").click()
-    page.wait_for_function("!tracks.home.paused", timeout=5000)
-    check(True, "home music resumes directly")
+    check(page.locator(".dc-home-music").count() == 0, "no Play music button on Home (owner decision)")
     ctx.close()
     browser.close()
 server.shutdown()

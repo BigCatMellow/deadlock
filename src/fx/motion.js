@@ -31,7 +31,7 @@
       const txt=el('span','fx-toast-text');txt.append(el('b','',o.title||''));if(o.sub)txt.append(el('small','',o.sub));t.append(txt);
       if(o.stamp){const g=el('span','fx-grain'),st=el('span','fx-stamp',o.stamp.text);g.setAttribute('aria-hidden','true');if(o.stamp.ink)st.style.setProperty('--ink',o.stamp.ink);g.append(st);t.append(g)}
     }
-    let timer=null,removal=null,remaining=o.action?6000:4000,started=0,closed=false;
+    let timer=null,removal=null,remaining=o.ms||(o.action?6000:4000),started=0,closed=false;
     const pause=()=>{if(timer===null)return;clearTimeout(timer);timer=null;remaining=Math.max(0,remaining-(Date.now()-started))};
     const remove=()=>{closed=true;pause();clearTimeout(removal);active.delete(t);t.remove()};
     const close=()=>{if(closed)return;closed=true;pause();t.classList.add('fx-out');removal=setTimeout(remove,still()?0:320)};

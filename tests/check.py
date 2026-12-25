@@ -134,6 +134,8 @@ if match_build.is_file():
         check(r.returncode == 0, "match build model tests " + (r.stdout + r.stderr).strip()[:300])
 
 # Build Planner: offline, persisted per hero, cost ledger and build codes covered by node tests.
+build_page = SRC / "features" / "build-page.js"
+check(build_page.is_file() and 'features/build-page.js" data-fx-src' in html and html.index('features/match-build.js"') < html.index('features/build-page.js"'), "build planner page included after the match build")
 build_planner = SRC / "features" / "build-planner.js"
 check(build_planner.is_file() and 'features/build-planner.js" data-fx-src' in html, "build planner included")
 if build_planner.is_file():
@@ -268,6 +270,14 @@ if web.is_file():
                     raw = (SRC / rel).read_bytes()
                     check(rel in w and (web.parent / rel).read_bytes() == raw and
                           base64.b64encode(raw).decode() in dist, "offline and web audio match " + name)
+            elif f.name == "item-synergy.js":  # rides in item-combos.js with its data (page size)
+                check(body not in w and body in (web.parent / "item-combos.js").read_text(encoding="utf-8"),
+                      "web build loads current item-synergy.js from item-combos.js")
+            elif f.name == "hero-voice-data.js":  # own file on the hosted build (page size)
+                check(body not in w and w.count('<script src="hero-voice-data.js"></script>') == 1 and
+                      w.index('src="hero-voice-data.js"') < w.index("window.CompanionHeroVoiceData || {}") and
+                      (web.parent / f.name).read_text(encoding="utf-8") == f.read_text(encoding="utf-8"),
+                      "web build loads current hero-voice-data.js before the sounds code")
             elif f.name != "game-sounds-data.js":
                 check(body in w, f"web build includes current {f.name}")
 check((ROOT / "index.html").read_text(encoding="utf-8").count("dist/web/") >= 2, "site root opens the web build")
@@ -286,10 +296,12 @@ if fs.is_file():
 # Builds: answer to the enemy team.
 ta = SRC / "features" / "threat-answer.js"
 check(ta.is_file() and 'features/threat-answer.js" data-fx-src' in html and html.index('features/threat-answer.js"') < html.index('features/match-build.js"'), "threat answer included before the match build")
-check("['abilities','builds','overview']" in html and "Adapt to opponents" not in html, "hero tabs are Abilities, Builds, Overview (Counters folded into Builds)")
+check("['abilities','planner','builds','overview']" in html and "Adapt to opponents" not in html, "hero tabs are Abilities, Build (planner), Quick Buy, Overview (Counters folded into Quick Buy)")
 if ta.is_file() and node:
     r = subprocess.run([node, "--check", str(ta)], capture_output=True, text=True)
     check(r.returncode == 0, "threat answer parses " + r.stderr.strip()[:200])
+    r = subprocess.run([node, str(ROOT / "tests" / "versus.test.js")], capture_output=True, text=True)
+    check(r.returncode == 0, "versus model tests" + ("" if r.returncode == 0 else ": " + r.stderr[-400:]))
     r = subprocess.run([node, str(ROOT / "tests" / "threat-answer.test.js")], capture_output=True, text=True)
     check(r.returncode == 0, "threat answer model tests " + (r.stdout + r.stderr).strip()[:300])
 
@@ -306,6 +318,12 @@ if tb.is_file() and node:
     check(r.returncode == 0, "team builder parses " + r.stderr.strip()[:200])
     r = subprocess.run([node, str(ROOT / "tests" / "team-builder.test.js")], capture_output=True, text=True)
     check(r.returncode == 0, "team builder model tests " + (r.stdout + r.stderr).strip()[:300])
+
+# Owner-approved looks (docs/testing-lab/owner-decisions.md) must not drift back. Browser check; skipped without playwright.
+if node:
+    r = subprocess.run([node, str(ROOT / "tests" / "approved_ui_check.js")], capture_output=True, text=True, timeout=600)
+    out = (r.stdout + r.stderr).strip()
+    check(r.returncode == 0, "approved looks intact " + ("" if r.returncode == 0 else "\n".join(l for l in out.splitlines() if l.startswith("FAIL"))[:600]))
 
 print(f"\n{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)

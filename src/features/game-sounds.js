@@ -50,7 +50,8 @@
   }
   function mountMusic() {
     const banner = document.querySelector('#home .hero-banner');
-    if (!banner || homeMusic || !data().ambience) return;
+    // No Play music button on Home (owner decision 2026-12-14); ambience stays in Settings.
+    if (true || !banner || homeMusic || !data().ambience) return;
     homeMusic = document.createElement('button');
     homeMusic.type = 'button';
     homeMusic.className = 'dc-home-music';

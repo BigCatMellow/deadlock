@@ -52,7 +52,8 @@ html:not(.art-disabled) .item-art:has(img[src]:not(.ready))::before{content:"";p
 
 @media (prefers-reduced-motion: no-preference){
   /* Page enter */
-  .page.fx-page-in{animation:fx-page .38s cubic-bezier(.2,.7,.2,1) both}
+  /* backwards, not both: a kept end state leaves a transform behind, which traps the fixed hero bar inside the page. */
+  .page.fx-page-in{animation:fx-page .38s cubic-bezier(.2,.7,.2,1) backwards}
   @keyframes fx-page{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
   /* Staggered card entrance; --fx-i set per element by motion.js */

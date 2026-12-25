@@ -1,0 +1,121 @@
+/* Hero poster (lab trial 2026-12-21, see hero-poster.js): the hero page opens as the game's
+   "Introducing" poster and every tab below is themed in the hero's colour. Dark only, like the game. */
+/* The themed ground sits on the page itself, edge to edge (owner: no frame around the hero page).
+   Not a fixed ::before on #profile: route transitions give #profile a transform, which trapped it in a box. */
+html.hero-themed body{background:
+  repeating-radial-gradient(circle at 18% 30%,transparent 0 118px,rgba(255,255,255,.03) 119px 120px),
+  radial-gradient(ellipse 80% 60% at 85% 0%,color-mix(in srgb,var(--hero-accent) 22%,transparent),transparent 70%),#121211;background-attachment:fixed}
+#profile.hero-themed{position:relative}
+html.hero-themed [data-fx="scene-wallpaper"],html.hero-themed [data-fx="scene-atmosphere"],html.hero-themed [data-fx="city-wall"]{display:none!important}
+html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]:not(.hp-keep){display:none!important}
+#profile.has-poster .profile-head{display:none!important}
+/* The old banner never paints while the poster is on its way (owner, 2026-12-24: it flashed
+   for a split second). Hidden from the start on every hero page unless the poster is off
+   (artwork off, or CompanionHeroPoster.off()), not only once the poster is in. */
+html:not(.hero-poster-off):not(.art-disabled) #profile .profile-head{display:none!important}
+/* Back to the hero browser: arrow only on the poster, so it never sits over a face (owner, 2026-12-21). */
+#profile.has-poster>.ux-nav-return{position:absolute;z-index:5;top:14px;left:14px;width:42px;height:42px;min-height:0;padding:0;margin:0;justify-content:center;border-radius:50%;background:#0b0b0acc;color:#f2ede2;box-shadow:0 3px 0 #000}
+#profile.has-poster>.ux-nav-return span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hp-poster{position:relative;overflow:hidden;margin:0 0 26px;border-radius:0;height:min(calc(100vh - 0px),860px);min-height:600px;background:#121211;isolation:isolate}
+.hp-poster .hp-scene{position:absolute;inset:0;z-index:0}
+.hp-poster .hp-scene img{width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+/* Owner (2026-12-21): no frame and no dark side panel; the hero's background fills the poster.
+   Only a soft shade on the left keeps the name readable. */
+.hp-poster{margin:-32px -40px 26px}
+.hp-poster .hp-left{position:absolute;inset:0 auto 0 0;width:60%;z-index:1;background:
+  radial-gradient(ellipse 70% 60% at 30% 50%,rgba(12,12,11,.55),transparent 75%),
+  linear-gradient(90deg,rgba(12,12,11,.45),transparent)}
+.hp-poster .hp-scene img{position:absolute;inset:0}
+.hp-poster .hp-scene img.hp-scene-mirror{transform:scaleX(-1);filter:brightness(.62) saturate(.9)}
+.hp-poster .hp-art{position:absolute;right:-2%;bottom:0;z-index:2;height:100%;width:58%}
+.hp-poster .hp-art img{width:100%;height:100%;object-fit:contain;object-position:var(--hp-focus,60% 100%);filter:drop-shadow(0 18px 40px #0008)}
+/* Full-body figure: whole hero standing in the right half, feet on the bottom edge. */
+.hp-poster .hp-art.is-full{top:4%;height:96%;width:55%;right:1%}
+.hp-poster .hp-art.is-full img{object-position:50% 100%}
+.hp-poster .hp-copy{position:absolute;z-index:3;left:6%;top:50%;transform:translateY(-50%);width:38%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.hp-kicker{display:inline-block;padding:8px 16px 6px;background:#0b0b0a;color:#f2ede2;font:900 clamp(1rem,1.6vw,1.5rem)/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-2deg);box-shadow:0 4px 0 #000}
+.hp-intro{color:#cfc8b8;font:800 .85rem/1 var(--game-head);letter-spacing:.14em;text-transform:uppercase;margin-bottom:-8px}
+.hp-name{margin:0;line-height:1}.hp-poster.has-mark .hp-name-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hp-name-text{font:900 clamp(3rem,6vw,5.5rem)/1 var(--game-head);color:#f2ede2;text-transform:uppercase}
+.hp-mark{display:block;width:100%;max-height:200px;object-fit:contain;filter:drop-shadow(0 4px 18px #0009)}
+.hp-copy .dc-stickers{justify-content:center}
+.hp-copy .dc-sticker{font-size:clamp(.95rem,1.3vw,1.25rem)}
+.hp-discs{display:flex;gap:16px;justify-content:center}
+.hp-disc{width:64px;height:64px;border-radius:50%!important;display:grid;place-items:center;background:#e9dfcb;border:0;box-shadow:0 3px 0 #0009;cursor:pointer;padding:0}
+.hp-disc img{width:68%;height:68%;filter:brightness(0) opacity(.82)}
+.hp-disc:hover{box-shadow:0 3px 0 #0009,0 0 0 3px var(--hero-accent)}
+.hp-actions{display:flex;gap:12px;margin-top:8px}
+.hp-actions button{min-height:46px;padding:10px 20px;border:0;border-radius:0;font:800 1rem/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.hp-actions .hp-main{background:#e9dfcb;color:#15130f;box-shadow:0 3px 0 #000}
+.hp-actions .hp-alt{background:#4a4843;color:#e9dfcb;box-shadow:0 3px 0 #000}
+/* Ink stamps (the banner's .proto-stamp) sit under the character, centred on the art. */
+.hp-stamps{position:absolute;z-index:3;right:calc(-2% + 29%);bottom:5%;transform:translateX(50%);display:flex;gap:10px;white-space:nowrap}
+/* Stamps sit in the left column under the discs on every screen size. */
+.hp-stamps:not(.hp-stamps-copy){display:none}
+.hp-copy .hp-stamps-copy{position:static;transform:none;justify-content:center;gap:14px;margin-top:6px}
+#profile .hp-stamps .proto-stamp{font-size:1.45rem;padding:10px 16px 9px;box-shadow:inset 0 0 0 1.5px #202327,inset 0 0 0 2.5px var(--ink),0 4px 14px #000a}
+.hp-more{position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);color:#f2ede2;font:800 .75rem/1 var(--game-head);letter-spacing:.14em;text-transform:uppercase;opacity:.8;text-align:center}
+.hp-more::after{content:"";display:block;margin:6px auto 0;width:12px;height:12px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg)}
+.hp-poster .hp-grain{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* Hero-colour theme (owner liked it, 2026-12-21): on every hero page, with or without the poster.
+   The page ground goes dark like the game card and the hero colour is the highlight. */
+#profile.hero-themed .tabbar{border:0;gap:10px}
+#profile.hero-themed .tabbar button{background:#1d1c1a;color:#cfc8b8;border:0!important;box-shadow:0 3px 0 #000;transform:rotate(-.6deg)}
+#profile.hero-themed .tabbar button:nth-child(even){transform:rotate(.6deg)}
+#profile.hero-themed .tabbar button[aria-pressed="true"]{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important}
+#profile.hero-themed .panel{background:#161614ee;border:0;border-top:4px solid var(--hero-accent);border-radius:0;box-shadow:0 6px 0 #000}
+#profile.hero-themed .panel h2{display:inline-block;padding:8px 14px 6px;background:#0b0b0a;color:#f2ede2;transform:rotate(-1.2deg);box-shadow:0 3px 0 #000}
+#profile.hero-themed .proto-ability-cards{--ab-line:var(--hero-accent)}
+#profile.hero-themed .proto-ability-copy{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important}
+#profile.hero-themed .proto-ability-copy p{color:var(--hero-accent-ink)!important}
+#profile.hero-themed .lab-im-next{border-color:var(--hero-accent)!important}
+#profile.hero-themed .qb-command[data-qb-primary],#profile.hero-themed .lab-im-next .qb-command{background:var(--hero-accent);color:var(--hero-accent-ink)}
+@media(max-width:700px),(orientation:portrait){
+  /* Phone and portrait screens (owner, 2026-12-21): the poster is one card that fits the screen between the top line
+     and the bottom bar. Full-body figure on top takes the space left; name, tags, discs, stamps below. */
+  /* Art area: the screen height left after the copy, but never taller than the figure needs at full card
+     width (--fig-ar from hero-poster.js), so wide poses don't leave an empty band above. */
+  .hp-poster{--copy-h:228px;--chrome-h:84px;container-type:inline-size;margin:-16px -16px 20px;height:auto;min-height:0;max-height:none;display:grid;grid-template-rows:auto auto;grid-template-columns:100%;--scene-h:max(260px,min(calc(100svh - var(--chrome-h) - var(--copy-h)),calc(92cqw / var(--fig-ar,.62) + 24px)))}
+  .hp-poster .hp-scene,.hp-poster .hp-art,.hp-poster .hp-art.is-full{height:var(--scene-h)!important;min-height:0}
+  .hp-poster .hp-scene{position:relative;inset:auto;grid-row:1;grid-column:1;width:100%}
+  .hp-poster .hp-art,.hp-poster .hp-art.is-full{position:relative;inset:auto;grid-row:1;grid-column:1;width:100%;height:100%;min-height:0}
+  .hp-poster .hp-art.is-full{padding-top:10px;box-sizing:border-box}
+  .hp-poster .hp-left,.hp-poster .hp-scene-mirror,.hp-more{display:none}
+  /* Title block over the figure's legs (place() in hero-poster.js): soft fade so it stays readable. */
+  .hp-poster.hp-placed .hp-copy{z-index:4;padding-top:30px;background:linear-gradient(180deg,transparent,rgba(10,10,9,.7) 36px,rgba(10,10,9,.88) 70%)}
+  .hp-poster .hp-copy{position:relative;grid-row:2;grid-column:1;left:auto;top:auto;transform:none;width:auto;padding:4px 14px 16px;gap:9px}
+  .hp-poster .hp-scene::after{content:"";position:absolute;inset:auto 0 0 0;height:70px;background:linear-gradient(180deg,transparent,#121211)}
+  .hp-intro{font-size:.72rem;margin-bottom:-4px}
+  .hp-name{margin:0;line-height:1}.hp-poster.has-mark .hp-name-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .hp-name-text{font-size:2.6rem}
+  .hp-mark{display:block;max-height:64px;max-width:88%;margin:0 auto}
+  .hp-copy .dc-sticker{font-size:.82rem}
+  .hp-discs{gap:12px}.hp-disc{width:46px;height:46px}
+  #profile .hp-stamps .proto-stamp{font-size:.95rem;padding:7px 11px 6px}
+}
+/* Portrait desktop or tablet (owner, 2026-12-21): same stacked card, no bottom bar, larger type. */
+@media(min-width:701px) and (orientation:portrait){
+  .hp-poster{--copy-h:330px;--chrome-h:24px;margin:-32px -40px 26px}
+  .hp-poster .hp-art.is-full{padding-top:28px}
+  .hp-poster .hp-copy{padding:8px 24px 30px;gap:14px}
+  .hp-intro{font-size:.9rem}
+  .hp-mark{max-height:120px;max-width:70%}
+  .hp-copy .dc-sticker{font-size:1.15rem}
+  .hp-discs{gap:16px}.hp-disc{width:64px;height:64px}
+  #profile .hp-stamps .proto-stamp{font-size:1.35rem;padding:10px 15px 9px}
+}
+
+.hp-poster .hp-star{position:absolute;z-index:5;top:16px;right:18px;background:#0b0b0a;color:#f2ede2;border:0;box-shadow:0 3px 0 #000}
+.hp-disc span{font:900 1.4rem/1 var(--game-head);color:#2a2620}
+.hp-disc:focus-visible,.hp-actions button:focus-visible{outline:3px solid #f2ede2;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#profile.hero-themed .tabbar button,.hp-kicker{transform:none!important}}
+/* All tabs, Build and Quick Buy included. */
+#profile.hero-themed .bp-order-item>.bp-phase{background:var(--hero-accent);color:var(--hero-accent-ink)}
+#profile.hero-themed .bp-order-item.bp-phase-start::before{background:var(--hero-accent)}
+#profile.hero-themed .lab-im-next{border-color:var(--hero-accent)!important;box-shadow:inset 0 4px 0 var(--hero-accent),0 6px 0 #000}
+#profile.hero-themed .lab-im-next .lab-im-bought-main{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important;border-color:var(--hero-accent)!important}
+#profile.hero-themed .lab-kicker,#profile.hero-themed .qb-title{color:var(--hero-accent)}
+#profile.hero-themed .ux-segments button[aria-pressed="true"]{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important}
+html.hero-themed .lab-hero-sticky .tabbar button[aria-pressed="true"]{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important}
+html.hero-themed .lab-hero-sticky{border-bottom:3px solid var(--hero-accent)}

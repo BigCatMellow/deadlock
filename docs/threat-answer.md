@@ -4,8 +4,8 @@ The top of the Builds tab answers one question at a glance: *what should I buy a
 enemy team?* It follows the project's acceptance criterion: if the player has to stop
 paying attention to the game to understand the companion, the interface has failed.
 
-- **Enemy team:** tap **+** to add a hero (the usual hero picker). Tap a face to change it
-  or **Remove from team**. **Clear** empties the row. The team is saved on this device
+- **Enemy team:** tap **+** to add a hero (the usual hero picker). Tap a face for how
+  to fight that hero ([versus](versus.md)); **Edit** changes the team. **Clear** empties the row. The team is saved on this device
   (`deadlock-enemy-team-v1`) and **Reset match** clears it with the owned marks.
 - **The answer:** the biggest threat the team brings (most enemies, ties in the order
   below), the enemies who bring it, and the item that answers it with a short reason.
@@ -24,7 +24,7 @@ Counters tab ("Adapt to opponents"), and each hero's tags and build mix
 
 | Threat | A hero brings it when | Answers, in order |
 | --- | --- | --- |
-| Healing | tagged Healing | Healbane, Toxic Bullets, Decay |
+| Healing | tagged Healing, or their [playing-against card](versus.md) says Healbane | Healbane, Toxic Bullets, Decay |
 | Gunfire | weapon ≥ 35 %, or tagged Gunplay with weapon ≥ 25 % | Bullet Resilience, Metal Skin |
 | Spirit | spirit ≥ 45 % | Spirit Resilience, Spellbreaker |
 | Stuns | tagged Control | Dispel Magic, Unstoppable |
@@ -34,7 +34,7 @@ A threat whose answers are all owned counts as covered and drops out. Tanks have
 in the guide's data yet, so they bring no threat here.
 
 The Counters tab is gone: its item lists live here, and its hero tip and common mistake
-moved to the end of Overview ("Against opponents"). Old `#hero/<id>/counters` links open
+moved to the end of Overview (now "When <hero> struggles"). Old `#hero/<id>/counters` links open
 Builds. Tab order: Abilities, Builds, Overview.
 
 Code: `src/features/threat-answer.js` (model, saved team, markup), drawn by
