@@ -6,6 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2026-12-24 | In-match testing | Owner: keep testing "until we have turned marble into David". Results: Home has **New match** (you, enemies, first buy); the counter card reads "If you struggle with"; Buy next names the enemy it answers; Reset match puts the build back in its own order; phone Quick Buy shows enemies above "Then"; Team builder's "Watch out for" and Quick Buy buttons sit above the teams | docs/versus.md |
 | 2026-12-24 | Phone team picker | Two hero plates across when entering a team (enemy, own, bans). Choosing a single hero keeps one full-width plate per row. Owner picked it from a side-by-side; supersedes the 2026-12-14 "phone one per row" for the team picker only | docs/versus.md |
 | 2026-12-24 | Playing against a hero | Tapping an enemy (Quick Buy, Team builder) opens how to fight them; Edit changes the team. "Watch out for" lists one ability per enemy, from Home, Team builder and Quick Buy. Owner asked for "a quick reference for who you are fighting against and how to play against them"; layout from fresh-tester rounds, pending his review | docs/versus.md |
 | 2026-12-21 | Hero page poster | Every hero page opens as the full-page "Introducing" poster (scene, cutout, name logo, role stickers, ability discs, Plan a build / Quick Buy, gun stamps), then the themed tabs. Owner picked "All heroes" after a short park | see git log 2026-12-21 |

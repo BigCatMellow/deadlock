@@ -651,7 +651,8 @@
   // One tap back to the build you were using (same control as "Continue reading").
   // Your hero, not an enemy you just looked up.
   // These buttons ask for the content, so land on it rather than on the hero's poster (playtest 2026-12-24).
-  ux.goTo=path=>{go(path);setTimeout(()=>{const t=document.querySelector('#profile .tabbar');if(t&&innerWidth>760&&t.getBoundingClientRect().top>innerHeight/2)t.scrollIntoView({block:'start',behavior:'auto'})},350)};
+  // The slim hero bar covers the page's own tabs once the poster is gone, so line the two up.
+  ux.goTo=path=>{go(path);setTimeout(()=>{const t=document.querySelector('#profile .tabbar');if(t&&(innerWidth>760||!/\/builds$/.test(path))&&t.getBoundingClientRect().top>innerHeight/2)window.scrollTo({top:scrollY+t.getBoundingClientRect().bottom-(ux.heroSticky?.measure?.()||0),behavior:'instant'})},350)};
   const resumeId=()=>window.CompanionVersus?.me()?.id;
   const resumeHome=button('',()=>ux.goTo('hero/'+resumeId()+'/builds'),'ux-continue lab-resume'),resumeHeroes=button('',()=>ux.goTo('hero/'+resumeId()+'/builds'),'ux-continue lab-resume');
   function syncResume(){
@@ -857,11 +858,11 @@
       const listTop=grid.isConnected?grid.offsetTop:0;
       const full=picked.length>=max;
       hints=suggest?suggest(picked.slice()):new Map();
-      count.textContent=picked.length+' / '+max+(full?' · team full':'');
+      count.textContent=picked.length+' / '+max;if(full)count.append(el('span','ux-team-full',' · team full'));
       picks.replaceChildren();
       if(picked.length)for(const id of picked){const h=H.get(id);const selected=button(h.name,()=>{picked=picked.filter(x=>x!==id);window.CompanionSounds?.heroPick(id,'unselect');sync()},'lab-picker-chosen');selected.setAttribute('aria-label','Remove '+h.name);selected.append(el('span','lab-picker-x','✕'));picks.append(selected)}
       // The row of names grows and shrinks above the list: keep the list still under the finger.
-      if(listTop&&d.scrollTop>0)d.scrollTop+=grid.offsetTop-listTop;
+      if(listTop)d.scrollTop+=grid.offsetTop-listTop;
 
       for(const b of grid.querySelectorAll('.ux-team-pick')){
         const on=picked.includes(b.dataset.hero);

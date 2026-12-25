@@ -2595,10 +2595,10 @@ html.art-disabled :is(#profile,#builder) .qb-root .lab-im-owned-name{display:inl
   :is(#profile,#builder) .qb-root .lab-im-step+.lab-im-step::before{padding-top:18px}
   :is(#profile,#builder) .qb-root .lab-im-dock{display:block;position:sticky;z-index:24;bottom:calc(70px + env(safe-area-inset-bottom));margin-top:16px}
   :is(#profile,#builder) .qb-root .lab-im-dock .lab-im-bought{margin:0;min-height:58px!important;font-size:1.05rem;box-shadow:0 8px 24px #0009}
-  /* Phone order, fixed so nothing jumps: decision (Buy next, counter), what comes after (Then),
-     then the inputs that change it (enemies, needs), then the Bought shelf. */
-  :is(#profile,#builder) .qb-root .lab-im-then{order:3}
-  :is(#profile,#builder) .qb-root .lab-im-enemies{order:4}
+  /* Phone order, fixed so nothing jumps: decision (Buy next, counter), who you are fighting (enemies),
+     what comes after (Then), then needs, then the Bought shelf. */
+  :is(#profile,#builder) .qb-root .lab-im-enemies{order:3}
+  :is(#profile,#builder) .qb-root .lab-im-then{order:4}
   :is(#profile,#builder) .qb-root .lab-im-needs{order:5}
   :is(#profile,#builder) .qb-root .lab-im-shelf{order:6}
   /* Toasts sit above the pinned Bought button, never on it. */
@@ -3245,6 +3245,21 @@ span[data-versus]{cursor:pointer}
   #ux-team .ux-team-grid .lab-plate .lab-plate-closeup{width:100px}
 }
 .tb-quick{scroll-margin:16px 0 110px}
+#team .tb-quick{margin:0 0 16px}
 .vs-back{margin:0 0 14px}
+.vs-buy[aria-disabled]{opacity:1;cursor:default}
+.lab-im-undo-top{display:none!important}
+@media(max-width:760px){
+  :is(#profile,#builder) .qb-root .lab-im-undo-top{display:inline-block!important}
+  /* A long enemy page: the way back stays under the sticky hero bar. */
+  #profile .vs-back{position:sticky;top:var(--hero-sticky-h,0px);z-index:20;width:100%;background:var(--bg)!important}
+}
 /* The enemy faces stay put when the sheet's height changes between "All" and one hero. */
 @media(min-width:761px){#ux-versus{margin-top:8vh}}
+:is(#profile,#builder) .qb-root .lab-im-for{flex-wrap:wrap}
+@media(max-width:760px){.ux-team-full{display:none}}
+#home .vs-open+.vs-open{margin-top:-12px}
+/* Phone Quick Buy: all six enemies on one row, none wrapped under the pinned button. */
+@media(max-width:760px){
+  :is(#profile,#builder) .qb-root .lab-im-enemies .mb-team{gap:1px;row-gap:8px}
+}

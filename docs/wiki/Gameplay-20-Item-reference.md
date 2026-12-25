@@ -130,7 +130,7 @@ Check the linked reference and the description in the game before you select an 
 | [Extra Charge](https://deadlock.wiki/Extra_Charge) | Purple | 1 | Increase charges for eligible abilities. |
 | [Extra Spirit](https://deadlock.wiki/Extra_Spirit) | Purple | 1 | Increase Spirit power. Default stats (2026-12-08): Spirit power +10. |
 | [Golden Goose Egg](https://deadlock.wiki/Golden_Goose_Egg) | Purple | 1 | Economy-focused utility; check mode and current tooltip. |
-| [Mystic Burst](https://deadlock.wiki/Mystic_Burst) | Purple | 1 | Reward sufficiently large individual Spirit hits. |
+| [Mystic Burst](https://deadlock.wiki/Mystic_Burst) | Purple | 1 | Extra damage when one Spirit hit is big enough. |
 | [Mystic Expansion](https://deadlock.wiki/Mystic_Expansion) | Purple | 1 | Increase eligible ability range and radius. |
 | [Mystic Regeneration](https://deadlock.wiki/Mystic_Regeneration) | Purple | 1 | Spirit-oriented health recovery. |
 | [Rusted Barrel](https://deadlock.wiki/Rusted_Barrel) | Purple | 1 | Reduce enemy shooting pressure; check trigger. |

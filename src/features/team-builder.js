@@ -243,18 +243,16 @@
       });
       for (let i = 0; i < SIZE; i++) row.append(strip(ids[i], i, key, open));
       box.append(h, row);
-      if (key === 'enemy') {
-        const quick = el('div', 'tb-quick'), watch = root.CompanionVersus?.button(), hero = root.CompanionVersus?.me();
-        if (watch) quick.append(watch);
-        if (watch && hero) {
-          const buy = el('button', 'vs-open', hero.name + '’s Quick Buy'); buy.type = 'button';
-          buy.addEventListener('click', () => root.CompanionUX.goTo('hero/' + hero.id + '/builds'));
-          quick.append(buy);
-        }
-        if (quick.children.length) box.append(quick);
-      }
       return box;
     };
+    // With the enemies in, the next step comes first: no scrolling past both teams for it.
+    const quick = el('div', 'tb-quick'), watch = root.CompanionVersus?.button(), hero = root.CompanionVersus?.me();
+    if (watch) quick.append(watch);
+    if (watch && hero) {
+      const buy = el('button', 'vs-open', hero.name + '’s Quick Buy'); buy.type = 'button';
+      buy.addEventListener('click', () => root.CompanionUX.goTo('hero/' + hero.id + '/builds'));
+      quick.append(buy);
+    }
     const vs = el('div', 'tb-vs', 'VS'); vs.setAttribute('aria-hidden', 'true');
     board.append(side('Your team', mine, 'mine'), vs, side('Enemy team', enemy, 'enemy'));
     // Notes: your gaps, and what to buy against them.
@@ -341,7 +339,7 @@
     // An empty card is just a heading with nothing under it; show each once it has something to say.
     needs.hidden = needs.children.length < 2; against.hidden = against.children.length < 2;
     notes.append(needs, against);
-    p.append(...head, board, notes, banRow);
+    p.append(...head, ...(quick.children.length ? [quick] : []), board, notes, banRow);
     if (typeof artRefresh === 'function') artRefresh();
     jump(p, entering);
     shown = { mine: mine.slice(), theirs: enemy.slice() };

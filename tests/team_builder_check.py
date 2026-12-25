@@ -95,11 +95,15 @@ with sync_playwright() as p:
         page.locator("#ux-team").wait_for(state="visible")
         # Hero choices are name plates (owner decision 2026-12-14), not round icons.
         page.locator('#ux-team .ux-team-pick.lab-plate').first.wait_for()
-        # Close-ups and logos arrive as each hero's splash layers load; wait for them rather than racing.
-        try: page.wait_for_function("() => { const bs = [...document.querySelectorAll('#ux-team .ux-team-pick')]; return bs.length >= 30 && bs.every(b => b.querySelector('.lab-plate-closeup') && b.querySelector('.lab-plate-mark')); }", timeout=8000)
-        except Exception: pass  # the check below reports it
+        # Each plate's art decodes on its own, so on a slow machine the last ones can arrive well after the first.
+        unplated = "[...document.querySelectorAll('#ux-team .ux-team-pick')].filter(b => !(b.classList.contains('lab-plate') && b.querySelector('.lab-plate-closeup') && b.querySelector('.lab-plate-mark'))).map(b => b.dataset.hero)"
+        try:
+            page.wait_for_function(f"!{unplated}.length", timeout=15000)
+        except Exception:
+            pass  # reported just below, with the heroes that are missing
         plates = page.locator('#ux-team .ux-team-pick')
-        check(plates.count() >= 30 and plates.evaluate_all("bs => bs.every(b => b.classList.contains('lab-plate') && b.querySelector('.lab-plate-closeup') && b.querySelector('.lab-plate-mark'))"), f"{tag} picker shows name plates")
+        missing = page.evaluate(unplated)
+        check(plates.count() >= 30 and not missing, f"{tag} picker shows name plates {missing}")
         sug = page.locator("#ux-team .ux-team-pick.is-suggested")
         check(1 <= sug.count() <= 6 and sug.first.locator(".ux-team-suggest").inner_text().strip().lower() == "suggested", f"{tag} picker frames suggested heroes")
         tiles = page.locator("#ux-team .ux-team-pick").evaluate_all("bs => bs.map(b => b.classList.contains('is-suggested'))")

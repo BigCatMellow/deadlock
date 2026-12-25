@@ -116,6 +116,12 @@
   const legacy = (() => { try { return localStorage.getItem(LEGACY) || '{}'; } catch { return '{}'; } })();
   let bought = read(OWNED, legacy);
   let plans = read(QUEUE);
+  // The queue as it was before this match changed it (counters moved up, items skipped), so
+  // "Reset match" can put it back. Editing the build itself makes that the new starting point.
+  const BASE = 'deadlock-quick-buy-start-v1';
+  let base = read(BASE);
+  const matchChange = hero => { if (!base[hero.id]) { base[hero.id] = getPlan(hero,hero.stages).slice(); write(BASE,base); } };
+  const newBase = hero => { if (base[hero.id]) { delete base[hero.id]; write(BASE,base); } };
   let root = null;
   let mountedKey = '';
   let mountedHero = '';
@@ -123,6 +129,7 @@
     let plannedBonuses = false;
   let query = '';
   const notNow = {};
+  const queuedFor = {};
   const needFor = {};
   const snapshot = window.CompanionQuickBuyData;
   const category = {Orange:'Weapon', Green:'Vitality', Purple:'Spirit'};
@@ -143,6 +150,7 @@
   window.CompanionQuickBuy = {
     plan: hero => getPlan(hero, hero.stages),
     save(hero, order) {
+      newBase(hero);
       plans[hero.id] = order.filter(name => I.has(name));
       write(QUEUE, plans);
       if (root?.isConnected) render();
@@ -150,8 +158,11 @@
     bought: hero => (bought[hero.id] || []).slice(),
     skipped: hero => new Set(notNow[hero.id] || []),
     // Search and other pages: make an item this hero's next buy (front of the queue).
-    buyNext(hero, name) {
+    // `foe`: the enemy it was queued for, so Buy next can say so.
+    buyNext(hero, name, foe) {
       if (!I.has(name)) return false;
+      (queuedFor[hero.id] ||= {})[name] = foe || '';
+      matchChange(hero);
       plans[hero.id] = [name, ...getPlan(hero, hero.stages).filter(n => n !== name)];
       write(QUEUE, plans);
       if (root?.isConnected) render();
@@ -159,6 +170,7 @@
     },
     // The enemy sheet: record a purchase without leaving it.
     buy(hero, name) { if (I.has(name) && !(bought[hero.id] || []).includes(name)) { mark(name, hero, hero.stages, ''); } },
+    reset: hero => resetMatch(hero),
     command: (...args) => command(...args),
     bonus: order => planBonus(order)
   };
@@ -168,7 +180,7 @@
     backupQueue: () => convertMarks(plans, heroes, findItem, 'id'),
     set: (old, queue) => {
       bought = convertMarks(old, heroes, findItem, 'name');
-      if (queue !== undefined) plans = convertMarks(queue, heroes, findItem, 'name');
+      if (queue !== undefined) { plans = convertMarks(queue, heroes, findItem, 'name'); base = {}; write(BASE,base); }
       write(OWNED, bought);
       write(QUEUE, plans);
       if (root?.isConnected) render();
@@ -201,6 +213,12 @@
   }
   function focusAfter(key) {
     if (!key) return;
+    // What is next has changed from further down the page: show it.
+    if (key === 'next-top') {
+      key = 'next';
+      const card = root.querySelector('.lab-im-next'), bar = window.CompanionUX?.heroSticky?.measure?.() || 0, r = card?.getBoundingClientRect();
+      if (r && (r.top < bar || r.bottom > innerHeight - 80)) window.scrollTo({top:Math.max(0,r.top+window.scrollY-12-bar),behavior:'instant'});
+    }
     const options = [...root.querySelectorAll('[data-qb-focus]')];
     const available = el => !el.disabled && el.getClientRects().length > 0;
     (options.find(el => el.dataset.qbFocus === key && available(el)) ||
@@ -211,6 +229,16 @@
       const card = root.querySelector('.lab-im-counter'), r = card?.getBoundingClientRect();
       if (r && (r.top < 0 || r.bottom > innerHeight - 80)) card.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     }
+  }
+
+  // A fresh match for this hero: nothing bought, and the build back in its own order.
+  function resetMatch(hero) {
+    delete bought[hero.id];
+    if (base[hero.id]) { plans[hero.id] = base[hero.id]; write(QUEUE,plans); newBase(hero); }
+    delete notNow[hero.id];
+    delete needFor[hero.id];
+    delete queuedFor[hero.id];
+    write(OWNED,bought);
   }
 
   function mark(name, hero, stages, image, focus) {
@@ -275,6 +303,7 @@
       if(entry.state!=='Bought'){
         const queue=button('Make next',()=>{
           const plan=getPlan(hero,stages);
+          matchChange(hero);
           plans[hero.id]=[entry.name,...plan.filter(name=>name!==entry.name)];
           write(QUEUE,plans);
           render('next');
@@ -363,6 +392,7 @@
       const row = itemRow(item,hero,stages,'search');
       if (!owned.has(item.name) && !plan.includes(item.name)) {
         const add = command('Queue', () => {
+          newBase(hero);
           plans[hero.id] = [item.name,...plan];
           write(QUEUE,plans);
           query = '';
@@ -441,6 +471,7 @@
     return (item.components || []).map(id => findItem(id)?.name).filter(name => name && owned.has(name));
   }
   function moveToFront(hero, plan, name) {
+    matchChange(hero);
     plans[hero.id] = [name,...plan.filter(n => n !== name)];
     write(QUEUE,plans);
   }
@@ -461,7 +492,7 @@
     return b;
   }
   function boughtButton(item, hero, stages, text, cls, focus) {
-    const b = focusControl(button('',() => mark(item.name,hero,stages,'',focus),'lab-im-bought '+cls,'Mark bought: '+item.name),focus);
+    const b = focusControl(button('',() => mark(item.name,hero,stages,'',focus),'lab-im-bought '+cls,'Mark bought: '+item.name),focus === 'next-top' ? 'dock' : focus);
     b.dataset.matchName = item.name;
     b.dataset.tipOwn = '';
     b.setAttribute('aria-pressed','false');
@@ -478,7 +509,7 @@
     const head = node('div','lab-im-counter-head');
     const glyph = live.need ? window.CompanionNativeUI?.icon(live.glyph,'native-filter-glyph') : window.CompanionThreats.icon?.(live.id);
     if (glyph) glyph.classList.add('lab-im-glyph');
-    head.append(node('span','lab-kicker',live.need ? 'You need' : 'Counter'),...(glyph?[glyph]:[]),node('b','lab-im-threat',live.name),who);
+    head.append(node('span','lab-kicker',live.need ? 'You need' : 'If you struggle with'),...(glyph?[glyph]:[]),node('b','lab-im-threat',live.name),who);
     card.append(head);
     const row = node('div','lab-im-row');
     const label = node('div','lab-im-label');
@@ -489,7 +520,7 @@
     card.append(row);
     const actions = node('div','lab-im-counter-actions');
     actions.append(
-      focusControl(button('Buy '+item.name+' next',() => {moveToFront(hero,plan,item.name);rerender('next')},'lab-im-swap','Make '+item.name+' your next purchase'),'swap'),
+      focusControl(button('Buy '+item.name+' next',() => {moveToFront(hero,plan,item.name);rerender('next-top')},'lab-im-swap','Make '+item.name+' your next purchase'),'swap'),
       focusControl(button('Not now',() => {if (live.need) delete needFor[hero.id]; else (notNow[hero.id] ||= new Set()).add(live.id);rerender('next')},'lab-im-notnow','Hide the '+live.name.toLowerCase()+' counter for this match'),'notnow'));
     card.append(actions);
     return card;
@@ -658,18 +689,28 @@
     next.setAttribute('aria-label','Buy next');
     if (nextName) {
       const item = I.get(nextName);
-      const counters = live && live.answer === item.name ? live : null;
+      const counters = live && live.answer === item.name && !queuedFor[hero.id]?.[item.name] ? live : null;
       const row = node('div','lab-im-row');
       row.dataset.itemId = item.id;
       row.dataset.buyMode = 'next';
       const label = node('div','lab-im-label');
       const parts = upgradesOwned(item,owned);
-      const why = counters ? counters.why : parts.length ? 'Upgrades '+parts.join(' + ') : shortEffect(item);
+      // Queued to answer one enemy: say who and why, so it still makes sense ten minutes later.
+      // Several enemies can share an answer: name the one it was queued for, else show them all.
+      const answers = h => h?.versus?.items.find(([id]) => id === item.id)?.[1];
+      const shared = counters ? [] : (threats?.team || []).filter(id => answers(H.get(id)));
+      const asked = queuedFor[hero.id]?.[item.name], foes = shared.includes(asked) ? [asked] : shared;
+      const why = counters ? counters.why : foes.length === 1 ? answers(H.get(foes[0])) : parts.length ? 'Upgrades '+parts.join(' + ') : shortEffect(item);
       label.append(node('strong','lab-im-name',item.name),soul(priceText(item,owned)),node('span','lab-im-why',why));
       if (counters) {
         const who = node('span','lab-im-for');
         who.append(node('span','',counters.name+':'));
         counters.from.forEach(id => who.append(threats.face(id,'lab-im-face')));
+        label.append(who);
+      } else if (foes.length) {
+        const who = node('span','lab-im-for');
+        who.append(node('span','',foes.length === 1 ? 'Against '+H.get(foes[0]).name : 'Against'));
+        foes.forEach(id => { const f = threats.face(id,'lab-im-face'); who.append(window.CompanionVersus?.link(f,id) || f); });
         label.append(who);
       }
       row.append(bigArt(item,'lab-im-art-big'),label);
@@ -679,13 +720,19 @@
         const order = plan.filter(n => n !== item.name);
         const after = pending[1] ? order.indexOf(pending[1])+1 : order.length;
         order.splice(after,0,item.name);
-        plans[hero.id] = order;write(QUEUE,plans);render('next');
+        matchChange(hero);plans[hero.id] = order;write(QUEUE,plans);render('next');
       },'lab-im-link','Skip '+item.name+' for now'),'skip');
       skip.disabled = pending.length < 2;
       const details = button('Details ›',() => {},'lab-im-link','Details: '+item.name);
       details.dataset.item = item.name;
       details.dataset.tipHover = 'off';
-      minor.append(skip,details);
+      minor.append(skip);
+      // Phone: the Bought shelf is far below, so a wrong tap can be taken back right here too.
+      if (marked.length) {
+        const last = marked[marked.length-1];
+        minor.append(focusControl(button('Undo last',() => mark(last,hero,stages,'','next'),'lab-im-link lab-im-undo-top','Undo purchase of '+last),'undo-top'));
+      }
+      minor.append(details);
       next.append(minor);
     } else {
       if (marked.length) {
@@ -771,14 +818,11 @@
     add.append(search,results);
     const bonusIds = unique(marked.map(name => I.get(name)?.id).filter(Boolean));
     const reset = focusControl(command('Reset match',async () => {
-      const ok = window.dcConfirm ? await window.dcConfirm({title:'Reset match?',body:'Clear bought items and the enemy team? Your queue will be kept.',ok:'Reset match',danger:true}) : confirm('Clear bought items and the enemy team?');
+      const ok = window.dcConfirm ? await window.dcConfirm({title:'Reset match?',body:'Clears bought items and the enemy team, and puts your build back in its own order.',ok:'Reset match',danger:true}) : confirm('Clear bought items and the enemy team?');
       if (!ok || !root?.isConnected || currentHero.id !== hero.id) return;
-      delete bought[hero.id];
-      delete notNow[hero.id];
-      delete needFor[hero.id];
-      write(OWNED,bought);
+      resetMatch(hero);
       threats?.clear();
-      render('add');
+      render('next-top');
     }),'reset');
     reset.dataset.matchReset = '';
     reset.disabled = !marked.length && !threats?.team?.length;
@@ -789,7 +833,7 @@
 
     // Phone: the same action, pinned where the thumb is.
     const dock = node('div','lab-im-dock');
-    if (nextName) dock.append(boughtButton(I.get(nextName),hero,stages,'I bought '+nextName,'lab-im-bought-dock','dock'));
+    if (nextName) dock.append(boughtButton(I.get(nextName),hero,stages,'I bought '+nextName,'lab-im-bought-dock','next-top'));
 
     root.setAttribute('aria-label','In match');
     root.replaceChildren(modes,view,more,dock);
@@ -835,7 +879,7 @@
       const controls = node('div','qb-edit-controls');
       if (approach) controls.append(approach);
       if (owns(plans,hero.id)) controls.append(command('Restore suggested queue',() => {
-        delete plans[hero.id];write(QUEUE,plans);render('edit');
+        newBase(hero);delete plans[hero.id];write(QUEUE,plans);render('edit');
       }));
       queue.append(controls);
     } else if (approach) {
@@ -870,14 +914,14 @@
             const order = [...plan];
             const a = order.indexOf(name), b = order.indexOf(neighbor);
             [order[a],order[b]] = [order[b],order[a]];
-            plans[hero.id] = order;write(QUEUE,plans);
+            newBase(hero);plans[hero.id] = order;write(QUEUE,plans);
             render('move-'+offset+name);
           },'',(offset<0?'Move earlier: ':'Move later: ')+name),'move-'+offset+name);
           control.disabled = !neighbor;
           return control;
         };
         editActions.append(move(-1,'Up'),move(1,'Down'),command('Remove',() => {
-          plans[hero.id] = plan.filter(item => item!==name);write(QUEUE,plans);render('edit');
+          newBase(hero);plans[hero.id] = plan.filter(item => item!==name);write(QUEUE,plans);render('edit');
         },'','Remove from queue: '+name));
         row.append(editActions);
       }
@@ -925,11 +969,9 @@
     }
     layout.append(tail);
     const reset = focusControl(command('Reset match',async () => {
-      const ok = window.dcConfirm ? await window.dcConfirm({title:'Reset match?',body:'Clear bought items and the enemy team? Your Quick Buy queue will be kept.',ok:'Reset match',danger:true}) : confirm('Clear bought items and the enemy team?');
+      const ok = window.dcConfirm ? await window.dcConfirm({title:'Reset match?',body:'Clears bought items and the enemy team, and puts your build back in its own order.',ok:'Reset match',danger:true}) : confirm('Clear bought items and the enemy team?');
       if (!ok || !root?.isConnected || currentHero.id !== hero.id) return;
-      delete bought[hero.id];
-      delete notNow[hero.id];
-      write(OWNED,bought);
+      resetMatch(hero);
       window.CompanionThreats?.clear();
       render('add');
     }),'reset');

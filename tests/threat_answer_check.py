@@ -92,6 +92,7 @@ with sync_playwright() as p:
         sheet.locator(".vs-row").nth(1).click()
         check(sheet.locator("h2").inner_text().lower() == "against paige", f"{tag} a row opens that enemy")
         sheet.locator(".vs-item", has_text="Healbane").locator(".vs-buy").click()
+        page.wait_for_timeout(1300)  # "Next up" first, so a double tap records nothing
         check(sheet.locator(".vs-buy.is-next").inner_text().lower() == "i bought it", f"{tag} Buy next becomes I bought it")
         page.keyboard.press("Escape")
         # Change the team: Edit, tap Paige off, Done. Cancel changes nothing.
@@ -125,8 +126,49 @@ with sync_playwright() as p:
         page.evaluate("go('hero/haze/counters')")
         page.wait_for_function("profileTab === 'builds'")
         check(True, f"{tag} old Counters links open Builds")
+        # Playtest rounds 5 to 8. New match from Home: you, then them, then your first buy, with nothing left over.
+        page.evaluate("CompanionQuickBuy.buy(H.get('abrams'), CompanionQuickBuy.plan(H.get('abrams'))[0])")
+        start = page.evaluate("CompanionQuickBuy.plan(H.get('abrams'))")
+        page.evaluate("location.hash = '#home'")
+        page.locator("#home .vs-open", has_text="New match").click()
+        page.locator("dialog[open] .lab-plate[data-hero=abrams]").click()
+        page.locator("#ux-team").wait_for(state="visible")
+        top = "document.querySelector('#ux-team .ux-team-pick[data-hero=calico]').getBoundingClientRect().top"
+        before = page.evaluate(top)
+        page.evaluate("document.querySelector('#ux-team .ux-team-pick[data-hero=yamato]').click()")
+        check(abs(page.evaluate(top) - before) < 2, f"{tag} the hero list stays put when the first pick adds a name row")
+        page.evaluate("document.querySelector('#ux-team .ux-team-pick[data-hero=mo-krill]').click()")
+        page.locator("#ux-team .ux-dialog-footer button.primary").click()
+        page.wait_for_function("location.hash === '#hero/abrams/builds' && document.querySelectorAll('.mb-team .mb-slot.is-on').length === 2")
+        check(page.evaluate("CompanionQuickBuy.bought(H.get('abrams')).length") == 0, f"{tag} New match starts with nothing bought")
+        # Queue from an enemy's card: a quick second tap records nothing, and Buy next names that enemy.
+        double = page.evaluate("""() => { CompanionVersus.open('yamato'); const b = () => document.querySelector('.vs-buy');
+          b().click(); const label = b().textContent; b().click(); document.querySelector('#ux-versus').close();
+          return [label, CompanionQuickBuy.bought(H.get('abrams')).length]; }""")
+        check(double == ["\u2713 Next up", 0], f"{tag} a double tap on Buy next records no purchase ({double})")
+        check("Against Yamato" in page.locator(".lab-im-next").inner_text(), f"{tag} Buy next names the enemy it was queued for")
+        page.locator("[data-match-reset]").click()
+        page.locator(".pol-confirm .pol-c-ok").click()
+        page.wait_for_function("document.querySelectorAll('.mb-team .mb-slot.is-on').length === 0")
+        check(page.evaluate("CompanionQuickBuy.plan(H.get('abrams'))") == start, f"{tag} Reset match puts the build back in its own order")
         check(not errors, f"{tag} no page errors {errors[:2]}")
         ctx.close()
+    # With motion on, the slim hero bar stays at the top of the screen (a leftover transform once trapped it in the page).
+    ctx = browser.new_context(viewport={"width": 390, "height": 664}, reduced_motion="no-preference")
+    ctx.add_init_script("window.CompanionSplash={settingsRow(){},stub:true}")
+    ctx.route("http**://**/*", lambda r: r.abort())
+    page = ctx.new_page()
+    page.goto(HTML + "#home")
+    page.wait_for_function("Boolean(window.CompanionVersus)")
+    page.evaluate("location.hash = '#hero/dynamo'")
+    page.locator("#profile .hp-poster").wait_for()
+    page.wait_for_timeout(1500)
+    page.evaluate("scrollTo(0, 1100)")
+    page.locator(".lab-hero-sticky.is-on").wait_for(state="attached")
+    page.wait_for_timeout(500)
+    bar = page.evaluate("document.querySelector('.lab-hero-sticky').getBoundingClientRect().top")
+    check(abs(bar) < 2, f"[390] the hero bar stays on screen while scrolling ({bar})")
+    ctx.close()
     browser.close()
 
 print(f"\n{len(fails)} failure(s)")

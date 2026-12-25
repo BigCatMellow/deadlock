@@ -75,7 +75,8 @@
     });
   }
   document.addEventListener('companion:owned',e=>{
-    const d=e.detail||{};toast({key:'owned',title:d.name,sub:(d.owned?'Bought':'Undone')+' · '+d.done+' of '+d.total,img:d.img,icon:d.owned?'✓':'○',stamp:d.owned?{text:'Bought',ink:'var(--green)'}:undefined,action:d.owned&&typeof d.undo==='function'?{label:'Undo',run:d.undo}:undefined});
+    const d=e.detail||{};// Phone: it covers the next card, and "Undo last" stays on that card.
+    toast({key:'owned',ms:innerWidth<=760?2500:0,title:d.name,sub:(d.owned?'Bought':'Undone')+' · '+d.done+' of '+d.total,img:d.img,icon:d.owned?'✓':'○',stamp:d.owned?{text:'Bought',ink:'var(--green)'}:undefined,action:d.owned&&typeof d.undo==='function'?{label:'Undo',run:d.undo}:undefined});
     if(d.owned&&d.total&&d.done===d.total)window.dcMilestone({count:d.done+'/'+d.total,unit:'Items',deco:d.heroName,title:'Build complete',body:'Every item in this build is bought.'});
   });
   let lastRead=null,learnState=state;
