@@ -33,6 +33,10 @@ python tests/hero_intro_check.py   # offline browser check of the hero introduct
 
 [Research and data](docs/moba-research/README.md) covers Deadlock and other MOBAs. The [first study](docs/moba-research/credit/README.md) tests what competitive scoreboards reveal about teamwork, with source data and an offline analysis.
 
+## Practice setup notes
+
+[Notes on the private practice setup](docs/practice-setup.md) cover the in-game practices we built, what we measured, and what is left to do. The setup is a separate project; its code is not in this repository.
+
 ## What's where
 
 | Path | What |
