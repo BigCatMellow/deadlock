@@ -202,6 +202,11 @@ if intro_js.is_file() and intro_css.is_file():
     check(css.count("{") == css.count("}") and "@import" not in css and not re.search(r"url\(\s*['\"]?https?:", css), "hero intro stylesheet is self-contained")
     check("window.CompanionHeroIntro?.settingsRow(row,button)" in ux.read_text(encoding="utf-8"), "introduction setting is offered in Settings")
     check(js.replace("</script", "<\\/script") in dist and css in dist, "standalone includes current hero intro")
+    names_js = (SRC / "features" / "hero-names.js").read_text(encoding="utf-8")
+    moves = lambda text: text[text.index("const NAMES"):text.index("\n};\n") + 4]
+    check(names_js in dist and html.index('features/hero-names.js"') < html.index('features/hero-intro.js"'), "hero names load before the hero intro")
+    check(moves(names_js) == moves((ROOT / "trainer" / "app" / "names.js").read_text(encoding="utf-8")), "hero names match the practice app")
+    check(not re.search(r"https?://", names_js), "hero names name no hosts")
     if node:
         r = subprocess.run([node, "--check", str(intro_js)], capture_output=True, text=True)
         check(r.returncode == 0, "hero intro parses " + r.stderr.strip()[:200])
