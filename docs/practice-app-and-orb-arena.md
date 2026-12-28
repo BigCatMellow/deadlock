@@ -1,6 +1,6 @@
 # Practice app and Orb Arena: where we are
 
-Written 2026-12-28, last updated that day at the end of the afternoon, to pick up later. These are two separate projects next to this one. This page says what exists, what was decided and what is still open. The details are in each project's `AGENTS.md`.
+Written 2026-12-28, last updated that evening, to pick up later. These are two separate projects next to this one. The practice app is now also public, in the `deadlock` repo on GitHub. This page says what exists, what was decided and what is still open. The details are in each project's `AGENTS.md`.
 
 ## Start here
 
@@ -10,8 +10,34 @@ Written 2026-12-28, last updated that day at the end of the afternoon, to pick u
 | Orb Arena | Desktop icon "Orb Arena" | `Projects\deadlock-orb-arena` |
 
 **Next step:**
-1. Close and reopen "Deadlock Practice NEW" and click through the heroes. Write down every name that comes in too fast, too slow or wrong for the hero.
-2. Play the Orb Arena once and send a screenshot. As far as these notes know, nobody has seen it in the real game yet.
+1. Play one practice from the public download and check that the cards and popups show up. Nobody has seen that version in the real game yet. Close Deadlock and "Deadlock Practice NEW" first. It is unzipped here: `Projects\_worktrees\deadlock-orb-trainer-modes\release\Deadlock Practice\Deadlock Practice.exe`
+2. Let one friend try it on another PC.
+3. Click through the heroes and write down every name that comes in too fast, too slow or wrong for the hero.
+4. Play the Orb Arena once and send a screenshot. As far as these notes know, nobody has seen it in the real game yet.
+
+## What is on GitHub
+
+| What | Where |
+| --- | --- |
+| Download of the practice app, always the newest | https://github.com/BigCatMellow/deadlock/releases/latest |
+| Practice app and Companion | https://github.com/BigCatMellow/deadlock (the practice app is in `trainer/`) |
+| Match App | https://github.com/BigCatMellow/deadlock_app |
+| Everything as it was before, 162 branches | https://github.com/BigCatMellow/deadlock_backup |
+
+- **All four are public.**
+- **Version 1.0 came out on 2026-12-28.** It works from a fresh unzip up to a running practice server. It has only run on this PC.
+- **The Companion's files must stay where they are** in the `deadlock` repo. Its web address and the practice app depend on them.
+- **Moved out of `deadlock`:** the coaching and MOBA research notes. They are in the backup. Old branches, pull requests and the wiki are still in `deadlock`; the pull requests and the wiki are not in the backup.
+- **Only on this PC:** two menu commits by Codex from 2026-12-11, on the branch `feat/menu-refinements`.
+- **Valve's art, music and voices** are in the download, so Valve could ask to take it down.
+
+**How to make a new version**
+1. Commit the change in the `modes` folder.
+2. Build the plugin: `tools\dotnet\dotnet.exe build src\OrbTrainer -c Release`. Then the app: `node pack.mjs` in the `app` folder.
+3. Move the old `release\Deadlock Practice` folder away and run `scripts\make-release.ps1 -Version v1.0.1`. The zip lands in `release\`.
+4. Unzip it somewhere new and start one practice.
+5. Copy the changed files to `trainer/` in the `deadlock` repo, with a pull request. Leave out `AGENTS.md`, `mockups` and anything with a real name in it.
+6. Make a draft release with the zip, look at it, and publish it. The download link then goes to the new one.
 
 ## Decisions to keep
 
@@ -38,7 +64,7 @@ Written 2026-12-28, last updated that day at the end of the afternoon, to pick u
 **The app**
 - A real program with its own window frame and scroll bars.
 - Hero intros with voices, the hideout music, and hero plates that keep one size.
-- **Hero names:** each of the 44 heroes has their own way for the name to come in, made from their story and moves. Lash slams down, Bebop hooks his letters in, Rem nods off and wakes up. Soma made 21, Claude 23. Vindicta was the first and you approved it. The others wait for your look.
+- **Hero names:** each of the 44 heroes has their own way for the name to come in, made from their story and moves. Lash slams down, Bebop hooks his letters in, Rem nods off and wakes up. Soma made 21, Claude 23. Vindicta was the first and you approved it. The others wait for your look. The same entrances play on the Companion and the Match App since 2026-12-28.
 - **What is picked** is a strip of worn paper with random torn edges, at its own small angle. The option buttons look like the side menu.
 - **Titles** are in capitals, in the side menu's font.
 - **PLAY DEADLOCK** opens the normal game, without any practice settings.
@@ -54,8 +80,18 @@ Written 2026-12-28, last updated that day at the end of the afternoon, to pick u
 
 **Where the hero names are**
 - `app\names.js`: one small function for each hero, with one line that says what happens. The names in the file are the game's own (Grey Talon is `Orion`, Graves is `Necro`).
+- **Copies for the sites:** `src/features/hero-names.js` in the `deadlock` repo and `js/names.js` in `deadlock_app`. Change a move in `app\names.js` first, then in `trainer/app/names.js` and both copies. The Companion's check fails if its copy and `trainer/` differ.
 - `mockups\hero-entrance\names.md`: soma's first list of ideas. `heroes-from-the-game.md`, next to it, has the role and story of every hero.
 - Look at one frozen moment, from the `modes` folder: `app\node_modules\electron\dist\electron.exe app --shot=x.png --view=pop --size=1600,980 --hero=Lash --at=1100`
+
+**Building the Companion on this PC**
+- Use `Projects\_worktrees\deadlock-names`. It is a clone that keeps the original line endings. In the other folders Windows changed them, and then `tests\build.py` stops with an error.
+- After a build, turn the line endings of the changed files in `dist` back to LF, or they show up as changed.
+- `Projects\_worktrees\deadlock-app-names` is the clone of the Match App.
+
+**What Soma's review made safer**
+- Deadlock's settings file is swapped in one step, so a crash can't leave half a file. If another program changed it, the old one is kept as `gameinfo.kept-<time>` in the app's `server` folder.
+- The app refuses to run from inside the Deadlock folder, and it never fills the drive.
 
 ## The Orb Arena
 
@@ -67,7 +103,8 @@ Written 2026-12-28, last updated that day at the end of the afternoon, to pick u
 ## Still open
 
 - **Orb Arena:** does it look right, is the circle the right size, and are orbs from all sides fun?
-- **Hero names:** the speed and feel. They were only checked as frozen pictures, and in a hidden copy of the app where each one ended on the right lettering.
+- **The public download:** do the cards and popups show in the game? They come from a file in the download there, not from the Deadworks launcher. And does it run on another PC?
+- **Hero names:** the speed and feel, in the app and on both sites. They were only checked as frozen pictures, and in a hidden copy of the app where each one ended on the right lettering.
 - **PLAY DEADLOCK:** does it really open the game? It was tested up to that point only.
 - **Companion and Match App windows:** do they look right on your screens?
 - **Match App:** does its window stay in place while Deadlock runs?
