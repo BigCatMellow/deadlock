@@ -1,0 +1,15 @@
+server/
+tools/
+bin/
+obj/
+.maps/state/
+.env
+my-pick.txt
+assets/maps/
+my-school.txt
+my-progress.csv
+my-school.txt.ghost
+app/node_modules/
+program/
+program-new/
+/release/

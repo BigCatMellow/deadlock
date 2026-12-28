@@ -1,16 +1,34 @@
-# Deadlock Companion
+# Deadlock Practice + Companion
 
-An unofficial, personal companion app for the game **Deadlock**. It's a single web page with no
-install and no account. It covers heroes, items, a Street Brawl draft helper, hero comparison,
-a playtest tracker and a learn guide. On top of that it adds original art, animation and a
-**Weapon feel** browser: every hero's gun is described by Fires, Range, Aiming, Magazine and
-Rhythm, and you can filter heroes by gun and playstyle together.
+Two free fan-made tools for **Deadlock**. Not made or approved by Valve.
 
-**Contextual learning:** select Help / glossary to search game terms or change explanation level.
-Use the help controls next to build mixes, weapon labels, and other mechanics. New explanations
-follow the [clear-writing standard](docs/clear-writing.md).
+| | What it is | Get it |
+|---|---|---|
+| **Deadlock Practice** | A Windows app to practice orbs, aim, parries, movement and good choices against bots, on your own PC | [**Download**](https://github.com/BigCatMellow/deadlock/releases/latest) |
+| **Companion** | A web page with heroes, items, a draft helper and guides | [**Open it**](https://bigcatmellow.github.io/deadlock/) |
 
-## Use it
+![The practice app: pick a practice, pick a hero, press play](trainer/docs/images/orb-doors.jpg)
+
+## Deadlock Practice
+
+1. Download the zip and unzip the whole folder, on the same drive as Deadlock but not inside the Deadlock folder.
+2. Open **Deadlock Practice.exe**. Windows may warn you, because the app is not signed: click **More info**, then **Run anyway**.
+3. Pick a practice, pick a hero, press **PLAY**. The first time takes longer.
+
+You need Windows 10 or 11 and Deadlock from Steam.
+
+- **What you can practice:** denying and saving orbs, managing your bullets, aim, parries, dodging, hero combos, movement, team fights, farming, pushing, the urn, the Mid Boss and shopping. [All practices explained](trainer/README.md).
+- **It runs only on your PC.** Nobody can join, and it is not a matchmade game.
+- **What it changes:** while you practice, one settings file of Deadlock (`gameinfo.gi`). It is put back when you close Deadlock.
+- **After a Deadlock update** it can stop working until there is a new version.
+
+It runs on [Deadworks](https://github.com/Deadworks-net/deadworks). The code is in [`trainer/`](trainer/).
+
+## Companion
+
+It covers heroes, items, a Street Brawl draft helper, hero comparison, a playtest tracker and a learn guide, with a **Weapon feel** browser that describes every hero's gun. No install and no account.
+
+### Use it
 
 - **Easiest:** download `dist/Deadlock_Companion.html` and open it in a browser. It's one
   self-contained file with manifest-verified game images embedded, plus 132 hero-introduction layers (44 heroes × character, background, name logo). Distinct profile artwork retains the existing fallback behavior.
@@ -20,7 +38,7 @@ follow the [clear-writing standard](docs/clear-writing.md).
 - **From source:** open `src/index.html`. The art and animation layers in `src/fx/` and the gun
   data in `src/features/` load next to it.
 
-## Build and check
+### Build and check
 
 ```
 python tests/check.py   # smoke checks: includes, reduced-motion guards, no external calls, gun data covers every hero
@@ -29,15 +47,7 @@ python tests/web_build_check.py   # serves the repo locally and checks the web b
 python tests/hero_intro_check.py   # offline browser check of the hero introduction (playwright)
 ```
 
-## MOBA strategy research
-
-[Research and data](docs/moba-research/README.md) covers Deadlock and other MOBAs. The [first study](docs/moba-research/credit/README.md) tests what competitive scoreboards reveal about teamwork, with source data and an offline analysis.
-
-## Practice setup notes
-
-[Notes on the private practice setup](docs/practice-setup.md) cover the in-game practices we built, what we measured, and what is left to do. The setup is a separate project; its code is not in this repository.
-
-## What's where
+### What's where
 
 | Path | What |
 |---|---|
@@ -51,6 +61,7 @@ python tests/hero_intro_check.py   # offline browser check of the hero introduct
 | `src/features/hero-intro.*` | Splash introduction when selecting a different hero (all 44 heroes), built from the game's layers; see [docs/hero-intro.md](docs/hero-intro.md) |
 | `docs/clear-writing.md` | STE-inspired writing rules and browser acceptance checklist |
 | `dist/` | Built single-file version |
+| `trainer/` | The practice app |
 | `.maps/` | Project records (task logs, save points) from the agents that built it |
 
 Follow the [game data update procedure](docs/update-game-data.md) to edit, build, and verify a patch.

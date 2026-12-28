@@ -1,0 +1,265 @@
+{
+ "items": [
+  {
+   "id": "metal-skin",
+   "name": "Metal Skin",
+   "why": "Switch it on and bullets do nothing to you for 5 seconds."
+  },
+  {
+   "id": "dispel-magic",
+   "name": "Dispel Magic",
+   "why": "Switch it on and bad effects come off you. If it removed something, it heals you too. (Not for ultimates.)"
+  },
+  {
+   "id": "knockdown",
+   "name": "Knockdown",
+   "why": "It stuns after 2 seconds, and longer if they are in the air. It pulls flyers down."
+  },
+  {
+   "id": "counterspell",
+   "name": "Counterspell",
+   "why": "It blocks the next ability that hits you, all of it."
+  },
+  {
+   "id": "toxic-bullets",
+   "name": "Toxic Bullets",
+   "why": "Your bullets make them bleed, and they heal 40% less."
+  },
+  {
+   "id": "healbane",
+   "name": "Healbane",
+   "why": "Your spirit damage makes them heal 35% less. It is cheap, so you can have it early."
+  },
+  {
+   "id": "debuff-reducer",
+   "name": "Debuff Reducer",
+   "why": "Stuns, slows and burns on you end sooner, and you get more health."
+  },
+  {
+   "id": "rebuttal",
+   "name": "Rebuttal",
+   "why": "It is made for parrying: less damage from punches, a faster parry, and a good parry heals you and hurts them."
+  },
+  {
+   "id": "slowing-hex",
+   "name": "Slowing Hex",
+   "why": "It slows them and switches off the abilities they use to get away."
+  },
+  {
+   "id": "spirit-resilience",
+   "name": "Spirit Resilience",
+   "why": "You take 30% less spirit damage, and even less when you are low."
+  },
+  {
+   "id": "unstoppable",
+   "name": "Unstoppable",
+   "why": "Switch it on before it starts, and stuns do nothing to you for about 5 seconds."
+  },
+  {
+   "id": "bullet-resilience",
+   "name": "Bullet Resilience",
+   "why": null
+  },
+  {
+   "id": "sprint-boots",
+   "name": "Sprint Boots",
+   "why": null
+  },
+  {
+   "id": "monster-rounds",
+   "name": "Monster Rounds",
+   "why": null
+  },
+  {
+   "id": "long-range",
+   "name": "Long Range",
+   "why": null
+  },
+  {
+   "id": "extended-magazine",
+   "name": "Extended Magazine",
+   "why": null
+  }
+ ],
+ "questions": [
+  {
+   "hero": "Haze",
+   "problem": "Haze shoots you down in every fight.",
+   "item": "metal-skin",
+   "also": [
+    "bullet-resilience",
+    "dispel-magic",
+    "slowing-hex"
+   ]
+  },
+  {
+   "hero": "Inferno",
+   "problem": "Infernus sets you on fire, and you burn long after the fight.",
+   "item": "dispel-magic",
+   "also": [
+    "spirit-resilience",
+    "debuff-reducer",
+    "slowing-hex",
+    "healbane",
+    "toxic-bullets",
+    "bullet-resilience",
+    "metal-skin"
+   ]
+  },
+  {
+   "hero": "Gigawatt",
+   "problem": "Seven floats above the fight with his storm.",
+   "item": "knockdown",
+   "also": [
+    "spirit-resilience",
+    "dispel-magic",
+    "counterspell",
+    "debuff-reducer",
+    "unstoppable"
+   ]
+  },
+  {
+   "hero": "Gigawatt",
+   "problem": "Seven's lightning does most of the damage to you. It is all spirit damage.",
+   "item": "spirit-resilience",
+   "also": [
+    "dispel-magic",
+    "knockdown",
+    "counterspell",
+    "debuff-reducer",
+    "unstoppable"
+   ]
+  },
+  {
+   "hero": "Hornet",
+   "problem": "Vindicta flies high up and shoots you from there.",
+   "item": "knockdown",
+   "also": [
+    "metal-skin",
+    "bullet-resilience",
+    "dispel-magic",
+    "long-range",
+    "slowing-hex"
+   ]
+  },
+  {
+   "hero": "Bebop",
+   "problem": "Bebop hooks you into his whole team.",
+   "item": "counterspell",
+   "also": [
+    "dispel-magic",
+    "knockdown",
+    "unstoppable",
+    "spirit-resilience",
+    "debuff-reducer"
+   ]
+  },
+  {
+   "hero": "Atlas",
+   "problem": "Abrams is almost dead, and then he has healed all of it back.",
+   "item": "toxic-bullets",
+   "also": [
+    "healbane",
+    "slowing-hex",
+    "rebuttal",
+    "debuff-reducer"
+   ]
+  },
+  {
+   "hero": "Ghost",
+   "problem": "Lady Geist drains your health and never dies.",
+   "item": "toxic-bullets",
+   "also": [
+    "healbane",
+    "dispel-magic",
+    "spirit-resilience",
+    "counterspell",
+    "slowing-hex"
+   ]
+  },
+  {
+   "hero": "Kelvin",
+   "problem": "Kelvin keeps healing his team. You play a hero with lots of spirit damage.",
+   "item": "healbane",
+   "also": [
+    "toxic-bullets",
+    "spirit-resilience",
+    "dispel-magic",
+    "debuff-reducer",
+    "slowing-hex"
+   ]
+  },
+  {
+   "hero": "Krill",
+   "problem": "Mo & Krill slow you, silence you and hold you in place.",
+   "item": "debuff-reducer",
+   "also": [
+    "dispel-magic",
+    "unstoppable",
+    "toxic-bullets",
+    "counterspell",
+    "spirit-resilience",
+    "healbane"
+   ]
+  },
+  {
+   "hero": "Nano",
+   "problem": "Calico keeps running in and clawing at you from close by.",
+   "item": "rebuttal",
+   "also": [
+    "slowing-hex",
+    "healbane",
+    "counterspell",
+    "toxic-bullets",
+    "spirit-resilience"
+   ]
+  },
+  {
+   "hero": "Viscous",
+   "problem": "Viscous punches you again and again.",
+   "item": "rebuttal",
+   "also": [
+    "unstoppable",
+    "spirit-resilience",
+    "counterspell",
+    "debuff-reducer"
+   ]
+  },
+  {
+   "hero": "Synth",
+   "problem": "Pocket always slips away when almost dead.",
+   "item": "slowing-hex",
+   "also": [
+    "counterspell",
+    "knockdown",
+    "spirit-resilience",
+    "dispel-magic"
+   ]
+  },
+  {
+   "hero": "Lash",
+   "problem": "Lash drops on you from above and throws your team around.",
+   "item": "counterspell",
+   "also": [
+    "knockdown",
+    "slowing-hex",
+    "unstoppable",
+    "spirit-resilience",
+    "debuff-reducer"
+   ]
+  },
+  {
+   "hero": "Dynamo",
+   "problem": "Dynamo pulls your whole team in and nobody can move.",
+   "item": "unstoppable",
+   "also": [
+    "knockdown",
+    "slowing-hex",
+    "counterspell",
+    "debuff-reducer",
+    "healbane",
+    "spirit-resilience"
+   ]
+  }
+ ]
+}

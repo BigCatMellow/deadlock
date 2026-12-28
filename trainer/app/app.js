@@ -1,0 +1,249 @@
+'use strict';
+const $ = id => document.getElementById(id), art = file => `art://a/${file}`, view = new URLSearchParams(location.search).get('view');
+const harder = ['wave', 'escape', 'urn', 'stay', 'team', 'chase', 'hold', 'missing', 'boss']; // these ask how good the others are
+if (new URLSearchParams(location.search).get('still')) document.documentElement.classList.add('still');
+let data, mode, hero, lane, orbs, rival, doors, fakes, enemy, page = 'pick', quiz;
+
+/** make('button.pick.on', {title: 'x'}, child, 'text') */
+function make(kind, more = {}, ...inside) {
+  const [tag, ...classes] = kind.split('.'), e = document.createElement(tag); e.className = classes.join(' ');
+  for (const [k, v] of Object.entries(more)) if (k === 'style') Object.entries(v).forEach(([a, b]) => e.style.setProperty(a, b)); else if (k in e) e[k] = v; else e.setAttribute(k, v);
+  e.append(...inside.filter(i => i != null && i !== false)); return e;
+}
+const glyph = name => make('i.glyph', { style: { '--pic': `url(${art(`ui/nav-${name}.png`)})` } });
+const tint = (name, colour) => { const g = glyph(name); g.style.color = colour; return g; };
+/** What is picked lies a little crooked, another way for every new pick (user, 2026-12-28). It stays put when the page is drawn again. */
+const tilts = {};
+function tilt(place, value, most = 1.8) {
+  const old = tilts[place]; if (old?.value === value) return old.style;
+  let angle; do angle = (Math.random() * 2 - 1) * most; while (Math.abs(angle) < most * .3 || Math.abs(angle - (old?.angle ?? 0)) < most * .4);
+  return (tilts[place] = { value, angle, style: { '--tilt': `${angle.toFixed(2)}deg`, '--seed': Math.floor(Math.random() * 1e9) } }).style;
+}
+/** Lays a strip of worn paper (paper.js) under everything picked: real SVG shapes in the button's own size, so the edge stays crisp. The seed keeps a strip the same until something else is picked. */
+function papers() {
+  for (const b of document.querySelectorAll('.item.on,.pick.on')) {
+    const w = b.offsetWidth, h = b.offsetHeight; if (!w || !h) continue;
+    let n = +b.style.getPropertyValue('--seed') || 1; const random = () => { n = n + 0x6D2B79F5 | 0; let t = Math.imul(n ^ n >>> 15, 1 | n); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    const { edge, face, marks } = paperStrip(w, h, random), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    for (const [k, v] of Object.entries({ class: 'paper', width: w, height: h, viewBox: `0 0 ${w} ${h}` })) svg.setAttribute(k, v);
+    for (const [name, d] of [['far', edge], ['near', edge], ['edge', edge], ['face', face], ['marks', marks]]) if (d) { const p = document.createElementNS(svg.namespaceURI, 'path'); p.setAttribute('class', name); p.setAttribute('d', d); svg.append(p); }
+    b.querySelector('.paper')?.remove(); b.prepend(svg);
+  }
+}
+const practice = id => data.practices.find(p => p.id === id), nameOf = id => data.heroes.find(h => h.id === id)?.name || id;
+
+let layer = 0, shown = '';
+function scene(file) {
+  if (file === shown) return; shown = file;
+  const pic = new Image(); pic.onload = () => { if (shown !== file) return; const all = $('scene').children; all[layer].classList.remove('on'); layer = 1 - layer; all[layer].style.backgroundImage = `url(${file})`; all[layer].classList.add('on'); }; pic.src = file;
+}
+
+// ─── the hero comes in: first they run in alone, then the backdrop grows out from behind them, then their name. They stay until you pick another. ───
+const boxed = ['Atlas', 'Baba', 'Bebop', 'Unicorn', 'Deadpack', 'Necro', 'Astro', 'Inferno', 'Ghost', 'Forge', 'Nurse', 'Bookworm', 'RatKing', 'Shiv', 'Werewolf', 'Priest', 'Fencer', 'Frank', 'Familiar', 'Wraith', 'Yamato']; // pictures with a straight cut at the top
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('still'), at = Number(new URLSearchParams(location.search).get('at'));
+const OUT = 'cubic-bezier(.16,.84,.3,1)', GROW = 'cubic-bezier(.45,.05,.35,1)', BACK = 'cubic-bezier(.5,0,.75,.2)', SPOT = 'at 80% 45%';
+const move = (e, frames, duration, delay = 0, easing = OUT) => { const a = e.animate(frames, { duration, delay, easing, fill: 'both' }); if (at) { a.pause(); a.currentTime = at; } return a; };
+const pictures = id => ['hero-scene/ID.webp', 'hero-art/ID.webp', 'hero-names/ID.svg'].map(f => art(f.replace('ID', id)));
+const ready = file => { const p = new Image(); p.src = file; return Promise.race([p.decode().then(() => p, () => null), new Promise(r => setTimeout(r, 1500, p))]); }; // never wait long for a picture
+let wanted = '', act = null;
+function leave() {
+  const old = act; act = null; if (!old) return; if (calm) { old.remove(); return; }
+  const [ground, who, name] = old.children;
+  move(name, [{ clipPath: 'inset(-10% 100% -10% 0)' }], 180, 0, BACK); move(ground, [{ clipPath: `circle(0% ${SPOT})`, opacity: 0 }], 380, 40, GROW);
+  move(who, [{ transform: 'none', easing: 'ease-out' }, { transform: 'translateX(-4%)', offset: .3, easing: 'cubic-bezier(.42,0,.68,.32)' }, { transform: 'translateX(130%)' }], 420, 0, 'linear'); setTimeout(() => old.remove(), 450);
+}
+async function portrait(id) {
+  if (id === wanted) return; wanted = id; if (!id) { leave(); return; }
+  const own = !calm && NAMES[id], [[back, who, name], letters] = await Promise.all([Promise.all(pictures(id).map(ready)), own && lettering(pictures(id)[2]).catch(() => null)]); if (wanted !== id) return;
+  leave(); const part = (kind, pic) => { const e = pic || make('b'); e.className = kind; e.alt = ''; return e; };
+  if (letters) { letters.setAttribute('class', 'name'); letters.setAttribute('preserveAspectRatio', document.body.classList.contains('upright') ? 'xMinYMax' : 'xMidYMax'); }
+  const ground = make('div.ground', {}, make('div.rings'), part('back', back));
+  act = make('div.act', {}, ground, part(`who${boxed.includes(id) ? ' boxed' : ''}`, who), letters || part('name', name)); $('stage').append(act); if (calm) return;
+  const [, w, n] = act.children;
+  move(w, [{ transform: `translateX(-${$('stage').clientWidth}px)` }, { transform: 'none' }], 600);
+  move(ground, [{ clipPath: `circle(0% ${SPOT})` }, { clipPath: `circle(120% ${SPOT})` }], 600, 400, GROW);
+  move(ground.lastChild, [{ transform: 'translateX(4%) scale(1.06)', opacity: 0 }, { transform: 'none', opacity: 1 }], 550, 550);
+  if (letters) { // once it has landed, Valve's own picture takes its place: what has been moved stays a little soft (seen by soma)
+    const moves = []; own(n, (...m) => { const a = move(...m); moves.push(a); return a; });
+    if (!at) Promise.all(moves.map(a => a.finished)).then(() => { if (!n.isConnected || act?.children[2] !== n) return; n.after(part('name', name)); requestAnimationFrame(() => requestAnimationFrame(() => n.remove())); }, () => { });
+  } else move(n, [{ clipPath: 'inset(-10% 100% -10% 0)', transform: 'translateX(-28px)' }, { clipPath: 'inset(-10% -5% -10% 0)', transform: 'none' }], 400, 850);
+}
+let voice = null, lastLine = 0, mute = localStorage.getItem('mute') === '1';
+function speak(id) { // one of their three "you picked me" lines, never the same one twice in a row
+  voice?.pause(); voice = null; blend(); if (mute) return;
+  lastLine = (lastLine + 1 + Math.floor(Math.random() * 2)) % 3; voice = new Audio(art(`hero-voice/${id}-${lastLine + 1}.mp3`)); voice.volume = .5; voice.onplaying = voice.onended = voice.onpause = blend; voice.play().catch(() => { });
+}
+function sound() { $('sound').classList.toggle('mute', mute); $('sound').title = mute ? 'Hero voices are off' : 'Hero voices are on'; }
+$('sound').onclick = () => { mute = !mute; localStorage.setItem('mute', mute ? '1' : ''); if (mute) voice?.pause(); sound(); }; sound();
+
+// ─── the hideout's music. Like in the game, a second layer comes in when you get to PLAY. It makes room for a hero who speaks, and stops while you play. ───
+let quiet = localStorage.getItem('quiet') === '1', tune = null, near = false;
+async function music() {
+  if (view || tune) return; // not for pictures of the window
+  const ear = new AudioContext(), all = ear.createGain(); all.gain.value = 0; all.connect(ear.destination); tune = { ear, all };
+  try {
+    const parts = await Promise.all(['hideout', 'hideout-play'].map(async f => ear.decodeAudioData(await (await fetch(art(`music/${f}.mp3`))).arrayBuffer()))), start = ear.currentTime + .1;
+    [tune.base, tune.play] = parts.map((buffer, i) => { const g = ear.createGain(), s = new AudioBufferSourceNode(ear, { buffer, loop: true }); g.gain.value = i ? 0 : 1; s.connect(g).connect(all); s.start(start); return g; });
+    blend();
+  } catch (e) { console.error('music', e); }
+}
+function blend() {
+  if (!tune?.play) return;
+  const { ear, all, play } = tune, on = !quiet && !document.hidden && !steps.at(-1)?.inGame, talks = inSite || voice && !voice.paused && !voice.ended, to = (g, v, s) => g.gain.setTargetAtTime(v, ear.currentTime, s);
+  clearTimeout(tune.rest); if (on) ear.resume(); else tune.rest = setTimeout(() => ear.suspend(), 2500);
+  to(all, !on ? 0 : talks ? .12 : .32, on && !talks ? .5 : .15); to(play, near || steps.length && !ended ? 1 : 0, .35);
+}
+function note() { $('music').classList.toggle('mute', quiet); $('music').title = quiet ? 'Music is off' : 'Music is on'; }
+$('music').onclick = () => { quiet = !quiet; localStorage.setItem('quiet', quiet ? '1' : ''); note(); blend(); }; note();
+addEventListener('pointerover', e => { const n = !!e.target.closest?.('#go'); if (n !== near) { near = n; blend(); } }); document.addEventListener('visibilitychange', blend);
+
+function menu() {
+  const list = $('list'), top = list.scrollTop; list.replaceChildren();
+  for (const g of data.groups) {
+    list.append(make('h2', {}, g.name));
+    for (const id of g.ids) { const p = practice(id); if (!p) continue;
+      list.append(make(`button.item${id === mode && page !== 'progress' ? '.on' : ''}`, { title: p.text, style: id === mode ? tilt('menu', id) : {}, onclick: () => { mode = id; page = 'pick'; draw(); } },
+        make('i', { style: p.icon ? { '--pic': `url(${art(`ui/nav-${p.icon}.png`)})` } : { visibility: 'hidden' } }), make('span', {}, p.title))); }
+  }
+  list.scrollTop = top; list.querySelector('.on')?.scrollIntoView({ block: 'nearest' });
+  $('progress').textContent = page === 'pick' ? 'MY PROGRESS' : 'BACK';
+}
+function title(tag, big, text, icon) { return make(`section.title${page === 'pick' && !practice(mode)?.own && mode !== 'shop' ? '' : '.wide'}`, {}, make('div.tag', {}, icon && glyph(icon), tag), make('h1', {}, big), make('hr'), make('p', {}, text)); }
+/** A row of choices: [value, words, picture] */
+function choices(ask, now, all, set, tall) {
+  return make('div', {}, make('div.head', {}, ask), make('div.row', {}, ...all.map(([value, words, pic]) => make(`button.pick${tall ? '.tall' : ''}${value === now ? '.on' : ''}`, { style: value === now ? tilt(ask, value, tall ? 3.5 : 1.8) : {}, onclick: () => { set(value); draw(); } }, pic, words))));
+}
+
+let room = {};
+function fit() { // as many next to each other as makes the name plates largest without scrolling
+  const upright = innerHeight > innerWidth * 1.2, box = $('heroes'); document.body.classList.toggle('upright', upright);
+  if (!box) { document.documentElement.style.removeProperty('--title'); return; }
+  const under = document.querySelector('.options'), size = `${under.clientWidth} ${innerHeight}`;
+  if (size !== room.size) { // the plates stay the same size in every practice, so there is always room for the most choices (user, 2026-12-28)
+    const tries = data.practices.map(p => make('div.options', { style: { position: 'absolute', visibility: 'hidden', width: `${under.clientWidth}px` } }, ...options(p.id)));
+    $('main').append(...tries); room = { size, high: Math.max(...tries.map(t => t.offsetHeight)) }; tries.forEach(t => t.remove());
+  }
+  under.style.minHeight = `${room.high}px`;
+  const w = box.clientWidth - 4, n = box.children.length, root = document.documentElement.style, all = box.clientHeight + document.querySelector('.title').offsetHeight;
+  root.removeProperty('--title');
+  if (upright) for (let c = 3; c < 7; c++) { // turned sideways: plates over the full width, and the hero gets the rest
+    const wide = Math.floor((w - 6 * (c - 1)) / c), high = Math.floor(wide * 162 / 480), left = all - Math.ceil(n / c) * (high + 6) - 6;
+    if (left < innerHeight * .3) continue;
+    root.setProperty('--title', `${left}px`); box.style.gridTemplateColumns = `repeat(${c},${wide}px)`; box.style.gridAutoRows = `${high}px`; return;
+  }
+  const h = box.clientHeight - 4; let best = 0, across = 6;
+  for (let c = 3; c <= 13; c++) { const rows = Math.ceil(n / c), wide = Math.min((w - 6 * (c - 1)) / c, ((h - 6 * (rows - 1)) / rows) * 480 / 162); if (wide > best) { best = wide; across = c; } }
+  if (best < 118) { across = Math.floor(w / 150); best = (w - 14 - 6 * (across - 1)) / across; }
+  box.style.gridTemplateColumns = `repeat(${across},${Math.floor(best)}px)`; box.style.gridAutoRows = `${Math.floor(best * 162 / 480)}px`;
+}
+addEventListener('resize', () => { fit(); papers(); });
+
+function options(id) {
+  const all = [];
+  if (id === 'pop') all.push(choices('WHERE DO THEY COME UP?', doors, [['Doors', 'Doors that open', glyph('doors')], ['Nonstop', 'Over the wall, nonstop', glyph('orbs')]], v => doors = v));
+  if (id === 'pop') all.push(choices('WHICH ORBS?', orbs, [['All', 'All', glyph('orbs')], ['Green', 'Only green', tint('green', '#8fd694')], ['Orange', 'Only orange', tint('orange', '#f0a35c')]], v => orbs = v));
+  if (id === 'pop' || harder.includes(id)) {
+    const ask = id === 'pop' ? 'WHO AGAINST?' : id === 'wave' ? 'HOW GOOD IS THE RIVAL?' : id === 'escape' || id === 'urn' ? 'HOW GOOD IS THE ONE WHO CHASES YOU?' : 'HOW GOOD ARE THEY?';
+    all.push(choices(ask, rival, [...(id === 'pop' ? [['Off', 'No rival']] : []), ...['Easy', 'Medium', 'Hard'].map(v => [v, v, glyph(v.toLowerCase())])], v => rival = v));
+  }
+  if (id === 'parry') all.push(choices('WHAT KIND OF PUNCHES?', fakes, [['off', 'Only real punches', glyph('parry')], ['on', 'Sometimes a fake', glyph('trick')]], v => fakes = v));
+  if (id === 'dodge') all.push(choices('WHO ATTACKS YOU?', enemy, ['mixed', 'Bebop', 'Atlas', 'Yamato', 'Orion', 'Astro', 'Synth', 'Viscous', 'Chrono'].map(v => [v, v === 'mixed' ? 'All of them' : nameOf(v), v === 'mixed' ? make('b', {}, '?') : make('img', { src: art(`heroes/${v}.png`) })]), v => enemy = v, true));
+  if (id === 'lane' || id === 'duel') all.push(choices('YOUR LANE', lane, ['Left', 'Middle', 'Right'].map(v => [v, v, make('img', { src: art(`portal/${v}.png`) })]), v => lane = v));
+  return all;
+}
+function pickPage() {
+  const p = practice(mode), group = data.groups.find(g => g.ids.includes(mode))?.name || '';
+  scene(p.own ? art(p.picture || 'ui/full-plaza.jpg') : art(`ui/full-${p.scene}.jpg`));
+  const own = p.own, shop = mode === 'shop', main = [title(group, p.title, p.text, p.icon)];
+  portrait(own || shop ? '' : hero);
+  if (!own && !shop) {
+    main.push(make('div.head', {}, 'YOUR HERO'), make('div', { id: 'heroes' }, ...data.heroes.map(h => {
+      const b = make(`button.hero${h.id === hero ? '.on' : ''}`, { title: h.name, style: { 'background-image': `url(${art(`hero-plates/${h.id}.jpg`)})` }, onpointerenter: () => pictures(h.id).forEach(ready), onclick: e => { if (e.detail > 1) return; hero = h.id; $('heroes').querySelector('.on')?.classList.remove('on'); b.classList.add('on'); portrait(hero); speak(hero); label(); }, ondblclick: play });
+      const probe = new Image(); probe.onerror = () => b.append(make('span', {}, h.name)); probe.src = art(`hero-plates/${h.id}.jpg`); return b; })));
+    if (mode !== 'pop' && harder.includes(mode) && rival === 'Off') rival = 'Easy';
+    main.push(make('div.options', {}, ...options(mode)));
+  } else main.push(make('div', { style: { flex: '1' } }));
+  main.push(make('button.go', { id: 'go', onclick: play })); return main;
+}
+function label() { const p = practice(mode); $('go').textContent = mode === 'shop' ? 'START THE SHOPPING QUIZ' : `PLAY ${p.title}${p.own ? '' : ` AS ${nameOf(hero)}`}`.toUpperCase(); }
+
+function progressPage() {
+  scene(art('ui/full-skyline.jpg')); portrait('');
+  const go = id => { if (practice({ run: 'move', fakes: 'parry' }[id] || id)) { mode = { run: 'move', fakes: 'parry' }[id] || id; if (id === 'fakes') fakes = 'on'; page = 'pick'; draw(); } };
+  return [title('YOU', 'My progress', 'Your last round of everything, next to your usual. Click one to practice it.'),
+    data.next && make('button.next', { onclick: () => go(data.next.Id) }, `Practice this next: ${data.next.Name}. ${data.next.Reason}`),
+    make('div', { id: 'rows' }, ...data.progress.map(r => make(`button.result.${r.Trend}`, { onclick: () => go(r.Id) }, make('b', {}, r.Name), make('span', {}, r.Words), make('em', {}, r.Verdict))))].filter(Boolean);
+}
+
+// ─── the shopping quiz: ten questions, no clock ───
+const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const thing = id => data.shop.items.find(i => i.id === id);
+function startQuiz() { // a wrong answer is never one that helps too
+  quiz = { at: 0, right: 0, picked: null, all: mix(data.shop.questions).slice(0, 10).map(q => ({ ...q, choices: mix([q.item, ...mix(data.shop.items.map(i => i.id).filter(i => i !== q.item && !(q.also || []).includes(i))).slice(0, 3)]) })) };
+  page = 'shop'; draw();
+}
+function shopPage() {
+  scene(art('ui/full-square.jpg')); portrait('');
+  const n = quiz.all.length, q = quiz.all[quiz.at];
+  if (!q) return [title('SHOPPING', `${quiz.right} of ${n} right`, 'See what is killing you. Bullets, spirit damage, healing, stuns or flying: there is an item against each of them. Remember the idea, not the list.'), make('div', { style: { flex: '1' } }), make('button.go', { id: 'go', onclick: startQuiz }, 'AGAIN')];
+  const done = quiz.picked, ok = done === q.item, also = (q.also || []).filter(i => i !== q.item).slice(0, 3).map(i => thing(i)?.name).filter(Boolean);
+  const next = () => { quiz.at++; quiz.picked = null; if (quiz.at === n) app.shop(quiz.right, n).then(refresh); draw(); };
+  return [make('div', { style: { height: '10px' } }), make('div.question', {}, make('img', { src: art(`heroes/${q.hero}.png`) }), make('div', {}, make('small', {}, `Question ${quiz.at + 1} of ${n}. ${quiz.right} right so far.`), make('h2', {}, q.problem), make('p', {}, 'Which item helps you most?'))),
+    make('div.things', {}, ...q.choices.map(id => make(`button.thing${done && id === q.item ? '.right' : id === done ? '.wrong' : ''}`, { disabled: !!done, onclick: () => { quiz.picked = id; if (id === q.item) quiz.right++; draw(); } }, make('img', { src: art(`items/${id}.png`) }), thing(id).name))),
+    make('div.answer', {}, ...(done ? [make(`b${ok ? '' : '.no'}`, {}, ok ? `Yes! ${thing(q.item).name}.` : `Not this time. ${thing(q.item).name} helps more.`), make('p', {}, (thing(q.item).why || '') + (also.length ? ` Also good against this hero: ${also.join(', ')}.` : ''))] : [])),
+    done && make('button.go', { id: 'go', onclick: next }, quiz.at + 1 < n ? 'NEXT' : 'HOW DID I DO?')].filter(Boolean);
+}
+
+function draw() {
+  menu(); $('main').replaceChildren(...(page === 'progress' ? progressPage() : page === 'shop' ? shopPage() : pickPage()));
+  if (page === 'pick') { label(); fit(); }
+  papers();
+}
+
+// ─── starting a practice ───
+let steps = [], ended = null, starts = '';
+function normal() { if (steps.length || !data) return; steps = [{ text: 'Getting ready...' }]; starts = 'Deadlock'; ended = null; busy(); app.play('normal|'); }
+function play() {
+  if (steps.length || !data) return;
+  if (mode === 'shop') { startQuiz(); return; }
+  const base = `${mode}|${practice(mode).own ? '' : `${hero},${lane}`}`;
+  steps = [{ text: 'Getting ready...' }]; starts = practice(mode).title; ended = null; busy();
+  app.play(mode === 'pop' || harder.includes(mode) ? `${base}|${orbs},${rival},${doors}` : mode === 'parry' ? `${base}|${fakes}` : mode === 'dodge' ? `${base}|${enemy}` : base);
+}
+function busy() {
+  blend();
+  document.body.classList.toggle('working', !ended && steps.length > 0); $('busy').hidden = !steps.length; if (!steps.length) return;
+  const back = () => { steps = []; busy(); };
+  $('busy').replaceChildren(make('div.card', {}, make('img.wheel', { src: art('ui/emblem.png') }), make('h1', {}, ended ? 'That didn\'t work' : steps.at(-1).inGame ? 'Have fun!' : starts),
+    make('ul', {}, ...steps.slice(-4).map(s => make(`li${s.trouble ? '.trouble' : ''}`, {}, s.text))),
+    make('div.two', {}, ended ? make('button.plain.main', { onclick: back }, 'BACK TO THE LIST') : make('button.plain', { onclick: () => app.stop() }, 'STOP'))));
+}
+app.on('step', s => { if (/Leave this window open/.test(s.text)) s.text = 'This comes back when you close Deadlock.'; steps.push(s); busy(); });
+app.on('done', d => { if (d.error) steps.push({ text: d.error, trouble: true }); if (d.trouble) { ended = d; busy(); } else { steps = []; busy(); } if (view === 'run') app.drawn(); else refresh(); });
+app.on('leaving', () => {
+  const away = () => $('ask').hidden = true;
+  $('ask').hidden = false; $('ask').replaceChildren(make('div.card', {}, make('h1', {}, 'Stop practicing?'), make('ul', { style: { 'min-height': '0' } }, make('li', {}, 'If you close this, the practice in Deadlock stops too.')),
+    make('div.two', {}, make('button.plain.main', { onclick: away }, 'KEEP PLAYING'), make('button.plain', { onclick: () => app.leave() }, 'STOP AND CLOSE'))));
+});
+app.on('big', on => { document.body.classList.toggle('big', on); $('big').title = on ? 'Restore' : 'Maximize'; });
+for (const b of ['small', 'big', 'close']) $(b).onclick = () => app.window(b);
+for (const b of document.querySelectorAll('[data-link]')) b.onclick = () => app.link(b.dataset.link);
+let inSite = false; app.on('reading', on => { inSite = on; blend(); }); // the music is softer while the companion is in front, its heroes talk too
+$('normal').onclick = normal;
+$('progress').onclick = () => { page = page === 'pick' ? 'progress' : 'pick'; if (data) draw(); };
+addEventListener('keydown', e => { if (e.key === 'Enter' && !(document.activeElement instanceof HTMLButtonElement) && $('busy').hidden) $('go')?.click(); });
+
+async function refresh() { const d = await app.data(); if (d.error) return; data = d; if (page === 'progress') draw(); }
+(async () => {
+  document.body.classList.add('working'); scene(art('ui/full-plaza.jpg'));
+  $('main').append(make('section.title', {}, make('h1', {}, 'Loading...')));
+  data = await app.data(); document.body.classList.remove('working');
+  if (data.error) { $('main').replaceChildren(title('SORRY', 'Something is missing', data.error)); data = null; await app.drawn(); return; }
+  [hero, lane] = data.last.pick.split(','); [orbs, rival, doors] = data.last.orbs.split(','); if (doors !== 'Nonstop') doors = 'Doors'; fakes = data.last.fakes; enemy = data.last.enemy; mode = data.last.mode;
+  if (!data.heroes.some(h => h.id === hero)) hero = 'Haze'; if (!['Left', 'Middle', 'Right'].includes(lane)) lane = 'Middle'; if (!practice(mode)) mode = 'lane';
+  if (!['All', 'Green', 'Orange'].includes(orbs)) orbs = 'All'; if (!['Off', 'Easy', 'Medium', 'Hard'].includes(rival)) rival = 'Off';
+  const asked = new URLSearchParams(location.search).get('hero'); if (asked) hero = asked;
+  if (view === 'progress') page = view; else if (view === 'shop') { mode = 'shop'; startQuiz(); quiz.picked = quiz.all[0].item; } else if (view === 'run') { setTimeout(play, 300); } else if (view && practice(view)) mode = view;
+  music(); draw(); if (view === 'busy') { steps = [{ text: 'Checking game files...' }, { text: 'Starting save a bullet...' }, { text: 'Ready in 14 seconds.' }]; busy(); }
+  if (view !== 'run') await app.drawn();
+})();

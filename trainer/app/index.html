@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src art:; media-src art:; connect-src art:">
+<title>Deadlock Practice</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="scene"><i></i><i></i></div>
+<div id="shade"></div>
+<div id="stage"></div>
+<header id="bar">
+  <span class="lines"></span><img src="art://a/ui/emblem.png" alt="" class="wheel"><b>DEADLOCK PRACTICE</b><span class="lines"></span>
+  <nav>
+    <button id="music" title="Music"><svg viewBox="0 0 12 12"><path d="M4 9.5V2.5L10 1.3V8.3M4 4.6L10 3.4"/><circle cx="2.7" cy="9.5" r="1.3"/><circle cx="8.7" cy="8.3" r="1.3"/><path class="off" d="M1 1L11 11"/></svg></button>
+    <button id="sound" title="Hero voices"><svg viewBox="0 0 12 12"><path d="M1 4.3H3L6 1.8V10.2L3 7.7H1Z"/><path class="on" d="M8 4.2Q9.2 6 8 7.8M9.8 2.8Q11.8 6 9.8 9.2"/><path class="off" d="M8 4.5L11 7.5M11 4.5L8 7.5"/></svg></button>
+    <button id="small" title="Minimize"><svg viewBox="0 0 12 12"><path d="M1 6H11"/></svg></button>
+    <button id="big" title="Maximize"><svg viewBox="0 0 12 12"><path d="M1.5 1.5H10.5V10.5H1.5Z"/></svg></button>
+    <button id="close" title="Close"><svg viewBox="0 0 12 12"><path d="M1.5 1.5L10.5 10.5M10.5 1.5L1.5 10.5"/></svg></button>
+  </nav>
+</header>
+<aside id="menu">
+  <div id="logo"><img src="art://a/ui/emblem.png" alt="" class="wheel"><img src="art://a/ui/wordmark.png" alt="Deadlock"></div>
+  <div id="list"></div>
+  <div id="links">
+    <button data-link="site" title="Heroes, items and guides"><i class="glyph" style="--pic:url(art://a/ui/nav-site.png)"></i>COMPANION</button>
+    <button data-link="match" title="For your second screen, next to the game"><i class="glyph" style="--pic:url(art://a/ui/nav-match.png)"></i>MATCH APP</button>
+  </div>
+  <button id="normal" class="plain" title="The normal game, with your own mods"><img src="art://a/ui/emblem.png" alt="">PLAY DEADLOCK</button>
+  <button id="progress" class="plain">MY PROGRESS</button>
+</aside>
+<main id="main"></main>
+<div id="busy" hidden></div>
+<div id="ask" hidden></div>
+<div id="frame"></div>
+<script src="names.js"></script>
+<script src="paper.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src art:">
+<title></title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="small">
+<header id="bar">
+  <span class="lines"></span><img src="art://a/ui/emblem.png" alt="" class="wheel"><b></b><span class="lines"></span>
+  <nav>
+    <button id="small" title="Minimize"><svg viewBox="0 0 12 12"><path d="M1 6H11"/></svg></button>
+    <button id="big" title="Maximize"><svg viewBox="0 0 12 12"><path d="M1.5 1.5H10.5V10.5H1.5Z"/></svg></button>
+    <button id="close" title="Close"><svg viewBox="0 0 12 12"><path d="M1.5 1.5L10.5 10.5M10.5 1.5L1.5 10.5"/></svg></button>
+  </nav>
+</header>
+<div id="site"></div>
+<div id="frame"></div>
+<script src="window.js"></script>
+</body>
+</html>

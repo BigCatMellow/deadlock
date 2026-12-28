@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Makes the picture files for the portal doors (assets\client). Only needed again when a tile, item or hero changes:
+       tools\dotnet\dotnet.exe run - -project scripts\make-pictures   (without the space) -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup><PackageReference Include="ValveResourceFormat" Version="20.1.7467" /></ItemGroup>
+</Project>

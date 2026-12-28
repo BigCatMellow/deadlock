@@ -1,0 +1,36 @@
+DEADLOCK PRACTICE
+Practice every part of Deadlock against bots, on your own PC.
+
+YOU NEED
+- Windows 10 or 11 (64-bit)
+- Deadlock, installed through Steam
+
+START
+1. Unzip the whole folder on the same drive as Deadlock,
+   in a folder of its own. Not inside the Deadlock folder
+   and not in Program Files.
+   On another drive it needs as much space as the game itself.
+2. Open "Deadlock Practice.exe".
+   Windows may warn you, because the app is not signed.
+   Click "More info", then "Run anyway".
+3. Pick a practice, pick a hero, press PLAY.
+   The first time takes longer.
+
+GOOD TO KNOW
+- Everything runs on your own PC. Nobody can join.
+- While you practice, one settings file of Deadlock is changed
+  (gameinfo.gi). It is put back when you close Deadlock.
+- If something was cut off, close Deadlock and open this same app
+  again. It puts the file back. Do that before you update or delete
+  the app.
+- After a Deadlock update, practices can stop working until there is
+  a new version of this app.
+- New version: close the app and unzip it over the old folder. Your progress stays.
+- To remove it, close Deadlock and the app, then delete the folder.
+  A small folder "practice_maps" stays in Deadlock\game\citadel.
+  You can delete that too.
+
+This is a fan project. It is not made or approved by Valve.
+Deadlock, its heroes, art, music and voices belong to Valve.
+It runs on Deadworks (MIT license, see Deadworks-LICENSE.txt).
+Two scripts in its game add-on are GPL 3: see resources\tools\deadworks-client.

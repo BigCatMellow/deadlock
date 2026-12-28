@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Managed>..\..\tools\deadworks\game\bin\win64\managed\</Managed>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap> <!-- else the dll has this PC's folder names in it -->
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\assets\shop.json" LogicalName="shop.json" />
+    <Reference Include="DeadworksManaged.Api"><HintPath>$(Managed)DeadworksManaged.Api.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DeadworksManaged.Game"><HintPath>$(Managed)DeadworksManaged.Game.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Google.Protobuf"><HintPath>$(Managed)Google.Protobuf.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>
