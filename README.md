@@ -11,7 +11,7 @@ Two free fan-made tools for **Deadlock**. Not made or approved by Valve.
 
 ## Deadlock Practice
 
-1. Download the zip and unzip the whole folder, on the same drive as Deadlock.
+1. Download the zip and unzip the whole folder, on the same drive as Deadlock but not inside the Deadlock folder.
 2. Open **Deadlock Practice.exe**. Windows may warn you, because the app is not signed: click **More info**, then **Run anyway**.
 3. Pick a practice, pick a hero, press **PLAY**. The first time takes longer.
 

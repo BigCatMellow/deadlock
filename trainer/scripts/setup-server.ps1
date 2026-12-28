@@ -8,6 +8,8 @@ $dst = Join-Path $root 'server\game'
 . "$PSScriptRoot\common.ps1"
 if (-not $Deadlock) { $Deadlock = Find-Deadlock }
 $src = Join-Path $Deadlock 'game'
+# Inside Deadlock's own folder the server would be copied into itself.
+if ("$([IO.Path]::GetFullPath($dst))\".StartsWith("$([IO.Path]::GetFullPath($Deadlock).TrimEnd('\'))\", 'OrdinalIgnoreCase')) { throw 'Deadlock Practice is inside the Deadlock folder. Move it to a folder of its own, outside Deadlock.' }
 
 # Mods, saved state and language packs are not needed by the server.
 $skip = '^(citadel_[a-z]+\\|citadel\\(addons|deadworks_mods|deadworks_addons|practice_maps)\\|.*\.(log|mdmp|bak|soc)$|citadel\\(gameinfo\.gi|hero_presence_cache.*)$)'
@@ -22,6 +24,8 @@ if (-not (Test-Path "$dst\bin\win64\deadworks.exe")) {
     throw "Deadlock Practice needs $([Math]::Ceiling($need / 1GB)) GB free on drive $($here.Name). $(if (-not $shared) { "It needs far less on drive $($there.Name), where Deadlock is: move this folder there." })"
   }
 }
+# Sharing a file can still fail, and then it is copied. Never fill the drive that way.
+$disk = New-Object IO.DriveInfo ([IO.Path]::GetPathRoot($dst))
 $n = 0; $wanted = @{}
 foreach ($f in [IO.Directory]::EnumerateFiles($src, '*', 'AllDirectories')) {
   $rel = $f.Substring($src.Length + 1)
@@ -35,7 +39,10 @@ foreach ($f in [IO.Directory]::EnumerateFiles($src, '*', 'AllDirectories')) {
   if ($a.Length -gt 4MB) {
     try { [void](New-Item -ItemType HardLink -Path $b.FullName -Target $a.FullName); $linked = $true } catch { }
   }
-  if (-not $linked) { [IO.File]::Copy($a.FullName, $b.FullName, $true) }
+  if (-not $linked) {
+    if ($disk.AvailableFreeSpace -lt $a.Length + 1GB) { throw "Drive $($disk.Name) is almost full. Make room and try again." }
+    [IO.File]::Copy($a.FullName, $b.FullName, $true)
+  }
   $n++
 }
 # A game update can drop vpk parts; remove ours so old and new content never mix.

@@ -4,16 +4,26 @@
 # breaks the other. This swaps in the right lines for one session. Deadlock keeps the file locked while it runs, so it can
 # only be put back after Deadlock closes.
 
+# Swaps the whole file in one step, so a crash or power cut can never leave half a settings file (found by soma, 2026-12-28).
+function Set-GameInfo([string]$Citadel, [byte[]]$Bytes) {
+  $dir = "$Citadel\practice_maps"; [void][IO.Directory]::CreateDirectory($dir); $new = "$dir\gameinfo.new"
+  $f = [IO.File]::Create($new); try { $f.Write($Bytes, 0, $Bytes.Length); $f.Flush($true) } finally { $f.Close() }
+  [IO.File]::Replace($new, "$Citadel\gameinfo.gi", [NullString]::Value)
+}
+
 # Puts the player's own gameinfo.gi back. The backup is only deleted once that has worked. Returns whether it is done.
+# If the file is not ours anymore (another tool, or damage), it is left alone and the backup stays as gameinfo.kept-<time>, in $script:kept.
 function Restore-GameInfo([string]$Citadel, [string]$State, [int]$Seconds = 20) {
-  $gi = "$Citadel\gameinfo.gi"; $before = "$State\gameinfo.before"; $ours = "$State\gameinfo.ours"
+  $gi = "$Citadel\gameinfo.gi"; $before = "$State\gameinfo.before"; $ours = "$State\gameinfo.ours"; $script:kept = $null
   if ((Test-Path $before) -and (Test-Path $ours)) {
     $t = [Diagnostics.Stopwatch]::StartNew()
     while ($true) {
       try {
         # Only if it is still our version: another tool may have written its own since.
-        if ([IO.File]::ReadAllText($gi) -ne [IO.File]::ReadAllText($ours)) { break }
-        [IO.File]::WriteAllBytes($gi, [IO.File]::ReadAllBytes($before)); break
+        $now = [IO.File]::ReadAllText($gi)
+        if ($now -eq [IO.File]::ReadAllText($before)) { break } # already back
+        if ($now -ne [IO.File]::ReadAllText($ours)) { $k = "$State\gameinfo.kept-$(Get-Date -f yyyyMMdd-HHmmss)"; Copy-Item -LiteralPath $before $k -ErrorAction Stop; $script:kept = $k; break }
+        Set-GameInfo $Citadel ([IO.File]::ReadAllBytes($before)); break
       } catch { if ($t.Elapsed.TotalSeconds -ge $Seconds) { return $false }; Start-Sleep -Milliseconds 500 }
     }
   }
@@ -83,7 +93,7 @@ function Start-Client([string]$Citadel, [string]$State, [string[]]$Paths, [scrip
   [IO.File]::WriteAllBytes("$State\gameinfo.before", [IO.File]::ReadAllBytes($gi))
   [IO.File]::WriteAllText("$State\gameinfo.ours", $new)
   try {
-    [IO.File]::WriteAllText($gi, $new)
+    Set-GameInfo $Citadel ((New-Object Text.UTF8Encoding $false).GetBytes($new))
     & $Launch | Out-Null
     $t = [Diagnostics.Stopwatch]::StartNew()
     while (-not ($open = [bool](Get-Process $ProcessName -ErrorAction SilentlyContinue)) -and $t.Elapsed.TotalSeconds -lt $Timeout) { Start-Sleep -Milliseconds 500 }

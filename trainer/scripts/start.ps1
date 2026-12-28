@@ -43,7 +43,10 @@ function Open-Deadlock([string[]]$Paths, [string[]]$List, [string]$ByHand, [stri
 
 function Close-Practice {
   if (Get-Process deadlock -ErrorAction SilentlyContinue) { return }
-  if (Restore-GameInfo $citadel $state) { Write-Host '  Your normal Deadlock settings are back.' }
+  if (Restore-GameInfo $citadel $state) {
+    if ($script:kept) { Write-Host "  Another program changed Deadlock's settings file (gameinfo.gi) while you practiced, so it was left alone. Your old one is kept here: $script:kept" -ForegroundColor Yellow }
+    else { Write-Host '  Your normal Deadlock settings are back.' }
+  }
   else { Write-Host '  Your normal Deadlock settings could not be put back yet. Open this again once and it will be done.' -ForegroundColor Yellow }
 }
 

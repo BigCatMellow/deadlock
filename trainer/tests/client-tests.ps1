@@ -19,7 +19,10 @@ Check 'put back even if the launch fails' ([IO.File]::ReadAllText($gi) -eq $dmm)
 Check 'a game that never opens is reported' (-not (Start-Client $c $st @('citadel/x') { } 'no-such-game' 1))
 [void](Start-Client $c $st @('citadel/x') { [IO.File]::WriteAllText($gi, 'other tool') } $me)
 [void](Restore-GameInfo $c $st)
-Check 'a change by another tool is left alone' ([IO.File]::ReadAllText($gi) -eq 'other tool')
+Check 'a change by another tool is left alone, and the backup is kept' ([IO.File]::ReadAllText($gi) -eq 'other tool' -and $script:kept -and [IO.File]::ReadAllText($script:kept) -eq $dmm)
+$ErrorActionPreference = 'Continue'; $in = "$t\Deadlock"; [void](mkdir "$in\game\Practice\scripts" -Force); Copy-Item "$root\scripts\setup-server.ps1", "$root\scripts\common.ps1" "$in\game\Practice\scripts"
+$said = try { & "$in\game\Practice\scripts\setup-server.ps1" -Deadlock $in } catch { "$_" }
+Check 'inside the Deadlock folder it refuses to copy itself' ("$said" -match 'inside the Deadlock folder' -and -not (Test-Path "$in\game\Practice\server"))
 [IO.File]::WriteAllText($gi, $dmm); $ours = Get-GameInfoWith $dmm @('citadel/x'); [void](mkdir $st -Force)
 [IO.File]::WriteAllText("$st\gameinfo.before", $dmm); [IO.File]::WriteAllText("$st\gameinfo.ours", $ours); [IO.File]::WriteAllText($gi, $ours)
 [void](Restore-GameInfo $c $st)
