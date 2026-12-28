@@ -1,0 +1,82 @@
+# Practice app and Orb Arena: where we are
+
+Written 2026-12-28, last updated that day at the end of the afternoon, to pick up later. These are two separate projects next to this one. This page says what exists, what was decided and what is still open. The details are in each project's `AGENTS.md`.
+
+## Start here
+
+| What | Open it with | Folder |
+| --- | --- | --- |
+| Practice app | Desktop icon "Deadlock Practice NEW" | `Projects\_worktrees\deadlock-orb-trainer-next` (branch `next`) |
+| Orb Arena | Desktop icon "Orb Arena" | `Projects\deadlock-orb-arena` |
+
+**Next step:**
+1. Close and reopen "Deadlock Practice NEW" and click through the heroes. Write down every name that comes in too fast, too slow or wrong for the hero.
+2. Play the Orb Arena once and send a screenshot. As far as these notes know, nobody has seen it in the real game yet.
+
+## Decisions to keep
+
+- Keep working on "Deadlock Practice NEW". Leave the old main version alone (`Projects\deadlock-orb-trainer`). It has unsaved changes by soma: don't throw them away without asking.
+- The Orb Arena stays separate from the practice app for now.
+- Test little: one quick check for each change.
+- Ask soma for help on bigger work.
+- Everything must be big, simple, in plain words, and feel like Valve made it. Texts name the move, never the key.
+- Effects must fit the character. Simple flair in how the name comes in, not a big show: the ink and paper scraps looked great but were not on brand.
+- Everything must be crisp: real SVG shapes, no blur.
+- What matters most to practise: denying, saving bullets for the orbs, and not losing your own orbs.
+
+## The practice app
+
+**Practices**
+- All parts of the game: orbs and lanes, fighting, good choices, map and items, movement.
+- **Orb doors has two kinds.** "Doors that open" is the first one. In "Over the wall, nonstop" the doors stay shut and orbs float up behind them, until you stop. You said it works great.
+- Enemies can steal the Mid Boss crystals.
+
+**Popups in the game**
+- Every practice has the new look: a small card on the left, a cue under the health bar, and what went wrong beside the hero. You approved it.
+- "See the popups" shows all of them at once.
+
+**The app**
+- A real program with its own window frame and scroll bars.
+- Hero intros with voices, the hideout music, and hero plates that keep one size.
+- **Hero names:** each of the 44 heroes has their own way for the name to come in, made from their story and moves. Lash slams down, Bebop hooks his letters in, Rem nods off and wakes up. Soma made 21, Claude 23. Vindicta was the first and you approved it. The others wait for your look.
+- **What is picked** is a strip of worn paper with random torn edges, at its own small angle. The option buttons look like the side menu.
+- **Titles** are in capitals, in the side menu's font.
+- **PLAY DEADLOCK** opens the normal game, without any practice settings.
+- **The Companion** (this project's site) **and the Match App** each open in their own window. The picture fills the window up to the top edge, behind the minimize, maximize and close buttons. The Match App goes to the sideways screen.
+- A layout of its own for a sideways screen.
+
+**How to change it**
+1. Work in `Projects\_worktrees\deadlock-orb-trainer-modes` (branch `modes`) and commit there.
+2. In the `next` folder: `git merge --ff-only modes`.
+3. Copy changed files from `app\` to `program\resources\app\`.
+4. For C# changes: build, then run `scripts\setup-server.ps1` while no practice is running.
+5. Close the app and open it again.
+
+**Where the hero names are**
+- `app\names.js`: one small function for each hero, with one line that says what happens. The names in the file are the game's own (Grey Talon is `Orion`, Graves is `Necro`).
+- `mockups\hero-entrance\names.md`: soma's first list of ideas. `heroes-from-the-game.md`, next to it, has the role and story of every hero.
+- Look at one frozen moment, from the `modes` folder: `app\node_modules\electron\dist\electron.exe app --shot=x.png --view=pop --size=1600,980 --hero=Lash --at=1100`
+
+## The Orb Arena
+
+- Eight walls in a circle, three crate platforms and four brick pillars. Orbs float up behind any wall, nonstop.
+- It is not a real map file. A plugin builds it on an open spot of the normal map when it starts. Change the layout in `src\OrbArena\Layout.cs`.
+- A bot tested it: walls are solid, platforms can be stood on, and all orbs come up in sight.
+- Scores are not saved.
+
+## Still open
+
+- **Orb Arena:** does it look right, is the circle the right size, and are orbs from all sides fun?
+- **Hero names:** the speed and feel. They were only checked as frozen pictures, and in a hidden copy of the app where each one ended on the right lettering.
+- **PLAY DEADLOCK:** does it really open the game? It was tested up to that point only.
+- **Companion and Match App windows:** do they look right on your screens?
+- **Match App:** does its window stay in place while Deadlock runs?
+- **"Fight or run?":** is there enough time to read the text at the top?
+
+## Ideas for later
+
+- Your ArtCraft apps can make effects for the app: a sweep over PLAY, a living background, a stamp for a new best score.
+- A "Read about Haze" button in the app that opens that hero's page in the Companion.
+- A short pause now and then in nonstop, to reload.
+- For the arena: a rival, saved scores, more layouts, or a place in the practice app.
+- A real map file. It needs the fan-made mapping tools ([CSDK 12](https://deadlockmodding.pages.dev/modding-tools/csdk-12)) and a second copy of the game files. Not started.
