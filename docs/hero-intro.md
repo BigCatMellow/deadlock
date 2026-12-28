@@ -32,6 +32,7 @@ of backdrop, and the full background art then builds behind it as usual.
 | Path | Role |
 |---|---|
 | `src/features/hero-intro.js` | Trigger, decision, artwork preload, animation, cleanup, setting |
+| `src/features/hero-names.js` | How each hero's name comes in, one move per hero. An exact copy of the practice app's (`trainer/app/names.js`); `tests/check.py` compares them |
 | `src/features/hero-intro.css` | Splash composition, desktop and mobile |
 | `src/features/usability.js` | One hook line: adds the *Introduction animations* switch to Settings |
 | `src/index.html` | Include block only (stylesheet in head, script after feedback polish) |
@@ -54,10 +55,10 @@ of backdrop, and the full background art then builds behind it as usual.
 |---|---|---|
 | A — Entrance | 0–600 ms | The character arrives **alone**, sweeping left to right across the dimmed page to its place on the right |
 | B — Build | 450–1150 ms | The dark ground grows out from behind the character (circle reveal), then the game's background art slides and settles in behind them |
-| B — Name | 1000–1400 ms | The official name logo wipes in, left to right |
-| B — Hold | to 2100 ms | Settled splash card |
-| C — Exit | 2100–3310 ms | Reverse of the build: the logo wipes out, the background art recedes, the ground shrinks back into the character. Then the character **bounces out**: a small wind-up to the left, then off to the right |
-| D — Completion | 3310 ms | Layer removed; a cap removes it 300 ms after the sequence should end (timed from the first animation frame), with an absolute backstop 1.5 s after that |
+| B — Name | 850–1840 ms | The name comes in the hero's own way (owner, 2026-12-28); then the untouched logo takes over. If the letters can't be read, the logo wipes in, 1000–1400 ms |
+| B — Hold | to 2300 ms | Settled splash card |
+| C — Exit | 2300–3510 ms | Reverse of the build: the logo wipes out, the background art recedes, the ground shrinks back into the character. Then the character **bounces out**: a small wind-up to the left, then off to the right |
+| D — Completion | 3510 ms | Layer removed; a cap removes it 300 ms after the sequence should end (timed from the first animation frame), with an absolute backstop 1.5 s after that |
 
 Stage B timings live in the `STEPS` table and stage C timings in the `EXIT` table in `hero-intro.js`, for tuning. The owner lifted the
 earlier 1.5 s limit; the hold gives the name time to read.

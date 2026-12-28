@@ -14,7 +14,7 @@
   const STEPS = { scrim: [300, 900], backdrop: [450, 1050], scene: [600, 1150], name: [1000, 1400] };
   // Stage C start/end, ms from the end of the hold. figure: [wind-up, leave, gone].
   const EXIT = { name: [0, 320], scene: [240, 620], backdrop: [420, 880], figure: [760, 910, 1210], pull: '-3.5vw' };
-  const TIMING = { enter: 600, reveal: 1500, dismiss: 180, intent: 600 };
+  const TIMING = { enter: 600, reveal: 1700, dismiss: 180, intent: 600 };
   TIMING.exit = EXIT.figure[2];
   TIMING.total = TIMING.enter + TIMING.reveal + TIMING.exit;
   TIMING.cap = TIMING.total + 1500; // absolute backstop; the main cap runs from the animation's real start
@@ -161,13 +161,15 @@
     if (!cfg) return null;
     const have = art.get(n);
     if (have && have.state !== 'failed') return have.promise;
-    const entry = { state: 'loading', url: null, full: null, scene: null, mark: null };
+    const entry = { state: 'loading', url: null, full: null, scene: null, mark: null, letters: null };
     entry.promise = (async () => {
       // Full-body figure first (owner, 2026-12-21: no cut-off wings or legs); the waist-up
       // cutout stays as the fallback and for close-ups (Build planner name plate, HEADS).
       const [url, full, scene, mark] = await Promise.all([
         first(sources('intro:' + n, cfg.src)), first(sources('fullbody:' + n, cfg.full)), first(sources('intro-scene:' + n, cfg.scene)), first([svgData('intro-name:' + n), ...sources('intro-name:' + n, cfg.mark)])]);
-      Object.assign(entry, { url, full, scene, mark, state: url || full ? 'ready' : 'failed' });
+      // The logo as elements too, so its letters can move (hero-names.js).
+      const letters = mark ? await root.HeroNames?.load(mark) || null : null;
+      Object.assign(entry, { url, full, scene, mark, letters, state: url || full ? 'ready' : 'failed' });
       return !!(url || full);
     })();
     art.set(n, entry);
@@ -204,6 +206,7 @@
     const a = active;
     if (!a || a.leaving) return;
     a.leaving = true;
+    a.letters?.remove();
     a.root.style.pointerEvents = 'none';
     const panel = a.root.querySelector('.dc-intro-panel'), scrim = a.root.querySelector('.dc-intro-scrim');
     const from = getComputedStyle(panel).transform, fade = getComputedStyle(scrim).opacity;
@@ -299,10 +302,20 @@
       { offset: 0, ...sceneOff }, { offset: k(S.scene[0]), ...sceneOff, easing: out },
       { offset: k(S.scene[1]), ...sceneOn }, { offset: x(C.scene[0]), ...sceneOn, easing: back },
       { offset: x(C.scene[1]), ...sceneOff }, { offset: 1, ...sceneOff }]);
-    // Then the name logo wipes in, left to right; on exit it wipes back out.
+    // Then the name comes in the hero's own way (hero-names.js), and the untouched logo takes over
+    // once it has landed. Without that, the logo wipes in, left to right. On exit it wipes back out.
+    const own = entry.letters && root.HeroNames?.enter(n, entry.letters, parts.name);
+    let tagsAt = S.name[1] - 100;
     const nameOff = { clipPath: 'inset(-10% 100% -10% 0)', transform: 'translate3d(-28px,0,0)' };
     const nameOn = { clipPath: 'inset(-10% -2% -10% 0)', transform: 'translate3d(0,0,0)' };
-    run(parts.name, [
+    if (own) {
+      a.anims.push(...own.anims); a.letters = own.svg; tagsAt = Math.max(tagsAt, own.land - 150);
+      const L = k(own.land), gone = k(own.land + 40), hid = { ...nameOn, opacity: 0 }, on = { ...nameOn, opacity: 1 }, off = { ...nameOff, opacity: 1 };
+      run(own.svg, [{ offset: 0, opacity: 1 }, { offset: gone, opacity: 1 }, { offset: gone, opacity: 0 }, { offset: 1, opacity: 0 }]);
+      run(parts.name, [
+        { offset: 0, ...hid }, { offset: L, ...hid }, { offset: L, ...on }, { offset: x(C.name[0]), ...on, easing: back },
+        { offset: x(C.name[1]), ...off }, { offset: 1, ...off }]);
+    } else run(parts.name, [
       { offset: 0, ...nameOff }, { offset: k(S.name[0]), ...nameOff, easing: out },
       { offset: k(S.name[1]), ...nameOn }, { offset: x(C.name[0]), ...nameOn, easing: back },
       { offset: x(C.name[1]), ...nameOff }, { offset: 1, ...nameOff }]);
@@ -310,8 +323,8 @@
     if (parts.tags) {
       const tagOff = { opacity: 0, transform: 'translate3d(0,10px,0) scale(1.15)' }, tagOn = { opacity: 1, transform: 'translate3d(0,0,0) scale(1)' };
       run(parts.tags, [
-        { offset: 0, ...tagOff }, { offset: k(S.name[1] - 100), ...tagOff, easing: 'cubic-bezier(.2,1.4,.4,1)' },
-        { offset: k(S.name[1] + 180), ...tagOn }, { offset: x(C.name[0]), ...tagOn, easing: back },
+        { offset: 0, ...tagOff }, { offset: k(tagsAt), ...tagOff, easing: 'cubic-bezier(.2,1.4,.4,1)' },
+        { offset: k(tagsAt + 280), ...tagOn }, { offset: x(C.name[0]), ...tagOn, easing: back },
         { offset: x(C.name[1]), ...tagOff }, { offset: 1, ...tagOff }]);
     }
     lead.finished.then(() => { if (active === a) finish('complete'); }, () => {});
