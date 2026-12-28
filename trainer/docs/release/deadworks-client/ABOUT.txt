@@ -1,0 +1,8 @@
+pak01_dir.vpk is the client add-on of Deadworks (version 9), unchanged.
+It draws the words and cards of this app in Deadlock.
+
+Made by Deadworks: https://github.com/Deadworks-net/deadworks
+Source: https://github.com/Deadworks-net/deadworks/tree/190e0d80173f37a1bed19603ab50813e0a648afe/client-bootstrap
+
+panorama/scripts/dw_addon.js and panorama/scripts/dw_bootstrap.js are under the GNU GPL 3 (LICENSE-GPL-3.txt).
+The rest is under the MIT license (LICENSE-MIT.txt).

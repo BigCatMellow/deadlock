@@ -1,0 +1,13 @@
+/* Goes into the user's two sites (sites.js): they fill the whole window, our see-through title bar (34 px) lies on top, so only what has to stay free of it moves down (user, 2026-12-28). */
+html::-webkit-scrollbar-track{margin-top:36px}
+
+/* companion */
+.ux-sidebar-layout #nav .ux-sidebar-brand{margin-top:24px}
+.ux-sidebar-layout #workspace{padding-top:46px!important}
+.ux-sidebar-layout #heroes #heroFilters,.ux-sidebar-layout #items .stickyfilters{top:34px!important}
+
+/* match app: it draws in a page of 1080 wide and scales that (fit in its js/app.js), so 34 px of ours is --bar there */
+.app.bg{--bar:calc(34px / min(100vw / 1080px, 100vh / 1740px))}
+.app>div[style*="0px 0px 124px"][style*="padding"]{padding-top:calc(var(--bar) + 8px)!important}
+.app>div[style*="0px 0px 124px"]>div:first-child>div[style*="top: 24px"][style*="right: 24px"]{top:calc(var(--bar) + 10px)!important}
+.app>div[style*="right: 24px"][style*="top: 100px"]{top:calc(var(--bar) + 86px)!important}
