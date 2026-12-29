@@ -72,11 +72,14 @@ async function outlined(p, sel, tag, what) {
     await open('items'); await needGrid(p, '#items', `${tag} Items`, desk);
     // Approved 2026-12-16: on phones Filter by need is a compact 4 x 2 block (no sideways scroll, no kicker on Items).
     if (!desk) { const cols = await p.evaluate(() => new Set([...document.querySelectorAll('#items .lab-need')].map(b => Math.round(b.getBoundingClientRect().left))).size); check(cols === 4, `${tag} Items need filters 4 per row (${cols})`); }
-    await open('hero/wraith/builds'); await needGrid(p, '.qb-root', `${tag} Quick Buy`, desk);
-    await outlined(p, '.qb-root .lab-im-face img, .mb-slot.is-on img', tag, 'Quick Buy enemies');
+    // Owner, 2026-12-29: the Companion is for building, the Match App for playing. No Quick Buy tab; old links open the Build tab with the saved list.
+    await p.evaluate(() => localStorage.setItem('deadlock-quick-buy-v1', JSON.stringify({ haze: ['Extra Health', 'Burst Fire'] })));
+    await open('home'); await p.reload(); await open('hero/haze/builds');
+    { const r = await p.evaluate(() => ({ hash: location.hash, names: [...document.querySelectorAll('.bp-order-list [data-bp-name]')].map(e => e.dataset.bpName).join(), ready: !!document.querySelector('.mb-link.is-ready') }));
+      check(r.hash === '#hero/haze/planner' && r.names === 'Extra Health,Burst Fire' && r.ready, `${tag} an old Quick Buy link opens the Build tab with that list, ready in the Match App (${JSON.stringify(r)})`); }
+    await open('hero/wraith/planner'); await outlined(p, '.mb-slot.is-on img', tag, 'Build tab enemies');
     // Approved 2026-12-16: minimap hero heads 15% bigger everywhere (enemy slot faces 46px box -> about 55px on screen).
-    { const w = await p.evaluate(() => Math.round(document.querySelector('.qb-root .mb-slot.is-on')?.getBoundingClientRect().width || 0)); check(w >= 52, `${tag} Quick Buy enemy faces are the bigger size (${w}px)`); }
-    check(await p.locator('[data-tab="builds"]').first().innerText().then(t => /quick buy/i.test(t)).catch(() => false), `${tag} hero tab says Quick Buy`);
+    { const w = await p.evaluate(() => Math.round(document.querySelector('.qb-root .mb-slot.is-on')?.getBoundingClientRect().width || 0)); check(w >= 52, `${tag} Build tab enemy faces are the bigger size (${w}px)`); }
 
     // Approved 2026-12-16: Heroes has no search box, legend or Gallery/Index row; Filters sits on the title row; layout lives in the Filters dialog.
     { await open('heroes'); const r = await p.evaluate(() => ({ search: !!document.querySelector('#heroSearch')?.offsetParent, legend: document.querySelectorAll('.lab-mix-legend,.lab-roster-views').length,
@@ -89,9 +92,9 @@ async function outlined(p, sel, tag, what) {
       check(!r.inner, `${tag} Learn contents have no inner scroll`);
       if (!desk) check(!r.open && /^01 · /.test(r.cur), `${tag} Learn contents closed on phone, naming the lesson (${JSON.stringify(r)})`); }
     await open('compare'); await p.locator('#compare .ux-cmp-name.is-left').click(); await plates(p, tag, 'Compare');
-    // Approved 2026-12-16: the Build planner is each hero's Build tab (Abilities | Build | Quick Buy | Overview); old #builder links land there.
+    // Approved 2026-12-16: the Build planner is each hero's Build tab (Abilities | How to play | Build | Overview); old #builder links land there.
     await open('hero/wraith/planner'); check(/#hero\/wraith\/planner$/.test(p.url()) && await p.locator('#profile #builder .bp-root').count() === 1, `${tag} #builder/wraith opens Wraith's Build tab (${p.url()})`);
-    check(JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('#profileContent > .tabbar [data-tab]')].map(b => b.textContent.trim()))) === JSON.stringify(['Abilities', 'How to play', 'Build', 'Quick Buy', 'Overview']), `${tag} hero tabs are Abilities, How to play, Build, Quick Buy, Overview`);
+    check(JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('#profileContent > .tabbar [data-tab]')].map(b => b.textContent.trim()))) === JSON.stringify(['Abilities', 'How to play', 'Build', 'Overview']), `${tag} hero tabs are Abilities, How to play, Build, Overview`);
     check(await p.locator('#nav a[data-nav="builder"]').count() === 0, `${tag} no Build planner entry in the sidebar`);
     await p.locator('#profileContent > .tabbar [data-tab="play"]').click();
     await p.locator('.play-tips li').first().waitFor();
@@ -105,21 +108,21 @@ async function outlined(p, sel, tag, what) {
     // Approved 2026-12-16: sticky hero bar (name plate + the hero tabs) appears once the portrait card scrolls away, on every hero tab.
     { const st = () => p.evaluate(() => { const b = document.querySelector('.lab-hero-sticky'), r = b?.getBoundingClientRect(), s = b && getComputedStyle(b);
         return { on: !!b && s.visibility === 'visible' && +s.opacity > 0.9, top: Math.round(r?.top ?? -1), plate: !!b?.querySelector('.lab-plate .lab-plate-closeup'), tabs: [...(b?.querySelectorAll('[data-tab]') || [])].map(t => t.textContent.trim()) }; });
-      for (const t of ['abilities', 'builds', 'planner']) {
+      for (const t of ['abilities', 'overview', 'planner']) {
         await open('hero/wraith/' + t); await p.evaluate(() => { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; }); await p.waitForTimeout(400);
         const top = await st(); check(!top.on, `${tag} ${t}: no sticky bar while the portrait card shows`);
         await p.evaluate(() => { document.scrollingElement.scrollTo(0, 1e6); document.body.scrollTo(0, 1e6); }); await p.waitForTimeout(600);
                 const canScroll = await p.evaluate(() => { const h = document.querySelector('#profileContent > .profile-head').getBoundingClientRect(); return h.top < -h.height * 0.06; });
         if (!canScroll) continue; // page too short to scroll even a little of the card away
-        const r = await st(); check(r.on && r.top === 0 && r.plate && r.tabs.join() === 'Abilities,How to play,Build,Quick Buy,Overview', `${tag} ${t}: sticky name plate + tabs after scrolling (${JSON.stringify(r)})`);
+        const r = await st(); check(r.on && r.top === 0 && r.plate && r.tabs.join() === 'Abilities,How to play,Build,Overview', `${tag} ${t}: sticky name plate + tabs after scrolling (${JSON.stringify(r)})`);
       }
       // 2026-12-17 regression: on a big monitor the card never scrolls fully away; the bar must still appear.
-      if (desk) { await p.setViewportSize({ width: 2560, height: 1440 }); await open('hero/wraith/builds'); await p.evaluate(() => { document.scrollingElement.scrollTo(0, 1e6); document.body.scrollTo(0, 1e6); }); await p.waitForTimeout(600);
+      if (desk) { await p.setViewportSize({ width: 2560, height: 1440 }); await open('hero/wraith/overview'); await p.evaluate(() => { document.scrollingElement.scrollTo(0, 1e6); document.body.scrollTo(0, 1e6); }); await p.waitForTimeout(600);
         const big = await st(), part = await p.evaluate(() => { const h = document.querySelector('#profileContent > .profile-head').getBoundingClientRect(); return h.top < -h.height * 0.06; });
-        check(!part || big.on, `${tag} 2560px Quick Buy: sticky bar shows once the card is partly scrolled away (${JSON.stringify(big)})`);
+        check(!part || big.on, `${tag} 2560px Overview: sticky bar shows once the card is partly scrolled away (${JSON.stringify(big)})`);
         await p.setViewportSize({ width: w, height: h }); await open('hero/wraith/planner'); await p.evaluate(() => { document.scrollingElement.scrollTo(0, 1e6); document.body.scrollTo(0, 1e6); }); await p.waitForTimeout(600); }
-      await p.locator('.lab-hero-sticky [data-tab="builds"]').click(); await p.waitForTimeout(800);
-      check(/#hero\/wraith\/builds$/.test(p.url()) && await p.locator('#profileContent .lab-im-next').count() === 1, `${tag} sticky Quick Buy tab switches to Quick Buy`); }
+      await p.locator('.lab-hero-sticky [data-tab="overview"]').click(); await p.waitForTimeout(800);
+      check(/#hero\/wraith\/overview$/.test(p.url()) && await p.locator('#profileContent .vs-panel').count() === 1, `${tag} sticky Overview tab switches to Overview`); }
     await open('team'); await p.locator('#team .tb-strip').first().click(); await plates(p, tag, 'Team builder');
     // Approved 2026-12-14: hero choosers have no search box, and plates are big (desktop >=100px tall, phone one full-width plate per row).
     for (const [route, opener] of [['compare', '#compare .ux-cmp-name.is-left'], ['team', '#team .tb-strip']]) {
@@ -133,20 +136,18 @@ async function outlined(p, sel, tag, what) {
     }
     // Approved 2026-12-14: no filler instructions and no Play music button.
     const FILLER = /Tap heroes to select them|Tap one if you bought it|Nothing marked yet|Mark a purchase to see|Choose both teams to identify|Choose allies above|Choose enemies above|Banned heroes won|Pick a hero and build your list|Pick the opposing heroes to see|Spare copies for other matchups|Completion tracks reviewed|Item bonuses only|Choose by playstyle|How they play/;
-    for (const r of ['home', 'hero/wraith/builds', 'hero/wraith/planner', 'team', 'learn', 'compare']) {
+    for (const r of ['home', 'hero/wraith/planner', 'team', 'learn', 'compare']) {
       await open(r);
       const hit = await p.evaluate(src => { const re = new RegExp(src); const t = document.querySelector('.page:not([hidden])')?.innerText || ''; return (t.match(re) || [''])[0]; }, FILLER.source);
       check(!hit, `${tag} ${r}: no filler text ${hit}`);
     }
     // Approved 2026-12-14: Explore | Compare switch on Heroes and Compare. 2026-12-16: Items has no switch (planner moved to the hero page).
-    await open('items'); check(await p.locator('#items .lab-items-switch').count() === 0, `${tag} Items has no Explore/Build/Quick Buy switch`);
+    await open('items'); check(await p.locator('#items .lab-items-switch').count() === 0, `${tag} Items has no Explore/Build switch`);
     for (const [r, on] of [['heroes', 'Explore'], ['compare', 'Compare']]) {
       await open(r);
       const sw = await p.evaluate(() => { const s = document.querySelector('.page:not([hidden]) .lab-items-switch'); return s && s.offsetParent ? [...s.querySelectorAll('button')].map(b => b.textContent + ':' + b.getAttribute('aria-pressed')) : null; });
       check(sw && sw.length >= 2 && sw.includes(on + ':true'), `${tag} ${r}: Explore switch, ${on} on (${sw})`);
     }
-    // Approved 2026-12-15: the hero Quick Buy tab has no second Explore | Build | Quick Buy row (hero tabs already hold it).
-    await open('hero/wraith/builds'); check(await p.evaluate(() => [...document.querySelectorAll('#profile .lab-items-switch')].filter(s => s.offsetParent).length === 0), `${tag} hero Quick Buy tab has no second switch row`);
     // Approved 2026-12-15: a need filter on Items keeps the icon cards (no description rows, no extra heading).
     await open('items'); await p.locator('#items .lab-need', { hasText: 'Kill tanks' }).click(); await p.waitForTimeout(600);
     { const r = await p.evaluate(() => ({ cards: document.querySelectorAll('#itemGrid .ux-shop-tile').length, eff: document.querySelectorAll('#itemGrid .lab-item-effect').length, rows: document.getElementById('itemGrid').classList.contains('lab-problem-view'), ctx: [...document.querySelectorAll('#items .lab-problem-context, #items [class*=problem]')].filter(e => e.offsetParent && e.id !== 'itemGrid').length }));
@@ -260,8 +261,8 @@ async function outlined(p, sel, tag, what) {
     // Since 2026-12-21 every hero opens as the full-page poster, which stands in for the portrait card on every tab.
     const head = async r => { await open(r); return p.evaluate(() => { const ps = document.querySelector('#profile .hp-poster'); const h = ps || document.querySelector('#profile .profile-head'), a = ps ? ps.querySelector('.hp-art') : h?.querySelector(':scope > .hero-art.large');
       return { h: Math.round(h?.getBoundingClientRect().height || 0), art: Math.round(a?.getBoundingClientRect().width || 0) }; }); };
-    const ha = await head('hero/wraith/abilities'), hb = await head('hero/wraith/builds'), hc = await head('hero/wraith/planner');
-    check(ha.art > 0 && Math.abs(ha.art - hb.art) <= 2 && Math.abs(ha.h - hb.h) <= 4, `${tag} hero header matches on Abilities and Quick Buy (${JSON.stringify([ha, hb])})`);
+    const ha = await head('hero/wraith/abilities'), hb = await head('hero/wraith/overview'), hc = await head('hero/wraith/planner');
+    check(ha.art > 0 && Math.abs(ha.art - hb.art) <= 2 && Math.abs(ha.h - hb.h) <= 4, `${tag} hero header matches on Abilities and Overview (${JSON.stringify([ha, hb])})`);
     check(Math.abs(ha.art - hc.art) <= 2 && Math.abs(ha.h - hc.h) <= 4, `${tag} hero header matches on Abilities and Build (${JSON.stringify([ha, hc])})`);
     // Approved 2026-12-16 (final): Build tab keeps the portrait card, no medium banner.
     check(hc.art > 0, `${tag} Build tab shows the same hero header as other tabs (${JSON.stringify(hc)})`);
@@ -285,11 +286,11 @@ async function outlined(p, sel, tag, what) {
     if (sd) check(!sd.hint && sd.x, `${tag} search has no hint line and a ✕ close (${JSON.stringify(sd)})`);
     await p.keyboard.press('Escape');
 
-    // Approved 2026-12-15: Quick build in Quick Buy — shared dialog, Play for segments, Counter need grid,
+    // Approved 2026-12-15, on the Build tab since 2026-12-29: Quick build — shared dialog, Play for segments, Counter need grid,
     // outlined enemy heads; every result is saved as a named build; Save and use offers Undo.
-    await open('hero/wraith/builds');
-    const qbBtn = p.locator('#profile .lab-im-quick');
-    check(await qbBtn.count() === 1, `${tag} Quick Buy has a Quick build button`);
+    await open('hero/wraith/planner');
+    const qbBtn = p.locator('#profile .bp-quick');
+    check(await qbBtn.count() === 1, `${tag} the Build tab has a Quick build button`);
     if (await qbBtn.count()) {
       await qbBtn.click(); await p.waitForSelector('#ux-quickbuild[open]', { timeout: 5000 }).catch(() => {});
       const qs = await p.evaluate(() => { const d = document.getElementById('ux-quickbuild');
@@ -307,10 +308,10 @@ async function outlined(p, sel, tag, what) {
       await p.locator('#ux-quickbuild button', { hasText: 'Save and use' }).click(); await p.waitForTimeout(500);
       const after = await p.evaluate(() => { const b = window.CompanionBuildPlanner.builds('wraith')[0];
         return { name: b?.name || '', same: JSON.stringify(b?.items) === JSON.stringify(window.CompanionQuickBuy.plan(heroes.find(h => h.id === 'wraith'))) }; });
-      check(/^Quick: .*Kill tanks/.test(after.name) && after.same, `${tag} Save and use saves a named build and sets Quick Buy (${JSON.stringify(after)})`);
+      check(/^Quick: .*Kill tanks/.test(after.name) && after.same, `${tag} Save and use saves a named build and makes it your build (${JSON.stringify(after)})`);
       const undo = p.locator('.dc-toast button, [class*=toast] button', { hasText: 'Undo' }).first();
       if (await undo.count()) { await undo.click(); await p.waitForTimeout(400);
-        check(await p.evaluate(() => JSON.stringify(window.CompanionQuickBuy.plan(heroes.find(h => h.id === 'wraith')))) === prev, `${tag} Undo restores the previous Quick Buy`); }
+        check(await p.evaluate(() => JSON.stringify(window.CompanionQuickBuy.plan(heroes.find(h => h.id === 'wraith')))) === prev, `${tag} Undo restores the previous build`); }
       else check(false, `${tag} Save and use offers Undo`);
     }
 

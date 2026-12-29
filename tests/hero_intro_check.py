@@ -87,7 +87,7 @@ def run(width, height, browser):
 
     # 2. Subpages and the current hero never replay it.
     n = starts()
-    for tab in ("abilities", "builds", "overview"):
+    for tab in ("abilities", "planner", "overview"):
         page.locator(f'[data-tab="{tab}"]').first.click()
         page.wait_for_timeout(60)
     page.evaluate("""() => { const b = document.querySelector('#profile [data-go^="hero/warden"]');
@@ -176,7 +176,7 @@ def run(width, height, browser):
     page.evaluate("state.reduceMotion=false; applyTheme(); persist()")
 
     # 10. Existing navigation still works on every main route.
-    for route in ("home", "heroes", "items", "compare", "tracker", "learn", "hero/wraith/builds"):
+    for route in ("home", "heroes", "items", "compare", "tracker", "learn", "hero/wraith/planner"):
         page.evaluate("(r)=>go(r)", route)
         page.wait_for_timeout(80)
         expected = "profile" if route.startswith("hero/") else route

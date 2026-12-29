@@ -50,8 +50,8 @@
     });
   };
   const backupLine=()=>{
-    let marks=0;try{marks=Object.values(window.companionMatchData?.get()||{}).reduce((a,v)=>a+v.length,0)}catch{}
-    return ['Favorites '+(state.favorites?.length||0),'Playtests '+state.trials.length,'Marked items '+marks,'Chapters read '+(state.readChapters?.length||0)].join('. ')+'.';
+    let builds=0;try{builds=Object.keys(window.companionMatchData?.backupQueue()||{}).length}catch{}
+    return ['Favorites '+(state.favorites?.length||0),'Playtests '+state.trials.length,'Builds '+builds,'Chapters read '+(state.readChapters?.length||0)].join('. ')+'.';
   };
   window.CompanionFeedback={
     canUndo:()=>typeof window.dcToast==='function',
@@ -74,11 +74,6 @@
       if(host){const [label,run]=emptyActions[host];e.append(button(label,'pol-empty-act',run))}
     });
   }
-  document.addEventListener('companion:owned',e=>{
-    const d=e.detail||{};// Phone: it covers the next card, and "Undo last" stays on that card.
-    toast({key:'owned',ms:innerWidth<=760?2500:0,title:d.name,sub:(d.owned?'Bought':'Undone')+' · '+d.done+' of '+d.total,img:d.img,icon:d.owned?'✓':'○',stamp:d.owned?{text:'Bought',ink:'var(--green)'}:undefined,action:d.owned&&typeof d.undo==='function'?{label:'Undo',run:d.undo}:undefined});
-    if(d.owned&&d.total&&d.done===d.total)window.dcMilestone({count:d.done+'/'+d.total,unit:'Items',deco:d.heroName,title:'Build complete',body:'Every item in this build is bought.'});
-  });
   let lastRead=null,learnState=state;
   function learnCount(){
     const toc=document.querySelector('.zip-toc');if(!toc)return;

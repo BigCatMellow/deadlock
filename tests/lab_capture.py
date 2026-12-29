@@ -18,7 +18,7 @@ ROUTES = [
     ("heroes", "heroes"),
     ("hero/wraith/overview", "profile"),
     ("hero/wraith/abilities", "profile"),
-    ("hero/wraith/builds", "profile"),
+    ("hero/wraith/planner", "profile"),
     ("items", "items"),
     ("team", "team"),
     ("compare", "compare"),
@@ -70,7 +70,7 @@ def main():
                             page.wait_for_function("Boolean(window.CompanionUX)")
                             if route=="team":
                                 page.evaluate("CompanionThreats.setTeam(['haze','warden','abrams']);CompanionTeamBuilder.render()")
-                            elif route=="hero/wraith/builds":
+                            elif route=="hero/wraith/planner":
                                 page.evaluate("CompanionThreats.setTeam(['haze','warden','abrams']);companionMatchData.set({}, {})")
                             elif route=="items":
                                 page.locator("#itemFilterToggle").wait_for()

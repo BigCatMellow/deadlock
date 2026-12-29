@@ -121,13 +121,11 @@ for feature in ("learn-content", "learn-handbook"):
 
 # Match build tracker: compile and test the real hero shortlists.
 match_build = SRC / "features" / "match-build.js"
-check(match_build.is_file() and 'features/match-build.js" data-fx-src' in html, "match tracker included")
+check(match_build.is_file() and 'features/match-build.js" data-fx-src' in html, "saved builds included")
 if match_build.is_file():
     js = match_build.read_text(encoding="utf-8")
-    check(not re.search(r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(", js), "match tracker makes no network calls")
-    check("dataset.fx = 'match-build'" in js, "match tracker nodes marked for offline export")
-    check('label input[type="checkbox"]' in companion_css and "min-height:18px;max-width:18px;margin:0;padding:0" in companion_css, "hide owned checkbox overrides global input sizing")
-    check("inset:21px;background:var(--surface2)" in companion_css and "inset:7px;border-radius:50%" in companion_css, "build chart outer ring is three times the inner ring")
+    check(not re.search(r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(", js), "saved builds make no network calls")
+    check("dataset.fx = 'match-build'" in js, "saved build nodes marked for offline export")
     check(js.replace("</script", "<\\/script") in (ROOT / "dist" / "Deadlock_Companion.html").read_text(encoding="utf-8"), "standalone includes current match tracker")
     if node:
         r = subprocess.run([node, str(ROOT / "tests" / "match-build.test.js")], capture_output=True, text=True)
@@ -306,7 +304,8 @@ if fs.is_file():
 # Builds: answer to the enemy team.
 ta = SRC / "features" / "threat-answer.js"
 check(ta.is_file() and 'features/threat-answer.js" data-fx-src' in html and html.index('features/threat-answer.js"') < html.index('features/match-build.js"'), "threat answer included before the match build")
-check("['abilities','play','planner','builds','overview']" in html and "Adapt to opponents" not in html, "hero tabs are Abilities, How to play, Build (planner), Quick Buy, Overview (Counters folded into Quick Buy)")
+check("['abilities','play','planner','overview']" in html and "Adapt to opponents" not in html, "hero tabs are Abilities, How to play, Build, Overview (playing a match is the Match App's job)")
+check("(tab==='builds'||tab==='counters')){location.replace('#hero/'+id+'/planner')" in html, "old Quick Buy and Counters links open the Build tab")
 if ta.is_file() and node:
     r = subprocess.run([node, "--check", str(ta)], capture_output=True, text=True)
     check(r.returncode == 0, "threat answer parses " + r.stderr.strip()[:200])

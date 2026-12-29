@@ -373,7 +373,7 @@
     builder.append(node('span','bp-builder-box'),node('span','bp-builder-text','Build mode'));
     builder.title = 'On: tap items to add or remove them. Off: tap to see what an item does.';
     builder.hidden = mouse;
-    // Same look as Filter by need (Items, Quick Buy); its own categories and behaviour (owner decision 2026-12-15).
+    // Same look as Filter by need (Items); its own categories and behaviour (owner decision 2026-12-15).
     const group = node('div','lab-needs bp-goals');
     group.setAttribute('role','group');
     group.setAttribute('aria-label','Build goal');
@@ -405,7 +405,7 @@
     layout.append(order,aside);
     const workbench=node('div','lab-planner-workbench');
     workbench.append(layout,browser);
-    const guide=node('p','lab-planner-guide','Save your draft to make it this hero’s Quick Buy. Purchases marked in a match stay separate.');
+    const guide=node('p','lab-planner-guide','Save for match, and this build waits for you in the Match App.');
     // The page header already explains saving; no second "Your list" heading.
     box.append(counter,workbench,status);
 
@@ -442,9 +442,10 @@
       refresh();
       announce(message);
     }
+    const added = name => document.dispatchEvent(new CustomEvent('companion:added',{detail:{name}}));
     const toggleItem = name => saved.order.includes(name)
       ? changeOrder(saved.order.filter(item=>item!==name),name+' removed from the build.')
-      : changeOrder([...saved.order,name],name+' added to the build at position '+(saved.order.length+1)+'.');
+      : (added(name),changeOrder([...saved.order,name],name+' added to the build at position '+(saved.order.length+1)+'.'));
     const shopTile = name => [...shop.querySelectorAll('.ux-shop-tile')].find(t=>t.dataset.itemTip===name);
 
     // Light up an item's connections in the shop, like the Items tab. The panel carries
@@ -637,7 +638,7 @@
         name.append(threats.icon(row.id),document.createTextNode(row.name));
         const chosen = row.items.find(item=>saved.order.includes(item));
         threat.dataset.covered = String(Boolean(chosen));
-        // Who brings it: outlined minimap heads, like Quick Buy and Team (names stay for screen readers).
+        // Who brings it: outlined minimap heads, like Team (names stay for screen readers).
         const who = node('p','qb-note bp-threat-who');
         who.setAttribute('aria-label',row.from.map(id=>H.get(id).name).join(', '));
         row.from.forEach(id=>{const f=threats.face?.(id,'mb-face bp-face');if(f){f.title=H.get(id).name;who.append(f)}});
@@ -666,7 +667,7 @@
       const start = node('select','bp-start');
       start.setAttribute('aria-label','Start build from');
       start.add(new Option('Start from…',''));
-      start.add(new Option('Current Quick Buy','queue'));
+      start.add(new Option('Saved build','queue'));
       start.add(new Option(hero.name+' guide build','guide'));
       for (const [key,label] of styles) start.add(new Option(label,'style:'+key));
       const popular = metaBuilds(hero.id);
@@ -751,7 +752,8 @@
       undo.disabled = !saved.history.length;
       const clear = command('Clear build',()=>changeOrder([],'Build cleared. Undo is available.'),'','Clear build');
       clear.disabled = !saved.order.length;
-      actions.append(startOptions(),undo,clear);
+      const quick = command('Quick build',()=>window.CompanionQuickBuy.quickBuild(hero,quick),'bp-quick','Quick build: popular builds, or one made for you');
+      actions.append(quick,startOptions(),undo,clear);
       const head = node('div','bp-order-head');
       head.append(node('h3','qb-title','Your build'),actions);
       order.replaceChildren(link,head);
@@ -1040,10 +1042,10 @@
     window.CompanionQuickBuy?.tellMatchApp();
     drafts.clear();
   }
-  // ---- Quick build (owner request 2026-12-15): Quick Buy's one-sheet build maker.
+  // ---- Quick build (owner request 2026-12-15): the one-sheet build maker, opened from the Build tab.
   // Starts from the hero's guide build, leans it toward the chosen style, slots in items for the
   // chosen needs and the enemy team's top threats, keeps what's bought, and orders by tier.
-  // Every quick build is saved as a named build, so the current Quick Buy is never lost.
+  // Every quick build is saved as a named build, so nothing is ever lost.
   const QUICK_STYLES = [['balanced','Balanced',null],['weapon','Damage','Orange'],['spirit','Abilities','Purple'],['vitality','Survival','Green']];
   const QUICK_SIZE = 14;
   function quickBuild(hero, {style = 'balanced', needs = [], owned = []} = {}) {
@@ -1087,5 +1089,8 @@
     const next = [{name: label, items: list}, ...builds.filter(build => build.name !== label)];
     persist(heroId, {builds: next.slice(0, 12).map(build => ({name: build.name, items: toIds(build.items)}))});
   }
-  window.CompanionBuildPlanner = {render, backup, restore, quickBuild, quickName, saveBuild, builds: savedBuilds, metaBuilds, metaInfo: () => META && {source: META.source, fetchedOn: META.fetchedOn}, QUICK_STYLES};
+  // What you are changing on the Build tab and have not saved yet (null when there is nothing).
+  const draft = heroId => { const names = toNames(entry(heroId).draft); return names && [...names]; };
+  function setDraft(heroId, names) { drafts.delete(heroId); persist(heroId, {draft: names ? toIds(names) : undefined}); }
+  window.CompanionBuildPlanner = {render, draft, setDraft, backup, restore, quickBuild, quickName, saveBuild, builds: savedBuilds, metaBuilds, metaInfo: () => META && {source: META.source, fetchedOn: META.fetchedOn}, QUICK_STYLES};
 })();

@@ -1,12 +1,12 @@
 /* Build planner, on each hero's page (#hero/<id>/planner, the "Build" tab; owner decision 2026-12-16).
-   Build the list from the shop and save it: saving makes it that hero's Quick Buy (the next tab).
+   Build the list from the shop and save it: saving puts it in the Match App.
    The hero page's own header names the hero, so the planner has no title or hero picker of its own.
-   The planner itself is build-planner.js; Quick Buy storage stays in match-build.js.
+   The planner itself is build-planner.js; the saved builds are kept by match-build.js.
    Old #builder/<id> links are sent here by route() in index.html. */
 (() => {
   'use strict';
   const host = () => document.getElementById('builder');
-  let fresh = ''; // hero whose planner should open on the current Quick Buy (from "Edit order")
+  let fresh = ''; // hero whose planner should open on the saved build, without the draft
   let mounted = null;
 
   function node(tag, cls = '', text) {
@@ -47,7 +47,7 @@
   let last = '';
   function sync() {
     let hash = location.hash.slice(1);
-    // hero/<id>/planner/queue: open once on the live Quick Buy order, then drop the suffix.
+    // hero/<id>/planner/queue: open once on the saved build, then drop the suffix.
     const q = /^hero\/([^/]+)\/planner\/queue$/.exec(hash);
     if (q) {
       fresh = q[1];
