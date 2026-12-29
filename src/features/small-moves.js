@@ -126,4 +126,27 @@ function changed() {
 new MutationObserver(list => {
   if (list.some(m => m.target.nodeType === 1 && (m.target.matches('.lab-im,.bp-root,.bp-root *') || [...m.addedNodes].some(n => n.nodeType === 1 && (n.matches('.lab-im,.bp-root') || n.querySelector('.lab-im,.bp-root')))))) changed();
 }).observe(profile, { childList: true, subtree: true });
+
+// Team builder: a new enemy lights up the lines that say what to do about them.
+const team = document.getElementById('team'), theirs = () => [...(window.CompanionThreats?.team || [])]; let known = theirs(), planned = 0;
+function answers() {
+  planned = 0; if (!team.offsetWidth) { known = theirs(); return; }
+  const fresh = theirs().filter(id => !known.includes(id)); known = theirs(); if (!fresh.length || calm()) return;
+  const faces = fresh.map(id => `[data-art$=":${artKey('', heroes.find(h => h.id === id)?.name || '').slice(1)}"]`).join();
+  all('.tb-line', team).filter(e => e.querySelector('.tb-faces')?.querySelector(faces)).forEach((e, i) => {
+    move(e, [{ transform: 'none', filter: 'none' }, { transform: 'scale(1.015)', filter: 'brightness(1.35)', offset: .3 }, { transform: 'none', filter: 'none' }], 420, 420 + i * 110, 'ease-out');
+    move(e.querySelector('.tb-item'), [{ transform: 'none' }, { transform: 'scale(1.1)', offset: .35 }, { transform: 'none' }], 300, 480 + i * 110, 'ease-out');
+  });
+}
+if (team) new MutationObserver(() => { planned ||= requestAnimationFrame(answers); }).observe(team, { childList: true, subtree: true });
+
+// Items: pick a need, and what helps lights up, one after the other.
+document.addEventListener('click', e => {
+  const need = e.target.closest?.('#items .lab-need'); if (!need || calm()) return;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const on = [...document.querySelectorAll('#items .lab-need')].some(b => b.getAttribute('aria-pressed') === 'true'); if (!on) return;
+    all('#itemGrid .ux-shop-tile', document).filter(t => seen(t.getBoundingClientRect())).slice(0, 24).forEach((t, i) =>
+      move(t, [{ transform: 'translateY(10px) scale(.94)', filter: 'brightness(.7)' }, { transform: 'translateY(-3px) scale(1.05)', filter: 'brightness(1.3)', offset: .55 }, { transform: 'none', filter: 'none' }], 300, i * 32, 'ease-out'));
+  }));
+});
 })();

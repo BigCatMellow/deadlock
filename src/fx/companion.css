@@ -3274,3 +3274,12 @@ span[data-versus]{cursor:pointer}
 body.light .paper-slip .near{fill:#0003}
 /* Quick Buy draws itself again after every tap: known pictures are there at once, so they can travel (features/small-moves.js) */
 #profile .lab-im :is(.item-art,.hero-art) img{transition:none!important;animation:none!important}
+
+/* The other picked buttons lie on paper too, in the colour they had (features/paper-strip.js) */
+button.on-paper.on-paper{transition:none!important;position:relative;isolation:isolate;overflow:visible!important;background:none!important;box-shadow:none!important;border-color:transparent!important;transform:none!important;clip-path:none!important}
+button.on-paper.on-paper::before,button.on-paper.on-paper::after{display:none!important}
+.paper-pick{position:absolute;left:50%;top:50%;width:0;height:0;z-index:-1;pointer-events:none}
+.on-paper>.paper-pick svg{position:absolute;left:0;top:0;translate:-50% -50%;display:block;overflow:visible;width:auto;height:auto;max-width:none;stroke:none}
+.paper-pick .near{fill:#0007;transform:translate(0,3px)}.paper-pick .edge{fill:color-mix(in srgb,var(--paper) 68%,#3a2a10)}.paper-pick .face{fill:var(--paper)}
+.paper-pick .marks{fill:none;stroke:color-mix(in srgb,var(--paper) 60%,#3a2a10);stroke-width:.65;opacity:.5;stroke-linecap:round}
+body.light .paper-pick .near{fill:#0003}
