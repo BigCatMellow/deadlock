@@ -179,3 +179,7 @@ The Learn battlefield and map-decision examples reuse Valve’s in-game minimap,
 ## Ability icons traced to SVG — 2026-12-21 (lab)
 
 The 176 in-game ability icons (`docs/wiki/art/game/abilities/`, 137 × 137 PNG from the Deadlock API, Valve Corporation, SSA §2.D) are white artwork on transparency (some parts see-through). Shown on the hero page's ability cards (up to about 200 device pixels) they looked soft, so each is traced from its own alpha channel, in stacked alpha bands so see-through parts stay see-through, into `docs/wiki/art/game/abilities-svg/` by `tests/vectorize_ability_icons.py` (potrace). `manifest.json` there records the source PNG and its sha256, method, and each SVG's sha256. The app uses the SVG and falls back to the PNG. Same artwork, same credit; no new source.
+
+## Aim Coach (2026-12-29)
+
+Copies of repository art used by `aim-coach/`. Manifest: [aim-coach/README.md](../aim-coach/README.md#assets).
