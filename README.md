@@ -1,32 +1,165 @@
 # Deadlock Practice + Companion
 
-Two free fan-made tools for **Deadlock**. Not made or approved by Valve.
+Three free tools for **Deadlock**. Fans made them. Valve did not make or approve them.
 
-| | What it is | Get it |
+| Tool | What it does | Get it |
 |---|---|---|
-| **Deadlock Practice** | A Windows app to practice orbs, aim, parries, movement and good choices against bots, on your own PC | [**Download**](https://github.com/BigCatMellow/deadlock/releases/latest) |
-| **Companion** | A web page with heroes, items, a draft helper and guides | [**Open it**](https://bigcatmellow.github.io/deadlock/) |
+| **Deadlock Practice** | A Windows app. You practice one skill at a time against bots, on your own PC. | [**Download**](https://github.com/BigCatMellow/deadlock/releases/latest) |
+| **Companion** | A web page. You learn about heroes and items. | [**Open**](https://bigcatmellow.github.io/deadlock/) |
+| **Match App** | A web page. It helps you choose items during a match. | [**Open**](https://bigcatmellow.github.io/deadlock_app/) |
 
-![The practice app: pick a practice, pick a hero, press play](trainer/docs/images/orb-doors.jpg)
+![The Deadlock Practice window. The list of practices is on the left. The heroes are in the middle. The PLAY button is at the bottom.](docs/readme/practice-app.jpg)
 
-## Deadlock Practice
+**On this page:** [Install](#install) · [Start a practice](#start-a-practice) · [All practices](#all-practices) · [Messages in the game](#messages-in-the-game) · [Safety](#safety) · [Companion](#companion) · [Match App](#match-app)
 
-1. Download the zip and unzip the whole folder, on the same drive as Deadlock but not inside the Deadlock folder.
-2. Open **Deadlock Practice.exe**. Windows may warn you, because the app is not signed: click **More info**, then **Run anyway**.
-3. Pick a practice, pick a hero, press **PLAY**. The first time takes longer.
+## Install
 
-You need Windows 10 or 11 and Deadlock from Steam.
+You need Windows 10 or 11, and Deadlock from Steam.
 
-- **What you can practice:** denying and saving orbs, managing your bullets, aim, parries, dodging, hero combos, movement, team fights, farming, pushing, the urn, the Mid Boss and shopping. [All practices explained](trainer/README.md).
-- **It runs only on your PC.** Nobody can join, and it is not a matchmade game.
-- **What it changes:** while you practice, one settings file of Deadlock (`gameinfo.gi`). It is put back when you close Deadlock.
-- **After a Deadlock update** it can stop working until there is a new version.
+1. [Download the zip file](https://github.com/BigCatMellow/deadlock/releases/latest).
+2. Unzip the full folder on the same drive as Deadlock. Do not put it in the Deadlock folder.
+3. Open **Deadlock Practice.exe**.
+4. If Windows shows a warning, click **More info**. Then click **Run anyway**. Windows shows this warning because the app is not signed.
 
-It runs on [Deadworks](https://github.com/Deadworks-net/deadworks). The code is in [`trainer/`](trainer/).
+## Start a practice
+
+1. Close Deadlock.
+2. Choose a practice from the list on the left.
+3. Choose a hero.
+4. If the practice has options, choose them. Many practices have three levels: easy, medium and hard.
+5. Click **PLAY**. Deadlock opens and the practice starts. The first start takes longer.
+6. To stop, close Deadlock.
+
+**To change the practice during the game:** hold your reload key for one second. You go to the practice room. Each door there starts a different practice.
+
+## All practices
+
+The app has five groups. **New to Deadlock?** Start with Movement school. Then do Orb doors.
+
+These words are important:
+
+| Word | Meaning |
+|---|---|
+| **Soldier** | A small fighter that the game controls. Deadlock calls it a trooper. |
+| **Orb** | A ball that floats up when a soldier dies. It is worth souls, the money of the game. |
+| **Green orb** | Your orb. Shoot it before the enemy does. |
+| **Orange orb** | An enemy orb. Shoot it, and the enemy gets nothing from it. This is a **deny**. |
+| **Guardian, Walker** | Large defenders of a lane. The Guardian is first. The Walker is behind it. |
+
+### Start here
+
+![Movement school in the app](docs/readme/start-here.jpg)
+
+| Practice | What you do | What you learn |
+|---|---|---|
+| **Practice room** | Run through a door to start a practice. | You can change practices and stay in the game. |
+| **Daily warm-up** | Do orb doors, aim, parry and two laps of the timed run. This takes about 5 minutes. | You prepare for a match. |
+| **Movement school** | Do one move at a time. A bot shows you the move. Then do a timed run. | Dash, slide, jump, climb, and use them together. |
+| **See the popups** | Look at all the messages at the same time. | You know each message before you play. |
+
+### Lane
+
+![Save a bullet in the app](docs/readme/lane.jpg)
+
+| Practice | What you do | What you learn |
+|---|---|---|
+| **Orb lane** | Play a lane with no end, two against two. The app counts your orbs. | Get your orbs and deny enemy orbs in a real lane. |
+| **1v1 lane** | Play the same lane against one bot. | Win orbs without help. |
+| **Orb doors** | Shoot the orbs that come up behind the doors. | Shoot orbs quickly. |
+| **Endless waves** | Fight in front of an enemy Guardian. When you miss an orb, the app tells you why. | Find a good place to stand. |
+| **Save a bullet** | Do four steps. Each step gives you less help. | Keep bullets for the orbs. Protect green orbs, then shoot orange orbs. |
+| **Back for the wave** | Go to a camp or the shop between two waves. Return before the soldiers meet. | Use the time between waves. |
+| **Hold your Guardian** | Protect your Guardian for two and a half minutes. | Stop a large attack. |
+
+### Fighting
+
+![Dodge school in the app](docs/readme/fighting.jpg)
+
+| Practice | What you do | What you learn |
+|---|---|---|
+| **Aim** | Shoot a target that dodges and jumps, for one minute. | Keep your aim on a moving enemy. |
+| **Hero combos** | Use the abilities of your hero in the correct order. | A simple combo for your hero. |
+| **Parry** | Stop ten punches. You do not know when each punch comes. | Parry at the correct time. |
+| **Fake punches** | Make a bot parry too early. Then hit it. | Use a fake punch against a parry. |
+| **Dodge school** | Get away from one large ability, ten times. You can choose the enemy. | See an ability and move away from it. |
+| **Escape** | Run home with low health. An enemy follows you. | Use corners and walls to stay alive. |
+| **Team fight** | Fight together with friendly bots. The fights are short. | Shoot the weak enemy, help your team, and leave in time. |
+
+### Good choices
+
+![Mid Boss: now? in the app](docs/readme/good-choices.jpg)
+
+| Practice | What you do | What you learn |
+|---|---|---|
+| **Fight or run?** | Look at the two teams. Choose to fight or to leave. The app tells you why. | Know which fights you can win. |
+| **One more building?** | The enemy Guardian is down. Attack the Walker, or go home. | Know when to stop an attack. |
+| **Finish or let go?** | A hurt enemy runs home. Follow the enemy, or stop. | Know when a chase is too dangerous. |
+| **Who is missing?** | One enemy leaves your lane. Go back before that enemy attacks you from the side. | Look for enemies that you cannot see. |
+| **Mid Boss: now?** | Attack the Mid Boss and hit the crystals, or leave. | Know the correct time for the Mid Boss. |
+
+### Map and items
+
+![Urn run in the app](docs/readme/map-and-items.jpg)
+
+| Practice | What you do | What you learn |
+|---|---|---|
+| **Map tour** | Find eight places on the map. | Know the map. |
+| **Zipline** | Ride the zipline. Let go at the green light. | Leave the zipline at the correct time. |
+| **Farm route** | Clear camps and break boxes for three minutes. | Get more souls from the map. |
+| **Pushing** | Attack a Guardian and a Walker together with your soldiers. | Attack when your soldiers are there. Move back when they are not. |
+| **Urn run** | Carry the urn across the map. An enemy hunts you. | Bring the urn to its place safely. |
+| **Shopping** | Answer ten questions in the app. The game does not open. | Choose the item that stops the enemy. |
+| **Use your items** | You have four items. Use the item that helps. | Use the correct item quickly. |
+
+![A question in Shopping. The correct answer is green.](docs/readme/shopping.jpg)
+
+You can also play the custom maps that you installed with Deadlock Mod Manager. They are in the group **My maps**.
+
+For chat commands and more details, read [the full guide](trainer/README.md).
+
+## Messages in the game
+
+A short message below the crosshair tells you what to do now. Orange means "do this". Red means "this went wrong".
+
+![Messages in the game: RELOAD, 3 LEFT, SOON, BACK OFF, and in red STOLEN, BLOCKED, NO BULLETS, TOO EARLY](docs/readme/popup-words.jpg)
+
+A card at the side shows your numbers. In this example, you kept 9 green orbs, lost 1, and denied 4 orange orbs.
+
+![Two cards with the numbers KEPT, LOST and DENIED](docs/readme/popup-cards.jpg)
+
+Both pictures are from **See the popups**. The yellow numbers are only in that practice.
+
+At the end of a round, the app tells you one thing to do better. Click **MY PROGRESS** in the app to see your last results.
+
+## Safety
+
+- **The practice runs only on your PC.** Other players cannot join. It is not a normal match.
+- **The app changes one settings file of Deadlock** (`gameinfo.gi`) while you practice. It puts your file back when you close Deadlock.
+- **Keep the app open until you close Deadlock.** If you closed the app too early, open it again. It then puts your file back.
+- **A Deadlock update can stop the app.** If this occurs, look for a new version on the [download page](https://github.com/BigCatMellow/deadlock/releases/latest).
+
+The app uses [Deadworks](https://github.com/Deadworks-net/deadworks). The code is in [`trainer/`](trainer/).
+
+## Match App
+
+Open the [Match App](https://bigcatmellow.github.io/deadlock_app/) on a second screen, a tablet or a phone. Choose your hero and the enemy heroes. The app shows your build and the items that help against those enemies. You do not install anything.
+
+![Choose a hero in the Match App](docs/readme/match-app.jpg)
 
 ## Companion
 
-It covers heroes, items, a Street Brawl draft helper, hero comparison, a playtest tracker and a learn guide, with a **Weapon feel** browser that describes every hero's gun. No install and no account.
+Open the [Companion](https://bigcatmellow.github.io/deadlock/) in your browser. You do not install anything, and you do not need an account.
+
+- **Heroes:** abilities, builds and weapons for all 44 heroes.
+- **Items:** what each item does.
+- **Compare:** two heroes next to each other.
+- **Team Builder:** plan a team.
+- **Playtests:** keep notes about your matches.
+- **Learn:** guides for the basics of the game.
+
+![The heroes page of the Companion](docs/readme/companion.jpg)
+
+![The page of one hero in the Companion](docs/readme/companion-hero.jpg)
 
 ### Use it
 
@@ -62,6 +195,7 @@ python tests/hero_intro_check.py   # offline browser check of the hero introduct
 | `docs/clear-writing.md` | STE-inspired writing rules and browser acceptance checklist |
 | `dist/` | Built single-file version |
 | `trainer/` | The practice app |
+| `docs/readme/` | The pictures on this page |
 | `.maps/` | Project records (task logs, save points) from the agents that built it |
 
 Follow the [game data update procedure](docs/update-game-data.md) to edit, build, and verify a patch.
