@@ -66,36 +66,25 @@ with sync_playwright() as p:
     # Opening a hero plays one of their lines; switching tabs on the same hero does not.
     page.evaluate("go('hero/wraith')")
     page.wait_for_timeout(200)
-    page.evaluate("go('hero/wraith/builds')")
+    page.evaluate("go('hero/wraith/planner')")
     page.wait_for_timeout(200)
     played = page.evaluate("window.__played")
     assert len(played) == 1 and played[0] in ("hero.wraith.1", "hero.wraith.2"), played
 
-    # Marking an item owned plays the buy sound for its category.
+    # Adding an item to your build plays the shop's buy sound for its category; taking it out is silent.
+    add = page.locator(".bp-sug-add").first
+    add.wait_for()
+    name = add.get_attribute("title").removeprefix("Add ")
+    color = page.evaluate("n=>I.get(n).color", name)
     page.evaluate("window.__played=[]")
-    page.locator(".mb-root").wait_for()
-    # In-match Quick Buy: one solid Bought button for the Buy next item (owner decision 2026-12-14).
-    circle = page.locator(".lab-im-bought-main")
-    color = page.evaluate("n=>I.get(n).color", page.locator(".lab-im-next .lab-im-name").text_content())
-    circle.click()
+    add.click()
     page.wait_for_timeout(100)
     assert page.evaluate("window.__played") == ["own." + color], page.evaluate("window.__played")
-    # Un-marking is silent.
     page.wait_for_timeout(1200)
     page.evaluate("window.__played=[]")
-    page.locator(".lab-im-owned-item").first.click()
+    page.locator(f'.bp-order-list [data-bp-name="{name}"] button[aria-label^="Remove"]').click()
     page.wait_for_timeout(100)
     assert page.evaluate("window.__played") == []
-
-    # Confirming Reset match.
-    page.wait_for_timeout(1200)
-    page.locator(".lab-im-bought-main").click()
-    page.wait_for_timeout(1200)
-    page.evaluate("window.__played=[]")
-    page.locator("[data-match-reset]").click()
-    page.locator(".pol-confirm .pol-c-ok").click()
-    page.wait_for_timeout(100)
-    assert page.evaluate("window.__played") == ["reset"], page.evaluate("window.__played")
 
     # Starring (not un-starring) a hero.
     page.evaluate("go('heroes')")
@@ -115,7 +104,7 @@ with sync_playwright() as p:
     page.evaluate("go('items')")
     page.wait_for_timeout(500)
     page.evaluate("window.__played=[]")
-    tile = page.locator('.ux-shop-tile[data-item-tip="Extra Health"]')
+    tile = page.locator('#itemGrid .ux-shop-tile[data-item-tip="Extra Health"]')
     tile.scroll_into_view_if_needed()
     tile.click()
     page.wait_for_timeout(50)

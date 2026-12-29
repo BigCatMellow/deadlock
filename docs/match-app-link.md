@@ -18,5 +18,5 @@ Key `deadlock-match-ready-v1`:
 - `guides`: every build with a name (Saved variants, Quick build), up to 12 per hero, to choose from on the Match tab.
   Absent when there are none.
 
-Written by `tellMatchApp` in `src/features/match-build.js`, every time a Quick Buy list is saved.
+Written by `tellMatchApp` in `src/features/match-build.js`, every time a build is saved.
 The two only see each other on the web address or in the practice app, not when a page is opened as a file.

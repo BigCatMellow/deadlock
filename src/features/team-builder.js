@@ -234,7 +234,7 @@
       const open = b => root.CompanionUX?.pickTeam?.(ids, b, value => {
         if (key === 'enemy') setTheirs(value); else { mine = clean(value, x => H.has(x)); saveMine(); }
         render();
-        // The next step (Watch out for, Quick Buy) must be on screen, not hidden under the phone's bottom bar.
+        // The next step (Watch out for, your build) must be on screen, not hidden under the phone's bottom bar.
         if (key === 'enemy') page().querySelector('.tb-quick')?.scrollIntoView({ block: 'nearest' });
       }, key === 'enemy' ? { max: SIZE, title: label, taken: mine, banned: bans, tone: 'enemy' } : {
         max: SIZE, title: label, taken: enemy, banned: bans, feel: id => feel(typeof state !== 'undefined' ? state.trials : [], id),
@@ -249,15 +249,15 @@
     const quick = el('div', 'tb-quick'), watch = root.CompanionVersus?.button(), hero = root.CompanionVersus?.me();
     if (watch) quick.append(watch);
     if (watch && hero) {
-      const buy = el('button', 'vs-open', hero.name + '’s Quick Buy'); buy.type = 'button';
-      buy.addEventListener('click', () => root.CompanionUX.goTo('hero/' + hero.id + '/builds'));
+      const buy = el('button', 'vs-open', hero.name + '’s build'); buy.type = 'button';
+      buy.addEventListener('click', () => root.CompanionUX.goTo('hero/' + hero.id + '/planner'));
       quick.append(buy);
     }
     const vs = el('div', 'tb-vs', 'VS'); vs.setAttribute('aria-hidden', 'true');
     board.append(side('Your team', mine, 'mine'), vs, side('Enemy team', enemy, 'enemy'));
     // Notes: your gaps, and what to buy against them.
     const notes = el('div', 'tb-notes');
-    // Inline mentions use the outlined minimap heads, exactly like Quick Buy's enemy row (owner rule).
+    // Inline mentions use the outlined minimap heads, exactly like the Build tab's enemy row (owner rule).
     const mini = (host, id) => { const f = root.CompanionThreats?.face?.(id, 'tb-mini'); if (f) host.append(...f.childNodes); else host.innerHTML = teamIcon(H.get(id)); };
     const face = id => { const f = el('span', 'tb-face is-mini'); mini(f, id); return f; };
     // A suggested hero's face adds them to your team.
@@ -300,12 +300,7 @@
     }
     const against = el('section', 'tb-card is-enemy'); against.append(el('h3', '', 'Against them'));
     const T = root.CompanionThreats;
-    // Same ranking Quick Buy uses, with what you've already bought or skipped this match.
-    const qb = root.CompanionQuickBuy, me = root.CompanionVersus?.me();
-    const owned = new Set(me && qb ? qb.bought(me) : []), skip = me && qb?.skipped ? qb.skipped(me) : new Set();
-    const ranked = T?.ranked ? T.ranked(owned, skip) : [];
-    const firstLive = ranked.find(r => !r.handled);
-    const rows = ranked.slice(0, 3).map(r => ({ t: r, from: r.from, item: r.answer, handled: r.handled, now: r === firstLive }));
+    const rows = (T?.ranked ? T.ranked() : []).slice(0, 3).map(r => ({ t: r, from: r.from, item: r.answer }));
     if (enemy.length && !rows.length) against.append(el('p', 'tb-hint', 'No clear threat from these heroes.'));
     for (const r of rows) {
       const line = el('div', 'tb-line'); line.style.setProperty('--c', r.t.color);
@@ -315,8 +310,6 @@
       const title = el('b', '', '');
       if (T.icon) title.append(T.icon(r.t.id));
       title.append(document.createTextNode(r.t.name));
-      if (r.now && me) { const tag = el('span', 'tb-now', 'In Quick Buy'); tag.title = 'This is the counter ' + me.name + '’s Quick Buy shows right now'; title.append(tag); }
-      if (r.handled) { line.classList.add('is-handled'); title.append(el('span', 'tb-done', owned.has(r.item) || r.t.items.some(n => owned.has(n)) ? '✓ Bought' : 'Skipped')); }
       line.append(title, row);
       const item = el('button', 'tb-item'); item.type = 'button'; item.dataset.item = r.item; item.dataset.tipHover = 'off';
       item.setAttribute('aria-label', r.item + ': ' + r.t.why + '. Show details');

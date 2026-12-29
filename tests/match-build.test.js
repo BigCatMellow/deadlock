@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const {activeQueue, convertMarks, itemBonuses, purchaseContext} = require('../src/features/match-build.js');
+const {convertMarks, itemBonuses, placeInOrder} = require('../src/features/match-build.js');
 const source = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
 const catalog = JSON.parse(source('src/index.html').match(/<script[^>]*id="data"[^>]*>([\s\S]*?)<\/script>/)[1]);
 const items = new Map(catalog.items.map(item => [item.name,item]));
@@ -10,14 +10,12 @@ const lookup = name => items.get(name);
 const context = {window:{}};
 vm.runInNewContext(source('src/features/quick-buy-data.js'),context);
 const snapshot = context.window.CompanionQuickBuyData;
-for (const hero of catalog.heroes) {
-  const expected = [...new Set(hero.stages.flatMap(stage => stage.items))];
-  assert.ok(expected.every(lookup));
-  assert.deepEqual(activeQueue(hero.stages,undefined,[],lookup),expected);
-  assert.deepEqual(activeQueue(hero.stages,undefined,expected,lookup),[]);
-  assert.deepEqual(activeQueue(hero.stages,[],[],lookup),[]);
-}
-assert.deepEqual(activeQueue([],['Extra Spirit','Rapid Rounds','Extra Spirit','bad'],['Rapid Rounds'],lookup),['Extra Spirit']);
+for (const hero of catalog.heroes) assert.ok(hero.stages.flatMap(stage => stage.items).every(lookup));
+const tier = name => lookup(name).tier;
+assert.deepEqual(placeInOrder(['Rapid Rounds','Swift Striker','Burst Fire'],'Extra Health',tier),['Rapid Rounds','Extra Health','Swift Striker','Burst Fire']);
+assert.deepEqual(placeInOrder(['Rapid Rounds'],'Burst Fire',tier),['Rapid Rounds','Burst Fire']);
+assert.deepEqual(placeInOrder(['Rapid Rounds'],'Rapid Rounds',tier),['Rapid Rounds']);
+assert.deepEqual(placeInOrder([],'Rapid Rounds',tier),['Rapid Rounds']);
 const resolve = ref => catalog.items.find(item => item.id===ref || item.name===ref);
 assert.deepEqual(convertMarks({wraith:['Rapid Rounds','rapid-rounds','extra-spirit','invalid']},catalog.heroes,resolve,'id'),
   {wraith:['rapid-rounds','extra-spirit']});
@@ -31,21 +29,4 @@ const patched = itemBonuses(['rapid-rounds'],snapshot,() => ({stats:[['+10%','Fi
 assert.equal(patched.rows.get('FireRate')[0],10);
 assert.ok(Object.keys(snapshot.items).every(id => catalog.items.some(item=>item.id===id)));
 assert.equal(snapshot.definitions.TechResist[3],false);
-console.log('Quick Buy order, ownership migration, and passive stat totals pass.');
-
-const {createRelations} = require('../src/features/item-connections.js');
-const links = createRelations(catalog.items);
-const wraith = catalog.heroes.find(hero=>hero.id==='wraith');
-const rapid = lookup('Rapid Rounds'), extended = lookup('Extended Magazine');
-const queue = ['Rapid Rounds','Extended Magazine','Extra Charge'];
-const rapidContext = purchaseContext(rapid,wraith,wraith.stages,queue,[],lookup,links.relations(rapid.name,items));
-assert.match(rapidContext.why,/Card Trick/);
-assert(rapidContext.related.some(x=>x.name==='Swift Striker'&&x.kind==='into'));
-assert(rapidContext.related.length<=3);
-const swift=lookup('Swift Striker');
-const upgradeContext=purchaseContext(swift,wraith,wraith.stages,['Swift Striker'],['Rapid Rounds'],lookup,links.relations(swift.name,items),true);
-assert.match(upgradeContext.why,/Upgrades Rapid Rounds/);
-assert(upgradeContext.related.some(x=>x.name==='Rapid Rounds'&&x.kind==='from'&&x.state==='Bought'));
-assert.equal(purchaseContext(extended,wraith,[],[],[],lookup,null,true).related.length,0);
-assert(!rapidContext.related.some(x=>x.name===rapid.name));
-console.log('Quick Buy explanations and contextual connections pass.');
+console.log('Build order, stored lists, and passive stat totals pass.');
