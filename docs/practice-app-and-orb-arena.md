@@ -13,7 +13,8 @@ Written 2026-12-28, last updated that evening, to pick up later. These are two s
 1. Play one practice from the public download and check that the cards and popups show up. Nobody has seen that version in the real game yet. Close Deadlock and "Deadlock Practice NEW" first. It is unzipped here: `Projects\_worktrees\deadlock-orb-trainer-modes\release\Deadlock Practice\Deadlock Practice.exe`
 2. Let one friend try it on another PC.
 3. Click through the heroes and write down every name that comes in too fast, too slow or wrong for the hero.
-4. Play the Orb Arena once and send a screenshot. As far as these notes know, nobody has seen it in the real game yet.
+4. Press PLAY in "Deadlock Practice NEW" and look at the new loading screen while the real game opens. If it is good, make version 1.0.1, because the public download doesn't have it yet.
+5. Play the Orb Arena once and send a screenshot. As far as these notes know, nobody has seen it in the real game yet.
 
 ## What is on GitHub
 
@@ -30,6 +31,14 @@ Written 2026-12-28, last updated that evening, to pick up later. These are two s
 - **Moved out of `deadlock`:** the coaching and MOBA research notes. They are in the backup. Old branches, pull requests and the wiki are still in `deadlock`; the pull requests and the wiki are not in the backup.
 - **Only on this PC:** two menu commits by Codex from 2026-12-11, on the branch `feat/menu-refinements`.
 - **Valve's art, music and voices** are in the download, so Valve could ask to take it down.
+
+**The front page (`README.md` in the `deadlock` repo)**
+- New on 2026-12-28: pictures, install steps, and every practice with what you do and what you learn. Soma checked the facts against the code.
+- It follows `docs/clear-writing.md`: Simplified Technical English (ASD-STE100), the standard for aircraft manuals. The rules are in the `deadlock` repo; a search of MAPSL did not find them there.
+- The developer part, from "Use it" down, is still the old text.
+- The pictures are in `docs/readme/`. You said no in-game pictures are needed.
+- To make a new picture of the app, run this in the `modes` folder: `app\node_modules\electron\dist\electron.exe app --shot=C:\folder\picture.png --view=pop --size=1600,980 --hero=Lash`. The names for `--view` are in `scripts\practices.ps1`.
+- When a practice changes, change its row on the front page and in `trainer/README.md` too.
 
 **How to make a new version**
 1. Commit the change in the `modes` folder.
@@ -68,6 +77,7 @@ Written 2026-12-28, last updated that evening, to pick up later. These are two s
 - **What is picked** is a strip of worn paper with random torn edges, at its own small angle. The option buttons look like the side menu.
 - **Titles** are in capitals, in the side menu's font.
 - **PLAY DEADLOCK** opens the normal game, without any practice settings.
+- **The PLAY screen** (2026-12-28): when you press PLAY, your hero fills the window, the name comes in, and the steps show while the practice loads. Ten heroes shake the screen when they land. It works for all 44. If a step goes wrong, or for PLAY DEADLOCK and your own maps, the old card shows. It is only in "Deadlock Practice NEW", not in the public 1.0.
 - **The Companion** (this project's site) **and the Match App** each open in their own window. The picture fills the window up to the top edge, behind the minimize, maximize and close buttons. The Match App goes to the sideways screen.
 - A layout of its own for a sideways screen.
 
@@ -93,6 +103,25 @@ Written 2026-12-28, last updated that evening, to pick up later. These are two s
 - Deadlock's settings file is swapped in one step, so a crash can't leave half a file. If another program changed it, the old one is kept as `gameinfo.kept-<time>` in the app's `server` folder.
 - The app refuses to run from inside the Deadlock folder, and it never fills the drive.
 
+## Effects on the two sites
+
+**Match App** (live since 2026-12-28)
+- A bought item lands at the front of its row, gets its tick and dims.
+- The souls you have spent count up next to "Edit build".
+- When you add an enemy, the items that help against them light up one after the other.
+- The paper strip slides to the page you pick.
+- On the Team page, the rows under "How to beat them" use the Heroes page's pictures, so every face is in view. Before, all heads were cut at the same height.
+- The code is in `js/fx.js`. "Reduce motion" (More, then Settings) turns the moves off, and the hero splash too.
+
+**Companion** (2026-12-28, pull request 162)
+- The page you are on lies on the paper strip, in the side menu and in the phone bar. It replaces the plain cream block.
+- The code is in `src/features/paper-strip.js`.
+
+**Good to know**
+- All of this is plain code. ArtCraft only made the ink and dust in the very first Vindicta mockup.
+- The paper is drawn by `app\paper.js` of the practice app. Copies: `trainer/app/paper.js` and `src/features/paper-strip.js` in `deadlock`, and `js/paper.js` in `deadlock_app`. Change them all together. The Companion's check compares only the two in `deadlock`.
+- Run `tests/approved_ui_check.js` yourself when the Companion's look changes: GitHub skips it. It needs Playwright for Node.
+
 ## The Orb Arena
 
 - Eight walls in a circle, three crate platforms and four brick pillars. Orbs float up behind any wall, nonstop.
@@ -105,6 +134,8 @@ Written 2026-12-28, last updated that evening, to pick up later. These are two s
 - **Orb Arena:** does it look right, is the circle the right size, and are orbs from all sides fun?
 - **The public download:** do the cards and popups show in the game? They come from a file in the download there, not from the Deadworks launcher. And does it run on another PC?
 - **Hero names:** the speed and feel, in the app and on both sites. They were only checked as frozen pictures, and in a hidden copy of the app where each one ended on the right lettering.
+- **PLAY screen:** the speed and the sound, with the real game opening. It was only tested without the game.
+- **Match App effects:** is the landing of an item too much in a real match? Do you want to keep the souls counter?
 - **PLAY DEADLOCK:** does it really open the game? It was tested up to that point only.
 - **Companion and Match App windows:** do they look right on your screens?
 - **Match App:** does its window stay in place while Deadlock runs?
@@ -112,7 +143,8 @@ Written 2026-12-28, last updated that evening, to pick up later. These are two s
 
 ## Ideas for later
 
-- Your ArtCraft apps can make effects for the app: a sweep over PLAY, a living background, a stamp for a new best score.
+- A living city behind the menu, with fog, snow and flickering windows. ArtCraft could make this one.
+- A stamp for a new best score, practice icons that move, and small effects in the shopping quiz.
 - A "Read about Haze" button in the app that opens that hero's page in the Companion.
 - A short pause now and then in nonstop, to reload.
 - For the arena: a rival, saved scores, more layouts, or a place in the practice app.
