@@ -361,6 +361,16 @@ window.E = (() => {
 
   /* ---------- render ---------- */
   function poly(pts) { ctx.beginPath(); let pen = false; for (const p of pts) { const s = proj(p); if (!s) { pen = false; continue; } if (pen) ctx.lineTo(s[0], s[1]); else { ctx.moveTo(s[0], s[1]); pen = true; } } ctx.stroke(); }
+  function wrap(str, maxW, size) {
+    ctx.font = `500 ${size * dpr}px "Segoe UI", system-ui, sans-serif`;
+    const out = [];
+    for (const para of String(str).split('\n')) {
+      let line = '';
+      for (const w of para.split(' ')) { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }
+      out.push(line);
+    }
+    return out;
+  }
   function text(str, x, y, size, col, caps, align) {
     ctx.fillStyle = col; ctx.font = `${caps ? 700 : 500} ${size * dpr}px ${caps ? HEAD : '"Segoe UI", system-ui, sans-serif'}`; ctx.textAlign = align || 'center';
     if ('letterSpacing' in ctx) ctx.letterSpacing = caps ? `${0.06 * size * dpr}px` : '0px';
@@ -450,10 +460,14 @@ window.E = (() => {
     }
     if (wait) {
       ctx.fillStyle = 'rgba(15,18,17,.66)'; ctx.fillRect(0, 0, W, H);
+      const o = wait.o || {};
+      if (o.tag) text(o.tag, W2, H2 - 124 * dpr, 14, '#bca477', 1);
       text(wait.title, W2, H2 - 76 * dpr, 40, '#f1e4c8', 1);
       ctx.strokeStyle = '#bca477'; ctx.lineWidth = dpr; ctx.beginPath(); ctx.moveTo(W2 - 115 * dpr, H2 - 58 * dpr); ctx.lineTo(W2 + 115 * dpr, H2 - 58 * dpr); ctx.moveTo(W2 - 115 * dpr, H2 - 54 * dpr); ctx.lineTo(W2 + 115 * dpr, H2 - 54 * dpr); ctx.stroke();
-      if (wait.sub) text(wait.sub, W2, H2 - 26 * dpr, 17, '#b8b2a5');
-      text('Click to start', W2, H2 + 70 * dpr, 18, '#8fd694', 1);
+      let ly = H2 - 26 * dpr;
+      if (wait.sub) for (const ln of wrap(wait.sub, Math.min(W * 0.8, 760 * dpr), 17)) { text(ln, W2, ly, 17, '#b8b2a5'); ly += 24 * dpr; }
+      if (o.note) { ly += 6 * dpr; for (const ln of wrap(o.note, Math.min(W * 0.8, 760 * dpr), 17)) { text(ln, W2, ly, 17, o.good ? '#8fd694' : '#f0a35c'); ly += 24 * dpr; } }
+      text('Click to start', W2, Math.max(H2 + 70 * dpr, ly + 30 * dpr), 18, '#8fd694', 1);
     }
     drawXhair();
   }
@@ -529,7 +543,7 @@ window.E = (() => {
     get raw() { return raw; },
     get running() { return !!R; },
     setSensMult(m) { if (R) R.p.sensMult = m; },
-    waitScreen(title, sub, go) { wait = { title, sub, go }; },
+    waitScreen(title, sub, go, o) { wait = { title, sub, go, o: o || null }; },
     resume() { if (R) { R.paused = false; R.pre = 0.8; newSeg(); } },
     abort() { R = null; wait = null; fx = []; down = false; unlock(); }
   };

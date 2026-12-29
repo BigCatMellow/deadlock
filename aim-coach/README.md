@@ -5,24 +5,40 @@ Unofficial, free, fan-made aim trainer and sensitivity finder for Deadlock. Not 
 - Owner: bt 7274
 - Live copy: Claude artifact "Deadlock Aim Coach"
 - Research notes, method and decisions: [BigCatMellow/aim_training](https://github.com/BigCatMellow/aim_training)
-- Status: v4 (Deadlock edition, live sens tune), 2026-12-29
+- Status: v5 (coach-led sessions), 2026-12-29
 
 ## Run
 
 Open `index.html` in a browser. Click the play area to lock the mouse. On file:// Chrome needs `--allow-file-access-from-files` so the page can load `heroes.json`; a local server (`python -m http.server`) works too. The AI coach and cross-device sync only work inside the Claude artifact; elsewhere the built-in coach and local storage are used.
 
-## What's in it
+## How it works
 
-- **Heroes and guns** (`heroes.json`): every hero's gun from the community Deadlock API snapshot of 17 Dec 2026 (`docs/item-ability-combos/raw/items.json` `weapon_info`, `heroes.json` `starting_stats`). Damage, fire rate, bursts, clip/reload, bullet speed and drop, spread, crit bonus, falloff. Source inches converted to metres.
-- **Scenarios** (`engine.js`): soul orbs, peeks, one-shot headshots, reaction, duel strafe, jumper (jumps + dashes), long range, teamfight (3 enemies), lane (secure souls, last-hit troopers).
-- **Sensitivity**: Deadlock yaw 0.044 deg per count (2x CS2). FOV 90 is treated as Source 4:3 horizontal and converted by aspect (ASSUMED).
-- **Live sens tune** (`app.js`, `newTuner` / `tuneStep`): every 4 flicks of 8 deg or more, sens goes down on overshoot (>10%) or many corrections (>1.8 per flick), up on undershoot (>12%) or slow arrival with few corrections. Step starts at 10% and halves each time the direction flips (min 1%). Ends at 5 flips with step <= 1.5%, or 5 holds in a row; result is the geometric mean of the last 4 flip points. Thresholds are guesses; in simulation the median lands within about 5% of the true optimum.
-- **Coaching**: skill arcs (baseline, practice, transfer test the next day), assistance ladder, one correction per run.
+You don't pick drills. Press **Start session** and the coach builds it, explaining each block.
+
+1. **First look**: seven fixed-difficulty drills to build a profile.
+2. **Sens**: tuned during the next sessions (a staircase: down on overshoot or many corrections, up on stopping short or slow arrival), then locked. Re-checked after 30 days; only changes if the difference is over 5%. Changing sens often teaches the hand nothing sticks.
+3. **One habit at a time** (`FLAWS` in `app.js`): the habit that repeats most in the last 12 runs, weighted by size and importance, goes through the Five-A stages (Carson & Collins 2011):
+   - **Feel it**: do the habit on purpose, then its opposite (old way / new way contrast).
+   - **Fix it**: easier targets, explicit fix, feedback after every run. More support if it stalls.
+   - **Automatic**: normal varied targets, mixed drills, one short cue, feedback only when it slips. Needs 75% of normal runs in range on two different days.
+   - **Prove it**: pressure runs (smaller, faster, one try), a cold start and a tired finish. Has to hold in all three.
+   - **Holding**: cold re-checks after 7 and 30 days. A slip (in a check or in 2 of 3 later runs, free play included) brings the habit back straight into Automatic.
+4. Runs done on purpose or on easier targets are kept out of scores, the profile and habit detection.
+
+Habits measured: sliding through targets, too many corrections, overshooting, stopping short, wrong start direction, waiting on target, firing before on target, firing while off target, body shots, trailing, late on direction changes, uneven flicks, drifting off head height, playing too safe.
+
+Other parts:
+
+- **Heroes and guns** (`heroes.json`): every hero's gun from the community Deadlock API snapshot of 17 Dec 2026.
+- **Free play**: any drill; still watched for habits and slips.
+- **Sens tools**: live tune and blind test by hand; using a result locks it.
+- **AI coach**: explains the data and can suggest which habit to work on next; the sessions themselves are rule-based and work without it.
+- `?debug` exposes internals on `window.__aim` for headless tests.
 
 ## Known gaps
 
 - Third-person camera offset not simulated; the crosshair is the eye ray.
-- Tuner not yet checked with real hands, only in simulation and headless runs.
+- Tuner and habit thresholds are educated guesses, checked only in simulation and headless runs.
 - Hero voice lines left out.
 
 ## Assets

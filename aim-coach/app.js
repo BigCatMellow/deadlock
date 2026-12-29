@@ -1,4 +1,4 @@
-// Deadlock Aim Coach app: hero + gun, views, analytics, skill arcs (Rung method), live sens tune, storage/sync, sens finder, AI coach.
+// Deadlock Aim Coach app: hero + gun, analytics, the coach program (one habit at a time, Five-A stages, retention checks, sens lock), storage/sync, sens tools, AI coach.
 'use strict';
 {
   const $ = id => document.getElementById(id);
@@ -13,6 +13,8 @@
   const day = ts => new Date(ts).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
   const sameDay = (a, b) => new Date(a).toDateString() === new Date(b).toDateString();
   const SC = E.SC, sname = id => (SC[id] ? SC[id].name : 'Unknown');
+  const NOFORM = ['contrast', 'support'];               // deliberately altered runs: kept out of scores, profile and habit detection
+  const formal = s => s.mode !== 'sens' && !NOFORM.includes(s.ctx);
   const D2R = Math.PI / 180, R2D = 180 / Math.PI;
   let HEROES = [];
   const heroOf = id => HEROES.find(h => h.id === id) || HEROES.find(h => h.id === 'inferno') || HEROES[0] || null;
@@ -25,7 +27,7 @@
     { id: 'ql', n: 'Quake Live', yaw: 0.022, fov: 110 }, { id: 'custom', n: 'Custom yaw', yaw: null, fov: 100 }
   ];
   let cfg = { dpi: 800, game: 'dl', sens: 0.8, fov: 90, hero: 'inferno', tuneTrain: false, tune: null, custom: 0.022, xhair: 'cross', xc: '#8fd694', tc: '#f0a35c', snd: true, adaptive: true, diff: {}, ts: 0,
-    hudLite: false, selfChk: false, arcs: {}, focus: null, calib: [] };
+    hudLite: false, selfChk: false, calib: [], prog: null };
   const gameOf = id => GAMES.find(g => g.id === id) || GAMES[0];
   const yawOf = id => { const g = gameOf(id); return g.yaw == null ? (+cfg.custom || 0.022) : g.yaw; };
   const fmtS = s => (s < 1 ? s.toFixed(3) : s < 10 ? s.toFixed(2) : s.toFixed(1));
@@ -90,7 +92,7 @@
         for (const s of this.sessions) await this.db.doc(`${this.base}/lists/dlsessions/${s.id}`).delete().catch(() => {});
         for (const s of this.sens) await this.db.doc(`${this.base}/lists/dlsens/${s.id}`).delete().catch(() => {});
       }
-      this.sessions = []; this.sens = []; this.coach = null; cfg.diff = {}; cfg.arcs = {}; cfg.focus = null; cfg.calib = []; cfg.tune = null;
+      this.sessions = []; this.sens = []; this.coach = null; cfg.diff = {}; cfg.prog = {}; cfg.calib = []; cfg.tune = null;
       this.saveLocal(); this.lset('dac.coach', null); this.saveCfg();
     }
   };
@@ -101,7 +103,7 @@
   function analyze(out) {
     const d = SC[out.id], p = out.p;
     const all = out.recs, ok = all.filter(r => !r.fail);
-    const s = { id: uid(), ts: Date.now(), scn: out.id, mode: p.mode || 'train', grp: p.grp || null, arc: p.arc || null, step: p.step || null, adaptive: !!p.adaptive,
+    const s = { id: uid(), ts: Date.now(), scn: out.id, mode: p.mode || 'train', ctx: p.ctx || null, aw: p.aw == null ? null : p.aw, grp: p.grp || null, adaptive: !!p.adaptive,
       size: +(+p.size).toFixed(3), speed: +(+p.speed).toFixed(3), distMul: p.distMul || 1, vary: !!p.vary, sensMult: p.sensMult || 1, sens: +(cfg.sens * (p.sensMult || 1)).toFixed(4),
       game: cfg.game, dpi: cfg.dpi, hero: cfg.hero, dur: +out.c.toFixed(2), hits: out.kills.length, shots: out.shots, miss: out.shots - out.shotHit, to: out.to, fs: out.fs };
     s.acc = out.shots ? out.shotHit / out.shots : 0;
@@ -164,7 +166,7 @@
   const dimOf = k => DIMS.find(d => d.k === k);
   function mean2(...v) { const a = v.filter(x => x != null && isFinite(x)); return a.length ? avg(a) : null; }
   function profile(pool) {
-    pool = pool || Store.sessions.filter(s => s.mode !== 'sens');
+    pool = pool || Store.sessions.filter(formal);
     const dims = DIMS.map(D => {
       const vals = pool.filter(s => D.from.includes(s.scn)).slice(-5).map(D.f).filter(v => v != null && isFinite(v));
       return { k: D.k, n: D.n, why: D.why, v: vals.length ? avg(vals) : null, nRuns: vals.length };
@@ -215,7 +217,7 @@
   }
   function insights(s, withSetup) {
     const list = rawInsights(s);
-    const prev = Store.sessions.filter(x => x.scn === s.scn && x.id !== s.id && x.ts <= s.ts && x.mode !== 'sens').slice(-3);
+    const prev = Store.sessions.filter(x => x.scn === s.scn && x.id !== s.id && x.ts <= s.ts && formal(x)).slice(-3);
     for (const i of list) if (i.bad && prev.length >= 2 && prev.filter(x => rawInsights(x).some(j => j.k === i.k)).length >= 2) { i.rep = 1; i.mag += 2; }
     if (withSetup) list.push(...setupInsights());
     return list.sort((a, b) => b.mag - a.mag);
@@ -273,7 +275,7 @@
 
   /* ---------- deep stats ---------- */
   function clickRecs(n) {
-    return Store.sessions.filter(s => s.mode !== 'sens' && SC[s.scn] && SC[s.scn].type === 'click' && s.scn !== 'reaction' && Array.isArray(s.recs))
+    return Store.sessions.filter(s => formal(s) && SC[s.scn] && SC[s.scn].type === 'click' && s.scn !== 'reaction' && Array.isArray(s.recs))
       .slice(-(n || 20)).flatMap(s => s.recs.filter(r => Array.isArray(r) && !r[10]));
   }
   function deep() {
@@ -292,103 +294,336 @@
     return { pts, a, b, tp, dir, bins, n: rs.length, dwell: avg(dw), pass: avg(ps), dirErr: avg(de) };
   }
 
-  /* =================== skill arcs (Rung) =================== */
-  const ARCS = [
-    { k: 'flick', goal: 'Land on heroes 15–60° away with one movement and at most one small correction.', base: ['peek', { count: 12 }], prac: ['peek', 'headline'], xfer: ['peek', { count: 12, size: 0.8, distMul: 1.15 }], xn: 'Peek flicks, smaller and wider',
-      cue: 'Eyes on the hero first, then one committed flick to the head.', lesson: ['Your eyes lead, your hand follows. Find the enemy with your eyes before the mouse moves.', 'One fast movement covers most of the distance; one small correction finishes it. Direction consistency predicts speed more than raw hand speed.', 'If you overshoot often, slow the end of the motion, not the start.'] },
-    { k: 'prec', goal: 'Secure soul orbs fast and land shots at long range.', base: ['orbs', { count: 15 }], prac: ['orbs', 'longrange'], xfer: ['orbs', { count: 15, size: 0.75, distMul: 1.3 }], xn: 'Soul orbs, smaller and wider',
-      cue: 'Stop on the orb, then shoot. Stillness first.', lesson: ['The most common miss in aim research is sliding through the target without firing.', 'Make the stop part of the movement: decelerate into the orb.', 'Orbs rise and slow down: aim where they will be, not where they popped.'] },
-    { k: 'track', goal: 'Stay on a strafing hero and keep bullets landing.', base: ['strafe', { dur: 20 }], prac: ['strafe', 'longrange'], xfer: ['strafe', { dur: 20, speed: 1.2 }], xn: 'Duel strafe, 20% faster',
-      cue: 'Match their strafe speed, then fine-tune onto the head.', lesson: ['Tracking is speed matching. Move at their speed before worrying about being exactly on them.', 'ADAD strafes reverse quickly: react to the change instead of guessing it.', 'Your bullets take time to land. On slow guns, stay a hair ahead.'] },
-    { k: 'react', goal: 'React to sprints, jumps and dashes without false starts.', base: ['reaction', { count: 10 }], prac: ['reaction', 'jumper'], xfer: ['reaction', { count: 10, size: 0.8, distMul: 1.3 }], xn: 'Reaction cross, smaller and wider',
-      cue: 'Watch the body. React to the change, never guess it.', lesson: ['Reaction training improves how fast you start moving, not only how fast you move.', 'Don\u2019t predict. Wait for the change, then go. False starts cost more than a slightly late start.', 'Dashes cover about 10 m in under a second: keep your eyes centred so peripheral motion grabs you.'] },
-    { k: 'switch', goal: 'Move from one kill to the next target with little dead time.', base: ['teamfight', { dur: 20 }], prac: ['teamfight', 'peek'], xfer: ['teamfight', { dur: 20, speed: 1.25 }], xn: 'Team fight, 25% faster',
-      cue: 'Eyes on the next enemy before the current one drops.', lesson: ['Switching speed comes from planning: pick the next target while finishing the current one.', 'Take the nearest or weakest enemy, not a random one.', 'Smooth transitions are faster than abrupt snaps.'] },
-    { k: 'ctrl', goal: 'Flick without overshooting and keep your crosshair at head height.', base: ['peek', { count: 12 }], prac: ['headline', 'orbs'], xfer: ['headline', { count: 15, size: 0.85, distMul: 1.2 }], xn: 'Head line, smaller and wider',
-      cue: 'Plan the stop before you start. Keep it at head height.', lesson: ['Control is about the end of the movement. Decide where you\u2019ll stop before you move.', 'Most distance errors are along the line of the flick, not sideways: practise stopping, not steering.', 'Keep the crosshair at head height so vertical corrections disappear.'] }
+  /* =================== the coach program =================== */
+  // The coach decides every session. One habit at a time goes through the Five-A stages (Carson & Collins 2011):
+  // spot it, feel it (do it wrong on purpose), fix it (slow, supported, explicit), make it automatic (normal, mixed, one cue,
+  // less feedback), prove it (pressure, cold start, tired finish). Then it is held and re-checked after a week and a month.
+  // Sens is settled first and then left alone: changes that look temporary are kept worse (Huang & Shadmehr 2009).
+  // Thresholds below are guesses (ASSUMED), tuned to the metrics this app measures.
+  const DAY = 864e5;
+  const sg = v => (v > 0 ? '+' : '');
+  const FLAWS = [
+    { k: 'pass', n: 'Sliding through targets', w: 1.3, scn: ['orbs', 'peek', 'headline'], m: s => s.pass, band: [0, 0.2], sc: 0.15, fmt: v => `${num(v, 2)} slide-throughs per target`, goal: 'at most 0.2 per target',
+      habit: 'Your crosshair crosses targets without you firing, then has to come back.', why: 'Missing the moment you are on the target was the most common miss type in a study of aim trainer players.',
+      aware: [{ t: 'Slide through on purpose', sub: 'Swipe across every target without shooting, then come back and shoot.', chk: v => v > 0.5 }, { t: 'Stop dead first', sub: 'Come to a full stop on every target before you fire.', chk: v => v < 0.25 }],
+      fix: 'Make the stop part of the movement: slow down into the target, then fire.', auto: 'Arrive, stop, shoot.' },
+    { k: 'subs', n: 'Too many corrections', w: 1.2, scn: ['peek', 'orbs', 'headline'], m: s => s.subs, band: [0, 1.6], sc: 0.4, fmt: v => `${num(v, 1)} corrections per target`, goal: 'about one flick and one small correction',
+      habit: 'You reach targets in several small nudges instead of one flick.', why: 'Fewer corrections were where most practice gains came from in aim research.',
+      aware: [{ t: 'Many small moves', sub: 'Reach every target in lots of little nudges. Notice how slow it feels.', chk: v => v > 2.2 }, { t: 'One move only', sub: 'One flick per target and no corrections, even if you miss.', chk: v => v < 1.4 }],
+      fix: 'One flick that gets close, then one small correction. Never three.', auto: 'Flick, adjust, shoot.' },
+    { k: 'over', n: 'Overshooting', w: 1.1, scn: ['peek', 'headline', 'orbs'], m: s => s.os, band: [-10, 8], sc: 6, fmt: v => `${sg(v)}${num(v)}% overshoot`, goal: 'between −10% and +8%',
+      habit: 'Your flicks fly past the target and have to come back.', why: 'Overshoot adds a correction to every flick, and corrections cost time.',
+      aware: [{ t: 'Overshoot on purpose', sub: 'Fly past every target, then come back. Learn what too far feels like.', chk: v => v > 14 }, { t: 'Stop short on purpose', sub: 'Stop before every target, then creep on. Learn what too short feels like.', chk: v => v < -6 }],
+      fix: 'Brake at the end of the flick. Start fast, finish slow.', auto: 'Smooth flick, quiet stop.' },
+    { k: 'short', n: 'Stopping short', w: 1.1, scn: ['peek', 'headline', 'orbs'], m: s => s.os, band: [-8, 10], sc: 6, fmt: v => `${sg(v)}${num(v)}% overshoot`, goal: 'between −8% and +10%',
+      habit: 'Your first movement stops before the target and you creep the rest of the way.', why: 'Stopping short turns one movement into two.',
+      aware: [{ t: 'Stop short on purpose', sub: 'Stop well before every target, then creep on.', chk: v => v < -15 }, { t: 'Overshoot on purpose', sub: 'Fly past every target, then come back.', chk: v => v > 6 }],
+      fix: 'Commit to the full distance. Let the first movement reach the target.', auto: 'One full flick.' },
+    { k: 'dir', n: 'Starting in the wrong direction', w: 1.1, scn: ['peek', 'orbs', 'teamfight'], m: s => s.dirErr, band: [0, 9], sc: 4, fmt: v => `${num(v)}° start-direction error`, goal: 'under 9°',
+      habit: 'Your first movement heads off-line and curves toward the target.', why: 'How consistently you start in the right direction predicted speed best in aim research.',
+      aware: [{ t: 'Curve on purpose', sub: 'Swing a wide arc to every target instead of a straight line.', chk: v => v > 16 }, { t: 'Eyes first, straight line', sub: 'Look at the target, then move in a dead straight line.', chk: v => v < 10 }],
+      fix: 'Eyes on the target before your hand moves, then a straight line.', auto: 'Look, then go.' },
+    { k: 'dwell', n: 'Waiting on the target', w: 1.0, scn: ['orbs', 'peek'], m: s => s.dwell, band: [0, 150], sc: 40, fmt: v => `${num(v)} ms on target before firing`, goal: 'under 150 ms',
+      habit: 'You get on the target and then wait before you fire.', why: 'Time spent waiting on the target shrank a lot with practice in aim research.',
+      aware: [{ t: 'Wait on purpose', sub: 'Sit on every target for a full beat before you fire.', chk: v => v > 240 }, { t: 'Fire on arrival', sub: 'Fire the moment the crosshair touches the target, even if some miss.', chk: v => v < 130 }],
+      fix: 'Fire as soon as you are on the target. Trust it.', auto: 'On it, fire.' },
+    { k: 'acc', n: 'Firing before you are on target', w: 1.0, scn: ['orbs', 'peek'], m: s => s.acc, band: [0.55, 1], sc: 0.1, fmt: v => `${num(v * 100)}% of shots hit`, goal: 'at least 55% of shots',
+      habit: 'You start firing while the crosshair is still moving onto the target.', why: 'Shots fired on the way in mostly miss and drain your magazine.',
+      aware: [{ t: 'Fire early on purpose', sub: 'Start shooting while you are still moving onto every target.', chk: v => v < 0.45 }, { t: 'Only fire when still', sub: 'Hold fire until the crosshair is still on the target.', chk: v => v > 0.6 }],
+      fix: 'Fire when you are on them, not on the way.', auto: 'Settle, then fire.' },
+    { k: 'spray', n: 'Firing while off target', w: 1.0, scn: ['strafe', 'jumper'], m: s => s.offFire, band: [0, 0.3], sc: 0.1, fmt: v => `${num(v * 100)}% of firing time off target`, goal: 'under 30%',
+      habit: 'You keep the trigger held while your crosshair is off the hero.', why: 'Missed bullets mean earlier reloads in a real fight.',
+      aware: [{ t: 'Hold fire the whole time', sub: 'Keep the trigger down even when you are off them. Watch the ammo drain.', chk: v => v > 0.45 }, { t: 'Fire only when on', sub: 'Let go whenever your crosshair leaves the hero.', chk: v => v < 0.3 }],
+      fix: 'The trigger follows the crosshair: on them, fire; off them, stop.', auto: 'On them, fire.' },
+    { k: 'hs', n: 'Body shots', w: 1.0, scn: ['peek', 'strafe', 'jumper'], m: s => s.hs, band: [25, 100], sc: 8, fmt: v => `${num(v)}% headshots`, goal: 'at least 25% headshots',
+      habit: 'Your crosshair sits at body height, so heads only get hit by luck.', why: 'Heads take extra damage with every gun in Deadlock.',
+      aware: [{ t: 'Body only', sub: 'Aim at the chest on purpose. Notice where your crosshair sits.', chk: v => v < 12 }, { t: 'Head only', sub: 'Every shot at the head, even if it costs some hits.', chk: v => v > 28 }],
+      fix: 'Crosshair at head height before they appear; only small vertical moves.', auto: 'Head height.' },
+    { k: 'lag', n: 'Trailing behind', w: 1.0, scn: ['strafe', 'jumper', 'longrange'], m: s => s.lag, band: [-0.35, 0.5], sc: 0.3, fmt: v => `${num(v, 1)}° behind (negative) or ahead`, goal: 'within about a third of a degree',
+      habit: 'While tracking, your crosshair stays behind the hero.', why: 'Tracking is speed matching: behind means bullets land where they were.',
+      aware: [{ t: 'Trail on purpose', sub: 'Stay a little behind them the whole time.', chk: v => v < -0.7 }, { t: 'Lead on purpose', sub: 'Stay a little ahead of them the whole time.', chk: v => v > 0.3 }],
+      fix: 'Match their speed first, then sit on them.', auto: 'Move with them.' },
+    { k: 'rev', n: 'Late on direction changes', w: 0.9, scn: ['strafe', 'jumper'], m: s => s.rev, band: [0, 230], sc: 40, fmt: v => `${num(v)} ms to follow a turn`, goal: 'under 230 ms',
+      habit: 'When a hero reverses, you keep going for too long before following.', why: 'ADAD strafes reverse fast; every late reaction is time off target.',
+      aware: [{ t: 'Guess the turns', sub: 'Try to predict each direction change before it happens.' }, { t: 'React only', sub: 'Never guess: wait to see the turn, then follow.' }],
+      fix: 'Watch their body, not where they are heading.', auto: 'See it, follow it.' },
+    { k: 'osSd', n: 'Uneven flicks', w: 0.9, scn: ['peek', 'headline', 'orbs'], m: s => s.osSd, band: [0, 28], sc: 8, fmt: v => `±${num(v)}% flick distance spread`, goal: 'under ±28%',
+      habit: 'The same flick lands in a different place each time.', why: 'Consistent movements are what make aim predictable under pressure.',
+      aware: [{ t: 'Wild on purpose', sub: 'Make every flick a different speed. Exaggerate it.', chk: v => v > 38 }, { t: 'Same motion every time', sub: 'Same speed and same stop on every flick.', chk: v => v < 30 }],
+      fix: 'Same distance, same motion. Pick a rhythm and keep it.', auto: 'Same flick.' },
+    { k: 'vert', n: 'Drifting off head height', w: 0.9, scn: ['headline'], m: s => s.lat, band: [0, 14], sc: 4, fmt: v => `${num(v)}% vertical drift`, goal: 'under 14%',
+      habit: 'Your flicks wander up and down instead of staying at head height.', why: 'Vertical drift adds a second correction to every flick.',
+      aware: [{ t: 'Drift on purpose', sub: 'Let your flicks wander up and down.', chk: v => v > 20 }, { t: 'Flat line', sub: 'Keep the crosshair glued to head height and move only sideways.', chk: v => v < 15 }],
+      fix: 'Lock head height; your flicks are sideways moves.', auto: 'Head line.' },
+    { k: 'slow', n: 'Playing too safe', w: 0.8, scn: ['orbs', 'peek'], m: s => s.mt, ok2: s => s.acc >= 0.75, band: [0, 0.85], sc: 0.15, fmt: v => `${num(v * 1000)} ms per target`, goal: 'under 850 ms while still hitting 75%',
+      habit: 'You hit nearly everything but take your time on every target.', why: 'Never missing in practice means you are not pushing your speed.',
+      aware: [{ t: 'Slow on purpose', sub: 'Take your time on every target. Note the pace.', chk: v => v > 0.9 }, { t: 'Too fast on purpose', sub: 'Go so fast that you miss some.', chk: v => v < 0.75 }],
+      fix: 'Push your pace until about one in ten misses.', auto: 'Quick and clean.' }
   ];
-  const HELP = ['None', 'Self-check', 'Focus cue', 'Support', 'Concept', 'Path replay'];
-  const HELPD = ['Play and see your score.', 'Predict your main error before seeing numbers.', 'One focus cue before each run.', 'Targets 15% bigger, enemies 10% slower.', 'A short concept card at the start.', 'See your crosshair path on your slowest target.'];
-  const arcOf = k => ARCS.find(a => a.k === k);
-  const arcSt = k => (cfg.arcs && cfg.arcs[k]) || null;
-  const arcScore = (k, s) => { const v = dimOf(k).f(s); return v == null || !isFinite(v) ? null : v; };
-  const arcPass = st => Math.max((st.base || 0) + 8, 60);
-  const arcReady = st => st.st === 'practice' && st.sessions > 0 && ((st.prevAvg != null && st.prevAvg >= (st.base || 0) + 8) || st.sessions >= 3);
-  const arcLocked = st => !!st.lastPrac && sameDay(st.lastPrac, Date.now());
-  const pipsHTML = st => `<div class="pips">Help ${[1, 2, 3, 4, 5].map(i => `<i class="${i <= st.help ? 'f' : ''}"></i>`).join('')} ${HELP[st.help]}</div>`;
+  const flawOf = k => FLAWS.find(f => f.k === k);
+  const STAGES = [
+    ['spot', 'Spot', 'Found in your recent runs.'],
+    ['aware', 'Feel it', 'Do the habit on purpose, then its opposite, so you can feel the difference.'],
+    ['adjust', 'Fix it', 'Practise the new version on easier targets while thinking about it.'],
+    ['auto', 'Automatic', 'Normal targets, mixed drills, one short cue and less feedback, so it runs without thinking.'],
+    ['assure', 'Prove it', 'Pressure runs, a cold start and a tired finish. It has to hold in all three.'],
+    ['hold', 'Holding', 'Checked again after a week and a month.']
+  ];
+  const stageIx = k => STAGES.findIndex(s => s[0] === k);
+  const stageN = k => (STAGES[stageIx(k)] || [, k])[1];
+  const fval = (F, s) => { if (!F || !s || !F.scn.includes(s.scn) || s.mode === 'sens') return null; const v = F.m(s); return v == null || !isFinite(v) ? null : v; };
+  const fok = (F, v, s) => v != null && v >= F.band[0] && v <= F.band[1] && (!F.ok2 || !s || F.ok2(s));
+  const fgap = (F, v) => (v == null ? null : (v < F.band[0] ? F.band[0] - v : v > F.band[1] ? v - F.band[1] : 0) / F.sc);
+  function prog() {
+    if (!cfg.prog || typeof cfg.prog !== 'object') cfg.prog = {};
+    const P = cfg.prog;
+    P.n = P.n || 0; P.hold = P.hold || {}; P.parked = P.parked || {}; P.queue = P.queue || []; P.log = P.log || [];
+    return P;
+  }
+  const formalPool = n => Store.sessions.filter(formal).slice(-(n || 12));
+  // Spot: the habit that repeats most, weighted by how big it is and by how much it matters.
+  function rankFlaws() {
+    const P = prog(), pool = formalPool(12), now = Date.now();
+    const out = [];
+    for (const F of FLAWS) {
+      const rel = pool.filter(s => F.scn.includes(s.scn)); if (rel.length < 2) continue;
+      const hits = rel.map(s => rawInsights(s).find(i => i.k === F.k && i.bad)).filter(Boolean);
+      const vals = rel.map(s => fval(F, s)).filter(v => v != null);
+      out.push({ F, n: hits.length, of: rel.length, score: hits.reduce((a, i) => a + i.mag, 0) * F.w, base: vals.length ? avg(vals.slice(-5)) : null,
+        parked: P.parked[F.k] && now - P.parked[F.k] < 3 * DAY, held: !!P.hold[F.k] });
+    }
+    return out.sort((a, b) => b.score - a.score);
+  }
+  function pickFlaw() {
+    const P = prog();
+    const q = P.queue.find(k => flawOf(k));
+    if (q) { const r = rankFlaws().find(x => x.F.k === q) || {}; return P.hold[q] ? { F: flawOf(q), reopen: true } : { F: flawOf(q), n: r.n || 0, of: r.of || 0, base: r.base == null ? null : r.base }; }
+    const best = rankFlaws().find(r => r.n >= 2 && !r.parked && !r.held && r.base != null);
+    return best ? { F: best.F, n: best.n, of: best.of, base: best.base } : null;
+  }
+  const CNT = { orbs: 15, peek: 12, headline: 12, reaction: 8 };
+  function runP(id, ctx, extra) {
+    const d = SC[id], click = d.type === 'click';
+    const base = { mode: 'prog', ctx, adaptive: false, size: 1, speed: 1 };
+    if (click) base.count = CNT[id] || 12; else base.dur = id === 'lane' ? 30 : 20;
+    return Object.assign(base, extra || {});
+  }
+  const short = (id, p, n, d) => { if (SC[id].type === 'click') p.count = n; else p.dur = d; return p; };
+  const MIXES = ['teamfight', 'jumper', 'lane', 'strafe', 'longrange', 'headline', 'peek'];
+  // Feedback between runs. Full feedback while fixing; only when off target once it should be automatic (bandwidth feedback).
+  const fbFull = F => s => { const v = fval(F, s); return v == null ? null : { note: `Last run: ${F.fmt(v)}. ${fok(F, v, s) ? 'On target.' : 'Goal: ' + F.goal + '.'}`, good: fok(F, v, s) }; };
+  const fbBand = F => s => { const v = fval(F, s); return v == null || fok(F, v, s) ? null : { note: `Last run: ${F.fmt(v)}. Remember: ${F.auto}`, good: false }; };
+  const fbAware = (F, i) => s => { const v = fval(F, s), c = F.aware[i].chk; if (v == null || !c) return null; return c(v) ? { note: `Last run: ${F.fmt(v)}. You did it on purpose, so you can feel it.`, good: true } : { note: `Last run: ${F.fmt(v)}. Exaggerate it more next time.`, good: false }; };
 
-  function startArc(k) {
-    cfg.arcs = cfg.arcs || {}; cfg.arcs[k] = { st: 'baseline', help: 2, sessions: 0, flat: 0, prevAvg: null, base: null, lastPrac: 0, log: [], xferFails: 0 };
-    cfg.focus = k; Store.saveCfg();
-    const A = arcOf(k), [id, x] = A.base;
-    runQueue({ kind: 'arc', arc: k, step: 'baseline', items: [{ id, p: Object.assign({ mode: 'arc', arc: k, step: 'baseline', adaptive: false, size: 1, speed: 1 }, x), title: `${dimOf(k).n} baseline`, sub: 'Cold attempt. No tips. Just play your normal game.' }] });
+  // Build today's session. Pure: nothing is saved until the session starts.
+  function buildSession() {
+    const P = prog(), now = Date.now(), items = [], blocks = [], had = Store.sessions.filter(formal).length;
+    const add = (id, p, title, sub, tag, fb) => items.push({ id, p, title, sub, tag, fb });
+    // 0. First look: fixed-difficulty baseline across every skill.
+    if (P.n === 0 && had < 5) {
+      blocks.push({ t: 'First look', why: 'Seven short drills at fixed difficulty, no tips. I need to see how you aim before changing anything.' });
+      [['peek', 12], ['orbs', 12], ['headline', 10], ['reaction', 8], ['strafe'], ['jumper'], ['teamfight']].forEach(([id, c], i) =>
+        add(id, runP(id, 'base', c ? { count: c } : { dur: 20 }), sname(id), SC[id].desc, 'First look'));
+      return { items, blocks, first: true };
+    }
+    // 1. Retention check: cold, before anything else.
+    const due = Object.entries(P.hold).find(([k, h]) => h.next && h.next <= now && flawOf(k));
+    if (due) {
+      const F = flawOf(due[0]), h = due[1];
+      blocks.push({ t: `Check: ${F.n}`, why: `You fixed this ${Math.round((now - h.since) / DAY)} days ago. A cold run with no cue shows whether it stuck.` });
+      add(F.scn[0], runP(F.scn[0], 'check'), 'Retention check', 'Cold run, no cue. Just play.', `${F.n} · ${h.step === 'month' ? 'month' : 'week'} check`);
+    }
+    // 2. Sens: settle it first, then leave it alone; re-check after a month.
+    const sensDue = (!P.sens && P.n >= 1) || (P.sens && now - P.sens.ts > 30 * DAY);
+    // 3. The habit.
+    let F = P.flaw && flawOf(P.flaw.k), pick = null, st = F ? P.flaw.st : null;
+    if (!F && !sensDue) { pick = pickFlaw(); if (pick) { F = pick.F; st = pick.reopen ? 'auto' : 'aware'; } }
+    const tag = F ? `${F.n} · ${stageN(st)}` : '';
+    const warm = () => { add('orbs', runP('orbs', 'warm', { vary: true, count: 10 }), 'Warm-up', 'Loosen up. Smooth, not fast.', 'Warm-up'); };
+    if (F && (st === 'auto' || st === 'assure')) add(F.scn[0], short(F.scn[0], runP(F.scn[0], 'start'), 10, 15), 'Cold start', "Play normally. Don't think about the fix yet.", tag, fbBand(F));
+    else if (!due) warm();
+    if (sensDue) {
+      const re = !!P.sens;
+      blocks.push({ t: re ? 'Sens check' : 'Settle your sens', why: re ? 'A month has passed. A short tune checks your sens still fits; it only changes if the difference is real.' : 'Your sens drifts a little between targets until it settles: down when you overshoot, up when you are slow or stop short. Then it stays fixed, because switching often teaches your hand that nothing sticks.' });
+      [['peek', 16], ['orbs', 16], ['headline', 12], ['peek', 16]].forEach(([id, c], i) => add(id, { mode: 'sens', ctx: 'sens', tune: true, adaptive: false, size: 1, speed: 1, count: c }, i ? 'Sens tune' : (re ? 'Sens check' : 'Settle your sens'), i ? 'Still adjusting quietly between targets.' : 'Your sens shifts a little between targets. Play normally.', 'Sensitivity'));
+    }
+    if (F) {
+      const S2 = F.scn[1] || F.scn[0], fl = P.flaw || {}, help = fl.help || 0;
+      if (pick && !pick.reopen) blocks.push({ t: `Spotted: ${F.n}`, why: `${F.habit} ${pick.n ? `It showed up in ${pick.n} of your last ${pick.of} runs${pick.base != null ? ` (${F.fmt(pick.base)})` : ''}.` : 'Picked by the AI coach.'} ${F.why}` });
+      if (pick && pick.reopen) blocks.push({ t: `Back on: ${F.n}`, why: 'It slipped since you fixed it. That is normal: old habits stay stored and come back. You skip straight to making it automatic again.' });
+      if (st === 'aware') {
+        blocks.push({ t: 'Feel it', why: 'Old habits run on autopilot. Doing it wrong on purpose, then the opposite, brings it back under your control so you can change it.' });
+        F.aware.forEach((a, i) => add(F.scn[0], short(F.scn[0], runP(F.scn[0], 'contrast', { aw: i }), 8, 12), a.t, a.sub, tag, fbAware(F, i)));
+        add(F.scn[0], runP(F.scn[0], 'feel'), 'Now in between', `Somewhere between the two. ${F.fix}`, tag, fbFull(F));
+        add(S2, runP(S2, 'feel'), 'Again, different drill', F.fix, tag, fbFull(F));
+      } else if (st === 'adjust') {
+        const sup = help >= 1 ? { size: 1.35, speed: 0.75 } : { size: 1.2, speed: 0.85 };
+        blocks.push({ t: 'Fix it', why: `Easier targets so you can think about one thing: ${F.fix} Your score may dip while you change. That is expected; judge by tomorrow.` });
+        [F.scn[0], S2, F.scn[0], S2].forEach((id, i) => add(id, runP(id, 'support', sup), 'Fix it', `${F.fix}\nEasier targets: think about it.`, tag, fbFull(F)));
+      } else if (st === 'auto') {
+        const mix = MIXES.filter(m => !F.scn.includes(m))[P.n % (MIXES.length - 2)] || 'teamfight';
+        blocks.push({ t: 'Make it automatic', why: `Normal targets, drills mixed up and less feedback. One cue only: "${F.auto}" You only hear about it when it slips.` });
+        [F.scn[0], mix, S2, F.scn[0]].forEach((id, i) => add(id, runP(id, 'auto', { vary: true, lite: true }), 'Automatic', `Cue: ${F.auto}\nDon't think about the details. Just play.`, tag, fbBand(F)));
+      } else if (st === 'assure') {
+        blocks.push({ t: 'Prove it', why: 'Pressure is where old habits come back. Smaller, faster targets with one try each. It has to hold here, at the cold start and at the tired finish.' });
+        add(F.scn[0], runP(F.scn[0], 'press', { size: 0.85, speed: 1.15 }), 'Pressure run', 'Smaller and faster. One try. This one counts.', tag);
+        add(S2, runP(S2, 'auto', { vary: true, lite: true }), 'Automatic', `Cue: ${F.auto}`, tag, fbBand(F));
+        add(S2, runP(S2, 'press', { size: 0.85, speed: 1.15 }), 'Pressure run', 'Different drill, same pressure. One try.', tag);
+      }
+    } else if (!sensDue) {
+      const pr = profile(), weak = pr.dims.filter(d => d.v != null).sort((a, b) => a.v - b.v).slice(0, 2);
+      const MAP = { flick: ['peek', 'headline'], prec: ['orbs', 'longrange'], track: ['strafe', 'jumper'], react: ['reaction', 'jumper'], switch: ['teamfight', 'peek'], ctrl: ['headline', 'orbs'] };
+      const ids = weak.length ? weak.flatMap(d => MAP[d.k]) : ['peek', 'strafe', 'orbs', 'teamfight'];
+      blocks.push({ t: 'Mixed practice', why: `No habit has repeated enough to work on yet. Mixed, varied runs${weak.length ? ` on your weakest skills (${weak.map(d => d.n.toLowerCase()).join(', ')})` : ''} keep you sharp while I watch for one.` });
+      [ids[0], ids[2] || ids[1], ids[1], ids[3] || ids[0]].forEach((id, i) => add(id, runP(id, 'mix', { vary: true }), 'Mixed practice', SC[id].desc, 'Mixed practice'));
+    }
+    // 4. A game-like run for transfer, then a tired finish where old habits show up.
+    if (F || sensDue) { const g = MIXES.filter(m => !F || !F.scn.includes(m))[(P.n + 3) % 4]; add(g, runP(g, 'mix', { vary: true }), 'Game-like run', SC[g].desc, F ? tag : 'Mixed'); }
+    if (F && (st === 'auto' || st === 'assure')) add(F.scn[0], short(F.scn[0], runP(F.scn[0], 'late'), 10, 15), 'Tired finish', 'Last run. Tired hands are where old habits come back.', tag, null);
+    return { items, blocks, pick, F, st, sensDue };
   }
-  function practiceArc(k, skipLesson) {
-    const A = arcOf(k), st = arcSt(k); if (!st) return;
-    if (st.help >= 4 && !skipLesson) return showLesson(k);
-    const sup = st.help >= 3, cue = st.help >= 2 ? A.cue : '';
-    const order = [A.prac[0], A.prac[1], A.prac[0], A.prac[1]];
-    const items = order.map((id, i) => {
-      const p = trainP(id, { mode: 'arc', arc: k, step: 'practice', vary: true, count: SC[id].type === 'click' ? 20 : undefined, dur: SC[id].type === 'track' ? 20 : undefined });
-      if (sup) { p.size = (p.size || 1) * 1.15; p.speed = (p.speed || 1) * 0.9; }
-      return { id, p, title: i ? `Next: ${sname(id)}` : `${dimOf(k).n} practice`, sub: (cue ? 'Focus: ' + cue + ' · ' : '') + `${i + 1} of ${order.length}` };
-    });
-    runQueue({ kind: 'arc', arc: k, step: 'practice', items });
+  const estMin = items => Math.max(1, Math.round(items.reduce((a, it) => a + (it.p.count ? it.p.count * 1.6 : it.p.dur || 20) + 6, 0) / 60));
+
+  function startSession() { const plan = commitPlan(buildSession()); runSession(plan); }
+  function commitPlan(plan) {
+    const P = prog();
+    if (plan.pick) {
+      const F = plan.pick.F, now = Date.now();
+      if (plan.pick.reopen) { P.queue = P.queue.filter(k => k !== F.k); const h = P.hold[F.k]; P.flaw = { k: F.k, st: 'auto', base: h ? h.base : null, since: now, stTs: now, tries: 0, help: 0, days: [], hist: [] }; delete P.hold[F.k]; }
+      else P.queue = P.queue.filter(k => k !== F.k), P.flaw = { k: F.k, st: 'aware', base: plan.pick.base, since: now, stTs: now, tries: 0, help: 0, days: [], hist: [] };
+      P.log.push({ ts: now, k: F.k, ev: plan.pick.reopen ? 'reopen' : 'spot', v: plan.pick.base });
+      Store.saveCfg();
+    }
+    return plan;
   }
-  function transferArc(k) {
-    const A = arcOf(k), [id, x] = A.xfer;
-    runQueue({ kind: 'arc', arc: k, step: 'transfer', items: [{ id, p: Object.assign({ mode: 'arc', arc: k, step: 'transfer', adaptive: false, size: 1, speed: 1 }, x), title: `Transfer test: ${A.xn}`, sub: 'A variant you have not practised. No help. This is the real proof.' }] });
+  function runSession(plan) {
+    const P2 = prog(), tuner = plan.sensDue ? newTuner(P2.sensTry && !P2.sens ? P2.sensTry / cfg.sens : 1) : null;
+    if (tuner && P2.sens) tuner.step = 0.04;
+    runQueue({ kind: 'prog', items: plan.items, plan, tuner, base: cfg.sens });
   }
-  function showLesson(k) {
-    const A = arcOf(k);
-    $('lessonCard').innerHTML = `<span class="small">Concept · ${dimOf(k).n}</span><h2>${esc(A.cue)}</h2><div class="ins">${A.lesson.map(t => `<div>${esc(t)}</div>`).join('')}</div>
-      <div class="row"><button id="lGo">Start practice</button><button class="ghost" id="lX">Not now</button></div>`;
-    show('lesson');
-    $('lGo').onclick = () => { show(null); practiceArc(k, true); };
-    $('lX').onclick = () => show(null);
-  }
-  function arcFinish(q) {
-    const k = q.arc, st = arcSt(k), now = Date.now();
-    if (!st) return planResult(q);
-    const scores = q.results.map(s => arcScore(k, s)).filter(v => v != null);
-    const best = scores.length ? Math.max(...scores) : null, mean = avg(scores);
-    let head = '', body = '', next = '', helpMsg = '';
-    const ins = q.results.flatMap(s => insights(s)).filter(i => i.bad).sort((a, b) => b.mag - a.mag);
-    if (q.step === 'baseline') {
-      st.base = mean == null ? 0 : mean; st.st = 'practice'; st.log.push({ ts: now, type: 'baseline', score: st.base });
-      head = `Baseline: ${num(st.base)}`; body = `<p class="muted">That's your starting point for ${dimOf(k).n.toLowerCase()}. Practice next. Transfer target: ${num(arcPass(st))}.</p>`;
-      next = `<button id="aNext">Start practice</button>`;
-    } else if (q.step === 'practice') {
-      const ref = st.prevAvg == null ? st.base : st.prevAvg, improved = best != null && best > ref + 3, repeated = ins.some(i => i.rep), old = st.help;
-      if (improved) { st.help = Math.max(0, st.help - 1); st.flat = 0; }
-      else { st.flat += repeated ? 2 : 1; if (st.flat >= 2) { st.help = Math.min(5, st.help + 1); st.flat = 0; } }
-      st.prevAvg = mean; st.sessions++; st.lastPrac = now; st.log.push({ ts: now, type: 'practice', score: mean });
-      if (st.help < old) helpMsg = `Help dropped to level ${st.help} (${HELP[st.help]}). You're carrying more of it yourself.`;
-      else if (st.help > old) helpMsg = `Help raised to level ${st.help} (${HELP[st.help]}). Struggle had stopped being useful, so you get more support.`;
-      head = `Practice: ${num(mean)} avg`; body = `<p class="muted">Baseline ${num(st.base)} · best this session ${num(best)} · transfer target ${num(arcPass(st))}</p>`;
-      next = arcReady(st) ? `<p class="muted">You're ready for the transfer test. It unlocks tomorrow so it measures what you kept, not what's fresh.</p><button class="ghost" id="aNext">Practice again</button>` : `<button id="aNext">Practice again</button>`;
-    } else {
-      const sc = mean == null ? 0 : mean, pass = sc >= arcPass(st);
-      st.log.push({ ts: now, type: 'transfer', score: sc, pass });
-      if (pass) { st.st = 'done'; head = `Passed: ${num(sc)}`; body = `<p class="muted">You hit ${num(sc)} on a variant you never practised, on a different day. ${dimOf(k).n} is independent.</p>`; }
-      else { st.st = 'practice'; st.help = Math.min(5, st.help + 1); st.xferFails++; head = `Not yet: ${num(sc)}`; body = `<p class="muted">Target was ${num(arcPass(st))}. Practice gains didn't carry over to the variant yet.</p>`; ins.unshift({ k: 'xfer', cls: 'Transfer', bad: 1, mag: 9, t: 'Your practice scores did not transfer to the new variant. More varied practice helps here; help level raised.' }); }
-      next = pass ? `<button id="aNext">Pick next skill</button>` : `<button id="aNext">Back to practice</button>`;
+
+  // After a session: move the habit through its stages, run checks, watch for relapse, settle sens, then explain.
+  function progFinish(q) {
+    const P = prog(), now = Date.now(), R = q.results, msgs = [], ev = [];
+    P.n++; P.last = now;
+    const say = (t, good, cls) => msgs.push({ t, good, cls });
+    let head = 'Session done', sub = '', moved = null;
+    if (q.plan.first) { head = 'First look done'; sub = 'You now have a profile. Next session starts on whatever repeats most.'; }
+    // Retention checks.
+    for (const s of R.filter(s => s.ctx === 'check')) {
+      const k = Object.keys(P.hold).find(k => flawOf(k) && flawOf(k).scn.includes(s.scn) && P.hold[k].next && P.hold[k].next <= now); if (!k) continue;
+      const F = flawOf(k), h = P.hold[k], v = fval(F, s), ok = fok(F, v, s);
+      h.checks.push({ ts: now, v, ok }); ev.push({ l: `${F.n}: retention check`, v, ok, F });
+      if (v == null) continue;
+      if (ok) { if (h.step === 'week') { h.step = 'month'; h.next = h.since + 30 * DAY; say(`${F.n} held after a week (${F.fmt(v)}). Next check in about three weeks.`, true, 'Retention'); } else { h.step = 'kept'; h.next = null; say(`${F.n} held after a month (${F.fmt(v)}). That one is yours now.`, true, 'Retention'); } }
+      else { h.relapse = now; h.next = null; if (!P.queue.includes(k)) P.queue.push(k); say(`${F.n} slipped on a cold run (${F.fmt(v)}). Old habits stay stored, so this is normal. It comes back as the next habit, straight into making it automatic.`, false, 'Relapse'); }
+      P.log.push({ ts: now, k, ev: ok ? 'check-ok' : 'check-fail', v });
+    }
+    // The habit being worked on.
+    const fl = P.flaw, F = fl && flawOf(fl.k), stStart = fl ? fl.st : null;
+    if (F && !q.plan.first) {
+      const by = c => R.filter(s => s.ctx === c).map(s => ({ s, v: fval(F, s) })).filter(x => x.v != null);
+      for (const s of R) { const v = fval(F, s); if (v != null && s.ctx !== 'check') fl.hist.push([now, s.ctx, +(+v).toFixed(3)]); }
+      fl.hist = fl.hist.slice(-120);
+      const ctxs = [['start', 'Cold start'], ['contrast', 'On purpose'], ['feel', 'In between'], ['support', 'Easier targets'], ['auto', 'Normal targets'], ['mix', 'Game-like'], ['press', 'Under pressure'], ['late', 'Tired finish']];
+      for (const [c, l] of ctxs) {
+        const xs = by(c); if (!xs.length) continue;
+        if (c === 'contrast') { for (const i of [0, 1]) { const g = xs.filter(x => x.s.aw === i); if (g.length) { const v = avg(g.map(x => x.v)), ck = F.aware[i].chk; ev.push({ l: F.aware[i].t, v, ok: ck ? ck(v) : null, F }); } } continue; }
+        ev.push({ l, v: avg(xs.map(x => x.v)), ok: xs.every(x => fok(F, x.v, x.s)), F });
+      }
+      const st0 = fl.st; fl.tries = (fl.tries || 0) + 1;
+      const next = st => { fl.st = st; fl.stTs = now; fl.tries = 0; moved = st; P.log.push({ ts: now, k: F.k, ev: st }); };
+      if (fl.st === 'aware') {
+        const c = by('contrast'), okA = c.filter(x => x.s.aw === 0).every(x => !F.aware[0].chk || F.aware[0].chk(x.v)), okB = c.filter(x => x.s.aw === 1).every(x => !F.aware[1].chk || F.aware[1].chk(x.v));
+        if (okA && okB) { next('adjust'); say(`You can do it wrong in both directions on purpose, so you can feel where right is. Next: practise the fix on easier targets.`, true, 'Feel it'); }
+        else if (fl.tries >= 2) { next('adjust'); say(`The on-purpose runs were hard to exaggerate, which is common. Moving on to the fix anyway; it still builds the feel.`, true, 'Feel it'); }
+        else say(`${!okA ? `"${F.aware[0].t}" wasn't exaggerated enough` : `"${F.aware[1].t}" wasn't exaggerated enough`}. One more round: make it obvious.`, false, 'Feel it');
+      } else if (fl.st === 'adjust') {
+        const sv = by('support'), inB = sv.filter(x => fok(F, x.v, x.s)).length, last = sv[sv.length - 1];
+        const gNow = avg(sv.map(x => fgap(F, x.v))), gBase = fgap(F, fl.base);
+        if (sv.length && inB >= Math.ceil(sv.length / 2) && last && fok(F, last.v, last.s)) { next('auto'); say(`On easier targets you hit the goal in ${inB} of ${sv.length} runs. Next: normal targets, mixed drills and less feedback, until it runs without thinking.`, true, 'Fix it'); }
+        else if (fl.tries >= 2 && gBase != null && gNow != null && gNow >= gBase * 0.85 && (fl.help || 0) < 1) { fl.help = 1; say(`Not moving yet, so the targets get easier still and you'll see your path on the worst one. Struggle stopped being useful.`, false, 'Fix it'); }
+        else say(`${inB} of ${sv.length} runs hit the goal (${F.goal}). Keep thinking about it: ${F.fix}`, false, 'Fix it');
+      } else if (fl.st === 'auto') {
+        const av = ['start', 'auto', 'mix', 'late'].flatMap(by), rate = av.length ? av.filter(x => fok(F, x.v, x.s)).length / av.length : 0, d = new Date(now).toDateString();
+        fl.days = fl.days || [];
+        if (rate >= 0.75 && !fl.days.includes(d)) fl.days.push(d);
+        if (fl.days.length >= 2) { next('assure'); say(`It held in ${Math.round(rate * 100)}% of normal runs on ${fl.days.length} different days. Next: prove it under pressure.`, true, 'Automatic'); }
+        else if (rate >= 0.75) say(`It held in ${Math.round(rate * 100)}% of normal runs today. It needs a second day: sleep and time are part of how it sticks.`, true, 'Automatic');
+        else say(`It held in ${Math.round(rate * 100)}% of normal runs (needs 75% on two days). Keep the one cue: "${F.auto}"`, false, 'Automatic');
+      } else if (fl.st === 'assure') {
+        const pv = by('press'), sv = by('start'), lv = by('late'), okP = pv.length && pv.every(x => fok(F, x.v, x.s)), okS = sv.every(x => fok(F, x.v, x.s)), okL = lv.every(x => fok(F, x.v, x.s));
+        if (okP && okS && okL) {
+          const all = [...pv, ...sv, ...lv].map(x => x.v);
+          P.hold[F.k] = { since: now, base: fl.base, fixed: avg(all), checks: [], next: now + 7 * DAY, step: 'week' };
+          P.flaw = null; moved = 'hold'; P.log.push({ ts: now, k: F.k, ev: 'hold' });
+          say(`Fixed: it held under pressure, cold and tired. From ${F.fmt(fl.base)} to ${F.fmt(avg(all))}. I'll check it cold in a week and again in a month.`, true, 'Proved');
+        } else if (!okP) { next('auto'); fl.days = []; say(`Under pressure the old habit came back. That's how habits work: the old one competes when you're stressed. Back to making it automatic, then another try.`, false, 'Prove it'); }
+        else if (fl.tries >= 2) { next('auto'); fl.days = []; say(`It held under pressure but slipped ${!okS ? 'at the cold start' : 'when tired'} twice. More automatic practice first.`, false, 'Prove it'); }
+        else say(`It held under pressure but slipped ${!okS ? 'at the cold start' : 'when tired'}. One more go.`, false, 'Prove it');
+      }
+      if (moved && moved !== st0) head = moved === 'hold' ? `${F.n}: fixed` : `${F.n}: ${stageN(moved)}`;
+      else head = `${F.n}: ${stageN(fl.st)}`;
+    }
+    // Relapse watch on held habits, from any run (free play too).
+    for (const [k, h] of Object.entries(P.hold)) {
+      const H = flawOf(k); if (!H || h.relapse || P.queue.includes(k)) continue;
+      const xs = Store.sessions.filter(s => formal(s) && s.ts > h.since && s.ctx !== 'check').map(s => ({ s, v: fval(H, s) })).filter(x => x.v != null).slice(-3);
+      if (xs.length >= 3 && xs.filter(x => !fok(H, x.v, x.s)).length >= 2) { h.relapse = now; P.queue.push(k); say(`${H.n} has slipped in ${xs.filter(x => !fok(H, x.v, x.s)).length} of your last 3 runs. It's queued to come back next.`, false, 'Relapse'); }
+    }
+    // Expected dip while changing.
+    let dip = '';
+    if (F && ['adjust', 'auto'].includes((P.flaw || fl || {}).st || '')) {
+      const ratios = R.filter(s => s.ctx === 'auto' || s.ctx === 'start').map(s => { const prev = Store.sessions.filter(x => x.scn === s.scn && formal(x) && x.ts < (P.flaw || fl).since).slice(-5).map(x => +x.score || 0); return prev.length ? s.score / Math.max(1, avg(prev)) : null; }).filter(v => v != null);
+      if (ratios.length && avg(ratios) < 0.92) dip = `Scores are ${Math.round((1 - avg(ratios)) * 100)}% below before you started changing. That dip is expected while a habit is being rebuilt; performance during practice is a poor sign of what you're learning.`;
     }
     Store.saveCfg();
-    const tr = (q.results.find(s => s.trace) || {}).trace, replay = q.step === 'practice' && st.help >= 5;
+    // Sens.
+    let sensBox = '';
+    if (q.tuner) {
+      const T = q.tuner, est = tuneEst(T), rec = q.base * est, settled = (tuneDone(T) && T.revs.length >= 2) || T.holds >= 5, y = yawOf(cfg.game), re = !!P.sens;
+      Store.addSens({ id: uid(), ts: now, kind: 'tune', game: cfg.game, dpi: cfg.dpi, base: q.base, yaw: y, rec, cm: cm360(rec, y, cfg.dpi), settled, revs: T.revs.map(v => +v.toFixed(4)), path: T.path, why: T.why, n: T.n });
+      if (re && Math.abs(rec / P.sens.sens - 1) < 0.05) { P.sens.ts = now; Store.saveCfg(); say(`Sens check: ${fmtS(rec)} is within 5% of your ${fmtS(P.sens.sens)}. Kept. Next check in a month.`, true, 'Sens'); }
+      else if (!settled && !re) { P.sensTry = rec; Store.saveCfg(); say(`Sens hasn't settled yet (now around ${fmtS(rec)}). It carries on from there next session.`, null, 'Sens'); }
+      else sensBox = `<div class="panel sensLock"><h3>${re ? 'Sens check' : 'Your sens settled'}</h3><div class="stat"><div><b style="color:var(--orange)">${fmtS(rec)}</b><span>sens</span></div><div><b>${Math.round(rec * cfg.dpi)}</b><span>eDPI</span></div><div><b>${num(cm360(rec, y, cfg.dpi), 1)}</b><span>cm/360</span></div><div><b>${sg(rec / q.base - 1)}${num((rec / q.base - 1) * 100, 1)}%</b><span>vs ${fmtS(q.base)}</span></div></div>
+        <p class="muted">Set this in Deadlock too, then leave it alone. I won't touch it again for a month.</p><div class="row"><button id="lockYes">Lock in ${fmtS(rec)}</button><button class="ghost" id="lockNo">Keep ${fmtS(q.base)}</button></div></div>`;
+      q.sensRec = rec;
+      if (sensBox && head === 'Session done') head = re ? 'Sens checked' : 'Sens settled';
+    }
+    // Report.
+    const P3 = prog(), plan = buildSession(), cur = P3.flaw && flawOf(P3.flaw.k);
+    const evHTML = ev.length ? `<div class="stat ev">${ev.map(e => `<div class="${e.ok === true ? 'ok' : e.ok === false ? 'no' : ''}"><b>${e.v == null ? '–' : esc(e.F.fmt(e.v).split(' ')[0])}</b><span>${esc(e.l)}</span></div>`).join('')}</div>` : '';
+    const baseLine = F && fl.base != null ? `<p class="small">${esc(F.n)}: started at ${esc(F.fmt(fl.base))}. Goal: ${esc(F.goal)}.</p>` : '';
+    const tr = cur && (P3.flaw.help || 0) >= 1 ? (R.filter(s => s.ctx === 'support' && s.trace).sort((a, b) => (fgap(cur, fval(cur, b)) || 0) - (fgap(cur, fval(cur, a)) || 0))[0] || {}).trace : null;
+    const today = Store.sessions.filter(s => s.mode === 'prog' && sameDay(s.ts, now)).length;
     const render2 = note => {
-      $('resCard').innerHTML = `<span class="small">${dimOf(k).n} · ${q.step}</span><h2>${head}</h2>${body}
-        ${helpMsg ? `<div class="ins"><div><span class="cls">Help</span>${esc(helpMsg)}</div></div>` : ''}${note || ''}
-        ${q.step !== 'baseline' ? primaryHTML(ins[0]) : ''}${replay ? traceSVG(tr) : ''}
-        <details><summary class="muted">All details</summary>${q.results.map(s => `<p class="muted" style="margin:10px 0 4px"><b>${esc(sname(s.scn))}</b> · score ${s.score}</p>${statsHTML(s)}`).join('')}${insHTML(q.step === 'baseline' ? ins : ins.slice(1))}${replay ? '' : traceSVG(tr)}</details>
-        <div class="row">${next}<button class="ghost" id="aClose">Close</button></div>`;
-      $('aClose').onclick = () => { show(null); go('skills'); };
-      const nb = $('aNext'); if (nb) nb.onclick = () => { show(null); if (q.step === 'transfer' && st.st === 'done') go('skills'); else practiceArc(k); };
+      $('resCard').innerHTML = `<span class="tag">Session ${P.n} · ${day(now)}</span><h2>${esc(head)}</h2>${sub ? `<p class="muted">${esc(sub)}</p>` : ''}
+        ${F || moved === 'hold' ? pipeHTML(moved === 'hold' ? 'hold' : (P3.flaw && P3.flaw.st) || 'spot') : ''}
+        ${evHTML}${baseLine}${note || ''}
+        <div class="ins">${msgs.map(m => `<div class="${m.good === false ? 'bad' : ''}"><span class="cls">${esc(m.cls || '')}</span>${esc(m.t)}</div>`).join('')}${dip ? `<div><span class="cls">Expected dip</span>${esc(dip)}</div>` : ''}</div>
+        ${q.plan.first ? `<div class="radarBox"><svg id="radar2" viewBox="0 0 300 300"></svg><div class="overall"><span class="muted">Overall</span><b>${num(profile().overall)}</b></div></div>` : ''}
+        ${tr ? traceSVG(tr) : ''}${sensBox}
+        <div class="panel"><h3>Next session</h3><div id="pNextB">${blocksHTML(plan.blocks)}</div>${today >= 2 ? '<p class="small">A break before the next session helps it stick. Tomorrow beats right now.</p>' : ''}</div>
+        <details><summary class="muted">Every run</summary>${R.map(s => `<p class="muted" style="margin:10px 0 4px"><b>${esc(sname(s.scn))}</b> · ${esc(CTXN[s.ctx] || s.ctx || '')}${NOFORM.includes(s.ctx) ? '' : ` · score ${s.score}`}</p>${statsHTML(s)}`).join('')}</details>
+        <div class="row"><button id="pNext">Next session</button><button class="ghost" id="pClose">Close</button></div>`;
+      if (q.plan.first) radar($('radar2'), profile().dims);
+      const lockYes = $('lockYes'), lockNo = $('lockNo');
+      const lock = s => { P.sens = { sens: +s.toFixed(4), ts: now, cm: cm360(s, yawOf(cfg.game), cfg.dpi) }; delete P.sensTry; cfg.sens = P.sens.sens; cfg.tuneTrain = false; cfg.tune = null; Store.saveCfg(); applyEngine(); $('resCard').querySelector('.sensLock').innerHTML = `<h3>Sens locked</h3><p class="muted">${fmtS(cfg.sens)} (${Math.round(cfg.sens * cfg.dpi)} eDPI). Set the same in Deadlock. Next check in a month.</p>`; $('pNextB').innerHTML = blocksHTML(buildSession().blocks); };
+      if (lockYes) lockYes.onclick = () => lock(q.sensRec);
+      if (lockNo) lockNo.onclick = () => lock(q.base);
+      $('pNext').onclick = () => { show(null); startSession(); };
+      $('pClose').onclick = () => { show(null); render(); };
       show('result');
     };
-    const scS = q.step === 'practice' && st.help >= 1 ? q.results.find(s => selfCheckFor(s)) : null;
+    const scS = F && ['aware', 'adjust'].includes(stStart) ? R.find(s => (s.ctx === 'feel' || s.ctx === 'support') && selfCheckFor(s)) : null;
     if (scS) askSelfCheck(scS, render2); else render2('');
   }
+  const CTXN = { base: 'first look', warm: 'warm-up', check: 'retention check', sens: 'sens tune', contrast: 'on purpose', feel: 'in between', support: 'easier targets', auto: 'automatic', press: 'pressure', start: 'cold start', late: 'tired finish', mix: 'mixed' };
+  function pipeHTML(st) {
+    const i = stageIx(st);
+    return `<ol class="pipe">${STAGES.map((s, j) => `<li class="${j < i ? 'done' : j === i ? 'on' : ''}" title="${esc(s[2])}"><b>${j < i ? '✓' : j + 1}</b><span>${esc(s[1])}</span></li>`).join('')}</ol>`;
+  }
+  const blocksHTML = bl => `<div class="blocks">${bl.map(b => `<div class="blk"><b>${esc(b.t)}</b><span>${esc(b.why)}</span></div>`).join('')}</div>`;
 
   /* =================== engine glue =================== */
   // Deadlock's FOV setting is Source-style (horizontal at 4:3), so widen it for the screen's shape. ASSUMED.
@@ -426,7 +661,7 @@
   E.init($('cv'), {
     acq(rec, p) {
       if (!Q) return;
-      const T = Q.tuner || (cfg.tuneTrain && cfg.tune && p.mode === 'train' ? cfg.tune : null);
+      const T = (p.tune && Q.tuner) || (cfg.tuneTrain && cfg.tune && p.mode === 'train' ? cfg.tune : null);
       if (T && tuneStep(T, rec)) E.setSensMult(T.mult);
     },
     resize() { if (!E.running) applyEngine(); },
@@ -434,16 +669,18 @@
       if (!Q) return;
       const s = analyze(out);
       if (out.p.mode === 'train' && cfg.tuneTrain && cfg.tune) { s.tuned = +cfg.tune.mult.toFixed(4); Store.saveCfg(); }
-      if (Q.tuner && tuneDone(Q.tuner)) Q.i = Q.items.length - 1;
       if (Q.kind !== 'sens') {
         Store.addSession(s);
         if (out.p.adaptive) { cfg.diff[out.id] = { size: +out.p.size.toFixed(3), speed: +out.p.speed.toFixed(3) }; Store.saveCfg(); }
       }
-      Q.results.push(s); Q.i++;
+      Q.results.push(s);
+      const prevIt = Q.items[Q.i]; Q.i++;
+      if (Q.tuner && tuneDone(Q.tuner)) Q.items = Q.items.filter((x, j) => j < Q.i || !x.p.tune);
       if (Q.i < Q.items.length) {
         const it = Q.items[Q.i];
-        if (Q.tuner) it.p.sensMult = Q.tuner.mult;
-        E.waitScreen(it.title || 'Next: ' + sname(it.id), it.sub || `${Q.i + 1} of ${Q.items.length}`, () => E.start(it.id, it.p));
+        if (Q.tuner && it.p.tune) it.p.sensMult = Q.tuner.mult;
+        const fb = prevIt && prevIt.fb ? prevIt.fb(s) : null;
+        E.waitScreen(it.title || 'Next: ' + sname(it.id), it.sub || `${Q.i + 1} of ${Q.items.length}`, () => E.start(it.id, it.p), { tag: it.tag ? `${it.tag} · ${Q.i + 1} of ${Q.items.length}` : '', note: fb && fb.note, good: fb && fb.good });
       } else {
         const q = Q; Q = null; E.unlock(); document.body.classList.remove('playing'); $('hud').hidden = true; finishQueue(q);
       }
@@ -452,7 +689,8 @@
     hud(h) {
       if (!h) { $('hud').hidden = true; hudTxt = ''; return; }
       $('hud').hidden = false;
-      const t = cfg.hudLite ? `${h.name} · ${h.left}` : `${h.name} · ${h.left} · ${h.acc}% hit · ${h.hs}% head${h.track != null ? ' · on ' + h.track + '%' : ''}`;
+      const lite = cfg.hudLite || (Q && Q.items[Q.i] && Q.items[Q.i].p.lite);
+      const t = lite ? `${h.name} · ${h.left}` : `${h.name} · ${h.left} · ${h.acc}% hit · ${h.hs}% head${h.track != null ? ' · on ' + h.track + '%' : ''}`;
       if (t !== hudTxt) { $('hudT').textContent = t; hudTxt = t; }
       $('barF').style.width = clamp(h.prog * 100, 0, 100) + '%';
     }
@@ -474,7 +712,7 @@
     if (!ok) { Q = null; showMsg('Mouse capture was blocked', 'Click Start again. If it keeps failing, open the page in its own tab or turn off extensions that block pointer lock.'); return; }
     show(null); document.body.classList.add('playing');
     const it = Q.items[0];
-    if (it.title) E.waitScreen(it.title, it.sub || '', () => E.start(it.id, it.p)); else E.start(it.id, it.p);
+    if (it.title) E.waitScreen(it.title, it.sub || '', () => E.start(it.id, it.p), { tag: it.tag ? `${it.tag} · 1 of ${Q.items.length}` : '' }); else E.start(it.id, it.p);
   }
   function quitRun() { E.abort(); Q = null; document.body.classList.remove('playing'); $('hud').hidden = true; show(null); render(); }
   $('resume').onclick = async () => { const ok = await E.lock(); if (ok) { show(null); E.resume(); } };
@@ -483,16 +721,15 @@
   function finishQueue(q) {
     if (q.kind === 'tune') return tuneFinish(q);
     if (q.kind === 'sens') return sensFinish(q);
-    if (q.kind === 'arc') return arcFinish(q);
-    if (q.kind === 'assess') return assessResult(q);
+    if (q.kind === 'prog') return progFinish(q);
     if (q.kind === 'single') return singleResult(q.results[0]);
-    return planResult(q);
+    return render();
   }
 
   /* =================== modals =================== */
   function show(id) { for (const m of ['pause', 'result', 'settings', 'lesson', 'heroes']) $(m).hidden = m !== id; }
   function showMsg(t, p) { $('resCard').innerHTML = `<h2>${esc(t)}</h2><p class="muted">${esc(p)}</p><div class="row"><button id="rClose">OK</button></div>`; show('result'); $('rClose').onclick = () => show(null); }
-  function pbOf(scn, excludeId) { const xs = Store.sessions.filter(s => s.scn === scn && s.mode !== 'sens' && s.id !== excludeId).map(s => Number(s.score) || 0); return xs.length ? Math.max(...xs) : null; }
+  function pbOf(scn, excludeId) { const xs = Store.sessions.filter(s => s.scn === scn && formal(s) && s.id !== excludeId).map(s => Number(s.score) || 0); return xs.length ? Math.max(...xs) : null; }
   function statsHTML(s) {
     const it = [], add = (v, l) => { if (v != null && !String(v).includes('–')) it.push(`<div><b>${v}</b><span>${l}</span></div>`); };
     const d = SC[s.scn];
@@ -536,31 +773,6 @@
     };
     if (cfg.selfChk) askSelfCheck(s, render2); else render2('');
   }
-  function planResult(q) {
-    const rows = q.results.map(s => { const pb = pbOf(s.scn, s.id); return `<div class="li"><span>${esc(sname(s.scn))} ${pb == null || s.score > pb ? '<span class="pbBadge">PB</span>' : ''}</span><span class="muted">${s.score}</span></div>`; }).join('');
-    const ins = q.results.flatMap(s => insights(s)).filter(i => i.bad).sort((a, b) => b.mag - a.mag);
-    const uniq = []; for (const i of ins) if (!uniq.some(u => u.k === i.k)) uniq.push(i);
-    $('resCard').innerHTML = `<h2>Session done</h2><div class="list">${rows}</div>${primaryHTML(uniq[0])}
-      <details><summary class="muted">All details</summary>${insHTML(uniq.slice(1))}</details>
-      <p class="small">Drills were interleaved and target sizes varied on purpose: it feels harder now but helps you keep the skill.</p>
-      <div class="row"><button id="rCoach">Get coaching</button><button class="ghost" id="rClose">Close</button></div>`;
-    show('result');
-    $('rCoach').onclick = () => { show(null); go('coach'); };
-    $('rClose').onclick = () => { show(null); render(); };
-  }
-  function assessResult(q) {
-    const pr = profile(q.results), weak = pr.dims.filter(d => d.v != null).sort((a, b) => a.v - b.v)[0];
-    $('resCard').innerHTML = `<h2>Assessment complete</h2>
-      <div class="radarBox"><svg id="radar2" viewBox="0 0 300 300"></svg><div class="overall"><span class="muted">Overall</span><b>${num(pr.overall)}</b><div class="dimList">${pr.dims.map(d => `<div><span>${d.n}</span><b>${num(d.v)}</b></div>`).join('')}</div></div></div>
-      ${weak ? `<div class="primary">Lowest skill: <b>${weak.n}</b>. Start a skill arc on it to train it properly.</div>` : ''}
-      <div class="row">${weak ? `<button id="rArc">Start ${weak.n} arc</button>` : ''}<button class="ghost" id="rCoach">Get coaching</button><button class="ghost" id="rClose">Close</button></div>`;
-    radar($('radar2'), pr.dims);
-    show('result');
-    if (weak) $('rArc').onclick = () => { show(null); const st = arcSt(weak.k); if (st && st.st !== 'done') { cfg.focus = weak.k; Store.saveCfg(); go('skills'); } else startArc(weak.k); };
-    $('rCoach').onclick = () => { show(null); go('coach'); runCoach(false); };
-    $('rClose').onclick = () => { show(null); render(); };
-  }
-
   /* =================== charts =================== */
   function radar(svg, dims) {
     const cx = 150, cy = 150, R = 100, n = dims.length, pt = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; };
@@ -592,7 +804,7 @@
   }
 
   /* =================== views =================== */
-  const TABS = [['home', 'Home', 'site'], ['skills', 'Skills', 'items'], ['train', 'Train', 'aim'], ['assess', 'Assess', 'match'], ['sens', 'Sens', 'move'], ['progress', 'Progress', 'more'], ['coach', 'Coach', 'team']];
+  const TABS = [['home', 'Session', 'site'], ['habits', 'Habits', 'items'], ['train', 'Free play', 'aim'], ['sens', 'Sens', 'move'], ['progress', 'Progress', 'more'], ['coach', 'Coach', 'team']];
   let cur = 'home';
   $('tabs').innerHTML = TABS.map(([k, n, ic], i) => `<button class="item" data-v="${k}" style="--seed:${i * 7 + 3};--tilt:${[-1.2, .9, -.7, 1.1, -1, .8, -1.3][i]}deg"><i style="--pic:url(assets/nav/${ic}.png)"></i><span>${n}</span></button>`).join('');
   $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.v); });
@@ -605,50 +817,8 @@
     $('views').scrollTop = 0; render();
   }
   function render() {
-    const f = { home: renderHome, skills: renderSkills, train: renderTrain, assess: renderAssess, sens: renderSens, progress: renderProgress, coach: renderCoachView }[cur];
+    const f = { home: renderHome, habits: renderHabits, train: renderTrain, sens: renderSens, progress: renderProgress, coach: renderCoachView }[cur];
     if (f) f();
-  }
-
-  const WARMUP = [{ scenario: 'orbs', runs: 1, cue: 'Loosen up. Stop on the orb, then shoot.' }, { scenario: 'peek', runs: 1, cue: 'One committed flick to the head.' },
-    { scenario: 'strafe', runs: 1, cue: 'Match their strafe before adding precision.' }, { scenario: 'headline', runs: 1, cue: 'Crosshair at head height.' }, { scenario: 'jumper', runs: 1, cue: 'React to the jump, not the guess.' }];
-  function curPlan() { const c = Store.coach; return c && c.plan && c.plan.items && c.plan.items.length ? c.plan : { title: "Today's warm-up", items: WARMUP }; }
-  // Interleave runs (round-robin) and vary target size/distance: contextual interference helps retention.
-  function planItems(plan) {
-    const lanes = plan.items.map(it => Array.from({ length: it.runs }, () => ({ id: it.scenario, p: trainP(it.scenario, { vary: true }), sub: it.cue })));
-    const out = []; let more = true;
-    while (more) { more = false; for (const l of lanes) if (l.length) { out.push(l.shift()); more = true; } }
-    return out;
-  }
-
-  function focusHTML() {
-    const k = cfg.focus, st = k && arcSt(k);
-    if (!st) {
-      const pr = profile(), weak = pr.dims.filter(d => d.v != null).sort((a, b) => a.v - b.v)[0];
-      return `<span class="tag">Your focus</span><h3>${weak ? 'Train ' + weak.n.toLowerCase() : 'Find your starting point'}</h3>
-        <p class="muted">${weak ? `${weak.n} is your lowest skill (${num(weak.v)}). A skill arc trains it with a baseline, guided practice and a next-day transfer test.` : 'Take the 4-minute assessment to see your six skills, then pick one to train.'}</p>
-        <div class="row">${weak ? `<button data-arc="${weak.k}" data-act="start">Start ${weak.n} arc</button>` : '<button id="fAssess">Take assessment</button>'}</div>`;
-    }
-    const A = arcOf(k), D = dimOf(k), ready = arcReady(st), lock = ready && arcLocked(st);
-    const label = { baseline: 'Needs baseline', practice: ready ? (lock ? 'Ready · test unlocks tomorrow' : 'Ready for transfer test') : 'Practising', done: 'Independent' }[st.st] || st.st;
-    const btn = st.st === 'baseline' ? `<button data-arc="${k}" data-act="start">Run baseline</button>`
-      : st.st === 'done' ? `<button data-v2="skills">Pick next skill</button>`
-      : ready && !lock ? `<button data-arc="${k}" data-act="xfer">Take transfer test</button><button class="ghost" data-arc="${k}" data-act="prac">Practice</button>`
-      : `<button data-arc="${k}" data-act="prac">Continue practice</button>`;
-    return `<span class="tag">Your focus · ${label}</span><h3>${D.n}</h3><p class="muted">${esc(A.goal)}</p>
-      <div class="nums"><div><b>${num(st.base)}</b>baseline</div><div><b>${num(st.prevAvg)}</b>last practice</div><div><b>${st.base == null ? '–' : num(arcPass(st))}</b>transfer target</div></div>
-      ${pipsHTML(st)}${lock ? '<span class="small">The transfer test waits a day so it measures what you kept overnight.</span>' : ''}
-      <div class="row">${btn}</div>`;
-  }
-  function bindArcButtons(root) {
-    root.querySelectorAll('[data-arc]').forEach(b => b.onclick = () => {
-      const k = b.dataset.arc, act = b.dataset.act, st = arcSt(k);
-      if (act === 'start') { if (st && st.st === 'practice') { cfg.focus = k; Store.saveCfg(); render(); return; } startArc(k); }
-      else if (act === 'prac') { cfg.focus = k; Store.saveCfg(); practiceArc(k); }
-      else if (act === 'xfer') transferArc(k);
-      else if (act === 'focus') { cfg.focus = k; Store.saveCfg(); render(); }
-      else if (act === 'reopen' && st) { st.st = 'practice'; cfg.focus = k; Store.saveCfg(); render(); }
-    });
-    root.querySelectorAll('[data-v2]').forEach(b => b.onclick = () => go(b.dataset.v2));
   }
 
   function heroCard() {
@@ -672,52 +842,76 @@
     show(null); render();
   });
   $('heroX').onclick = () => show(null);
+  const latestOf = (F, fl) => { const xs = (fl.hist || []).filter(h => !NOFORM.includes(h[1])).slice(-6).map(h => h[2]); return xs.length ? avg(xs) : null; };
+  function habitHTML(P, plan) {
+    const fl = P.flaw, F = fl && flawOf(fl.k);
+    if (F) {
+      const lt = latestOf(F, fl);
+      return `<span class="tag">Working on · since ${day(fl.since)}</span><h3>${esc(F.n)}</h3>${pipeHTML(fl.st)}<p class="muted">${esc(F.habit)}</p>
+        <div class="nums"><div><b>${fl.base == null ? '–' : esc(F.fmt(fl.base).split(' ')[0])}</b>when spotted</div><div><b>${lt == null ? '–' : esc(F.fmt(lt).split(' ')[0])}</b>lately</div><div><b>${esc(F.goal.replace(/^(at most|at least|under|between) /, ''))}</b>goal</div></div>
+        <p class="small"><b>${esc(stageN(fl.st))}:</b> ${esc(STAGES[stageIx(fl.st)][2])}</p>
+        <div class="row"><button class="ghost sm" id="hSkip">Skip this habit for 3 days</button><button class="ghost sm" data-go="habits">How this works</button></div>`;
+    }
+    if (plan.pick) return `<span class="tag">Up next</span><h3>${esc(plan.pick.F.n)}</h3>${pipeHTML('spot')}<p class="muted">${esc(plan.pick.F.habit)} ${plan.pick.reopen ? 'It slipped after you fixed it.' : `Seen in ${plan.pick.n} of your last ${plan.pick.of} runs.`}</p><div class="row"><button class="ghost sm" data-go="habits">How this works</button></div>`;
+    const P2 = prog();
+    return `<span class="tag">Working on</span><h3>${P2.n === 0 ? 'Nothing yet' : plan.sensDue ? 'Sens first' : 'Watching'}</h3><p class="muted">${P2.n === 0 ? 'Your first session is a quick look at every skill. After that the coach picks the habit that repeats most and works on it with you, one at a time.' : plan.sensDue ? 'Habits come after your sens is settled, so the fix isn\u2019t learned on a sens that changes later.' : 'No habit has repeated enough to work on. Mixed practice until one does.'}</p><div class="row"><button class="ghost sm" data-go="habits">How this works</button></div>`;
+  }
+  function holdHTML(P) {
+    const now = Date.now(), rows = Object.entries(P.hold).filter(([k]) => flawOf(k)).map(([k, h]) => {
+      const F = flawOf(k), st = h.relapse ? 'Slipped · coming back' : h.step === 'kept' ? 'Kept' : h.next <= now ? 'Check due today' : `Check ${day(h.next)}`;
+      return `<div class="li"><span>${esc(F.n)}<br><span class="small">${esc(F.fmt(h.base == null ? h.fixed : h.base).split(' ')[0])} → ${esc(F.fmt(h.fixed).split(' ')[0])}</span></span><span class="muted">${st}</span></div>`;
+    });
+    return rows.length ? rows.join('') : '<p class="muted">Habits you fix land here and get re-checked cold after a week and a month.</p>';
+  }
+  function sensHTMLStatus(P) {
+    if (P.sens) return `<div class="li"><span>Sens locked at <b>${fmtS(P.sens.sens)}</b><br><span class="small">${Math.round(P.sens.sens * cfg.dpi)} eDPI · ${num(cm360(P.sens.sens, yawOf(cfg.game), cfg.dpi), 1)} cm/360${Math.abs(cfg.sens / P.sens.sens - 1) > 0.005 ? ' · your settings differ from the lock' : ''}</span></span><span class="muted">check ${day(P.sens.ts + 30 * DAY)}</span></div>`;
+    return `<div class="li"><span>Sens not settled yet<br><span class="small">${P.n ? 'Your sessions tune it, then lock it.' : 'Starts after your first look.'}</span></span>${P.n ? '<button class="ghost sm" id="sensKeep">Keep my current sens</button>' : ''}</div>`;
+  }
   function renderHome() {
     heroCard();
-    $('focusPanel').innerHTML = focusHTML(); bindArcButtons($('focusPanel'));
-    const fa = $('fAssess'); if (fa) fa.onclick = startAssess;
+    const P = prog(), plan = buildSession();
+    $('sessPanel').innerHTML = `<span class="tag">Today's session · about ${estMin(plan.items)} min · ${plan.items.length} runs</span><h3>${esc(plan.first ? 'First look' : plan.F ? plan.F.n : plan.sensDue ? 'Settle your sens' : 'Mixed practice')}</h3>
+      ${blocksHTML(plan.blocks)}<div class="row"><button id="sessGo">Start session</button><span class="small">You don't pick drills. The coach does, and tells you why.</span></div>`;
+    $('sessGo').onclick = startSession;
+    $('habitPanel').innerHTML = habitHTML(P, plan);
+    const sk = $('hSkip'); if (sk) sk.onclick = () => { const k = P.flaw.k; P.parked[k] = Date.now(); P.log.push({ ts: Date.now(), k, ev: 'skip' }); P.flaw = null; Store.saveCfg(); render(); };
+    $('holdList').innerHTML = sensHTMLStatus(P) + holdHTML(P);
+    const kp = $('sensKeep'); if (kp) kp.onclick = () => { P.sens = { sens: cfg.sens, ts: Date.now(), cm: curCm() }; delete P.sensTry; Store.saveCfg(); render(); };
+    document.querySelectorAll('#v-home [data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
     const pr = profile();
     radar($('radar'), pr.dims);
     $('overall').textContent = num(pr.overall);
     $('dimList').innerHTML = pr.dims.map(d => `<div><span>${d.n}</span><b>${num(d.v)}</b></div>`).join('');
     const counts = pr.dims.filter(d => d.v != null).map(d => d.nRuns), nMin = counts.length ? Math.min(...counts) : 0;
-    $('profNote').textContent = pr.overall == null ? 'Take the assessment to build your profile.' : `Skill estimate from your last ${nMin < 5 ? nMin + '–5' : '5'} runs per skill. Rough scale, not compared with other players. Small changes are noise.`;
-    const plan = curPlan(), isCoach = plan.items !== WARMUP;
-    $('planT').textContent = isCoach ? (plan.title || 'Coach plan') : "Today's warm-up";
-    $('planSub').textContent = isCoach ? `From your ${Store.coach.ai ? 'AI coach' : 'built-in analysis'} · ${day(Store.coach.ts || Date.now())}. Runs are interleaved.` : 'Five drills, about 3 minutes, interleaved.';
-    $('plan').innerHTML = plan.items.map((it, i) => `<div class="pi"><span class="n">${i + 1}</span><div><b>${esc(sname(it.scenario))}</b><div class="cue">${esc(it.cue || '')}</div></div><span class="muted">×${Number(it.runs) || 1}</span></div>`).join('');
+    $('profNote').textContent = pr.overall == null ? 'Fills in after your first session.' : `From your last ${nMin < 5 ? nMin + '–5' : '5'} runs per skill. Rough scale, not compared with other players. Small changes are noise.`;
     const ss = Store.sessions, days = [...new Set(ss.map(s => new Date(s.ts).toDateString()))];
     let streak = 0; { const d = new Date(); if (!days.includes(d.toDateString())) d.setDate(d.getDate() - 1); while (days.includes(d.toDateString())) { streak++; d.setDate(d.getDate() - 1); } }
-    $('glance').innerHTML = `<span>Activity, not skill:</span><span><b>${ss.length}</b> runs</span><span><b>${Math.round(ss.reduce((a, s) => a + (s.dur || 0), 0) / 60)}</b> min</span><span><b>${streak}</b> day streak</span>
-      <span>Setup: <b>${Math.round(cfg.sens * cfg.dpi)}</b> eDPI · <b>${num(curCm(), 1)}</b> cm/360</span>`;
-    $('recent').innerHTML = ss.length ? ss.slice(-6).reverse().map(s => `<div class="li"><span>${esc(sname(s.scn))}${s.mode !== 'train' ? ` <span class="small">${esc(s.mode)}</span>` : ''}</span><span class="muted">${Number(s.score) || 0} · ${day(s.ts)}</span></div>`).join('') : '<p class="muted">No runs yet.</p>';
-  }
-  $('planGo').onclick = () => runQueue({ kind: 'plan', items: planItems(curPlan()) });
-
-  function renderSkills() {
-    const pr = profile();
-    $('arcs').innerHTML = ARCS.map(A => {
-      const st = arcSt(A.k), D = dimOf(A.k), now = (pr.dims.find(d => d.k === A.k) || {}).v, isF = cfg.focus === A.k;
-      let chip = '<span class="st">Not started</span>', btn = `<button class="sm" data-arc="${A.k}" data-act="start">Start arc</button>`, why = '';
-      if (st) {
-        if (st.st === 'baseline') { chip = '<span class="st">Needs baseline</span>'; btn = `<button class="sm" data-arc="${A.k}" data-act="start">Run baseline</button>`; }
-        else if (st.st === 'practice') {
-          const ready = arcReady(st), lock = arcLocked(st);
-          chip = `<span class="st ${ready ? 'transfer' : 'practice'}">${ready ? 'Ready for transfer test' : 'Practising'}</span>`;
-          btn = ready && !lock ? `<button class="sm" data-arc="${A.k}" data-act="xfer">Transfer test</button><button class="sm ghost" data-arc="${A.k}" data-act="prac">Practice</button>` : `<button class="sm" data-arc="${A.k}" data-act="prac">Practice</button>`;
-          if (ready && lock) why = '<span class="small">Transfer test unlocks tomorrow: it checks what you kept overnight.</span>';
-        } else if (st.st === 'done') { chip = '<span class="st done">Independent</span>'; btn = `<button class="sm ghost" data-arc="${A.k}" data-act="reopen">Reopen</button>`; }
-        if (!isF && st.st !== 'done') btn += `<button class="sm ghost" data-arc="${A.k}" data-act="focus">Make focus</button>`;
-      }
-      return `<div class="arc ${isF ? 'on' : ''}"><h3>${D.n}</h3>${chip}<p>${esc(A.goal)}</p>
-        <div class="nums"><div><b>${num(st ? st.base : null)}</b>baseline</div><div><b>${num(now)}</b>current</div><div><b>${st && st.base != null ? num(arcPass(st)) : '–'}</b>target</div></div>
-        <div>${st ? pipsHTML(st) : `<span class="small">Transfer test: ${esc(A.xn)}</span>`}${why}</div>
-        <div class="row">${btn}</div></div>`;
-    }).join('');
-    bindArcButtons($('arcs'));
-    $('ladder').innerHTML = HELP.map((h, i) => `<div><b>${i} · ${h}</b>${HELPD[i]}</div>`).join('');
+    $('glance').innerHTML = `<span>Activity, not skill:</span><span><b>${P.n}</b> sessions</span><span><b>${ss.length}</b> runs</span><span><b>${Math.round(ss.reduce((a, s) => a + (s.dur || 0), 0) / 60)}</b> min</span><span><b>${streak}</b> day streak</span>`;
+    $('recent').innerHTML = ss.length ? ss.slice(-6).reverse().map(s => `<div class="li"><span>${esc(sname(s.scn))} <span class="small">${esc(CTXN[s.ctx] || (s.mode === 'train' ? 'free play' : s.mode))}</span></span><span class="muted">${NOFORM.includes(s.ctx) || s.mode === 'sens' ? '' : (Number(s.score) || 0) + ' · '}${day(s.ts)}</span></div>`).join('') : '<p class="muted">No runs yet.</p>';
   }
 
+  function renderHabits() {
+    const P = prog(), fl = P.flaw, F = fl && flawOf(fl.k);
+    $('method').innerHTML = STAGES.map((s, i) => `<div><b>${i + 1} · ${esc(s[1])}</b>${esc(s[2])}</div>`).join('');
+    if (F) {
+      $('habitNow').hidden = false;
+      $('hnT').textContent = F.n;
+      $('hnBody').innerHTML = `${pipeHTML(fl.st)}<p class="muted">${esc(F.habit)} ${esc(F.why)}</p>
+        <div class="ins"><div><span class="cls">Fix</span>${esc(F.fix)}</div><div><span class="cls">Cue once automatic</span>${esc(F.auto)}</div></div>`;
+      const H = fl.hist || [], pts = H.map((x, i) => [i, x[2]]), ys = pts.map(p => p[1]);
+      const lo = ys.length ? Math.max(F.band[0], Math.min(Math.min(...ys), F.band[1]) - 2 * F.sc) : F.band[0], hi = ys.length ? Math.min(F.band[1], Math.max(Math.max(...ys), F.band[0]) + 2 * F.sc) : F.band[1];
+      chart($('hnChart'), [{ pts: pts.filter((p, i) => NOFORM.includes(H[i][1])), c: '#7e6b47', dots: 1, r: 3 }, { pts: pts.filter((p, i) => !NOFORM.includes(H[i][1])), c: '#f0a35c', dots: 1, r: 3.5 }],
+        { empty: 'Fills in as you practise', band: [lo, hi], yf: v => (Math.max(hi, ...ys) - Math.min(lo, ...ys) > 6 ? String(Math.round(v)) : v.toFixed(2)) });
+      $('hnNote').textContent = `Each dot is one run. Orange = normal, pressure and game-like runs; brown = on-purpose and easier-target runs. Green band = goal (${F.goal}).`;
+      $('hnLog').innerHTML = P.log.filter(l => l.k === F.k && l.ts >= fl.since - 1000).map(l => `<div class="li"><span>${esc({ spot: 'Spotted', reopen: 'Reopened', aware: 'Feel it', adjust: 'Fix it', auto: 'Automatic', assure: 'Prove it', hold: 'Fixed' }[l.ev] || l.ev)}</span><span class="muted">${day(l.ts)}</span></div>`).join('');
+    } else $('habitNow').hidden = true;
+    $('holdList2').innerHTML = holdHTML(P);
+    const rk = rankFlaws();
+    $('seen').innerHTML = rk.length ? rk.map(r => {
+      const st = fl && fl.k === r.F.k ? 'Working on' : P.hold[r.F.k] ? 'Holding' : r.parked ? 'Skipped for now' : r.n >= 2 ? 'Candidate' : 'Fine';
+      return `<div class="li"><span>${esc(r.F.n)}<br><span class="small">${r.base == null ? '' : esc(r.F.fmt(r.base))} · goal ${esc(r.F.goal)}</span></span><span class="muted">${r.n} of ${r.of} runs · ${st}</span></div>`;
+    }).join('') : '<p class="muted">Play a session so there is something to look at.</p>';
+  }
   function renderTrain() {
     $('adaptive').checked = !!cfg.adaptive;
     $('cards').innerHTML = Object.values(SC).map(d => {
@@ -729,23 +923,6 @@
   }
   $('cards').addEventListener('click', e => { const b = e.target.closest('[data-play]'); if (b) runQueue({ kind: 'single', items: [{ id: b.dataset.play, p: trainP(b.dataset.play) }] }); });
   $('adaptive').addEventListener('change', () => { cfg.adaptive = $('adaptive').checked; Store.saveCfg(); renderTrain(); });
-
-  const ASSESS = [['peek', { count: 15 }], ['orbs', { count: 15 }], ['headline', { count: 10 }], ['reaction', { count: 8 }], ['strafe', { dur: 20 }], ['jumper', { dur: 20 }], ['teamfight', { dur: 20 }]];
-  function startAssess() {
-    const grp = uid();
-    runQueue({ kind: 'assess', items: ASSESS.map(([id, x], i) => ({ id, p: Object.assign({ mode: 'assess', grp, adaptive: false, size: 1, speed: 1 }, x), title: i ? 'Next: ' + sname(id) : '', sub: `${i + 1} of ${ASSESS.length} · ${SC[id].desc}` })) });
-  }
-  $('assessGo').onclick = startAssess; $('assessGo2').onclick = startAssess;
-  function renderAssess() {
-    const grps = [...new Set(Store.sessions.filter(s => s.mode === 'assess' && s.grp).map(s => s.grp))];
-    if (!grps.length) { $('assessOut').innerHTML = ''; return; }
-    const hist = grps.map(g => { const ss = Store.sessions.filter(s => s.grp === g); return { ts: ss[0].ts, pr: profile(ss) }; });
-    const last = hist[hist.length - 1];
-    $('assessOut').innerHTML = `<div class="panel"><h3>Latest · ${day(last.ts)}</h3><div class="radarBox"><svg id="radar3" viewBox="0 0 300 300"></svg><div class="overall"><span class="muted">Overall</span><b>${num(last.pr.overall)}</b></div></div></div>
-      <div class="panel"><h3>Skill detail</h3><div class="list">${last.pr.dims.map(d => `<div class="li"><span>${d.n}<br><span class="small">${d.why}</span></span><b>${num(d.v)}</b></div>`).join('')}</div></div>
-      <div class="panel"><h3>History</h3><div class="list">${hist.slice().reverse().map(h => `<div class="li"><span>${day(h.ts)}</span><span class="muted">overall ${num(h.pr.overall)} · ${h.pr.dims.map(d => d.n.slice(0, 4) + ' ' + num(d.v)).join(' · ')}</span></div>`).join('')}</div></div>`;
-    radar($('radar3'), last.pr.dims);
-  }
 
   /* ---------- sens finder ---------- */
   const RANGE = { wide: [0.6, 0.775, 1, 1.29, 1.667], narrow: [0.8, 0.894, 1, 1.118, 1.25] };
@@ -811,13 +988,14 @@
       <p class="small">Bars: combined score (peek throughput 40%, orb speed 25%, jump-and-dash tracking 35%). Right: overshoot and throughput. One test is noisy; repeat on another day. Same cm/360 elsewhere: ${conv}</p>
       ${modal ? `<div class="row"><button id="sRefine">Refine around ${fmtS(r.rec)}</button><button class="ghost" id="sUse">Use as my sens</button><button class="ghost" id="sClose">Close</button></div>` : ''}`;
   }
+  const lockSens = v => { const P = prog(); P.sens = { sens: +v.toFixed(4), ts: Date.now(), cm: cm360(v, yawOf(cfg.game), cfg.dpi) }; delete P.sensTry; cfg.tuneTrain = false; cfg.tune = null; };
   function bindSensBtns(r) {
     $('sRefine').onclick = () => { cfg.sens = +r.rec.toFixed(4); Store.saveCfg(); applyEngine(); $('sRange').value = 'narrow'; show(null); startSens(); };
-    $('sUse').onclick = () => { cfg.sens = +r.rec.toFixed(4); Store.saveCfg(); applyEngine(); show(null); go('sens'); };
+    $('sUse').onclick = () => { cfg.sens = +r.rec.toFixed(4); lockSens(cfg.sens); Store.saveCfg(); applyEngine(); show(null); go('sens'); };
     $('sClose').onclick = () => { show(null); go('sens'); };
   }
   function startTune() {
-    const n = 16, p = { mode: 'sens', adaptive: false, size: 1, speed: 1, sensMult: 1 };
+    const n = 16, p = { mode: 'sens', tune: true, adaptive: false, size: 1, speed: 1, sensMult: 1 };
     const items = [['peek', n], ['orbs', n], ['headline', 12], ['peek', n], ['orbs', n], ['headline', 12]].map(([id, c], i) => ({ id, p: Object.assign({ count: c }, p), title: i ? 'Next: ' + sname(id) : 'Live tune', sub: i ? 'Your sens keeps adjusting quietly between targets' : 'Your sens will shift a little between targets. Play normally.' }));
     runQueue({ kind: 'tune', items, base: cfg.sens, tuner: newTuner(1) });
   }
@@ -829,7 +1007,7 @@
       revs: T.revs.map(v => +v.toFixed(4)), path: T.path, why: T.why, n: T.n };
     Store.addSens(r);
     $('resCard').innerHTML = tuneHTML(r, true); show('result'); drawTune(r, $('tuneChart'));
-    $('tUse').onclick = () => { cfg.sens = +r.rec.toFixed(4); Store.saveCfg(); applyEngine(); show(null); go('sens'); };
+    $('tUse').onclick = () => { cfg.sens = +r.rec.toFixed(4); lockSens(cfg.sens); Store.saveCfg(); applyEngine(); show(null); go('sens'); };
     $('tAgain').onclick = () => { cfg.sens = +r.rec.toFixed(4); Store.saveCfg(); applyEngine(); show(null); startTune(); };
     $('tClose').onclick = () => { show(null); go('sens'); };
   }
@@ -854,7 +1032,7 @@
       const m = cfg.tune.mult, ns = cfg.sens * m;
       $('tuneOut').innerHTML = `<div class="ins"><div>Training is fine-tuning your sens: now <b>${fmtS(ns)}</b> (${Math.round(ns * cfg.dpi)} eDPI, ${m >= 1 ? '+' : ''}${num((m - 1) * 100, 1)}% from ${fmtS(cfg.sens)}) after ${Number(cfg.tune.n) || 0} flicks.</div></div>
         <div class="row"><button class="sm" id="tLock">Lock in ${fmtS(ns)}</button><button class="ghost sm" id="tReset">Reset drift</button></div>`;
-      $('tLock').onclick = () => { cfg.sens = +ns.toFixed(4); cfg.tune = newTuner(1); Store.saveCfg(); applyEngine(); renderSens(); };
+      $('tLock').onclick = () => { cfg.sens = +ns.toFixed(4); lockSens(cfg.sens); Store.saveCfg(); applyEngine(); renderSens(); };
       $('tReset').onclick = () => { cfg.tune = newTuner(1); Store.saveCfg(); renderSens(); };
     } else $('tuneOut').innerHTML = '';
     const y = yawOf(cfg.game);
@@ -865,7 +1043,7 @@
     if (mine.length >= 2) {
       const last3 = mine.slice(-3), cm = avg(last3.map(r => r.cm)), s = 360 / (cm / 2.54 * cfg.dpi) / y, spread = sd(last3.map(r => r.cm));
       agg = `<div class="panel"><h3>Your settled sens</h3><div class="stat"><div><b style="color:var(--acc)">${fmtS(s)}</b><span>average of last ${last3.length} tests</span></div><div><b>${Math.round(s * cfg.dpi)}</b><span>eDPI</span></div><div><b>${num(cm, 1)}</b><span>cm/360 (±${num(spread, 1)})</span></div></div><button class="ghost sm" id="sUseAgg">Use ${fmtS(s)}</button></div>`;
-      setTimeout(() => { const b = $('sUseAgg'); if (b) b.onclick = () => { cfg.sens = +s.toFixed(4); Store.saveCfg(); applyEngine(); renderSens(); }; });
+      setTimeout(() => { const b = $('sUseAgg'); if (b) b.onclick = () => { cfg.sens = +s.toFixed(4); lockSens(cfg.sens); Store.saveCfg(); applyEngine(); renderSens(); }; });
     }
     const last = Store.sens[Store.sens.length - 1];
     setTimeout(() => drawTune(last, $('tuneChart2')));
@@ -912,17 +1090,20 @@
     const recent = Store.sessions.filter(s => s.mode !== 'sens').slice(-24).map(s => ({ scn: s.scn, mode: s.mode, date: day(s.ts), score: s.score, acc: r(s.acc), mt: r(s.mt), tp: r(s.tp), os: r(s.os), osSd: r(s.osSd), dirErr: r(s.dirErr), subs: r(s.subs), eff: r(s.eff), dwell: r(s.dwell), pass: r(s.pass), cspd: r(s.cspd), rt: r(s.rt), near: r(s.near), cv: r(s.cv), on: r(s.on), lag: r(s.lag), rev: r(s.rev), fs: s.fs, size: s.size, speed: s.speed, adaptive: s.adaptive, varied: s.vary }));
     const trend = Object.values(SC).map(d => { const xs = Store.sessions.filter(s => s.scn === d.id && s.mode !== 'sens').map(s => s.score); return xs.length >= 4 ? { scn: d.id, runs: xs.length, first3: Math.round(avg(xs.slice(0, 3))), last3: Math.round(avg(xs.slice(-3))), spread: Math.round(sd(xs.slice(-10)) || 0) } : null; }).filter(Boolean);
     const sens = Store.sens.slice(-3).map(x => ({ kind: x.kind || 'blind test', date: day(x.ts), game: x.game, dpi: x.dpi, tested_around: r(x.base), recommended: r(x.rec), cm360: r(x.cm), score_peak: r(x.peak), overshoot_neutral: r(x.neutral), at_edge: x.edge, blocks: x.blocks }));
-    const arcs = Object.fromEntries(ARCS.map(A => { const st = arcSt(A.k); return [A.k, st ? { status: st.st, baseline: r(st.base), last_practice: r(st.prevAvg), help_level: st.help, sessions: st.sessions, transfer_fails: st.xferFails } : null]; }));
+    const P = prog(), fl = P.flaw, F = fl && flawOf(fl.k);
+    const program = { sessions: P.n, current_habit: F ? { key: F.k, name: F.n, stage: stageN(fl.st), since: day(fl.since), when_spotted: r(fl.base), lately: r(latestOf(F, fl)), goal: F.goal } : null,
+      holding: Object.entries(P.hold).map(([k, h]) => ({ key: k, name: flawOf(k) ? flawOf(k).n : k, from: r(h.base), to: r(h.fixed), next_check: h.next ? day(h.next) : 'kept', slipped: !!h.relapse })),
+      candidates: rankFlaws().slice(0, 6).map(x => ({ key: x.F.k, name: x.F.n, seen: `${x.n} of ${x.of} runs`, value: r(x.base), goal: x.F.goal })), sens_locked: P.sens ? r(P.sens.sens) : null };
     const hh = heroOf(cfg.hero);
     return { settings: { game: gameOf(cfg.game).n, dpi: cfg.dpi, sens: cfg.sens, eDPI: Math.round(cfg.sens * cfg.dpi), cm360: r(curCm()), fov: cfg.fov, raw_input: E.raw, live_tune_in_training: !!cfg.tuneTrain },
       hero: hh ? { name: hh.name, gun: hh.gun } : null,
       profile: Object.fromEntries(pr.dims.map(d => [d.n, d.v == null ? null : Math.round(d.v)])), overall: pr.overall == null ? null : Math.round(pr.overall),
       fitts: { throughput: r(D.tp), intercept_s: r(D.a), slope_s_per_bit: r(D.b), targets: D.n, dwell_ms: r(D.dwell), slide_throughs_per_target: r(D.pass), start_dir_err_deg: r(D.dirErr) },
       by_direction: D.dir.map(d => ({ dir: d.k, n: d.n, mt: r(d.mt), os: r(d.os) })), by_distance: D.bins.map(d => ({ bin: d.k, n: d.n, mt: r(d.mt), os: r(d.os) })),
-      skill_arcs: arcs, focus_arc: cfg.focus, self_check_accuracy: calibRate(), trends: trend, recent_runs: recent, sens_tests: sens, total_runs: Store.sessions.length };
+      program, self_check_accuracy: calibRate(), trends: trend, recent_runs: recent, sens_tests: sens, total_runs: Store.sessions.length };
   }
-  const GLOSSARY = `Context: Deadlock (Valve's third-person hero shooter). Drills shoot the player's chosen hero gun with real fire rate, magazine, reload, projectile speed, falloff and headshot multiplier against strafing/jumping/dashing hero dummies, soul orbs and trooper lanes. acc = share of shots that hit. hs = headshot share of hits. ttk = time to kill a hero. dpsEff = share of the gun's paper DPS actually landed. offFire = share of firing time spent off target. travel = ms for bullets to reach the target. Metric glossary: tp = Fitts throughput bits/s (rough: 3 casual, 4-5 solid, 6+ excellent). os = overshoot % at end of first flick movement (+ past, - short). osSd = spread of os (distance consistency). dirErr = degrees the first movement starts off the target direction (planning). subs = corrective movements per target. eff = path straightness 0-1. mt = s per target. dwell = ms on target before clicking. pass = times the crosshair slid through a target without clicking, per target (most common miss type in aim research). cspd = view speed at click (high = firing while moving). rt = reaction onset s. near = share of misses that were near-misses. cv = time variation. on = % on target tracking. lag = deg, negative = behind. rev = ms to react to a reversal. fs = false starts. size/speed = adaptive difficulty multipliers. varied = randomised target size/distance. Profile 0-100 is uncalibrated. self_check_accuracy = how often the player correctly predicted their own main error (monitoring). skill_arcs: status baseline/practice/done, help_level 0-5 (0 none, 1 self-check, 2 focus cue, 3 easier targets, 4 concept card, 5 path replay).`;
-  const RUNG = `Coaching method (Rung): diagnose before correcting; classify each problem as Setup (sens/raw input), Timing (click window, dwell), Planning (start direction, path, tracking lag), Judgment (speed vs accuracy balance), Consistency (spread), Monitoring (player misreads own errors), Transfer (good at drill, fails variant) or Repeated. Give the least help that restores progress. Prefer one focused fix over many. Research priorities: click timing and corrections are where practice gains come from; direction consistency predicts speed; interleaved varied practice helps retention; feedback after every shot can create dependency. Only claim a trend if it exceeds the run spread.`;
+  const GLOSSARY = `Context: Deadlock (Valve's third-person hero shooter). Drills shoot the player's chosen hero gun with real fire rate, magazine, reload, projectile speed, falloff and headshot multiplier against strafing/jumping/dashing hero dummies, soul orbs and trooper lanes. acc = share of shots that hit. hs = headshot share of hits. ttk = time to kill a hero. dpsEff = share of the gun's paper DPS actually landed. offFire = share of firing time spent off target. travel = ms for bullets to reach the target. Metric glossary: tp = Fitts throughput bits/s (rough: 3 casual, 4-5 solid, 6+ excellent). os = overshoot % at end of first flick movement (+ past, - short). osSd = spread of os (distance consistency). dirErr = degrees the first movement starts off the target direction (planning). subs = corrective movements per target. eff = path straightness 0-1. mt = s per target. dwell = ms on target before clicking. pass = times the crosshair slid through a target without clicking, per target (most common miss type in aim research). cspd = view speed at click (high = firing while moving). rt = reaction onset s. near = share of misses that were near-misses. cv = time variation. on = % on target tracking. lag = deg, negative = behind. rev = ms to react to a reversal. fs = false starts. size/speed = adaptive difficulty multipliers. varied = randomised target size/distance. Profile 0-100 is uncalibrated. self_check_accuracy = how often the player correctly predicted their own main error (monitoring). program = the app's own coach: it works one habit at a time through the Five-A stages (Feel it: do it wrong on purpose and the opposite; Fix it: easier targets, explicit fix, full feedback; Automatic: normal varied targets, one cue, feedback only when off; Prove it: pressure runs, cold start, tired finish; Holding: cold re-checks after 7 and 30 days, slips come back as the next habit). Sens is tuned once, locked, and re-checked monthly. Runs with ctx contrast/support are deliberately altered and excluded from scores.`;
+  const RUNG = `The app runs the training itself, so do not write drill plans. Your job is to explain what the data says, whether the current habit is the right one, and what the player should notice. Coaching method (Rung): diagnose before correcting; classify each problem as Setup (sens/raw input), Timing (click window, dwell), Planning (start direction, path, tracking lag), Judgment (speed vs accuracy balance), Consistency (spread), Monitoring (player misreads own errors), Transfer (good at drill, fails variant) or Repeated. Give the least help that restores progress. Prefer one focused fix over many. Research priorities: click timing and corrections are where practice gains come from; direction consistency predicts speed; interleaved varied practice helps retention; feedback after every shot can create dependency. Only claim a trend if it exceeds the run spread.`;
   function coachPrompt(data) {
     return `You are an expert Deadlock aim coach. Diagnose this player's aim from the telemetry and build a focused plan. Cite their numbers; avoid generic advice; say when data is thin and what to play to get more.
 
@@ -937,40 +1118,36 @@ PLAYER DATA (JSON):
 ${JSON.stringify(data)}
 
 Reply with only JSON in exactly this shape:
-{"headline":"one sentence, biggest takeaway","summary":"2-3 sentences","strengths":["short point"],"diagnosis":[{"class":"Setup|Timing|Planning|Judgment|Consistency|Monitoring|Transfer|Repeated","area":"Flicking|Precision|Tracking|Reactivity|Switching|Control|Sensitivity","finding":"your read of the problem","evidence":"the measured numbers","fix":"one specific thing to do"}],"self_check":"one question the player should answer for themselves during the next session","focus_arc":"flick|prec|track|react|switch|ctrl","sens":{"verdict":"keep|lower|raise|test","note":"one or two sentences"},"plan":{"title":"short name","items":[{"scenario":"id","runs":2,"cue":"focus, under 12 words"}]},"recheck":"when and what to re-test"}
-Give 2-4 diagnosis items, 4-7 plan items totalling 10-20 minutes (each run is 20-40 s), runs 1-4. Order the plan so different scenarios alternate.`;
+{"headline":"one sentence, biggest takeaway","summary":"2-3 sentences","strengths":["short point"],"diagnosis":[{"class":"Setup|Timing|Planning|Judgment|Consistency|Monitoring|Transfer|Repeated","area":"Flicking|Precision|Tracking|Reactivity|Switching|Control|Sensitivity","finding":"your read of the problem","evidence":"the measured numbers","fix":"one specific thing to do"}],"self_check":"one question the player should answer for themselves during the next session","habit":"key of the habit you would work on next, from program.candidates or program.current_habit, or null","habit_why":"one sentence","sens":{"verdict":"keep|lower|raise|test","note":"one or two sentences"},"recheck":"what to watch over the next week"}
+Give 2-4 diagnosis items. If you agree with program.current_habit, return its key.`;
   }
   function validate(c) {
     if (!c || typeof c !== 'object') throw { code: 'invalid_json' };
     const str = v => (v == null ? '' : String(v)).slice(0, 600);
-    const items = (c.plan && Array.isArray(c.plan.items) ? c.plan.items : []).filter(i => i && SC[i.scenario]).slice(0, 8).map(i => ({ scenario: i.scenario, runs: clamp(Math.round(+i.runs || 1), 1, 4), cue: str(i.cue).slice(0, 120) }));
     return { headline: str(c.headline), summary: str(c.summary), strengths: (Array.isArray(c.strengths) ? c.strengths : []).slice(0, 5).map(str),
       diagnosis: (Array.isArray(c.diagnosis) ? c.diagnosis : []).slice(0, 5).map(d => ({ cls: str(d && d.class).slice(0, 20), area: str(d && d.area), finding: str(d && d.finding), evidence: str(d && d.evidence), fix: str(d && d.fix) })),
-      self_check: str(c.self_check), focus_arc: ARCS.some(a => a.k === c.focus_arc) ? c.focus_arc : null,
+      self_check: str(c.self_check), habit: flawOf(c.habit) ? c.habit : null, habit_why: str(c.habit_why),
       sens: { verdict: ['keep', 'lower', 'raise', 'test'].includes(c.sens && c.sens.verdict) ? c.sens.verdict : 'test', note: str(c.sens && c.sens.note) },
-      plan: { title: str(c.plan && c.plan.title).slice(0, 60) || 'Coach plan', items: items.length ? items : WARMUP }, recheck: str(c.recheck) };
+      recheck: str(c.recheck) };
   }
   function localCoach() {
     const pr = profile(), D = deep(), have = pr.dims.filter(d => d.v != null).sort((a, b) => a.v - b.v);
-    const MAP = { flick: ['peek', 'headline'], prec: ['orbs', 'longrange'], track: ['strafe'], react: ['reaction', 'jumper'], switch: ['teamfight', 'peek'], ctrl: ['headline', 'orbs'] };
     const weak = have.slice(0, 2), strong = have.slice(2).slice(-2).reverse();
     const diagnosis = [];
     const recentIns = Store.sessions.filter(s => s.mode !== 'sens').slice(-8).flatMap(s => rawInsights(s)).filter(i => i.bad);
     const counts = {}; for (const i of recentIns) { counts[i.k] = counts[i.k] || { i, n: 0 }; counts[i.k].n++; }
     Object.values(counts).sort((a, b) => b.n - a.n).slice(0, 2).forEach(({ i, n }) => diagnosis.push({ cls: n >= 3 ? 'Repeated' : i.cls, area: '', finding: i.t, evidence: `Showed up in ${n} of your last 8 runs.`, fix: '' }));
     for (const s of setupInsights()) diagnosis.push({ cls: 'Setup', area: 'Sensitivity', finding: s.t, evidence: '', fix: '' });
-    if (weak[0]) diagnosis.push({ cls: 'Planning', area: weak[0].n, finding: `${weak[0].n} is your lowest skill (${Math.round(weak[0].v)}/100).`, evidence: `Based on ${weak[0].why}.`, fix: `Start the ${weak[0].n} skill arc.` });
+    if (weak[0]) diagnosis.push({ cls: 'Planning', area: weak[0].n, finding: `${weak[0].n} is your lowest skill (${Math.round(weak[0].v)}/100).`, evidence: `Based on ${weak[0].why}.`, fix: 'Your sessions mix this in while no single habit repeats.' });
     const ls = Store.sens[Store.sens.length - 1];
     let verdict = 'test', note = 'Run the sensitivity finder to check your sens.';
     if (ls) { const r = ls.rec / cfg.sens; verdict = r > 1.08 ? 'raise' : r < 0.92 ? 'lower' : 'keep'; note = `Your last sens test pointed to ${fmtS(ls.rec)} (you use ${fmtS(cfg.sens)}).`; }
-    const items = [{ scenario: 'orbs', runs: 1, cue: 'Warm up, smooth not fast.' }];
-    for (const d of weak) for (const s of MAP[d.k]) items.push({ scenario: s, runs: 2, cue: arcOf(d.k).cue });
-    if (strong[0]) items.push({ scenario: MAP[strong[0].k][0], runs: 1, cue: 'Maintain your strength.' });
+    const P = prog(), cand = P.flaw ? flawOf(P.flaw.k) : (pickFlaw() || {}).F;
     const sc = calibRate();
-    return { headline: weak.length ? `Biggest gain available: ${weak[0].n.toLowerCase()}.` : 'Take the assessment so there is something to analyse.',
+    return { headline: weak.length ? `Biggest gain available: ${weak[0].n.toLowerCase()}.` : 'Play a session so there is something to analyse.',
       summary: have.length ? `Strongest: ${strong.map(d => d.n).join(', ') || '–'}. Weakest: ${weak.map(d => d.n).join(', ')}. ${D.tp ? `Flick throughput ${D.tp.toFixed(2)} bits/s.` : ''}${sc != null ? ` You read your own errors correctly ${Math.round(sc * 100)}% of the time.` : ''}` : 'Not enough runs yet.',
-      strengths: strong.map(d => `${d.n} ${Math.round(d.v)}/100`), diagnosis: diagnosis.slice(0, 4), self_check: 'After each run: did your misses come from the movement or from the click?', focus_arc: weak[0] ? weak[0].k : null,
-      sens: { verdict, note }, plan: { title: 'Weak-spot session', items: have.length ? items : WARMUP }, recheck: 'Re-take the assessment in about a week.', ai: false, ts: Date.now(), runs: Store.sessions.length };
+      strengths: strong.map(d => `${d.n} ${Math.round(d.v)}/100`), diagnosis: diagnosis.slice(0, 4), self_check: 'After each run: did your misses come from the movement or from the click?', habit: cand ? cand.k : null, habit_why: cand ? cand.habit : '',
+      sens: { verdict, note }, recheck: 'Watch whether held habits stay held on cold runs.', ai: false, ts: Date.now(), runs: Store.sessions.length };
   }
   async function runCoach(fresh) {
     if (!Store.sessions.filter(s => s.mode !== 'sens').length) { $('coachStatus').textContent = 'Play the assessment or a few scenarios first.'; return; }
@@ -993,18 +1170,17 @@ Give 2-4 diagnosis items, 4-7 plan items totalling 10-20 minutes (each run is 20
   function renderCoach(c) {
     if (!c) { $('coachOut').innerHTML = ''; return; }
     const V = { keep: 'Keep your sens', lower: 'Try a lower sens', raise: 'Try a higher sens', test: 'Test your sens' };
-    const fa = c.focus_arc && arcOf(c.focus_arc), plan = c.plan || { title: 'Plan', items: WARMUP };
+    const H = c.habit && flawOf(c.habit), P = prog(), cur = P.flaw && P.flaw.k;
     $('coachOut').innerHTML = `<div class="panel" style="grid-column:1/-1"><span class="small">${c.ai ? 'AI coach' : 'Built-in analysis'} · ${day(c.ts || Date.now())}${c.runs ? ` · based on ${Number(c.runs)} runs` : ''}</span><h3 id="coachHead">${esc(c.headline)}</h3><p class="lead">${esc(c.summary)}</p>
         ${c.strengths && c.strengths.length ? `<div class="row">${c.strengths.map(s => `<span class="chip on">${esc(s)}</span>`).join('')}</div>` : ''}
         ${c.self_check ? `<div class="question"><span class="tag">Ask yourself during the next session</span><b>${esc(c.self_check)}</b></div>` : ''}</div>
       <div class="panel"><h3>Diagnosis</h3><div class="diag">${(c.diagnosis || []).map(d => `<div class="dg"><span class="small">${esc(d.cls || '')}${d.area ? ' · ' + esc(d.area) : ''}</span><b>${esc(d.finding)}</b>${d.evidence ? `<span class="ev">Measured: ${esc(d.evidence)}</span>` : ''}${d.fix ? `<span class="fx">${esc(d.fix)}</span>` : ''}</div>`).join('')}</div>
         <p class="small">"Measured" lines come from your telemetry. The bold read and the fix are ${c.ai ? "the AI coach's interpretation" : 'rule-based'}.</p></div>
-      <div class="panel"><h3>${esc(plan.title)}</h3><div class="plan">${plan.items.map((it, i) => `<div class="pi"><span class="n">${i + 1}</span><div><b>${esc(sname(it.scenario))}</b><div class="cue">${esc(it.cue)}</div></div><span class="muted">×${Number(it.runs) || 1}</span></div>`).join('')}</div>
-        <div class="row"><button id="coachRun">Run this plan</button>${fa ? `<button class="ghost" id="coachArc">Make ${dimOf(fa.k).n} my focus</button>` : ''}</div>
+      <div class="panel"><h3>Habit to work on</h3>${H ? `<div class="dg" style="border-color:var(--gold)"><span class="small">${H.k === cur ? 'Agrees with your sessions' : 'Different from your sessions'}</span><b>${esc(H.n)}</b><span class="ev">${esc(c.habit_why || H.habit)}</span></div>
+        ${H.k !== cur ? `<div class="row"><button class="ghost" id="coachHabit">Work on ${esc(H.n.toLowerCase())} next</button></div>` : ''}` : '<p class="muted">No habit suggestion.</p>'}
         <div class="dg" style="border-color:var(--ok)"><span class="small">Sensitivity</span><b>${V[c.sens && c.sens.verdict] || 'Test your sens'}</b><span class="ev">${esc(c.sens && c.sens.note)}</span></div>
         ${c.recheck ? `<p class="small">${esc(c.recheck)}</p>` : ''}</div>`;
-    $('coachRun').onclick = () => runQueue({ kind: 'plan', items: planItems(plan) });
-    if (fa) $('coachArc').onclick = () => { cfg.focus = fa.k; Store.saveCfg(); if (!arcSt(fa.k)) startArc(fa.k); else go('skills'); };
+    const ch = $('coachHabit'); if (ch) ch.onclick = () => { P.queue = [H.k].concat(P.queue.filter(k => k !== H.k)); if (P.flaw && P.flaw.k !== H.k) { P.parked[P.flaw.k] = Date.now(); P.flaw = null; } Store.saveCfg(); go('home'); };
   }
   function renderCoachView() {
     $('coachAgain').hidden = !(Store.coach && Store.coach.ai && sample && !sampleOff);
@@ -1066,7 +1242,7 @@ You may recommend scenarios from this list by name:\n${SCN_LIST}\n\n${GLOSSARY}\
   if (hot && hot.snapshot) hot.snapshot(() => ({ view: cur }));
   function boot(d) {
     Store.loadLocal();
-    if (!cfg.arcs || typeof cfg.arcs !== 'object') cfg.arcs = {}; if (!Array.isArray(cfg.calib)) cfg.calib = [];
+    delete cfg.arcs; delete cfg.focus; prog(); if (!Array.isArray(cfg.calib)) cfg.calib = [];
     $('scene').style.backgroundImage = 'url(assets/ui/full-plaza.jpg)';
     applyEngine();
     go(d && TABS.some(t => t[0] === d.view) ? d.view : 'home');
@@ -1074,5 +1250,6 @@ You may recommend scenarios from this list by name:\n${SCN_LIST}\n\n${GLOSSARY}\
     Store.initCloud();
     if (window.claude && window.claude.use) window.claude.use('sample').then(s => { sample = s; if (cur === 'coach') renderCoachView(); });
   }
+  if (/[?&]debug\b/.test(location.search)) window.__aim = { buildSession, commitPlan, progFinish, Store, prog, cfg: () => cfg, rawInsights, newTuner, flawOf, render, go };
   if (hot && hot.ready) hot.ready(boot); else boot((hot && hot.data) || {});
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deadlock Aim Coach</title>
-<meta name="claude:search" content="An unofficial Deadlock aim trainer and sensitivity tuner in the browser. Pick a hero and shoot with their real gun stats at strafing, jumping and dashing heroes with head hitboxes, soul orbs and trooper lanes. It measures click timing, overshoot, start direction, corrections, reaction and tracking lag, then teaches one skill at a time with a baseline, adaptive help and a next-day transfer test. An AI coach turns the data into a plan. Dark brass-and-cream Deadlock-style interface with hero portraits, city backdrops, condensed caps titles and worn-paper menu tabs. Fan-made, not affiliated with Valve.">
+<meta name="claude:search" content="An unofficial Deadlock aim trainer that coaches you instead of handing you drills: it spots the habit costing you most, then takes it through feel it, fix it, make it automatic and prove it under pressure, with cold re-checks a week and a month later. Pick a hero and shoot with their real gun stats at strafing, jumping and dashing heroes with head hitboxes, soul orbs and trooper lanes. It measures click timing, overshoot, start direction, corrections, reaction and tracking lag, then teaches one skill at a time with a baseline, adaptive help and a next-day transfer test. An AI coach turns the data into a plan. Dark brass-and-cream Deadlock-style interface with hero portraits, city backdrops, condensed caps titles and worn-paper menu tabs. Fan-made, not affiliated with Valve.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -103,6 +103,7 @@ body.playing #views,body.playing #nav,body.playing #shade,body.playing #scene{di
 .list{display:grid;gap:4px}
 .li{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;background:#141817d9;border-radius:3px;font-size:15px}
 .li .muted{white-space:nowrap;font-size:14px}
+.chart{width:100%;height:220px;display:block}
 </style>
 <main id="stage">
   <canvas id="cv"></canvas>
@@ -144,56 +145,60 @@ body.playing #views,body.playing #nav,body.playing #shade,body.playing #scene{di
       @media(max-width:600px){.heroCard .copy{max-width:100%}.heroCard .who{opacity:.45}}
       .foot{font-size:12px;color:#8d887c;border-top:1px solid #49463e80;padding-top:10px}
       </style>
-      <header class="title"><div class="tag">Today</div><h1>Aim Coach</h1><hr><p class="lead">Your hero, your gun, one skill at a time.</p></header>
+      <style>
+      .pipe{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+      .pipe li{display:grid;gap:3px;justify-items:center;text-align:center;font:600 11px var(--head);letter-spacing:.06em;text-transform:uppercase;color:#8d887c;border-top:3px solid #49463e;padding-top:6px}
+      .pipe li b{width:24px;height:24px;border:1px solid #49463e;border-radius:50%;display:grid;place-items:center;font:700 13px var(--head);color:#8d887c}
+      .pipe li.done{color:var(--dim);border-color:var(--gold2)}.pipe li.done b{border-color:var(--gold2);color:var(--gold)}
+      .pipe li.on{color:var(--cream);border-color:var(--orange)}.pipe li.on b{background:var(--orange);border-color:var(--orange);color:#1b1a17}
+      .blocks{display:grid;gap:6px}
+      .blk{display:grid;gap:2px;background:#2b2926e6;border:1px solid var(--line);border-left:3px solid var(--gold2);border-radius:3px;padding:9px 12px}
+      .blk b{font:600 16px var(--head);font-stretch:87%;text-transform:uppercase;letter-spacing:.03em;color:var(--cream)}
+      .blk span{font-size:14px;color:var(--dim)}
+      .stat.ev div.ok{border-color:#5d8a60}.stat.ev div.ok b{color:var(--green)}.stat.ev div.no{border-color:#9a6a3e}.stat.ev div.no b{color:var(--orange)}
+      .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+      .nums div{background:#2b2926e6;border:1px solid var(--line);border-radius:3px;padding:6px 8px;font-size:12px;color:var(--dim)}
+      .nums b{display:block;font:700 20px var(--head);color:var(--cream)}
+      @media(max-width:560px){.pipe li span{font-size:9px;letter-spacing:0}.pipe li b{width:20px;height:20px}}
+      </style>
+      <header class="title"><div class="tag">Today</div><h1>Your session</h1><hr><p class="lead">The coach picks what you work on, one habit at a time, and tells you why. You just play.</p></header>
       <div class="hero">
         <div class="heroCard" id="heroCard"></div>
-        <div class="panel focus" id="focusPanel"></div>
+        <div class="panel focus" id="sessPanel"></div>
       </div>
       <div class="hero">
+        <div class="panel" id="habitPanel"></div>
         <div class="panel">
           <h3>Skill profile</h3>
           <div class="radarBox"><svg id="radar" viewBox="0 0 300 300" role="img" aria-label="Skill radar"></svg>
             <div class="overall"><span class="small">OVERALL</span><b id="overall">–</b><div class="dimList" id="dimList"></div></div></div>
           <p class="small" id="profNote"></p>
         </div>
-        <div class="panel">
-          <h3 id="planT">Today's session</h3>
-          <p class="muted" id="planSub"></p>
-          <div class="plan" id="plan"></div>
-          <div class="row"><button class="ghost" id="planGo">Start session</button><button class="ghost" id="assessGo2">Take assessment</button></div>
-        </div>
       </div>
       <div class="cols">
+        <div class="panel"><h3>Setup and held habits</h3><div class="list" id="holdList"></div></div>
         <div class="panel"><h3>Recent runs</h3><div class="list" id="recent"></div><div class="act" id="glance"></div></div>
       </div>
       <p class="foot">Unofficial fan-made trainer, not affiliated with or endorsed by Valve. Deadlock, its heroes, art and voice lines belong to Valve. Gun stats from the community Deadlock API (snapshot of 17 Dec 2026); they change with patches.</p>
     </section>
 
-    <section class="view" id="v-skills" hidden>
+    <section class="view" id="v-habits" hidden>
       <style>
-      .arcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));grid-auto-rows:1fr;gap:12px}
-      .arc{background:#1a1c1ad9;border:1px solid var(--line);border-radius:3px;padding:16px;display:grid;grid-template-rows:auto auto 1fr auto auto;gap:8px;min-height:300px}
-      .arc.on{border-color:var(--gold);box-shadow:inset 0 0 0 3px #161918,inset 0 0 0 4px #7e6b4780}
-      .arc h3{font:700 24px var(--head);font-stretch:87%;text-transform:uppercase;letter-spacing:.02em;color:var(--cream)}
-      .arc p{margin:0;font-size:14px;color:var(--dim)}
-      .st{font:600 12px var(--head);letter-spacing:.08em;text-transform:uppercase;border-radius:3px;padding:2px 9px;justify-self:start;border:1px solid var(--line);color:var(--dim)}
-      .st.practice{color:var(--orange);border-color:#9a6a3e}.st.transfer{color:var(--bright);border-color:var(--gold)}.st.done{color:var(--green);border-color:#5d8a60}
-      .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-      .nums div{background:#2b2926e6;border:1px solid var(--line);border-radius:3px;padding:6px 8px;font-size:12px;color:var(--dim)}
-      .nums b{display:block;font:700 20px var(--head);color:var(--cream)}
-      .pips{display:flex;gap:4px;align-items:center;font:600 12px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
-      .pips i{width:16px;height:7px;border:1px solid var(--gold2);border-radius:1px}
-      .pips i.f{background:var(--gold)}
-      .ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;font-size:13px;color:var(--dim)}
-      .ladder div{background:#2b2926e6;border:1px solid var(--line);border-radius:3px;padding:8px 10px}
-      .ladder b{color:var(--cream);display:block;font:600 15px var(--head);text-transform:uppercase}
+      .method{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;font-size:14px;color:var(--dim)}
+      .method div{background:#2b2926e6;border:1px solid var(--line);border-radius:3px;padding:10px 12px}
+      .method b{color:var(--cream);display:block;font:600 16px var(--head);text-transform:uppercase;margin-bottom:2px}
       </style>
-      <header class="title"><div class="tag">Rung method</div><h1>Skills</h1><hr><p class="lead">Each arc runs a cold baseline, guided practice that adapts how much help you get, then a transfer test on an unseen variant on a later day. Passing the transfer test is what counts, not runs played.</p></header>
-      <div class="arcs" id="arcs"></div>
-      <details class="panel"><summary>How the help levels work</summary>
-        <p class="muted">Help rises when you stall and drops when you improve. The aim is for you to need none.</p>
-        <div class="ladder" id="ladder"></div>
-      </details>
+      <header class="title"><div class="tag">How it works</div><h1>Habits</h1><hr><p class="lead">Forcing a new habit and slowly molding the old one both fall short on their own. The old habit isn't erased; it stays and comes back under pressure. So each habit is changed on purpose, made automatic, proved where it usually breaks, then checked again weeks later.</p></header>
+      <div class="panel"><h3>The stages</h3><div class="method" id="method"></div>
+        <p class="small">Based on the Five-A Model of technique change from elite golf (Carson &amp; Collins, 2011), habit research (Lally et al., 2010; Wood &amp; Rünger, 2016), the learning-versus-performance research (Soderstrom &amp; Bjork, 2015) and skill-decay meta-analyses. Thresholds in this app are educated guesses. Notes: github.com/BigCatMellow/aim_training.</p></div>
+      <div class="cols" id="habitNow">
+        <div class="panel"><h3 id="hnT">Current habit</h3><div id="hnBody"></div></div>
+        <div class="panel"><h3>Every run on it</h3><svg class="chart" id="hnChart" role="img" aria-label="Habit measure per run"></svg><p class="small" id="hnNote"></p><div class="list" id="hnLog"></div></div>
+      </div>
+      <div class="cols">
+        <div class="panel"><h3>Fixed and held</h3><div class="list" id="holdList2"></div></div>
+        <div class="panel"><h3>What the coach sees</h3><p class="small">Every habit it measures, from your last 12 runs. It works on the one that repeats most and matters most.</p><div class="list" id="seen"></div></div>
+      </div>
     </section>
 
     <section class="view" id="v-train" hidden>
@@ -212,7 +217,7 @@ body.playing #views,body.playing #nav,body.playing #shade,body.playing #scene{di
       .toggle{display:flex;align-items:center;gap:10px;font:600 16px var(--head);text-transform:uppercase;letter-spacing:.03em;color:var(--ink)}
       .toggle input{width:20px;min-height:20px;accent-color:var(--green)}
       </style>
-      <header class="title"><div class="tag">Free play</div><h1>Train</h1><hr><p class="lead">Hold left mouse to fire your hero's gun, R to reload. Bullets travel at the gun's real speed, so lead moving targets.</p></header>
+      <header class="title"><div class="tag">Free play</div><h1>Free play</h1><hr><p class="lead">Any drill, any time. Hold left mouse to fire your hero's gun, R to reload. Bullets travel at the gun's real speed, so lead moving targets. Free play still counts: the coach watches it for habits and for slips in held ones.</p></header>
       <div class="row">
         <label class="toggle"><input type="checkbox" id="adaptive"> Adaptive difficulty</label>
         <span class="small">Targets shrink or speed up as you improve, so every run stays near 80% success. Turn off for comparable scores.</span>
@@ -220,18 +225,12 @@ body.playing #views,body.playing #nav,body.playing #shade,body.playing #scene{di
       <div class="cards" id="cards"></div>
     </section>
 
-    <section class="view" id="v-assess" hidden>
-      <header class="title"><div class="tag">Benchmark</div><h1>Assessment</h1><hr><p class="lead">Seven short drills at fixed difficulty, about four minutes. Measures flicking, precision, tracking, reactivity, switching and control, then updates your profile. Do it once a week to see real progress.</p></header>
-      <div class="row"><button id="assessGo">Start assessment</button></div>
-      <div class="cols" id="assessOut"></div>
-    </section>
-
     <section class="view" id="v-sens" hidden>
-      <header class="title"><div class="tag">Fine-tune your eDPI</div><h1>Sensitivity</h1><hr><p class="lead">Two ways in. Live tune adjusts your sens as you play and settles on a value. The blind test runs five hidden sensitivities and picks the best from your scores. Run both on different days and trust the average.</p></header>
+      <header class="title"><div class="tag">Fine-tune your eDPI</div><h1>Sensitivity</h1><hr><p class="lead">Your sessions settle your sens for you and then lock it, because switching often teaches your hand that nothing sticks. These tools are here if you want to test by hand; using a result locks it the same way.</p></header>
       <div class="panel" id="tunePanel">
         <h3>Live tune</h3>
         <p class="muted">Your sens shifts a little between targets while you play: up when you're slow to reach targets or stop short, down when you overshoot or need many corrections. Steps shrink each time the direction flips, until it settles. You won't see the number until the end.</p>
-        <div class="row"><button id="tuneGo">Start live tune</button><label class="check"><input type="checkbox" id="tuneTrain"> Keep fine-tuning during normal training</label></div>
+        <div class="row"><button id="tuneGo">Start live tune</button><label class="check"><input type="checkbox" id="tuneTrain"> Keep fine-tuning during free play (not recommended once locked)</label></div>
         <div id="tuneOut"></div>
       </div>
       <div class="panel">
