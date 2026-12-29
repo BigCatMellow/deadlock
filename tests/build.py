@@ -94,7 +94,7 @@ def web_page(out):
     combos = re.search(r'<script id="item-combos" type="application/json">(.*?)</script>', out, re.S)
     assert combos, "item-combos block missing"
     combos_js = "window.CompanionItemCombos=" + combos.group(1) + ";\n"
-    # The code that reads it (Pairs, Buy together, Scales with) rides along, keeping the page under 2 MB.
+    # The code that reads it (Pairs, Buy together, Scales with) rides along, keeping the page under 4 MB.
     synergy = (SRC / "features" / "item-synergy.js").read_text(encoding="utf-8")
     inline = "<script data-fx-src>\n" + synergy.replace("</script", "<\\/script") + "\n</script>"
     combos_js += synergy

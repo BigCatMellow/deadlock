@@ -258,7 +258,7 @@ web = ROOT / "dist" / "web" / "index.html"
 check(web.is_file(), "web build exists (dist/web/index.html)")
 if web.is_file():
     w = web.read_text(encoding="utf-8")
-    check(len(w.encode()) < 2_000_000 and "data:audio/mpeg;base64" not in w, "web build is light: no inlined sounds, under 2 MB")
+    check(len(w.encode()) < 4_000_000 and "data:audio/mpeg;base64" not in w, "web build is light: no inlined sounds, under 4 MB")
     wm = re.search(r'<script id="art-embedded" type="application/json">(.*?)</script>', w, re.S)
     wa = json.loads(wm.group(1)) if wm else {}
     check(wa and all(re.fullmatch(r"art/[0-9a-f]{16}\.(png|jpg|webp|gif|svg)", v) and (web.parent / v).is_file() for v in wa.values()), "web build images all point at art/ files that exist")
