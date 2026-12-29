@@ -28,12 +28,12 @@
   filter:drop-shadow(0 18px 40px rgba(0,0,0,.5));
   -webkit-mask:linear-gradient(180deg,#000 90%,transparent 100%);mask:linear-gradient(180deg,#000 90%,transparent 100%)}
 
-/* The official name logo, left side, vertically centred. Text name only if the logo is missing. */
+/* The official name logo, left side, vertically centred, with the three tags centred under it (owner, 2026-12-28). Text name only if the logo is missing. */
 .dc-intro-copy{position:absolute;left:6vw;top:50%;width:34vw;transform:translateY(-50%)}
-.dc-intro-mark{display:block;width:100%;height:auto;max-height:28vh;object-fit:contain;object-position:0 50%;will-change:transform,clip-path;
+.dc-intro-mark{display:block;width:100%;height:auto;max-height:28vh;object-fit:contain;object-position:50% 50%;will-change:transform,clip-path;
   filter:drop-shadow(0 4px 18px rgba(0,0,0,.55))}
 .dc-intro-name{font-family:Georgia,'Times New Roman',serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;line-height:.92;
-  font-size:clamp(44px,6.6vw,120px);color:var(--intro-ink);white-space:nowrap;will-change:transform,clip-path}
+  font-size:clamp(44px,6.6vw,120px);color:var(--intro-ink);text-align:center;white-space:nowrap;will-change:transform,clip-path}
 
 /* Subtle film grain: a static SVG noise tile, no animation loop. */
 .dc-intro-grain{position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:overlay;
@@ -94,7 +94,7 @@ html.companion-reduce-motion .dc-intro,html.art-disabled .dc-intro{display:none!
   box-shadow:0 3px 0 #0007;transform:rotate(-2deg)}
 .dc-sticker:nth-child(2){transform:rotate(1.2deg) translateY(4px)}
 .dc-sticker:nth-child(3){transform:rotate(-.6deg) translateY(-2px)}
-.dc-intro-copy>.dc-stickers{margin-top:2.4vh;will-change:transform,opacity}
+.dc-intro-copy>.dc-stickers{justify-content:center;margin-top:2.4vh;will-change:transform,opacity}
 .dc-intro-copy>.dc-stickers .dc-sticker{font-size:clamp(14px,1.45vw,28px)}
 @media (max-aspect-ratio:1/1),(max-width:700px){
   .dc-intro-copy>.dc-stickers{justify-content:center;margin-top:1.6vh}
