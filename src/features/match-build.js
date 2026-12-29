@@ -781,7 +781,9 @@
     shelf.setAttribute('aria-label','Bought');
     const shelfHead = node('div','lab-im-head');
     const spent = marked.reduce((sum,name) => sum + (prices[I.get(name)?.tier] || 0),0);
-    shelfHead.append(node('span','lab-kicker','Bought · '+marked.length+(spent ? ' · '+spent.toLocaleString() : '')));
+    const tally = node('span','lab-kicker','Bought · '+marked.length+(spent ? ' · '+spent.toLocaleString() : ''));
+    tally.dataset.spent = spent;
+    shelfHead.append(tally);
     if (marked.length) {
       const last = marked[marked.length-1];
       shelfHead.append(focusControl(button('Undo last',() => mark(last,hero,stages,'','next'),'lab-im-link lab-undo-buy','Undo purchase of '+last),'undo-last'));
