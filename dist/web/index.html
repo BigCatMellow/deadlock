@@ -16559,7 +16559,8 @@ root.HeroNames = { NAMES, IDS, load, enter };
   const STEPS = { scrim: [300, 900], backdrop: [450, 1050], scene: [600, 1150], name: [1000, 1400] };
   // Stage C start/end, ms from the end of the hold. figure: [wind-up, leave, gone].
   const EXIT = { name: [0, 320], scene: [240, 620], backdrop: [420, 880], figure: [760, 910, 1210], pull: '-3.5vw' };
-  const TIMING = { enter: 600, reveal: 1700, dismiss: 180, intent: 600 };
+  const TIMING = { enter: 600, reveal: 2150, dismiss: 180, intent: 600 };
+  const BEATS = [0, 170, 520]; // the three role tags, ms after the first one hits
   TIMING.exit = EXIT.figure[2];
   TIMING.total = TIMING.enter + TIMING.reveal + TIMING.exit;
   TIMING.cap = TIMING.total + 1500; // absolute backstop; the main cap runs from the animation's real start
@@ -16850,11 +16851,11 @@ root.HeroNames = { NAMES, IDS, load, enter };
     // Then the name comes in the hero's own way (hero-names.js), and the untouched logo takes over
     // once it has landed. Without that, the logo wipes in, left to right. On exit it wipes back out.
     const own = entry.letters && root.HeroNames?.enter(n, entry.letters, parts.name);
-    let tagsAt = S.name[1] - 100;
+    let tagsAt = S.name[1] + 50;
     const nameOff = { clipPath: 'inset(-10% 100% -10% 0)', transform: 'translate3d(-28px,0,0)' };
     const nameOn = { clipPath: 'inset(-10% -2% -10% 0)', transform: 'translate3d(0,0,0)' };
     if (own) {
-      a.anims.push(...own.anims); a.letters = own.svg; tagsAt = Math.max(tagsAt, own.land - 150);
+      a.anims.push(...own.anims); a.letters = own.svg; tagsAt = Math.max(tagsAt, own.land + 90);
       const L = k(own.land), gone = k(own.land + 40), hid = { ...nameOn, opacity: 0 }, on = { ...nameOn, opacity: 1 }, off = { ...nameOff, opacity: 1 };
       run(own.svg, [{ offset: 0, opacity: 1 }, { offset: gone, opacity: 1 }, { offset: gone, opacity: 0 }, { offset: 1, opacity: 0 }]);
       run(parts.name, [
@@ -16864,12 +16865,19 @@ root.HeroNames = { NAMES, IDS, load, enter };
       { offset: 0, ...nameOff }, { offset: k(S.name[0]), ...nameOff, easing: out },
       { offset: k(S.name[1]), ...nameOn }, { offset: x(C.name[0]), ...nameOn, easing: back },
       { offset: x(C.name[1]), ...nameOff }, { offset: 1, ...nameOff }]);
-    // The role tags slap on just after the name, as in the game, and leave with it.
+    // The role tags slam on one at a time once the name is there: boom, boom... boom. The last one hits hardest. They leave with the name.
     if (parts.tags) {
       const tagOff = { opacity: 0, transform: 'translate3d(0,10px,0) scale(1.15)' }, tagOn = { opacity: 1, transform: 'translate3d(0,0,0) scale(1)' };
+      const shake = [{ offset: 0, translate: '0 0' }];
+      [...parts.tags.children].forEach((tag, i, all) => {
+        const hit = tagsAt + BEATS[Math.min(i, 2)], hard = i === all.length - 1, from = { opacity: 0, scale: hard ? '2.7' : '2.1' };
+        run(tag, [{ offset: 0, ...from }, { offset: k(hit - 110), ...from, easing: 'cubic-bezier(.5,0,.9,.5)' }, { offset: k(hit), opacity: 1, scale: '.92', easing: 'ease-out' },
+          { offset: k(hit + 120), opacity: 1, scale: '1' }, { offset: 1, opacity: 1, scale: '1' }]);
+        shake.push({ offset: k(hit), translate: '0 0' }, { offset: k(hit + 35), translate: '0 ' + (hard ? 9 : 4) + 'px' }, { offset: k(hit + 140), translate: '0 0' });
+      });
+      run(parts.copy, [...shake, { offset: 1, translate: '0 0' }]);
       run(parts.tags, [
-        { offset: 0, ...tagOff }, { offset: k(tagsAt), ...tagOff, easing: 'cubic-bezier(.2,1.4,.4,1)' },
-        { offset: k(tagsAt + 280), ...tagOn }, { offset: x(C.name[0]), ...tagOn, easing: back },
+        { offset: 0, ...tagOn }, { offset: x(C.name[0]), ...tagOn, easing: back },
         { offset: x(C.name[1]), ...tagOff }, { offset: 1, ...tagOff }]);
     }
     lead.finished.then(() => { if (active === a) finish('complete'); }, () => {});
