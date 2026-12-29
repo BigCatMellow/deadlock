@@ -10,11 +10,10 @@ Written 2026-12-28, last updated that evening, to pick up later. These are two s
 | Orb Arena | Desktop icon "Orb Arena" | `Projects\deadlock-orb-arena` |
 
 **Next step:**
-1. Play one practice from the public download and check that the cards and popups show up. Nobody has seen that version in the real game yet. Close Deadlock and "Deadlock Practice NEW" first. It is unzipped here: `Projects\_worktrees\deadlock-orb-trainer-modes\release\Deadlock Practice\Deadlock Practice.exe`
+1. Play one practice from version 1.0.1. Check that the PLAY screen looks right while the real game opens, and that the cards and popups show up. As far as these notes know, nobody has seen that version in the real game yet. Close Deadlock and "Deadlock Practice NEW" first. It is unzipped here: `Projects\_worktrees\deadlock-orb-trainer-modes\release\Deadlock Practice\Deadlock Practice.exe`
 2. Let one friend try it on another PC.
 3. Click through the heroes and write down every name that comes in too fast, too slow or wrong for the hero.
-4. Press PLAY in "Deadlock Practice NEW" and look at the new loading screen while the real game opens. If it is good, make version 1.0.1, because the public download doesn't have it yet.
-5. Play the Orb Arena once and send a screenshot. As far as these notes know, nobody has seen it in the real game yet.
+4. Play the Orb Arena once and send a screenshot. As far as these notes know, nobody has seen it in the real game yet.
 
 ## What is on GitHub
 
@@ -27,6 +26,8 @@ Written 2026-12-28, last updated that evening, to pick up later. These are two s
 
 - **All four are public.**
 - **Version 1.0 came out on 2026-12-28.** It works from a fresh unzip up to a running practice server. It has only run on this PC.
+- **Version 1.0.1 came out on 2026-12-28.** It adds the PLAY screen (pull request 164). It was tested like 1.0, without the game.
+- **When GitHub's check fails:** read which test failed before you run it again. On 164 the test that opens all 44 hero pages in a row ran out of time once. That pull request doesn't touch the Companion, and the test passed twice on this PC.
 - **The Companion's files must stay where they are** in the `deadlock` repo. Its web address and the practice app depend on them.
 - **Moved out of `deadlock`:** the coaching and MOBA research notes. They are in the backup. Old branches, pull requests and the wiki are still in `deadlock`; the pull requests and the wiki are not in the backup.
 - **Only on this PC:** two menu commits by Codex from 2026-12-11, on the branch `feat/menu-refinements`.
@@ -41,9 +42,9 @@ Written 2026-12-28, last updated that evening, to pick up later. These are two s
 - When a practice changes, change its row on the front page and in `trainer/README.md` too.
 
 **How to make a new version**
-1. Commit the change in the `modes` folder.
+1. Set the new number in `app\package.json` and `app\package-lock.json`, and commit in the `modes` folder.
 2. Build the plugin: `tools\dotnet\dotnet.exe build src\OrbTrainer -c Release`. Then the app: `node pack.mjs` in the `app` folder.
-3. Move the old `release\Deadlock Practice` folder away and run `scripts\make-release.ps1 -Version v1.0.1`. The zip lands in `release\`.
+3. Move the old `release\Deadlock Practice` folder away (1.0 is in `release\old-1.0.0`) and run `scripts\make-release.ps1 -Version v1.0.2`. The zip lands in `release\`.
 4. Unzip it somewhere new and start one practice.
 5. Copy the changed files to `trainer/` in the `deadlock` repo, with a pull request. Leave out `AGENTS.md`, `mockups` and anything with a real name in it.
 6. Make a draft release with the zip, look at it, and publish it. The download link then goes to the new one.
@@ -77,7 +78,7 @@ Written 2026-12-28, last updated that evening, to pick up later. These are two s
 - **What is picked** is a strip of worn paper with random torn edges, at its own small angle. The option buttons look like the side menu.
 - **Titles** are in capitals, in the side menu's font.
 - **PLAY DEADLOCK** opens the normal game, without any practice settings.
-- **The PLAY screen** (2026-12-28): when you press PLAY, your hero fills the window, the name comes in, and the steps show while the practice loads. Ten heroes shake the screen when they land. It works for all 44. If a step goes wrong, or for PLAY DEADLOCK and your own maps, the old card shows. It is only in "Deadlock Practice NEW", not in the public 1.0.
+- **The PLAY screen** (2026-12-28): when you press PLAY, your hero fills the window, the name comes in, and the steps show while the practice loads. Ten heroes shake the screen when they land. It works for all 44. If a step goes wrong, or for PLAY DEADLOCK and your own maps, the old card shows. It is in "Deadlock Practice NEW" and in version 1.0.1, not in 1.0.
 - **The Companion** (this project's site) **and the Match App** each open in their own window. The picture fills the window up to the top edge, behind the minimize, maximize and close buttons. The Match App goes to the sideways screen.
 - A layout of its own for a sideways screen.
 
@@ -116,6 +117,7 @@ Written 2026-12-28, last updated that evening, to pick up later. These are two s
 **Companion** (2026-12-28, pull request 162)
 - The page you are on lies on the paper strip, in the side menu and in the phone bar. It replaces the plain cream block.
 - The code is in `src/features/paper-strip.js`.
+- **Not live yet:** the same moves as in the Match App, as a mockup on the branch `companion-effects` in `Projects\_worktrees\deadlock-names`. On Quick Buy a bought item flies to Bought and the next one moves up. On the Build tab an added item flies into your build. A new enemy lights up what helps against them. The code is in `src/features/small-moves.js`.
 
 **Good to know**
 - All of this is plain code. ArtCraft only made the ink and dust in the very first Vindicta mockup.
