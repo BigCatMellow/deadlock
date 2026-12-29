@@ -106,6 +106,7 @@ function follow(nav) {
     if (!moved || !old || !from || still()) return;
     const dx = Math.sign(x - old.offsetLeft) * 7, dy = Math.sign(y - old.offsetTop) * 6, sideways = Math.abs(x - old.offsetLeft) > Math.abs(y - old.offsetTop);
     slip.animate([{ transform: from }, { transform: `translate(${x + (sideways ? dx : 0)}px,${y + (sideways ? 0 : dy)}px) rotate(${turn * 2}deg)`, offset: .7 }, { transform: to }], { duration: 260, easing: 'ease-out' });
+    on.querySelector('.ux-nav-art')?.animate([{ transform: 'none' }, { transform: 'translateY(-6px)', offset: .4 }, { transform: 'none' }], { duration: 240, delay: 110, easing: 'ease-out' });
   }
   new MutationObserver(lay).observe(nav, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'aria-pressed'] });
   new ResizeObserver(lay).observe(nav); lay();
