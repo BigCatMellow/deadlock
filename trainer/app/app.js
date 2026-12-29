@@ -54,11 +54,11 @@ function leave() {
 }
 async function portrait(id) {
   if (id === wanted) return; wanted = id; if (!id) { leave(); return; }
-  const own = !calm && NAMES[id], [[back, who, name], letters] = await Promise.all([Promise.all(pictures(id).map(ready)), own && lettering(pictures(id)[2]).catch(() => null)]); if (wanted !== id) return;
+  const own = !calm && view !== 'busy' && NAMES[id], [[back, who, name], letters] = await Promise.all([Promise.all(pictures(id).map(ready)), own && lettering(pictures(id)[2]).catch(() => null)]); if (wanted !== id) return;
   leave(); const part = (kind, pic) => { const e = pic || make('b'); e.className = kind; e.alt = ''; return e; };
   if (letters) { letters.setAttribute('class', 'name'); letters.setAttribute('preserveAspectRatio', document.body.classList.contains('upright') ? 'xMinYMax' : 'xMidYMax'); }
   const ground = make('div.ground', {}, make('div.rings'), part('back', back));
-  act = make('div.act', {}, ground, part(`who${boxed.includes(id) ? ' boxed' : ''}`, who), letters || part('name', name)); $('stage').append(act); if (calm) return;
+  act = make('div.act', {}, ground, part(`who${boxed.includes(id) ? ' boxed' : ''}`, who), letters || part('name', name)); $('stage').append(act); if (calm || view === 'busy') return;
   const [, w, n] = act.children;
   move(w, [{ transform: `translateX(-${$('stage').clientWidth}px)` }, { transform: 'none' }], 600);
   move(ground, [{ clipPath: `circle(0% ${SPOT})` }, { clipPath: `circle(120% ${SPOT})` }], 600, 400, GROW);
@@ -200,6 +200,68 @@ function draw() {
   papers();
 }
 
+// ─── PLAY: the page makes room and the hero of the banner steps forward and stays while everything loads (user, 2026-12-28; mockups/play-screen). ───
+let load = null; // { el, who, anims, last } while it is there
+/** Where the picture itself lies inside its box: left, top and width, on the screen. */
+function placed(img) {
+  const b = img.getBoundingClientRect(), look = getComputedStyle(img), ratio = img.naturalWidth / img.naturalHeight, [px, py] = look.objectPosition.split(' ').map(v => parseFloat(v) / 100);
+  const w = look.objectFit === 'cover' ? Math.max(b.width, b.height * ratio) : Math.min(b.width, b.height * ratio); return [b.left + (b.width - w) * px, b.top + (b.height - w / ratio) * py, w];
+}
+/** The parts of the page and where they go. */
+const pieces = () => { const [head, ...rest] = $('main').children; return { head, rest: rest.filter(e => e.offsetHeight) }; };
+async function openLoad(id) {
+  const mine = load = { el: make('div.load'), anims: [], last: '' }, go = (...m) => { const a = move(...m); mine.anims.push(a); return a; };
+  const own = !calm && NAMES[id], [[back, who, name], letters] = await Promise.all([Promise.all(pictures(id).map(ready)), own && lettering(pictures(id)[2]).catch(() => null)]); if (load !== mine) return;
+  const part = (kind, pic) => { const e = pic || make('b'); e.className = kind; e.alt = ''; return e; }, picture = part('name', name), say = letters || picture;
+  if (letters) { letters.setAttribute('class', 'name'); letters.setAttribute('preserveAspectRatio', 'xMinYMid'); }
+  const city = make('i.city', { style: { 'background-image': `url(${shown})` } }), ground = make('div.ground', {}, city, make('div.rings'), part('back', back), make('div.dark'));
+  const icon = practice(mode).icon && glyph(practice(mode).icon), tag = make('div.tag', {}, icon, starts), line = make('div.line'), wheel = make('img.wheel', { src: art('ui/emblem.png'), alt: '' }), words = make('div.words'), stop = make('button.plain', { onclick: () => app.stop() }, 'STOP');
+  mine.who = part(`who${boxed.includes(id) ? ' boxed' : ''}`, who); mine.words = words; mine.fade = [tag, line, wheel, words, stop];
+  mine.el.append(ground, mine.who, make('div.copy', {}, tag, make('div.plate', {}, say), line, make('div.now', {}, wheel, words)), stop); document.body.append(mine.el); edge();
+  $('menu').inert = $('main').inert = true; if (calm) { sayStep(); return; }
+  const { head, rest } = pieces(), was = act?.children[1], r = mine.el.getBoundingClientRect(); document.body.classList.add('leaving');
+  go(head, [{ opacity: 1 }, { opacity: 0 }], 160); go($('menu'), [{ transform: 'none' }, { transform: 'translateX(-110%)' }], 340, 90, 'cubic-bezier(.5,0,.8,.4)');
+  for (const e of rest) go(e, [{ transform: 'none' }, { transform: 'translateY(5px)', offset: .18, easing: 'cubic-bezier(.5,0,.8,.4)' }, { transform: 'translateY(100vh)' }], 480, 0, 'linear');
+  let from = 'translateX(60%)', spot = 'at 80% 25%';
+  if (was?.naturalWidth && mine.who.naturalWidth) { // the very same hero, so nobody disappears
+    const [ax, ay, aw] = placed(was), [bx, by, bw] = placed(mine.who), b = mine.who.getBoundingClientRect(), k = aw / bw;
+    from = `translate(${ax - b.left - (bx - b.left) * k}px,${ay - b.top - (by - b.top) * k}px) scale(${k})`; spot = `at ${(100 * (ax + aw / 2 - r.left) / r.width).toFixed(1)}% ${(100 * (ay + aw * .4 - r.top) / r.height).toFixed(1)}%`;
+  }
+  go(ground, [{ clipPath: `circle(0% ${spot})` }, { clipPath: `circle(150% ${spot})` }], 640, 60, GROW);
+  go(mine.who, [{ transform: from }, { transform: 'none' }], 640, 60, 'cubic-bezier(.3,.1,.2,1)');
+  go(ground.children[2], [{ transform: 'translateX(4%) scale(1.08)', opacity: 0 }, { transform: 'none', opacity: 1 }], 600, 300);
+  go(tag, [{ opacity: 0, transform: 'translateX(-24px)' }, { opacity: 1, transform: 'none' }], 320, 620);
+  if (letters) {
+    const moves = []; own(letters, (...m) => { const a = go(...m); moves.push(a); return a; });
+    if (!at) Promise.all(moves.map(a => a.finished)).then(() => { if (load !== mine) return; letters.after(picture); requestAnimationFrame(() => requestAnimationFrame(() => letters.remove())); }, () => { });
+  } else go(picture, [{ clipPath: 'inset(-10% 100% -10% 0)' }, { clipPath: 'inset(-10% -5% -10% 0)' }], 400, 850);
+  const hit = letters && HITS[id]; if (hit) go(mine.el, [{ transform: 'none' }, { transform: `translateY(${hit[1]}px)`, offset: .22 }, { transform: `translateY(${-hit[1] * .4}px)`, offset: .55 }, { transform: 'none' }], 300, hit[0], 'ease-out');
+  go(line, [{ transform: 'scaleX(0)' }, { transform: 'none' }], 450, 1450); for (const e of [wheel, words, stop]) go(e, [{ opacity: 0 }, { opacity: 1 }], 250, 1550);
+  setTimeout(() => { if (load === mine) speak(id); }, 700); sayStep();
+}
+/** Some pictures are cut off straight at the top: they fade out from where the picture really starts. */
+function edge() { const w = load?.who; if (w?.naturalWidth) w.style.setProperty('--cut', `${Math.max(0, w.clientHeight - Math.min(w.clientHeight, w.clientWidth * w.naturalHeight / w.naturalWidth))}px`); }
+addEventListener('resize', edge);
+/** The newest step: its first sentence big, the rest small under it. */
+function sayStep() {
+  if (!load?.words) return; const s = steps.at(-1); let text = s.text;
+  if (s.inGame) { text = `Have fun! ${/^You are in/.test(text) ? '' : text}`.trim(); load.el.classList.add('resting'); } // nothing moves here while the game needs the PC
+  if (text === load.last) return; load.last = text;
+  const [, big, small] = /^(.+?[.!?]+)(?:\s+(.+))?$/.exec(text) || [, text], e = make('div', {}, make('b', {}, big), small && make('small', {}, small)), old = load.words.lastElementChild; load.words.append(e);
+  if (calm || !old) { old?.remove(); return; }
+  move(old, [{}, { opacity: 0, transform: 'translateY(-14px)' }], 180, 0, BACK).finished.then(() => old.remove(), () => { }); move(e, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 240, 160);
+}
+/** Back to the page, the way it left. */
+function closeLoad() {
+  const old = load; load = null; if (!old) return;
+  $('menu').inert = $('main').inert = false; document.body.classList.remove('leaving'); old.anims.forEach(a => { if (!old.el.contains(a.effect?.target)) a.cancel(); }); voice?.pause();
+  if (calm || !old.who) { old.el.remove(); return; }
+  old.el.style.pointerEvents = 'none'; move(old.who, [{ transform: 'none', easing: 'ease-out' }, { transform: 'translateX(-4%)', offset: .3, easing: 'cubic-bezier(.42,0,.68,.32)' }, { transform: 'translateX(130%)' }], 420, 0, 'linear');
+  move(old.el, [{ opacity: 1 }, { opacity: 0 }], 260, 200, 'linear'); setTimeout(() => old.el.remove(), 480);
+  if (document.hidden) return; const { rest } = pieces(); move($('menu'), [{ transform: 'translateX(-60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 300, 200).finished.then(a => a.cancel(), () => { });
+  for (const e of rest) move(e, [{ transform: 'translateY(60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 300, 200).finished.then(a => a.cancel(), () => { });
+}
+
 // ─── starting a practice ───
 let steps = [], ended = null, starts = '';
 function normal() { if (steps.length || !data) return; steps = [{ text: 'Getting ready...' }]; starts = 'Deadlock'; ended = null; busy(); app.play('normal|'); }
@@ -212,13 +274,16 @@ function play() {
 }
 function busy() {
   blend();
-  document.body.classList.toggle('working', !ended && steps.length > 0); $('busy').hidden = !steps.length; if (!steps.length) return;
+  document.body.classList.toggle('working', !ended && steps.length > 0); 
+  const big = steps.length > 0 && !ended && starts !== 'Deadlock' && !practice(mode).own && !steps.some(s => s.trouble); // anything that needs reading gets the card
+  $('busy').hidden = !steps.length || big; if (big) { if (load) sayStep(); else openLoad(hero); return; }
+  closeLoad(); if (!steps.length) return;
   const back = () => { steps = []; busy(); };
   $('busy').replaceChildren(make('div.card', {}, make('img.wheel', { src: art('ui/emblem.png') }), make('h1', {}, ended ? 'That didn\'t work' : steps.at(-1).inGame ? 'Have fun!' : starts),
     make('ul', {}, ...steps.slice(-4).map(s => make(`li${s.trouble ? '.trouble' : ''}`, {}, s.text))),
     make('div.two', {}, ended ? make('button.plain.main', { onclick: back }, 'BACK TO THE LIST') : make('button.plain', { onclick: () => app.stop() }, 'STOP'))));
 }
-app.on('step', s => { if (/Leave this window open/.test(s.text)) s.text = 'This comes back when you close Deadlock.'; steps.push(s); busy(); });
+app.on('step', s => { if (/^DEADLOCK PRACTICE$/.test(s.text)) return; if (/Leave this window open/.test(s.text)) if (!s.inGame) return; else s.text = 'This comes back when you close Deadlock.'; steps.push(s); busy(); });
 app.on('done', d => { if (d.error) steps.push({ text: d.error, trouble: true }); if (d.trouble) { ended = d; busy(); } else { steps = []; busy(); } if (view === 'run') app.drawn(); else refresh(); });
 app.on('leaving', () => {
   const away = () => $('ask').hidden = true;
@@ -244,6 +309,6 @@ async function refresh() { const d = await app.data(); if (d.error) return; data
   if (!['All', 'Green', 'Orange'].includes(orbs)) orbs = 'All'; if (!['Off', 'Easy', 'Medium', 'Hard'].includes(rival)) rival = 'Off';
   const asked = new URLSearchParams(location.search).get('hero'); if (asked) hero = asked;
   if (view === 'progress') page = view; else if (view === 'shop') { mode = 'shop'; startQuiz(); quiz.picked = quiz.all[0].item; } else if (view === 'run') { setTimeout(play, 300); } else if (view && practice(view)) mode = view;
-  music(); draw(); if (view === 'busy') { steps = [{ text: 'Checking game files...' }, { text: 'Starting save a bullet...' }, { text: 'Ready in 14 seconds.' }]; busy(); }
+  music(); draw(); if (view === 'busy') { starts = practice(mode).title; await new Promise(r => setTimeout(r, 900)); steps = [{ text: 'Opening Deadlock. It goes to the hideout first, then on by itself. No need to touch anything.' }]; busy(); }
   if (view !== 'run') await app.drawn();
 })();
