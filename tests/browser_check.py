@@ -451,7 +451,7 @@ with sync_playwright() as p:
             assert rows.evaluate_all("""(rows,desktop)=>{
                 const [a,b,c,d]=rows.map(e=>e.getBoundingClientRect());
                 return desktop?[b,c,d].every((rect,i)=>Math.abs(rect.top-a.top)<=2&&rect.left>[a,b,c][i].right):
-                    [b,c,d].every((rect,i)=>rect.top>[a,b,c][i].bottom);
+                    Math.abs(a.top-b.top)<=2&&Math.abs(c.top-d.top)<=2&&b.left>a.right&&d.left>c.right&&c.top>a.bottom;
             }""",width>760)
             assert rows.locator(":is(.itembtn,.ab-back,.ab-toggle,.ab-inner)").count()==0
             assert page.evaluate("document.documentElement.scrollWidth - innerWidth")<=2
@@ -477,23 +477,17 @@ with sync_playwright() as p:
         # Ability details remain accessible without turning the card over.
         page.evaluate("go('hero/wraith/abilities')")
         page.wait_for_function("currentHero?.id==='wraith'")
-        ability=page.locator(".proto-ability-detail").first
+        # One ability is picked at a time; its upgrades and items stand below, and only those.
+        abilities=page.locator(".proto-ability-detail"); shown=page.locator("#profile .ab-show>.proto-ability-more:visible")
+        ability=abilities.nth(2)
         ability.scroll_into_view_if_needed()
-        page.mouse.move(1,1)
-        ability.hover()
-        card_tip=page.locator("#companion-item-tooltip")
-        page.wait_for_timeout(100)
-        assert not card_tip.is_visible()
-        card_tip.wait_for(state="visible")
-        assert card_tip.locator("h3").text_content()==ability.get_attribute("data-ability-tip")
-        assert ability.get_attribute("data-ability-effect") in card_tip.inner_text()
-        page.keyboard.press("Escape")
-        assert not card_tip.is_visible()
         ability.click()
-        card_tip.wait_for(state="visible")
-        assert card_tip.locator("h3").text_content()==ability.get_attribute("data-ability-tip")
-        assert page.locator(".proto-ability-cards .is-flipped").count()==0
-        page.keyboard.press("Escape")
+        assert abilities.evaluate_all("nodes=>nodes.map(n=>n.getAttribute('aria-pressed'))")==["false","false","true","false"]
+        assert shown.count()==1
+        assert shown.locator(".proto-ability-upgrades li span:last-child").all_text_contents()==page.evaluate("currentHero.abilities[2].upgrades")
+        abilities.nth(0).focus()
+        page.keyboard.press("Enter")
+        assert abilities.nth(0).get_attribute("aria-pressed")=="true" and shown.count()==1
         page.evaluate("go('hero/wraith/abilities')")
         page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) [data-tab='overview']").click()
         for hero in page.evaluate("heroes.map(h=>h.id)"):
@@ -567,8 +561,11 @@ with sync_playwright() as p:
         page.locator('#filterToggle').click()
         hero_options = page.locator('#ux-filters .ux-chip-row button')
         assert hero_options.evaluate_all("""buttons => buttons.every(b => {
+            const paper = b.querySelector('.paper-pick'); if (paper) paper.style.display = 'none'; // only the label counts, not the torn edge
             const range = document.createRange(); range.selectNodeContents(b);
-            return range.getClientRects().length === 1 && b.scrollWidth <= b.clientWidth;
+            const fits = [...range.getClientRects()].filter(r => r.width).length === 1 && b.scrollWidth <= b.clientWidth;
+            if (paper) paper.style.display = '';
+            return fits;
         })"""), f"{width}px: hero filter label wrapped or overflowed"
         assert page.locator('#ux-filters').evaluate('e => e.scrollWidth <= e.clientWidth')
         hero_filter_format = hero_options.first.evaluate("""e => {
@@ -604,8 +601,11 @@ with sync_playwright() as p:
         }""") == hero_filter_format, "hero and item filter option formatting differs"
         # Keep every option on one line, including the longest purpose labels.
         assert filters.locator('.ux-item-filter-options button').evaluate_all("""buttons => buttons.every(b => {
+            const paper = b.querySelector('.paper-pick'); if (paper) paper.style.display = 'none'; // only the label counts, not the torn edge
             const range = document.createRange(); range.selectNodeContents(b);
-            return range.getClientRects().length === 1 && b.scrollWidth <= b.clientWidth;
+            const fits = [...range.getClientRects()].filter(r => r.width).length === 1 && b.scrollWidth <= b.clientWidth;
+            if (paper) paper.style.display = '';
+            return fits;
         })"""), f"{width}px: item filter label wrapped or overflowed"
         assert filters.evaluate("e => e.scrollWidth <= e.clientWidth"), "item filters overflow horizontally"
         filters.get_by_role("button", name="Weapon", exact=True).click()
@@ -1095,7 +1095,7 @@ with sync_playwright() as p:
             assert planner.evaluate("""el => el.querySelector('.bp-totals').getBoundingClientRect().left >
                 el.querySelector('.bp-order').getBoundingClientRect().right""")
         assert page.evaluate("companionMatchData.get().wraith || []") == []
-        planner.get_by_role("button", name="Save as Quick Buy").click()
+        planner.get_by_role("button", name="Save for match").click()
         page.evaluate("go('hero/wraith/builds')")
         expect(page.locator(".ux-rel-panel")).to_have_count(0)
         expect(page.locator(".lab-im-next .lab-im-name")).to_have_text("Rapid Rounds")

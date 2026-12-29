@@ -3153,7 +3153,6 @@ html.art-disabled :is(#profile,#builder) .qb-root .lab-im-owned-name{display:inl
 #builder .lab-bp-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;padding:12px 0;border-block:1px solid var(--lab-rule);margin-bottom:14px}
 #builder .lab-bp-choice{min-width:min(100%,320px)}
 #builder .lab-bp-link{min-height:44px;padding:0 6px;border:0;background:none;color:var(--fg);font:700 .95rem/1 system-ui,sans-serif;text-decoration:underline;text-underline-offset:.25em}
-#builder .lab-bp-saved{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:10px 14px;border-inline-start:3px solid var(--green);background:var(--lab-quiet);font-weight:700}
 #profile .qb-root .lab-im-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 #profile .qb-root .lab-im-top .qb-title{margin:0}
 /* Quick Buy reuses the Items page "Filter by need" row. */
@@ -3713,15 +3712,6 @@ html.companion-reduce-motion #profile .profile-head .proto-ability:hover{transfo
 /* A little air between the ink stamps and the play-style line (owner, 2026-12-21). */
 :is(#heroGrid,#homeHeroes) .ux-hero-open>.ux-stamps{margin-bottom:9px}
 @media(max-width:700px){:is(#heroGrid,#homeHeroes) .ux-hero-open>.ux-stamps{margin-bottom:7px}}
-/* Ability cards: upgrades + "Scales with" fold under one toggle (owner, 2026-12-21). */
-#profile .proto-ability-more{margin-top:12px}
-#profile .proto-ability-more-toggle{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--ab-line,#bca477);border-radius:3px;background:rgba(233,223,203,.04);color:#e9dfcb;font:700 .85rem/1 var(--game-head,inherit);letter-spacing:.06em;text-transform:uppercase}
-#profile .proto-ability-more-toggle::-webkit-details-marker{display:none}
-#profile .proto-ability-more-toggle::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
-#profile .proto-ability-more[open]>.proto-ability-more-toggle::after{transform:translateY(2px) rotate(-135deg)}
-#profile .proto-ability-more-toggle:hover{border-color:var(--hero-accent,#e9dfcb);color:#fff}
-#profile .proto-ability-more-toggle:focus-visible{outline:2px solid var(--hero-accent,#e9dfcb);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){#profile .proto-ability-more-toggle::after{transition:none}}
 
 /* Playing against a hero (versus.js, 2026-12-24): the enemy sheet and the hero Overview panel. */
 #ux-versus{border-top:4px solid var(--hero-accent,var(--accent))}
@@ -3815,6 +3805,98 @@ body.light .paper-slip .near{fill:#0003}
 /* Quick Buy draws itself again after every tap: known pictures are there at once, so they can travel (features/small-moves.js) */
 #profile .lab-im :is(.item-art,.hero-art) img{transition:none!important;animation:none!important}
 
+/* The other picked buttons lie on paper too, in the colour they had (features/paper-strip.js) */
+button.on-paper:not(#_#_#_){transition:none!important;position:relative;isolation:isolate;overflow:visible!important;background:none!important;box-shadow:none!important;border-color:transparent!important;transform:none!important;clip-path:none!important}
+button.on-paper:not(#_#_#_)::before,button.on-paper:not(#_#_#_)::after{display:none!important}
+.paper-pick{position:absolute;left:50%;top:50%;width:0;height:0;z-index:-1;pointer-events:none}
+.on-paper>.paper-pick svg{position:absolute;left:0;top:0;translate:-50% -50%;display:block;overflow:visible;width:auto;height:auto;max-width:none;stroke:none}
+.paper-pick .near{fill:#0007;transform:translate(0,3px)}.paper-pick .edge{fill:color-mix(in srgb,var(--paper) 68%,#3a2a10)}.paper-pick .face{fill:var(--paper)}
+.paper-pick .marks{fill:none;stroke:color-mix(in srgb,var(--paper) 60%,#3a2a10);stroke-width:.65;opacity:.5;stroke-linecap:round}
+body.light .paper-pick .near{fill:#0003}
+
+/* The good of the Match App (owner, 2026-12-28).
+   Pointing at a hero lights the whole card up in that hero's colour. */
+:is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent{transition:transform .18s ease,box-shadow .16s ease,border-color .16s ease,background .16s ease}
+:is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent .ux-card-portrait img[data-art]{transition:transform .22s cubic-bezier(.16,.84,.3,1)}
+@media(hover:hover){:is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent:hover{z-index:2;border-color:var(--hero-accent)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--hero-accent) 34%,#171614),color-mix(in srgb,var(--hero-accent) 52%,#121211))!important;box-shadow:inset 0 0 0 3px var(--hero-accent),0 0 30px 3px color-mix(in srgb,var(--hero-accent) 75%,transparent)!important}
+:is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent:hover .ux-card-stage{background:radial-gradient(circle at 50% 42%,var(--hero-accent),color-mix(in srgb,var(--hero-accent) 45%,#141413) 72%)!important}
+:is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent:hover .ux-card-portrait img[data-art]{transform:scale(1.06)}}
+:is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent:has(.ux-hero-open:focus-visible){z-index:2;border-color:var(--hero-accent)!important;box-shadow:inset 0 0 0 3px var(--hero-accent),0 0 30px 3px color-mix(in srgb,var(--hero-accent) 75%,transparent)!important}
+.lab-plate:not(:disabled):is(:hover,:focus-visible){z-index:2!important;border-color:var(--plate-hue,var(--accent))!important;box-shadow:inset 0 0 0 3px var(--plate-hue,var(--accent)),0 0 22px 2px var(--plate-hue,transparent)!important}
+.lab-plate:not(:disabled):is(:hover,:focus-visible)::before{background:linear-gradient(90deg,color-mix(in srgb,var(--plate-hue,#000) 50%,#000),color-mix(in srgb,var(--plate-hue,#000) 40%,transparent) 50%,transparent 85%)}
+
+/* The hero page glows in the hero's colour, from the bottom up. */
+#profile.hero-themed::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-radial-gradient(circle at 50% 100%,transparent 0 118px,rgba(255,255,255,.022) 119px 120px),radial-gradient(ellipse 110% 62% at 50% 100%,color-mix(in srgb,var(--hero-accent) 36%,transparent),transparent)}
+#profile.hero-themed .proto-ability-panel{background:#16161499;box-shadow:none}
+
+/* One ability is picked: filled with the colour. The others wait in a quiet frame and light up when pointed at. */
+#profile .proto-ability-cards>.ability{--ab-line:color-mix(in srgb,var(--hero-accent,#bca477) 38%,#34312c);cursor:pointer;transition:transform .16s ease}
+#profile .proto-ability-cards>.ability:is(.is-picked,:focus-within){--ab-line:var(--hero-accent,#e9dfcb)}
+#profile .proto-ability-cards .proto-ability-name{color:color-mix(in srgb,var(--hero-accent,#e9dfcb) 72%,#fff)!important}
+#profile .proto-ability-cards>.ability .proto-ability-copy{z-index:3;background:var(--ab-line)!important}
+#profile .proto-ability-cards .proto-ability-copy p{min-width:0;max-width:100%;text-wrap:balance}
+#profile .proto-ability-cards>.ability .proto-ability-copy p{color:#f4ead6!important}
+#profile .proto-ability-cards>.ability:is(.is-picked,:focus-within) .proto-ability-copy p{color:var(--hero-accent-ink,#292622)!important}
+#profile .proto-ability-cards>.is-picked .proto-ability-art-field{background:var(--hero-accent,#e9dfcb)}
+#profile .proto-ability-cards>.is-picked .proto-ability-name{background:#161614;padding:3px 9px 2px!important;border-radius:2px}
+#profile .proto-ability-cards>.is-picked .ability-art img{filter:var(--hero-accent-icon,brightness(0))}
+#profile .proto-ability-cards>.is-picked :is(.ab-num,.ability-art>span){color:var(--hero-accent-ink,#292622);opacity:.45}
+@media(hover:hover){#profile .proto-ability-cards>.ability:hover{--ab-line:var(--hero-accent,#e9dfcb);transform:translateY(-4px)}#profile .proto-ability-cards>.ability:hover .proto-ability-copy p{color:var(--hero-accent-ink,#292622)!important}}
+/* Its upgrades and items, big and below. */
+#profile .ab-show{display:grid;margin:26px 14px 8px}
+#profile .ab-show>.proto-ability-more{grid-area:1/1;min-width:0;margin:0;visibility:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 40px;align-items:start}
+#profile .ab-show>.is-shown{visibility:visible}
+#profile .ab-show .proto-ability-upgrades{margin:0;gap:12px}
+#profile .ab-show .proto-ability-upgrades li{align-items:center;gap:14px;padding:0;border:0;background:none;font:600 clamp(1.05rem,1.35vw,1.35rem)/1.25 var(--game-head,inherit);color:#f1e4c8}
+#profile .ab-show .ab-tier{min-width:0;padding:9px 11px 8px;background:var(--hero-accent,#e9dfcb);color:var(--hero-accent-ink,#292622);font-size:1.1rem}
+#profile .ab-show .proto-ability-scales{margin:0}
+#profile .ab-show .ab-scales-title{margin:0 0 10px;font-size:.95rem;color:color-mix(in srgb,var(--hero-accent,#e9dfcb) 72%,#fff)}
+#profile .ab-show .ab-scales-list{gap:8px}
+#profile .ab-show .ab-scale{grid-template-columns:56px minmax(0,1fr) auto;gap:14px;min-height:64px;padding:4px 16px 4px 4px;background:#2b2926;border-color:color-mix(in srgb,var(--hero-accent,#6d6759) 45%,#3a3833);font-size:1.08rem;transition:transform .14s ease}
+#profile .ab-show .ab-scale .item-art{width:56px;height:56px}
+#profile .ab-show .ab-scale-gain{font-size:.95rem}
+@media(hover:hover){#profile .ab-show .ab-scale:hover{border-color:var(--hero-accent,#e9dfcb);background:#3a3732;transform:translateY(-2px)}}
+@media(max-width:760px){
+  #profile .proto-ability-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px;margin-inline:6px;--ab-band:58px;--ab-name:1rem}
+  #profile .proto-ability-cards .ab-long{--ab-name:.88rem}#profile .proto-ability-cards .ab-xlong{--ab-name:.76rem}
+  #profile .proto-ability-art-field{aspect-ratio:1}
+  #profile .proto-ability-cards .proto-ability-copy{padding:7px 6px}#profile .proto-ability-panel .proto-ability-copy p{font-size:.78rem;line-height:1.2}
+  #profile .ab-show .ab-scale{grid-template-columns:44px minmax(0,1fr) auto;gap:10px;min-height:52px;font-size:.95rem;padding-right:10px}#profile .ab-show .ab-scale .item-art{width:44px;height:44px}#profile .ab-show .ab-scale-gain{font-size:.82rem}
+  #profile .ab-show{margin:20px 4px 4px}#profile .ab-show>.proto-ability-more{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){#profile .proto-ability-cards>.ability:hover,#profile .ab-show .ab-scale:hover,:is(#heroGrid,#homeHeroes) .tile.ux-hero:hover .ux-card-portrait img[data-art]{transform:none!important}}
+html.companion-reduce-motion :is(#profile .proto-ability-cards>.ability:hover,#profile .ab-show .ab-scale:hover,.tile.ux-hero:hover .ux-card-portrait img[data-art]){transform:none!important}
+/* The number behind an item picture is only for when the picture is missing. */
+#profile .ab-show .item-art:has(img.ready) .art-fallback{visibility:hidden}
+#profile .ab-show .ab-scale .item-art{background:color-mix(in srgb,var(--ab-paint,#555) 55%,#171512)}
+/* Pointing at a hero also puts the scene of their splash behind them (features/small-moves.js; owner, 2026-12-28). */
+.ux-card-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%;z-index:-2;opacity:0;transform:translateX(14px) scale(1.08);transition:opacity .2s ease,transform .3s cubic-bezier(.16,.84,.3,1);pointer-events:none}
+:is(.tile.ux-hero:hover,.tile.ux-hero:has(.ux-hero-open:focus-visible)) .ux-card-scene.is-in{opacity:1;transform:none}
+#heroes[data-lab-roster="index"] .ux-card-scene,html.art-disabled .ux-card-scene{display:none}
+@media(prefers-reduced-motion:reduce){.ux-card-scene{transform:none;transition:none}}
+html.companion-reduce-motion .ux-card-scene{transform:none;transition:none}
+/* On the coloured card the small print stays readable. */
+@media(hover:hover){:is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent:hover .ux-decoline{color:#fff6e2!important;--game-title:#fff6e2;text-shadow:0 1px 2px #000c}
+:is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent:hover .ux-decoline>span{color:inherit!important}
+:is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent:hover .ux-stamp{background-color:#161614!important}}
+
+/* Is this build in the Match App? One bar on Build and Quick Buy (owner, 2026-12-29). */
+.mb-link{display:flex;align-items:center;gap:16px;margin:4px 0 20px;padding:12px 14px 12px 16px;border:2px dashed color-mix(in srgb,var(--hero-accent,#bca477) 60%,#3a3833);border-radius:4px;background:#1d1c1a}
+.mb-link.is-ready{border-style:solid;border-color:var(--hero-accent,#bca477);background:color-mix(in srgb,var(--hero-accent,#bca477) 24%,#1a1917)}
+.mb-link-sign{flex:none;width:38px;height:38px;color:color-mix(in srgb,var(--hero-accent,#bca477) 60%,#fff)}.mb-link-sign svg{display:block;width:100%;height:100%}
+.mb-link-words{flex:1;min-width:0;display:grid;gap:3px}
+.mb-link-words b{font:800 clamp(1.05rem,1.3vw,1.3rem)/1.1 var(--game-head,inherit);letter-spacing:.04em;text-transform:uppercase;color:#f1e4c8}
+.mb-link-words small{font-size:.95rem;line-height:1.3;color:#cfc8b8}
+.mb-link :is(.mb-link-open,.mb-link-save){flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px!important;border:0;border-radius:3px;background:var(--hero-accent,#f1e4c8)!important;color:var(--hero-accent-ink,#191918)!important;font:800 1.05rem/1 var(--game-head,inherit);letter-spacing:.05em;text-transform:uppercase;text-decoration:none}
+.mb-link :is(.mb-link-open,.mb-link-save):hover{filter:brightness(1.12)}.mb-link .mb-link-save:disabled{opacity:.4;filter:none}
+.mb-link a:focus-visible{outline:3px solid #f2ede2;outline-offset:3px}
+.mb-link.is-new{animation:mb-link-in .32s cubic-bezier(.16,.84,.3,1)}.mb-link.is-new .mb-link-sign{animation:mb-link-hit .36s .1s ease-out backwards}
+@keyframes mb-link-in{from{transform:scale(1.03);filter:brightness(1.6)}}
+@keyframes mb-link-hit{from{transform:scale(2.2) rotate(-30deg);opacity:0}60%{transform:scale(.9)}}
+@media(max-width:600px){.mb-link{flex-wrap:wrap;gap:10px 12px}.mb-link :is(.mb-link-open,.mb-link-save){flex:1 0 100%}}
+@media(prefers-reduced-motion:reduce){.mb-link.is-new,.mb-link.is-new .mb-link-sign{animation:none}}
+html.companion-reduce-motion :is(.mb-link.is-new,.mb-link.is-new .mb-link-sign){animation:none}
+
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
    Temporary layer only; nothing here touches the hero page. Motion is driven by
@@ -3846,12 +3928,12 @@ body.light .paper-slip .near{fill:#0003}
   filter:drop-shadow(0 18px 40px rgba(0,0,0,.5));
   -webkit-mask:linear-gradient(180deg,#000 90%,transparent 100%);mask:linear-gradient(180deg,#000 90%,transparent 100%)}
 
-/* The official name logo, left side, vertically centred. Text name only if the logo is missing. */
+/* The official name logo, left side, vertically centred, with the three tags centred under it (owner, 2026-12-28). Text name only if the logo is missing. */
 .dc-intro-copy{position:absolute;left:6vw;top:50%;width:34vw;transform:translateY(-50%)}
-.dc-intro-mark{display:block;width:100%;height:auto;max-height:28vh;object-fit:contain;object-position:0 50%;will-change:transform,clip-path;
+.dc-intro-mark{display:block;width:100%;height:auto;max-height:28vh;object-fit:contain;object-position:50% 50%;will-change:transform,clip-path;
   filter:drop-shadow(0 4px 18px rgba(0,0,0,.55))}
 .dc-intro-name{font-family:Georgia,'Times New Roman',serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;line-height:.92;
-  font-size:clamp(44px,6.6vw,120px);color:var(--intro-ink);white-space:nowrap;will-change:transform,clip-path}
+  font-size:clamp(44px,6.6vw,120px);color:var(--intro-ink);text-align:center;white-space:nowrap;will-change:transform,clip-path}
 
 /* Subtle film grain: a static SVG noise tile, no animation loop. */
 .dc-intro-grain{position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:overlay;
@@ -3912,7 +3994,7 @@ html.companion-reduce-motion .dc-intro,html.art-disabled .dc-intro{display:none!
   box-shadow:0 3px 0 #0007;transform:rotate(-2deg)}
 .dc-sticker:nth-child(2){transform:rotate(1.2deg) translateY(4px)}
 .dc-sticker:nth-child(3){transform:rotate(-.6deg) translateY(-2px)}
-.dc-intro-copy>.dc-stickers{margin-top:2.4vh;will-change:transform,opacity}
+.dc-intro-copy>.dc-stickers{justify-content:center;margin-top:2.4vh;will-change:transform,opacity}
 .dc-intro-copy>.dc-stickers .dc-sticker{font-size:clamp(14px,1.45vw,28px)}
 @media (max-aspect-ratio:1/1),(max-width:700px){
   .dc-intro-copy>.dc-stickers{justify-content:center;margin-top:1.6vh}
@@ -10332,7 +10414,7 @@ window.CompanionQuickBuyData = {
 </script>
 
 <script data-fx-src>
-/* Builds sandbox. Drafts and saved builds persist per hero; only "Save as Quick Buy" changes the queue. */
+/* Builds sandbox. Drafts and saved builds persist per hero; only "Save for match" changes the queue. */
 (() => {
   'use strict';
   const STORE = 'deadlock-build-planner-v1';
@@ -10450,6 +10532,7 @@ window.CompanionQuickBuyData = {
     for (const key of Object.keys(next)) if (next[key] === undefined) delete next[key];
     if (Object.keys(next).length) store[heroId] = next; else delete store[heroId];
     try { localStorage.setItem(STORE, JSON.stringify(store)); } catch {}
+    if ('builds' in patch) window.CompanionQuickBuy?.tellMatchApp();
   }
   // Popular in-game published builds (snapshot from tests/fetch_meta_builds.py, read offline).
   const META = (() => { try { return JSON.parse(document.getElementById('data').textContent).metaBuilds || null; } catch { return null; } })();
@@ -11065,13 +11148,12 @@ window.CompanionQuickBuyData = {
     }
     function drawOrder() {
       const actions = node('div','bp-actions');
-      const use = command('Save as Quick Buy',()=>{
+      const link = window.CompanionQuickBuy.matchBar(hero,saved.order,()=>{
         drafts.delete(hero.id);
         persist(hero.id,{draft:undefined});
         links?.clear();
         apply(saved.order);
-      },'','',true);
-      use.disabled = !saved.order.length;
+      });
       const undo = command('Undo',()=>{
         const previous = saved.history.pop();
         if (!previous) return;
@@ -11085,10 +11167,10 @@ window.CompanionQuickBuyData = {
       undo.disabled = !saved.history.length;
       const clear = command('Clear build',()=>changeOrder([],'Build cleared. Undo is available.'),'','Clear build');
       clear.disabled = !saved.order.length;
-      actions.append(startOptions(),use,undo,clear);
+      actions.append(startOptions(),undo,clear);
       const head = node('div','bp-order-head');
       head.append(node('h3','qb-title','Your build'),actions);
-      order.replaceChildren(head);
+      order.replaceChildren(link,head);
       if (!saved.order.length) {
         order.append(node('p','qb-note','Turn on Build mode and tap items in the shop, or pick a starting build above.'));
         drawSynergy();
@@ -11371,6 +11453,7 @@ window.CompanionQuickBuyData = {
       if (Object.keys(clean).length) store[heroId] = clean;
     }
     try { localStorage.setItem(STORE, JSON.stringify(store)); } catch {}
+    window.CompanionQuickBuy?.tellMatchApp();
     drafts.clear();
   }
   // ---- Quick build (owner request 2026-12-15): Quick Buy's one-sheet build maker.
@@ -11539,6 +11622,32 @@ window.CompanionQuickBuyData = {
   function write(key, table) {
     try { localStorage.setItem(key, JSON.stringify(convertMarks(table, heroes, findItem, 'id'))); }
     catch {}
+    if (key === QUEUE) tellMatchApp();
+  }
+  // The Match App is on the same web address, so it can read this: every list you made here waits for you there
+  // (owner, 2026-12-29: build in the Companion, play with the Match App). The format is in docs/match-app-link.md.
+  const READY = 'deadlock-match-ready-v1', MATCH_APP = 'https://bigcatmellow.github.io/deadlock_app/';
+  function readyLists() {
+    try { const r = JSON.parse(localStorage.getItem(READY)); if (r?.v === 1 && r.builds && typeof r.builds === 'object') return r; } catch {}
+    return {v:1, hero:'', builds:{}};
+  }
+  function tellMatchApp(at = Date.now()) {
+    const was = readyLists(), now = {v:1, hero:was.hero, builds:{}}, lists = convertMarks(plans, heroes, findItem, 'id');
+    for (const [id, items] of Object.entries(lists)) {
+      if (!items.length) continue;
+      const same = was.builds[id]?.items?.join() === items.join();
+      now.builds[id] = same ? was.builds[id] : {items, at};
+      if (!same && at > 1) now.hero = id;
+    }
+    if (!now.builds[now.hero]) now.hero = '';
+    // The builds you gave a name go along, to choose from on the Match tab.
+    const named = window.CompanionBuildPlanner?.builds;
+    if (!named) { if (was.guides) now.guides = was.guides; }
+    else for (const h of heroes) {
+      const list = named(h.id).map(b => ({name:String(b.name), items:b.items.map(n => I.get(n)?.id).filter(Boolean)})).filter(b => b.items.length).slice(0,12);
+      if (list.length) (now.guides ||= {})[h.id] = list;
+    }
+    try { if (JSON.stringify(was) !== JSON.stringify(now)) localStorage.setItem(READY, JSON.stringify(now)); } catch {}
   }
   const legacy = (() => { try { return localStorage.getItem(LEGACY) || '{}'; } catch { return '{}'; } })();
   let bought = read(OWNED, legacy);
@@ -11547,6 +11656,8 @@ window.CompanionQuickBuyData = {
   // "Reset match" can put it back. Editing the build itself makes that the new starting point.
   const BASE = 'deadlock-quick-buy-start-v1';
   let base = read(BASE);
+  tellMatchApp(1); // lists from before there was a link
+  addEventListener('load', () => tellMatchApp(1)); // and named builds, once the planner is there
   const matchChange = hero => { if (!base[hero.id]) { base[hero.id] = getPlan(hero,hero.stages).slice(); write(BASE,base); } };
   const newBase = hero => { if (base[hero.id]) { delete base[hero.id]; write(BASE,base); } };
   let root = null;
@@ -11599,8 +11710,25 @@ window.CompanionQuickBuyData = {
     buy(hero, name) { if (I.has(name) && !(bought[hero.id] || []).includes(name)) { mark(name, hero, hero.stages, ''); } },
     reset: hero => resetMatch(hero),
     command: (...args) => command(...args),
-    bonus: order => planBonus(order)
+    bonus: order => planBonus(order),
+    matchBar, tellMatchApp
   };
+  // One bar on Build and Quick Buy: is this list in the Match App, and the way there.
+  function matchBar(hero, order, save) {
+    const there = readyLists().builds[hero.id]?.items, ids = order.map(name => I.get(name)?.id).filter(Boolean);
+    const ready = !!there && there.join() === ids.join(), bar = node('div','mb-link'+(ready ? ' is-ready' : ''));
+    bar.setAttribute('role','status');
+    const count = order.filter(name => I.get(name)?.tier <= 4).length; // Street Brawl items can't be bought in a normal match
+    const sign = node('span','mb-link-sign'); sign.setAttribute('aria-hidden','true');
+    sign.innerHTML = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4"><circle cx="24" cy="24" r="14"/><path d="M24 2v12M24 34v12M2 24h12M34 24h12"/><circle cx="24" cy="24" r="3" fill="currentColor" stroke="none"/></svg>';
+    const words = node('span','mb-link-words');
+    words.append(node('b','',ready ? 'Ready in the Match App' : there ? 'You changed this build' : 'Not in the Match App yet'),
+      node('small','',ready ? count+(count === 1 ? ' item is' : ' items are')+' waiting for you there' : 'Save it and it’s waiting for you there'));
+    bar.append(sign,words);
+    if (ready) { const open = node('a','mb-link-open','Open Match App'); open.href = MATCH_APP; open.target = '_blank'; open.rel = 'noopener'; bar.append(open); }
+    else { const b = command('Save for match',save,'mb-link-save','',true); b.disabled = !ids.length; bar.append(b); }
+    return bar;
+  }
   window.companionMatchData = {
     get: () => JSON.parse(JSON.stringify(bought)),
     backup: () => convertMarks(bought, heroes, findItem, 'id'),
@@ -12080,6 +12208,7 @@ window.CompanionQuickBuyData = {
     const live = needLive || threats?.live?.(owned,notNow[hero.id]);
     const nextName = pending[0];
     const view = node('div','lab-im');
+    view.append(matchBar(hero,plan,() => window.CompanionQuickBuy.save(hero,plan)));
 
     const enemies = node('div','lab-im-enemies');
     enemies.append(node('span','lab-kicker lab-im-enemy-label','Enemies'));
@@ -12482,7 +12611,6 @@ window.CompanionQuickBuyData = {
 (() => {
   'use strict';
   const host = () => document.getElementById('builder');
-  let saved = '';
   let fresh = ''; // hero whose planner should open on the current Quick Buy (from "Edit order")
   let mounted = null;
 
@@ -12499,18 +12627,12 @@ window.CompanionQuickBuyData = {
     if (!box || typeof currentHero === 'undefined' || !currentHero || profileTab !== 'planner') return;
     const hero = currentHero;
     const parts = [];
-    if (saved === hero.id) {
-      const note = node('p', 'lab-bp-saved');
-      note.setAttribute('role', 'status');
-      note.append('✓ Saved. This is now ' + hero.name + '’s Quick Buy.');
-      parts.push(note);
-    }
     const qb = window.CompanionQuickBuy, planner = window.CompanionBuildPlanner;
     const root = node('div', 'qb-root lab-bp-root');
     if (qb && planner) {
       root.append(planner.render({
         hero, plan: qb.plan(hero), command: qb.command, bonus: qb.bonus, fresh: fresh === hero.id,
-        apply(order) { qb.save(hero, order); saved = hero.id; render(); host()?.querySelector('.lab-bp-saved')?.scrollIntoView({ block: 'nearest' }); }
+        apply(order) { qb.save(hero, order); render(); const bar = host()?.querySelector('.mb-link'); bar?.classList.add('is-new'); bar?.querySelector('a')?.focus({ preventScroll: true }); bar?.scrollIntoView({ block: 'nearest' }); }
       }));
     } else root.append(node('p', 'muted', 'The planner did not load.'));
     fresh = '';
@@ -12539,7 +12661,6 @@ window.CompanionQuickBuyData = {
       location.replace('#' + hash); // (window.history is shadowed by the app's history() view)
       return;
     }
-    if (hash !== last) saved = '';
     last = hash;
     mount();
   }
@@ -13353,7 +13474,7 @@ window.CompanionQuickBuyData = {
     const L=window.CompanionHeroIntro?.layers;if(!b||!id||typeof L!=='function')return;
     L(id).then(a=>{
       if(!a||!b.isConnected||b.dataset.plate===id)return;
-      b.dataset.plate=id;b.classList.add('lab-plate');
+      b.dataset.plate=id;b.classList.add('lab-plate');{const hue=H.get(id)?.accent;if(/^#[0-9a-f]{6}$/i.test(hue||''))b.style.setProperty('--plate-hue',hue)}
       if(a.scene)b.style.setProperty('--plate-scene','url("'+a.scene+'")');
       b.querySelectorAll(':scope>.lab-plate-closeup,:scope>.lab-plate-mark').forEach(x=>x.remove());
       if(a.figure&&a.head){const f=el('span','lab-plate-closeup'),i=el('img');f.setAttribute('aria-hidden','true');i.alt='';i.src=a.figure;i.decoding='async';
@@ -14596,9 +14717,10 @@ Object.assign(window.CompanionSoundData,{"title": "audio/companion-title.mp3", "
   function paintAccent(node, h) {
     if (!node) return false;
     const ink = accentInk(h && h.accent);
-    if (!ink) { node.style.removeProperty('--hero-accent'); node.style.removeProperty('--hero-accent-ink'); return false; }
+    if (!ink) { node.style.removeProperty('--hero-accent'); node.style.removeProperty('--hero-accent-ink'); node.style.removeProperty('--hero-accent-icon'); return false; }
     node.style.setProperty('--hero-accent', h.accent);
     node.style.setProperty('--hero-accent-ink', ink);
+    node.style.setProperty('--hero-accent-icon', ink === '#15130f' ? 'brightness(0)' : 'none'); // white game icons on the accent
     return true;
   }
   // A list of sticker labels, or null when the game data has no tags for this hero.
@@ -14725,7 +14847,7 @@ Object.assign(window.CompanionSoundData,{"title": "audio/companion-title.mp3", "
         // The tab renders on its own schedule, so look for the card for a few frames.
         let tries=30;const find=()=>{const card=profile.querySelectorAll('.proto-ability-cards > .ability')[i];
           if(!card){if(--tries>0)requestAnimationFrame(find);return}
-          card.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});card.querySelector('.proto-ability-detail')?.focus({preventScroll:true})};
+          card.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const pick=card.querySelector('.proto-ability-detail');pick?.click();pick?.focus({preventScroll:true})};
         // A tab switch routes and re-renders after the hash changes; start looking once that has settled.
         if(switching)setTimeout(find,320);else requestAnimationFrame(find)};
       abilities.append(btn);
@@ -14746,6 +14868,9 @@ Object.assign(window.CompanionSoundData,{"title": "audio/companion-title.mp3", "
         const cards=make('div','proto-ability-cards');cards.setAttribute('role','list');cards.setAttribute('aria-label',h.name+' abilities');
         // No "Four core abilities" heading any more (owner, 2026-12-21): the cards open the panel.
         const head=panel.querySelector(':scope > h2');if(head)head.after(cards);else panel.prepend(cards);
+        // One ability is picked, as in the Match App: its card fills with the hero's colour and what it upgrades to and
+        // pairs well with stands below all four. The four texts share one place, so nothing jumps (owner, 2026-12-28).
+        const show=make('div','ab-show');show.id='ab-show';cards.after(show);
         // No Level-up order row (owner, 2026-12-21: "not needed").
         [...panel.querySelectorAll('.ability')].forEach((row,i)=>{
           const ability=h.abilities[i];if(!ability)return;
@@ -14755,8 +14880,8 @@ Object.assign(window.CompanionSoundData,{"title": "audio/companion-title.mp3", "
           if(ability.name.length>14)row.classList.add(ability.name.length>18?'ab-xlong':'ab-long');
           const slot='Ability '+String(i+1).padStart(2,'0');
           const trigger=make('button','proto-ability-detail');trigger.type='button';
-          trigger.dataset.abilityTip=ability.name;trigger.dataset.abilityEffect=ability.effect;trigger.dataset.abilitySlot=slot;
-          trigger.setAttribute('aria-label',slot+': '+ability.name+' — details');
+          trigger.dataset.abilitySlot=slot;trigger.setAttribute('aria-controls','ab-show');
+          trigger.setAttribute('aria-label',slot+': '+ability.name);
           const art=make('span',icon.className);art.append(...icon.childNodes);
           const image=art.querySelector('img');
           if(image){
@@ -14778,7 +14903,7 @@ Object.assign(window.CompanionSoundData,{"title": "audio/companion-title.mp3", "
             };
             image.addEventListener('load',center);if(image.complete)center();
           }
-          trigger.append(art);trigger.onclick=()=>window.CompanionItemTips?.activate(trigger);
+          trigger.append(art);row.onclick=()=>pickAbility(panel,h.id,i,true);
           copy.classList.add('proto-ability-copy');
           trigger.setAttribute('aria-describedby','lab-ability-effect-'+i);
           const effectCopy=copy.querySelector('p');if(effectCopy)effectCopy.id='lab-ability-effect-'+i;
@@ -14789,20 +14914,16 @@ Object.assign(window.CompanionSoundData,{"title": "audio/companion-title.mp3", "
           artField.prepend(caption);
           header.append(artField,copy);row.replaceChildren(header);
           // What each upgrade tier does, as the game words it (src/data/ability-upgrades.json).
-          // Upgrades and "Scales with" fold away under one toggle per card (owner, 2026-12-21).
-          // All cards open and close together, so cards side by side stay level; remembered.
-          const more=make('details','proto-ability-more');more.open=moreOpen();
-          const sum=make('summary','proto-ability-more-toggle','Upgrades and items');more.append(sum);
-          more.addEventListener('toggle',()=>{if(syncing)return;moreOpen(more.open);syncing=true;document.querySelectorAll('#profile .proto-ability-more').forEach(d=>{d.open=more.open});syncing=false});
+          const more=make('div','proto-ability-more');more.setAttribute('role','group');more.setAttribute('aria-label',ability.name+': upgrades and items');
           if(ability.upgrades?.length===3){
             const list=make('ol','proto-ability-upgrades');list.setAttribute('aria-label',ability.name+' upgrades');
             ability.upgrades.forEach((text,t)=>{const li=make('li');const tier=make('span','ab-tier','T'+(t+1));li.append(tier,make('span','',text));list.append(li)});
             more.append(list);
           }
-          row.append(more);
-          row.dataset.scalesHero=h.id;row.dataset.scalesAbility=ability.id;scalesRow(row);
-          cards.append(row);
+          more.dataset.scalesHero=h.id;more.dataset.scalesAbility=ability.id;scalesRow(more);
+          show.append(more);cards.append(row);
         });
+        pickAbility(panel,h.id,picked.hero===h.id?picked.i:0);
       }
       if(profileTab==='overview'){
         panel.classList.add('proto-overview');
@@ -14811,15 +14932,25 @@ Object.assign(window.CompanionSoundData,{"title": "audio/companion-title.mp3", "
     }
     artRefresh();
   }
-  let syncing=false;const MORE='deadlock-ability-more-open';
-  function moreOpen(v){try{if(v===undefined)return localStorage.getItem(MORE)==='1';localStorage.setItem(MORE,v?'1':'0')}catch(_){return false}}
+  let picked={hero:'',i:0};
+  const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('companion-reduce-motion');
+  function pickAbility(panel,hero,i,byHand){
+    const changed=picked.hero!==hero||picked.i!==i;picked={hero,i};
+    panel.querySelectorAll('.proto-ability-cards>.ability').forEach((card,n)=>{card.classList.toggle('is-picked',n===i);card.querySelector('.proto-ability-detail')?.setAttribute('aria-pressed',String(n===i))});
+    const texts=[...panel.querySelectorAll('.ab-show>.proto-ability-more')];texts.forEach((t,n)=>t.classList.toggle('is-shown',n===i));
+    if(!byHand||!changed||calm())return;
+    const move=(e,frames,duration,delay)=>e?.animate(frames,{duration,delay,easing:'cubic-bezier(.16,.84,.3,1)',fill:'backwards',id:'small-move'});
+    const card=panel.querySelectorAll('.proto-ability-cards>.ability')[i];
+    move(card?.querySelector('.proto-ability-detail'),[{transform:'scale(.8)'},{transform:'scale(1.12)',offset:.5},{transform:'none'}],260,0);
+    texts[i]?.querySelectorAll('.proto-ability-upgrades li,.ab-scale').forEach((e,n)=>move(e,[{transform:'translateX(-18px)',opacity:0},{transform:'none',opacity:1}],220,40+n*35));
+  }
   // "Scales with": the shop items this ability gets most from (item combo research, item-synergy.js),
   // as small item chips with one word for the gain. Tapping one opens its Details, which says how.
   function scalesRow(card){
     if(card.querySelector('.proto-ability-scales'))return;
     const picks=window.CompanionSynergy?.scales(card.dataset.scalesHero,card.dataset.scalesAbility)||[];
     if(!picks.length)return;
-    const box=make('div','proto-ability-scales');box.append(make('h4','ab-scales-title','Scales with'));
+    const box=make('div','proto-ability-scales');box.append(make('h4','ab-scales-title','Pairs well with'));
     const list=make('ul','ab-scales-list');
     for(const {item,gain} of picks){
       const li=make('li'),b=make('button','ab-scale');b.type='button';b.dataset.color=item.color;
@@ -14827,7 +14958,7 @@ Object.assign(window.CompanionSoundData,{"title": "audio/companion-title.mp3", "
       b.innerHTML=itemArt(item);b.append(make('span','ab-scale-name',item.name));if(gain)b.append(make('small','ab-scale-gain',gain));
       b.onclick=()=>openItem(item.name);li.append(b);list.append(li);
     }
-    box.append(list);(card.querySelector(':scope>.proto-ability-more')||card).append(box);artRefresh();
+    box.append(list);card.append(box);artRefresh();
   }
   // The hosted page loads the combo data after first paint.
   addEventListener('companion-combos',()=>document.querySelectorAll('[data-scales-ability]').forEach(scalesRow));
@@ -15816,6 +15947,57 @@ function follow(nav) {
   watch(); lay();
 }
 for (const nav of document.querySelectorAll('#nav,.ux-mobile-nav')) follow(nav);
+
+// The other picked buttons (views, filters, hero tabs, Learn): the same paper, inside the button because these bars are drawn again
+// all the time. It takes the colour the button had, so hero tabs stay in their hero's colour, and slides over from the one before.
+const PICKED = ':is(.ux-segments,.tabbar,.hb-groups)>button[aria-pressed=true],.lab-need[aria-pressed=true],.hb-toc>button[aria-current=page]';
+const places = new Map(); let tapped = 0, due = 0;
+document.addEventListener('click', () => { tapped = performance.now(); }, true);
+function shape(name, d) { const p = document.createElementNS(SVG, 'path'); p.setAttribute('class', name); p.setAttribute('d', d); return p; }
+// What the button looks like without the strip, and not halfway a fade.
+function colour(b) { b.classList.remove('on-paper'); b.style.transition = 'none'; const c = getComputedStyle(b).backgroundColor; b.style.transition = ''; return c; }
+// Several bars can look alike in one filter window, so a bar is known by where it is and which one of its kind it is.
+function nameOf(bar) {
+  const kind = [...bar.classList].filter(c => !c.startsWith('is-')), alike = [...document.querySelectorAll('.' + kind.map(CSS.escape).join('.'))].filter(e => e.offsetWidth);
+  return (bar.closest('dialog')?.id || '') + '.' + kind.join('.') + '#' + alike.indexOf(bar);
+}
+function papers() {
+  due = 0;
+  for (const b of document.querySelectorAll('.on-paper')) if (!b.matches(PICKED)) { b.classList.remove('on-paper'); b.querySelector(':scope>.paper-pick')?.remove(); }
+  const bars = new Map();
+  for (const b of document.querySelectorAll(PICKED)) if (b.offsetWidth) bars.set(b.parentNode, [...(bars.get(b.parentNode) || []), b]);
+  const seen = new Set();
+  for (const [bar, picked] of bars) {
+    const key = nameOf(bar), before = places.get(key), box = bar.getBoundingClientRect(), now = [];
+    for (const b of picked) {
+      const w = b.offsetWidth, h = b.offsetHeight, r = b.getBoundingClientRect(), place = { x: r.left - box.left, y: r.top - box.top, w }; now.push(place);
+      let slip = b.querySelector(':scope>.paper-pick'); const fresh = !slip;
+      if (!fresh && slip.dataset.size === w + ' ' + h && b.classList.contains('on-paper')) continue;
+      const paper = colour(b);
+      if (/, 0\)$|transparent/.test(paper)) continue;
+      if (fresh) { slip = document.createElement('span'); slip.className = 'paper-pick'; slip.dataset.fx = 'paper-strip'; slip.setAttribute('aria-hidden', 'true'); slip.style.rotate = (Math.random() < .5 ? -1 : 1) * (.4 + Math.random() * .7) * Math.min(1, 170 / w) + 'deg'; }
+      const { edge, face, marks } = paperStrip(w, h), svg = document.createElementNS(SVG, 'svg');
+      for (const [k, v] of Object.entries({ width: w, height: h, viewBox: `0 0 ${w} ${h}` })) svg.setAttribute(k, v);
+      svg.append(shape('near', edge), shape('edge', edge), shape('face', face), shape('marks', marks));
+      slip.replaceChildren(svg); slip.dataset.size = w + ' ' + h; slip.style.setProperty('--paper', paper); b.append(slip); b.classList.add('on-paper');
+      if (!fresh || still() || performance.now() - tapped > 900) continue;
+      const from = before?.length === 1 && picked.length === 1 ? before[0] : null, dx = from ? from.x - place.x : 0, dy = from ? from.y - place.y : 0;
+      if (Math.abs(dx) + Math.abs(dy) > 3) slip.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: `translate(${-Math.sign(dx) * 7}px,${dx ? 0 : -Math.sign(dy) * 6}px)`, offset: .7 }, { transform: 'none' }], { duration: 260, easing: 'ease-out', id: 'small-move' });
+      else if (!from) slip.animate([{ transform: 'scale(1.25)', opacity: 0 }, { transform: 'scale(.97)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }], { duration: 190, easing: 'ease-out', id: 'small-move' });
+    }
+    places.set(key, now); seen.add(key);
+  }
+  for (const key of places.keys()) if (!seen.has(key)) places.delete(key); // nothing picked there any more
+}
+const soon = () => { due ||= requestAnimationFrame(papers); };
+new MutationObserver(list => { if (list.some(m => m.type === 'attributes' || [...m.addedNodes].some(n => n.nodeType === 1 && !n.matches('.paper-pick,.paper-slip,.paper-pick *,.paper-slip *')))) soon(); })
+  .observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-pressed', 'aria-current', 'hidden', 'open'] });
+addEventListener('resize', soon); soon();
+let light = document.body.classList.contains('light');
+new MutationObserver(() => { // light or dark: the same paper in the other colour
+  if (light === document.body.classList.contains('light')) return; light = !light;
+  for (const p of document.querySelectorAll('.on-paper>.paper-pick')) { const b = p.parentNode; p.style.setProperty('--paper', colour(b)); b.classList.add('on-paper'); }
+}).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 })();
 
 </script>
@@ -15948,6 +16130,47 @@ function changed() {
 new MutationObserver(list => {
   if (list.some(m => m.target.nodeType === 1 && (m.target.matches('.lab-im,.bp-root,.bp-root *') || [...m.addedNodes].some(n => n.nodeType === 1 && (n.matches('.lab-im,.bp-root') || n.querySelector('.lab-im,.bp-root')))))) changed();
 }).observe(profile, { childList: true, subtree: true });
+
+// Team builder: a new enemy lights up the lines that say what to do about them.
+const team = document.getElementById('team'), theirs = () => [...(window.CompanionThreats?.team || [])]; let known = theirs(), planned = 0;
+function answers() {
+  planned = 0; if (!team.offsetWidth) { known = theirs(); return; }
+  const fresh = theirs().filter(id => !known.includes(id)); known = theirs(); if (!fresh.length || calm()) return;
+  const faces = fresh.map(id => `[data-art$=":${artKey('', heroes.find(h => h.id === id)?.name || '').slice(1)}"]`).join();
+  all('.tb-line', team).filter(e => e.querySelector('.tb-faces')?.querySelector(faces)).forEach((e, i) => {
+    move(e, [{ transform: 'none', filter: 'none' }, { transform: 'scale(1.015)', filter: 'brightness(1.35)', offset: .3 }, { transform: 'none', filter: 'none' }], 420, 420 + i * 110, 'ease-out');
+    move(e.querySelector('.tb-item'), [{ transform: 'none' }, { transform: 'scale(1.1)', offset: .35 }, { transform: 'none' }], 300, 480 + i * 110, 'ease-out');
+  });
+}
+if (team) new MutationObserver(() => { planned ||= requestAnimationFrame(answers); }).observe(team, { childList: true, subtree: true });
+
+// Hero cards: point at one and the scene of that hero's splash fades in behind them. Loaded the first time, kept after that.
+function sceneBehind(card) {
+  const stage = card?.querySelector('.ux-card-stage'), h = heroes.find(x => x.id === card?.dataset.hero);
+  if (!stage || !h || stage.querySelector('.ux-card-scene') || document.documentElement.classList.contains('art-disabled')) return;
+  const src = artCandidates('intro-scene:' + artNorm(h.name)).find(Boolean); if (!src) return;
+  const scene = document.createElement('img'); scene.className = 'ux-card-scene'; scene.alt = ''; scene.setAttribute('aria-hidden', 'true'); scene.referrerPolicy = 'no-referrer';
+  scene.onload = () => requestAnimationFrame(() => requestAnimationFrame(() => scene.classList.add('is-in'))); scene.onerror = () => scene.remove();
+  stage.prepend(scene); scene.src = src;
+}
+let resting = 0;
+document.addEventListener('pointerover', e => {
+  if (e.pointerType === 'touch') return; clearTimeout(resting);
+  const card = e.target.closest?.(':is(#heroGrid,#homeHeroes) .ux-hero'); if (card) resting = setTimeout(sceneBehind, 50, card); // not for every card the mouse only passes
+});
+document.addEventListener('focusin', e => { if (e.target.matches?.('.ux-hero-open:focus-visible')) sceneBehind(e.target.closest('.ux-hero')); });
+
+// Items: pick a need, and what helps lights up, one after the other.
+let wave = 0;
+document.addEventListener('click', e => {
+  const need = e.target.closest?.('#items .lab-need'); if (!need || calm()) return;
+  const mine = ++wave, id = need.dataset.purpose;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (mine !== wave || !document.querySelector(`#items .lab-need[data-purpose="${CSS.escape(id || '')}"][aria-pressed=true]`)) return; // another one was picked since, or this one let go
+    all('#itemGrid .ux-shop-tile', document).filter(t => seen(t.getBoundingClientRect())).slice(0, 24).forEach((t, i) =>
+      move(t, [{ transform: 'translateY(10px) scale(.94)', filter: 'brightness(.7)' }, { transform: 'translateY(-3px) scale(1.05)', filter: 'brightness(1.3)', offset: .55 }, { transform: 'none', filter: 'none' }], 300, i * 32, 'ease-out'));
+  }));
+});
 })();
 
 </script>

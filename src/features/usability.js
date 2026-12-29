@@ -692,7 +692,7 @@
     const L=window.CompanionHeroIntro?.layers;if(!b||!id||typeof L!=='function')return;
     L(id).then(a=>{
       if(!a||!b.isConnected||b.dataset.plate===id)return;
-      b.dataset.plate=id;b.classList.add('lab-plate');
+      b.dataset.plate=id;b.classList.add('lab-plate');{const hue=H.get(id)?.accent;if(/^#[0-9a-f]{6}$/i.test(hue||''))b.style.setProperty('--plate-hue',hue)}
       if(a.scene)b.style.setProperty('--plate-scene','url("'+a.scene+'")');
       b.querySelectorAll(':scope>.lab-plate-closeup,:scope>.lab-plate-mark').forEach(x=>x.remove());
       if(a.figure&&a.head){const f=el('span','lab-plate-closeup'),i=el('img');f.setAttribute('aria-hidden','true');i.alt='';i.src=a.figure;i.decoding='async';

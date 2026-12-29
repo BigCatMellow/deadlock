@@ -100,7 +100,7 @@
         // The tab renders on its own schedule, so look for the card for a few frames.
         let tries=30;const find=()=>{const card=profile.querySelectorAll('.proto-ability-cards > .ability')[i];
           if(!card){if(--tries>0)requestAnimationFrame(find);return}
-          card.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});card.querySelector('.proto-ability-detail')?.focus({preventScroll:true})};
+          card.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const pick=card.querySelector('.proto-ability-detail');pick?.click();pick?.focus({preventScroll:true})};
         // A tab switch routes and re-renders after the hash changes; start looking once that has settled.
         if(switching)setTimeout(find,320);else requestAnimationFrame(find)};
       abilities.append(btn);
@@ -121,6 +121,9 @@
         const cards=make('div','proto-ability-cards');cards.setAttribute('role','list');cards.setAttribute('aria-label',h.name+' abilities');
         // No "Four core abilities" heading any more (owner, 2026-12-21): the cards open the panel.
         const head=panel.querySelector(':scope > h2');if(head)head.after(cards);else panel.prepend(cards);
+        // One ability is picked, as in the Match App: its card fills with the hero's colour and what it upgrades to and
+        // pairs well with stands below all four. The four texts share one place, so nothing jumps (owner, 2026-12-28).
+        const show=make('div','ab-show');show.id='ab-show';cards.after(show);
         // No Level-up order row (owner, 2026-12-21: "not needed").
         [...panel.querySelectorAll('.ability')].forEach((row,i)=>{
           const ability=h.abilities[i];if(!ability)return;
@@ -130,8 +133,8 @@
           if(ability.name.length>14)row.classList.add(ability.name.length>18?'ab-xlong':'ab-long');
           const slot='Ability '+String(i+1).padStart(2,'0');
           const trigger=make('button','proto-ability-detail');trigger.type='button';
-          trigger.dataset.abilityTip=ability.name;trigger.dataset.abilityEffect=ability.effect;trigger.dataset.abilitySlot=slot;
-          trigger.setAttribute('aria-label',slot+': '+ability.name+' — details');
+          trigger.dataset.abilitySlot=slot;trigger.setAttribute('aria-controls','ab-show');
+          trigger.setAttribute('aria-label',slot+': '+ability.name);
           const art=make('span',icon.className);art.append(...icon.childNodes);
           const image=art.querySelector('img');
           if(image){
@@ -153,7 +156,7 @@
             };
             image.addEventListener('load',center);if(image.complete)center();
           }
-          trigger.append(art);trigger.onclick=()=>window.CompanionItemTips?.activate(trigger);
+          trigger.append(art);row.onclick=()=>pickAbility(panel,h.id,i,true);
           copy.classList.add('proto-ability-copy');
           trigger.setAttribute('aria-describedby','lab-ability-effect-'+i);
           const effectCopy=copy.querySelector('p');if(effectCopy)effectCopy.id='lab-ability-effect-'+i;
@@ -164,20 +167,16 @@
           artField.prepend(caption);
           header.append(artField,copy);row.replaceChildren(header);
           // What each upgrade tier does, as the game words it (src/data/ability-upgrades.json).
-          // Upgrades and "Scales with" fold away under one toggle per card (owner, 2026-12-21).
-          // All cards open and close together, so cards side by side stay level; remembered.
-          const more=make('details','proto-ability-more');more.open=moreOpen();
-          const sum=make('summary','proto-ability-more-toggle','Upgrades and items');more.append(sum);
-          more.addEventListener('toggle',()=>{if(syncing)return;moreOpen(more.open);syncing=true;document.querySelectorAll('#profile .proto-ability-more').forEach(d=>{d.open=more.open});syncing=false});
+          const more=make('div','proto-ability-more');more.setAttribute('role','group');more.setAttribute('aria-label',ability.name+': upgrades and items');
           if(ability.upgrades?.length===3){
             const list=make('ol','proto-ability-upgrades');list.setAttribute('aria-label',ability.name+' upgrades');
             ability.upgrades.forEach((text,t)=>{const li=make('li');const tier=make('span','ab-tier','T'+(t+1));li.append(tier,make('span','',text));list.append(li)});
             more.append(list);
           }
-          row.append(more);
-          row.dataset.scalesHero=h.id;row.dataset.scalesAbility=ability.id;scalesRow(row);
-          cards.append(row);
+          more.dataset.scalesHero=h.id;more.dataset.scalesAbility=ability.id;scalesRow(more);
+          show.append(more);cards.append(row);
         });
+        pickAbility(panel,h.id,picked.hero===h.id?picked.i:0);
       }
       if(profileTab==='overview'){
         panel.classList.add('proto-overview');
@@ -186,15 +185,25 @@
     }
     artRefresh();
   }
-  let syncing=false;const MORE='deadlock-ability-more-open';
-  function moreOpen(v){try{if(v===undefined)return localStorage.getItem(MORE)==='1';localStorage.setItem(MORE,v?'1':'0')}catch(_){return false}}
+  let picked={hero:'',i:0};
+  const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('companion-reduce-motion');
+  function pickAbility(panel,hero,i,byHand){
+    const changed=picked.hero!==hero||picked.i!==i;picked={hero,i};
+    panel.querySelectorAll('.proto-ability-cards>.ability').forEach((card,n)=>{card.classList.toggle('is-picked',n===i);card.querySelector('.proto-ability-detail')?.setAttribute('aria-pressed',String(n===i))});
+    const texts=[...panel.querySelectorAll('.ab-show>.proto-ability-more')];texts.forEach((t,n)=>t.classList.toggle('is-shown',n===i));
+    if(!byHand||!changed||calm())return;
+    const move=(e,frames,duration,delay)=>e?.animate(frames,{duration,delay,easing:'cubic-bezier(.16,.84,.3,1)',fill:'backwards',id:'small-move'});
+    const card=panel.querySelectorAll('.proto-ability-cards>.ability')[i];
+    move(card?.querySelector('.proto-ability-detail'),[{transform:'scale(.8)'},{transform:'scale(1.12)',offset:.5},{transform:'none'}],260,0);
+    texts[i]?.querySelectorAll('.proto-ability-upgrades li,.ab-scale').forEach((e,n)=>move(e,[{transform:'translateX(-18px)',opacity:0},{transform:'none',opacity:1}],220,40+n*35));
+  }
   // "Scales with": the shop items this ability gets most from (item combo research, item-synergy.js),
   // as small item chips with one word for the gain. Tapping one opens its Details, which says how.
   function scalesRow(card){
     if(card.querySelector('.proto-ability-scales'))return;
     const picks=window.CompanionSynergy?.scales(card.dataset.scalesHero,card.dataset.scalesAbility)||[];
     if(!picks.length)return;
-    const box=make('div','proto-ability-scales');box.append(make('h4','ab-scales-title','Scales with'));
+    const box=make('div','proto-ability-scales');box.append(make('h4','ab-scales-title','Pairs well with'));
     const list=make('ul','ab-scales-list');
     for(const {item,gain} of picks){
       const li=make('li'),b=make('button','ab-scale');b.type='button';b.dataset.color=item.color;
@@ -202,7 +211,7 @@
       b.innerHTML=itemArt(item);b.append(make('span','ab-scale-name',item.name));if(gain)b.append(make('small','ab-scale-gain',gain));
       b.onclick=()=>openItem(item.name);li.append(b);list.append(li);
     }
-    box.append(list);(card.querySelector(':scope>.proto-ability-more')||card).append(box);artRefresh();
+    box.append(list);card.append(box);artRefresh();
   }
   // The hosted page loads the combo data after first paint.
   addEventListener('companion-combos',()=>document.querySelectorAll('[data-scales-ability]').forEach(scalesRow));

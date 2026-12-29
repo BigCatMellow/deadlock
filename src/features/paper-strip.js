@@ -115,4 +115,55 @@ function follow(nav) {
   watch(); lay();
 }
 for (const nav of document.querySelectorAll('#nav,.ux-mobile-nav')) follow(nav);
+
+// The other picked buttons (views, filters, hero tabs, Learn): the same paper, inside the button because these bars are drawn again
+// all the time. It takes the colour the button had, so hero tabs stay in their hero's colour, and slides over from the one before.
+const PICKED = ':is(.ux-segments,.tabbar,.hb-groups)>button[aria-pressed=true],.lab-need[aria-pressed=true],.hb-toc>button[aria-current=page]';
+const places = new Map(); let tapped = 0, due = 0;
+document.addEventListener('click', () => { tapped = performance.now(); }, true);
+function shape(name, d) { const p = document.createElementNS(SVG, 'path'); p.setAttribute('class', name); p.setAttribute('d', d); return p; }
+// What the button looks like without the strip, and not halfway a fade.
+function colour(b) { b.classList.remove('on-paper'); b.style.transition = 'none'; const c = getComputedStyle(b).backgroundColor; b.style.transition = ''; return c; }
+// Several bars can look alike in one filter window, so a bar is known by where it is and which one of its kind it is.
+function nameOf(bar) {
+  const kind = [...bar.classList].filter(c => !c.startsWith('is-')), alike = [...document.querySelectorAll('.' + kind.map(CSS.escape).join('.'))].filter(e => e.offsetWidth);
+  return (bar.closest('dialog')?.id || '') + '.' + kind.join('.') + '#' + alike.indexOf(bar);
+}
+function papers() {
+  due = 0;
+  for (const b of document.querySelectorAll('.on-paper')) if (!b.matches(PICKED)) { b.classList.remove('on-paper'); b.querySelector(':scope>.paper-pick')?.remove(); }
+  const bars = new Map();
+  for (const b of document.querySelectorAll(PICKED)) if (b.offsetWidth) bars.set(b.parentNode, [...(bars.get(b.parentNode) || []), b]);
+  const seen = new Set();
+  for (const [bar, picked] of bars) {
+    const key = nameOf(bar), before = places.get(key), box = bar.getBoundingClientRect(), now = [];
+    for (const b of picked) {
+      const w = b.offsetWidth, h = b.offsetHeight, r = b.getBoundingClientRect(), place = { x: r.left - box.left, y: r.top - box.top, w }; now.push(place);
+      let slip = b.querySelector(':scope>.paper-pick'); const fresh = !slip;
+      if (!fresh && slip.dataset.size === w + ' ' + h && b.classList.contains('on-paper')) continue;
+      const paper = colour(b);
+      if (/, 0\)$|transparent/.test(paper)) continue;
+      if (fresh) { slip = document.createElement('span'); slip.className = 'paper-pick'; slip.dataset.fx = 'paper-strip'; slip.setAttribute('aria-hidden', 'true'); slip.style.rotate = (Math.random() < .5 ? -1 : 1) * (.4 + Math.random() * .7) * Math.min(1, 170 / w) + 'deg'; }
+      const { edge, face, marks } = paperStrip(w, h), svg = document.createElementNS(SVG, 'svg');
+      for (const [k, v] of Object.entries({ width: w, height: h, viewBox: `0 0 ${w} ${h}` })) svg.setAttribute(k, v);
+      svg.append(shape('near', edge), shape('edge', edge), shape('face', face), shape('marks', marks));
+      slip.replaceChildren(svg); slip.dataset.size = w + ' ' + h; slip.style.setProperty('--paper', paper); b.append(slip); b.classList.add('on-paper');
+      if (!fresh || still() || performance.now() - tapped > 900) continue;
+      const from = before?.length === 1 && picked.length === 1 ? before[0] : null, dx = from ? from.x - place.x : 0, dy = from ? from.y - place.y : 0;
+      if (Math.abs(dx) + Math.abs(dy) > 3) slip.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: `translate(${-Math.sign(dx) * 7}px,${dx ? 0 : -Math.sign(dy) * 6}px)`, offset: .7 }, { transform: 'none' }], { duration: 260, easing: 'ease-out', id: 'small-move' });
+      else if (!from) slip.animate([{ transform: 'scale(1.25)', opacity: 0 }, { transform: 'scale(.97)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }], { duration: 190, easing: 'ease-out', id: 'small-move' });
+    }
+    places.set(key, now); seen.add(key);
+  }
+  for (const key of places.keys()) if (!seen.has(key)) places.delete(key); // nothing picked there any more
+}
+const soon = () => { due ||= requestAnimationFrame(papers); };
+new MutationObserver(list => { if (list.some(m => m.type === 'attributes' || [...m.addedNodes].some(n => n.nodeType === 1 && !n.matches('.paper-pick,.paper-slip,.paper-pick *,.paper-slip *')))) soon(); })
+  .observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-pressed', 'aria-current', 'hidden', 'open'] });
+addEventListener('resize', soon); soon();
+let light = document.body.classList.contains('light');
+new MutationObserver(() => { // light or dark: the same paper in the other colour
+  if (light === document.body.classList.contains('light')) return; light = !light;
+  for (const p of document.querySelectorAll('.on-paper>.paper-pick')) { const b = p.parentNode; p.style.setProperty('--paper', colour(b)); b.classList.add('on-paper'); }
+}).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 })();

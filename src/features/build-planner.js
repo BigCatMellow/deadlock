@@ -1,4 +1,4 @@
-/* Builds sandbox. Drafts and saved builds persist per hero; only "Save as Quick Buy" changes the queue. */
+/* Builds sandbox. Drafts and saved builds persist per hero; only "Save for match" changes the queue. */
 (() => {
   'use strict';
   const STORE = 'deadlock-build-planner-v1';
@@ -116,6 +116,7 @@
     for (const key of Object.keys(next)) if (next[key] === undefined) delete next[key];
     if (Object.keys(next).length) store[heroId] = next; else delete store[heroId];
     try { localStorage.setItem(STORE, JSON.stringify(store)); } catch {}
+    if ('builds' in patch) window.CompanionQuickBuy?.tellMatchApp();
   }
   // Popular in-game published builds (snapshot from tests/fetch_meta_builds.py, read offline).
   const META = (() => { try { return JSON.parse(document.getElementById('data').textContent).metaBuilds || null; } catch { return null; } })();
@@ -731,13 +732,12 @@
     }
     function drawOrder() {
       const actions = node('div','bp-actions');
-      const use = command('Save as Quick Buy',()=>{
+      const link = window.CompanionQuickBuy.matchBar(hero,saved.order,()=>{
         drafts.delete(hero.id);
         persist(hero.id,{draft:undefined});
         links?.clear();
         apply(saved.order);
-      },'','',true);
-      use.disabled = !saved.order.length;
+      });
       const undo = command('Undo',()=>{
         const previous = saved.history.pop();
         if (!previous) return;
@@ -751,10 +751,10 @@
       undo.disabled = !saved.history.length;
       const clear = command('Clear build',()=>changeOrder([],'Build cleared. Undo is available.'),'','Clear build');
       clear.disabled = !saved.order.length;
-      actions.append(startOptions(),use,undo,clear);
+      actions.append(startOptions(),undo,clear);
       const head = node('div','bp-order-head');
       head.append(node('h3','qb-title','Your build'),actions);
-      order.replaceChildren(head);
+      order.replaceChildren(link,head);
       if (!saved.order.length) {
         order.append(node('p','qb-note','Turn on Build mode and tap items in the shop, or pick a starting build above.'));
         drawSynergy();
@@ -1037,6 +1037,7 @@
       if (Object.keys(clean).length) store[heroId] = clean;
     }
     try { localStorage.setItem(STORE, JSON.stringify(store)); } catch {}
+    window.CompanionQuickBuy?.tellMatchApp();
     drafts.clear();
   }
   // ---- Quick build (owner request 2026-12-15): Quick Buy's one-sheet build maker.
