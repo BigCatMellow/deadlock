@@ -141,10 +141,12 @@ function answers() {
 if (team) new MutationObserver(() => { planned ||= requestAnimationFrame(answers); }).observe(team, { childList: true, subtree: true });
 
 // Items: pick a need, and what helps lights up, one after the other.
+let wave = 0;
 document.addEventListener('click', e => {
   const need = e.target.closest?.('#items .lab-need'); if (!need || calm()) return;
+  const mine = ++wave, id = need.dataset.purpose;
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    const on = [...document.querySelectorAll('#items .lab-need')].some(b => b.getAttribute('aria-pressed') === 'true'); if (!on) return;
+    if (mine !== wave || !document.querySelector(`#items .lab-need[data-purpose="${CSS.escape(id || '')}"][aria-pressed=true]`)) return; // another one was picked since, or this one let go
     all('#itemGrid .ux-shop-tile', document).filter(t => seen(t.getBoundingClientRect())).slice(0, 24).forEach((t, i) =>
       move(t, [{ transform: 'translateY(10px) scale(.94)', filter: 'brightness(.7)' }, { transform: 'translateY(-3px) scale(1.05)', filter: 'brightness(1.3)', offset: .55 }, { transform: 'none', filter: 'none' }], 300, i * 32, 'ease-out'));
   }));
