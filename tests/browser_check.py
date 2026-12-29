@@ -567,8 +567,11 @@ with sync_playwright() as p:
         page.locator('#filterToggle').click()
         hero_options = page.locator('#ux-filters .ux-chip-row button')
         assert hero_options.evaluate_all("""buttons => buttons.every(b => {
+            const paper = b.querySelector('.paper-pick'); if (paper) paper.style.display = 'none'; // only the label counts, not the torn edge
             const range = document.createRange(); range.selectNodeContents(b);
-            return range.getClientRects().length === 1 && b.scrollWidth <= b.clientWidth;
+            const fits = [...range.getClientRects()].filter(r => r.width).length === 1 && b.scrollWidth <= b.clientWidth;
+            if (paper) paper.style.display = '';
+            return fits;
         })"""), f"{width}px: hero filter label wrapped or overflowed"
         assert page.locator('#ux-filters').evaluate('e => e.scrollWidth <= e.clientWidth')
         hero_filter_format = hero_options.first.evaluate("""e => {
@@ -604,8 +607,11 @@ with sync_playwright() as p:
         }""") == hero_filter_format, "hero and item filter option formatting differs"
         # Keep every option on one line, including the longest purpose labels.
         assert filters.locator('.ux-item-filter-options button').evaluate_all("""buttons => buttons.every(b => {
+            const paper = b.querySelector('.paper-pick'); if (paper) paper.style.display = 'none'; // only the label counts, not the torn edge
             const range = document.createRange(); range.selectNodeContents(b);
-            return range.getClientRects().length === 1 && b.scrollWidth <= b.clientWidth;
+            const fits = [...range.getClientRects()].filter(r => r.width).length === 1 && b.scrollWidth <= b.clientWidth;
+            if (paper) paper.style.display = '';
+            return fits;
         })"""), f"{width}px: item filter label wrapped or overflowed"
         assert filters.evaluate("e => e.scrollWidth <= e.clientWidth"), "item filters overflow horizontally"
         filters.get_by_role("button", name="Weapon", exact=True).click()

@@ -6,6 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2026-12-28 | Whole app | The effects belong on every page, not only Quick Buy and Build (owner asked twice). Every picked button lies on torn paper in the colour it had, so hero tabs keep their hero's colour, and the paper slides over. Items: a picked need lights up what helps. Team builder: a new enemy lights up the lines about them. With reduced motion nothing slides | `src/features/paper-strip.js`, `src/features/small-moves.js` |
 | 2026-12-28 | Hero introduction | The three tags come in one at a time: the first with the name, the third at 2.5 s with a much harder hit, so it feels like a point being made, the second .4 of the way. Owner tried the third at 4 s: "way too long". The Match App has the same beat | `POINT` and `BEATS` in `src/features/hero-intro.js` |
 | 2026-12-28 | Quick Buy and Build tab | The Match App's small moves: a bought item flies to Bought and gets its tick, the next one moves up, an added item flies into the build, and a new enemy lights up what helps against them. With reduced motion nothing moves | `src/features/small-moves.js` |
 | 2026-12-28 | Menu | The page you are on lies on a strip of worn paper that slides to the next one, in the sidebar and in the phone bar, as in the practice app. It replaces the plain cream block. With reduced motion it does not slide | `src/features/paper-strip.js` |
