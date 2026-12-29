@@ -109,7 +109,10 @@ function follow(nav) {
     on.querySelector('.ux-nav-art')?.animate([{ transform: 'none' }, { transform: 'translateY(-6px)', offset: .4 }, { transform: 'none' }], { duration: 240, delay: 110, easing: 'ease-out' });
   }
   new MutationObserver(lay).observe(nav, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'aria-pressed'] });
-  new ResizeObserver(lay).observe(nav); lay();
+  // The logo and the icons arrive late and push the buttons down, so every part of the menu is watched, not only its frame.
+  const sizes = new ResizeObserver(lay), watch = () => { for (const part of [nav, ...nav.children]) if (part !== slip) sizes.observe(part, { box: 'border-box' }); };
+  new MutationObserver(() => { watch(); lay(); }).observe(nav, { childList: true });
+  watch(); lay();
 }
 for (const nav of document.querySelectorAll('#nav,.ux-mobile-nav')) follow(nav);
 })();

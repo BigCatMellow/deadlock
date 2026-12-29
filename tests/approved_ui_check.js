@@ -226,6 +226,11 @@ async function outlined(p, sel, tag, what) {
       if (!on || !s) return null; const a = on.getBoundingClientRect(), b = s.getBoundingClientRect();
       return { x: Math.abs(a.left + a.right - b.left - b.right) / 2, y: Math.abs(a.top + a.bottom - b.top - b.bottom) / 2, fill: getComputedStyle(s.querySelector('.face')).fill, plain: getComputedStyle(on).backgroundColor }; }, desk ? '#nav' : '.ux-mobile-nav');
     check(strip && strip.x <= 2 && strip.y <= 2 && strip.fill === 'rgb(229, 219, 196)' && strip.plain === 'rgba(0, 0, 0, 0)', `${tag} paper strip behind the current page (${JSON.stringify(strip)})`);
+    if (desk) { // the logo loads late and pushes the menu down: the strip has to follow (seen by James 2026-12-28)
+      const gap = await p.evaluate(async () => { const n = document.querySelector('#nav'), b = n.querySelector('.ux-sidebar-brand'); b.style.paddingBottom = '60px'; await new Promise(r => setTimeout(r, 200));
+        const a = n.querySelector('a[aria-current=page]').getBoundingClientRect(), s = n.querySelector('.paper-slip').getBoundingClientRect(); b.style.paddingBottom = ''; return Math.abs(a.top + a.bottom - s.top - s.bottom) / 2; });
+      check(gap <= 2, `${tag} paper strip follows when the menu moves (${gap})`);
+    }
     if (!desk) {
       await open('home');
       const fill = await p.evaluate(() => { const n = document.querySelector('.ux-mobile-nav'), k = [...n.children].filter(e => !e.hidden && !e.matches('.paper-slip')); const w = k.reduce((a, e) => a + e.getBoundingClientRect().width, 0);
