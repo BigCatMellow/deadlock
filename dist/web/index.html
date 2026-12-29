@@ -3896,6 +3896,34 @@ html.companion-reduce-motion .ux-card-scene{transform:none;transition:none}
 @media(max-width:600px){.mb-link{flex-wrap:wrap;gap:10px 12px}.mb-link :is(.mb-link-open,.mb-link-save){flex:1 0 100%}}
 @media(prefers-reduced-motion:reduce){.mb-link.is-new,.mb-link.is-new .mb-link-sign{animation:none}}
 html.companion-reduce-motion :is(.mb-link.is-new,.mb-link.is-new .mb-link-sign){animation:none}
+/* How to play uses the same ability discs and text as Playing against. */
+#profile .play-guide{container-type:inline-size;background:transparent;border:0;box-shadow:none;padding:0}
+#profile .play-plan{font:800 clamp(1.45rem,3vw,2.45rem)/1.12 var(--game-head);margin:20px 0 16px;color:var(--fg);text-wrap:balance}
+.play-guide :is(ol,ul){display:grid;gap:12px;list-style:none;padding:0;margin:0}
+.play-guide .play-combo{grid-auto-flow:column;grid-auto-columns:1fr;margin-bottom:20px}
+.play-guide .play-tips{grid-template-columns:repeat(2,minmax(0,1fr))}
+.play-guide .vs-watch{gap:16px;padding:18px;border-radius:5px;background:color-mix(in srgb,var(--fg) 6%,transparent)}
+.play-guide .vs-disc{width:64px;height:64px;background:var(--hero-accent,#f0e6d0)}
+.play-guide .vs-disc img{filter:var(--hero-accent-icon,brightness(0))}
+.play-guide .vs-words{gap:5px;overflow-wrap:anywhere}
+.play-guide .play-move{font:700 .9rem/1.12 var(--game-head);text-transform:uppercase;letter-spacing:.04em;color:color-mix(in srgb,var(--hero-accent,#e9dfcb) 55%,var(--fg))}
+.play-guide .vs-words b{font-size:1.38rem}
+.play-guide .play-combo li{position:relative;background:color-mix(in srgb,var(--hero-accent,#e9dfcb) 17%,transparent);padding:14px;gap:10px}
+.play-guide .play-combo .vs-disc{width:48px;height:48px}
+.play-guide .play-combo li+li:before{content:'\203A';position:absolute;left:-12px;font:800 28px/1 var(--game-head);color:var(--fg)}
+@container (max-width:900px){
+  .play-guide .play-tips{grid-template-columns:1fr}
+  .play-guide .play-combo{grid-auto-flow:row;gap:4px}
+  .play-guide .play-combo li{padding:9px 12px}
+  .play-guide .play-combo li+li:before{content:'\2304';left:28px;top:-18px;font-size:22px}
+  .play-guide .vs-watch{gap:12px;padding:14px 12px}
+  .play-guide .vs-disc{width:48px;height:48px}
+  .play-guide .vs-words b{font-size:1.2rem}
+}
+@media(max-width:700px){
+  #profile.hero-themed .tabbar:not(.lab-hero-sticky-tabs),#profile .lab-hero-sticky .tabbar{gap:2px}
+  #profile.hero-themed .tabbar:not(.lab-hero-sticky-tabs) button,#profile .lab-hero-sticky .tabbar button{white-space:normal;line-height:1.05;font-size:clamp(.64rem,3.2vw,.94rem);padding-inline:1px;letter-spacing:0}
+}
 
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
@@ -7059,11 +7087,12 @@ function scoreItem(h,i,style='hybrid',need='',owned=[]){let r=buildRatio(h,style
 function altBuild(h,style){let r=buildRatio(h,style);let out=[];for(let tier of [1,2,3,4]){let candidates=items.filter(i=>i.tier===tier&&!i.limited&&!i.tags.includes('farm')&&!i.tags.includes('economy')).map(i=>scoreItem(h,i,style)).sort((a,b)=>b.score-a.score);let chosen=[];for(let color of [...colors].sort((a,b)=>r[colors.indexOf(b)]-r[colors.indexOf(a)])){let c=candidates.find(x=>x.i.color===color);if(c)chosen.push(c.i.name)}out.push({label:`Tier ${tier} candidates`,items:chosen})}return out}
 let currentHero=null,profileTab='abilities',buildStyle='hybrid';
 function renderProfile(){let h=currentHero;if(!h)return;let header=`<div class="profile-head">${heroArt(h,true,true)}<div style="flex:1;min-width:0"><h1>${heroName(h)}</h1><p class="muted">${esc(h.weapon)} · ${h.mag} rounds</p></div>${star(h)}</div>`;let body='';if(profileTab==='overview'){body=`<div class="panel"><h2>Playstyle</h2><p>${esc(h.role)}</p><div class="tags">${tags(h)}</div><h3>Combat loop</h3><p>${esc(h.loop)}</p><h3>Weapon snapshot</h3>${feelCard(h)}<p>${esc(h.weaponClass)} · ${h.mag} rounds${h.burst?' · '+h.burst+'-round burst':''}${h.rpm?' · '+h.rpm+' RPM (retained snapshot)':''}</p><p class="muted small">Weapon class is a gameplay analogy. Reload speed, precise range and current scaling are not verified here.</p><h3>Suggested draft mix</h3>${bar(h.ratio)}<div class="actions" style="margin-top:15px"><button class="primary" data-tab="builds">See build items</button><button data-draft="${h.id}">Draft as ${esc(h.name)}</button><button data-track="${h.id}">Log playtest</button><button data-compare="${h.id}">Compare hero</button></div></div><div class="panel"><h2>When ${esc(h.name)} struggles</h2><p>${esc(h.counter)}</p><h3>Common mistake to avoid</h3><p>${h.tags.includes('Support')?'Do not spend every defensive ability before the enemy commits.':h.tags.includes('Mobility')?'Do not exhaust movement tools just to enter a fight; keep an exit available.':h.tags.includes('Tank / brawler')?'Do not mistake durability for invulnerability. Retreat before being surrounded.':'Avoid forcing fights while your key abilities are unavailable.'}</p><p class="muted small">What to buy against the enemy team is on Builds.</p></div>${h.extra||''}`}
+else if(profileTab==='play'){body='<div class="panel play-guide"></div>'}
 else if(profileTab==='planner'){body=`<div id="builder" class="lab-hero-build" aria-label="Build planner"></div>`}
 else if(profileTab==='abilities'){body=`<div class="panel">${abilities(h)}</div>`}
 else if(profileTab==='builds'){let stages=buildStyle==='hybrid'?h.stages:altBuild(h,buildStyle);body=`<div class="panel"><label>Build approach<select id="profileStyle"><option value="hybrid">Original hero-specific shortlist</option><option value="weapon">Weapon alternative</option><option value="spirit">Spirit alternative</option><option value="vitality">Defensive alternative</option></select></label><p class="notice">These are candidate upgrades, not a fixed purchase order. Alternative builds are generated from hero traits and item tags, not individually playtested. Some heroes gain little from off-role builds. Read draft availability and live tooltips.</p>${bar(buildRatio(h,buildStyle))}${stages.map(s=>`<h3 style="margin-top:18px">${esc(s.label)}</h3><div>${s.items.map(itemButton).join('')}</div>`).join('')}<div class="actions" style="margin-top:16px"><button data-draft="${h.id}">Open draft assistant</button></div></div>`}
 
-$('#profileContent').innerHTML=header+`<div class="tabbar" aria-label="Hero sections">${['abilities','planner','builds','overview'].map(t=>`<button data-tab="${t}" aria-pressed="${profileTab===t}">${t==='planner'?'Build':t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>`+body+`<p><a href="${esc(h.url)}" target="_blank" rel="noopener">Current hero wiki ↗</a></p>`;if($('#profileStyle')){$('#profileStyle').value=buildStyle;$('#profileStyle').onchange=e=>{buildStyle=e.target.value;renderProfile();$('#profileStyle').focus()}}}
+$('#profileContent').innerHTML=header+`<div class="tabbar" aria-label="Hero sections">${['abilities','play','planner','builds','overview'].map(t=>`<button data-tab="${t}" aria-pressed="${profileTab===t}">${t==='play'?'How to play':t==='planner'?'Build':t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>`+body+`<p><a href="${esc(h.url)}" target="_blank" rel="noopener">Current hero wiki ↗</a></p>`;if($('#profileStyle')){$('#profileStyle').value=buildStyle;$('#profileStyle').onchange=e=>{buildStyle=e.target.value;renderProfile();$('#profileStyle').focus()}}}
 function itemText(i){return i.name+' '+i.tags+' '+i.effect+' '+i.color+' '+cats[colors.indexOf(i.color)]}
 function renderItems(){if(window.CompanionUX)return window.CompanionUX.renderItems();let q=$('#itemSearch').value,c=$('#itemColor').value,t=$('#itemTier').value;let list=items.filter(i=>matches(q,itemText(i))&&(!c||c===i.color)&&(!t||Number(t)===i.tier));$('#itemCount').textContent=`${list.length} of ${items.length}`;$('#itemGrid').innerHTML=list.length?list.map(i=>`<article class="tile"><div class="item-heading">${itemArt(i)}<h3 class="color-${i.color.toLowerCase()}">${esc(i.name)}</h3></div><span class="muted small">${cats[colors.indexOf(i.color)]} · ${i.tier===5?'Brawl legendary':'Tier '+i.tier}</span><p>${esc(i.effect)}</p><button class="openitem" data-item="${esc(i.name)}">Item details →</button></article>`).join(''):'<div class="empty">No items match the current filters.</div>'}
 for(let id of ['itemSearch','itemColor','itemTier'])$('#'+id).addEventListener(id==='itemSearch'?'input':'change',renderItems);$('#clearItems').onclick=()=>{for(let id of ['itemSearch','itemColor','itemTier'])$('#'+id).value='';renderItems()};
@@ -7108,7 +7137,7 @@ function globalSearch(){if(window.CompanionUX)return window.CompanionUX.search()
 $('#globalButton').onclick=()=>{$('#globalDialog').showModal();$('#globalSearch').focus();globalSearch()};$('#globalSearch').oninput=globalSearch;document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!$('#globalDialog').open)$('#globalButton').click()}});
 function applyTheme(){document.documentElement.classList.toggle('companion-reduce-motion',state.reduceMotion===true);document.body.classList.toggle('light',state.theme==='light');$('#theme').textContent=state.theme==='light'?'Dark':'Light';$('#theme').setAttribute('aria-label',state.theme==='light'?'Switch to dark mode':'Switch to light mode')};$('#theme').onclick=()=>{state.theme=state.theme==='light'?'dark':'light';applyTheme();persist()};
 function go(path){$$('dialog[open]').forEach(d=>d.close());if(location.hash==='#'+path)route();else location.hash=path}
-function route(){let [page,id,tab]=location.hash.slice(1).split('/');if(page==='builder'){const h=H.has(id)?id:(state.recent?.[0]&&H.has(state.recent[0])?state.recent[0]:'');location.replace(h?'#hero/'+h+'/planner'+(tab==='queue'?'/queue':''):'#heroes');return}if(page==='hero'&&H.has(id)){currentHero=H.get(id);profileTab=tab==='counters'?'builds':['overview','abilities','builds','planner'].includes(tab)?tab:'abilities';buildStyle='hybrid';state.recent=[id,...state.recent.filter(x=>x!==id)].slice(0,8);persist();page='profile'}else if(!nav.some(n=>n[0]===page))page='home';if(page==='weapons'&&window.CompanionUX){location.replace('#heroes');page='heroes';}$$('.page').forEach(x=>x.hidden=x.id!==page);$$('[data-nav]').forEach(a=>{if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(page==='home')home();if(page==='heroes'){renderHeroes();window.CompanionUX?.syncRosterMode();}if(page==='profile')renderProfile();if(page==='items')renderItems();if(page==='compare')compare();if(page==='weapons')renderWeapons();if(page==='tracker')history();if(page==='draft')renderOwned();refreshArtPreviews();artRefresh();window.scrollTo({top:0,left:0,behavior:'instant'});if(page==='learn'&&id){let ch=document.getElementById(id);if(ch){$('#learnSearch').value='';chapters.forEach(c=>c.hidden=false);ch.open=true;ch.scrollIntoView({block:'start'})}}}
+function route(){let [page,id,tab]=location.hash.slice(1).split('/');if(page==='builder'){const h=H.has(id)?id:(state.recent?.[0]&&H.has(state.recent[0])?state.recent[0]:'');location.replace(h?'#hero/'+h+'/planner'+(tab==='queue'?'/queue':''):'#heroes');return}if(page==='hero'&&H.has(id)){currentHero=H.get(id);profileTab=tab==='counters'?'builds':['overview','abilities','play','builds','planner'].includes(tab)?tab:'abilities';buildStyle='hybrid';state.recent=[id,...state.recent.filter(x=>x!==id)].slice(0,8);persist();page='profile'}else if(!nav.some(n=>n[0]===page))page='home';if(page==='weapons'&&window.CompanionUX){location.replace('#heroes');page='heroes';}$$('.page').forEach(x=>x.hidden=x.id!==page);$$('[data-nav]').forEach(a=>{if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(page==='home')home();if(page==='heroes'){renderHeroes();window.CompanionUX?.syncRosterMode();}if(page==='profile')renderProfile();if(page==='items')renderItems();if(page==='compare')compare();if(page==='weapons')renderWeapons();if(page==='tracker')history();if(page==='draft')renderOwned();refreshArtPreviews();artRefresh();window.scrollTo({top:0,left:0,behavior:'instant'});if(page==='learn'&&id){let ch=document.getElementById(id);if(ch){$('#learnSearch').value='';chapters.forEach(c=>c.hidden=false);ch.open=true;ch.scrollIntoView({block:'start'})}}}
 window.addEventListener('hashchange',route);
 document.addEventListener('click',e=>{let tg=e.target.closest('[data-tag],[data-gun],[data-clearfilters]');if(tg){if(tg.dataset.clearfilters)clearFilters();else if(tg.dataset.gun)setFilter('gun',tg.dataset.gun);else setFilter('tag',tg.dataset.tag);return}let b=e.target.closest('button');if(!b)return;let d=b.dataset;if(d.go){go(d.go);return}if(d.close){document.getElementById(d.close).close();return}if(d.item){if(window.CompanionItemTips){window.CompanionItemTips.activate(b);return}if($('#globalDialog').open)$('#globalDialog').close();openItem(d.item);return}if(d.star){let id=d.star;state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];persist();let pressed=state.favorites.includes(id);b.textContent=pressed?'★':'☆';b.setAttribute('aria-pressed',pressed);b.setAttribute('aria-label',(pressed?'Remove':'Save')+' '+H.get(id).name+' favorite');if($('#viewFilter').value==='favorites'&&!$('#heroes').hidden)renderHeroes();if(!$('#home').hidden&&!pressed)home();return}if(d.tab){profileTab=d.tab;renderProfile();let tab=$(`[data-tab="${profileTab}"]`);if(tab)tab.focus();return}if(d.draft){if($('#draftHero').value!==d.draft){$('#draftHero').value=d.draft;$('#draftHero').onchange()}go('draft');return}if(d.track){$('#trackHero').value=d.track;go('tracker');window.CompanionUX?.openPlaytest();return}if(d.compare){const changed=$('#compareA').value!==d.compare||location.hash!=='#compare';$('#compareA').value=d.compare;go('compare');if(changed)window.CompanionSounds?.compareVoice(d.compare,$('#compareB').value,d.compare);return}if(d.removeOwned){owned=owned.filter(n=>n!==d.removeOwned);renderOwned();if($('#draftResults').children.length)rankDraft();return}if(d.pick){if(!owned.includes(d.pick))owned.push(d.pick);renderOwned();rankDraft();return}if(d.deleteTrial){const i=state.trials.findIndex(t=>t.id===d.deleteTrial);if(i<0)return;const t=state.trials[i];if(window.CompanionFeedback?.canUndo()||confirm('Delete this playtest?')){state.trials=state.trials.filter(x=>x.id!==t.id);persist();history();window.CompanionFeedback?.trialDeleted(t,i)}return}});
 
@@ -14744,6 +14773,7 @@ Object.assign(window.CompanionSoundData,{"title": "audio/companion-title.mp3", "
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<script src="how-to-play-data.js"></script>
 <script data-fx-src>
 /* Owner-supplied Deadlock_Game_UI (4): profile + navigation adaptation.
    Keep original data, artwork keys, app actions and state. */
@@ -14813,6 +14843,26 @@ Object.assign(window.CompanionSoundData,{"title": "audio/companion-title.mp3", "
   }
   const ink={'single shots':'single','bursts':'burst','full auto':'auto','spread':'spread','beam':'beam','splash':'splash'};
   const profile=document.getElementById('profileContent');
+  function playGuide(panel,h){
+    const guide=window.CompanionHowToPlay[h.id];
+    const move=(id,title,text)=>{
+      const ability=h.abilities.find(a=>a.id===id);
+      const row=make('li','vs-watch'),disc=make('span','vs-disc'),img=make('img');
+      img.alt='';img.dataset.art=abilityKey(h,ability);img.decoding='async';
+      disc.append(img);
+      const words=make('div','vs-words');
+      words.append(make('span','play-move',ability.name),make('b','',title));
+      if(text)words.append(make('span','vs-do',text));
+      row.append(disc,words);
+      return row;
+    };
+    const combo=make('ol','play-combo'),tips=make('ul','play-tips');
+    combo.setAttribute('aria-label','Combo');
+    tips.setAttribute('aria-label','Tips');
+    guide.combo.forEach(step=>combo.append(move(...step)));
+    guide.tips.forEach(tip=>tips.append(move(...tip)));
+    panel.append(make('h2','play-plan',guide.plan),combo,tips);
+  }
   function enhance(){
     if(!profile||!currentHero)return;
     profile.dataset.labTab=profileTab;
@@ -14863,6 +14913,7 @@ Object.assign(window.CompanionSoundData,{"title": "audio/companion-title.mp3", "
     if(favorite&&favorite.parentElement!==header)header.append(favorite);
     const panel=tabs.nextElementSibling;
     if(panel?.classList.contains('panel')){
+      if(profileTab==='play')playGuide(panel,h);
       if(profileTab==='abilities'){
         panel.classList.add('proto-ability-panel');
         const cards=make('div','proto-ability-cards');cards.setAttribute('role','list');cards.setAttribute('aria-label',h.name+' abilities');
