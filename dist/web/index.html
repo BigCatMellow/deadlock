@@ -15789,7 +15789,7 @@ function follow(nav) {
   function lay() {
     const on = nav.querySelector('button[data-nav][aria-pressed=true],.ux-mobile-nav>button[aria-pressed=true],a[aria-current=page]');
     if (!on || !on.offsetWidth) { nav.classList.toggle('has-slip', false); slip.hidden = true; last = null; return; }
-    if (!slip.isConnected) nav.prepend(slip);
+    if (!slip.isConnected) nav.firstElementChild.after(slip); // the logo stays first
     const w = on.offsetWidth, h = on.offsetHeight, moved = on !== last, from = slip.style.transform, old = last;
     if (moved || size !== w + ' ' + h) {
       if (moved) turn = (Math.random() < .5 ? -1 : 1) * (.5 + Math.random() * .8) * Math.min(1, 200 / w);
