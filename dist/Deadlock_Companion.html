@@ -3153,7 +3153,6 @@ html.art-disabled :is(#profile,#builder) .qb-root .lab-im-owned-name{display:inl
 #builder .lab-bp-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;padding:12px 0;border-block:1px solid var(--lab-rule);margin-bottom:14px}
 #builder .lab-bp-choice{min-width:min(100%,320px)}
 #builder .lab-bp-link{min-height:44px;padding:0 6px;border:0;background:none;color:var(--fg);font:700 .95rem/1 system-ui,sans-serif;text-decoration:underline;text-underline-offset:.25em}
-#builder .lab-bp-saved{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:10px 14px;border-inline-start:3px solid var(--green);background:var(--lab-quiet);font-weight:700}
 #profile .qb-root .lab-im-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 #profile .qb-root .lab-im-top .qb-title{margin:0}
 /* Quick Buy reuses the Items page "Filter by need" row. */
@@ -3880,6 +3879,23 @@ html.companion-reduce-motion .ux-card-scene{transform:none;transition:none}
 @media(hover:hover){:is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent:hover .ux-decoline{color:#fff6e2!important;--game-title:#fff6e2;text-shadow:0 1px 2px #000c}
 :is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent:hover .ux-decoline>span{color:inherit!important}
 :is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent:hover .ux-stamp{background-color:#161614!important}}
+
+/* Is this build in the Match App? One bar on Build and Quick Buy (owner, 2026-12-29). */
+.mb-link{display:flex;align-items:center;gap:16px;margin:4px 0 20px;padding:12px 14px 12px 16px;border:2px dashed color-mix(in srgb,var(--hero-accent,#bca477) 60%,#3a3833);border-radius:4px;background:#1d1c1a}
+.mb-link.is-ready{border-style:solid;border-color:var(--hero-accent,#bca477);background:color-mix(in srgb,var(--hero-accent,#bca477) 24%,#1a1917)}
+.mb-link-sign{flex:none;width:38px;height:38px;color:color-mix(in srgb,var(--hero-accent,#bca477) 60%,#fff)}.mb-link-sign svg{display:block;width:100%;height:100%}
+.mb-link-words{flex:1;min-width:0;display:grid;gap:3px}
+.mb-link-words b{font:800 clamp(1.05rem,1.3vw,1.3rem)/1.1 var(--game-head,inherit);letter-spacing:.04em;text-transform:uppercase;color:#f1e4c8}
+.mb-link-words small{font-size:.95rem;line-height:1.3;color:#cfc8b8}
+.mb-link :is(.mb-link-open,.mb-link-save){flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px!important;border:0;border-radius:3px;background:var(--hero-accent,#f1e4c8)!important;color:var(--hero-accent-ink,#191918)!important;font:800 1.05rem/1 var(--game-head,inherit);letter-spacing:.05em;text-transform:uppercase;text-decoration:none}
+.mb-link :is(.mb-link-open,.mb-link-save):hover{filter:brightness(1.12)}.mb-link .mb-link-save:disabled{opacity:.4;filter:none}
+.mb-link a:focus-visible{outline:3px solid #f2ede2;outline-offset:3px}
+.mb-link.is-new{animation:mb-link-in .32s cubic-bezier(.16,.84,.3,1)}.mb-link.is-new .mb-link-sign{animation:mb-link-hit .36s .1s ease-out backwards}
+@keyframes mb-link-in{from{transform:scale(1.03);filter:brightness(1.6)}}
+@keyframes mb-link-hit{from{transform:scale(2.2) rotate(-30deg);opacity:0}60%{transform:scale(.9)}}
+@media(max-width:600px){.mb-link{flex-wrap:wrap;gap:10px 12px}.mb-link :is(.mb-link-open,.mb-link-save){flex:1 0 100%}}
+@media(prefers-reduced-motion:reduce){.mb-link.is-new,.mb-link.is-new .mb-link-sign{animation:none}}
+html.companion-reduce-motion :is(.mb-link.is-new,.mb-link.is-new .mb-link-sign){animation:none}
 
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
@@ -10477,7 +10493,7 @@ window.CompanionQuickBuyData = {
 
 </script>
 <script data-fx-src>
-/* Builds sandbox. Drafts and saved builds persist per hero; only "Save as Quick Buy" changes the queue. */
+/* Builds sandbox. Drafts and saved builds persist per hero; only "Save for match" changes the queue. */
 (() => {
   'use strict';
   const STORE = 'deadlock-build-planner-v1';
@@ -11210,13 +11226,12 @@ window.CompanionQuickBuyData = {
     }
     function drawOrder() {
       const actions = node('div','bp-actions');
-      const use = command('Save as Quick Buy',()=>{
+      const link = window.CompanionQuickBuy.matchBar(hero,saved.order,()=>{
         drafts.delete(hero.id);
         persist(hero.id,{draft:undefined});
         links?.clear();
         apply(saved.order);
-      },'','',true);
-      use.disabled = !saved.order.length;
+      });
       const undo = command('Undo',()=>{
         const previous = saved.history.pop();
         if (!previous) return;
@@ -11230,10 +11245,10 @@ window.CompanionQuickBuyData = {
       undo.disabled = !saved.history.length;
       const clear = command('Clear build',()=>changeOrder([],'Build cleared. Undo is available.'),'','Clear build');
       clear.disabled = !saved.order.length;
-      actions.append(startOptions(),use,undo,clear);
+      actions.append(startOptions(),undo,clear);
       const head = node('div','bp-order-head');
       head.append(node('h3','qb-title','Your build'),actions);
-      order.replaceChildren(head);
+      order.replaceChildren(link,head);
       if (!saved.order.length) {
         order.append(node('p','qb-note','Turn on Build mode and tap items in the shop, or pick a starting build above.'));
         drawSynergy();
@@ -11684,6 +11699,25 @@ window.CompanionQuickBuyData = {
   function write(key, table) {
     try { localStorage.setItem(key, JSON.stringify(convertMarks(table, heroes, findItem, 'id'))); }
     catch {}
+    if (key === QUEUE) tellMatchApp();
+  }
+  // The Match App is on the same web address, so it can read this: every list you made here waits for you there
+  // (owner, 2026-12-29: build in the Companion, play with the Match App). The format is in docs/match-app-link.md.
+  const READY = 'deadlock-match-ready-v1', MATCH_APP = 'https://bigcatmellow.github.io/deadlock_app/';
+  function readyLists() {
+    try { const r = JSON.parse(localStorage.getItem(READY)); if (r?.v === 1 && r.builds && typeof r.builds === 'object') return r; } catch {}
+    return {v:1, hero:'', builds:{}};
+  }
+  function tellMatchApp(at = Date.now()) {
+    const was = readyLists(), now = {v:1, hero:was.hero, builds:{}}, lists = convertMarks(plans, heroes, findItem, 'id');
+    for (const [id, items] of Object.entries(lists)) {
+      if (!items.length) continue;
+      const same = was.builds[id]?.items?.join() === items.join();
+      now.builds[id] = same ? was.builds[id] : {items, at};
+      if (!same && at > 1) now.hero = id;
+    }
+    if (!now.builds[now.hero]) now.hero = '';
+    try { if (JSON.stringify(was) !== JSON.stringify(now)) localStorage.setItem(READY, JSON.stringify(now)); } catch {}
   }
   const legacy = (() => { try { return localStorage.getItem(LEGACY) || '{}'; } catch { return '{}'; } })();
   let bought = read(OWNED, legacy);
@@ -11692,6 +11726,7 @@ window.CompanionQuickBuyData = {
   // "Reset match" can put it back. Editing the build itself makes that the new starting point.
   const BASE = 'deadlock-quick-buy-start-v1';
   let base = read(BASE);
+  tellMatchApp(1); // lists from before there was a link
   const matchChange = hero => { if (!base[hero.id]) { base[hero.id] = getPlan(hero,hero.stages).slice(); write(BASE,base); } };
   const newBase = hero => { if (base[hero.id]) { delete base[hero.id]; write(BASE,base); } };
   let root = null;
@@ -11744,8 +11779,24 @@ window.CompanionQuickBuyData = {
     buy(hero, name) { if (I.has(name) && !(bought[hero.id] || []).includes(name)) { mark(name, hero, hero.stages, ''); } },
     reset: hero => resetMatch(hero),
     command: (...args) => command(...args),
-    bonus: order => planBonus(order)
+    bonus: order => planBonus(order),
+    matchBar
   };
+  // One bar on Build and Quick Buy: is this list in the Match App, and the way there.
+  function matchBar(hero, order, save) {
+    const there = readyLists().builds[hero.id]?.items, ids = order.map(name => I.get(name)?.id).filter(Boolean);
+    const ready = !!there && there.join() === ids.join(), bar = node('div','mb-link'+(ready ? ' is-ready' : ''));
+    bar.setAttribute('role','status');
+    const sign = node('span','mb-link-sign'); sign.setAttribute('aria-hidden','true');
+    sign.innerHTML = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4"><circle cx="24" cy="24" r="14"/><path d="M24 2v12M24 34v12M2 24h12M34 24h12"/><circle cx="24" cy="24" r="3" fill="currentColor" stroke="none"/></svg>';
+    const words = node('span','mb-link-words');
+    words.append(node('b','',ready ? 'Ready in the Match App' : there ? 'You changed this build' : 'Not in the Match App yet'),
+      node('small','',ready ? ids.length+(ids.length === 1 ? ' item is' : ' items are')+' waiting for you there' : 'Save it and it’s waiting for you there'));
+    bar.append(sign,words);
+    if (ready) { const open = node('a','mb-link-open','Open Match App'); open.href = MATCH_APP; open.target = '_blank'; open.rel = 'noopener'; bar.append(open); }
+    else { const b = command('Save for match',save,'mb-link-save','',true); b.disabled = !ids.length; bar.append(b); }
+    return bar;
+  }
   window.companionMatchData = {
     get: () => JSON.parse(JSON.stringify(bought)),
     backup: () => convertMarks(bought, heroes, findItem, 'id'),
@@ -12225,6 +12276,7 @@ window.CompanionQuickBuyData = {
     const live = needLive || threats?.live?.(owned,notNow[hero.id]);
     const nextName = pending[0];
     const view = node('div','lab-im');
+    view.append(matchBar(hero,plan,() => window.CompanionQuickBuy.save(hero,plan)));
 
     const enemies = node('div','lab-im-enemies');
     enemies.append(node('span','lab-kicker lab-im-enemy-label','Enemies'));
@@ -12627,7 +12679,6 @@ window.CompanionQuickBuyData = {
 (() => {
   'use strict';
   const host = () => document.getElementById('builder');
-  let saved = '';
   let fresh = ''; // hero whose planner should open on the current Quick Buy (from "Edit order")
   let mounted = null;
 
@@ -12644,18 +12695,12 @@ window.CompanionQuickBuyData = {
     if (!box || typeof currentHero === 'undefined' || !currentHero || profileTab !== 'planner') return;
     const hero = currentHero;
     const parts = [];
-    if (saved === hero.id) {
-      const note = node('p', 'lab-bp-saved');
-      note.setAttribute('role', 'status');
-      note.append('✓ Saved. This is now ' + hero.name + '’s Quick Buy.');
-      parts.push(note);
-    }
     const qb = window.CompanionQuickBuy, planner = window.CompanionBuildPlanner;
     const root = node('div', 'qb-root lab-bp-root');
     if (qb && planner) {
       root.append(planner.render({
         hero, plan: qb.plan(hero), command: qb.command, bonus: qb.bonus, fresh: fresh === hero.id,
-        apply(order) { qb.save(hero, order); saved = hero.id; render(); host()?.querySelector('.lab-bp-saved')?.scrollIntoView({ block: 'nearest' }); }
+        apply(order) { qb.save(hero, order); render(); const bar = host()?.querySelector('.mb-link'); bar?.classList.add('is-new'); bar?.querySelector('a')?.focus({ preventScroll: true }); bar?.scrollIntoView({ block: 'nearest' }); }
       }));
     } else root.append(node('p', 'muted', 'The planner did not load.'));
     fresh = '';
@@ -12684,7 +12729,6 @@ window.CompanionQuickBuyData = {
       location.replace('#' + hash); // (window.history is shadowed by the app's history() view)
       return;
     }
-    if (hash !== last) saved = '';
     last = hash;
     mount();
   }

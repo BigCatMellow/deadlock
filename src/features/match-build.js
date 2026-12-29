@@ -112,6 +112,25 @@
   function write(key, table) {
     try { localStorage.setItem(key, JSON.stringify(convertMarks(table, heroes, findItem, 'id'))); }
     catch {}
+    if (key === QUEUE) tellMatchApp();
+  }
+  // The Match App is on the same web address, so it can read this: every list you made here waits for you there
+  // (owner, 2026-12-29: build in the Companion, play with the Match App). The format is in docs/match-app-link.md.
+  const READY = 'deadlock-match-ready-v1', MATCH_APP = 'https://bigcatmellow.github.io/deadlock_app/';
+  function readyLists() {
+    try { const r = JSON.parse(localStorage.getItem(READY)); if (r?.v === 1 && r.builds && typeof r.builds === 'object') return r; } catch {}
+    return {v:1, hero:'', builds:{}};
+  }
+  function tellMatchApp(at = Date.now()) {
+    const was = readyLists(), now = {v:1, hero:was.hero, builds:{}}, lists = convertMarks(plans, heroes, findItem, 'id');
+    for (const [id, items] of Object.entries(lists)) {
+      if (!items.length) continue;
+      const same = was.builds[id]?.items?.join() === items.join();
+      now.builds[id] = same ? was.builds[id] : {items, at};
+      if (!same && at > 1) now.hero = id;
+    }
+    if (!now.builds[now.hero]) now.hero = '';
+    try { if (JSON.stringify(was) !== JSON.stringify(now)) localStorage.setItem(READY, JSON.stringify(now)); } catch {}
   }
   const legacy = (() => { try { return localStorage.getItem(LEGACY) || '{}'; } catch { return '{}'; } })();
   let bought = read(OWNED, legacy);
@@ -120,6 +139,7 @@
   // "Reset match" can put it back. Editing the build itself makes that the new starting point.
   const BASE = 'deadlock-quick-buy-start-v1';
   let base = read(BASE);
+  tellMatchApp(1); // lists from before there was a link
   const matchChange = hero => { if (!base[hero.id]) { base[hero.id] = getPlan(hero,hero.stages).slice(); write(BASE,base); } };
   const newBase = hero => { if (base[hero.id]) { delete base[hero.id]; write(BASE,base); } };
   let root = null;
@@ -172,8 +192,24 @@
     buy(hero, name) { if (I.has(name) && !(bought[hero.id] || []).includes(name)) { mark(name, hero, hero.stages, ''); } },
     reset: hero => resetMatch(hero),
     command: (...args) => command(...args),
-    bonus: order => planBonus(order)
+    bonus: order => planBonus(order),
+    matchBar
   };
+  // One bar on Build and Quick Buy: is this list in the Match App, and the way there.
+  function matchBar(hero, order, save) {
+    const there = readyLists().builds[hero.id]?.items, ids = order.map(name => I.get(name)?.id).filter(Boolean);
+    const ready = !!there && there.join() === ids.join(), bar = node('div','mb-link'+(ready ? ' is-ready' : ''));
+    bar.setAttribute('role','status');
+    const sign = node('span','mb-link-sign'); sign.setAttribute('aria-hidden','true');
+    sign.innerHTML = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4"><circle cx="24" cy="24" r="14"/><path d="M24 2v12M24 34v12M2 24h12M34 24h12"/><circle cx="24" cy="24" r="3" fill="currentColor" stroke="none"/></svg>';
+    const words = node('span','mb-link-words');
+    words.append(node('b','',ready ? 'Ready in the Match App' : there ? 'You changed this build' : 'Not in the Match App yet'),
+      node('small','',ready ? ids.length+(ids.length === 1 ? ' item is' : ' items are')+' waiting for you there' : 'Save it and it’s waiting for you there'));
+    bar.append(sign,words);
+    if (ready) { const open = node('a','mb-link-open','Open Match App'); open.href = MATCH_APP; open.target = '_blank'; open.rel = 'noopener'; bar.append(open); }
+    else { const b = command('Save for match',save,'mb-link-save','',true); b.disabled = !ids.length; bar.append(b); }
+    return bar;
+  }
   window.companionMatchData = {
     get: () => JSON.parse(JSON.stringify(bought)),
     backup: () => convertMarks(bought, heroes, findItem, 'id'),
@@ -653,6 +689,7 @@
     const live = needLive || threats?.live?.(owned,notNow[hero.id]);
     const nextName = pending[0];
     const view = node('div','lab-im');
+    view.append(matchBar(hero,plan,() => window.CompanionQuickBuy.save(hero,plan)));
 
     const enemies = node('div','lab-im-enemies');
     enemies.append(node('span','lab-kicker lab-im-enemy-label','Enemies'));

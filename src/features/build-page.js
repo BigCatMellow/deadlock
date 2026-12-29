@@ -6,7 +6,6 @@
 (() => {
   'use strict';
   const host = () => document.getElementById('builder');
-  let saved = '';
   let fresh = ''; // hero whose planner should open on the current Quick Buy (from "Edit order")
   let mounted = null;
 
@@ -23,18 +22,12 @@
     if (!box || typeof currentHero === 'undefined' || !currentHero || profileTab !== 'planner') return;
     const hero = currentHero;
     const parts = [];
-    if (saved === hero.id) {
-      const note = node('p', 'lab-bp-saved');
-      note.setAttribute('role', 'status');
-      note.append('✓ Saved. This is now ' + hero.name + '’s Quick Buy.');
-      parts.push(note);
-    }
     const qb = window.CompanionQuickBuy, planner = window.CompanionBuildPlanner;
     const root = node('div', 'qb-root lab-bp-root');
     if (qb && planner) {
       root.append(planner.render({
         hero, plan: qb.plan(hero), command: qb.command, bonus: qb.bonus, fresh: fresh === hero.id,
-        apply(order) { qb.save(hero, order); saved = hero.id; render(); host()?.querySelector('.lab-bp-saved')?.scrollIntoView({ block: 'nearest' }); }
+        apply(order) { qb.save(hero, order); render(); const bar = host()?.querySelector('.mb-link'); bar?.classList.add('is-new'); bar?.querySelector('a')?.focus({ preventScroll: true }); bar?.scrollIntoView({ block: 'nearest' }); }
       }));
     } else root.append(node('p', 'muted', 'The planner did not load.'));
     fresh = '';
@@ -63,7 +56,6 @@
       location.replace('#' + hash); // (window.history is shadowed by the app's history() view)
       return;
     }
-    if (hash !== last) saved = '';
     last = hash;
     mount();
   }

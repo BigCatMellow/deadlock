@@ -1095,7 +1095,7 @@ with sync_playwright() as p:
             assert planner.evaluate("""el => el.querySelector('.bp-totals').getBoundingClientRect().left >
                 el.querySelector('.bp-order').getBoundingClientRect().right""")
         assert page.evaluate("companionMatchData.get().wraith || []") == []
-        planner.get_by_role("button", name="Save as Quick Buy").click()
+        planner.get_by_role("button", name="Save for match").click()
         page.evaluate("go('hero/wraith/builds')")
         expect(page.locator(".ux-rel-panel")).to_have_count(0)
         expect(page.locator(".lab-im-next .lab-im-name")).to_have_text("Rapid Rounds")
