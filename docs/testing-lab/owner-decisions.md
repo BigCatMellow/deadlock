@@ -6,6 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2026-12-28 | Hero introduction | The three tags come in one at a time: the first with the name, the second at 2.5 s, the third at 4 s with a much harder hit, so it feels like a point being made. The Match App has the same beat | `BEATS` in `src/features/hero-intro.js` |
 | 2026-12-28 | Quick Buy and Build tab | The Match App's small moves: a bought item flies to Bought and gets its tick, the next one moves up, an added item flies into the build, and a new enemy lights up what helps against them. With reduced motion nothing moves | `src/features/small-moves.js` |
 | 2026-12-28 | Menu | The page you are on lies on a strip of worn paper that slides to the next one, in the sidebar and in the phone bar, as in the practice app. It replaces the plain cream block. With reduced motion it does not slide | `src/features/paper-strip.js` |
 | 2026-12-24 | In-match testing | Owner: keep testing "until we have turned marble into David". Results: Home has **New match** (you, enemies, first buy); the counter card reads "If you struggle with"; Buy next names the enemy it answers; Reset match puts the build back in its own order; phone Quick Buy shows enemies above "Then"; Team builder's "Watch out for" and Quick Buy buttons sit above the teams | docs/versus.md |

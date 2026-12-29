@@ -14,8 +14,8 @@
   const STEPS = { scrim: [300, 900], backdrop: [450, 1050], scene: [600, 1150], name: [1000, 1400] };
   // Stage C start/end, ms from the end of the hold. figure: [wind-up, leave, gone].
   const EXIT = { name: [0, 320], scene: [240, 620], backdrop: [420, 880], figure: [760, 910, 1210], pull: '-3.5vw' };
-  const TIMING = { enter: 600, reveal: 2150, dismiss: 180, intent: 600 };
-  const BEATS = [0, 170, 520]; // the three role tags, ms after the first one hits
+  const TIMING = { enter: 600, reveal: 4300, dismiss: 180, intent: 600 };
+  const BEATS = [0, 2500, 4000]; // the three role tags, ms from the click; the first one hits as soon as the name is there
   TIMING.exit = EXIT.figure[2];
   TIMING.total = TIMING.enter + TIMING.reveal + TIMING.exit;
   TIMING.cap = TIMING.total + 1500; // absolute backstop; the main cap runs from the animation's real start
@@ -320,15 +320,15 @@
       { offset: 0, ...nameOff }, { offset: k(S.name[0]), ...nameOff, easing: out },
       { offset: k(S.name[1]), ...nameOn }, { offset: x(C.name[0]), ...nameOn, easing: back },
       { offset: x(C.name[1]), ...nameOff }, { offset: 1, ...nameOff }]);
-    // The role tags slam on one at a time once the name is there: boom, boom... boom. The last one hits hardest. They leave with the name.
+    // The role tags slam on one at a time once the name is there: one, two... and the third makes the point: a long pause and a much harder hit. They leave with the name.
     if (parts.tags) {
       const tagOff = { opacity: 0, transform: 'translate3d(0,10px,0) scale(1.15)' }, tagOn = { opacity: 1, transform: 'translate3d(0,0,0) scale(1)' };
       const shake = [{ offset: 0, translate: '0 0' }];
       [...parts.tags.children].forEach((tag, i, all) => {
-        const hit = tagsAt + BEATS[Math.min(i, 2)], hard = i === all.length - 1, from = { opacity: 0, scale: hard ? '2.7' : '2.1' };
+        const hit = Math.max(tagsAt, BEATS[Math.min(i, 2)]), hard = i === all.length - 1, from = { opacity: 0, scale: hard ? '3.6' : '1.9' };
         run(tag, [{ offset: 0, ...from }, { offset: k(hit - 110), ...from, easing: 'cubic-bezier(.5,0,.9,.5)' }, { offset: k(hit), opacity: 1, scale: '.92', easing: 'ease-out' },
           { offset: k(hit + 120), opacity: 1, scale: '1' }, { offset: 1, opacity: 1, scale: '1' }]);
-        shake.push({ offset: k(hit), translate: '0 0' }, { offset: k(hit + 35), translate: '0 ' + (hard ? 9 : 4) + 'px' }, { offset: k(hit + 140), translate: '0 0' });
+        shake.push({ offset: k(hit), translate: '0 0' }, { offset: k(hit + 35), translate: '0 ' + (hard ? 16 : 4) + 'px' }, { offset: k(hit + (hard ? 110 : 140)), translate: hard ? '0 -5px' : '0 0' }, { offset: k(hit + 220), translate: '0 0' });
       });
       run(parts.copy, [...shake, { offset: 1, translate: '0 0' }]);
       run(parts.tags, [
