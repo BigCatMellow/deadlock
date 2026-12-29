@@ -55,7 +55,7 @@ with sync_playwright() as p:
             expect(need).to_have_attribute("aria-pressed","false")
             if width<760:
                 # Phone bar is Home, Heroes, Items, Team, More (owner decision 2026-12-14); Search is in More.
-                labels=page.locator(".ux-mobile-nav > :not([hidden])").evaluate_all("els=>els.map(e=>e.textContent.replace(/[^A-Za-z]/g,''))")
+                labels=page.locator(".ux-mobile-nav > :not([hidden]):not(.paper-slip)").evaluate_all("els=>els.map(e=>e.textContent.replace(/[^A-Za-z]/g,''))")
                 assert labels==["Home","Heroes","Items","Team","More"], labels
                 page.locator(".ux-mobile-nav .lab-more").click()
                 page.locator("dialog[open] .ux-selection", has_text="Search").click()

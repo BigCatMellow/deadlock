@@ -220,13 +220,19 @@ async function outlined(p, sel, tag, what) {
     }
     check(await p.locator('#nav a[data-nav="quickbuy"]:visible, .ux-mobile-nav a[data-nav="quickbuy"]').count() === 0, `${tag} no Quick Buy nav entry`);
     await open('home'); check(await p.locator('.dc-home-music').count() === 0, `${tag} no Play music button`);
+    // Approved 2026-12-28: the page you are on lies on a strip of worn paper, in the sidebar and in the phone bar.
+    await open('items'); await p.waitForTimeout(500);
+    const strip = await p.evaluate(sel => { const n = document.querySelector(sel), on = n.querySelector('a[aria-current=page]'), s = n.querySelector('.paper-slip:not([hidden])');
+      if (!on || !s) return null; const a = on.getBoundingClientRect(), b = s.getBoundingClientRect();
+      return { x: Math.abs(a.left + a.right - b.left - b.right) / 2, y: Math.abs(a.top + a.bottom - b.top - b.bottom) / 2, fill: getComputedStyle(s.querySelector('.face')).fill, plain: getComputedStyle(on).backgroundColor }; }, desk ? '#nav' : '.ux-mobile-nav');
+    check(strip && strip.x <= 2 && strip.y <= 2 && strip.fill === 'rgb(229, 219, 196)' && strip.plain === 'rgba(0, 0, 0, 0)', `${tag} paper strip behind the current page (${JSON.stringify(strip)})`);
     if (!desk) {
       await open('home');
-      const fill = await p.evaluate(() => { const n = document.querySelector('.ux-mobile-nav'), k = [...n.children].filter(e => !e.hidden); const w = k.reduce((a, e) => a + e.getBoundingClientRect().width, 0);
+      const fill = await p.evaluate(() => { const n = document.querySelector('.ux-mobile-nav'), k = [...n.children].filter(e => !e.hidden && !e.matches('.paper-slip')); const w = k.reduce((a, e) => a + e.getBoundingClientRect().width, 0);
         return { ratio: w / n.clientWidth, art: Math.min(...[...n.querySelectorAll('.ux-nav-art')].map(a => a.getBoundingClientRect().height)) }; });
       check(fill.ratio > 0.95, `${tag} phone bar tabs fill the width (${Math.round(fill.ratio * 100)}%)`);
       check(fill.art >= 38, `${tag} phone bar icons are large (${Math.round(fill.art)}px)`);
-      const bar = await p.evaluate(() => [...document.querySelectorAll('.ux-mobile-nav > :not([hidden])')].map(e => e.textContent.replace(/[^A-Za-z]/g, '')));
+      const bar = await p.evaluate(() => [...document.querySelectorAll('.ux-mobile-nav > :not([hidden]):not(.paper-slip)')].map(e => e.textContent.replace(/[^A-Za-z]/g, '')));
       check(JSON.stringify(bar) === JSON.stringify(['Home', 'Heroes', 'Items', 'Team', 'More']), `${tag} phone bar is Home, Heroes, Items, Team, More (${bar.join(',')})`);
       await p.locator('.ux-mobile-nav .lab-more').click();
       check(await p.locator('dialog[open] .ux-selection', { hasText: 'Search' }).count() === 1, `${tag} Search is in More`);
