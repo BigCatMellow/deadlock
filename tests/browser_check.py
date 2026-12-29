@@ -293,15 +293,15 @@ with sync_playwright() as p:
         # became part of Builds; Overview is last).
         page.wait_for_function("profileTab === 'abilities'")
         # Four tabs since the Build planner moved into the hero page (owner decision 2026-12-16).
-        assert page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button").evaluate_all("bs => bs.map(b => b.dataset.tab)") == ["abilities","planner","builds","overview"]
+        assert page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button").evaluate_all("bs => bs.map(b => b.dataset.tab)") == ["abilities","play","planner","builds","overview"]
         assert page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button[aria-pressed='true']").get_attribute("data-tab") == "abilities"
-        assert len(set(round(b["y"]) for b in [page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button").nth(i).bounding_box() for i in range(4)])) == 1
+        assert len(set(round(b["y"]) for b in [page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button").nth(i).bounding_box() for i in range(5)])) == 1
         # The tabs share the full width equally.
         bar = page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs)").bounding_box()
-        boxes = [page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button").nth(i).bounding_box() for i in range(4)]
+        boxes = [page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button").nth(i).bounding_box() for i in range(5)]
         widths = [b["width"] for b in boxes]
         # The hero-colour theme spaces the tabs apart, so measure the span, not the sum.
-        span = boxes[3]["x"] + boxes[3]["width"] - boxes[0]["x"]
+        span = boxes[-1]["x"] + boxes[-1]["width"] - boxes[0]["x"]
         assert max(widths) - min(widths) < 1.5 and span > bar["width"] - 8, (widths, bar)
         page.evaluate("go('hero/wraith/builds')")
         page.locator(".mb-root").wait_for()

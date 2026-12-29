@@ -34,7 +34,7 @@ with sync_playwright() as p:
         page.goto(HTML + "#hero/haze/builds")
         page.locator(".mb-root").wait_for()
         # Tabs: Abilities, Build, Quick Buy, Overview (Build planner moved into the hero page, owner decision 2026-12-16).
-        check(page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button").evaluate_all("bs => bs.map(b => b.dataset.tab)") == ["abilities", "planner", "builds", "overview"], f"{tag} tabs are Abilities, Build, Quick Buy, Overview")
+        check(page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button").evaluate_all("bs => bs.map(b => b.dataset.tab)") == ["abilities", "play", "planner", "builds", "overview"], f"{tag} tabs are Abilities, How to play, Build, Quick Buy, Overview")
 
         # Empty team: one + slot and a short hint; the usual Buy next stays.
         check(page.locator(".mb-team .mb-slot").count() == 1 and page.locator(".lab-im-counter").count() == 0 and page.locator(".lab-im-next").count() == 1, f"{tag} empty team shows one + slot, no counter, and Buy next")

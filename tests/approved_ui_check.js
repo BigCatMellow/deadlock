@@ -91,9 +91,18 @@ async function outlined(p, sel, tag, what) {
     await open('compare'); await p.locator('#compare .ux-cmp-name.is-left').click(); await plates(p, tag, 'Compare');
     // Approved 2026-12-16: the Build planner is each hero's Build tab (Abilities | Build | Quick Buy | Overview); old #builder links land there.
     await open('hero/wraith/planner'); check(/#hero\/wraith\/planner$/.test(p.url()) && await p.locator('#profile #builder .bp-root').count() === 1, `${tag} #builder/wraith opens Wraith's Build tab (${p.url()})`);
-    check(JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('#profileContent > .tabbar [data-tab]')].map(b => b.textContent.trim()))) === JSON.stringify(['Abilities', 'Build', 'Quick Buy', 'Overview']), `${tag} hero tabs are Abilities, Build, Quick Buy, Overview`);
+    check(JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('#profileContent > .tabbar [data-tab]')].map(b => b.textContent.trim()))) === JSON.stringify(['Abilities', 'How to play', 'Build', 'Quick Buy', 'Overview']), `${tag} hero tabs are Abilities, How to play, Build, Quick Buy, Overview`);
     check(await p.locator('#nav a[data-nav="builder"]').count() === 0, `${tag} no Build planner entry in the sidebar`);
-    // Approved 2026-12-16: sticky hero bar (name plate + the four tabs) appears once the portrait card scrolls away, on every hero tab.
+    await p.locator('#profileContent > .tabbar [data-tab="play"]').click();
+    await p.locator('.play-tips li').first().waitFor();
+    check(await p.evaluate(() => {
+      const guide = document.querySelector('.play-guide');
+      return guide.querySelector('.play-plan').textContent && guide.querySelectorAll('.play-combo li').length === 4 &&
+        guide.querySelectorAll('.play-tips li').length === 8 &&
+        [...guide.querySelectorAll('li')].every(row => row.querySelector('img[data-art]') && row.querySelector('.play-move').textContent && row.scrollWidth <= row.clientWidth + 1) &&
+        guide.scrollWidth <= guide.clientWidth + 1;
+    }), `${tag} How to play shows Wraith's plan, combo and eight illustrated tips`);
+    // Approved 2026-12-16: sticky hero bar (name plate + the hero tabs) appears once the portrait card scrolls away, on every hero tab.
     { const st = () => p.evaluate(() => { const b = document.querySelector('.lab-hero-sticky'), r = b?.getBoundingClientRect(), s = b && getComputedStyle(b);
         return { on: !!b && s.visibility === 'visible' && +s.opacity > 0.9, top: Math.round(r?.top ?? -1), plate: !!b?.querySelector('.lab-plate .lab-plate-closeup'), tabs: [...(b?.querySelectorAll('[data-tab]') || [])].map(t => t.textContent.trim()) }; });
       for (const t of ['abilities', 'builds', 'planner']) {
@@ -102,7 +111,7 @@ async function outlined(p, sel, tag, what) {
         await p.evaluate(() => { document.scrollingElement.scrollTo(0, 1e6); document.body.scrollTo(0, 1e6); }); await p.waitForTimeout(600);
                 const canScroll = await p.evaluate(() => { const h = document.querySelector('#profileContent > .profile-head').getBoundingClientRect(); return h.top < -h.height * 0.06; });
         if (!canScroll) continue; // page too short to scroll even a little of the card away
-        const r = await st(); check(r.on && r.top === 0 && r.plate && r.tabs.join() === 'Abilities,Build,Quick Buy,Overview', `${tag} ${t}: sticky name plate + tabs after scrolling (${JSON.stringify(r)})`);
+        const r = await st(); check(r.on && r.top === 0 && r.plate && r.tabs.join() === 'Abilities,How to play,Build,Quick Buy,Overview', `${tag} ${t}: sticky name plate + tabs after scrolling (${JSON.stringify(r)})`);
       }
       // 2026-12-17 regression: on a big monitor the card never scrolls fully away; the bar must still appear.
       if (desk) { await p.setViewportSize({ width: 2560, height: 1440 }); await open('hero/wraith/builds'); await p.evaluate(() => { document.scrollingElement.scrollTo(0, 1e6); document.body.scrollTo(0, 1e6); }); await p.waitForTimeout(600);

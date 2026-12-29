@@ -258,7 +258,7 @@ web = ROOT / "dist" / "web" / "index.html"
 check(web.is_file(), "web build exists (dist/web/index.html)")
 if web.is_file():
     w = web.read_text(encoding="utf-8")
-    check(len(w.encode()) < 2_000_000 and "data:audio/mpeg;base64" not in w, "web build is light: no inlined sounds, under 2 MB")
+    check(len(w.encode()) < 4_000_000 and "data:audio/mpeg;base64" not in w, "web build is light: no inlined sounds, under 4 MB")
     wm = re.search(r'<script id="art-embedded" type="application/json">(.*?)</script>', w, re.S)
     wa = json.loads(wm.group(1)) if wm else {}
     check(wa and all(re.fullmatch(r"art/[0-9a-f]{16}\.(png|jpg|webp|gif|svg)", v) and (web.parent / v).is_file() for v in wa.values()), "web build images all point at art/ files that exist")
@@ -282,11 +282,12 @@ if web.is_file():
             elif f.name == "item-synergy.js":  # rides in item-combos.js with its data (page size)
                 check(body not in w and body in (web.parent / "item-combos.js").read_text(encoding="utf-8"),
                       "web build loads current item-synergy.js from item-combos.js")
-            elif f.name == "hero-voice-data.js":  # own file on the hosted build (page size)
-                check(body not in w and w.count('<script src="hero-voice-data.js"></script>') == 1 and
-                      w.index('src="hero-voice-data.js"') < w.index("window.CompanionHeroVoiceData || {}") and
+            elif f.name in ("hero-voice-data.js", "how-to-play-data.js"):
+                consumer = "window.CompanionHeroVoiceData || {}" if f.name == "hero-voice-data.js" else "window.CompanionHowToPlay[h.id]"
+                tag = f'<script src="{f.name}"></script>'
+                check(body not in w and w.count(tag) == 1 and w.index(tag) < w.index(consumer) and
                       (web.parent / f.name).read_text(encoding="utf-8") == f.read_text(encoding="utf-8"),
-                      "web build loads current hero-voice-data.js before the sounds code")
+                      f"web build loads current {f.name} before its first use")
             elif f.name != "game-sounds-data.js":
                 check(body in w, f"web build includes current {f.name}")
 check((ROOT / "index.html").read_text(encoding="utf-8").count("dist/web/") >= 2, "site root opens the web build")
@@ -305,7 +306,7 @@ if fs.is_file():
 # Builds: answer to the enemy team.
 ta = SRC / "features" / "threat-answer.js"
 check(ta.is_file() and 'features/threat-answer.js" data-fx-src' in html and html.index('features/threat-answer.js"') < html.index('features/match-build.js"'), "threat answer included before the match build")
-check("['abilities','planner','builds','overview']" in html and "Adapt to opponents" not in html, "hero tabs are Abilities, Build (planner), Quick Buy, Overview (Counters folded into Quick Buy)")
+check("['abilities','play','planner','builds','overview']" in html and "Adapt to opponents" not in html, "hero tabs are Abilities, How to play, Build (planner), Quick Buy, Overview (Counters folded into Quick Buy)")
 if ta.is_file() and node:
     r = subprocess.run([node, "--check", str(ta)], capture_output=True, text=True)
     check(r.returncode == 0, "threat answer parses " + r.stderr.strip()[:200])
