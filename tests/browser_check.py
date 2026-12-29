@@ -451,7 +451,7 @@ with sync_playwright() as p:
             assert rows.evaluate_all("""(rows,desktop)=>{
                 const [a,b,c,d]=rows.map(e=>e.getBoundingClientRect());
                 return desktop?[b,c,d].every((rect,i)=>Math.abs(rect.top-a.top)<=2&&rect.left>[a,b,c][i].right):
-                    [b,c,d].every((rect,i)=>rect.top>[a,b,c][i].bottom);
+                    Math.abs(a.top-b.top)<=2&&Math.abs(c.top-d.top)<=2&&b.left>a.right&&d.left>c.right&&c.top>a.bottom;
             }""",width>760)
             assert rows.locator(":is(.itembtn,.ab-back,.ab-toggle,.ab-inner)").count()==0
             assert page.evaluate("document.documentElement.scrollWidth - innerWidth")<=2
@@ -477,23 +477,17 @@ with sync_playwright() as p:
         # Ability details remain accessible without turning the card over.
         page.evaluate("go('hero/wraith/abilities')")
         page.wait_for_function("currentHero?.id==='wraith'")
-        ability=page.locator(".proto-ability-detail").first
+        # One ability is picked at a time; its upgrades and items stand below, and only those.
+        abilities=page.locator(".proto-ability-detail"); shown=page.locator("#profile .ab-show>.proto-ability-more:visible")
+        ability=abilities.nth(2)
         ability.scroll_into_view_if_needed()
-        page.mouse.move(1,1)
-        ability.hover()
-        card_tip=page.locator("#companion-item-tooltip")
-        page.wait_for_timeout(100)
-        assert not card_tip.is_visible()
-        card_tip.wait_for(state="visible")
-        assert card_tip.locator("h3").text_content()==ability.get_attribute("data-ability-tip")
-        assert ability.get_attribute("data-ability-effect") in card_tip.inner_text()
-        page.keyboard.press("Escape")
-        assert not card_tip.is_visible()
         ability.click()
-        card_tip.wait_for(state="visible")
-        assert card_tip.locator("h3").text_content()==ability.get_attribute("data-ability-tip")
-        assert page.locator(".proto-ability-cards .is-flipped").count()==0
-        page.keyboard.press("Escape")
+        assert abilities.evaluate_all("nodes=>nodes.map(n=>n.getAttribute('aria-pressed'))")==["false","false","true","false"]
+        assert shown.count()==1
+        assert shown.locator(".proto-ability-upgrades li span:last-child").all_text_contents()==page.evaluate("currentHero.abilities[2].upgrades")
+        abilities.nth(0).focus()
+        page.keyboard.press("Enter")
+        assert abilities.nth(0).get_attribute("aria-pressed")=="true" and shown.count()==1
         page.evaluate("go('hero/wraith/abilities')")
         page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) [data-tab='overview']").click()
         for hero in page.evaluate("heroes.map(h=>h.id)"):

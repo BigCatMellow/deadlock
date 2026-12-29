@@ -18,9 +18,10 @@
   function paintAccent(node, h) {
     if (!node) return false;
     const ink = accentInk(h && h.accent);
-    if (!ink) { node.style.removeProperty('--hero-accent'); node.style.removeProperty('--hero-accent-ink'); return false; }
+    if (!ink) { node.style.removeProperty('--hero-accent'); node.style.removeProperty('--hero-accent-ink'); node.style.removeProperty('--hero-accent-icon'); return false; }
     node.style.setProperty('--hero-accent', h.accent);
     node.style.setProperty('--hero-accent-ink', ink);
+    node.style.setProperty('--hero-accent-icon', ink === '#15130f' ? 'brightness(0)' : 'none'); // white game icons on the accent
     return true;
   }
   // A list of sticker labels, or null when the game data has no tags for this hero.

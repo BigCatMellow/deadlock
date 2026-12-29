@@ -3173,15 +3173,6 @@ html.companion-reduce-motion #profile .profile-head .proto-ability:hover{transfo
 /* A little air between the ink stamps and the play-style line (owner, 2026-12-21). */
 :is(#heroGrid,#homeHeroes) .ux-hero-open>.ux-stamps{margin-bottom:9px}
 @media(max-width:700px){:is(#heroGrid,#homeHeroes) .ux-hero-open>.ux-stamps{margin-bottom:7px}}
-/* Ability cards: upgrades + "Scales with" fold under one toggle (owner, 2026-12-21). */
-#profile .proto-ability-more{margin-top:12px}
-#profile .proto-ability-more-toggle{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--ab-line,#bca477);border-radius:3px;background:rgba(233,223,203,.04);color:#e9dfcb;font:700 .85rem/1 var(--game-head,inherit);letter-spacing:.06em;text-transform:uppercase}
-#profile .proto-ability-more-toggle::-webkit-details-marker{display:none}
-#profile .proto-ability-more-toggle::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
-#profile .proto-ability-more[open]>.proto-ability-more-toggle::after{transform:translateY(2px) rotate(-135deg)}
-#profile .proto-ability-more-toggle:hover{border-color:var(--hero-accent,#e9dfcb);color:#fff}
-#profile .proto-ability-more-toggle:focus-visible{outline:2px solid var(--hero-accent,#e9dfcb);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){#profile .proto-ability-more-toggle::after{transition:none}}
 
 /* Playing against a hero (versus.js, 2026-12-24): the enemy sheet and the hero Overview panel. */
 #ux-versus{border-top:4px solid var(--hero-accent,var(--accent))}
@@ -3283,3 +3274,59 @@ button.on-paper:not(#_#_#_)::before,button.on-paper:not(#_#_#_)::after{display:n
 .paper-pick .near{fill:#0007;transform:translate(0,3px)}.paper-pick .edge{fill:color-mix(in srgb,var(--paper) 68%,#3a2a10)}.paper-pick .face{fill:var(--paper)}
 .paper-pick .marks{fill:none;stroke:color-mix(in srgb,var(--paper) 60%,#3a2a10);stroke-width:.65;opacity:.5;stroke-linecap:round}
 body.light .paper-pick .near{fill:#0003}
+
+/* The good of the Match App (owner, 2026-12-28).
+   Pointing at a hero lights the whole card up in that hero's colour. */
+:is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent{transition:transform .18s ease,box-shadow .16s ease,border-color .16s ease,background .16s ease}
+:is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent .ux-card-portrait img[data-art]{transition:transform .22s cubic-bezier(.16,.84,.3,1)}
+@media(hover:hover){:is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent:hover{z-index:2;border-color:var(--hero-accent)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--hero-accent) 34%,#171614),color-mix(in srgb,var(--hero-accent) 52%,#121211))!important;box-shadow:inset 0 0 0 3px var(--hero-accent),0 0 30px 3px color-mix(in srgb,var(--hero-accent) 75%,transparent)!important}
+:is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent:hover .ux-card-stage{background:radial-gradient(circle at 50% 42%,var(--hero-accent),color-mix(in srgb,var(--hero-accent) 45%,#141413) 72%)!important}
+:is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent:hover .ux-card-portrait img[data-art]{transform:scale(1.06)}}
+:is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent:has(.ux-hero-open:focus-visible){z-index:2;border-color:var(--hero-accent)!important;box-shadow:inset 0 0 0 3px var(--hero-accent),0 0 30px 3px color-mix(in srgb,var(--hero-accent) 75%,transparent)!important}
+.lab-plate:not(:disabled):is(:hover,:focus-visible){z-index:2!important;border-color:var(--plate-hue,var(--accent))!important;box-shadow:inset 0 0 0 3px var(--plate-hue,var(--accent)),0 0 22px 2px var(--plate-hue,transparent)!important}
+.lab-plate:not(:disabled):is(:hover,:focus-visible)::before{background:linear-gradient(90deg,color-mix(in srgb,var(--plate-hue,#000) 50%,#000),color-mix(in srgb,var(--plate-hue,#000) 40%,transparent) 50%,transparent 85%)}
+
+/* The hero page glows in the hero's colour, from the bottom up. */
+#profile.hero-themed::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-radial-gradient(circle at 50% 100%,transparent 0 118px,rgba(255,255,255,.022) 119px 120px),radial-gradient(ellipse 110% 62% at 50% 100%,color-mix(in srgb,var(--hero-accent) 36%,transparent),transparent)}
+#profile.hero-themed .proto-ability-panel{background:#16161499;box-shadow:none}
+
+/* One ability is picked: filled with the colour. The others wait in a quiet frame and light up when pointed at. */
+#profile .proto-ability-cards>.ability{--ab-line:color-mix(in srgb,var(--hero-accent,#bca477) 38%,#34312c);cursor:pointer;transition:transform .16s ease}
+#profile .proto-ability-cards>.ability:is(.is-picked,:focus-within){--ab-line:var(--hero-accent,#e9dfcb)}
+#profile .proto-ability-cards .proto-ability-name{color:color-mix(in srgb,var(--hero-accent,#e9dfcb) 72%,#fff)!important}
+#profile .proto-ability-cards>.ability .proto-ability-copy{z-index:3;background:var(--ab-line)!important}
+#profile .proto-ability-cards .proto-ability-copy p{min-width:0;max-width:100%;text-wrap:balance}
+#profile .proto-ability-cards>.ability .proto-ability-copy p{color:#f4ead6!important}
+#profile .proto-ability-cards>.ability:is(.is-picked,:focus-within) .proto-ability-copy p{color:var(--hero-accent-ink,#292622)!important}
+#profile .proto-ability-cards>.is-picked .proto-ability-art-field{background:var(--hero-accent,#e9dfcb)}
+#profile .proto-ability-cards>.is-picked .proto-ability-name{background:#161614;padding:3px 9px 2px!important;border-radius:2px}
+#profile .proto-ability-cards>.is-picked .ability-art img{filter:var(--hero-accent-icon,brightness(0))}
+#profile .proto-ability-cards>.is-picked :is(.ab-num,.ability-art>span){color:var(--hero-accent-ink,#292622);opacity:.45}
+@media(hover:hover){#profile .proto-ability-cards>.ability:hover{--ab-line:var(--hero-accent,#e9dfcb);transform:translateY(-4px)}#profile .proto-ability-cards>.ability:hover .proto-ability-copy p{color:var(--hero-accent-ink,#292622)!important}}
+/* Its upgrades and items, big and below. */
+#profile .ab-show{display:grid;margin:26px 14px 8px}
+#profile .ab-show>.proto-ability-more{grid-area:1/1;min-width:0;margin:0;visibility:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 40px;align-items:start}
+#profile .ab-show>.is-shown{visibility:visible}
+#profile .ab-show .proto-ability-upgrades{margin:0;gap:12px}
+#profile .ab-show .proto-ability-upgrades li{align-items:center;gap:14px;padding:0;border:0;background:none;font:600 clamp(1.05rem,1.35vw,1.35rem)/1.25 var(--game-head,inherit);color:#f1e4c8}
+#profile .ab-show .ab-tier{min-width:0;padding:9px 11px 8px;background:var(--hero-accent,#e9dfcb);color:var(--hero-accent-ink,#292622);font-size:1.1rem}
+#profile .ab-show .proto-ability-scales{margin:0}
+#profile .ab-show .ab-scales-title{margin:0 0 10px;font-size:.95rem;color:color-mix(in srgb,var(--hero-accent,#e9dfcb) 72%,#fff)}
+#profile .ab-show .ab-scales-list{gap:8px}
+#profile .ab-show .ab-scale{grid-template-columns:56px minmax(0,1fr) auto;gap:14px;min-height:64px;padding:4px 16px 4px 4px;background:#2b2926;border-color:color-mix(in srgb,var(--hero-accent,#6d6759) 45%,#3a3833);font-size:1.08rem;transition:transform .14s ease}
+#profile .ab-show .ab-scale .item-art{width:56px;height:56px}
+#profile .ab-show .ab-scale-gain{font-size:.95rem}
+@media(hover:hover){#profile .ab-show .ab-scale:hover{border-color:var(--hero-accent,#e9dfcb);background:#3a3732;transform:translateY(-2px)}}
+@media(max-width:760px){
+  #profile .proto-ability-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px;margin-inline:6px;--ab-band:58px;--ab-name:1rem}
+  #profile .proto-ability-cards .ab-long{--ab-name:.88rem}#profile .proto-ability-cards .ab-xlong{--ab-name:.76rem}
+  #profile .proto-ability-art-field{aspect-ratio:1}
+  #profile .proto-ability-cards .proto-ability-copy{padding:7px 6px}#profile .proto-ability-panel .proto-ability-copy p{font-size:.78rem;line-height:1.2}
+  #profile .ab-show .ab-scale{grid-template-columns:44px minmax(0,1fr) auto;gap:10px;min-height:52px;font-size:.95rem;padding-right:10px}#profile .ab-show .ab-scale .item-art{width:44px;height:44px}#profile .ab-show .ab-scale-gain{font-size:.82rem}
+  #profile .ab-show{margin:20px 4px 4px}#profile .ab-show>.proto-ability-more{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){#profile .proto-ability-cards>.ability:hover,#profile .ab-show .ab-scale:hover,:is(#heroGrid,#homeHeroes) .tile.ux-hero:hover .ux-card-portrait img[data-art]{transform:none!important}}
+html.companion-reduce-motion :is(#profile .proto-ability-cards>.ability:hover,#profile .ab-show .ab-scale:hover,.tile.ux-hero:hover .ux-card-portrait img[data-art]){transform:none!important}
+/* The number behind an item picture is only for when the picture is missing. */
+#profile .ab-show .item-art:has(img.ready) .art-fallback{visibility:hidden}
+#profile .ab-show .ab-scale .item-art{background:color-mix(in srgb,var(--ab-paint,#555) 55%,#171512)}
