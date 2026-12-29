@@ -15894,7 +15894,7 @@ function follow(nav) {
   }
   new MutationObserver(lay).observe(nav, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'aria-pressed'] });
   // The logo and the icons arrive late and push the buttons down, so every part of the menu is watched, not only its frame.
-  const sizes = new ResizeObserver(lay), watch = () => { for (const part of [nav, ...nav.children]) if (part !== slip) sizes.observe(part); };
+  const sizes = new ResizeObserver(lay), watch = () => { for (const part of [nav, ...nav.children]) if (part !== slip) sizes.observe(part, { box: 'border-box' }); };
   new MutationObserver(() => { watch(); lay(); }).observe(nav, { childList: true });
   watch(); lay();
 }
