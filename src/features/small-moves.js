@@ -140,6 +140,22 @@ function answers() {
 }
 if (team) new MutationObserver(() => { planned ||= requestAnimationFrame(answers); }).observe(team, { childList: true, subtree: true });
 
+// Hero cards: point at one and the scene of that hero's splash fades in behind them. Loaded the first time, kept after that.
+function sceneBehind(card) {
+  const stage = card?.querySelector('.ux-card-stage'), h = heroes.find(x => x.id === card?.dataset.hero);
+  if (!stage || !h || stage.querySelector('.ux-card-scene') || document.documentElement.classList.contains('art-disabled')) return;
+  const src = artCandidates('intro-scene:' + artNorm(h.name)).find(Boolean); if (!src) return;
+  const scene = document.createElement('img'); scene.className = 'ux-card-scene'; scene.alt = ''; scene.setAttribute('aria-hidden', 'true'); scene.referrerPolicy = 'no-referrer';
+  scene.onload = () => requestAnimationFrame(() => requestAnimationFrame(() => scene.classList.add('is-in'))); scene.onerror = () => scene.remove();
+  stage.prepend(scene); scene.src = src;
+}
+let resting = 0;
+document.addEventListener('pointerover', e => {
+  if (e.pointerType === 'touch') return; clearTimeout(resting);
+  const card = e.target.closest?.(':is(#heroGrid,#homeHeroes) .ux-hero'); if (card) resting = setTimeout(sceneBehind, 50, card); // not for every card the mouse only passes
+});
+document.addEventListener('focusin', e => { if (e.target.matches?.('.ux-hero-open:focus-visible')) sceneBehind(e.target.closest('.ux-hero')); });
+
 // Items: pick a need, and what helps lights up, one after the other.
 let wave = 0;
 document.addEventListener('click', e => {
