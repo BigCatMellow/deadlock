@@ -130,6 +130,13 @@
       if (!same && at > 1) now.hero = id;
     }
     if (!now.builds[now.hero]) now.hero = '';
+    // The builds you gave a name go along, to choose from on the Match tab.
+    const named = window.CompanionBuildPlanner?.builds;
+    if (!named) { if (was.guides) now.guides = was.guides; }
+    else for (const h of heroes) {
+      const list = named(h.id).map(b => ({name:String(b.name), items:b.items.map(n => I.get(n)?.id).filter(Boolean)})).filter(b => b.items.length).slice(0,12);
+      if (list.length) (now.guides ||= {})[h.id] = list;
+    }
     try { if (JSON.stringify(was) !== JSON.stringify(now)) localStorage.setItem(READY, JSON.stringify(now)); } catch {}
   }
   const legacy = (() => { try { return localStorage.getItem(LEGACY) || '{}'; } catch { return '{}'; } })();
@@ -140,6 +147,7 @@
   const BASE = 'deadlock-quick-buy-start-v1';
   let base = read(BASE);
   tellMatchApp(1); // lists from before there was a link
+  addEventListener('load', () => tellMatchApp(1)); // and named builds, once the planner is there
   const matchChange = hero => { if (!base[hero.id]) { base[hero.id] = getPlan(hero,hero.stages).slice(); write(BASE,base); } };
   const newBase = hero => { if (base[hero.id]) { delete base[hero.id]; write(BASE,base); } };
   let root = null;
@@ -193,18 +201,19 @@
     reset: hero => resetMatch(hero),
     command: (...args) => command(...args),
     bonus: order => planBonus(order),
-    matchBar
+    matchBar, tellMatchApp
   };
   // One bar on Build and Quick Buy: is this list in the Match App, and the way there.
   function matchBar(hero, order, save) {
     const there = readyLists().builds[hero.id]?.items, ids = order.map(name => I.get(name)?.id).filter(Boolean);
     const ready = !!there && there.join() === ids.join(), bar = node('div','mb-link'+(ready ? ' is-ready' : ''));
     bar.setAttribute('role','status');
+    const count = order.filter(name => I.get(name)?.tier <= 4).length; // Street Brawl items can't be bought in a normal match
     const sign = node('span','mb-link-sign'); sign.setAttribute('aria-hidden','true');
     sign.innerHTML = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4"><circle cx="24" cy="24" r="14"/><path d="M24 2v12M24 34v12M2 24h12M34 24h12"/><circle cx="24" cy="24" r="3" fill="currentColor" stroke="none"/></svg>';
     const words = node('span','mb-link-words');
     words.append(node('b','',ready ? 'Ready in the Match App' : there ? 'You changed this build' : 'Not in the Match App yet'),
-      node('small','',ready ? ids.length+(ids.length === 1 ? ' item is' : ' items are')+' waiting for you there' : 'Save it and it’s waiting for you there'));
+      node('small','',ready ? count+(count === 1 ? ' item is' : ' items are')+' waiting for you there' : 'Save it and it’s waiting for you there'));
     bar.append(sign,words);
     if (ready) { const open = node('a','mb-link-open','Open Match App'); open.href = MATCH_APP; open.target = '_blank'; open.rel = 'noopener'; bar.append(open); }
     else { const b = command('Save for match',save,'mb-link-save','',true); b.disabled = !ids.length; bar.append(b); }

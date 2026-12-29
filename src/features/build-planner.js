@@ -116,6 +116,7 @@
     for (const key of Object.keys(next)) if (next[key] === undefined) delete next[key];
     if (Object.keys(next).length) store[heroId] = next; else delete store[heroId];
     try { localStorage.setItem(STORE, JSON.stringify(store)); } catch {}
+    if ('builds' in patch) window.CompanionQuickBuy?.tellMatchApp();
   }
   // Popular in-game published builds (snapshot from tests/fetch_meta_builds.py, read offline).
   const META = (() => { try { return JSON.parse(document.getElementById('data').textContent).metaBuilds || null; } catch { return null; } })();
@@ -1036,6 +1037,7 @@
       if (Object.keys(clean).length) store[heroId] = clean;
     }
     try { localStorage.setItem(STORE, JSON.stringify(store)); } catch {}
+    window.CompanionQuickBuy?.tellMatchApp();
     drafts.clear();
   }
   // ---- Quick build (owner request 2026-12-15): Quick Buy's one-sheet build maker.
