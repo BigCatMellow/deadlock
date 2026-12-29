@@ -11,6 +11,11 @@ import os
 HTML = (Path(__file__).resolve().parents[1] / "dist" / "Deadlock_Companion.html").as_uri()
 ROUTES = ["home", "heroes", "weapons", "hero/wraith", "hero/wraith/builds", "items", "compare", "tracker", "learn"]
 
+# The colour behind the page you are on: the strip of worn paper (paper-strip.js), or the plain block without it.
+PAPER = """e => { const face = e.closest("nav").querySelector(".paper-slip:not([hidden]) .face");
+  return face ? getComputedStyle(face).fill : getComputedStyle(e).backgroundColor; }"""
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
     for width, height in [(1440, 900), (390, 844)]:
@@ -49,9 +54,9 @@ with sync_playwright() as p:
         page.wait_for_function("location.hash === '#home'")
         active = page.locator('#nav a[aria-current="page"]').first
         assert active.evaluate("""el => {
-          const style = getComputedStyle(el);
-          return style.backgroundImage === 'none' && style.backgroundColor === 'rgb(229, 219, 196)';
-        }"""), "The active sidebar item uses a solid cream background"
+          const style = getComputedStyle(el), face = el.closest('nav').querySelector('.paper-slip:not([hidden]) .face');
+          return style.backgroundImage === 'none' && (face ? getComputedStyle(face).fill : style.backgroundColor) === 'rgb(229, 219, 196)';
+        }"""), "The active sidebar item lies on cream paper"
         footer = page.locator("#workspace > .footer")
         if width > 760:
             page.evaluate("go('team')")
@@ -75,7 +80,7 @@ with sync_playwright() as p:
         inactive_nav = nav.locator('[data-nav="heroes"]')
         expect(active_nav.locator(".ux-nav-art img")).to_be_visible()
         assert active_nav.get_attribute("aria-current") == "page"
-        assert active_nav.evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(229, 219, 196)"
+        assert active_nav.evaluate(PAPER) == "rgb(229, 219, 196)"
         assert active_nav.locator("img").evaluate("e => !getComputedStyle(e).filter.includes('grayscale')")
         portrait = inactive_nav.locator(".ux-nav-art.is-minimap img")
         expect(portrait).to_be_visible()
@@ -93,7 +98,7 @@ with sync_playwright() as p:
         assert portrait.evaluate("img => getComputedStyle(img).filter.includes('sepia')")
         inactive_nav.click()
         expect(inactive_nav).to_have_attribute("aria-current", "page")
-        assert inactive_nav.evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(229, 219, 196)"
+        assert inactive_nav.evaluate(PAPER) == "rgb(229, 219, 196)"
         assert portrait.get_attribute("src") == portrait_src
         assert portrait.evaluate(outline) == 2
         assert not portrait.evaluate("img => getComputedStyle(img).filter.includes('grayscale')")
@@ -942,7 +947,7 @@ with sync_playwright() as p:
         page.wait_for_function("CompanionHandbook.current() === 'fundamentals-1'")
         page.evaluate("go('home')")
         page.locator(".ux-continue:not(.lab-resume)").wait_for(state="visible")
-        assert page.locator("#home .hero-banner .actions button.primary").evaluate("""e => getComputedStyle(e).backgroundColor === getComputedStyle(document.querySelector("#nav a[aria-current=page]")).backgroundColor""")
+        assert page.locator("#home .hero-banner .actions button.primary").evaluate("""e => getComputedStyle(e).backgroundColor""") == page.locator("#nav a[aria-current=page]").evaluate(PAPER)
         # Feedback regression: save/delete/undo and modal safety.
         page.evaluate("go('tracker')")
         page.wait_for_function("!document.getElementById('tracker').hidden")
@@ -1020,7 +1025,8 @@ with sync_playwright() as p:
             assert clear.evaluate("""e => {
               const face=getComputedStyle(e, '::before');
               const sidebar=getComputedStyle(document.querySelector('#nav [aria-current="page"]'));
-              return face.backgroundColor===sidebar.backgroundColor && face.maskImage!=='none' &&
+              const paper=getComputedStyle(document.querySelector('#nav .paper-slip .face')).fill;
+              return face.backgroundColor===paper && face.maskImage!=='none' &&
                 getComputedStyle(e).color===sidebar.color;
             }""")
         clear.click()

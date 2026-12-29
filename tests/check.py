@@ -206,6 +206,8 @@ if intro_js.is_file() and intro_css.is_file():
     moves = lambda text: text[text.index("const NAMES"):text.index("\n};\n") + 4]
     check(names_js in dist and html.index('features/hero-names.js"') < html.index('features/hero-intro.js"'), "hero names load before the hero intro")
     check(moves(names_js) == moves((ROOT / "trainer" / "app" / "names.js").read_text(encoding="utf-8")), "hero names match the practice app")
+    paper = (ROOT / "trainer" / "app" / "paper.js").read_text(encoding="utf-8").strip()
+    check(paper in (ROOT / "src" / "features" / "paper-strip.js").read_text(encoding="utf-8"), "paper strip matches the practice app")
     check(not re.search(r"https?://", names_js), "hero names name no hosts")
     if node:
         r = subprocess.run([node, "--check", str(intro_js)], capture_output=True, text=True)

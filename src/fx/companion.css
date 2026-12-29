@@ -3263,3 +3263,12 @@ span[data-versus]{cursor:pointer}
 @media(max-width:760px){
   :is(#profile,#builder) .qb-root .lab-im-enemies .mb-team{gap:1px;row-gap:8px}
 }
+
+/* The page you are on lies on a strip of worn paper (features/paper-strip.js). Without the script the plain block stays. */
+:is(#nav,.ux-mobile-nav).has-slip{isolation:isolate}
+:is(#nav,.ux-mobile-nav).has-slip :is(a[aria-current=page],button[aria-pressed=true]){background:none!important;color:#191b19!important;box-shadow:none!important;transform:none!important}
+.paper-slip{position:absolute;left:0;top:0;z-index:-1;pointer-events:none}.paper-slip[hidden]{display:none}
+:is(#nav,.ux-mobile-nav) .paper-slip svg{display:block;overflow:visible;width:auto;height:auto;stroke:none}
+:is(#nav,.ux-mobile-nav).has-slip [data-nav=home][aria-current=page] .ux-nav-art img{filter:brightness(.16)}
+.paper-slip .near{fill:#0007;transform:translate(0,3px)}.paper-slip .edge{fill:#a8956c}.paper-slip .face{fill:#e5dbc4}.paper-slip .marks{fill:none;stroke:#a8956c;stroke-width:.65;opacity:.5;stroke-linecap:round}
+body.light .paper-slip .near{fill:#0003}
