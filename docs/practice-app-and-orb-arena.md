@@ -117,18 +117,20 @@ Written 2026-12-28, last updated that evening, to pick up later. These are two s
 **Companion** (2026-12-28, pull request 162)
 - The page you are on lies on the paper strip, in the side menu and in the phone bar. It replaces the plain cream block.
 - The code is in `src/features/paper-strip.js`.
+- **Fixed after your screenshot (pull request 169):** the paper sat too high behind Home. It was placed before the logo had loaded, and the logo then pushed the menu down. Now the strip follows every part of the menu, and `tests/approved_ui_check.js` checks it. It is live.
 - **The Match App's moves** (live since 2026-12-28, pull request 166). On Quick Buy a bought item flies to Bought, the next one moves up and the souls count up. Undo sends it back. On the Build tab an added item flies into your build. If your build is off the screen, the item gets its number stamped on in the shop. A new enemy lights up what helps against them.
 - The code is in `src/features/small-moves.js`. Soma reviewed it, and all six findings are fixed.
 - The picked buttons, like the hero tabs and filters, don't have the paper look. You approved how they look now.
 
 **Hero splash on both sites** (live since 2026-12-28, pull request 167)
-- The three tags under the hero's name come in one at a time: boom, boom... boom. The last one hits hardest. This was your idea.
-- The splash stays about half a second longer, so you can read the last tag.
-- The beat is `BEATS` in `src/features/hero-intro.js` (Companion) and `[0, 170, 520]` in `js/show.js` (Match App). Change both together. The practice app doesn't show these tags.
+- The three tags under the hero's name come in one at a time. This was your idea. The first comes with the name, then a short gap, then a longer one, and the third hits much harder at 2.5 seconds, so it feels like a point being made.
+- The whole splash takes just over 4 seconds. A click skips it. You tried 6 seconds, with the third tag at 4: way too long.
+- The beat is `POINT` and `BEATS` in `src/features/hero-intro.js` (Companion) and `2500` and `[0, 0.4, 1]` in `js/show.js` (Match App). Change both together. The practice app doesn't show these tags.
 
 **Good to know**
 - All of this is plain code. ArtCraft only made the ink and dust in the very first Vindicta mockup.
 - The paper is drawn by `app\paper.js` of the practice app. Copies: `trainer/app/paper.js` and `src/features/paper-strip.js` in `deadlock`, and `js/paper.js` in `deadlock_app`. Change them all together. The Companion's check compares only the two in `deadlock`.
+- Look at the sites with slow pictures too. On this PC everything loads at once, and then a mistake like the one with the strip doesn't show.
 - Run `tests/approved_ui_check.js` yourself when the Companion's look changes: GitHub skips it. It needs Playwright for Node.
 
 ## The Orb Arena
@@ -144,7 +146,7 @@ Written 2026-12-28, last updated that evening, to pick up later. These are two s
 - **The public download:** do the cards and popups show in the game? They come from a file in the download there, not from the Deadworks launcher. And does it run on another PC?
 - **Hero names:** the speed and feel, in the app and on both sites. They were only checked as frozen pictures, and in a hidden copy of the app where each one ended on the right lettering.
 - **PLAY screen:** the speed and the sound, with the real game opening. It was only tested without the game.
-- **Moves on both sites:** is the landing of an item too much in a real match? Do you want to keep the Match App's souls counter? Is the beat of the three tags right? They were only checked as frozen pictures.
+- **Moves on both sites:** is the landing of an item too much in a real match? Do you want to keep the Match App's souls counter? Is the beat of the three tags right? The tags were timed while playing for real, the other moves only checked as frozen pictures.
 - **PLAY DEADLOCK:** does it really open the game? It was tested up to that point only.
 - **Companion and Match App windows:** do they look right on your screens?
 - **Match App:** does its window stay in place while Deadlock runs?

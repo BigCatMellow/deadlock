@@ -6,7 +6,8 @@ const data=JSON.parse(html.match(/<script[^>]*id="data"[^>]*>([\s\S]*?)<\/script
 
 // Timing: figure alone first, backdrop and name inside stage B, hard cap after the sequence.
 assert.equal(TIMING.total,TIMING.enter+TIMING.reveal+TIMING.exit);
-assert.ok(TIMING.total>=1500&&TIMING.total<=4000,TIMING.total);
+// The owner tried about 6 s and found it far too long (2026-12-28): the third tag hits at 2.5 s, the whole is just over 4 s.
+assert.ok(TIMING.total>=1500&&TIMING.total<=4300,'total '+TIMING.total);
 // Exit: pieces leave the way they came, in reverse order; only the figure bounces out last.
 const order=['name','scene','backdrop'].map(n=>EXIT[n][0]);
 assert.deepEqual([...order].sort((a,b)=>a-b),order,'reverse of arrival order');
