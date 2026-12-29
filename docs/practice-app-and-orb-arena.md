@@ -123,9 +123,9 @@ Written 2026-12-28, last updated that evening, to pick up later. These are two s
 - The picked buttons, like the hero tabs and filters, don't have the paper look. You approved how they look now.
 
 **Hero splash on both sites** (live since 2026-12-28, pull request 167)
-- The three tags under the hero's name come in one at a time. This was your idea. The first comes with the name, the second at 2.5 seconds, and the third at 4 seconds with a much harder hit, so it feels like a point being made.
-- The whole splash takes about 6 seconds. A click skips it. An idea if that gets long: play the long version only the first time you open each hero.
-- The beat is `BEATS` in `src/features/hero-intro.js` (Companion) and `[0, 2500, 4000]` in `js/show.js` (Match App). Change both together. The practice app doesn't show these tags.
+- The three tags under the hero's name come in one at a time. This was your idea. The first comes with the name, then a short gap, then a longer one, and the third hits much harder at 2.5 seconds, so it feels like a point being made.
+- The whole splash takes just over 4 seconds. A click skips it. You tried 6 seconds, with the third tag at 4: way too long.
+- The beat is `POINT` and `BEATS` in `src/features/hero-intro.js` (Companion) and `2500` and `[0, 0.4, 1]` in `js/show.js` (Match App). Change both together. The practice app doesn't show these tags.
 
 **Good to know**
 - All of this is plain code. ArtCraft only made the ink and dust in the very first Vindicta mockup.
