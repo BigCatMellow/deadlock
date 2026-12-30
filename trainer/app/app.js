@@ -148,6 +148,13 @@ function scenePicture(id) {
     const who = hero === 'Warden' ? 'Kelvin' : 'Warden';
     return frame(practice(id).text, ...place('gothic', '#0009'), figure(hero, STANDS.duel), lettersAt('VS', 412, 235, 84, '#f1e4c8'), figure(who, [540, 50, 250, 345], 'foe unknown'), lettersAt('?', 665, 270, 130, '#ff9a3c'));
   }
+  if (id === 'parry') { // every full picture of Abrams has his gun, and this is about his fists
+    const line = (d, stroke, width) => svg('path', { d, fill: 'none', stroke, 'stroke-width': width, 'stroke-linecap': 'round' });
+    return frame(practice(id).text, ...place('plaza', '#0009'), figure(hero, STANDS.parry), line('M335 90 Q405 205 335 320', '#f1e4c8', 13),
+      ...[[150, 60], [205, 78], [260, 60]].map(([y, long]) => line(`M${572 - (y === 205 ? 0 : 12)} ${y} h${long}`, '#ff9a3c', 9)),
+      picture('heroes/Atlas.png', 0, 0, 230, 230, { class: 'foe', transform: 'translate(806 92) scale(-1 1)' }),
+      picture('abilities/m.svg', 392, 122, 166, 166, { class: 'foe' }));
+  }
   if (id === 'combo') return frame(practice(id).text, ...place('slums', '#0a1a12a6'), figure(hero, STANDS.combo), ...comboSteps());
   const back = picture(`drill/${BACKDROP[id] || id}.jpg`, 0, 0, 824, 416), box = STANDS[id], say = practice(id).text;
   if (!box) return frame(say, back);
