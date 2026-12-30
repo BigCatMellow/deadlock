@@ -29,12 +29,41 @@ The practice app also has a button for each of the other three.
 
 ## Install the practice app
 
-You need 64-bit Windows 10 or 11, and Deadlock from Steam.
+**You do not set up a server.** The practice app has its own server in the download. When you click **PLAY**, the app starts the server, opens Deadlock and connects you. When you close Deadlock, the server stops.
 
-1. [Download the zip file](https://github.com/BigCatMellow/deadlock/releases/latest).
-2. Unzip the full folder on the same drive as Deadlock. Do not put it in the Deadlock folder. Use a normal folder of your own, not **Program Files**.
-3. Open **Deadlock Practice.exe**.
-4. If Windows shows a warning, click **More info**. Then click **Run anyway**. Windows shows this warning because the app is not signed.
+**You need:**
+
+- 64-bit Windows 10 or 11.
+- Steam, with Deadlock installed.
+- 2 GB of free space on the drive that has Deadlock. On a different drive, you need about 40 GB.
+
+You do not install anything else. The server program (Deadworks) is already in the download.
+
+**Do these steps one time:**
+
+1. [Open the download page](https://github.com/BigCatMellow/deadlock/releases/latest). Below **Assets**, click the file **Deadlock-Practice-v….zip**. Do not use **Source code**.
+2. Right-click the zip file and click **Extract All**. Use a normal folder on the same drive as Deadlock, for example `C:\Games\Deadlock Practice`. Do not use the Deadlock folder or **Program Files**.
+3. In the new folder, open **Deadlock Practice.exe**.
+4. If Windows shows a blue warning, click **More info**. Then click **Run anyway**. Windows shows this warning because the app is not signed.
+
+**Then practice:** choose a practice, choose a hero and click **PLAY**. The first start takes longer, because the app prepares its server. Do not touch Deadlock while it opens. It goes to the hideout first, and then to the practice.
+
+### If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| **Could not find Deadlock** | Install Deadlock through Steam. Start it one time. Then open the app again. |
+| **Please close Deadlock** | Close the game. The practice then opens on its own. |
+| **Deadlock Practice needs … GB free** | Move the app folder to the drive that has Deadlock. On a different drive, the app must copy the full game. |
+| **Deadlock Practice is inside the Deadlock folder** | Move the app folder out of the Deadlock folder. |
+| **It didn't go there on its own** | In Deadlock, press **F7**. Then press **Ctrl+V** and **Enter**. |
+| **Deadlock did not open within 3 minutes** | Look at Steam. It can be busy with an update. Then click **PLAY** again. |
+| **Deadlock was updated and Deadworks doesn't match it yet** | Look for a newer version on the [download page](https://github.com/BigCatMellow/deadlock/releases/latest). If there is none, try again in one or two days. |
+| **Another program is using port 27067** | Close that program, or start your PC again. |
+
+**To get a new version:** close Deadlock and the app. Then extract the new zip file over the old folder. You keep your progress.
+
+If your problem is not here, [tell us about it](https://github.com/BigCatMellow/deadlock/issues). Write what the app shows.
 
 ## Start a practice
 
