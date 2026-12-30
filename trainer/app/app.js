@@ -97,6 +97,84 @@ function note() { $('music').classList.toggle('mute', quiet); $('music').title =
 $('music').onclick = () => { quiet = !quiet; localStorage.setItem('quiet', quiet ? '1' : ''); note(); blend(); }; note();
 addEventListener('pointerover', e => { const n = !!e.target.closest?.('#go'); if (n !== near) { near = n; blend(); } }); document.addEventListener('visibilitychange', blend);
 
+// ─── most drills have a picture of what you will do, with your own hero (user, 2026-12-30) ───
+const svg = (name, set, ...kids) => { const e = document.createElementNS('http://www.w3.org/2000/svg', name); for (const [k, v] of Object.entries(set)) e.setAttribute(k, v); e.append(...kids); return e; };
+const picture = (file, x, y, width, height, set = {}) => svg('image', { href: art(file), x, y, width, height, ...set });
+const frame = (say, ...kids) => svg('svg', { class: 'drill', viewBox: '0 0 824 416', role: 'img', 'aria-label': say }, ...kids);
+/** A hero standing on the ground line of a box; look: you (green glow), foe (orange glow) or nothing. */
+const figure = (id, [x, y, width, height], look = 'you', set = {}) => picture(`hero-full/${id}.webp`, x, y, width, height, { class: look, preserveAspectRatio: 'xMidYMax meet', ...set });
+
+/** Orb Doors: three roll-up doors and the orbs, as the choices below say: doors that open or a shut wall, and which colour you shoot. */
+function doorsPicture() {
+  const rect = (x, y, width, height, fill) => svg('rect', { x, y, width, height, fill });
+  const open = doors !== 'Nonstop', colours = { green: '#5cf2b0', orange: '#ff9a3c' };
+  const door = (x, drop) => { const top = 130 + drop, parts = [rect(x - 10, 120, 220, 216, '#2b231d'), rect(x, 130, 200, 206, '#070a09'), rect(x, top, 200, 336 - top, '#6d756f')]; for (let y = top + 16; y < 336; y += 18) parts.push(rect(x, y, 200, 4, '#1c211f')); parts.push(rect(x, top, 200, 10, '#b9bdb4')); return parts; };
+  const spots = { green: [368, open ? 190 : 100, 36], orange: [462, open ? 138 : 82, 31] };
+  const orb = colour => { const [x, y, r] = spots[colour], wanted = orbs === 'All' || orbs.toLowerCase() === colour; return svg('g', { opacity: wanted ? 1 : .4 }, svg('circle', { cx: x, cy: y, r, fill: `url(#orb-${colour})`, style: `filter:drop-shadow(0 0 12px ${colours[colour]})` }), picture('ui/nav-orbs.png', x - r * .7, y - r * .7, r * 1.4, r * 1.4, { opacity: .85 })); };
+  const [tx, ty] = spots[orbs === 'Orange' ? 'orange' : 'green'];
+  return frame('Orbs come up behind the doors. Shoot them.',
+    svg('defs', {}, ...Object.entries(colours).map(([name, c]) => svg('radialGradient', { id: `orb-${name}`, cx: '35%', cy: '30%', r: '70%' }, svg('stop', { offset: '0', 'stop-color': '#fff' }), svg('stop', { offset: '.45', 'stop-color': c }), svg('stop', { offset: '1', 'stop-color': '#06231a' })))),
+    picture('ui/scene-street.jpg', 0, 0, 824, 416, { preserveAspectRatio: 'xMidYMid slice' }), rect(0, 0, 824, 416, '#0008'),
+    ...door(60, 0), ...door(312, open ? 135 : 0), ...door(564, 0), orb('green'), orb('orange'),
+    svg('path', { d: `M225 250 L${tx - 30} ${ty + 12}`, stroke: '#ffd35c', 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-dasharray': '30 14' }),
+    figure(hero, [0, 160, 290, 256]));
+}
+// The other drills: a drawn background (assets/drill) with your hero on top, at [left, top, width, height] in 824 x 416.
+const BACKDROP = { move: 'movement' }, STANDS = {
+  warm: [262, 68, 300, 338], duel: [0, 50, 290, 345], wave: [0, 45, 290, 371], aim: [0, 50, 300, 345], combo: [-70, 8, 440, 540], parry: [40, 50, 290, 345],
+  move: [400, 30, 370, 350], dodge: [0, 60, 240, 330], trick: [20, 50, 290, 345], fight: [262, 60, 300, 335], escape: [0, 55, 230, 335], tour: [0, 25, 270, 391],
+  farm: [0, 30, 270, 380], push: [0, 30, 280, 386], urn: [430, 20, 300, 390], shop: null };
+// A copy of src/OrbTrainer/Combos.cs: 1 to 4 are abilities, g is "shoot them", m is "melee them". Change both together.
+const COMBOS = { Inferno: '241g', Gigawatt: '213g', Hornet: '13g4', Ghost: '312', Atlas: '21mg', Wraith: '43g1', Forge: '134', Chrono: '31g', Dynamo: '1gm', Kelvin: '13g', Haze: '214', Astro: '41g', Bebop: '321g', Nano: '12g4', Orion: '312g', Krill: '2134', Shiv: '12g4', Tengu: '13g', Warden: '13g4', Yamato: '231', Lash: '213g', Viscous: '31mg', Synth: '143', Mirage: '21g', Viper: '41g2', Magician: '31g', VampireBat: '1g4', Drifter: '21g', Priest: '312g', Frank: '231g', Bookworm: '31g', Doorman: '31g', PunkGoat: '21mg', Necro: '21g', Fencer: '3g4', Deadpack: '31g', Familiar: '1g4', Werewolf: '321g', Unicorn: '13g4', RatKing: '21g', Chessmaster: '314g', Artist: '23g', Nurse: '13g', Baba: '41g' };
+/** A dimmed place in the city, for the pictures that draw everything else themselves. */
+const place = (file, shade) => [picture(`ui/full-${file}.jpg`, 0, 0, 824, 416, { preserveAspectRatio: 'xMidYMid slice' }), svg('rect', { x: 0, y: 0, width: 824, height: 416, fill: shade })];
+const lettersAt = (text, x, y, size, fill) => Object.assign(svg('text', { x, y, 'text-anchor': 'middle', fill, style: `font: 700 ${size}px var(--head)` }), { textContent: text });
+// Which ability each attacker of Dodge School uses: the slots in src/OrbTrainer/DodgeDrill.cs, counted from 1. Change both together.
+const ATTACKS = { Bebop: 3, Atlas: 2, Yamato: 1, Viscous: 4, Synth: 2, Orion: 4, Astro: 4, Chrono: 1 }; // Pocket also uses 1, the picture shows the cloak
+/** Your own hero's combo, as round buttons with the key to press under each. */
+function comboSteps() {
+  const steps = [...(COMBOS[hero] || 'gm')], gap = steps.length > 3 ? 132 : 165, size = steps.length > 3 ? 102 : 128, first = 558 - gap * (steps.length - 1) / 2;
+  return steps.flatMap((k, i) => {
+    const x = first + gap * i, word = { g: 'SHOOT', m: 'MELEE' }[k], r = size / 2;
+    return [svg('circle', { cx: x, cy: 190, r, fill: '#14372c', stroke: '#edd5a4', 'stroke-width': 4 }),
+      picture(word ? `abilities/${k}.svg` : `abilities/${hero}/${k}.png`, x - r * .7, 190 - r * .7, r * 1.4, r * 1.4),
+      svg('rect', { x: x - (word ? 56 : 24), y: 190 + r - 18, width: word ? 112 : 48, height: 40, rx: 20, fill: '#fae7b9' }),
+      lettersAt(word || k, x, 190 + r + (word ? 11 : 13), word ? 27 : 34, '#151f1b'),
+      ...(i ? [svg('path', { d: `M${x - gap / 2 - 7} 176 l14 14 l-14 14`, fill: 'none', stroke: '#f5e3b8', 'stroke-width': 7 })] : [])];
+  });
+}
+function scenePicture(id) {
+  if (id === 'duel') { // the game picks somebody else every time, never your own hero: so a shape, not a face
+    const who = hero === 'Warden' ? 'Kelvin' : 'Warden';
+    return frame(practice(id).text, ...place('gothic', '#0009'), figure(hero, STANDS.duel), lettersAt('VS', 412, 235, 84, '#f1e4c8'), figure(who, [540, 50, 250, 345], 'foe unknown'), lettersAt('?', 665, 270, 130, '#ff9a3c'));
+  }
+  if (id === 'combo') return frame(practice(id).text, ...place('slums', '#0a1a12a6'), figure(hero, STANDS.combo), ...comboSteps());
+  const back = picture(`drill/${BACKDROP[id] || id}.jpg`, 0, 0, 824, 416), box = STANDS[id], say = practice(id).text;
+  if (!box) return frame(say, back);
+  if (id === 'move') return frame(say, back, ...[[-380, 46, .2], [-250, 26, .35], [-130, 10, .55]].map(([dx, dy, o]) => figure(hero, [box[0] + dx, box[1] + dy, box[2], box[3]], 'echo', { opacity: o })), figure(hero, box));
+  if (id !== 'dodge') return frame(say, back, figure(hero, box));
+  const who = enemy === 'mixed' ? 'Bebop' : enemy; // the attacker you chose, with the ability to look out for
+  return frame(say, back, figure(who, [560, 40, 250, 355], 'foe'), svg('path', { d: 'M610 205 L390 205', stroke: '#ff9a3c', 'stroke-width': 9, 'stroke-dasharray': '18 7' }),
+    svg('circle', { cx: 358, cy: 205, r: 40, fill: '#1b120c', stroke: '#ff9a3c', 'stroke-width': 5 }), ...(ATTACKS[who] ? [picture(`abilities/${who}/${ATTACKS[who]}.png`, 328, 175, 60, 60)] : []), figure(hero, box));
+}
+const drawn = id => id === 'pop' || id in STANDS;
+/** Puts it where the big hero picture is on the other pages, and takes it away again. */
+function drillShow(on) { $('stage').querySelector('.drill')?.remove(); if (on) $('stage').append(mode === 'pop' ? doorsPicture() : scenePicture(mode)); }
+/** Keeps the picture clear of the words, measured: beside them, or in an upright window under them. */
+function drillPlace() {
+  const d = $('stage').querySelector('.drill'), words = $('main').querySelector('.title p'); if (!d) return;
+  d.style.top = d.style.height = d.style.width = ''; if (!words) return;
+  if (!document.body.classList.contains('upright')) { // beside the words: no wider than what the heading leaves free (nearly square windows)
+    const text = document.createRange(), end = Math.max(...[...words.parentElement.children].filter(e => e.matches('h1, p')).map(e => { text.selectNodeContents(e); return text.getBoundingClientRect().right; }));
+    const stage = $('stage').getBoundingClientRect(), free = Math.min(stage.right - 26 - end - 16, stage.width * .44), shape = 824 / 416;
+    const wide = Math.max(0, Math.min(free, ($('main').offsetTop + $('heroes').offsetTop - 8 - parseFloat(getComputedStyle(d).top)) * shape)); // down to the hero list, and always in its own shape
+    d.style.width = `${wide}px`; d.style.height = `${wide / shape}px`;
+    return;
+  }
+  const under = $('main').offsetTop + words.offsetTop + words.offsetHeight + 10, floor = $('stage').offsetHeight - 74;
+  const high = Math.max(0, Math.min(floor - under, ($('stage').clientWidth - 44) * 416 / 824));
+  d.style.top = `${floor - high}px`; d.style.height = `${high}px`;
+}
 function menu() {
   const list = $('list'), top = list.scrollTop; list.replaceChildren();
   for (const g of data.groups) {
@@ -136,7 +214,7 @@ function fit() { // as many next to each other as makes the name plates largest 
   if (best < 118) { across = Math.floor(w / 150); best = (w - 14 - 6 * (across - 1)) / across; }
   box.style.gridTemplateColumns = `repeat(${across},${Math.floor(best)}px)`; box.style.gridAutoRows = `${Math.floor(best * 162 / 480)}px`;
 }
-addEventListener('resize', () => { fit(); papers(); });
+addEventListener('resize', () => { fit(); drillPlace(); papers(); });
 
 function options(id) {
   const all = [];
@@ -155,20 +233,20 @@ function pickPage() {
   const p = practice(mode), group = data.groups.find(g => g.ids.includes(mode))?.name || '';
   scene(p.own ? art(p.picture || 'ui/full-plaza.jpg') : art(`ui/full-${p.scene}.jpg`));
   const own = p.own, shop = mode === 'shop', main = [title(group, p.title, p.text, p.icon)];
-  portrait(own || shop ? '' : hero);
+  portrait(own || shop || drawn(mode) ? '' : hero); drillShow(!own && !shop && drawn(mode));
   if (!own && !shop) {
     main.push(make('div.head', {}, 'YOUR HERO'), make('div', { id: 'heroes' }, ...data.heroes.map(h => {
-      const b = make(`button.hero${h.id === hero ? '.on' : ''}`, { title: h.name, style: { 'background-image': `url(${art(`hero-plates/${h.id}.jpg`)})` }, onpointerenter: () => pictures(h.id).forEach(ready), onclick: e => { if (e.detail > 1) return; hero = h.id; $('heroes').querySelector('.on')?.classList.remove('on'); b.classList.add('on'); portrait(hero); speak(hero); label(); }, ondblclick: play });
+      const b = make(`button.hero${h.id === hero ? '.on' : ''}`, { title: h.name, style: { 'background-image': `url(${art(`hero-plates/${h.id}.jpg`)})` }, onpointerenter: () => pictures(h.id).forEach(ready), onclick: e => { if (e.detail > 1) return; hero = h.id; $('heroes').querySelector('.on')?.classList.remove('on'); b.classList.add('on'); if (drawn(mode)) { drillShow(true); drillPlace(); } else portrait(hero); speak(hero); label(); }, ondblclick: play });
       const probe = new Image(); probe.onerror = () => b.append(make('span', {}, h.name)); probe.src = art(`hero-plates/${h.id}.jpg`); return b; })));
     if (mode !== 'pop' && harder.includes(mode) && rival === 'Off') rival = 'Easy';
     main.push(make('div.options', {}, ...options(mode)));
-  } else main.push(make('div', { style: { flex: '1' } }));
+  } else main.push(make('div.show', {}, ...(shop ? [scenePicture('shop')] : []))); // the quiz has no hero list, so its picture takes that room
   main.push(make('button.go', { id: 'go', onclick: play })); return main;
 }
 function label() { const p = practice(mode); $('go').textContent = mode === 'shop' ? 'START THE SHOPPING QUIZ' : `PLAY ${p.title}${p.own ? '' : ` AS ${nameOf(hero)}`}`.toUpperCase(); }
 
 function progressPage() {
-  scene(art('ui/full-skyline.jpg')); portrait('');
+  scene(art('ui/full-skyline.jpg')); portrait(''); drillShow(false);
   const go = id => { if (practice({ run: 'move', fakes: 'parry' }[id] || id)) { mode = { run: 'move', fakes: 'parry' }[id] || id; if (id === 'fakes') fakes = 'on'; page = 'pick'; draw(); } };
   return [title('YOU', 'My progress', 'Your last round of everything, next to your usual. Click one to practice it.'),
     data.next && make('button.next', { onclick: () => go(data.next.Id) }, `Practice this next: ${data.next.Name}. ${data.next.Reason}`),
@@ -183,7 +261,7 @@ function startQuiz() { // a wrong answer is never one that helps too
   page = 'shop'; draw();
 }
 function shopPage() {
-  scene(art('ui/full-square.jpg')); portrait('');
+  scene(art('ui/full-square.jpg')); portrait(''); drillShow(false);
   const n = quiz.all.length, q = quiz.all[quiz.at];
   if (!q) return [title('SHOPPING', `${quiz.right} of ${n} right`, 'See what is killing you. Bullets, spirit damage, healing, stuns or flying: there is an item against each of them. Remember the idea, not the list.'), make('div', { style: { flex: '1' } }), make('button.go', { id: 'go', onclick: startQuiz }, 'AGAIN')];
   const done = quiz.picked, ok = done === q.item, also = (q.also || []).filter(i => i !== q.item).slice(0, 3).map(i => thing(i)?.name).filter(Boolean);
@@ -196,7 +274,7 @@ function shopPage() {
 
 function draw() {
   menu(); $('main').replaceChildren(...(page === 'progress' ? progressPage() : page === 'shop' ? shopPage() : pickPage()));
-  if (page === 'pick') { label(); fit(); }
+  if (page === 'pick') { label(); fit(); drillPlace(); }
   papers();
 }
 
