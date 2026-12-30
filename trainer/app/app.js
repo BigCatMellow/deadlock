@@ -151,6 +151,20 @@ function scenePicture(id) {
 const drawn = id => id === 'pop' || id in STANDS;
 /** Puts it where the big hero picture is on the other pages, and takes it away again. */
 function drillShow(on) { $('stage').querySelector('.drill')?.remove(); if (on) $('stage').append(mode === 'pop' ? doorsPicture() : scenePicture(mode)); }
+/** Keeps the picture clear of the words, measured: beside them, or in an upright window under them. */
+function drillPlace() {
+  const d = $('stage').querySelector('.drill'), words = $('main').querySelector('.title p'); if (!d) return;
+  d.style.top = d.style.height = d.style.width = ''; if (!words) return;
+  if (!document.body.classList.contains('upright')) { // beside the words: no wider than what the heading leaves free (nearly square windows)
+    const text = document.createRange(), end = Math.max(...[...words.parentElement.children].filter(e => e.matches('h1, p')).map(e => { text.selectNodeContents(e); return text.getBoundingClientRect().right; }));
+    const free = $('stage').getBoundingClientRect().right - 26 - end - 16;
+    if (d.getBoundingClientRect().width > free) { d.style.width = `${Math.max(0, free)}px`; d.style.height = 'auto'; }
+    return;
+  }
+  const under = $('main').offsetTop + words.offsetTop + words.offsetHeight + 10, floor = $('stage').offsetHeight - 74;
+  const high = Math.max(0, Math.min(floor - under, ($('stage').clientWidth - 44) * 416 / 824));
+  d.style.top = `${floor - high}px`; d.style.height = `${high}px`;
+}
 function menu() {
   const list = $('list'), top = list.scrollTop; list.replaceChildren();
   for (const g of data.groups) {
@@ -190,7 +204,7 @@ function fit() { // as many next to each other as makes the name plates largest 
   if (best < 118) { across = Math.floor(w / 150); best = (w - 14 - 6 * (across - 1)) / across; }
   box.style.gridTemplateColumns = `repeat(${across},${Math.floor(best)}px)`; box.style.gridAutoRows = `${Math.floor(best * 162 / 480)}px`;
 }
-addEventListener('resize', () => { fit(); papers(); });
+addEventListener('resize', () => { fit(); drillPlace(); papers(); });
 
 function options(id) {
   const all = [];
@@ -212,7 +226,7 @@ function pickPage() {
   portrait(own || shop || drawn(mode) ? '' : hero); drillShow(!own && !shop && drawn(mode));
   if (!own && !shop) {
     main.push(make('div.head', {}, 'YOUR HERO'), make('div', { id: 'heroes' }, ...data.heroes.map(h => {
-      const b = make(`button.hero${h.id === hero ? '.on' : ''}`, { title: h.name, style: { 'background-image': `url(${art(`hero-plates/${h.id}.jpg`)})` }, onpointerenter: () => pictures(h.id).forEach(ready), onclick: e => { if (e.detail > 1) return; hero = h.id; $('heroes').querySelector('.on')?.classList.remove('on'); b.classList.add('on'); if (drawn(mode)) drillShow(true); else portrait(hero); speak(hero); label(); }, ondblclick: play });
+      const b = make(`button.hero${h.id === hero ? '.on' : ''}`, { title: h.name, style: { 'background-image': `url(${art(`hero-plates/${h.id}.jpg`)})` }, onpointerenter: () => pictures(h.id).forEach(ready), onclick: e => { if (e.detail > 1) return; hero = h.id; $('heroes').querySelector('.on')?.classList.remove('on'); b.classList.add('on'); if (drawn(mode)) { drillShow(true); drillPlace(); } else portrait(hero); speak(hero); label(); }, ondblclick: play });
       const probe = new Image(); probe.onerror = () => b.append(make('span', {}, h.name)); probe.src = art(`hero-plates/${h.id}.jpg`); return b; })));
     if (mode !== 'pop' && harder.includes(mode) && rival === 'Off') rival = 'Easy';
     main.push(make('div.options', {}, ...options(mode)));
@@ -250,7 +264,7 @@ function shopPage() {
 
 function draw() {
   menu(); $('main').replaceChildren(...(page === 'progress' ? progressPage() : page === 'shop' ? shopPage() : pickPage()));
-  if (page === 'pick') { label(); fit(); }
+  if (page === 'pick') { label(); fit(); drillPlace(); }
   papers();
 }
 
