@@ -450,6 +450,23 @@
         const seal = eye?.querySelector('[data-patron="' + side + '"]');
         const box = figure.getBoundingClientRect();
         const dest = (portrait?.parentElement || seal)?.getBoundingClientRect();
+        // The banner and the full-screen pair have different aspect ratios.
+        // Interpolate the frame itself so the arms always fit its visible width.
+        if (side === 'archmother' && a.panorama && portrait && dest?.width) {
+          figure.lastChild.hidden = true;
+          const bounds = r => ({left:r.left+'px',top:(r.top+r.height/2)+'px',
+            width:r.width+'px',height:r.height+'px'});
+          const settled = bounds(box), landed = bounds(dest);
+          run(figure, [
+            {offset:0,opacity:0,...settled,transform:'scale(.84)'},
+            {offset:k(PAIR_AT),opacity:0,...settled,transform:'scale(.84)',easing:out},
+            {offset:k(PAIR_AT+570),opacity:1,...settled,transform:'none'},
+            {offset:x(560),opacity:1,...settled,transform:'none',easing:'cubic-bezier(.6,0,.18,1)'},
+            {offset:x(1480),opacity:.85,...landed,transform:'none'},
+            {offset:x(1780),opacity:0,...landed},{offset:1,opacity:0,...landed}
+          ]);
+          continue;
+        }
         const sign = side === 'archmother' ? -1 : 1;
         const start = 'translate(' + sign * 55 + '%, 10%) scale(1.22)';
         figure.lastChild.hidden = true;

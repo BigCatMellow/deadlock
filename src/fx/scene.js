@@ -240,12 +240,32 @@
       ritual.append(arc);
     }
     banner.querySelector('.home-title-card')?.append(ritual);
+    // Hand-drawn stepped capitals for the skyline. The h1 retains its accessible name.
+    const welcome = banner.querySelector('.home-title-lead');
+    if (welcome?.textContent.trim().toUpperCase() === 'WELCOME TO THE') {
+      const strokes = {
+        W:'M0 0L4 20L8 8L12 20L16 0', E:'M10 1H1V19H10M1 11H8',
+        L:'M1 0V19H10', C:'M10 5V3L8 1H3L1 3V17L3 19H8L10 17V15',
+        O:'M3 1H8L10 3V17L8 19H3L1 17V3Z', M:'M1 20V1L7 13L13 1V20',
+        T:'M0 1H12M6 1V20', H:'M1 0V20M10 0V20M1 12H10'
+      };
+      let x = 2;
+      const paths = Array.from('WELCOME TO THE', ch => {
+        if (ch === ' ') { x += 10; return ''; }
+        const offset = x;
+        x += ({W:22,M:20,T:18})[ch] || 17;
+        return '<path transform="translate('+offset+' 2)" d="'+strokes[ch]+'"/>';
+      });
+      welcome.innerHTML = '<svg aria-hidden="true" viewBox="0 0 '+(x-4)+' 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linejoin="bevel"><title>Welcome to the</title>'+paths.join('')+'</svg>';
+    }
     // The heading keeps its accessible label and plain text spacing.
     const title = banner.querySelector('.home-title-main');
     if (title) {
       // Drawn letters replace the text only once their picture has loaded.
       const lettering = typeof artEmbedded === 'object' && artEmbedded['banner:letters'];
-      if (lettering && title.textContent === 'Cursed Apple') {
+      // Browsers can load a local PNG as an image but block it as a CSS mask.
+      const canMask = location.protocol !== 'file:' || String(lettering).startsWith('data:');
+      if (canMask && lettering && title.textContent === 'Cursed Apple') {
         const sprite = new Image();
         sprite.onload = () => {
           title.style.setProperty('--title-art', `url("${lettering}")`);

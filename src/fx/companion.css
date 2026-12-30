@@ -1165,6 +1165,8 @@ html.art-disabled :is(#items,.bp-shopview) .ux-shop-tile.is-flipped .ux-shop-bac
 }
 #home .hero-banner > :is(.eyebrow,p,.statline,.actions){display:none!important}
 #home .hero-banner .home-title-card{
+  display:flex;
+  flex-direction:column;
   position:absolute;
   z-index:2;
   top:75%;
@@ -1210,13 +1212,15 @@ html.art-disabled :is(#items,.bp-shopview) .ux-shop-tile.is-flipped .ux-shop-bac
   display:block;
   overflow-wrap:break-word;
 }
+/* Sized from the title, so the two lines keep their proportions with artwork off. */
+#home .home-title-lead svg{width:11em;height:auto}
 #home .home-title-card::after{
   content:"";
-  display:block;
+  order:-1; /* the eye sits above the welcome line, with or without artwork */
   width:46%;
   max-width:700px;
   aspect-ratio:700/96;
-  margin:.10em auto 0;
+  margin:0 auto .2em;
   background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20700%2096%22%3E%3Cg%20fill%3D%22%23c6a168%22%3E%3Cpath%20d%3D%22M0%2048%20267%2043Q274%2043%20274%2048T267%2053Z%20M700%2048%20433%2043Q426%2043%20426%2048T433%2053Z%22%2F%3E%3Cpath%20d%3D%22M350%200%20355%2021%20350%2017%20345%2021Z%20M350%2096%20345%2075%20350%2079%20355%2075Z%20M298%2048%20322%2043%20318%2048%20322%2053Z%20M402%2048%20378%2053%20382%2048%20378%2043Z%20M312%209%20333%2024%20326%2028Z%20M388%209%20374%2028%20367%2024Z%20M312%2087%20326%2068%20333%2072Z%20M388%2087%20367%2072%20374%2068Z%20M322%200%20340%2020%20334%2023Z%20M378%200%20366%2023%20360%2020Z%20M322%2096%20334%2073%20340%2076Z%20M378%2096%20360%2076%20366%2073Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c6a168%22%20stroke-width%3D%223.5%22%3E%3Ccircle%20cx%3D%22350%22%20cy%3D%2248%22%20r%3D%2230%22%2F%3E%3Cpath%20d%3D%22M308%2048Q350%2012%20392%2048Q350%2084%20308%2048Z%22%2F%3E%3Ccircle%20cx%3D%22350%22%20cy%3D%2248%22%20r%3D%2214%22%2F%3E%3Ccircle%20cx%3D%22350%22%20cy%3D%2248%22%20r%3D%228%22%20fill%3D%22%23c6a168%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;
 }
 @media(max-width:600px){
@@ -1250,14 +1254,14 @@ html.art-disabled :is(#items,.bp-shopview) .ux-shop-tile.is-flipped .ux-shop-bac
   mask:radial-gradient(closest-side,transparent 94%,black 94.2% 97%,transparent 97.2% 99%,black 99.2% 99.5%,transparent 99.7%);
 }
 #home .hero-banner:has([data-fx="city-welcome"]:is(.ready,[data-landing])) .home-title-card{
-  top:53%;display:flex;flex-direction:column;font-size:clamp(30px,8.6cqi,86px);
+  top:53%;font-size:clamp(30px,8.6cqi,86px);
   text-shadow:0 3px 3px #100e0d,0 4px 24px #080606;letter-spacing:-.015em;
 }
 #home .hero-banner:has([data-fx="city-welcome"]:is(.ready,[data-landing])) .home-title-lead{
   font-size:max(13px,.3em);color:#ffdf9c;letter-spacing:.2em;
 }
 #home .hero-banner:has([data-fx="city-welcome"]:is(.ready,[data-landing])) .home-title-card::after{
-  order:-1;width:var(--crest);margin:0 auto .2em;
+  width:var(--crest);
   filter:drop-shadow(0 0 8px #ffb64380) brightness(1.25);
 }
 #home [data-fx="scene-ritual"]{display:none}
@@ -1385,10 +1389,16 @@ html.art-disabled :is(#items,.bp-shopview) .ux-shop-tile.is-flipped .ux-shop-bac
       linear-gradient(90deg,#0b3a5c8c,transparent 34% 66%,#8a3a0670),
       linear-gradient(0deg,#07080cb8,transparent 46%);
   }
-  & .home-title-card::after{visibility:hidden}
   & [data-piece].ready{opacity:var(--piece)}
   & .home-title-lead{font-family:"Cinzel Banner",Georgia,serif;font-weight:800;color:#f1e0bd;margin-bottom:.4em}
-  & .home-title-lead::before,& .home-title-lead::after{display:none}
+  & .home-title-lead::before,& .home-title-lead::after{
+    background:linear-gradient(90deg,#b98742,#ffe5a8);height:.6em;flex-basis:7%;
+    clip-path:polygon(0 45%,75% 45%,75% 27%,48% 27%,48% 14%,86% 14%,86% 0,100% 0,100% 100%,86% 100%,86% 86%,48% 86%,48% 73%,75% 73%,75% 55%,0 55%);
+  }
+  & .home-title-lead svg{width:min(21cqi,290px);height:auto;filter:drop-shadow(0 2px 2px #100b08)}
+  @container(max-width:620px){
+    & .home-title-lead svg{width:min(43cqi,210px)}
+  }
 }
 
 /* Cursed Apple in the Classic lettering drawn for this banner (owner, 2026-12-29). Each span
@@ -1422,6 +1432,9 @@ html.art-disabled :is(#items,.bp-shopview) .ux-shop-tile.is-flipped .ux-shop-bac
   position:absolute;z-index:1;top:3%;height:97%;width:33%;left:0;overflow:hidden;opacity:0;
   mask:linear-gradient(90deg,transparent,black 14% 74%,transparent) intersect,linear-gradient(black 76%,transparent);
 }
+#home [data-fx="city-portrait-frame"]:has([data-portrait="archmother"]){
+  width:41%;mask:linear-gradient(black 76%,transparent);
+}
 #home [data-fx="city-portrait-frame"]:has([data-portrait="hidden-king"]){
   left:67%;
   mask:linear-gradient(90deg,transparent,black 14% 74%,transparent) intersect,linear-gradient(black 86%,transparent);
@@ -1430,6 +1443,7 @@ html.art-disabled :is(#items,.bp-shopview) .ux-shop-tile.is-flipped .ux-shop-bac
   position:absolute;top:0;left:50%;translate:-50%;width:auto;max-width:none;height:255%;
   filter:drop-shadow(0 0 22px #60d6ffb0);
 }
+#home [data-portrait="archmother"]{width:100%;height:auto;max-height:220%;object-fit:contain;object-position:top}
 #home [data-portrait="hidden-king"]{height:220%;filter:drop-shadow(0 0 22px #ff9826ce)}
 #home .hero-banner:has([data-portrait="archmother"].ready):has([data-portrait="hidden-king"].ready){
   & [data-fx="city-portrait-frame"]{opacity:1}

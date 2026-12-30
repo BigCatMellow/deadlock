@@ -1,6 +1,6 @@
 /* Startup splash: a title card in the spirit of the game's own title screen.
    Temporary layer only. Motion is driven by startup-splash.js (Web Animations:
-   transforms, opacity and clip-path only). Keeps the dark splash look in both themes,
+   including the final portrait framing). Keeps the dark splash look in both themes,
    like the hero introduction. */
 .dc-splash{--splash-base:#121211;--splash-ink:#f2ede2;--splash-brass:#bca477;--splash-rule:#7e6b47;
   position:fixed;inset:0;z-index:2147483001;overflow:hidden;cursor:pointer;contain:strict;
@@ -86,13 +86,22 @@
   overflow:hidden;
   mask:linear-gradient(90deg,transparent,black 14% 78%,transparent) intersect,linear-gradient(black 75%,transparent);
 }
+/* Fit the whole reach, including both hands. The landing uses the same framing. */
+.dc-patron[data-side="archmother"]{
+  width:41vw;mask:linear-gradient(black 76%,transparent);
+}
+.dc-patron[data-side="archmother"]::before{inset:0}
+.dc-patron[data-side="archmother"] > img{
+  width:100%;height:auto;max-height:220%;object-fit:contain;object-position:top;
+}
 .dc-splash.is-solo.has-patrons .dc-splash-lockup{width:min(39vw,80vh,820px)}
 .dc-splash.has-patrons .dc-splash-shade{
   background:linear-gradient(90deg,#03192980,transparent 40% 60%,#34180080),
     radial-gradient(ellipse at center,#080b0dee, #0a0b0ec2 36%,#0b0e1299 70%,#030509ea);
 }
 @media (max-aspect-ratio: 1/1){
-  .dc-patron{width:50vw;height:52vh;top:29%;left:0}
+  .dc-patron,.dc-patron[data-side="archmother"]{width:50vw;height:52vh;top:29%;left:0}
+  .dc-patron[data-side="archmother"]{top:33%}
   .dc-patron[data-side="hidden-king"]{right:0}
   .dc-splash.is-solo.has-patrons .dc-splash-lockup{top:74%;width:min(82vw,64vh);gap:1.5vh}
   .dc-splash.is-solo.has-patrons .dc-splash-emblem{width:min(26%,14vh)}
