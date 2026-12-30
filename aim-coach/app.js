@@ -275,7 +275,7 @@
 
   /* ---------- deep stats ---------- */
   function clickRecs(n) {
-    return Store.sessions.filter(s => formal(s) && SC[s.scn] && SC[s.scn].type === 'click' && s.scn !== 'reaction' && Array.isArray(s.recs))
+    return Store.sessions.filter(s => formal(s) && SC[s.scn] && SC[s.scn].type === 'click' && s.scn !== 'reaction' && !SC[s.scn].free && Array.isArray(s.recs))
       .slice(-(n || 20)).flatMap(s => s.recs.filter(r => Array.isArray(r) && !r[10]));
   }
   function deep() {
@@ -633,7 +633,7 @@
     return clamp(2 * Math.atan(Math.tan(cfg.fov / 2 * D2R) * asp / (4 / 3)) * R2D, 60, 150);
   }
   const backdrop = new Image(); backdrop.src = 'assets/ui/scene-plaza.jpg';
-  function applyEngine() { const h = heroOf(cfg.hero); E.set({ fov: hfov(), dpc: cfg.sens * yawOf(cfg.game), xhair: cfg.xhair, xc: cfg.xc, tc: cfg.tc, snd: cfg.snd, gun: h ? h.gun : null, roster: HEROES, backdrop }); }
+  function applyEngine() { const h = heroOf(cfg.hero); E.set({ fov: hfov(), dpc: cfg.sens * yawOf(cfg.game), xhair: cfg.xhair, xc: cfg.xc, tc: cfg.tc, snd: cfg.snd, gun: h ? h.gun : null, roster: HEROES, backdrop }); Range.load(HEROES.map(x => x.id)); }
 
   /* ---------- live sens tune: a staircase that nudges sens between targets ---------- */
   // Up when you stop short or are slow to arrive, down when you overshoot or need many corrections.

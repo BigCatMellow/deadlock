@@ -86,12 +86,15 @@ window.E = (() => {
   }
 
   /* ---------- enemies ---------- */
-  function pickEnemy() { const r = S.roster; return r.length ? r[Math.floor(Math.random() * r.length)] : { name: 'Enemy', color: '#bca477', move: 6.7, dash: 10, dashT: 0.68 }; }
+  // Paper targets: only heroes with a picture, and not one that is already up.
+  function pickEnemy() {
+    const papers = window.Range ? S.roster.filter(h => Range.sheet(h.id)) : [], up = R ? R.targets.map(t => t.pic) : [], free = papers.filter(h => !up.includes(h.id));
+    const r = free.length ? free : papers.length ? papers : S.roster; return r.length ? r[Math.floor(Math.random() * r.length)] : { name: 'Enemy', color: '#bca477', move: 6.7, dash: 10, dashT: 0.68 }; }
   // place an entity at yaw (deg, relative to world) and distance (m) on the ground
   function at(yaw, dist, y) { const r = yaw * D2R; return [dist * Math.sin(r), y == null ? -EYE : y, dist * Math.cos(r)]; }
   function mkHero(yaw, dist, extra) {
     const e = pickEnemy();
-    return Object.assign({ kind: 'hero', p: at(yaw, dist), v: [0, 0, 0], r: 0.36 * R.p.size, bh: 1.55, hy: 1.72, hr: 0.16 * R.p.size, hp: 1, max: 1, born: R.c, id: ++R.tid, color: e.color, name: e.name, mv: e.move || 6.7, dashV: (e.dash || 10) / (e.dashT || 0.68) }, extra || {});
+    return Object.assign({ kind: 'hero', pic: e.id, holes: [], p: at(yaw, dist), v: [0, 0, 0], r: 0.36 * R.p.size, bh: 1.55, hy: 1.72, hr: 0.16 * R.p.size, hp: 1, max: 1, born: R.c, id: ++R.tid, color: e.color, name: e.name, mv: e.move || 6.7, dashV: (e.dash || 10) / (e.dashT || 0.68) }, extra || {});
   }
   function mkOrb(yaw, dist, extra) {
     return Object.assign({ kind: 'orb', p: at(yaw, dist, -EYE + 0.9), v: [0, rand(2.6, 3.4), 0], r: 0.26 * R.p.size * (R.p.vary ? rand(0.8, 1.25) : 1), hp: 1, max: 1, born: R.c, id: ++R.tid, life: 1.9, color: Math.random() < 0.5 ? '#8fd694' : '#f0a35c' }, extra || {});
@@ -191,6 +194,22 @@ window.E = (() => {
     killed(R, t) { if (t.kind === 'troop') { R.lane.last++; popOrb(t, true); } } });
   function popOrb(t, mine) { const o = add(mkOrb(yawOfP(t.p), Math.hypot(t.p[0], t.p[2]), { color: mine ? '#8fd694' : '#f0a35c', life: 1.7 })); o.p = [t.p[0], t.p[1] + 1.2, t.p[2]]; o.lane = 1; newSegFor(o); }
 
+  // Paper heroes on three rails with soul orbs drifting between them. Mixed targets, so it does not feed the sens tuner or the habits.
+  def('range', { name: 'Shooting range', cat: 'Warm-up', type: 'click', dur: 45, icon: 'aim', free: 1, desc: 'Paper heroes slide, hop and dash on rails while soul orbs float past. Shoot anything you like.',
+    paper(rail) {
+      const d = [6, 8.5, 12][rail] + rand(-0.6, 0.6), home = [-24, 20, -2][rail] + rand(-6, 6), t = add(mkHero(home, d, { dist: d, rail, home, hp: gunShotDmg() * 2, max: gunShotDmg() * 2 }));
+      t.move = [{ range: 14, speed: t.mv * 0.45, minT: 0.8, maxT: 2.2 }, { range: 18, speed: t.mv * 0.8 }, { range: 14, speed: t.mv * 0.55, jump: 1 }, { range: 20, speed: t.mv * 0.6, dash: 1 }][Math.floor(Math.random() * 4)];
+    },
+    orb() { const s = sgn(Math.random() - 0.5), t = add(mkOrb(-s * rand(8, 34), rand(6, 11), { life: 7 })); t.p[1] = -EYE + rand(1.2, 3); t.v = [0, 0, 0]; t.drift = s * rand(0.7, 1.8); t.bob = rand(0, 6); },
+    init() { for (let i = 0; i < 3; i++) this.paper(i); this.orb(); this.orb(); },
+    kill(R, t) { if (t.kind === 'orb') this.orb(); else this.paper(t.rail); },
+    tick(R, dt) {
+      for (const t of R.targets) {
+        if (t.kind === 'hero') strafe(t, dt, t.move);
+        else { t.p = addv(t.p, tangent(t.p), t.drift * dt); t.p[1] += Math.cos(R.c * 1.9 + t.bob) * 0.45 * dt; }
+      }
+    } });
+
   /* ---------- run lifecycle ---------- */
   function newSeg() { R.seg = { c: R.c, yaw: cam.yaw, pitch: cam.pitch, path: 0, onset: null, hi: false, subs: 0, prim: null, miss: 0, nd: [], enter: null, inside: false, pass: 0, early: null, tr: [] }; }
   function newSegFor(t) { if (!R.targets.some(x => !x.noAcq && x !== t && !x.acq)) { newSeg(); R.seg.c = R.c; } }
@@ -221,7 +240,7 @@ window.E = (() => {
       subs: Math.max(0, s.subs - 1), miss: s.miss, ang: Math.atan2(v0[1], v0[0]) * R2D, nd: s.nd, big: L > 8, dwell: b.enter != null ? Math.max(0, b.fc - b.enter) : 0, pass: s.pass, dirErr, cspd: b.spd,
       tr: { p: s.tr, t: [+(ty - s.yaw).toFixed(2), +(tp - s.pitch).toFixed(2)], r: +ar.toFixed(2), e: s.prim ? [+(s.prim.yaw - s.yaw).toFixed(2), +(s.prim.pitch - s.pitch).toFixed(2)] : null }, travel: R.c - b.fc });
     t.acq = 1;
-    if (hooks.acq) hooks.acq(R.recs[R.recs.length - 1], R.p);
+    if (hooks.acq && !R.d.free) hooks.acq(R.recs[R.recs.length - 1], R.p);
     newSeg();
   }
 
@@ -229,6 +248,7 @@ window.E = (() => {
     R.targets.splice(R.targets.indexOf(t), 1);
     if (!t.noAcq) { R.kills.push({ ttk: R.c - t.born, kind: t.kind }); }
     fx.push({ k: 'pop', d: aimPt(t), c: now(), r: t.kind === 'orb' ? t.r : 0.5, col: t.kind === 'orb' ? t.color : '#f0dca8' });
+    if (t.pic) fx.push({ k: 'fall', t, c: now() });
     tone(t.kind === 'orb' ? 1046 : 660, 0.12, 0.08, 'triangle');
     if (t.lane) R.lane.secured++;
     if (R.p.adaptive && R.d.type === 'click' && !t.noAcq) R.p.size = R.seg.miss === 0 ? Math.max(0.5, R.p.size * 0.97) : Math.min(1.8, R.p.size * 1.05);
@@ -273,13 +293,22 @@ window.E = (() => {
     if (g.burst > 1) { f.burst = f.burst > 0 ? f.burst - 1 : g.burst - 1; f.next = R.c + (f.burst > 0 ? Math.max(0.03, g.ibt) : g.cycle); }
     else f.next = R.c + g.cycle;
   }
+  // Leave a hole where a bullet goes through a paper target. Looks only: scoring uses the hit areas.
+  function punch(t, a, dir, reach) {
+    if (!t.pic || !window.Range) return;
+    const D = Math.hypot(t.p[0], t.p[2]), n = [t.p[0] / D, 0, t.p[2] / D], da = dot(a, n), k = (D - da) / dot(dir, n);
+    if (!(k >= 0 && k <= reach)) return;
+    const q = sub(addv(a, dir, k), t.p), u = dot(q, tangent(t.p));
+    if (Range.onPaper(t.pic, u, q[1])) { t.holes.push([u, q[1], Math.random() * 6]); if (t.holes.length > 40) t.holes.shift(); }
+  }
   function stepBullets(dt) {
     const grav = G * (R.g.grav || 0);
     for (const b of R.bul.slice()) {
       const a = b.p, nb = addv(a, b.v, dt); b.v = [b.v[0], b.v[1] - grav * dt, b.v[2]];
       let best = null;
       for (const t of R.targets) { const h = hitSeg(t, a, nb); if (h && (!best || h[1] < best[2])) best = [t, h[0], h[1]]; }
-      const step = len(sub(nb, a));
+      const step = len(sub(nb, a)), go = sub(nb, a);
+      for (const t of R.targets) if (!best) punch(t, a, go, 1); else if (t === best[0]) punch(t, a, go, 1e3); else punch(t, a, go, best[2]);
       if (best) {
         b.dist += step * best[2]; b.p = addv(a, sub(nb, a), best[2]); b.tp = aimPt(best[0]);
         R.bul.splice(R.bul.indexOf(b), 1); damage(best[0], best[1], b); if (!R) return; continue;
@@ -400,16 +429,31 @@ window.E = (() => {
     if (!feet || !top || !hc) return;
     const z = feet[2], w = t.r * F / z, hr = t.hr * F / z;
     const x = feet[0], yT = top[1], yB = feet[1];
+    const gr = proj([t.p[0], -EYE, t.p[2]]), paper = window.Range && t.pic && Range.draw(ctx, t, x, yB, gr ? gr[1] : yB, (yB - hc[1]) / t.hy);
+    if (!paper) {
     ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(x, yB, w * 1.2, w * 0.3, 0, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = t.color; ctx.strokeStyle = '#111413'; ctx.lineWidth = Math.max(1, 2 * dpr);
     ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x - w, yT, w * 2, yB - yT, w); else ctx.rect(x - w, yT, w * 2, yB - yT); ctx.fill(); ctx.stroke();
     ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(x - w * 0.55, yT + (yB - yT) * 0.12, w * 0.35, (yB - yT) * 0.5);
     ctx.fillStyle = '#e9dfcb'; ctx.beginPath(); ctx.arc(hc[0], hc[1], hr, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = t.color; ctx.lineWidth = Math.max(1, hr * 0.25); ctx.stroke();
+    }
     if (t.max > 1) {
-      const bw = Math.max(28 * dpr, w * 3), by = hc[1] - hr - 12 * dpr, fr = clamp(t.hp / t.max, 0, 1);
+      const bw = Math.max(28 * dpr, w * 3), by = hc[1] - hr - (paper ? 0.24 * F / z : 0) - 12 * dpr, fr = clamp(t.hp / t.max, 0, 1);
       ctx.fillStyle = 'rgba(15,18,17,.85)'; ctx.fillRect(x - bw / 2 - 1, by - 1, bw + 2, 6 * dpr + 2);
       ctx.fillStyle = t.kind === 'troop' ? t.color : '#c94f3d'; ctx.fillRect(x - bw / 2, by, bw * fr, 6 * dpr);
     }
+  }
+  // The rail a paper target runs on.
+  function drawRail(t) {
+    if (!t.pic || !t.dist || !window.Range || !Range.sheet(t.pic)) return;
+    const mid = t.home != null ? t.home : yawOfP(t.p), half = t.move || t.home != null ? 24 : 6, pts = [];
+    for (let a = -half; a <= half; a += 2) pts.push(at(mid + a, t.dist));
+    ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 5 * dpr; poly(pts); ctx.strokeStyle = '#7e6b47'; ctx.lineWidth = 1.5 * dpr; poly(pts);
+  }
+  // A dropped target tips back onto the floor.
+  function drawFall(f, k) {
+    const g = proj([f.t.p[0], -EYE, f.t.p[2]]); if (!g) return;
+    ctx.save(); ctx.globalAlpha = 1 - k * k; ctx.translate(0, g[1]); ctx.scale(1, Math.max(0.04, Math.cos(k * Math.PI / 2))); ctx.translate(0, -g[1]); drawHero(Object.assign({}, f.t, { max: 1 })); ctx.restore();
   }
   function drawOrb(t) {
     const s = proj(t.p); if (!s) return;
@@ -432,6 +476,8 @@ window.E = (() => {
     for (const s of RINGS) { ctx.strokeStyle = s.c; ctx.lineWidth = s.w * dpr; poly(s.p); }
     if (R && !wait) {
       const list = R.targets.slice().sort((a, b) => len(b.p) - len(a.p));
+      for (const tg of list) drawRail(tg);
+      for (const f of fx) if (f.k === 'fall') drawFall(f, clamp((t - f.c) / 0.35, 0, 1));
       for (const tg of list) {
         ctx.globalAlpha = R.pre > 0 ? 0.4 : 1;
         if (tg.kind === 'orb') drawOrb(tg); else drawHero(tg);
@@ -449,8 +495,9 @@ window.E = (() => {
       text(f.reload ? 'Reloading' : `${f.ammo} / ${R.g.clip}`, W - 30 * dpr, H - 40 * dpr, 26, f.reload ? '#f0a35c' : f.ammo <= R.g.clip * 0.25 ? '#f0a35c' : '#f1e4c8', 1, 'right');
       if (R.lane) text(`Souls ${R.lane.secured}  ·  lost ${R.lane.lost}`, 30 * dpr, H - 40 * dpr, 18, '#bca477', 1, 'left');
     }
-    fx = fx.filter(f => t - f.c < (f.k === 'pop' ? 0.25 : 0.6));
+    fx = fx.filter(f => t - f.c < (f.k === 'pop' ? 0.25 : f.k === 'fall' ? 0.35 : 0.6));
     for (const f of fx) {
+      if (f.k === 'fall') continue;
       const k = (t - f.c) / (f.k === 'pop' ? 0.25 : 0.6);
       if (f.k === 'pop') { const s = proj(f.d); if (!s) continue; ctx.strokeStyle = f.col; ctx.globalAlpha = 1 - k; ctx.lineWidth = 2 * dpr; ctx.beginPath(); ctx.arc(s[0], s[1], f.r * F / s[2] * (1 + k * 1.6), 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1; }
       else {
