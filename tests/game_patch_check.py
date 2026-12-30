@@ -52,14 +52,15 @@ def expect_rename(browser, url):
     page = context.new_page()
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.goto(url + "#hero/wraith/builds")
+    page.goto(url + "#hero/wraith/planner")
     page.evaluate("localStorage.setItem('deadlock-match-build-v1', JSON.stringify({wraith:['Rapid Rounds']}))")
     page.reload()
-    # Quick Buy's in-match view: bought items sit on the Bought shelf (owner decision 2026-12-14).
-    toggle = page.locator(f'.lab-im-owned-item[aria-label="Undo purchase of {ITEM}"]')
-    expect(toggle).to_have_count(1)
-    expect(toggle.locator("img")).to_have_attribute("data-art", "item:rapidrounds")
-    page.locator(".lab-im-more-panel > summary").click()
+    # A list and bought marks from before survive an item's new name; the Build tab shows the list.
+    page.evaluate("localStorage.setItem('deadlock-quick-buy-v1', JSON.stringify({wraith:['Rapid Rounds']}))")
+    page.reload()
+    card = page.locator(f'.bp-order-list [data-bp-name="{ITEM}"]')
+    expect(card).to_have_count(1)
+    expect(card.locator('img[data-art="item:rapidrounds"]').first).to_be_attached()
     expect(page.locator(".qb-bonuses")).to_contain_text("+10%")
     page.evaluate("""() => {
         const legacy=CompanionUX.exportData();
@@ -68,15 +69,15 @@ def expect_rename(browser, url):
         CompanionUX.validateBackup(legacy);
         CompanionUX.restoreExtras(legacy);
     }""")
-    expect(toggle).to_have_count(1)
+    expect(card).to_have_count(1)
     assert page.evaluate("CompanionUX.exportData().extras.matchBuild.wraith") == ["rapid-rounds"]
     assert page.evaluate("JSON.parse(localStorage.getItem('deadlock-match-build-v2')).wraith") == ["rapid-rounds"]
     page.reload()
-    expect(toggle).to_have_count(1)
+    expect(card).to_have_count(1)
     page.evaluate("go('items')")
-    page.locator(f'.ux-shop-tile[data-item-tip="{ITEM}"]').click()
+    page.locator(f'#itemGrid .ux-shop-tile[data-item-tip="{ITEM}"]').click()
     expect(page.locator(".ux-rel-panel")).to_contain_text(ITEM)
-    assert page.locator('.ux-shop-tile[data-item-tip="Burst Fire"]').get_attribute("data-rel") == "into"
+    assert page.locator('#itemGrid .ux-shop-tile[data-item-tip="Burst Fire"]').get_attribute("data-rel") == "into"
     page.evaluate("go('compare')")
     expect(page.locator(f'#compare [data-item="{ITEM}"]').first).to_be_visible()
     page.evaluate("go('hero/wraith/abilities')")

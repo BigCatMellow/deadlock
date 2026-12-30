@@ -32,7 +32,7 @@
       out.matchBuild[h]=[...new Set(names.filter(itemExists))];
     }
     if(raw.quickBuy!==undefined){
-      if(!raw.quickBuy||typeof raw.quickBuy!=='object'||Array.isArray(raw.quickBuy))throw Error('Invalid Quick Buy queue');
+      if(!raw.quickBuy||typeof raw.quickBuy!=='object'||Array.isArray(raw.quickBuy))throw Error('Invalid saved builds');
       out.quickBuy={};
       for(const [h,names] of Object.entries(raw.quickBuy)){
         if(!heroExists(h))continue;
@@ -134,7 +134,7 @@
     return d;
   }
   const ux={};
-  // Shared "Filter by need" buttons: the Items page and Quick Buy use the same list and control.
+  // Shared "Filter by need" buttons: the Items page and Quick build use the same list and control.
   ux.needs=[['defense','Resist damage','learn-bullet-resist'],['antiheal','Stop healing','antiheal'],['mobility','Move / escape','learn-stamina'],['cleanse','Remove debuffs','learn-cleanse'],['control','Control enemies','learn-stun'],['survival','Stay alive','learn-health'],['damage','More damage','fire'],['shred','Kill tanks','shred']];
   ux.shopMatches=shopMatches;
   ux.modal=modal; // shared dialog (same head, ✕ and footer as every other sheet)
@@ -258,7 +258,7 @@
     const metadata=roster?'<span class="ux-stamps"><span class="ux-stamp '+(rosterInk[fire.toLowerCase()]||'')+'">'+esc(fire)+'</span>'+(range?'<span class="ux-stamp range">'+esc(range)+'</span>':'')+'</span><span class="ux-decoline">'+playstyle.map(v=>'<span>'+esc(v)+'</span>').join('<i aria-hidden="true">◆</i>')+'</span>':'<span class="ux-card-strips">'+strip('weapon-strip',handling)+strip('style-strip',playstyle)+'</span>';
     // Use the original image key and fallback; existing art loader handles all candidates.
     const portrait='<span class="hero-art ux-card-portrait"><span class="art-fallback" aria-hidden="true">'+esc(h.name[0])+'</span><img data-art="'+(roster?'roster:':'')+artKey('hero',h.name)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>';
-    // Hero colour ring + edge like the hero pages; no Quick view / Quick Buy buttons, the card opens the hero (owner, 2026-12-21).
+    // Hero colour ring + edge like the hero pages; no Quick view / Build buttons, the card opens the hero (owner, 2026-12-21).
     const accent=/^#[0-9a-f]{6}$/i.test(h.accent||'')?';--hero-accent:'+h.accent:'';
     return '<article class="tile ux-hero'+(accent?' has-accent':'')+'" data-hero="'+esc(h.id)+'" style="--card-ink:'+cardInk(h.id)+accent+'"><button class="ux-hero-open" data-go="hero/'+esc(h.id)+'" aria-label="Open '+esc(h.name)+' profile"><span class="ux-card-stage">'+portrait+'<span class="ux-card-name">'+heroName(h)+'</span></span>'+metadata+'</button>'+star(h)+'<div class="ux-mix" role="img" title="'+esc('Suggested build mix: '+h.ratio.map((n,i)=>cats[i]+' '+n+'%').join(', '))+'" aria-label="'+esc(h.ratio.map((n,i)=>cats[i]+' '+n+'%').join(', '))+'">'+h.ratio.map((v,i)=>'<span class="'+colors[i].toLowerCase()+'" style="width:'+v+'%"></span>').join('')+'</div></article>';
   };
@@ -266,7 +266,7 @@
     modal('quick',h.name,(body,footer)=>{
       const info=el('div','ux-quick-head');info.innerHTML=heroArt(h,true)+'<div><h3>'+esc(h.role)+'</h3><p class="muted">'+esc(h.weapon)+' · '+h.mag+' rounds</p></div>';body.append(info);
       const rest=el('div');rest.innerHTML=feelCard(h)+bar(h.ratio)+'<h3>Combat loop</h3><p>'+esc(h.loop)+'</p><h3>Abilities</h3>'+abilities(h);body.append(rest);
-      footer.innerHTML='<button data-go="hero/'+esc(h.id)+'">Full profile</button><button data-go="hero/'+esc(h.id)+'/builds" class="primary">Quick Buy</button>';
+      footer.innerHTML='<button data-go="hero/'+esc(h.id)+'">Full profile</button><button data-go="hero/'+esc(h.id)+'/planner" class="primary">Build</button>';
       const actions=el('div','ux-quick-actions');actions.innerHTML='<button data-compare="'+esc(h.id)+'">Compare</button><button data-track="'+esc(h.id)+'">Log playtest</button>';body.append(actions);
     },opener)
   }
@@ -524,7 +524,7 @@
     const abilityRows=(a,b)=>{const split=h=>abilities(h).split('<div class="ability">').slice(1).map(x=>'<div class="ability">'+x),A=split(a),B=split(b);
       return Array.from({length:Math.max(A.length,B.length)},(_,i)=>'<tr class="ux-cmp-ability'+(i?'':' is-first')+'"><td>'+(A[i]||'')+'</td><th scope="row"'+(i?' aria-label="Ability '+(i+1)+'"':'')+'>'+(i?'':label('Abilities'))+'</th><td>'+(B[i]||'')+'</td></tr>').join('')};
     const body=row('Hero',title(a),title(b))+row('Role',esc(a.role),esc(b.role))+row('Style',esc(a.tags.join(' ◆ ')),esc(b.tags.join(' ◆ ')))+row('Fires',stamp(a,'fires'),stamp(b,'fires'))+row('Range',stamp(a,'range'),stamp(b,'range'))+[['Gun','weapon'],['Class','weaponClass']].map(([label,k])=>row(label,val(a,k),val(b,k))).join('')+[['Magazine','mag'],['Burst','burst'],['RPM','rpm']].map(([label,k])=>row(label,barred(a,k,b),barred(b,k,a))).join('')+row('Rhythm',esc(WF.profile(a)?.rhythm||'—'),esc(WF.profile(b)?.rhythm||'—'))+
-      row('Build mix',bar(a.ratio),bar(b.ratio))+abilityRows(a,b)+row('Build starters',a.stages[0].items.map(itemButton).join(''),b.stages[0].items.map(itemButton).join(''))+row('Profile','<button data-go="hero/'+esc(a.id)+'">Full profile</button><button data-go="hero/'+esc(a.id)+'/builds">Quick Buy</button>','<button data-go="hero/'+esc(b.id)+'">Full profile</button><button data-go="hero/'+esc(b.id)+'/builds">Quick Buy</button>');
+      row('Build mix',bar(a.ratio),bar(b.ratio))+abilityRows(a,b)+row('Build starters',a.stages[0].items.map(itemButton).join(''),b.stages[0].items.map(itemButton).join(''))+row('Profile','<button data-go="hero/'+esc(a.id)+'">Full profile</button><button data-go="hero/'+esc(a.id)+'/planner">Build</button>','<button data-go="hero/'+esc(b.id)+'">Full profile</button><button data-go="hero/'+esc(b.id)+'/planner">Build</button>');
     byId('compareResult').innerHTML='<div class="panel lab-compare-panel"><table class="ux-compare-table"><tbody>'+body+'</tbody></table></div>';artRefresh()
   };
   // Playtest input stays in its original form for compatibility and offline export.
@@ -585,10 +585,10 @@
         if(r.item)b.dataset.item=r.item;
         b.innerHTML=(r.art||'')+'<span><strong>'+esc(r.name)+'</strong><small>'+esc(r.reason)+'</small></span>';
         const mine=state.recent?.[0]&&H.has(state.recent[0])?H.get(state.recent[0]):null;
-        if(r.item&&mine&&window.CompanionQuickBuy?.buyNext){
-          // One tap from search into your build: make it the next buy and go back to Quick Buy.
-          const row=el('div','lab-search-row'),act=button('Buy next',()=>{rememberSearch(q);if(!window.CompanionQuickBuy.buyNext(mine,r.item))return;searchDialog.close();go('hero/'+mine.id+'/builds');window.dcToast?.({key:'buynext',title:r.item,sub:'Next buy for '+mine.name,icon:'›'})},'lab-search-buy');
-          act.setAttribute('aria-label','Make '+r.item+' '+mine.name+'’s next buy');row.append(b,act);section.append(row)
+        if(r.item&&mine&&window.CompanionQuickBuy?.add){
+          // One tap from search into your build, and on to the Build tab.
+          const row=el('div','lab-search-row'),act=button('Add to build',()=>{rememberSearch(q);const had=window.CompanionQuickBuy.current(mine).includes(r.item);if(!window.CompanionQuickBuy.add(mine,r.item))return;searchDialog.close();go('hero/'+mine.id+'/planner');window.CompanionBuildPage?.render();window.dcToast?.({key:'addbuild',title:r.item,sub:(had?'Already in ':'Added to ')+mine.name+'’s build',icon:'›'})},'lab-search-buy');
+          act.setAttribute('aria-label','Add '+r.item+' to '+mine.name+'’s build');row.append(b,act);section.append(row)
         }else section.append(b)
       }
       if(results.length>5){const more=button(expanded.has(name)?'Show fewer':'Show all '+results.length,()=>{if(expanded.has(name))expanded.delete(name);else expanded.add(name);ux.search();[...searchRoot.querySelectorAll('.ux-search-group')].find(g=>g.querySelector('h3').textContent.startsWith(name+' ·'))?.querySelector('.ux-search-result')?.focus()});section.append(more)}
@@ -652,39 +652,15 @@
   // Your hero, not an enemy you just looked up.
   // These buttons ask for the content, so land on it rather than on the hero's poster (playtest 2026-12-24).
   // The slim hero bar covers the page's own tabs once the poster is gone, so line the two up.
-  ux.goTo=path=>{go(path);setTimeout(()=>{const t=document.querySelector('#profile .tabbar');if(t&&(innerWidth>760||!/\/builds$/.test(path))&&t.getBoundingClientRect().top>innerHeight/2)window.scrollTo({top:scrollY+t.getBoundingClientRect().bottom-(ux.heroSticky?.measure?.()||0),behavior:'instant'})},350)};
+  ux.goTo=path=>{go(path);setTimeout(()=>{const t=document.querySelector('#profile .tabbar');if(t&&t.getBoundingClientRect().top>innerHeight/2)window.scrollTo({top:scrollY+t.getBoundingClientRect().bottom-(ux.heroSticky?.measure?.()||0),behavior:'instant'})},350)};
   const resumeId=()=>window.CompanionVersus?.me()?.id;
-  const resumeHome=button('',()=>ux.goTo('hero/'+resumeId()+'/builds'),'ux-continue lab-resume'),resumeHeroes=button('',()=>ux.goTo('hero/'+resumeId()+'/builds'),'ux-continue lab-resume');
+  const resumeHome=button('',()=>ux.goTo('hero/'+resumeId()+'/planner'),'ux-continue lab-resume'),resumeHeroes=button('',()=>ux.goTo('hero/'+resumeId()+'/planner'),'ux-continue lab-resume');
   function syncResume(){
     // Home's banner is built by a later script, so place the buttons lazily.
     if(!resumeHome.isConnected)document.querySelector('#home .lab-dispatch')?.after(resumeHome);
     if(!resumeHeroes.isConnected)document.querySelector('#heroes .page-title')?.after(resumeHeroes);
-    const id=resumeId(),h=id?H.get(id):null;for(const b of [resumeHome,resumeHeroes]){b.hidden=!h;if(h){b.textContent='Back to '+h.name+'’s Quick Buy';b.setAttribute('aria-label','Back to '+h.name+'’s Quick Buy')}}}
+    const id=resumeId(),h=id?H.get(id):null;for(const b of [resumeHome,resumeHeroes]){b.hidden=!h;if(h){b.textContent='Back to '+h.name+'’s build'}}}
   ux.syncResume=syncResume;
-  // Quick Buy in the main navigation (sidebar and phone dock): your current hero's build, one tap from anywhere.
-  const qbLinks=[];
-  function qbLink(){const a=el('a','has-art lab-nav-qb');a.dataset.nav='quickbuy';const art=el('span','ux-nav-art is-minimap lab-nav-qb-art');art.setAttribute('aria-hidden','true');a.append(art,document.createTextNode('Quick Buy'));qbLinks.push([a,art]);return a}
-  // Quick Buy has no nav entry of its own (owner decision 2026-12-14): it lives under the Build planner
-  // ("Open Quick Buy"), on the hero page tab, and Home's "Back to … Quick Buy".
-  function syncQuickBuy(){
-    const id=state.recent?.[0],h=id&&H.has(id)?H.get(id):null;
-    const on=!byId('profile').hidden&&typeof profileTab!=='undefined'&&profileTab==='builds';
-    // The sidebar is regrouped by another layer after start-up; keep Quick Buy first under Tools.
-    {const side=qbLinks[0]?.[0],planner=byId('nav').querySelector('a[data-nav="builder"]');if(side&&planner&&side.nextElementSibling!==planner)planner.before(side)}
-    for(const [a,art] of qbLinks){
-      a.hidden=!h;if(!h)continue;
-      a.href='#hero/'+h.id+'/builds';a.setAttribute('aria-label',h.name+'’s Quick Buy');
-      if(!art.isConnected)a.prepend(art);
-      if(art.dataset.hero!==h.id){
-        // Same minimap art as the Heroes entry, so the two read as a pair.
-        const src=(typeof artCandidates==='function'&&typeof artNorm==='function')?artCandidates('hero-minimap:'+artNorm(h.name)).find(Boolean):null;
-        if(src){art.dataset.hero=h.id;const img=el('img');img.alt='';img.decoding='async';img.referrerPolicy='no-referrer';img.src=src;art.replaceChildren(img)}else{art.dataset.hero=h.id;art.innerHTML=heroArt(h)}
-      }
-      if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
-    }
-    artRefresh();
-  }
-  ux.syncQuickBuy=syncQuickBuy;
   // Hero name plate (owner choice): wherever you choose a hero or see the one you picked, the button
   // becomes the hero's game background, name logo and a close-up of their head. Everything else in
   // the button (star, order, Suggested, rating) stays; the name stays for screen readers.
@@ -706,10 +682,6 @@
       if(look&&h&&b.closest('.ux-hero-picker')){const tags=look.stickers(h);if(tags){tags.removeAttribute('role');tags.removeAttribute('aria-label');tags.setAttribute('aria-hidden','true');look.paintAccent(b,h);b.classList.add('has-tags');(b.querySelector(':scope>.lab-plate-mark')||name)?.after(tags)}}
     }).catch(()=>{});
   };
-  // One name for the in-match build everywhere: the hero tab reads "Quick Buy" like the nav and the card.
-  {const pc=byId('profileContent');if(pc){const name=()=>{const t=pc.querySelector('[data-tab="builds"]');if(t&&t.textContent!=='Quick Buy')t.textContent='Quick Buy'};new MutationObserver(name).observe(pc,{childList:true});name()}}
-  // Watch for the late sidebar regroup so Quick Buy never ends up above Browse.
-  new MutationObserver(()=>{const side=qbLinks[0]?.[0],planner=byId('nav').querySelector('a[data-nav="builder"]');if(side&&planner&&side.nextElementSibling!==planner)planner.before(side)}).observe(byId('nav'),{childList:true});
   // Sticky hero bar (owner choice 2026-12-16): once the portrait card scrolls away, a slim name-plate
   // banner (the shared heroPlate) with the four hero tabs sticks to the top on every hero tab.
   // Its tab buttons are real [data-tab] buttons, so the app's own tab handler does the switching.
@@ -746,13 +718,13 @@
     window.addEventListener('load',()=>sync(),{once:true});
     ux.heroSticky={sync,height:()=>shown?bar.offsetHeight:0,measure:()=>bar.offsetHeight};sync();
    }}
-  // Hero tabs are real routes, so Back and the Quick Buy link land on the tab you were using.
+  // Hero tabs are real routes, so Back and links land on the tab you were using.
   document.addEventListener('click',e=>{
     const t=e.target.closest?.('#profile [data-tab]');if(!t||!currentHero)return;
     const y=scrollY; // before the page is rebuilt: a shorter page would clamp it
     setTimeout(()=>{const want='#hero/'+currentHero.id+'/'+profileTab;if(location.hash!==want){
       // The page scrolls to the top when the address changes; put it back right after that, however late it comes.
-      window.addEventListener('hashchange',()=>scrollTo({top:y,left:0,behavior:'instant'}),{once:true});location.replace(want)}syncQuickBuy()});
+      window.addEventListener('hashchange',()=>scrollTo({top:y,left:0,behavior:'instant'}),{once:true});location.replace(want)}});
   },true);
   // A toast belongs to the page it came from.
   let toastPage=location.hash.split('/').slice(0,2).join('/');
@@ -829,7 +801,7 @@
   });
   function updateHome(){
     const recent=state.recent[0],primary=byId('home').querySelector('.hero-banner .primary');
-    if(primary&&recent&&H.has(recent)){primary.dataset.go='hero/'+recent+'/builds';primary.textContent='Continue: '+H.get(recent).name+' build'}else if(primary){primary.dataset.go='heroes';primary.textContent='Find a hero'}
+    if(primary&&recent&&H.has(recent)){primary.dataset.go='hero/'+recent+'/planner';primary.textContent='Continue: '+H.get(recent).name+' build'}else if(primary){primary.dataset.go='heroes';primary.textContent='Find a hero'}
     const draftLink=byId('home').querySelector('.hero-banner [data-go="draft"]');
     if(draftLink){draftLink.dataset.go='heroes';draftLink.textContent='Browse heroes'}
     const r=byId('recent');r.hidden=!state.recent.length;r.previousElementSibling.hidden=r.hidden;
@@ -908,16 +880,12 @@
   ux.pickHero=(selected,opener,callback,title,clearLabel)=>picker('hero',selected||'',callback,opener,title||'Choose hero',clearLabel);
   ux.chooseCompare=(id,opener,after)=>{const select=byId(id);if(!select)return;picker('hero',select.value,v=>{after?.(v);setSelect(select,v);syncPickers()},opener,id==='compareA'?'Choose first hero':'Choose second hero')};
   // No Swap heroes button on Compare (owner decision 2026-12-14): it only took up space.
-  function profileStyle(){
-    const sel=byId('profileStyle');if(sel)segments(sel,{hybrid:'Original',weapon:'Weapon',spirit:'Spirit',vitality:'Defensive'});
-  }
-  new MutationObserver(profileStyle).observe(byId('profileContent'),{childList:true});
   document.addEventListener('click',e=>{
     const b=e.target.closest('[data-ux-quick]');if(b){const h=H.get(b.dataset.uxQuick);if(h)quick(h,b)}
     queueMicrotask(()=>{syncPickers();if(!byId('home').hidden)updateHome()})
   });
-  window.addEventListener('hashchange',()=>{queueMicrotask(()=>{syncPickers();if(!byId('home').hidden)updateHome();if(!byId('heroes').hidden)ux.syncRosterMode();syncMobile();syncReading();syncResume();syncQuickBuy()})});
+  window.addEventListener('hashchange',()=>{queueMicrotask(()=>{syncPickers();if(!byId('home').hidden)updateHome();if(!byId('heroes').hidden)ux.syncRosterMode();syncMobile();syncReading();syncResume();})});
   // Redraw only the active route once, after installing the hooks.
   if(location.hash==='#weapons'){route()}else if(!byId('heroes').hidden)renderHeroes();else if(!byId('items').hidden)renderItems();else if(!byId('compare').hidden)compare();else if(!byId('home').hidden){home();updateHome()}
-  if(!byId('heroes').hidden)ux.syncRosterMode();profileStyle();syncMobile();syncReading();syncResume();syncQuickBuy();artRefresh()
+  if(!byId('heroes').hidden)ux.syncRosterMode();syncMobile();syncReading();syncResume();artRefresh()
 })();

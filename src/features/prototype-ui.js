@@ -66,6 +66,26 @@
   }
   const ink={'single shots':'single','bursts':'burst','full auto':'auto','spread':'spread','beam':'beam','splash':'splash'};
   const profile=document.getElementById('profileContent');
+  function playGuide(panel,h){
+    const guide=window.CompanionHowToPlay[h.id];
+    const move=(id,title,text)=>{
+      const ability=h.abilities.find(a=>a.id===id);
+      const row=make('li','vs-watch'),disc=make('span','vs-disc'),img=make('img');
+      img.alt='';img.dataset.art=abilityKey(h,ability);img.decoding='async';
+      disc.append(img);
+      const words=make('div','vs-words');
+      words.append(make('span','play-move',ability.name),make('b','',title));
+      if(text)words.append(make('span','vs-do',text));
+      row.append(disc,words);
+      return row;
+    };
+    const combo=make('ol','play-combo'),tips=make('ul','play-tips');
+    combo.setAttribute('aria-label','Combo');
+    tips.setAttribute('aria-label','Tips');
+    guide.combo.forEach(step=>combo.append(move(...step)));
+    guide.tips.forEach(tip=>tips.append(move(...tip)));
+    panel.append(make('h2','play-plan',guide.plan),combo,tips);
+  }
   function enhance(){
     if(!profile||!currentHero)return;
     profile.dataset.labTab=profileTab;
@@ -116,6 +136,7 @@
     if(favorite&&favorite.parentElement!==header)header.append(favorite);
     const panel=tabs.nextElementSibling;
     if(panel?.classList.contains('panel')){
+      if(profileTab==='play')playGuide(panel,h);
       if(profileTab==='abilities'){
         panel.classList.add('proto-ability-panel');
         const cards=make('div','proto-ability-cards');cards.setAttribute('role','list');cards.setAttribute('aria-label',h.name+' abilities');

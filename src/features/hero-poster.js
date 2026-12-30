@@ -48,7 +48,7 @@
     const inkRow = el('div', 'hp-stamps hp-stamps-copy'); inkRow.setAttribute('aria-hidden', 'true');
     head?.querySelectorAll('.proto-stamp').forEach(s => inkRow.append(s.cloneNode(true)));
     copy.append(inkRow);
-    // No Plan a build / Quick Buy buttons: the tabs right under the poster do that (owner, 2026-12-21).
+    // No Plan a build buttons: the tabs right under the poster do that (owner, 2026-12-21).
     const more = el('span', 'hp-more', 'Abilities and builds'); more.setAttribute('aria-hidden', 'true');
     // It looks like a button, so it works like one (playtest 2026-12-24).
     more.addEventListener('click', () => document.querySelector('#profile .tabbar')?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));

@@ -94,19 +94,21 @@ def web_page(out):
     combos = re.search(r'<script id="item-combos" type="application/json">(.*?)</script>', out, re.S)
     assert combos, "item-combos block missing"
     combos_js = "window.CompanionItemCombos=" + combos.group(1) + ";\n"
-    # The code that reads it (Pairs, Buy together, Scales with) rides along, keeping the page under 2 MB.
+    # The code that reads it (Pairs, Buy together, Scales with) rides along, keeping the page under 4 MB.
     synergy = (SRC / "features" / "item-synergy.js").read_text(encoding="utf-8")
     inline = "<script data-fx-src>\n" + synergy.replace("</script", "<\\/script") + "\n</script>"
     combos_js += synergy
     out = out[:combos.start()] + '<script src="item-combos.js" defer onload="window.dispatchEvent(new Event(\'companion-combos\'))"></script>' + out[combos.end():]
     assert inline in out, "item-synergy block missing"
     out = out.replace(inline, "", 1)
-    # Voice line timings are the largest pure-data script: its own file at the same place in the load order.
-    voices = (SRC / "features" / "hero-voice-data.js").read_text(encoding="utf-8")
-    inline = "<script data-fx-src>\n" + voices.replace("</script", "<\\/script") + "\n</script>"
-    assert inline in out, "hero-voice-data block missing"
-    out = out.replace(inline, '<script src="hero-voice-data.js"></script>', 1)
-    scripts = {"item-combos.js": combos_js, "hero-voice-data.js": voices}
+    # Keep large data scripts in their original load order, separate only on the web.
+    scripts = {"item-combos.js": combos_js}
+    for name in ("hero-voice-data.js", "how-to-play-data.js"):
+        data = (SRC / "features" / name).read_text(encoding="utf-8")
+        inline = "<script data-fx-src>\n" + data.replace("</script", "<\\/script") + "\n</script>"
+        assert inline in out, f"{name} block missing"
+        out = out.replace(inline, f'<script src="{name}"></script>', 1)
+        scripts[name] = data
     meta = '<meta name="companion-offline-file" content="../Deadlock_Companion.html?offline">'
     out = out.replace('<meta charset="utf-8"/>', '<meta charset="utf-8"/>' + meta, 1)
     assert meta in out

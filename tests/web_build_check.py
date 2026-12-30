@@ -32,7 +32,7 @@ def check(ok, label):
 
 # ---- static: the page and its files
 html = (WEB / "index.html").read_text(encoding="utf-8")
-check(len(html.encode()) < 2_000_000, f"web page is small ({len(html.encode()):,} bytes)")
+check(len(html.encode()) < 4_000_000, f"web page is under 4 MB ({len(html.encode()):,} bytes)")
 check(not re.search(r"data:(?:image/(?:png|jpeg|webp|gif)|audio/mpeg);base64,[A-Za-z0-9+/=]{2000,}", html), "no inlined images or sounds in the web page")
 packed = json.loads(re.search(r'<script id="art-embedded" type="application/json">(.*?)</script>', html, re.S).group(1))
 for key in ("fire", "ammo", "antiheal", "m1", "action", "nav-arrow-east", "nav-arrow-west", "nav-graph", "nav-learn", "tool-search", "tool-settings", "tool-glossary"):

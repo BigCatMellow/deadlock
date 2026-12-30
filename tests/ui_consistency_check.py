@@ -35,12 +35,12 @@ with sync_playwright() as p:
         check(page.locator("#ux-item-filters .ux-dialog-footer button", has_text="Cancel").count() == 0, f"{tag} item filters have no Cancel (like hero filters)")
         page.keyboard.press("Escape")
         check(page.locator("#itemFilterToggle").inner_text().strip().lower() == "filters (1)", f"{tag} closing with Escape keeps the filter")
-        # Item details: the Builds details card has a Details button that opens the item dialog.
-        page.goto(HTML + "#hero/haze/builds")
-        page.locator(".mb-root").wait_for()
-        page.locator("#profile button[data-item]").first.click()
+        # Item details: an item's details card has a Details button that opens the item dialog.
+        page.goto(HTML + "#hero/haze/overview")
+        page.locator(".vs-panel").wait_for()
+        page.locator("#profile .vs-panel button[data-item]").first.click()
         page.locator("#companion-item-tooltip .tip-details").click()
-        check(page.evaluate("document.getElementById('itemDialog').open"), f"{tag} Builds item card has Details, opening the item dialog")
+        check(page.evaluate("document.getElementById('itemDialog').open"), f"{tag} an item card has Details, opening the item dialog")
         page.keyboard.press("Escape")
         # Hero pickers: Compare uses the same tiles, favorites first, with stars; pick in cream.
         page.goto(HTML + "#compare")

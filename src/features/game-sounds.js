@@ -164,8 +164,8 @@
   const heroLines = id => Object.keys(data()).filter(k => k.startsWith('hero.' + id + '.'));
   const itemColor = name => (typeof I !== 'undefined' && I.get(name)?.color) || '';
 
-  // Marking an item owned: the shop's buy sound for its category.
-  document.addEventListener('companion:owned', e => { if (e.detail?.owned) play('own.' + itemColor(e.detail.name)); });
+  // Adding an item to your build: the shop's buy sound for its category.
+  document.addEventListener('companion:added', e => play('own.' + itemColor(e.detail.name)));
   document.addEventListener('click', e => {
     const t = e.target instanceof Element ? e.target : null; if (!t) return;
     // Confirming Reset match.

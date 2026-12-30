@@ -9,7 +9,7 @@ import re
 import os
 
 HTML = (Path(__file__).resolve().parents[1] / "dist" / "Deadlock_Companion.html").as_uri()
-ROUTES = ["home", "heroes", "weapons", "hero/wraith", "hero/wraith/builds", "items", "compare", "tracker", "learn"]
+ROUTES = ["home", "heroes", "weapons", "hero/wraith", "hero/wraith/planner", "items", "compare", "tracker", "learn"]
 
 # The colour behind the page you are on: the strip of worn paper (paper-strip.js), or the plain block without it.
 PAPER = """e => { const face = e.closest("nav").querySelector(".paper-slip:not([hidden]) .face");
@@ -250,7 +250,7 @@ with sync_playwright() as p:
         assert card.locator(".ux-mix [style]").count() == 3
         assert card.locator(".ux-card-portrait img").get_attribute("data-art") == "roster:hero:wraith"
         assert card.locator(".ux-card-name").evaluate("(e)=>getComputedStyle(e).textTransform") == "uppercase"
-        # No Quick view / Quick Buy buttons on gallery cards (owner, 2026-12-21); the card is in the hero's colour.
+        # No Quick view / Build buttons on gallery cards (owner, 2026-12-21); the card is in the hero's colour.
         assert card.locator(".ux-hero-actions").count() == 0
         assert card.evaluate("(e)=>e.classList.contains('has-accent')")
         assert card.locator(".star").bounding_box()["width"] >= 44
@@ -293,7 +293,7 @@ with sync_playwright() as p:
         # became part of Builds; Overview is last).
         page.wait_for_function("profileTab === 'abilities'")
         # Four tabs since the Build planner moved into the hero page (owner decision 2026-12-16).
-        assert page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button").evaluate_all("bs => bs.map(b => b.dataset.tab)") == ["abilities","planner","builds","overview"]
+        assert page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button").evaluate_all("bs => bs.map(b => b.dataset.tab)") == ["abilities","play","planner","overview"]
         assert page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button[aria-pressed='true']").get_attribute("data-tab") == "abilities"
         assert len(set(round(b["y"]) for b in [page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button").nth(i).bounding_box() for i in range(4)])) == 1
         # The tabs share the full width equally.
@@ -301,10 +301,10 @@ with sync_playwright() as p:
         boxes = [page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button").nth(i).bounding_box() for i in range(4)]
         widths = [b["width"] for b in boxes]
         # The hero-colour theme spaces the tabs apart, so measure the span, not the sum.
-        span = boxes[3]["x"] + boxes[3]["width"] - boxes[0]["x"]
+        span = boxes[-1]["x"] + boxes[-1]["width"] - boxes[0]["x"]
         assert max(widths) - min(widths) < 1.5 and span > bar["width"] - 8, (widths, bar)
-        page.evaluate("go('hero/wraith/builds')")
-        page.locator(".mb-root").wait_for()
+        page.evaluate("go('hero/wraith/planner')")
+        page.locator(".bp-root").wait_for()
         assert page.locator("#profile .profile-head .hero-art img").get_attribute("data-art") == "profile:wraith"
         page.evaluate("go('hero/wraith')")
         page.locator("#profile .profile-illustration").wait_for(state="attached")
@@ -313,7 +313,7 @@ with sync_playwright() as p:
         for artwork in (False, True):
             page.evaluate("enabled=>artSet(enabled)", artwork)
             sizes = []
-            for tab in ("abilities", "builds", "overview"):
+            for tab in ("abilities", "planner", "overview"):
                 page.evaluate("tab=>go('hero/wraith/'+tab)", tab)
                 page.wait_for_function("tab=>currentHero?.id==='wraith' && profileTab===tab", arg=tab)
                 header = page.locator("#profile .profile-head.proto-profile")
@@ -858,35 +858,20 @@ with sync_playwright() as p:
         page.evaluate("go('draft')")
         page.wait_for_function("location.hash==='#heroes' && !document.getElementById('heroes').hidden")
         assert not page.locator("#draft").is_visible()
-        # Quick Buy is the in-match view (owner decisions 2026-12-14/15: one Buy next with a solid
-        # Bought button, Then row, Bought shelf). tests/lab_overhaul_check.py covers it in depth;
-        # this keeps the routing, data and backup contract.
-        page.evaluate("go('hero/wraith/builds')")
-        next_name = page.locator(".lab-im-next .lab-im-name")
-        expect(next_name).to_have_text("Rapid Rounds")
-        assert page.locator(".lab-im-tile").count() >= 3
-        assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
-        # Old Counters links land on Quick Buy; Overview keeps the hero's tip against opponents.
-        page.evaluate("go('hero/wraith/counters')")
-        page.wait_for_function("profileTab==='builds'")
-        assert page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) [data-tab='counters']").count() == 0
+        # Playing a match is the Match App's job (owner, 2026-12-29): old Quick Buy and Counters links open the Build tab,
+        # and what was stored before (lists, bought marks) stays and travels with backups.
+        for old in ("builds", "counters"):
+            page.evaluate("t=>go('hero/wraith/'+t)", old)
+            page.wait_for_function("location.hash==='#hero/wraith/planner' && profileTab==='planner'")
+        assert page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) [data-tab='builds'],#profile .tabbar:not(.lab-hero-sticky-tabs) [data-tab='counters']").count() == 0
         page.evaluate("go('hero/wraith/overview')")
         page.wait_for_function("profileTab==='overview'")
         assert page.locator("#profile h2", has_text="struggles").is_visible()
-        page.evaluate("go('hero/wraith/builds')")
-        expect(next_name).to_have_text("Rapid Rounds")
-        # Add an item from More, then mark the next buy bought.
-        page.locator(".lab-im-more-panel > summary").click()
-        page.locator(".qb-add > summary").click()
-        page.get_by_role("searchbox", name="Search Quick Buy items").fill("Extra Health")
-        page.get_by_role("button", name="Queue Extra Health", exact=True).click()
-        expect(next_name).to_have_text("Extra Health")
-        bought = page.locator(".lab-im-bought-main") if width >= 760 else page.locator(".lab-im-bought-dock")
-        bought.click()
-        page.wait_for_function("(companionMatchData.get().wraith || []).includes('Extra Health')")
-        expect(next_name).to_have_text("Rapid Rounds")
-        bought.click()
-        page.wait_for_function("(companionMatchData.get().wraith || []).includes('Rapid Rounds')")
+        page.evaluate("companionMatchData.set({wraith:['Rapid Rounds']},{wraith:['Extra Health','Rapid Rounds']})")
+        page.evaluate("CompanionQuickBuy.add(H.get('wraith'),'Burst Fire')")
+        page.evaluate("go('hero/wraith/planner')")
+        expect(page.locator(".bp-order-list [data-bp-name]")).to_have_count(3)
+        assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
         page.evaluate("artSet(false)")
         backup = page.evaluate("CompanionUX.exportData()")
         assert backup["version"] == 4 and "rapid-rounds" in backup["extras"]["matchBuild"]["wraith"]
@@ -966,30 +951,8 @@ with sync_playwright() as p:
         page.locator(".fx-toast").filter(has_text="Playtest deleted").get_by_role("button", name="Undo").click()
         assert page.evaluate("state.trials.length") == 1
         page.locator(".pol-rank").wait_for()
-        page.evaluate("go('hero/wraith/builds')")
-        # In the in-match view Reset match sits under the Bought shelf and shows only once something is bought.
-        if page.locator("[data-match-reset]").count() == 0:
-            (page.locator(".lab-im-bought-main") if width >= 760 else page.locator(".lab-im-bought-dock")).click()
-        page.locator("[data-match-reset]").wait_for()
-        marks_before_reset = page.evaluate("companionMatchData.get().wraith || []")
-        assert marks_before_reset
-        page.locator("[data-match-reset]").click()
-        dialog = page.locator(".pol-confirm")
-        dialog.wait_for(state="visible")
-        assert dialog.locator(".pol-c-no").evaluate("e => e === document.activeElement")
-        page.keyboard.press("Escape")
-        # A native dialog becomes hidden before its queued close event settles.
-        dialog.wait_for(state="detached")
-        assert not page.locator("[data-match-reset]").is_disabled()
-        assert page.evaluate("companionMatchData.get().wraith || []") == marks_before_reset
-        page.locator("[data-match-reset]").click()
-        dialog.get_by_role("button", name="Reset match", exact=True).click()
-        # Wait for the asynchronous confirmation and resulting rerender, not just the click.
-        dialog.wait_for(state="detached")
-        expect(page.locator("[data-match-reset]:not([disabled])")).to_have_count(0)
-        assert page.evaluate("companionMatchData.get().wraith || []") == []
-        # Planner decisions are separate from purchases until sent to Quick Buy.
-        # The Build planner is the hero's Build tab (owner decision 2026-12-16).
+        # The Build planner is the hero's Build tab (owner decision 2026-12-16). Start it on the guide's list.
+        page.evaluate("companionMatchData.set({},{});CompanionBuildPlanner.restore({})")
         page.evaluate("go('hero/wraith/planner')")
         planner = page.locator(".bp-root")
         shop = planner.locator(".bp-shop")
@@ -1096,9 +1059,9 @@ with sync_playwright() as p:
                 el.querySelector('.bp-order').getBoundingClientRect().right""")
         assert page.evaluate("companionMatchData.get().wraith || []") == []
         planner.get_by_role("button", name="Save for match").click()
-        page.evaluate("go('hero/wraith/builds')")
+        expect(planner.locator(".mb-link.is-ready")).to_be_visible()
+        page.evaluate("go('hero/wraith/overview')")
         expect(page.locator(".ux-rel-panel")).to_have_count(0)
-        expect(page.locator(".lab-im-next .lab-im-name")).to_have_text("Rapid Rounds")
         assert page.evaluate("companionMatchData.backupQueue().wraith") == ["rapid-rounds", "extra-charge"]
         # Planner drafts and saved builds travel with Export / Import.
         page.evaluate("go('hero/wraith/planner')")
@@ -1109,14 +1072,14 @@ with sync_playwright() as p:
         assert planner_backup["extras"]["buildPlanner"]["wraith"]["builds"] == [
             {"name": "Backup test", "items": ["rapid-rounds", "extra-charge"]}]
         page.evaluate("CompanionBuildPlanner.restore({})")
-        page.evaluate("go('hero/wraith/builds')")
+        page.evaluate("go('hero/wraith/overview')")
         page.evaluate("go('hero/wraith/planner')")
         expect(planner.locator(".bp-build")).to_have_count(0)
         page.evaluate("(b)=>{CompanionUX.validateBackup(b);CompanionUX.restoreExtras(b)}", planner_backup)
-        page.evaluate("go('hero/wraith/builds')")
+        page.evaluate("go('hero/wraith/overview')")
         page.evaluate("go('hero/wraith/planner')")
         expect(planner.locator(".bp-build")).to_have_count(1)
-        page.evaluate("go('hero/wraith/builds')")
+        page.evaluate("go('hero/wraith/overview')")
         assert page.evaluate("CompanionThreats.team") == ["kelvin"]
         page.evaluate("document.getElementById('exportData').click()")
         page.locator(".fx-telegram").wait_for(state="visible")
