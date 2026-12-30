@@ -6,7 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
-| 2026-12-29 | Aim Coach targets | Keep it feeling like a shooting range: character cutouts on dirty-white paper with rough edges, different characters moving around, and floating orbs | aim-coach/range.js |
+| 2026-12-29 | Aim Coach targets | Keep it feeling like a shooting range: character cutouts on dirty-white paper with rough edges, different characters moving around, and floating orbs. No ammo or reloading | aim-coach/range.js, aim-coach/engine.js |
 | 2026-12-29 | Quick Buy moved out | Playing a match is the Match App's job, so the Companion has no Quick Buy tab: no Buy next, Bought, Skip or Reset match, and no bought marks elsewhere. This replaces the older Quick Buy rows below. Hero tabs: Abilities, How to play, Build, Overview. Quick build sits on Build. "Buy next" became "Add to build", "New match" became "Plan a match". Old links open Build. Stored lists and bought marks are kept, also in backups | docs/match-app-link.md |
 | 2026-12-29 | Hosted page size | Owner raised the limit to 4 MB. Keep code and data in the page when simpler and split out large assets such as pictures, sounds and voices. Keep the check against inlined sounds. | tests/check.py and tests/web_build_check.py |
 | 2026-12-29 | Hero pages | How to play follows Abilities. The Companion teaches the plan, combo and eight tips with ability pictures and move names. Keep Quick Buy in place. | docs/how-to-play.md |

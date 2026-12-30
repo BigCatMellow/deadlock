@@ -218,9 +218,9 @@ window.E = (() => {
     const d = SC[id];
     p = Object.assign({ size: 1, speed: 1, adaptive: false, sensMult: 1, distMul: 1, vary: false }, p || {});
     cam.yaw = 0; cam.pitch = 0; lastYaw = 0; down = false;
-    const g = S.gun || { dmg: 20, pellets: 1, cycle: 0.2, burst: 1, ibt: 0, clip: 20, reload: 2, speed: 600, grav: 0.5, spread: 0.3, crit: 1.6, critEnd: 1.6, fs: 20, fe: 50, fscale: 0.3, pen: 0.2, pdecay: 2 };
+    const g = S.gun || { dmg: 20, pellets: 1, cycle: 0.2, burst: 1, ibt: 0, speed: 600, grav: 0.5, spread: 0.3, crit: 1.6, critEnd: 1.6, fs: 20, fe: 50, fscale: 0.3, pen: 0.2, pdecay: 2 };
     R = { d, p, g, c: 0, pre: 1.2, tid: 0, targets: [], recs: [], kills: [], hits: 0, miss: 0, shots: 0, shotHit: 0, pelHit: 0, pelHead: 0, dmg: 0, to: 0, fs: 0, paused: false, bul: [], shotId: 0, hitIds: new Set(),
-      fire: { ammo: g.clip, next: 0, reload: 0, burst: 0, pen: 0 },
+      fire: { next: 0, burst: 0, pen: 0 },
       dur: p.dur || d.dur || 0, count: p.count || d.count || 0, tk: { t: 0, on: 0, err: 0, lag: 0, lagT: 0, rev: [], fireT: 0, onFire: 0 }, win: { t: 0, on: 0 }, pend: null };
     newSeg(); d.init(R);
   }
@@ -272,7 +272,7 @@ window.E = (() => {
   function fireShot() {
     const g = R.g, f = R.fire;
     basis();
-    const id = ++R.shotId; R.shots++; f.ammo--;
+    const id = ++R.shotId; R.shots++;
     let enter = null, inside = false;
     for (const t of R.targets) if (!t.noAcq && rayHit(t)) { inside = true; break; }
     if (inside && R.seg.inside) enter = R.seg.enter;
@@ -289,7 +289,6 @@ window.E = (() => {
       let near = 1e9; for (const t of R.targets) if (!t.noAcq) near = Math.min(near, angTo(t) / angR(t));
       if (near < 1e9) { R.seg.nd.push(near); R.seg.miss++; }
     }
-    if (f.ammo <= 0) { f.reload = R.c + g.reload; f.burst = 0; return; }
     if (g.burst > 1) { f.burst = f.burst > 0 ? f.burst - 1 : g.burst - 1; f.next = R.c + (f.burst > 0 ? Math.max(0.03, g.ibt) : g.cycle); }
     else f.next = R.c + g.cycle;
   }
@@ -366,8 +365,7 @@ window.E = (() => {
     if (ins && !s.inside) { s.inside = true; s.enter = R.c; } else if (!ins && s.inside) { s.inside = false; s.pass++; }
     // gun
     f.pen = Math.max(0, f.pen - (R.g.pdecay || 2) * dt);
-    if (f.reload && R.c >= f.reload) { f.reload = 0; f.ammo = R.g.clip; }
-    if (!f.reload && f.ammo > 0 && R.c >= f.next && (down || f.burst > 0)) fireShot();
+    if (R.c >= f.next && (down || f.burst > 0)) fireShot();
     stepBullets(dt); if (!R) return;
     if (R.d.tick) R.d.tick(R, dt);
     if (!R) return;
@@ -491,8 +489,6 @@ window.E = (() => {
       ctx.strokeStyle = 'rgba(240,220,168,.55)'; ctx.lineWidth = dpr;
       for (const b of R.bul) { const a = proj(b.p), c = proj(addv(b.p, b.v, -0.012)); if (a && c) { ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(a[0], a[1]); ctx.stroke(); } }
       if (R.pre > 0) text('Ready', W2, H2 - 70 * dpr, 40, '#f1e4c8', 1);
-      const f = R.fire;
-      text(f.reload ? 'Reloading' : `${f.ammo} / ${R.g.clip}`, W - 30 * dpr, H - 40 * dpr, 26, f.reload ? '#f0a35c' : f.ammo <= R.g.clip * 0.25 ? '#f0a35c' : '#f1e4c8', 1, 'right');
       if (R.lane) text(`Souls ${R.lane.secured}  ·  lost ${R.lane.lost}`, 30 * dpr, H - 40 * dpr, 18, '#bca477', 1, 'left');
     }
     fx = fx.filter(f => t - f.c < (f.k === 'pop' ? 0.25 : f.k === 'fall' ? 0.35 : 0.6));
@@ -572,7 +568,6 @@ window.E = (() => {
       if (R.d.id === 'reaction' && !R.targets.length) { R.fs++; tone(140, 0.08, 0.05); }
     });
     document.addEventListener('mouseup', e => { if (e.button === 0) down = false; });
-    document.addEventListener('keydown', e => { if (locked() && R && (e.key === 'r' || e.key === 'R') && !R.fire.reload && R.fire.ammo < R.g.clip) { R.fire.reload = R.c + R.g.reload; R.fire.burst = 0; } });
     document.addEventListener('mousemove', e => {
       if (!locked()) return;
       if (skip > 0) { skip--; return; }

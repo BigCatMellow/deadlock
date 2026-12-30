@@ -29,7 +29,7 @@ Habits measured: sliding through targets, too many corrections, overshooting, st
 
 Other parts:
 
-- **Heroes and guns** (`heroes.json`): every hero's gun from the community Deadlock API snapshot of 17 Dec 2026.
+- **Heroes and guns** (`heroes.json`): every hero's gun from the community Deadlock API snapshot of 17 Dec 2026. Unlimited ammo, no reloading.
 - **Paper targets** (`range.js`): enemies are torn paper sheets on a stake, and bullets leave holes. Looks only: the printed red ring and dashed outline are the real hit areas, unchanged. 26 upright heroes have a sheet. A plain figure shows until the pictures load.
 - **Shooting range**: mixed paper heroes and floating orbs. It does not feed the sens tuner, the habits or the flick statistics.
 - **Free play**: any drill; still watched for habits and slips.
