@@ -72,33 +72,103 @@ with sync_playwright() as p:
           const T = CompanionSplash.TIMING; anims.forEach(a => { a.pause(); a.currentTime = T.hold + 420; });
           const g = (s, p) => getComputedStyle(q(s))[p];
           const out = {tag: +g('.dc-splash-tag', 'opacity'), clip: g('.dc-splash-word', 'clipPath'), emblem: +g('.dc-splash-emblem', 'opacity'), card: +getComputedStyle(r).opacity};
-          // Later in the exit the emblem swells past the edges of the screen as it fades.
-          anims.forEach(a => { a.currentTime = T.hold + 1250; });
+          anims.forEach(a => { a.currentTime = T.hold + 1500; });
           const eb = q('.dc-splash-emblem').getBoundingClientRect();
-          out.swell = {covers: eb.left < 0 && eb.top < 0 && eb.right > innerWidth && eb.bottom > innerHeight, opacity: +g('.dc-splash-emblem', 'opacity')};
-          // When the logo is gone the card is still fully up (plain dark); then the site fades in.
-          anims.forEach(a => { a.currentTime = T.hold + 1455; });
-          out.gone = {emblem: +g('.dc-splash-emblem', 'opacity'), scene: +g('.dc-splash-scene', 'opacity'), card: +getComputedStyle(r).opacity};
+          const eye = document.querySelector('[data-fx="scene-ritual"]').getBoundingClientRect();
+          const city = document.querySelector('[data-fx="city-welcome"]');
+          out.distance = Math.hypot(eb.left+eb.width/2-eye.left-eye.width/2,eb.top+eb.height/2-eye.top);
+          out.continuous = city.src === q('.dc-splash-scene img').src && +g('.dc-splash-scene','opacity') > .99;
           anims.forEach(a => { a.currentTime = T.hold + 1700; });
           out.reveal = +getComputedStyle(r).opacity;
           anims.forEach(a => a.play()); return out; }""")
         left = float(mid["clip"].split("inset(")[1].split(")")[0].split()[3].rstrip("%")) if "inset(" in mid["clip"] else 0
         check(mid["tag"] < 0.05 and left > 5 and mid["emblem"] > 0.95 and mid["card"] > 0.95, f"{tag} exit runs in reverse: tag, then wordmark erasing left to right, emblem and card still in ({mid})")
-        check(mid["gone"]["emblem"] < 0.02 and mid["gone"]["scene"] < 0.02 and mid["gone"]["card"] > 0.98 and 0.1 < mid["reveal"] < 0.9, f"{tag} the site fades in only after the logo is gone ({mid['gone']}, {mid['reveal']:.2f})")
-        check(mid["swell"]["covers"] and 0.05 < mid["swell"]["opacity"] < 0.9, f"{tag} the emblem fills the screen as it fades ({mid['swell']})")
+        check(mid["distance"] < 5, f"{tag} wheel reaches the banner eye ({mid['distance']:.1f}px)")
+        check(mid["continuous"] and 0.1 < mid["reveal"] < 0.9, f"{tag} city continues into Home")
         ended(page)
         page.wait_for_timeout(100)
         state = page.evaluate("[document.querySelectorAll('.dc-splash').length, window.__splash.at(-1), location.hash]")
         check(state[0] == 0 and state[1]["reason"] == "complete" and state[1]["elapsed"] < 5400, f"{tag} splash removes itself after the sequence ({state[1]})")
+        portraits = page.evaluate("""() => {
+          const home = document.querySelector('#home .hero-banner');
+          const images = [...home.querySelectorAll('[data-portrait].ready')];
+          const banner = home.getBoundingClientRect();
+          return images.length===2 && images.every(img=>{
+            const r=img.parentElement.getBoundingClientRect();
+            return img.naturalWidth===1024 && +getComputedStyle(img.parentElement).opacity===1 && img.height >= 2*r.height &&
+              r.left>=banner.left && r.right<=banner.right && r.top>=banner.top && r.bottom<=banner.bottom;
+          });
+        }""")
+        check(portraits, f"{tag} both V3 figures stay on the Home banner")
+        rooms = page.evaluate("""() => {
+          const home = document.querySelector('#home .hero-banner');
+          const title = home.querySelector('.home-title-main');
+          const bounds = home.getBoundingClientRect();
+          const text = title.getBoundingClientRect();
+          return ['blue','amber'].every(key => {
+            const room = home.querySelector('[data-room="'+key+'"].ready');
+            return room?.naturalWidth && +getComputedStyle(room).opacity===1 &&
+              getComputedStyle(room).maskImage!=='none' && title.querySelector('.apple-'+key);
+          }) && text.top > bounds.top + bounds.height/2 && text.bottom <= bounds.bottom &&
+            text.left >= bounds.left && text.right <= bounds.right;
+        }""")
+        check(rooms, f"{tag} both throne rooms blend behind the lower split title")
         check(state[2] == "#home", f"{tag} routing untouched")
         check(not errors, f"{tag} no console errors {errors[:2]}")
+        ctx.close()
+
+    # Seek only the startup layer so a slow machine cannot miss the handoff.
+    for width,height in [(1440,900),(390,844)]:
+        ctx,page,errors = page_for(browser,width,height)
+        page.goto(HTML + "#home")
+        page.wait_for_function("window.__splash.some(d=>d.phase==='start')", timeout=4000)
+        pair = page.evaluate("""() => {
+          const root = document.querySelector('.dc-splash');
+          const anims = root.getAnimations({subtree:true});
+          const seek = ms => anims.forEach(a => {a.pause();a.currentTime=ms});
+          const cards = [...root.querySelectorAll('.dc-patron-card')];
+          if (cards.length !== 2) return false;
+          for (const [i,expected] of ['Archmother','Hidden King'].entries()) {
+            const portrait = cards[i].querySelector('.dc-patron-close');
+            seek(530 + i*1800);
+            const effects = cards[i].querySelectorAll(i ? '.dc-patron-cut' : '.dc-patron-facet');
+            if (!effects.length || ![...effects].some(n => +getComputedStyle(n).opacity > .5)) return false;
+            const entrance = portrait.getBoundingClientRect().height;
+            seek(1360 + i*1800);
+            if (portrait.getBoundingClientRect().height < 1.5 * entrance) return false;
+            const name = cards[i].querySelector('.dc-patron-name');
+            const rect = name.getBoundingClientRect();
+            const script = name.querySelector('img');
+            if ([...effects].some(n => +getComputedStyle(n).opacity > 0) ||
+                script?.alt !== expected || +getComputedStyle(script).opacity !== 1 || script.naturalWidth !== 2735 ||
+                rect.top < 0 || rect.bottom > innerHeight ||
+                rect.left < 0 || rect.right > innerWidth || +getComputedStyle(cards[i]).opacity < .99 ||
+                +getComputedStyle(name).opacity < .99) return false;
+          }
+          seek(4400);
+          if (cards.some(card => +getComputedStyle(card).opacity > 0)) return false;
+          const patrons = [...root.querySelectorAll('.dc-patron')];
+          const visible = patrons.every(p => {
+            const b = p.getBoundingClientRect();
+            return p.firstChild.naturalWidth === 1024 && b.left>=0 && b.right<=innerWidth &&
+              b.top>=0 && b.bottom<=innerHeight && +getComputedStyle(p).opacity>.95;
+          });
+          seek(CompanionSplash.TIMING.hold+CompanionSplash.TIMING.patronExtra+1480);
+          const aligned = patrons.every(p => {
+            const dest = document.querySelector('[data-portrait="'+p.dataset.side+'"]').parentElement.getBoundingClientRect();
+            const b = p.getBoundingClientRect();
+            return Math.hypot(b.x+b.width/2-dest.x-dest.width/2,b.y+b.height/2-dest.y-dest.height/2)<5;
+          });
+          return patrons.length===2 && visible && aligned;
+        }""")
+        check(pair and not errors, f"[{width}] both V3 Patrons appear and reach matching banner portraits {errors[:2]}")
         ctx.close()
 
     # A tap skips straight away and the tap does not reach the page underneath.
     ctx, page, errors = page_for(browser, 1280, 800, favorites=[])
     page.goto(HTML + "#home")
     page.wait_for_function("window.__splash.some(d=>d.phase==='start')", timeout=4000)
-    check(page.locator(".dc-splash.is-solo").count() == 1 and page.locator(".dc-splash-art").count() == 0, "centered title without a character by default")
+    check(page.locator(".dc-splash.is-solo").count() == 1 and page.locator(".dc-splash-art").count() == 0, "centered title with optional hero off by default")
     page.mouse.click(640, 400)
     ended(page, 2000)
     end = page.evaluate("window.__splash.at(-1)")
@@ -110,6 +180,7 @@ with sync_playwright() as p:
     ctx, page, errors = page_for(browser, 1280, 800)
     page.goto(HTML + "#home")
     page.wait_for_function("window.__splash.some(d=>d.phase==='start')", timeout=4000)
+    page.wait_for_timeout(2500)  # Skip during the Hidden King card.
     page.keyboard.press("Space")
     ended(page, 2000)
     check(page.evaluate("window.__splash.at(-1).reason") == "key", "a key press skips the splash")

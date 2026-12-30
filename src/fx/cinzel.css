@@ -1,0 +1,101 @@
+/* Cinzel ExtraBold, Google Fonts subset for WELCOME TO THE CURSED APPLE
+Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face{
+  font-family:"Cinzel Banner";
+  font-weight:800;
+  font-display:swap;
+  src:url(data:font/ttf;base64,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) format("truetype");
+}

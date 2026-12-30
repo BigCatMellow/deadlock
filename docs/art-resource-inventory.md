@@ -1,5 +1,25 @@
 # Deadlock art resource inventory
 
+## Patron artwork (2026-12-29)
+
+The [Patron manifest](wiki/art/patrons/manifest.json) records the source, paths and checksums for four transparent PNGs decoded from the installed game with ValveResourceFormat. These are for static Companion reference pages. All artwork belongs to Valve under the [noncommercial fan project terms](https://store.steampowered.com/subscriber_agreement/#2).
+
+| Patron | Portrait (285 x 285) | White wordmark (2735 x 870) |
+| --- | --- | --- |
+| Archmother | [Portrait](wiki/art/patrons/archmother-portrait.png) | [Wordmark](wiki/art/patrons/archmother-wordmark.png) |
+| Hidden King | [Portrait](wiki/art/patrons/hidden-king-portrait.png) | [Wordmark](wiki/art/patrons/hidden-king-wordmark.png) |
+
+### Full-body fan illustrations
+
+[Archmother](wiki/art/patrons/archmother-fullbody.png) and [Hidden King](wiki/art/patrons/hidden-king-fullbody.png) are AI-assisted reconstructions for static reference. Each transparent PNG shows the floating figure without the shrine. Proportions come from views of the installed Valve models. The portraits and [Archmother](https://deadlock.wiki/Archmother) and [Hidden King](https://deadlock.wiki/Hidden_King) screenshots informed the faces, poses and colors. The manifest lists these separately from the original Valve artwork.
+
+The second versions of [Archmother](wiki/art/patrons/archmother-fullbody-v2.png) and [Hidden King](wiki/art/patrons/hidden-king-fullbody-v2.png) also use three textured views of each idle model from the [Deadlock API model index](https://api.deadlock-api.com/v1/assets/models). Both versions remain available as separate static illustrations.
+
+[Hidden King V3](wiki/art/patrons/hidden-king-fullbody-v3.png) keeps the painted finish of V2 and follows the [in-game screenshot](https://cdn.deadlock.wiki/Hidden_King_model.png) for the shadowed torso, collar and hand placement.
+
+[Archmother V3](wiki/art/patrons/archmother-fullbody-v3.png) uses the [in-game projection](https://cdn.deadlock.wiki/Archmother_model.png) for her frontal pose and pale blue lighting. Her robe remains more opaque in the standalone illustration. Both V3 PNGs match the owner uploads used in the startup sequence.
+
+
 ## Local guide artwork — acquisition result, 2026-12-08
 
 The selected game images are now stored in [docs/wiki/art/game](wiki/art/game/README.md), with a [machine-readable manifest](wiki/art/game/manifest.json). This is a guide-specific collection, not a standalone game asset dump. Valve retains ownership of game artwork; the owner-approved noncommercial fan-project policy applies. The manifest records source URL, attribution, dimensions, byte count, SHA-256, and missing entries. Community-delivered files also record the contributor source and terms.
