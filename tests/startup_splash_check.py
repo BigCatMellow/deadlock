@@ -100,19 +100,17 @@ with sync_playwright() as p:
           });
         }""")
         check(portraits, f"{tag} both V3 figures stay on the Home banner")
-        rooms = page.evaluate("""() => {
+        skyline = page.evaluate("""() => {
           const home = document.querySelector('#home .hero-banner');
           const title = home.querySelector('.home-title-main');
           const bounds = home.getBoundingClientRect();
           const text = title.getBoundingClientRect();
-          return ['blue','amber'].every(key => {
-            const room = home.querySelector('[data-room="'+key+'"].ready');
-            return room?.naturalWidth && +getComputedStyle(room).opacity===1 &&
-              getComputedStyle(room).maskImage!=='none' && title.querySelector('.apple-'+key);
-          }) && text.top > bounds.top + bounds.height/2 && text.bottom <= bounds.bottom &&
+          const city = home.querySelector('[data-fx="city-skyline"].ready');
+          return city?.naturalWidth && +getComputedStyle(city).opacity===1 &&
+            getComputedStyle(home.querySelector('.home-title-card'),'::after').visibility==='hidden' && text.top > bounds.top + bounds.height/2 && text.bottom <= bounds.bottom &&
             text.left >= bounds.left && text.right <= bounds.right;
         }""")
-        check(rooms, f"{tag} both throne rooms blend behind the lower split title")
+        check(skyline, f"{tag} the skyline fills the banner behind the lower title, without the eye")
         check(state[2] == "#home", f"{tag} routing untouched")
         check(not errors, f"{tag} no console errors {errors[:2]}")
         ctx.close()
