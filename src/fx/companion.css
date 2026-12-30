@@ -1369,6 +1369,13 @@ html.art-disabled :is(#items,.bp-shopview) .ux-shop-tile.is-flipped .ux-shop-bac
   position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;
   object-position:46% 37%;opacity:0;pointer-events:none;filter:saturate(.9) brightness(.86);
 }
+#home [data-fx="city-banner-piece"]{position:absolute;pointer-events:none;opacity:0;max-width:none}
+#home [data-piece^="frame-"]{
+  --piece:.95;z-index:0;top:0;left:0;height:100%;width:min(26%,300px);object-fit:cover;object-position:left center;
+  mix-blend-mode:screen;mask:linear-gradient(90deg,black 35%,transparent);
+}
+#home [data-piece="frame-hidden-king"]{left:auto;right:0;object-position:right center;mask:linear-gradient(270deg,black 35%,transparent)}
+#home [data-piece="sigil"]{--piece:.3;top:0;left:50%;translate:-50% -50%;width:min(27cqi,310px);aspect-ratio:1;z-index:-2}
 #home .hero-banner:has([data-fx="city-skyline"].ready){
   & [data-fx="city-skyline"]{opacity:1}
   & [data-fx="scene-rays"]{display:none}
@@ -1379,33 +1386,34 @@ html.art-disabled :is(#items,.bp-shopview) .ux-shop-tile.is-flipped .ux-shop-bac
       linear-gradient(0deg,#07080cb8,transparent 46%);
   }
   & .home-title-card::after{visibility:hidden}
+  & [data-piece].ready{opacity:var(--piece)}
   & .home-title-lead{font-family:"Cinzel Banner",Georgia,serif;font-weight:800;color:#f1e0bd;margin-bottom:.4em}
   & .home-title-lead::before,& .home-title-lead::after{display:none}
 }
 
-/* Cursed Apple typeset in Reaver Bold. The spans reveal successive slices
-   of one outlined title, preserving the heading text and entrance timing. */
-#home .home-title-main[data-reaver]{
+/* Cursed Apple in the Classic lettering drawn for this banner (owner, 2026-12-29). Each span
+   reveals one letter of the sprite (--title-art, set by scene.js) and overlaps its neighbours as drawn, preserving the heading
+   text and entrance timing. Source: docs/wiki/art/home-banner/cursed-apple-classic.png. */
+#home .home-title-main[data-outlined]{
   @media screen and (forced-colors:none){
-    --title-art:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%208114%201000%22%3E%3Cpath%20d=%22M497%20920C579%20920%20651%20901%20706%20872L753%20696L750%20695C686%20757%20601%20792%20514%20792C338%20792%20234%20648%20234%20487C234%20320%20345%20204%20492%20203C570%20202%20649%20234%20690%20288L693%20287L738%20130C673%2095%20598%2081%20525%2081C263%2081%2073%20260%2073%20504C73%20728%20233%20920%20497%20920ZM1248%20917C1457%20917%201568%20811%201568%20597V326C1568%20226%201577%20163%201601%2091H1378C1403%20163%201412%20226%201412%20326V586C1412%20724%201345%20788%201248%20788C1151%20788%201085%20724%201085%20586V326C1085%20226%201094%20163%201118%2091H895C920%20163%20929%20226%20929%20326V597C929%20811%201040%20917%201248%20917ZM2164%20577C2257%20539%202319%20454%202319%20343C2319%20185%202195%2091%202003%2091H1780C1805%20164%201814%20227%201814%20326V675C1814%20774%201805%20837%201780%20910H2003C1979%20837%201970%20774%201970%20675V586L2012%20592L2127%20748C2176%20814%202208%20875%202212%20910H2447C2406%20874%202347%20812%202303%20756ZM1970%20187C2093%20189%202159%20252%202159%20355C2159%20454%202097%20521%201995%20521C1987%20521%201977%20519%201970%20519ZM2749%20920C2899%20920%203028%20841%203028%20693C3028%20576%202949%20514%202837%20444C2777%20406%202719%20371%202719%20303C2719%20246%202758%20207%202827%20207C2874%20207%202923%20225%202975%20274L2978%20273L3028%2091C2956%2097%202887%2081%202824%2081C2660%2081%202556%20190%202556%20321C2556%20432%202632%20508%202724%20566C2795%20612%202862%20643%202862%20710C2862%20763%202818%20796%202761%20796C2695%20796%202649%20751%202610%20710H2606L2543%20876C2609%20904%202683%20920%202749%20920ZM3656%20910%203720%20743%203718%20741C3619%20781%203520%20800%203386%20800V542C3458%20545%203522%20558%203568%20577L3647%20438H3386V199C3477%20200%203549%20218%203608%20251L3675%2091H3196C3221%20163%203230%20226%203230%20326V675C3230%20775%203221%20838%203196%20910ZM4047%20910C4337%20910%204538%20750%204538%20494C4538%20243%204343%2085%204010%2085C3957%2085%203881%2089%203835%2093C3864%20166%203875%20228%203875%20326V675C3875%20774%203866%20837%203841%20910ZM4037%20809C4032%20768%204029%20717%204029%20650V333C4029%20268%204031%20227%204035%20186C4244%20196%204375%20316%204375%20505C4375%20694%204247%20799%204037%20809ZM5129%2091H4909V95C4933%20115%204952%20134%204968%20154L4718%20717C4685%20790%204650%20854%204611%20910H4786L4872%20709H5225L5303%20910H5488C5447%20851%205415%20792%205385%20720ZM5057%20277%205177%20583H4926ZM5800%20910C5776%20837%205767%20774%205767%20675V588C5791%20594%205818%20598%205846%20598C6001%20598%206116%20494%206116%20343C6116%20185%205992%2091%205800%2091H5577C5602%20164%205611%20227%205611%20326V675C5611%20774%205602%20837%205577%20910ZM5794%20521C5784%20521%205776%20519%205767%20519V187C5890%20189%205955%20252%205955%20355C5955%20454%205894%20521%205794%20521ZM6486%20910C6462%20837%206453%20774%206453%20675V588C6477%20594%206504%20598%206532%20598C6687%20598%206802%20494%206802%20343C6802%20185%206678%2091%206486%2091H6263C6288%20164%206297%20227%206297%20326V675C6297%20774%206288%20837%206263%20910ZM6480%20521C6470%20521%206462%20519%206453%20519V187C6576%20189%206641%20252%206641%20355C6641%20454%206580%20521%206480%20521ZM7381%20910%207449%20735%207447%20733C7378%20762%207240%20790%207139%20795V326C7139%20226%207148%20163%207172%2091H6949C6974%20163%206983%20226%206983%20326V675C6983%20775%206974%20838%206949%20910ZM8018%20910%208082%20743%208080%20741C7981%20781%207882%20800%207748%20800V542C7820%20545%207884%20558%207930%20577L8009%20438H7748V199C7839%20200%207911%20218%207970%20251L8037%2091H7558C7583%20163%207592%20226%207592%20326V675C7592%20775%207583%20838%207558%20910Z%22/%3E%3C/svg%3E");
-    white-space:nowrap;letter-spacing:0;word-spacing:.07em;
-    text-shadow:none;filter:drop-shadow(0 3px 1px #08090c) drop-shadow(0 0 10px #100f13);
+    white-space:nowrap;letter-spacing:0;word-spacing:0;line-height:1.1;
+    text-shadow:none;filter:drop-shadow(0 2px 1px #0a0a0c) drop-shadow(0 0 12px #050812);
     & span{
       display:inline-block;height:1em;vertical-align:middle;color:transparent;
-      background:linear-gradient(#fbf0d6 10%,#f1e0bd 55%,#d9c193 96%);
-      mask:var(--title-art) no-repeat;mask-size:8.114em 1em;
+      background:linear-gradient(#f8ebcf,#f1dfbd 60%,#e2cb9f);
+      mask:var(--title-art) no-repeat;mask-size:9.515em 1em;
     }
-    & span:nth-child(1){width:0.814em;mask-position:0.000em center}
-    & span:nth-child(2){width:0.877em;mask-position:-0.814em center}
-    & span:nth-child(3){width:0.771em;mask-position:-1.691em center}
-    & span:nth-child(4){width:0.645em;mask-position:-2.462em center}
-    & span:nth-child(5){width:0.645em;mask-position:-3.107em center}
-    & span:nth-child(6){width:0.859em;mask-position:-3.752em center}
-    & span:nth-child(7){width:0.877em;mask-position:-4.611em center}
-    & span:nth-child(8){width:0.686em;mask-position:-5.488em center}
-    & span:nth-child(9){width:0.686em;mask-position:-6.174em center}
-    & span:nth-child(10){width:0.609em;mask-position:-6.860em center}
-    & span:nth-child(11){width:0.645em;mask-position:-7.469em center}
+    & span:nth-child(1){width:0.855em;margin-left:0em;mask-position:0em 0}
+    & span:nth-child(2){width:0.848em;margin-left:-0.094em;mask-position:-0.915em 0}
+    & span:nth-child(3){width:0.973em;margin-left:-0.074em;mask-position:-1.825em 0}
+    & span:nth-child(4){width:0.664em;margin-left:-0.141em;mask-position:-2.86em 0}
+    & span:nth-child(5){width:0.766em;margin-left:-0.09em;mask-position:-3.585em 0}
+    & span:nth-child(6){width:0.898em;margin-left:-0.066em;mask-position:-4.41em 0}
+    & span:nth-child(7){width:0.93em;margin-left:0em;mask-position:-5.37em 0}
+    & span:nth-child(8){width:0.758em;margin-left:-0.102em;mask-position:-6.36em 0}
+    & span:nth-child(9){width:0.77em;margin-left:-0.117em;mask-position:-7.18em 0}
+    & span:nth-child(10){width:0.738em;margin-left:-0.133em;mask-position:-8.01em 0}
+    & span:nth-child(11){width:0.703em;margin-left:-0.082em;mask-position:-8.81em 0}
   }
 }
 
@@ -1429,13 +1437,15 @@ html.art-disabled :is(#items,.bp-shopview) .ux-shop-tile.is-flipped .ux-shop-bac
   & [data-fx="scene-seal"]{visibility:hidden}
   & .home-title-card{top:66%;font-size:min(5.45cqi,79px);--crest:min(37cqi,540px)}
   & .home-title-lead{font-size:max(12px,.33em)}
+  & .home-title-main[data-outlined]{font-size:min(5.6cqi,72px)}
 }
 @container (max-width:620px){
   #home .hero-banner{--west:25%;--east:75%}
   #home .hero-banner:has([data-portrait="archmother"].ready):has([data-portrait="hidden-king"].ready){
     & [data-fx="city-portrait-frame"]{width:50%;height:68%;left:0%;top:2%}
     & [data-fx="city-portrait-frame"]:has([data-portrait="hidden-king"]){left:50%}
-    & .home-title-card{top:78%;font-size:min(9.8cqi,41px);--crest:170px}
+    & .home-title-card{top:75%;font-size:min(9.8cqi,41px);--crest:150px}
+    & .home-title-main[data-outlined]{font-size:min(9.4cqi,38px)}
   }
 }
 

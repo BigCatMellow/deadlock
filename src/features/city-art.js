@@ -95,6 +95,13 @@
         skyline.alt='';skyline.decoding='async';skyline.dataset.art='splash-bg:skyline';
         skyline.setAttribute('aria-hidden','true');
         host.append(skyline);
+        // Each Patron's in-game team frame on their own edge, and the seal the startup wheel dissolves into.
+        for (const id of ['frame-archmother','frame-hidden-king','sigil']) {
+          const piece=make('img','banner-piece');
+          piece.dataset.piece=id;piece.dataset.art='banner:'+id;piece.alt='';piece.decoding='async';
+          piece.setAttribute('aria-hidden','true');
+          (id==='sigil'?host.querySelector('[data-fx="scene-ritual"]')||host:host).append(piece);
+        }
         for (const id of ['archmother','hidden-king']) {
           const patron=make('img','patron');
           patron.dataset.portrait=id;

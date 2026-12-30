@@ -1,0 +1,53 @@
+{
+  "assets": [
+    {
+      "key": "banner:frame-archmother",
+      "label": "ArchMother team frame, outer edge",
+      "path": "docs/wiki/art/home-banner/frame-archmother.webp",
+      "bytes": 9106,
+      "sha256": "ed62e517c6c18b9a878b27291f5d4618da9182f77c5946fb5f0c9f03352198e8",
+      "derived_from": "ART KIT/Backgrounds/Team_ArchMother.png",
+      "source": "https://drive.google.com/file/d/1OyTfYAKCWsCndjIkdXCTxoIO1h5IAsTu/view?usp=drivesdk",
+      "credit": "Valve Corporation; via Lovely's Graphical Library",
+      "permission": "Steam Subscriber Agreement §2.D; noncommercial fan-work use subject to applicable terms; not relicensed"
+    },
+    {
+      "key": "banner:frame-hidden-king",
+      "label": "HiddenKing team frame, outer edge",
+      "path": "docs/wiki/art/home-banner/frame-hidden-king.webp",
+      "bytes": 4548,
+      "sha256": "0c29b2bf837e2d2fe2a855bc0f9163e596b43ab1e30ef6ff0a95285b386129b2",
+      "derived_from": "ART KIT/Backgrounds/Team_HiddenKing.png",
+      "source": "https://drive.google.com/file/d/1OEJp21QQddNSfsEC8W_q5a-xV2AzXu1O/view?usp=drivesdk",
+      "credit": "Valve Corporation; via Lovely's Graphical Library",
+      "permission": "Steam Subscriber Agreement §2.D; noncommercial fan-work use subject to applicable terms; not relicensed"
+    },
+    {
+      "key": "banner:sigil",
+      "label": "Four-seal sigil, tinted gold",
+      "path": "docs/wiki/art/home-banner/sigil.webp",
+      "bytes": 15842,
+      "sha256": "dda2d352c3d29ea4233bae7da00fdad89cce9f69c622e73550de79bf22f89d16",
+      "derived_from": "ART KIT/Iconography/Sigil (9).png",
+      "source": "https://drive.google.com/file/d/1t55u2_ZK45H0EgkV_E89j6lUN9DVlk5Z/view?usp=drivesdk",
+      "credit": "Valve Corporation; via Lovely's Graphical Library",
+      "permission": "Steam Subscriber Agreement §2.D; noncommercial fan-work use subject to applicable terms; not relicensed"
+    },
+    {
+      "key": "banner:letters",
+      "label": "Cursed Apple, Classic lettering, one letter per cell",
+      "path": "docs/wiki/art/home-banner/cursed-apple-letters.webp",
+      "bytes": 21530,
+      "sha256": "3b09964580b1f44b90ce305326924421177719b84c02ee8e864fd800201a7f81",
+      "derived_from": "docs/wiki/art/home-banner/cursed-apple-classic.png",
+      "credit": "AI-assisted fan lettering modelled on the Deadlock wordmark, not an official logo. No font file used."
+    }
+  ],
+  "title": {
+    "label": "Cursed Apple, Classic lettering",
+    "path": "docs/wiki/art/home-banner/cursed-apple-classic.png",
+    "sha256": "ceb755efbef05afeb9d123c3076d1735392efbb45e7db1735469fa2b3c79d3e8",
+    "letters": "docs/wiki/art/home-banner/cursed-apple-letters.webp",
+    "credit": "AI-assisted fan lettering modelled on the Deadlock wordmark, not an official logo. No font file used."
+  }
+}

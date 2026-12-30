@@ -169,6 +169,18 @@ def pack_patrons(root):
         packed["splash-name:" + name] = "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
     return packed
 
+def pack_home_banner(root):
+    """Team frames, sigil and title letters on the Home banner."""
+    directory = root / "docs/wiki/art/home-banner"
+    packed = {}
+    for asset in json.loads((directory / "manifest.json").read_text(encoding="utf-8"))["assets"]:
+        path = (root / asset["path"]).resolve()
+        assert path.is_relative_to(directory.resolve()) and path.suffix == ".webp", asset["path"]
+        raw = path.read_bytes()
+        assert len(raw) == asset["bytes"] and hashlib.sha256(raw).hexdigest() == asset["sha256"], asset["path"]
+        packed[asset["key"]] = "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
+    return packed
+
 def pack_splash(root):
     """Startup splash layers (splash-bg:, splash-emblem, splash-wordmark) from their web manifest, hash-verified."""
     directory = root / "docs/wiki/art/startup-splash/web"
@@ -245,7 +257,7 @@ def embed(root, html):
     fullbody = pack_fullbody(root)
     assert not fullbody.keys() & packed.keys()
     packed.update(fullbody)
-    splash = {**pack_splash(root), **pack_patrons(root)}
+    splash = {**pack_splash(root), **pack_patrons(root), **pack_home_banner(root)}
     assert not splash.keys() & packed.keys()
     packed.update(splash)
     quick_buy = pack_quick_buy_icons(root)

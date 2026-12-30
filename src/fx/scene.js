@@ -243,7 +243,16 @@
     // The heading keeps its accessible label and plain text spacing.
     const title = banner.querySelector('.home-title-main');
     if (title) {
-      title.toggleAttribute('data-reaver', title.textContent === 'Cursed Apple');
+      // Drawn letters replace the text only once their picture has loaded.
+      const lettering = typeof artEmbedded === 'object' && artEmbedded['banner:letters'];
+      if (lettering && title.textContent === 'Cursed Apple') {
+        const sprite = new Image();
+        sprite.onload = () => {
+          title.style.setProperty('--title-art', `url("${lettering}")`);
+          title.toggleAttribute('data-outlined', true);
+        };
+        sprite.src = lettering;
+      }
       const letters = Array.from(title.textContent);
       const split = letters.indexOf(" ");
       title.replaceChildren(...letters.map((letter, i) => {
