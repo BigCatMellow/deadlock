@@ -126,6 +126,11 @@ const BACKDROP = { move: 'movement' }, STANDS = {
   farm: [0, 30, 270, 380], push: [0, 30, 280, 386], urn: [430, 20, 300, 390], shop: null };
 // A copy of src/OrbTrainer/Combos.cs: 1 to 4 are abilities, g is "shoot them", m is "melee them". Change both together.
 const COMBOS = { Inferno: '241g', Gigawatt: '213g', Hornet: '13g4', Ghost: '312', Atlas: '21mg', Wraith: '43g1', Forge: '134', Chrono: '31g', Dynamo: '1gm', Kelvin: '13g', Haze: '214', Astro: '41g', Bebop: '321g', Nano: '12g4', Orion: '312g', Krill: '2134', Shiv: '12g4', Tengu: '13g', Warden: '13g4', Yamato: '231', Lash: '213g', Viscous: '31mg', Synth: '143', Mirage: '21g', Viper: '41g2', Magician: '31g', VampireBat: '1g4', Drifter: '21g', Priest: '312g', Frank: '231g', Bookworm: '31g', Doorman: '31g', PunkGoat: '21mg', Necro: '21g', Fencer: '3g4', Deadpack: '31g', Familiar: '1g4', Werewolf: '321g', Unicorn: '13g4', RatKing: '21g', Chessmaster: '314g', Artist: '23g', Nurse: '13g', Baba: '41g' };
+/** A dimmed place in the city, for the pictures that draw everything else themselves. */
+const place = (file, shade) => [picture(`ui/full-${file}.jpg`, 0, 0, 824, 416, { preserveAspectRatio: 'xMidYMid slice' }), svg('rect', { x: 0, y: 0, width: 824, height: 416, fill: shade })];
+const lettersAt = (text, x, y, size, fill) => Object.assign(svg('text', { x, y, 'text-anchor': 'middle', fill, style: `font: 700 ${size}px var(--head)` }), { textContent: text });
+// Which ability each attacker of Dodge School uses: the slots in src/OrbTrainer/DodgeDrill.cs, counted from 1. Change both together.
+const ATTACKS = { Bebop: 3, Atlas: 2, Yamato: 1, Viscous: 4, Synth: 2, Orion: 4, Astro: 4, Chrono: 1 }; // Pocket also uses 1, the picture shows the cloak
 /** Your own hero's combo, as round buttons with the key to press under each. */
 function comboSteps() {
   const steps = [...(COMBOS[hero] || 'gm')], gap = steps.length > 3 ? 132 : 165, size = steps.length > 3 ? 102 : 128, first = 558 - gap * (steps.length - 1) / 2;
@@ -133,20 +138,24 @@ function comboSteps() {
     const x = first + gap * i, word = { g: 'SHOOT', m: 'MELEE' }[k], r = size / 2;
     return [svg('circle', { cx: x, cy: 190, r, fill: '#14372c', stroke: '#edd5a4', 'stroke-width': 4 }),
       picture(word ? `abilities/${k}.svg` : `abilities/${hero}/${k}.png`, x - r * .7, 190 - r * .7, r * 1.4, r * 1.4),
-      svg('rect', { x: x - (word ? 46 : 24), y: 190 + r - 18, width: word ? 92 : 48, height: 40, rx: 20, fill: '#fae7b9' }),
-      Object.assign(svg('text', { x, y: 190 + r + (word ? 9 : 14), 'text-anchor': 'middle', fill: '#151f1b', style: `font: 700 ${word ? 20 : 30}px var(--head)` }), { textContent: word || k }),
+      svg('rect', { x: x - (word ? 56 : 24), y: 190 + r - 18, width: word ? 112 : 48, height: 40, rx: 20, fill: '#fae7b9' }),
+      lettersAt(word || k, x, 190 + r + (word ? 11 : 13), word ? 27 : 34, '#151f1b'),
       ...(i ? [svg('path', { d: `M${x - gap / 2 - 7} 176 l14 14 l-14 14`, fill: 'none', stroke: '#f5e3b8', 'stroke-width': 7 })] : [])];
   });
 }
 function scenePicture(id) {
+  if (id === 'duel') { // the game picks somebody else every time, never your own hero: so a shape, not a face
+    const who = hero === 'Warden' ? 'Kelvin' : 'Warden';
+    return frame(practice(id).text, ...place('gothic', '#0009'), figure(hero, STANDS.duel), lettersAt('VS', 412, 235, 84, '#f1e4c8'), figure(who, [540, 50, 250, 345], 'foe unknown'), lettersAt('?', 665, 270, 130, '#ff9a3c'));
+  }
+  if (id === 'combo') return frame(practice(id).text, ...place('slums', '#0a1a12a6'), figure(hero, STANDS.combo), ...comboSteps());
   const back = picture(`drill/${BACKDROP[id] || id}.jpg`, 0, 0, 824, 416), box = STANDS[id], say = practice(id).text;
   if (!box) return frame(say, back);
-  if (id === 'combo') return frame(say, back, figure(hero, box), ...comboSteps());
   if (id === 'move') return frame(say, back, ...[[-380, 46, .2], [-250, 26, .35], [-130, 10, .55]].map(([dx, dy, o]) => figure(hero, [box[0] + dx, box[1] + dy, box[2], box[3]], 'echo', { opacity: o })), figure(hero, box));
   if (id !== 'dodge') return frame(say, back, figure(hero, box));
-  const who = enemy === 'mixed' ? 'Bebop' : enemy; // the attacker you chose; only Bebop's ball is his hook
+  const who = enemy === 'mixed' ? 'Bebop' : enemy; // the attacker you chose, with the ability to look out for
   return frame(say, back, figure(who, [560, 40, 250, 355], 'foe'), svg('path', { d: 'M610 205 L390 205', stroke: '#ff9a3c', 'stroke-width': 9, 'stroke-dasharray': '18 7' }),
-    svg('circle', { cx: 358, cy: 205, r: 40, fill: '#1b120c', stroke: '#ff9a3c', 'stroke-width': 5 }), ...(who === 'Bebop' ? [picture('abilities/Bebop/3.png', 328, 175, 60, 60)] : []), figure(hero, box));
+    svg('circle', { cx: 358, cy: 205, r: 40, fill: '#1b120c', stroke: '#ff9a3c', 'stroke-width': 5 }), ...(ATTACKS[who] ? [picture(`abilities/${who}/${ATTACKS[who]}.png`, 328, 175, 60, 60)] : []), figure(hero, box));
 }
 const drawn = id => id === 'pop' || id in STANDS;
 /** Puts it where the big hero picture is on the other pages, and takes it away again. */
@@ -157,8 +166,9 @@ function drillPlace() {
   d.style.top = d.style.height = d.style.width = ''; if (!words) return;
   if (!document.body.classList.contains('upright')) { // beside the words: no wider than what the heading leaves free (nearly square windows)
     const text = document.createRange(), end = Math.max(...[...words.parentElement.children].filter(e => e.matches('h1, p')).map(e => { text.selectNodeContents(e); return text.getBoundingClientRect().right; }));
-    const free = $('stage').getBoundingClientRect().right - 26 - end - 16;
-    if (d.getBoundingClientRect().width > free) { d.style.width = `${Math.max(0, free)}px`; d.style.height = 'auto'; }
+    const stage = $('stage').getBoundingClientRect(), free = Math.min(stage.right - 26 - end - 16, stage.width * .44), shape = 824 / 416;
+    const wide = Math.max(0, Math.min(free, ($('main').offsetTop + $('heroes').offsetTop - 8 - parseFloat(getComputedStyle(d).top)) * shape)); // down to the hero list, and always in its own shape
+    d.style.width = `${wide}px`; d.style.height = `${wide / shape}px`;
     return;
   }
   const under = $('main').offsetTop + words.offsetTop + words.offsetHeight + 10, floor = $('stage').offsetHeight - 74;
