@@ -293,7 +293,7 @@ app.on('leaving', () => {
 app.on('big', on => { document.body.classList.toggle('big', on); $('big').title = on ? 'Restore' : 'Maximize'; });
 for (const b of ['small', 'big', 'close']) $(b).onclick = () => app.window(b);
 for (const b of document.querySelectorAll('[data-link]')) b.onclick = () => app.link(b.dataset.link);
-let inSite = false; app.on('reading', on => { inSite = on; blend(); }); // the music is softer while the companion is in front, its heroes talk too
+let inSite = false; app.on('reading', on => { inSite = on; blend(); }); // the music is softer while the companion or the aim trainer is in front, they have sounds too
 $('normal').onclick = normal;
 $('progress').onclick = () => { page = page === 'pick' ? 'progress' : 'pick'; if (data) draw(); };
 addEventListener('keydown', e => { if (e.key === 'Enter' && !(document.activeElement instanceof HTMLButtonElement) && $('busy').hidden) $('go')?.click(); });

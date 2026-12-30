@@ -1,5 +1,5 @@
 'use strict';
-// The window of the companion or the match app (sites.js); its name comes with the address.
+// The window of the companion, the match app or the aim trainer (sites.js); its name comes with the address.
 const asked = new URLSearchParams(location.search), called = asked.get('name'); document.body.classList.add(asked.has('bar') ? 'over' : 'under'); document.title = called; document.querySelector('#bar b').textContent = called.toUpperCase();
 /** What is behind a site while it loads, or when there is no internet. */
 function waiting(state, name) {

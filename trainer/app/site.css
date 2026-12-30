@@ -11,3 +11,7 @@ html::-webkit-scrollbar-track{margin-top:36px}
 .app>div[style*="0px 0px 124px"][style*="padding"]{padding-top:calc(var(--bar) + 8px)!important}
 .app>div[style*="0px 0px 124px"]>div:first-child>div[style*="top: 24px"][style*="right: 24px"]{top:calc(var(--bar) + 10px)!important}
 .app>div[style*="right: 24px"][style*="top: 100px"]{top:calc(var(--bar) + 86px)!important}
+
+/* aim trainer: its own bar goes under ours, and the rest of its page fills what is left */
+#top:has(>.brand){margin-top:34px}
+#top:has(>.brand)~#stage:not(:fullscreen){height:calc(100dvh - 82px)}

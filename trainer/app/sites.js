@@ -1,10 +1,14 @@
-// The user's two sites, live from the web, so a change there is here at once. Each has a window of its own and fills all of it,
+// The user's sites, live from the web, so a change there is here at once. Each has a window of its own and fills all of it,
 // with our title bar see-through on top (user, 2026-12-28). In a window from below: our page (frame, loading), the site, the bar.
 const { app, BrowserWindow, WebContentsView, screen, session, shell } = require('electron');
 const fs = require('node:fs'), path = require('node:path');
 
-const SITES = { site: { name: 'Companion', url: 'https://bigcatmellow.github.io/deadlock/' }, match: { name: 'Match App', url: 'https://bigcatmellow.github.io/deadlock_app/' } };
-const place = id => path.join(app.getPath('userData'), id === 'match' ? 'match.json' : 'companion.json'), old = id => { try { return JSON.parse(fs.readFileSync(place(id), 'utf8')); } catch { return {}; } };
+const SITES = { site: { name: 'Companion', url: 'https://bigcatmellow.github.io/deadlock/' }, match: { name: 'Match App', url: 'https://bigcatmellow.github.io/deadlock_app/' },
+  aim: { name: 'Aim Trainer', url: 'https://bigcatmellow.github.io/deadlock/aim-coach/' } };
+const FILES = { site: 'companion.json', match: 'match.json', aim: 'aim.json' };
+/** Which site an address belongs to. The aim trainer lies inside the companion's address, so the longest one wins. */
+const whose = to => Object.keys(SITES).filter(k => to.startsWith(SITES[k].url)).sort((a, b) => SITES[b].url.length - SITES[a].url.length)[0];
+const place = id => path.join(app.getPath('userData'), FILES[id]), old = id => { try { return JSON.parse(fs.readFileSync(place(id), 'utf8')); } catch { return {}; } };
 const BARS = '::-webkit-scrollbar{width:11px;height:11px}::-webkit-scrollbar-track{background:#141817}::-webkit-scrollbar-thumb{border:solid transparent;border-width:0 3px;background:#8d7a50 padding-box;border-radius:5px;min-height:44px}::-webkit-scrollbar-thumb:hover{background-color:#d0b581}'; // the same as ours
 const ROOM = fs.readFileSync(path.join(__dirname, 'site.css'), 'utf8');
 let win, icon, test, quitting = false;
@@ -16,10 +20,10 @@ function page(url, tell, first = url) {
   view.setBackgroundColor('#111413'); view.state = 'loading';
   const now = state => { view.state = state; tell(state); };
   const elsewhere = to => { // from one site to the other stays in the app, the rest opens in the normal browser
-    const id = Object.keys(SITES).find(k => to.startsWith(SITES[k].url)); if (id) open(id, { to }); else if (/^https:\/\//.test(to)) shell.openExternal(to);
+    const id = whose(to); if (id) open(id, { to }); else if (/^https:\/\//.test(to)) shell.openExternal(to);
   };
   web.setWindowOpenHandler(({ url: to }) => { elsewhere(to); return { action: 'deny' }; });
-  web.on('will-navigate', e => { if (!e.url.startsWith(url)) { e.preventDefault(); elsewhere(e.url); } });
+  web.on('will-navigate', e => { if (whose(e.url) !== whose(url)) { e.preventDefault(); elsewhere(e.url); } });
   web.on('did-start-navigation', e => { if (e.isMainFrame && !e.isSameDocument) now('loading'); });
   web.on('dom-ready', () => { web.insertCSS(BARS + ROOM).catch(() => { }); if (view.state !== 'failed') now('ready'); });
   web.on('did-fail-load', (_, code, __, ___, main) => { if (main && code !== -3) now('failed'); }); // -3: another page came first
@@ -47,7 +51,7 @@ function open(id, { to, quietly } = {}) {
   bar.webContents.setWindowOpenHandler(() => ({ action: 'deny' })); bar.webContents.on('will-navigate', e => e.preventDefault()); bar.webContents.loadFile(path.join(__dirname, 'window.html'), { query: { name: SITES[id].name, bar: '1' } });
   w.removeMenu(); w.webContents.setWindowOpenHandler(() => ({ action: 'deny' })); w.webContents.on('will-navigate', e => e.preventDefault());
   w.webContents.on('did-finish-load', () => w.webContents.send('site', view.state)); w.on('resize', fill);
-  const reading = on => { if (id === 'site' && !gone(win)) win.webContents.send('reading', on); }; w.on('focus', () => reading(true)); w.on('blur', () => reading(false));
+  const reading = on => { if (id !== 'match' && !gone(win)) win.webContents.send('reading', on); }; w.on('focus', () => reading(true)); w.on('blur', () => reading(false));
   w.once('ready-to-show', () => { if (test) return; if (big) w.maximize(); if (quietly) w.showInactive(); else w.show(); });
   w.on('close', () => { if (!test) try { fs.writeFileSync(place(id), JSON.stringify({ ...w.getNormalBounds(), big: w.isMaximized(), open: quitting })); } catch { } });
   w.on('closed', () => { reading(false); view.webContents?.close(); bar.webContents?.close(); if (windows[id] === w) delete windows[id]; });
@@ -60,7 +64,7 @@ module.exports = {
   /** The launcher closes: these windows go with it, and come back with it. */
   start(window, options) {
     win = window; ({ icon, test } = options);
-    session.fromPartition('persist:sites').setPermissionRequestHandler((_, what, answer) => answer(what === 'fullscreen' || what === 'clipboard-sanitized-write'));
+    session.fromPartition('persist:sites').setPermissionRequestHandler((web, what, answer) => answer(what === 'fullscreen' || what === 'clipboard-sanitized-write' || (what === 'pointerLock' && whose(web.getURL()) === 'aim'))); // it aims with the mouse held
     win.on('closed', () => { quitting = true; for (const w of Object.values(windows)) if (!gone(w)) w.close(); });
     if (!test) win.once('show', () => { for (const id of Object.keys(SITES)) if (old(id).open) open(id, { quietly: true }); });
   },
