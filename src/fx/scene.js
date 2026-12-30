@@ -243,6 +243,7 @@
     // The heading keeps its accessible label and plain text spacing.
     const title = banner.querySelector('.home-title-main');
     if (title) {
+      title.toggleAttribute('data-reaver', title.textContent === 'Cursed Apple');
       const letters = Array.from(title.textContent);
       const split = letters.indexOf(" ");
       title.replaceChildren(...letters.map((letter, i) => {
