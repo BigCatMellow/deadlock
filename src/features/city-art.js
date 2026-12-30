@@ -90,13 +90,11 @@
         plaza.alt='';plaza.decoding='async';plaza.dataset.art='splash-bg:plaza';
         plaza.setAttribute('aria-hidden','true');
         host.append(plaza);
-        // Retain the startup panorama beneath the two local throne-room views.
-        for (const key of ['blue','amber']) {
-          const room=image('room',key);
-          room.dataset.room=key;
-          room.style.removeProperty('object-position');
-          host.append(room);
-        }
+        // The New York skyline is the banner's own city, whichever city the startup used (owner, 2026-12-29).
+        const skyline=make('img','skyline');
+        skyline.alt='';skyline.decoding='async';skyline.dataset.art='splash-bg:skyline';
+        skyline.setAttribute('aria-hidden','true');
+        host.append(skyline);
         for (const id of ['archmother','hidden-king']) {
           const patron=make('img','patron');
           patron.dataset.portrait=id;
