@@ -203,3 +203,7 @@ The 176 in-game ability icons (`docs/wiki/art/game/abilities/`, 137 × 137 PNG f
 ## Aim Coach (2026-12-29)
 
 Copies of repository art used by `aim-coach/`. Manifest: [aim-coach/README.md](../aim-coach/README.md#assets).
+
+## Home banner pieces
+
+Two team frames and a sigil, cropped, tinted and compressed from Lovely's Graphical Library. Artwork by Valve. Sources and checksums: [manifest](wiki/art/home-banner/manifest.json). The "Cursed Apple" title is AI-assisted fan lettering modelled on the Deadlock wordmark, not an official logo.

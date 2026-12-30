@@ -95,22 +95,33 @@ with sync_playwright() as p:
           const banner = home.getBoundingClientRect();
           return images.length===2 && images.every(img=>{
             const r=img.parentElement.getBoundingClientRect();
-            return img.naturalWidth===1024 && +getComputedStyle(img.parentElement).opacity===1 && img.height >= 2*r.height &&
+            const fits = img.dataset.portrait === 'archmother'
+              ? img.width <= r.width+1 && img.width >= r.width-1 && getComputedStyle(img).objectFit==='contain'
+              : img.height >= 2*r.height;
+            return img.naturalWidth===1024 && +getComputedStyle(img.parentElement).opacity===1 && fits &&
               r.left>=banner.left && r.right<=banner.right && r.top>=banner.top && r.bottom<=banner.bottom;
           });
         }""")
         check(portraits, f"{tag} both V3 figures stay on the Home banner")
         skyline = page.evaluate("""() => {
           const home = document.querySelector('#home .hero-banner');
+          // The welcome line is still rising when the overlay first leaves.
+          for (const a of home.getAnimations({subtree:true})) {
+            if (['apple-eye','apple-welcome','apple-type'].includes(a.animationName)) a.finish();
+          }
           const title = home.querySelector('.home-title-main');
           const bounds = home.getBoundingClientRect();
           const text = title.getBoundingClientRect();
           const city = home.querySelector('[data-fx="city-skyline"].ready');
+          const eye = getComputedStyle(home.querySelector('.home-title-card'),'::after');
+          const seal = home.querySelector('[data-fx="scene-ritual"]').getBoundingClientRect();
+          const lead = home.querySelector('.home-title-lead svg').getBoundingClientRect();
           return city?.naturalWidth && +getComputedStyle(city).opacity===1 &&
-            getComputedStyle(home.querySelector('.home-title-card'),'::after').visibility==='hidden' && text.top > bounds.top + bounds.height/2 && text.bottom <= bounds.bottom &&
+            eye.visibility==='visible' && eye.backgroundImage!=='none' && lead.width>0 &&
+            seal.top+parseFloat(eye.height)/2 <= lead.top && lead.bottom<=text.top && text.top > bounds.top + bounds.height/2 && text.bottom <= bounds.bottom &&
             text.left >= bounds.left && text.right <= bounds.right;
         }""")
-        check(skyline, f"{tag} the skyline fills the banner behind the lower title, without the eye")
+        check(skyline, f"{tag} the skyline fills the banner behind the eye, Deco welcome and lower title")
         check(state[2] == "#home", f"{tag} routing untouched")
         check(not errors, f"{tag} no console errors {errors[:2]}")
         ctx.close()
@@ -151,7 +162,14 @@ with sync_playwright() as p:
             return p.firstChild.naturalWidth === 1024 && b.left>=0 && b.right<=innerWidth &&
               b.top>=0 && b.bottom<=innerHeight && +getComputedStyle(p).opacity>.95;
           });
-          seek(CompanionSplash.TIMING.hold+CompanionSplash.TIMING.patronExtra+1480);
+          const mother = root.querySelector('.dc-patron[data-side="archmother"]');
+          const hold = CompanionSplash.TIMING.hold+CompanionSplash.TIMING.patronExtra;
+          for (const ms of [4400,hold+560,hold+1020,hold+1480]) {
+            seek(ms);
+            const frame = mother.getBoundingClientRect(), art = mother.firstChild.getBoundingClientRect();
+            if (art.left < frame.left-1 || art.right > frame.right+1 ||
+                art.width < frame.width-1 || getComputedStyle(mother.firstChild).objectFit!=='contain') return false;
+          }
           const aligned = patrons.every(p => {
             const dest = document.querySelector('[data-portrait="'+p.dataset.side+'"]').parentElement.getBoundingClientRect();
             const b = p.getBoundingClientRect();
@@ -213,6 +231,18 @@ with sync_playwright() as p:
         page.wait_for_timeout(300)
         res = page.evaluate("[document.querySelectorAll('.dc-splash').length, CompanionSplash.last.verdict]")
         check(res == [0, reason], f"{label}: no splash ({res})")
+        if reason == "artwork-off":
+            for width in (320, 390, 1440):
+                page.set_viewport_size({"width": width, "height": 844})
+                page.wait_for_timeout(100)
+                title = page.evaluate("""() => {
+                  const card = document.querySelector('.home-title-card'), box = s => card.querySelector(s).getBoundingClientRect();
+                  const lead = box('.home-title-lead svg'), main = box('.home-title-main'), letters = [...card.querySelectorAll('.home-title-main > span')].map(x => x.getBoundingClientRect());
+                  const eye = getComputedStyle(card,'::after'), banner = card.closest('.hero-banner').getBoundingClientRect();
+                  return card.getBoundingClientRect().top + parseFloat(eye.height) <= lead.top && lead.bottom <= main.top + 1 && lead.width > 0 &&
+                    lead.width < letters.at(-1).right - letters[0].left && card.getBoundingClientRect().top >= banner.top && main.bottom <= banner.bottom;
+                }""")
+                check(title, f"artwork hidden {width}px: eye, then a smaller welcome line, then the title")
         ctx.close()
 
     # Settings row toggles the stored choice.
