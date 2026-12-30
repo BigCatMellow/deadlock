@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadlock Aim Coach</title>
+<meta name="claude:search" content="An unofficial Deadlock aim trainer that coaches you instead of handing you drills: it spots the habit costing you most, then takes it through feel it, fix it, make it automatic and prove it under pressure, with cold re-checks a week and a month later. Pick a hero and shoot with their real gun stats at strafing, jumping and dashing heroes with head hitboxes, soul orbs and trooper lanes. It measures click timing, overshoot, start direction, corrections, reaction and tracking lag, then teaches one skill at a time with a baseline, adaptive help and a next-day transfer test. An AI coach turns the data into a plan. Dark brass-and-cream Deadlock-style interface with hero portraits, city backdrops, condensed caps titles and worn-paper menu tabs. Fan-made, not affiliated with Valve.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Theme from the Deadlock companion / practice app: dark ground, cream text, brass double lines, condensed caps heads, worn-paper picks, green go button. */
+:root{color-scheme:dark;--bg:#111413;--surface:#1a1c1a;--surface2:#2b2926;--field:#141817;--line:#49463e;--ink:#e9dfcb;--cream:#f1e4c8;--dim:#b8b2a5;--gold:#bca477;--gold2:#7e6b47;--bright:#f0dca8;--green:#8fd694;--orange:#f0a35c;--paper:#e5dbc4;--paper-ink:#24231f;
+--head:Bahnschrift,"Bahnschrift SemiCondensed","Avenir Next Condensed","DIN Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;--body:"Segoe UI",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);overflow:hidden}
+h1,h2,h3{margin:0;line-height:1.1}
+button{min-height:44px;padding:0 18px;border-radius:3px;font:600 16px var(--head);font-stretch:87%;letter-spacing:.03em;cursor:pointer;color:#1b2418;border:1px solid #d9f3d4;background:linear-gradient(#a4e3a6,#7cc582);box-shadow:inset 0 0 0 2px #7cc582,inset 0 0 0 3px #1b241855,0 4px 14px #0007;position:relative;overflow:hidden;transition:filter .12s,transform .08s}
+button:hover{filter:brightness(1.1)}button:active{transform:scale(.99)}
+button:after{content:"";position:absolute;top:0;bottom:0;width:70px;left:-120px;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:skewX(-20deg);pointer-events:none}
+button:hover:after{left:110%;transition:left .7s}
+button.ghost{color:var(--ink);background:#1a1c1ad0;border:1px solid var(--gold2);box-shadow:none}
+button.ghost:hover{filter:none;border-color:var(--bright);background:#35342f}
+button.ghost:after{display:none}
+button.sm{min-height:36px;padding:0 12px;font-size:14px}
+button:disabled{opacity:.45;cursor:default;filter:none}
+input,select,textarea{font:16px var(--body);min-height:44px;padding:0 10px;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:3px;width:100%}
+input[type=color]{padding:4px}
+:focus-visible{outline:2px solid var(--bright);outline-offset:2px}
+::-webkit-scrollbar{width:14px}::-webkit-scrollbar-corner{background:none}
+::-webkit-scrollbar-track{margin:4px 0;background:linear-gradient(90deg,transparent 5px,#7e6b4790 5px 6px,transparent 6px 8px,#7e6b4790 8px 9px,transparent 9px)}
+::-webkit-scrollbar-thumb{border:solid transparent;border-width:0 3px;background:#8d7a50 padding-box;border-radius:5px;min-height:44px}
+::-webkit-scrollbar-thumb:hover{background-color:#d0b581}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#top{display:flex;align-items:center;gap:12px;padding:0 14px 0 18px;height:48px;background:linear-gradient(#0f1211,#0f1211e0);border-bottom:1px solid var(--gold2);box-shadow:0 1px 0 #12151480,0 2px 0 #7e6b4740}
+#top .brand{color:#d0b581;font:700 15px var(--head);letter-spacing:.16em;white-space:nowrap}
+#top .lines{flex:1;height:4px;border:solid var(--gold2);border-width:1px 0}
+.chip{font:600 12px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:3px;padding:3px 9px;white-space:nowrap}
+.chip.on{color:var(--green);border-color:#5d8a60}
+#gear{min-height:34px;width:38px;padding:0;font-size:18px}
+@media(max-width:700px){#sync{display:none}}
+</style>
+<header id="top">
+  <img src="assets/ui/emblem.png" alt="" style="width:24px;height:24px"><span class="brand">AIM COACH · FOR DEADLOCK</span><span class="chip" title="Unofficial fan-made tool, not affiliated with Valve">FAN-MADE</span><span class="lines"></span>
+  <span class="chip" id="sync">Local</span>
+  <button class="ghost" id="gear" aria-label="Settings">⚙</button>
+  <claude-share></claude-share>
+</header>
+
+<style>
+#stage{position:relative;height:calc(100dvh - 48px);background:#111413}
+#stage:before,#stage:after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--gold);z-index:4;pointer-events:none;bottom:8px}
+#stage:before{left:8px;border-width:0 0 2px 2px}#stage:after{right:8px;border-width:0 2px 2px 0}
+#cv{display:block;width:100%;height:100%;cursor:crosshair}
+#hud{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:grid;gap:7px;justify-items:center;pointer-events:none;width:min(440px,86%);z-index:3}
+#hudT{font:600 16px var(--head);font-stretch:87%;letter-spacing:.06em;text-transform:uppercase;color:var(--cream);background:#0f1211d0;border:1px solid var(--gold2);padding:5px 16px;border-radius:3px;white-space:nowrap}
+#bar{width:100%;height:5px;border:solid var(--gold2);border-width:1px 0;background:#0f121199}
+#barF{height:100%;width:0;background:var(--orange)}
+#shade{position:absolute;left:0;top:0;bottom:0;width:236px;background:linear-gradient(90deg,#0f1211f7,#0f1211ea);border-right:1px solid #7e6b4755;z-index:1}
+#nav{position:absolute;left:0;top:0;bottom:0;width:236px;padding:22px 12px 20px 22px;display:flex;flex-direction:column;gap:3px;z-index:2}
+#nav h2{display:flex;align-items:center;gap:8px;font:700 12px var(--head);letter-spacing:.1em;color:var(--gold);padding:0 2px 8px}
+#nav h2:before,#nav h2:after{content:"";height:4px;border:solid var(--gold2);border-width:1px 0;width:9px}#nav h2:after{flex:1}
+#tabs{display:contents}
+.item{all:unset;box-sizing:border-box;display:flex;align-items:center;width:100%;height:38px;padding:0 12px;font:600 18px var(--head);font-stretch:87%;letter-spacing:.03em;text-transform:uppercase;color:#cfc6b3;border-radius:3px;cursor:pointer;white-space:nowrap;position:relative;isolation:isolate;transition:background .12s,transform .15s}
+.item:after{display:none}
+.item i{flex:none;width:26px;height:20px;margin-right:10px;background:currentColor;-webkit-mask:var(--pic) center/contain no-repeat;mask:var(--pic) center/contain no-repeat}
+.item:hover{background:#e5dbc41c;transform:translateX(3px)}
+.item:focus-visible{outline:2px solid var(--bright);outline-offset:2px}
+.item.on{background:none;color:var(--paper-ink);transform:rotate(var(--tilt,-1.2deg))}
+.paper{position:absolute;left:0;top:0;z-index:-1;overflow:visible;pointer-events:none;shape-rendering:geometricPrecision}
+.paper .far{fill:#0003;transform:translate(1px,5px)}.paper .near{fill:#0006;transform:translate(0,2px)}.paper .edge{fill:#a8956c}.paper .face{fill:var(--paper)}.paper .marks{fill:none;stroke:#a8956c;stroke-width:.65;opacity:.45;stroke-linecap:round}
+#scene{position:absolute;inset:0;background:#111413 center/cover;filter:saturate(.8)}#scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0f1211f2 0,#0f1211cc 34%,#0f121166 74%,#0f121199),linear-gradient(#0f121100 30%,#0f1211d9 70%,#0f1211f5)}
+#views{position:absolute;inset:0 0 0 236px;overflow-y:auto}
+body.playing #views,body.playing #nav,body.playing #shade,body.playing #scene{display:none}
+@media(max-width:899px){
+  #shade{display:none}
+  #nav{right:0;bottom:auto;width:auto;flex-direction:row;flex-wrap:wrap;gap:4px 6px;padding:10px 12px 12px;background:#0f1211f5;border-bottom:1px solid var(--gold2)}
+  #nav h2{display:none}
+  .item{width:auto;height:34px;font-size:15px;padding:0 10px}.item:hover{transform:translateY(-2px)}
+  #views{inset:var(--navh,58px) 0 0 0}
+  #stage:before,#stage:after{display:none}
+}
+.view{max-width:1180px;margin:0 auto;padding:24px 22px 64px;display:grid;gap:18px}
+.title .tag{color:var(--gold);font:700 13px var(--head);letter-spacing:.14em;text-transform:uppercase}
+.title h1{text-transform:uppercase;font:700 clamp(34px,5vw,56px)/1.05 var(--head);font-stretch:87%;letter-spacing:.02em;color:var(--cream);text-shadow:0 3px 18px #000;margin-top:4px}
+.title hr{width:230px;height:4px;border:solid var(--gold);border-width:1px 0;margin:12px 0 10px}
+.lead{color:var(--dim);margin:0;max-width:72ch;font-size:17px}
+.panel{background:#1a1c1ad9;border:1px solid var(--line);border-radius:3px;padding:18px;display:grid;gap:12px;align-content:start}
+.panel>h3,.head{display:flex;align-items:center;gap:8px;font:700 14px var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.panel>h3:after{content:"";flex:1;height:4px;border:solid var(--gold2);border-width:1px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.muted{color:var(--dim);font-size:15px}
+.small{font-size:13px;color:var(--dim)}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:8px}
+.stat div{background:#2b2926e6;border:1px solid var(--line);border-radius:3px;padding:10px 12px}
+.stat b{display:block;font:700 26px/1.15 var(--head);font-stretch:87%;color:var(--cream)}
+.stat span{font-size:13px;color:var(--dim)}
+.list{display:grid;gap:4px}
+.li{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;background:#141817d9;border-radius:3px;font-size:15px}
+.li .muted{white-space:nowrap;font-size:14px}
+.chart{width:100%;height:220px;display:block}
+</style>
+<main id="stage">
+  <canvas id="cv"></canvas>
+  <div id="hud" hidden><div id="hudT"></div><div id="bar"><div id="barF"></div></div></div>
+  <div id="scene" aria-hidden="true"></div>
+  <div id="shade" aria-hidden="true"></div>
+  <nav id="nav" aria-label="Sections"><h2>MENU</h2><div id="tabs"></div></nav>
+
+  <div id="views">
+    <section class="view" id="v-home">
+      <style>
+      .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+      @media(max-width:1100px){.hero{grid-template-columns:minmax(0,1fr)}}
+      .radarBox{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:12px;align-items:center}
+      @media(max-width:520px){.radarBox{grid-template-columns:minmax(0,1fr)}}
+      .overall>b{font:700 58px/1 var(--head);font-stretch:87%;color:var(--orange);display:block}
+      .dimList{display:grid;gap:5px;font-size:14px;margin-top:8px}
+      .dimList div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #49463e80;padding-bottom:3px}
+      .dimList b{font-family:var(--head)}
+      .plan{display:grid;gap:6px}
+      .pi{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;background:#2b2926e6;border:1px solid var(--line);border-radius:3px;padding:9px 12px}
+      .pi .n{width:30px;height:30px;border:1px solid var(--gold2);border-radius:3px;display:grid;place-items:center;font:700 15px var(--head);color:var(--gold)}
+      .pi b{font:600 17px var(--head);font-stretch:87%;text-transform:uppercase;letter-spacing:.02em}
+      .pi .cue{font-size:13px;color:var(--dim)}
+      .focus{border-color:var(--gold2);box-shadow:inset 0 0 0 3px #161918,inset 0 0 0 4px #7e6b4780}
+      .focus>h3{display:block;font:700 clamp(30px,3.4vw,42px)/1.05 var(--head);font-stretch:87%;letter-spacing:.02em;text-transform:uppercase;color:var(--cream)}.focus>h3:after{display:none}
+      .act{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--dim)}
+      .act b{color:var(--ink);font-family:var(--head)}
+      </style>
+      <style>
+      .heroCard{position:relative;min-height:330px;border:1px solid var(--gold2);border-radius:3px;overflow:hidden;background:#121211 center/cover;box-shadow:inset 0 0 0 3px #161918,inset 0 0 0 4px #7e6b4780}
+      .heroCard .rings{position:absolute;inset:0;background:repeating-radial-gradient(circle at 74% 55%,transparent 0 78px,#ffffff0b 79px 80px),linear-gradient(90deg,#0f1211f0 0,#0f1211b0 45%,#0f121140)}
+      .heroCard .who{position:absolute;right:0;bottom:0;height:100%;max-width:62%;object-fit:contain;object-position:100% 100%;filter:drop-shadow(0 12px 24px #000a);-webkit-mask-image:linear-gradient(#000 70%,transparent 98%);mask-image:linear-gradient(#000 70%,transparent 98%)}
+      .heroCard .copy{position:relative;padding:20px;display:grid;gap:10px;max-width:60%;align-content:start}
+      .heroCard .logo{height:72px;width:100%;object-fit:contain;object-position:0 50%;filter:drop-shadow(0 4px 14px #000c)}
+      .heroCard .gun{font:700 13px var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+      .gunStats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:13px;color:var(--dim)}
+      .gunStats b{font:700 16px var(--head);color:var(--cream)}
+      @media(max-width:600px){.heroCard .copy{max-width:100%}.heroCard .who{opacity:.45}}
+      .foot{font-size:12px;color:#8d887c;border-top:1px solid #49463e80;padding-top:10px}
+      </style>
+      <style>
+      .pipe{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+      .pipe li{display:grid;gap:3px;justify-items:center;text-align:center;font:600 11px var(--head);letter-spacing:.06em;text-transform:uppercase;color:#8d887c;border-top:3px solid #49463e;padding-top:6px}
+      .pipe li b{width:24px;height:24px;border:1px solid #49463e;border-radius:50%;display:grid;place-items:center;font:700 13px var(--head);color:#8d887c}
+      .pipe li.done{color:var(--dim);border-color:var(--gold2)}.pipe li.done b{border-color:var(--gold2);color:var(--gold)}
+      .pipe li.on{color:var(--cream);border-color:var(--orange)}.pipe li.on b{background:var(--orange);border-color:var(--orange);color:#1b1a17}
+      .blocks{display:grid;gap:6px}
+      .blk{display:grid;gap:2px;background:#2b2926e6;border:1px solid var(--line);border-left:3px solid var(--gold2);border-radius:3px;padding:9px 12px}
+      .blk b{font:600 16px var(--head);font-stretch:87%;text-transform:uppercase;letter-spacing:.03em;color:var(--cream)}
+      .blk span{font-size:14px;color:var(--dim)}
+      .stat.ev div.ok{border-color:#5d8a60}.stat.ev div.ok b{color:var(--green)}.stat.ev div.no{border-color:#9a6a3e}.stat.ev div.no b{color:var(--orange)}
+      .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+      .nums div{background:#2b2926e6;border:1px solid var(--line);border-radius:3px;padding:6px 8px;font-size:12px;color:var(--dim)}
+      .nums b{display:block;font:700 20px var(--head);color:var(--cream)}
+      @media(max-width:560px){.pipe li span{font-size:9px;letter-spacing:0}.pipe li b{width:20px;height:20px}}
+      </style>
+      <header class="title"><div class="tag">Today</div><h1>Your session</h1><hr><p class="lead">The coach picks what you work on, one habit at a time, and tells you why. You just play.</p></header>
+      <div class="hero">
+        <div class="heroCard" id="heroCard"></div>
+        <div class="panel focus" id="sessPanel"></div>
+      </div>
+      <div class="hero">
+        <div class="panel" id="habitPanel"></div>
+        <div class="panel">
+          <h3>Skill profile</h3>
+          <div class="radarBox"><svg id="radar" viewBox="0 0 300 300" role="img" aria-label="Skill radar"></svg>
+            <div class="overall"><span class="small">OVERALL</span><b id="overall">–</b><div class="dimList" id="dimList"></div></div></div>
+          <p class="small" id="profNote"></p>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="panel"><h3>Setup and held habits</h3><div class="list" id="holdList"></div></div>
+        <div class="panel"><h3>Recent runs</h3><div class="list" id="recent"></div><div class="act" id="glance"></div></div>
+      </div>
+      <p class="foot">Unofficial fan-made trainer, not affiliated with or endorsed by Valve. Deadlock, its heroes, art and voice lines belong to Valve. Gun stats from the community Deadlock API (snapshot of 17 Dec 2026); they change with patches.</p>
+    </section>
+
+    <section class="view" id="v-habits" hidden>
+      <style>
+      .method{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;font-size:14px;color:var(--dim)}
+      .method div{background:#2b2926e6;border:1px solid var(--line);border-radius:3px;padding:10px 12px}
+      .method b{color:var(--cream);display:block;font:600 16px var(--head);text-transform:uppercase;margin-bottom:2px}
+      </style>
+      <header class="title"><div class="tag">How it works</div><h1>Habits</h1><hr><p class="lead">Forcing a new habit and slowly molding the old one both fall short on their own. The old habit isn't erased; it stays and comes back under pressure. So each habit is changed on purpose, made automatic, proved where it usually breaks, then checked again weeks later.</p></header>
+      <div class="panel"><h3>The stages</h3><div class="method" id="method"></div>
+        <p class="small">Based on the Five-A Model of technique change from elite golf (Carson &amp; Collins, 2011), habit research (Lally et al., 2010; Wood &amp; Rünger, 2016), the learning-versus-performance research (Soderstrom &amp; Bjork, 2015) and skill-decay meta-analyses. Thresholds in this app are educated guesses. Notes: github.com/BigCatMellow/aim_training.</p></div>
+      <div class="cols" id="habitNow">
+        <div class="panel"><h3 id="hnT">Current habit</h3><div id="hnBody"></div></div>
+        <div class="panel"><h3>Every run on it</h3><svg class="chart" id="hnChart" role="img" aria-label="Habit measure per run"></svg><p class="small" id="hnNote"></p><div class="list" id="hnLog"></div></div>
+      </div>
+      <div class="cols">
+        <div class="panel"><h3>Fixed and held</h3><div class="list" id="holdList2"></div></div>
+        <div class="panel"><h3>What the coach sees</h3><p class="small">Every habit it measures, from your last 12 runs. It works on the one that repeats most and matters most.</p><div class="list" id="seen"></div></div>
+      </div>
+    </section>
+
+    <section class="view" id="v-train" hidden>
+      <style>
+      .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:10px}
+      .card{background:#2b2926e6;border:1px solid var(--line);border-radius:3px;padding:16px;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;height:232px;transition:border-color .12s,transform .12s,background .12s}
+      .card:hover{background:#3f3c36;border-color:var(--gold);transform:translateY(-3px)}
+      .card .ico{width:34px;height:28px;background:var(--gold);-webkit-mask:var(--pic) left center/contain no-repeat;mask:var(--pic) left center/contain no-repeat}
+      .card{grid-template-rows:auto auto auto 1fr auto!important;height:262px!important}
+      .card h3{font:700 23px var(--head);font-stretch:87%;text-transform:uppercase;letter-spacing:.02em;color:var(--cream)}
+      .tag{font:600 12px var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);justify-self:start}
+      .card p{margin:0;font-size:14px;color:var(--dim)}
+      .card .foot{display:flex;justify-content:space-between;align-items:end;gap:8px}
+      .card .pb{font-size:13px;color:var(--dim)}
+      .card .pb b{font:700 22px var(--head);color:#d0b581;display:block}
+      .toggle{display:flex;align-items:center;gap:10px;font:600 16px var(--head);text-transform:uppercase;letter-spacing:.03em;color:var(--ink)}
+      .toggle input{width:20px;min-height:20px;accent-color:var(--green)}
+      </style>
+      <header class="title"><div class="tag">Free play</div><h1>Free play</h1><hr><p class="lead">Any drill, any time. Hold left mouse to fire your hero's gun. Bullets travel at the gun's real speed, so lead moving targets. Free play still counts: the coach watches it for habits and for slips in held ones.</p></header>
+      <div class="row">
+        <label class="toggle"><input type="checkbox" id="adaptive"> Adaptive difficulty</label>
+        <span class="small">Targets shrink or speed up as you improve, so every run stays near 80% success. Turn off for comparable scores.</span>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="view" id="v-sens" hidden>
+      <header class="title"><div class="tag">Fine-tune your eDPI</div><h1>Sensitivity</h1><hr><p class="lead">Your sessions settle your sens for you and then lock it, because switching often teaches your hand that nothing sticks. These tools are here if you want to test by hand; using a result locks it the same way.</p></header>
+      <div class="panel" id="tunePanel">
+        <h3>Live tune</h3>
+        <p class="muted">Your sens shifts a little between targets while you play: up when you're slow to reach targets or stop short, down when you overshoot or need many corrections. Steps shrink each time the direction flips, until it settles. You won't see the number until the end.</p>
+        <div class="row"><button id="tuneGo">Start live tune</button><label class="check"><input type="checkbox" id="tuneTrain"> Keep fine-tuning during free play (not recommended once locked)</label></div>
+        <div id="tuneOut"></div>
+      </div>
+      <div class="panel">
+        <h3>Blind test</h3>
+        <div class="row">
+          <label style="flex:1 1 200px">Range<select id="sRange"><option value="wide">Wide (0.6× to 1.67×)</option><option value="narrow">Narrow (0.8× to 1.25×)</option></select></label>
+          <label style="flex:1 1 200px">Length<select id="sLen"><option value="quick">Quick (~2 min)</option><option value="standard" selected>Standard (~3 min)</option><option value="thorough">Thorough (~5 min)</option></select></label>
+        </div>
+        <div class="row"><button id="sensGo">Start sens test</button><span class="muted" id="sensNow"></span></div>
+      </div>
+      <div id="sensOut" class="cols"></div>
+    </section>
+
+    <section class="view" id="v-progress" hidden>
+      <style>
+      .chart{width:100%;height:220px;display:block}
+      .bars{display:grid;gap:6px}
+      .br{display:grid;grid-template-columns:96px minmax(0,1fr) 84px;gap:10px;align-items:center;font-size:14px}
+      .br b{font-family:var(--head)}
+      .bt{height:20px;border:1px solid var(--line);border-radius:2px;background:#141817;overflow:hidden}
+      .bf{height:100%;background:#7e6b47}
+      .bf.hot{background:var(--orange)}
+      table{width:100%;border-collapse:collapse;font-size:14px}
+      th,td{text-align:left;padding:7px 8px;border-top:1px solid var(--line)}
+      th{color:var(--gold);font:600 12px var(--head);letter-spacing:.08em;text-transform:uppercase}
+      td.num,th.num{text-align:right}
+      .scroll{overflow-x:auto}
+      </style>
+      <header class="title"><div class="tag">Your data</div><h1>Progress</h1><hr></header>
+      <div class="cols">
+        <div class="panel"><div class="row" style="justify-content:space-between"><span class="head">Score over time</span><select id="pScn" style="width:auto"></select></div><svg class="chart" id="pLine"></svg><p class="small" id="pLineNote"></p></div>
+        <div class="panel"><h3>Fitts' law: speed vs difficulty</h3><svg class="chart" id="pFitts"></svg><p class="small" id="pFittsNote"></p></div>
+      </div>
+      <div class="cols">
+        <div class="panel"><h3>Flicks by direction</h3><div class="bars" id="pDir"></div><p class="small">Bar = average time to hit. Right column = overshoot (+) or undershoot (−).</p></div>
+        <div class="panel"><h3>Flicks by distance</h3><div class="bars" id="pDist"></div><p class="small">Most players overshoot short flicks and undershoot long ones. Large gaps point to a sens or arm/wrist issue.</p></div>
+      </div>
+      <div class="panel"><h3>Personal bests</h3><div class="scroll"><table id="pPB"></table></div></div>
+    </section>
+
+    <section class="view" id="v-coach" hidden>
+      <style>
+      .diag{display:grid;gap:8px}
+      .dg{background:#2b2926e6;border-radius:3px;padding:12px 14px;display:grid;gap:4px;border-left:4px solid var(--orange)}
+      .dg b{font-size:16px}
+      .dg .ev{font-size:13px;color:var(--dim)}
+      .dg .fx{font-size:14px;color:var(--green)}
+      .chat{display:grid;gap:8px}
+      .msg{background:#2b2926e6;border:1px solid var(--line);border-radius:3px;padding:10px 14px;white-space:pre-wrap;font-size:15px}
+      .msg.me{background:#2f4a33e0;border-color:#5d8a60;justify-self:end;max-width:85%}
+      #coachHead{font:700 30px/1.2 Georgia,serif;color:var(--cream)}
+      </style>
+      <header class="title"><div class="tag">Analysis</div><h1>AI coach</h1><hr><p class="lead" id="coachLead">Claude reads your telemetry (click timing, overshoot, corrections, reaction, tracking lag, Fitts throughput, sens tests) and writes a diagnosis and a plan you can run with one click. It uses your own Claude usage.</p></header>
+      <div class="row"><button id="coachGo">Analyze my aim</button><button class="ghost" id="coachAgain" hidden>Regenerate</button><span class="muted" id="coachStatus"></span></div>
+      <div class="cols" id="coachOut"></div>
+      <div class="panel" id="chatBox" hidden>
+        <h3>Ask the coach</h3>
+        <div class="chat" id="chat"></div>
+        <form class="row" id="chatF"><input id="chatIn" placeholder="Why do I miss short flicks?" style="flex:1"><button>Ask</button></form>
+      </div>
+    </section>
+  </div>
+
+  <style>
+  .modal{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:#0f1211d6;overflow:auto;z-index:6}
+  .mcard{background:#161918f2;border:1px solid var(--gold2);box-shadow:inset 0 0 0 4px #161918,inset 0 0 0 5px #7e6b4780,0 20px 60px #000c;border-radius:2px;padding:28px 30px;width:min(580px,100%);display:grid;gap:14px;max-height:100%;overflow:auto}
+  .mcard.wide{width:min(840px,100%)}
+  .mcard h2{font:700 34px/1.15 Georgia,serif;color:var(--cream)}
+  .mcard h2 .muted{font-family:var(--body)}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media(max-width:460px){.grid2{grid-template-columns:minmax(0,1fr)}}
+  label{display:grid;gap:4px;font:600 13px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+  label.check{display:flex;align-items:center;gap:10px;font:15px var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}
+  label.check input{width:20px;min-height:20px;accent-color:var(--green)}
+  .ins{display:grid;gap:6px}
+  .ins div{background:#2f4a33b0;border-left:4px solid var(--green);padding:9px 12px;border-radius:3px;font-size:15px}
+  .ins div.bad{background:#4a3a2bb0;border-color:var(--orange)}
+  .cls{font:600 11px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--bright);margin-right:8px;border:1px solid #f0dca855;border-radius:2px;padding:1px 6px}
+  .primary{font-size:19px;color:#fff;background:#2f4a33e0;border-left:4px solid var(--green);padding:14px 18px;border-radius:3px}
+  .big{font:700 64px/1 var(--head);font-stretch:87%;color:var(--orange)}
+  .pbBadge{font:700 12px var(--head);letter-spacing:.08em;text-transform:uppercase;background:var(--paper);color:var(--paper-ink);border-radius:2px;padding:3px 10px;transform:rotate(-2deg);display:inline-block}
+  details summary{cursor:pointer;min-height:32px;font:600 14px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+  .trace{width:100%;max-width:440px;height:auto;background:#141817;border:1px solid var(--line);border-radius:3px}
+  .question{display:grid;gap:12px;background:#1a1c1ae6;border:1px solid var(--line);border-radius:3px;padding:18px 20px}
+  .question b{font:700 26px/1.2 Georgia,serif;color:var(--cream)}
+  .question p{color:#d0b581;margin:0}
+  .things{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+  .thing{color:var(--ink);background:#2b2926e6;border:1px solid var(--line);box-shadow:none;min-height:64px;font-size:18px;text-transform:uppercase}
+  .thing:after{display:none}
+  .thing:hover:enabled{filter:none;background:#3f3c36;border-color:var(--gold);transform:translateY(-3px)}
+  .thing:disabled{opacity:.38}.thing.right{opacity:1;background:#2f4a33;border-color:var(--green)}.thing.wrong{opacity:.85;border-color:var(--orange)}
+  </style>
+  <div class="modal" id="pause" hidden><div class="mcard"><h2>Paused</h2><p class="muted">The current drill picks up after a short countdown.</p><div class="row"><button id="resume">Resume</button><button class="ghost" id="quit">Quit</button></div></div></div>
+  <div class="modal" id="heroes" hidden><div class="mcard wide"><h2>Pick your hero</h2><p class="muted">Their gun sets your fire rate, bullet speed and damage.</p><style>.plates{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}.plate{all:unset;position:relative;aspect-ratio:3/4;background:#111010 center/cover;border-radius:3px;box-shadow:0 0 0 1px #5d5440;filter:brightness(.75) saturate(.85);cursor:pointer;transition:filter .12s,transform .12s,box-shadow .12s}.plate:hover,.plate:focus-visible{filter:none;transform:scale(1.04);box-shadow:0 0 0 2px var(--gold),0 6px 16px #000a;z-index:2}.plate.on{filter:none;box-shadow:0 0 0 2px var(--bright),0 0 18px #f0dca859}.plate span{position:absolute;left:0;right:0;bottom:0;padding:16px 4px 4px;font:700 12px var(--head);letter-spacing:.04em;text-transform:uppercase;text-align:center;color:var(--cream);background:linear-gradient(#0000,#000c)}.plate:after{display:none}</style><div class="plates" id="plates"></div><div class="row"><button class="ghost" id="heroX">Close</button></div></div></div>
+  <div class="modal" id="lesson" hidden><div class="mcard" id="lessonCard"></div></div>
+  <div class="modal" id="result" hidden><div class="mcard wide" id="resCard"></div></div>
+  <div class="modal" id="settings" hidden>
+    <div class="mcard">
+      <h2>Settings</h2>
+      <div class="grid2">
+        <label>Mouse DPI<input id="dpi" type="number" min="100" max="32000" step="50"></label>
+        <label>Game<select id="game"></select></label>
+        <label>In-game sens<input id="sens" type="number" min="0.0001" step="0.001"></label>
+        <label id="fovL">FOV<input id="fov" type="number" min="60" max="130" step="1"></label>
+        <label id="customL" hidden>Yaw (deg per count at sens 1)<input id="custom" type="number" min="0.0001" step="0.0001"></label>
+        <label>Crosshair<select id="xhair"><option value="cross">Cross</option><option value="dot">Dot</option><option value="circle">Circle</option></select></label>
+        <label>Crosshair colour<input id="xc" type="color"></label>
+        <label>Target colour<input id="tc" type="color"></label>
+      </div>
+      <label class="check"><input type="checkbox" id="snd"> Hit sounds</label>
+      <label class="check"><input type="checkbox" id="hudLite"> Hide live accuracy during runs (less feedback helps retention as you improve)</label>
+      <label class="check"><input type="checkbox" id="selfChk"> Ask me to predict my main error before showing results</label>
+      <p class="muted" id="setRead"></p>
+      <p class="small">Raw input: <span id="rawS">tested on first run</span>. If it's off, set Windows pointer speed to 6/11 and turn off Enhance pointer precision.</p>
+      <div class="row"><button id="setDone">Done</button><button class="ghost sm" id="copyData">Copy my data</button><button class="ghost sm" id="resetData">Reset all data</button></div>
+      <p class="small" id="dataNote"></p>
+    </div>
+  </div>
+</main>
+
+<script src="paper.js"></script>
+<script src="range.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
