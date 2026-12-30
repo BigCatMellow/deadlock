@@ -1,6 +1,8 @@
 # Deadlock Practice + Companion
 
-Four free tools for **Deadlock**. Fans made them. Valve did not make or approve them.
+Four free tools for **Deadlock**. This is a fan project. Valve did not make or approve it.
+
+> **Made with the help of AI.** AI tools wrote much of the code and text. Some pictures are also AI-assisted, such as the full-body hero figures and the "Cursed Apple" title. They are based on Valve's artwork. The [art list](docs/art-resource-inventory.md) shows where the pictures come from.
 
 Each tool works alone. Click a picture to open it.
 
@@ -42,8 +44,8 @@ You do not install anything else. The server program (Deadworks) is already in t
 **Do these steps one time:**
 
 1. [Open the download page](https://github.com/BigCatMellow/deadlock/releases/latest). Below **Assets**, click the file **Deadlock-Practice-v….zip**. Do not use **Source code**.
-2. Right-click the zip file and click **Extract All**. Use a normal folder on the same drive as Deadlock, for example `C:\Games\Deadlock Practice`. Do not use the Deadlock folder or **Program Files**.
-3. In the new folder, open **Deadlock Practice.exe**.
+2. Right-click the zip file and click **Extract All**. Choose a normal folder on the same drive as Deadlock, for example `C:\Games`. Do not use the Deadlock folder or **Program Files**. Windows makes a folder **Deadlock Practice** in it.
+3. Open the folder **Deadlock Practice**. Then open **Deadlock Practice.exe**.
 4. If Windows shows a blue warning, click **More info**. Then click **Run anyway**. Windows shows this warning because the app is not signed.
 
 **Then practice:** choose a practice, choose a hero and click **PLAY**. The first start takes longer, because the app prepares its server. Do not touch Deadlock while it opens. It goes to the hideout first, and then to the practice.
@@ -61,7 +63,14 @@ You do not install anything else. The server program (Deadworks) is already in t
 | **Deadlock was updated and Deadworks doesn't match it yet** | Look for a newer version on the [download page](https://github.com/BigCatMellow/deadlock/releases/latest). If there is none, try again in one or two days. |
 | **Another program is using port 27067** | Close that program, or start your PC again. |
 
-**To get a new version:** close Deadlock and the app. Then extract the new zip file over the old folder. You keep your progress.
+**To get a new version and keep your progress:**
+
+1. Close Deadlock and the app.
+2. Right-click the new zip file and click **Extract All**.
+3. Windows suggests a new folder. Change it to the folder that you chose the first time, for example `C:\Games`. This is the folder that has **Deadlock Practice** in it, not **Deadlock Practice** itself.
+4. Click **Replace the files in the destination**.
+
+**Is your progress gone?** Then the new version is in a different folder. Close the app. Copy `my-progress.csv`, `my-school.txt` and `my-pick.txt` from the `resources` folder of the old version to the `resources` folder of the new one. If one of these files is not there, skip it.
 
 If your problem is not here, [tell us about it](https://github.com/BigCatMellow/deadlock/issues). Write what the app shows.
 

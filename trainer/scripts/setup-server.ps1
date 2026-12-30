@@ -56,6 +56,10 @@ function Copy-Changed($from, $to) {
   if ((Test-Path $to) -and (Get-FileHash $from).Hash -eq (Get-FileHash $to).Hash) { return }
   [void][IO.Directory]::CreateDirectory((Split-Path $to)); Copy-Item $from $to -Force
 }
+# Windows marks files from a downloaded zip, and copies keep that mark. A marked, unsigned deadworks.exe waits for an answer to a security
+# warning before it starts. The player already said yes to this app, so take the mark off its own files, also in a server made by an older version.
+Get-ChildItem "$root\tools", "$root\src" -Recurse -File | Unblock-File -ErrorAction SilentlyContinue
+if (Test-Path "$dst\bin\win64\deadworks.exe") { Unblock-File "$dst\bin\win64\deadworks.exe" -ErrorAction SilentlyContinue }
 $dw = "$root\tools\deadworks\game"
 Get-ChildItem $dw -Recurse -File | ForEach-Object { Copy-Changed $_.FullName (Join-Path $dst $_.FullName.Substring($dw.Length + 1)) }
 Copy-Changed "$root\src\OrbTrainer\bin\Release\net10.0\OrbTrainer.dll" "$dst\bin\win64\managed\plugins\OrbTrainer.dll"

@@ -25,12 +25,16 @@ GOOD TO KNOW
   the app.
 - After a Deadlock update, practices can stop working until there is
   a new version of this app.
-- New version: close the app and unzip it over the old folder. Your progress stays.
+- New version: close Deadlock and the app. Extract the new zip to the
+  same place as the first time: the folder that has "Deadlock Practice"
+  in it. Choose to replace the files. Your progress stays.
 - To remove it, close Deadlock and the app, then delete the folder.
   A small folder "practice_maps" stays in Deadlock\game\citadel.
   You can delete that too.
 
 This is a fan project. It is not made or approved by Valve.
+It was made with the help of AI: much of the code and text, and some
+of the pictures.
 Deadlock, its heroes, art, music and voices belong to Valve.
 It runs on Deadworks (MIT license, see Deadworks-LICENSE.txt).
 Two scripts in its game add-on are GPL 3: see resources\tools\deadworks-client.
