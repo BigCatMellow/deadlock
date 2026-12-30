@@ -209,14 +209,14 @@ function pickPage() {
   const p = practice(mode), group = data.groups.find(g => g.ids.includes(mode))?.name || '';
   scene(p.own ? art(p.picture || 'ui/full-plaza.jpg') : art(`ui/full-${p.scene}.jpg`));
   const own = p.own, shop = mode === 'shop', main = [title(group, p.title, p.text, p.icon)];
-  portrait(own || shop || drawn(mode) ? '' : hero); drillShow(!own && drawn(mode));
+  portrait(own || shop || drawn(mode) ? '' : hero); drillShow(!own && !shop && drawn(mode));
   if (!own && !shop) {
     main.push(make('div.head', {}, 'YOUR HERO'), make('div', { id: 'heroes' }, ...data.heroes.map(h => {
       const b = make(`button.hero${h.id === hero ? '.on' : ''}`, { title: h.name, style: { 'background-image': `url(${art(`hero-plates/${h.id}.jpg`)})` }, onpointerenter: () => pictures(h.id).forEach(ready), onclick: e => { if (e.detail > 1) return; hero = h.id; $('heroes').querySelector('.on')?.classList.remove('on'); b.classList.add('on'); if (drawn(mode)) drillShow(true); else portrait(hero); speak(hero); label(); }, ondblclick: play });
       const probe = new Image(); probe.onerror = () => b.append(make('span', {}, h.name)); probe.src = art(`hero-plates/${h.id}.jpg`); return b; })));
     if (mode !== 'pop' && harder.includes(mode) && rival === 'Off') rival = 'Easy';
     main.push(make('div.options', {}, ...options(mode)));
-  } else main.push(make('div', { style: { flex: '1' } }));
+  } else main.push(make('div.show', {}, ...(shop ? [scenePicture('shop')] : []))); // the quiz has no hero list, so its picture takes that room
   main.push(make('button.go', { id: 'go', onclick: play })); return main;
 }
 function label() { const p = practice(mode); $('go').textContent = mode === 'shop' ? 'START THE SHOPPING QUIZ' : `PLAY ${p.title}${p.own ? '' : ` AS ${nameOf(hero)}`}`.toUpperCase(); }
