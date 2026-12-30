@@ -1,0 +1,150 @@
+{
+  "credit": "Deadlock artwork \u00a9 Valve Corporation",
+  "source": "https://store.steampowered.com/app/1422450/Deadlock/",
+  "index": "game/citadel/pak01_dir.vpk",
+  "date": "2026-12-29",
+  "use": "Static reference art in the unofficial, noncommercial Companion. The owner also supplied both V3 illustrations and both nameplate PNGs for the animated intro. See Steam Subscriber Agreement \u00a72.D. Valve retains ownership.",
+  "terms": "https://store.steampowered.com/subscriber_agreement/#2",
+  "assets": [
+    {
+      "file": "docs/wiki/art/patrons/archmother-portrait.png",
+      "width": 285,
+      "height": 285,
+      "archive": "pak01_222.vpk",
+      "resource": "panorama/images/npcs/patron_archmother_psd.vtex_c",
+      "bytes": 53601,
+      "sha256": "dfc15bdd55cfb0e1a60b23d36391ab94c0408c9afa7caf16ff87ad591318e885"
+    },
+    {
+      "file": "docs/wiki/art/patrons/hidden-king-portrait.png",
+      "width": 285,
+      "height": 285,
+      "archive": "pak01_222.vpk",
+      "resource": "panorama/images/npcs/patron_hiddenking_psd.vtex_c",
+      "bytes": 39016,
+      "sha256": "07fb53427157eca216ac4a91c8797fbfef1e7a2e7a328e7f37bca98d27c76dba"
+    },
+    {
+      "file": "docs/wiki/art/patrons/hidden-king-wordmark.png",
+      "width": 2735,
+      "height": 870,
+      "archive": "pak01_075.vpk",
+      "resource": "panorama/images/hud/objectives/team1_patron_logo_psd.vtex_c",
+      "bytes": 117225,
+      "sha256": "4f23ba2e56b6c2c747192cf0f5534e9c9b2d239826e05e45dd7d3685ac49b557"
+    },
+    {
+      "file": "docs/wiki/art/patrons/archmother-wordmark.png",
+      "width": 2735,
+      "height": 870,
+      "archive": "pak01_304.vpk",
+      "resource": "panorama/images/hud/objectives/team2_patron_logo_psd.vtex_c",
+      "bytes": 80666,
+      "sha256": "033b74b7e630a9e90286d33f29c5611a62f6780b1abdbf12615be4b051a9dcaa"
+    }
+  ],
+  "illustrations": [
+    {
+      "file": "docs/wiki/art/patrons/archmother-fullbody.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1560481,
+      "sha256": "04b6e60442b885cc5c1e5acd5004f5f39703bb832d5696f04ce36087a57b203d",
+      "credit": "AI-assisted fan illustration based on Valve character design, not an official render.",
+      "portrait": "archmother-portrait.png",
+      "geometry": "models/npc/patron_sapphire/patron_sapphire.vmdl_c",
+      "reference": "https://deadlock.wiki/Archmother",
+      "screenshot": "https://cdn.deadlock.wiki/thumb/Archmother_model.png/225px-Archmother_model.png",
+      "review": "Compared to local model views and portrait. Checked on light and dark backgrounds. Floating figure only, without shrine."
+    },
+    {
+      "file": "docs/wiki/art/patrons/hidden-king-fullbody.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1258247,
+      "sha256": "34fa84b70a49937fe2ac66bdfee7a92c4b04529eee8da98fd62f49afdd7d666c",
+      "credit": "AI-assisted fan illustration based on Valve character design, not an official render.",
+      "portrait": "hidden-king-portrait.png",
+      "geometry": "models/npc/patron_amber/patron_amber.vmdl_c",
+      "reference": "https://deadlock.wiki/Hidden_King",
+      "screenshot": "https://cdn.deadlock.wiki/thumb/Hidden_King_model.png/225px-Hidden_King_model.png",
+      "review": "Compared to local model views and portrait. Checked on light and dark backgrounds. Floating figure only, without shrine."
+    },
+    {
+      "file": "docs/wiki/art/patrons/archmother-fullbody-v2.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2050247,
+      "sha256": "0805501a9173b6fb57abc8f9505885d06045dc57c445b3f96cb64106afd51245",
+      "credit": "AI-assisted fan illustration based on Valve character design, not an official render.",
+      "portrait": "archmother-portrait.png",
+      "geometry": "models/npc/patron_sapphire/patron_sapphire.vmdl_c",
+      "reference": "https://deadlock.wiki/Archmother",
+      "screenshot": "https://cdn.deadlock.wiki/thumb/Archmother_model.png/225px-Archmother_model.png",
+      "review": "Compared with installed game geometry, portrait, in-game screenshot and three textured model views from Deadlock API. Checked against v1 on light and dark backgrounds.",
+      "version": 2,
+      "model_index": "https://api.deadlock-api.com/v1/assets/models",
+      "model_url": "https://assets-bucket.deadlock-api.com/assets-api-res/models/npc/patron_sapphire/patron_sapphire/idle.glb",
+      "model_sha256": "582547d0451b7ee2d6508f65b235eb2272826b4e78d13937a533927204f48be0"
+    },
+    {
+      "file": "docs/wiki/art/patrons/hidden-king-fullbody-v2.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1642531,
+      "sha256": "9a92b3133be09118a4012994b7e7023a4efcf0827c7c96250658ed48f812c91c",
+      "credit": "AI-assisted fan illustration based on Valve character design, not an official render.",
+      "portrait": "hidden-king-portrait.png",
+      "geometry": "models/npc/patron_amber/patron_amber.vmdl_c",
+      "reference": "https://deadlock.wiki/Hidden_King",
+      "screenshot": "https://cdn.deadlock.wiki/thumb/Hidden_King_model.png/225px-Hidden_King_model.png",
+      "review": "Compared with installed game geometry, portrait, in-game screenshot and three textured model views from Deadlock API. Checked against v1 on light and dark backgrounds.",
+      "version": 2,
+      "model_index": "https://api.deadlock-api.com/v1/assets/models",
+      "model_url": "https://assets-bucket.deadlock-api.com/assets-api-res/models/npc/patron_amber/patron_amber/idle.glb",
+      "model_sha256": "4b1f1b9d863d4ff14bfd214e9f4264ee99cf85c269b66c79116b22ea425c8e5b"
+    },
+    {
+      "file": "docs/wiki/art/patrons/hidden-king-fullbody-v3.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1516075,
+      "sha256": "d46fbddbb8470eeca0d477015272df65687279714a5d0c9c7aab4c6ad6493105",
+      "version": 3,
+      "credit": "AI-assisted fan illustration based on Valve character design, not an official render.",
+      "portrait": "hidden-king-portrait.png",
+      "style_reference": "hidden-king-fullbody-v2.png",
+      "reference": "https://deadlock.wiki/Hidden_King",
+      "screenshot": "https://cdn.deadlock.wiki/Hidden_King_model.png",
+      "review": "Compared the silhouette, shadowed chest, raised collar and hands with the in-game screenshot. Floating Patron only, without the effigy.",
+      "web": {
+        "file": "docs/wiki/art/patrons/hidden-king-fullbody-v3.webp",
+        "bytes": 145974,
+        "sha256": "8dd728b08a036b39feb7a39b2c6282d6c7552e91d7df3f11e04f5ae313d26431"
+      }
+    },
+    {
+      "file": "docs/wiki/art/patrons/archmother-fullbody-v3.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1793062,
+      "sha256": "9925db3c8ab7910c56e7997b0e4d2b4d2362cd7566fb1a986a6f23a3023f05a9",
+      "credit": "AI-assisted fan illustration based on Valve character design, not an official render.",
+      "portrait": "archmother-portrait.png",
+      "geometry": "models/npc/patron_sapphire/patron_sapphire.vmdl_c",
+      "reference": "https://deadlock.wiki/Archmother",
+      "screenshot": "https://cdn.deadlock.wiki/Archmother_model.png",
+      "review": "Frontal pose, mask and blue lighting compared to in-game screenshot and textured model views. Standalone robe retains more opacity than the in-game projection.",
+      "version": 3,
+      "model_index": "https://api.deadlock-api.com/v1/assets/models",
+      "model_url": "https://assets-bucket.deadlock-api.com/assets-api-res/models/npc/patron_sapphire/patron_sapphire/idle.glb",
+      "model_sha256": "582547d0451b7ee2d6508f65b235eb2272826b4e78d13937a533927204f48be0",
+      "style_reference": "archmother-fullbody-v2.png",
+      "web": {
+        "file": "docs/wiki/art/patrons/archmother-fullbody-v3.webp",
+        "bytes": 258198,
+        "sha256": "efe685797ec9a3e27cbf4f380723b954c80880e0119175fae8e228bbe724b95b"
+      }
+    }
+  ]
+}

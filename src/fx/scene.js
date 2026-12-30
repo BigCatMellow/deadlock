@@ -194,6 +194,67 @@
     scene.append(artwork('skyline', 720, 380, city));
     addOrbs(scene, 7, 20);
     banner.prepend(scene);
+
+    // Anchor the two streams to the eye, even when the title changes size.
+    const ritual = decoration('span', 'ritual');
+    ritual.append(decoration('i', 'rays'), decoration('i', 'pulse'));
+    for (const side of ['west', 'east']) {
+      // Original crystal and crown seals. Their centres are the sources of the streams.
+      const seal = decoration('span', 'seal');
+      seal.dataset.patron = side === 'west' ? 'archmother' : 'hidden-king';
+      const glyph = side === 'west' ?
+        `<path d="M60 17 64 33 60 29 56 33ZM25 34 43 42 41 47ZM95 34 77 42 79 47Z
+          M29 56 41 58 44 71ZM91 56 79 58 76 71Z"/>
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M48 77a24 24 0 1 1 24 0M39 69l21 25 21-25"/>
+          <path d="M60 35 47 56 60 84 73 56Z"/></g>
+        <path d="M60 40 58 56 51 56ZM60 78 62 58 69 58ZM62 41 69 56 62 54ZM58 76 51 58 58 60Z"/>` :
+        `<path d="M60 20 65 31 60 38 55 31ZM26 30 33 35 32 42 26 38ZM94 30 87 35 88 42 94 38Z"/>
+        <path d="M29 44 47 56 42 37 56 52 60 41 64 52 78 37 73 56 91 44 79 73
+          Q60 63 41 73ZM37 54 43 68 55 65ZM83 54 77 68 65 65ZM60 52 55 59 60 65 65 59Z" fill-rule="evenodd"/>
+        <path d="M41 76 Q60 66 79 76 L76 80 Q60 72 44 80ZM46 83 55 81 60 88 65 81 74 83 60 95Z"/>`;
+      seal.innerHTML = `<svg viewBox="0 0 120 120" fill="currentColor" focusable="false">
+        <g fill="none" stroke="currentColor">
+          <circle cx="60" cy="60" r="53" stroke-dasharray="1 4.55"/>
+          <circle cx="60" cy="60" r="48" stroke-width=".7"/>
+          <path d="M60 4 116 60 60 116 4 60Z" opacity=".55"/>
+        </g>
+        <path d="M60 0 63 8 60 14 57 8ZM60 120 63 112 60 106 57 112ZM0 60 8 57 14 60 8 63ZM120 60 112 57 106 60 112 63Z"/>
+        ${glyph}</svg>`;
+      ritual.append(seal);
+      const arc = decoration('span', side);
+      const template = document.createElement('template');
+      template.innerHTML = '<svg></svg>';
+      const svg = template.content.firstElementChild;
+      svg.setAttribute('viewBox', '0 0 600 300');
+      svg.setAttribute('preserveAspectRatio', 'none');
+      for (const curve of ['M0 150 C175 -35 400 105 600 150',
+                           'M0 150 C175 350 310 15 600 150',
+                           'M0 150 C230 100 260 245 600 150']) {
+        const path = document.createElementNS(svg.namespaceURI, 'path');
+        path.setAttribute('d', curve);
+        path.setAttribute('pathLength', '1');
+        svg.append(path);
+      }
+      arc.append(svg);
+      ritual.append(arc);
+    }
+    banner.querySelector('.home-title-card')?.append(ritual);
+    // The heading keeps its accessible label and plain text spacing.
+    const title = banner.querySelector('.home-title-main');
+    if (title) {
+      const letters = Array.from(title.textContent);
+      const split = letters.indexOf(" ");
+      title.replaceChildren(...letters.map((letter, i) => {
+        if (letter === ' ') return document.createTextNode(letter);
+        const glyph = document.createElement('span');
+        glyph.className = i < split ? 'apple-blue' : 'apple-amber';
+        glyph.textContent = letter;
+        glyph.style.setProperty('--beat', Math.abs(i - (letters.length-1)/2));
+        return glyph;
+      }));
+    }
+    addOrbs(scene, 16, 413);
   }
 
   const wordmark = document.querySelector('.wordmark');

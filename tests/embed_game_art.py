@@ -151,6 +151,24 @@ def pack_fullbody(root):
         packed[asset["key"]] = "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
     return packed
 
+def pack_patrons(root):
+    directory = root / "docs/wiki/art/patrons"
+    manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+    by_file = {item["file"]: item for item in manifest["illustrations"] + manifest["assets"]}
+    packed = {}
+    for name in ("archmother", "hidden-king"):
+        path = directory / f"{name}-fullbody-v3.png"
+        entry = by_file[path.relative_to(root).as_posix()]
+        assert entry["version"] == 3 and hashlib.sha256(path.read_bytes()).hexdigest() == entry["sha256"], name
+        raw = path.with_suffix(".webp").read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == entry["web"]["sha256"], name
+        packed["splash-patron:" + name] = "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
+        plate = by_file[(directory / f"{name}-wordmark.png").relative_to(root).as_posix()]
+        raw = (root / plate["file"]).read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == plate["sha256"], name
+        packed["splash-name:" + name] = "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
+    return packed
+
 def pack_splash(root):
     """Startup splash layers (splash-bg:, splash-emblem, splash-wordmark) from their web manifest, hash-verified."""
     directory = root / "docs/wiki/art/startup-splash/web"
@@ -227,7 +245,7 @@ def embed(root, html):
     fullbody = pack_fullbody(root)
     assert not fullbody.keys() & packed.keys()
     packed.update(fullbody)
-    splash = pack_splash(root)
+    splash = {**pack_splash(root), **pack_patrons(root)}
     assert not splash.keys() & packed.keys()
     packed.update(splash)
     quick_buy = pack_quick_buy_icons(root)

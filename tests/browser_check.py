@@ -102,7 +102,7 @@ with sync_playwright() as p:
         assert portrait.get_attribute("src") == portrait_src
         assert portrait.evaluate(outline) == 2
         assert not portrait.evaluate("img => getComputedStyle(img).filter.includes('grayscale')")
-        navigation_art = (("compare", "Compare heroes", "nav-arrow-east"), ("tracker", "Playtests", "nav-graph"), ("learn", "Learn Deadlock", "nav-learn"))
+        navigation_art = (("compare", "Compare heroes", "nav-arrow-east"), ("aim", "Aim trainer", "nav-aim"), ("tracker", "Playtests", "nav-graph"), ("learn", "Learn Deadlock", "nav-learn"))
         if width > 760:
             for key, _, glyph in navigation_art:
                 link = nav.locator(f'[data-nav="{key}"]')
@@ -119,7 +119,7 @@ with sync_playwright() as p:
             nav.get_by_role("button", name="More").click()
             menu = page.get_by_role("dialog", name="More tools")
             # Compare left More for the Heroes switch (owner decision 2026-12-14).
-            for label, glyph in (("Playtests", "nav-graph"), ("Learn", "nav-learn")):
+            for label, glyph in (("Aim trainer", "nav-aim"), ("Playtests", "nav-graph"), ("Learn", "nav-learn")):
                 assert menu.get_by_role("button", name=label, exact=True).locator(f'[data-native-glyph="{glyph}"]').is_visible()
             menu.get_by_role("button", name="Done").click()
 

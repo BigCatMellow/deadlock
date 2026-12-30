@@ -1224,6 +1224,216 @@ html.art-disabled :is(#items,.bp-shopview) .ux-shop-tile.is-flipped .ux-shop-bac
   #home .hero-banner:has(>[data-fx="city-scene"].ready){min-height:250px}
 }
 
+/* Cursed Apple panorama. The city, dial and type settle at different speeds.
+   The intro card covers Home at startup, so cue the reveal when it leaves. */
+#home [data-fx="city-welcome"]{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:46% 37%;z-index:-2;opacity:0;
+}
+#home [data-fx="city-welcome"].ready{opacity:1}
+#home .hero-banner:has([data-fx="city-welcome"]:is(.ready,[data-landing])){
+  background:#161415;
+  --dial:min(94cqi,880px);
+  --crest:clamp(245px,58cqi,540px);
+}
+#home .hero-banner:has([data-fx="city-welcome"]:is(.ready,[data-landing]))::after{
+  background:linear-gradient(105deg,#041e26c9,transparent 41% 58%,#481b0b99),
+    radial-gradient(ellipse 46% 75% at 50% 60%,#0e1014ef 0%,#12131599 52%,transparent 100%),
+    linear-gradient(0deg,#0c1016df,transparent 60%),linear-gradient(90deg,#120e125e,transparent 22% 78%,#120e125e);
+}
+#home .hero-banner:has([data-fx="city-welcome"]:is(.ready,[data-landing])) [data-fx="scene-banner"]{z-index:0}
+#home .hero-banner:has([data-fx="city-welcome"]:is(.ready,[data-landing])) canvas{display:none}
+#home .hero-banner:has([data-fx="city-welcome"]:is(.ready,[data-landing])) [data-fx="scene-banner"]::before{
+  content:"";position:absolute;top:53%;left:50%;translate:-50% -50%;
+  width:var(--dial);aspect-ratio:1;border-radius:50%;opacity:.54;
+  background:repeating-conic-gradient(#ffd78b 0deg .32deg,transparent .32deg 3deg);
+  mask:radial-gradient(closest-side,transparent 94%,black 94.2% 97%,transparent 97.2% 99%,black 99.2% 99.5%,transparent 99.7%);
+}
+#home .hero-banner:has([data-fx="city-welcome"]:is(.ready,[data-landing])) .home-title-card{
+  top:53%;display:flex;flex-direction:column;font-size:clamp(30px,8.6cqi,86px);
+  text-shadow:0 3px 3px #100e0d,0 4px 24px #080606;letter-spacing:-.015em;
+}
+#home .hero-banner:has([data-fx="city-welcome"]:is(.ready,[data-landing])) .home-title-lead{
+  font-size:max(13px,.3em);color:#ffdf9c;letter-spacing:.2em;
+}
+#home .hero-banner:has([data-fx="city-welcome"]:is(.ready,[data-landing])) .home-title-card::after{
+  order:-1;width:var(--crest);margin:0 auto .2em;
+  filter:drop-shadow(0 0 8px #ffb64380) brightness(1.25);
+}
+#home [data-fx="scene-ritual"]{display:none}
+#home .hero-banner:has([data-fx="city-welcome"]:is(.ready,[data-landing])) [data-fx="scene-ritual"]{
+  display:block;position:absolute;pointer-events:none;z-index:-1;
+  top:calc(var(--crest) * 48 / 700);left:50%;width:100cqi;height:0;translate:-50%;
+}
+#home [data-fx="scene-rays"],#home [data-fx="scene-pulse"]{
+  position:absolute;top:0;left:50%;translate:-50% -50%;border-radius:50%;
+  width:min(110cqi,1100px);aspect-ratio:1;
+}
+#home [data-fx="scene-rays"]{
+  opacity:.35;
+  background:repeating-conic-gradient(from 9deg,#ffd58970 0deg,transparent 4deg 14deg,#ffdb763d 16deg,transparent 20deg 30deg);
+  mask:radial-gradient(closest-side,transparent 4%,black 14%,transparent 90%);
+}
+#home [data-fx="scene-pulse"]{
+  width:min(58cqi,560px);border:2px solid #ffe2a3;opacity:0;
+  box-shadow:0 0 14px #ffc955,inset 0 0 45px #ffc955;
+}
+#home [data-fx="scene-ritual"]::before,#home [data-fx="scene-ritual"]::after{
+  content:"";position:absolute;top:0;left:50%;translate:-50% -50%;
+  width:100%;height:clamp(110px,20cqi,240px);
+  background:radial-gradient(ellipse,#ffb64c55,transparent 60%);
+}
+#home [data-fx="scene-ritual"]::after{
+  height:5px;background:linear-gradient(90deg,transparent 5%,#ffdf95,white,#ffdf95,transparent 95%);
+  box-shadow:0 0 25px #fdb745;opacity:0;
+}
+#home :is([data-fx="scene-west"],[data-fx="scene-east"]){
+  position:absolute;inset:0 auto auto 10%;translate:0 -50%;width:40%;height:clamp(165px,28cqi,340px);
+  color:#79d8ff;opacity:0;
+}
+#home [data-fx="scene-east"]{left:50%;scale:-1 1;color:#ffb150}
+#home :is([data-fx="scene-west"],[data-fx="scene-east"]) svg{width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;
+  stroke-width:2;stroke-dasharray:.48 1;filter:drop-shadow(0 0 4px currentColor) drop-shadow(0 0 10px currentColor)}
+#home :is([data-fx="scene-west"],[data-fx="scene-east"]) path:nth-child(2){stroke-width:4;stroke:white;animation-delay:.09s}
+#home :is([data-fx="scene-west"],[data-fx="scene-east"]) path:nth-child(3){stroke-width:1;animation-delay:.18s}
+/* The two seals sit outside the title and line up with the eye. */
+#home [data-fx="scene-seal"]{
+  position:absolute;top:0;left:10%;width:min(15cqi,170px);aspect-ratio:1;
+  translate:-50% -50%;color:#9ee2ff;
+  background:radial-gradient(circle,#071729ec 20%,#092637de 52%,transparent 70%);
+}
+#home [data-patron="hidden-king"]{
+  left:90%;color:#ffbf65;
+  background:radial-gradient(circle,#2e130de8 20%,#351a0fe6 52%,transparent 70%);
+}
+#home [data-fx="scene-seal"] svg{
+  display:block;width:100%;height:100%;filter:drop-shadow(0 0 5px currentColor);
+}
+#home [data-fx="scene-seal"]::before{
+  content:"";position:absolute;inset:-70% -42%;z-index:-1;
+  background:radial-gradient(ellipse,currentColor,transparent 68%);opacity:.28;
+}
+@keyframes seal-awaken{
+  0%{opacity:0;transform:scale(1.6) rotate(-35deg)}
+  55%{opacity:1;filter:brightness(1.9)}
+  100%{transform:scale(1) rotate(0);filter:brightness(1)}
+}
+@keyframes seal-halo{to{transform:scale(1.14);opacity:.46}}
+@keyframes apple-arrive{from{transform:scale(1.25);filter:brightness(.28) saturate(.45)}}
+@keyframes apple-dial{from{transform:rotate(-78deg) scale(1.45);opacity:0}}
+@keyframes apple-eye{0%{opacity:0;transform:scale(.2)}65%{transform:scale(1.12);filter:brightness(2.1) drop-shadow(0 0 18px #ffb33f)}}
+@keyframes apple-welcome{
+  from{opacity:0;transform:translateY(-.8em) scale(.76);filter:blur(5px)}
+  65%{opacity:1;filter:blur(0);transform:translateY(.08em) scale(1.03)}
+}
+@keyframes apple-type{
+  0%{opacity:0;transform:perspective(6em) translateY(.65em) rotateX(-85deg) scale(1.55);filter:blur(6px)}
+  52%{opacity:1;transform:perspective(6em) translateY(-.08em) rotateX(8deg) scale(1.04);color:#ffda86;filter:blur(0)}
+  78%{transform:translateY(.02em) scale(.99)}
+  100%{transform:none}
+}
+@keyframes apple-current{from{stroke-dashoffset:.49}to{stroke-dashoffset:-1}}
+@keyframes apple-stream{0%,100%{opacity:0}20%,78%{opacity:1}}
+@keyframes apple-ignite{0%{opacity:0;transform:scale(.04)}24%{opacity:.9}100%{opacity:0;transform:scale(2.4)}}
+@keyframes apple-shine{from{transform:rotate(-8deg);opacity:.24}to{transform:rotate(8deg);opacity:.48}}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.companion-reduce-motion):not(:has([data-fx="startup-splash"]:not(.is-landing))) #home:not([hidden]) .hero-banner:has([data-fx="city-welcome"]:is(.ready,[data-landing])){
+    --entrance:cubic-bezier(.17,.8,.26,1) backwards;
+    & [data-fx="city-welcome"]:not([data-continued]){animation:apple-arrive 3s var(--entrance)}
+    & [data-fx="scene-banner"]::before{animation:apple-dial 2.5s var(--entrance)}
+    & [data-fx="scene-banner"] [data-fx="scene-orb"]{box-shadow:0 0 10px 2px var(--orb-color)}
+    & [data-fx="scene-seal"]{animation:seal-awaken .85s var(--entrance)}
+    & [data-fx="scene-seal"]::before{animation:seal-halo 4s ease-in-out infinite alternate}
+    & [data-fx="scene-rays"]{animation:apple-shine 12s ease-in-out infinite alternate}
+    & :is([data-fx="scene-west"],[data-fx="scene-east"]){animation:apple-stream 1.12s linear}
+    & :is([data-fx="scene-west"],[data-fx="scene-east"]) path{animation-name:apple-current;animation-duration:.93s;animation-fill-mode:both;animation-timing-function:ease-in}
+    & [data-fx="scene-pulse"]{animation:apple-ignite .94s .8s ease-out}
+    & [data-fx="scene-ritual"]::after{animation:apple-ignite .66s .82s ease-out}
+    & .home-title-card::after{animation:apple-eye .82s .4s ease-out backwards}
+    & .home-title-lead{animation:apple-welcome .76s .93s ease-out backwards}
+    & .home-title-main > span{
+      display:inline-block;transform-origin:50% 90%;
+      animation:apple-type .78s calc(1.13s + var(--beat)*.063s) ease-out backwards;
+    }
+  }
+}
+#home .hero-banner:has([data-scene-paused]) :is(img,span,[data-fx],path),
+#home .hero-banner:has([data-scene-paused]) :is(span,[data-fx],h1)::after,
+#home [data-scene-paused]::before,
+#home .hero-banner:has([data-scene-paused]) [data-fx="scene-seal"]::before{animation-play-state:paused!important}
+
+/* Crop to the outer aisles to exclude the original figures. Feather the two
+   architectural views together where the city lands beneath the eye. */
+#home [data-fx="city-room"]{
+  position:absolute;z-index:-2;top:0;height:100%;width:139%;max-width:none;
+  object-fit:cover;object-position:left 55%;opacity:0;pointer-events:none;
+}
+#home [data-room="blue"]{left:0;mask-image:linear-gradient(90deg,black 29%,transparent 44%)}
+#home [data-room="amber"]{right:0;object-position:right 55%;mask-image:linear-gradient(270deg,black 29%,transparent 44%)}
+#home .hero-banner:has([data-room].ready + [data-room].ready){
+  & [data-room].ready{opacity:1}
+  & [data-fx="scene-banner"]::before{display:none}
+  &::after{
+    background:radial-gradient(ellipse 23% 32% at var(--east,83.5%) 73%,#160e0bf5 25%,transparent),
+      radial-gradient(ellipse 17% 60% at var(--west,16.5%) 32%,#749ec478 0%,#567ca240 58%,transparent),
+      radial-gradient(ellipse 14% 68% at var(--east,83.5%) 33%,#bb682789 0%,#91411b60 49%,transparent),
+      linear-gradient(90deg,#05274659,transparent 33% 67%,#62200750),
+      radial-gradient(ellipse 30% 52% at 50% 70%,#120f12e8,transparent),
+      linear-gradient(0deg,#0a1019d4,transparent 56%);
+  }
+  & .home-title-main,& .home-title-lead{
+    font-family:"Cinzel Banner",Georgia,serif;font-weight:800;
+  }
+  & .home-title-main{
+    white-space:nowrap;letter-spacing:.018em;word-spacing:.035em;
+    text-shadow:none;filter:drop-shadow(0 3px 1px #08090c) drop-shadow(0 0 10px #100f13);
+  }
+  & .home-title-main span:first-child,
+  & .apple-blue + .apple-amber{font-size:1.14em}
+  & .apple-blue + .apple-amber{margin-right:.042em}
+  & .apple-blue{--metal:#b3e6ff;--shade:#528db0}
+  & .apple-amber{--metal:#ffce82;--shade:#c36121}
+  & .home-title-main span{
+    display:inline-block;color:var(--metal);
+    background:linear-gradient(#fffced 15%,var(--metal) 55%,var(--shade) 90%);
+    background-clip:text;-webkit-text-fill-color:transparent;
+    -webkit-text-stroke:.006em var(--metal);
+  }
+  & .home-title-lead{color:#fff0d2;margin-bottom:.4em}
+  & .home-title-lead::before{background:#9bd9ed}
+  & .home-title-lead::after{background:#f4b25a}
+}
+
+/* The same two cutouts receive the title sequence. Keep the seals as a fallback. */
+#home [data-fx="city-portrait-frame"]{
+  position:absolute;z-index:1;top:3%;height:97%;width:33%;left:0;overflow:hidden;opacity:0;
+  mask:linear-gradient(90deg,transparent,black 14% 74%,transparent) intersect,linear-gradient(black 76%,transparent);
+}
+#home [data-fx="city-portrait-frame"]:has([data-portrait="hidden-king"]){
+  left:67%;
+  mask:linear-gradient(90deg,transparent,black 14% 74%,transparent) intersect,linear-gradient(black 86%,transparent);
+}
+#home [data-fx="city-patron"]{
+  position:absolute;top:0;left:50%;translate:-50%;width:auto;max-width:none;height:255%;
+  filter:drop-shadow(0 0 22px #60d6ffb0);
+}
+#home [data-portrait="hidden-king"]{height:220%;filter:drop-shadow(0 0 22px #ff9826ce)}
+#home .hero-banner:has([data-portrait="archmother"].ready):has([data-portrait="hidden-king"].ready){
+  & [data-fx="city-portrait-frame"]{opacity:1}
+  & [data-fx="scene-banner"]{mask-image:linear-gradient(90deg,transparent 21%,black 34% 66%,transparent 79%)}
+  & [data-fx="scene-seal"]{visibility:hidden}
+  & .home-title-card{top:66%;font-size:min(5.45cqi,79px);--crest:min(37cqi,540px)}
+  & .home-title-lead{font-size:max(12px,.33em)}
+}
+@container (max-width:620px){
+  #home .hero-banner{--west:25%;--east:75%}
+  #home .hero-banner:has([data-portrait="archmother"].ready):has([data-portrait="hidden-king"].ready){
+    & [data-fx="city-portrait-frame"]{width:50%;height:68%;left:0%;top:2%}
+    & [data-fx="city-portrait-frame"]:has([data-portrait="hidden-king"]){left:50%}
+    & .home-title-card{top:78%;font-size:min(9.8cqi,41px);--crest:170px}
+  }
+}
+
 /* Compare motion (compare-motion.js): numbers keep their width while counting up. */
 #compare .ux-compare-table td{font-variant-numeric:tabular-nums}
 /* Compare face-off (compare-motion.js): both heroes full-body over their own background art,

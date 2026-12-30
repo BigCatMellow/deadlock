@@ -84,7 +84,29 @@
       host=page.querySelector('.page-title');host?.classList.add('city-weapon-header');
     }
     if(host){
-      // Home keeps the original ensemble banner from the core artwork loader.
+      // The old ensemble stays visible if the city panorama is unavailable.
+      if(key==='banner'&&!host.querySelector('[data-fx="city-welcome"]')){
+        const plaza=make('img','welcome');
+        plaza.alt='';plaza.decoding='async';plaza.dataset.art='splash-bg:plaza';
+        plaza.setAttribute('aria-hidden','true');
+        host.append(plaza);
+        // Retain the startup panorama beneath the two local throne-room views.
+        for (const key of ['blue','amber']) {
+          const room=image('room',key);
+          room.dataset.room=key;
+          room.style.removeProperty('object-position');
+          host.append(room);
+        }
+        for (const id of ['archmother','hidden-king']) {
+          const patron=make('img','patron');
+          patron.dataset.portrait=id;
+          patron.dataset.art='splash-patron:'+id;
+          patron.alt='';patron.decoding='async';
+          const frame=make('div','portrait-frame');
+          frame.append(patron);
+          host.append(frame);
+        }
+      }
       if(key==='banner')host.querySelector(':scope > [data-fx="city-scene"]')?.remove();
       else replaceScene(host,key);
       const caption=host.querySelector('.section-art-label');

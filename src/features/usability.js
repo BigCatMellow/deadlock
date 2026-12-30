@@ -611,8 +611,9 @@
   let searchReturn=null;
   // Phone bar is exactly Home, Heroes, Items, Team, More (owner decision 2026-12-14); Search lives in More.
   const more=button('More',()=>modal('more','More tools',(body,footer,d)=>{
-    for(const [id,label] of [['tracker','Playtests'],['learn','Learn']]){
-      const entry=button(label,()=>{d.close();go(id)},'ux-selection');
+    for(const [id,label] of [['aim','Aim trainer'],['tracker','Playtests'],['learn','Learn']]){
+      // The aim trainer is its own page: press the sidebar's link, which opens it in a new tab.
+      const entry=button(label,()=>{d.close();if(id==='aim')byId('nav').querySelector('a[data-nav="aim"]').click();else go(id)},'ux-selection');
       // Same picture as this page's sidebar entry: a game glyph, or the sidebar's game art.
       const glyph=window.CompanionNativeUI?.navigationIcon(id)||byId('nav').querySelector('a[data-nav="'+id+'"] .ux-nav-art')?.cloneNode(true);
       if(glyph)entry.prepend(glyph);
