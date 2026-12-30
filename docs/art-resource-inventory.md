@@ -1,5 +1,9 @@
 # Deadlock art resource inventory
 
+## Graphical Library and city references
+
+The [graphics catalog](../assets/graphics/README.md) indexes Lovely’s Drive collection, the editable minimap and local Steam poster sheets. The [city guide](wiki/art/city-guide/README.md) uses ten credited illustrations from that collection. See the [manifest](../assets/graphics/catalog.csv) for sources and hashes.
+
 ## Patron artwork (2026-12-29)
 
 The [Patron manifest](wiki/art/patrons/manifest.json) records the source, paths and checksums for four transparent PNGs decoded from the installed game with ValveResourceFormat. These are for static Companion reference pages. All artwork belongs to Valve under the [noncommercial fan project terms](https://store.steampowered.com/subscriber_agreement/#2).
