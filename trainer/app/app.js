@@ -97,6 +97,25 @@ function note() { $('music').classList.toggle('mute', quiet); $('music').title =
 $('music').onclick = () => { quiet = !quiet; localStorage.setItem('quiet', quiet ? '1' : ''); note(); blend(); }; note();
 addEventListener('pointerover', e => { const n = !!e.target.closest?.('#go'); if (n !== near) { near = n; blend(); } }); document.addEventListener('visibilitychange', blend);
 
+// ─── Orb Doors has a picture of what you will do, with your own hero (user, 2026-12-30) ───
+/** Three roll-up doors and the orbs, as the choices below say: doors that open or a shut wall, and which colour you shoot. */
+function drillPicture() {
+  const svg = (name, set, ...kids) => { const e = document.createElementNS('http://www.w3.org/2000/svg', name); for (const [k, v] of Object.entries(set)) e.setAttribute(k, v); e.append(...kids); return e; };
+  const rect = (x, y, width, height, fill) => svg('rect', { x, y, width, height, fill }), picture = (file, x, y, width, height, set = {}) => svg('image', { href: art(file), x, y, width, height, ...set });
+  const open = doors !== 'Nonstop', colours = { green: '#5cf2b0', orange: '#ff9a3c' };
+  const door = (x, drop) => { const top = 130 + drop, parts = [rect(x - 10, 120, 220, 216, '#2b231d'), rect(x, 130, 200, 206, '#070a09'), rect(x, top, 200, 336 - top, '#6d756f')]; for (let y = top + 16; y < 336; y += 18) parts.push(rect(x, y, 200, 4, '#1c211f')); parts.push(rect(x, top, 200, 10, '#b9bdb4')); return parts; };
+  const spots = { green: [368, open ? 190 : 100, 36], orange: [462, open ? 138 : 82, 31] };
+  const orb = colour => { const [x, y, r] = spots[colour], wanted = orbs === 'All' || orbs.toLowerCase() === colour; return svg('g', { opacity: wanted ? 1 : .4 }, svg('circle', { cx: x, cy: y, r, fill: `url(#orb-${colour})`, style: `filter:drop-shadow(0 0 12px ${colours[colour]})` }), picture('ui/nav-orbs.png', x - r * .7, y - r * .7, r * 1.4, r * 1.4, { opacity: .85 })); };
+  const [tx, ty] = spots[orbs === 'Orange' ? 'orange' : 'green'];
+  return svg('svg', { class: 'drill', viewBox: '0 0 824 416', role: 'img', 'aria-label': 'Orbs come up behind the doors. Shoot them.' },
+    svg('defs', {}, ...Object.entries(colours).map(([name, c]) => svg('radialGradient', { id: `orb-${name}`, cx: '35%', cy: '30%', r: '70%' }, svg('stop', { offset: '0', 'stop-color': '#fff' }), svg('stop', { offset: '.45', 'stop-color': c }), svg('stop', { offset: '1', 'stop-color': '#06231a' })))),
+    picture('ui/scene-street.jpg', 0, 0, 824, 416, { preserveAspectRatio: 'xMidYMid slice' }), rect(0, 0, 824, 416, '#0008'),
+    ...door(60, 0), ...door(312, open ? 135 : 0), ...door(564, 0), orb('green'), orb('orange'),
+    svg('path', { d: `M225 250 L${tx - 30} ${ty + 12}`, stroke: '#ffd35c', 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-dasharray': '30 14' }),
+    picture(`hero-full/${hero}.webp`, 0, 160, 290, 256, { class: 'you', preserveAspectRatio: 'xMidYMax meet' }));
+}
+/** Puts it where the big hero picture is on the other pages, and takes it away again. */
+function drillShow(on) { $('stage').querySelector('.drill')?.remove(); if (on) $('stage').append(drillPicture()); }
 function menu() {
   const list = $('list'), top = list.scrollTop; list.replaceChildren();
   for (const g of data.groups) {
@@ -155,10 +174,10 @@ function pickPage() {
   const p = practice(mode), group = data.groups.find(g => g.ids.includes(mode))?.name || '';
   scene(p.own ? art(p.picture || 'ui/full-plaza.jpg') : art(`ui/full-${p.scene}.jpg`));
   const own = p.own, shop = mode === 'shop', main = [title(group, p.title, p.text, p.icon)];
-  portrait(own || shop ? '' : hero);
+  const drill = mode === 'pop'; portrait(own || shop || drill ? '' : hero); drillShow(drill);
   if (!own && !shop) {
     main.push(make('div.head', {}, 'YOUR HERO'), make('div', { id: 'heroes' }, ...data.heroes.map(h => {
-      const b = make(`button.hero${h.id === hero ? '.on' : ''}`, { title: h.name, style: { 'background-image': `url(${art(`hero-plates/${h.id}.jpg`)})` }, onpointerenter: () => pictures(h.id).forEach(ready), onclick: e => { if (e.detail > 1) return; hero = h.id; $('heroes').querySelector('.on')?.classList.remove('on'); b.classList.add('on'); portrait(hero); speak(hero); label(); }, ondblclick: play });
+      const b = make(`button.hero${h.id === hero ? '.on' : ''}`, { title: h.name, style: { 'background-image': `url(${art(`hero-plates/${h.id}.jpg`)})` }, onpointerenter: () => pictures(h.id).forEach(ready), onclick: e => { if (e.detail > 1) return; hero = h.id; $('heroes').querySelector('.on')?.classList.remove('on'); b.classList.add('on'); if (mode === 'pop') drillShow(true); else portrait(hero); speak(hero); label(); }, ondblclick: play });
       const probe = new Image(); probe.onerror = () => b.append(make('span', {}, h.name)); probe.src = art(`hero-plates/${h.id}.jpg`); return b; })));
     if (mode !== 'pop' && harder.includes(mode) && rival === 'Off') rival = 'Easy';
     main.push(make('div.options', {}, ...options(mode)));
@@ -168,7 +187,7 @@ function pickPage() {
 function label() { const p = practice(mode); $('go').textContent = mode === 'shop' ? 'START THE SHOPPING QUIZ' : `PLAY ${p.title}${p.own ? '' : ` AS ${nameOf(hero)}`}`.toUpperCase(); }
 
 function progressPage() {
-  scene(art('ui/full-skyline.jpg')); portrait('');
+  scene(art('ui/full-skyline.jpg')); portrait(''); drillShow(false);
   const go = id => { if (practice({ run: 'move', fakes: 'parry' }[id] || id)) { mode = { run: 'move', fakes: 'parry' }[id] || id; if (id === 'fakes') fakes = 'on'; page = 'pick'; draw(); } };
   return [title('YOU', 'My progress', 'Your last round of everything, next to your usual. Click one to practice it.'),
     data.next && make('button.next', { onclick: () => go(data.next.Id) }, `Practice this next: ${data.next.Name}. ${data.next.Reason}`),
@@ -183,7 +202,7 @@ function startQuiz() { // a wrong answer is never one that helps too
   page = 'shop'; draw();
 }
 function shopPage() {
-  scene(art('ui/full-square.jpg')); portrait('');
+  scene(art('ui/full-square.jpg')); portrait(''); drillShow(false);
   const n = quiz.all.length, q = quiz.all[quiz.at];
   if (!q) return [title('SHOPPING', `${quiz.right} of ${n} right`, 'See what is killing you. Bullets, spirit damage, healing, stuns or flying: there is an item against each of them. Remember the idea, not the list.'), make('div', { style: { flex: '1' } }), make('button.go', { id: 'go', onclick: startQuiz }, 'AGAIN')];
   const done = quiz.picked, ok = done === q.item, also = (q.also || []).filter(i => i !== q.item).slice(0, 3).map(i => thing(i)?.name).filter(Boolean);
