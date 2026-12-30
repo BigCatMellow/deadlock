@@ -6,6 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2026-12-29 | Team builder | On an upright screen the teams stand on top of each other at full width, not side by side ("a lot of wasted space"). Wide screens keep them side by side | `src/fx/companion.css` |
 | 2026-12-29 | Menu | "Aim trainer" sits under Tools, and in More on phones. It opens the trainer in a new tab | src/features/prototype-ui.js |
 | 2026-12-29 | Aim Coach targets | Keep it feeling like a shooting range: character cutouts on dirty-white paper with rough edges, different characters moving around, and floating orbs. No ammo or reloading | aim-coach/range.js, aim-coach/engine.js |
 | 2026-12-29 | Quick Buy moved out | Playing a match is the Match App's job, so the Companion has no Quick Buy tab: no Buy next, Bought, Skip or Reset match, and no bought marks elsewhere. This replaces the older Quick Buy rows below. Hero tabs: Abilities, How to play, Build, Overview. Quick build sits on Build. "Buy next" became "Add to build", "New match" became "Plan a match". Old links open Build. Stored lists and bought marks are kept, also in backups | docs/match-app-link.md |

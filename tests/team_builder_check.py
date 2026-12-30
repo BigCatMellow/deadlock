@@ -86,6 +86,11 @@ with sync_playwright() as p:
                 check(abs(tall/portrait-22/9)<.05, f"{screen} portrait proportions preserved")
                 if screen == 2560:
                     check(160 <= portrait <= 180 and 245 <= rail <= 255, "1440p wider portraits and sidebar")
+            for w, h, stacked in [(1080,1920,True), (820,1180,True), (1440,900,False)]:
+                page.set_viewport_size({"width":w,"height":h})
+                page.wait_for_timeout(100)
+                below = page.evaluate("() => { const [a,b] = [...document.querySelectorAll('#team .tb-side')].map(x => x.getBoundingClientRect()); return b.top >= a.bottom; }")
+                check(below is stacked, f"{w}x{h} teams {'stand on top of each other' if stacked else 'stand side by side'}")
             page.set_viewport_size({"width":width,"height":860})
         check_icons("team needs", 2)
         needs = page.locator("#team .tb-card").first.inner_text().lower()
