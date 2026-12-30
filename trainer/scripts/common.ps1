@@ -7,6 +7,24 @@ function Find-Deadlock {
   $found
 }
 
+# Where the server's copy of the game goes. Files can only be shared (hardlinked) on Deadlock's own drive. So with the app on another drive,
+# the server goes next to Deadlock, and nobody needs room for a second full game. A drive that is not NTFS cannot share files at all.
+function Get-ServerGame([string]$Root, [string]$Deadlock) {
+  $drive = [IO.Path]::GetPathRoot($Deadlock)
+  if ([IO.Path]::GetPathRoot($Root) -ne $drive -and (New-Object IO.DriveInfo $drive).DriveFormat -eq 'NTFS') { return "$(Split-Path $Deadlock)\Deadlock Practice Server\game" }
+  "$Root\server\game"
+}
+
+# Removes a server left in another place: a full copy made by an older version, or one from before Deadlock moved to another drive.
+# Only a folder this app made itself, and never one that is running. It can be made again, so a file that will not go is no reason to stop.
+function Remove-OldServer([string]$Game, [string]$Now) {
+  if (-not $Game -or $Game -eq $Now -or $Game -notmatch '\\(server|Deadlock Practice Server)\\game$' -or -not (Test-Path -LiteralPath "$Game\bin\win64\deadworks.exe")) { return }
+  if (Get-Process deadworks -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$([Management.Automation.WildcardPattern]::Escape($Game))\*" }) { return }
+  Remove-Item -LiteralPath $Game -Recurse -Force -ErrorAction SilentlyContinue
+  $up = Split-Path $Game
+  if ((Split-Path $up -Leaf) -eq 'Deadlock Practice Server' -and -not (Get-ChildItem -LiteralPath $up -Force -ErrorAction SilentlyContinue)) { Remove-Item -LiteralPath $up -Force -ErrorAction SilentlyContinue }
+}
+
 # Returns gameinfo.gi text whose search paths are the stock ones plus $Extra folders in front. Whatever the mod manager
 # or the Deadworks launcher put there is left out. "Mod" and "Write" must be named, or the first extra folder becomes both.
 function Get-GameInfoWith([string]$Text, [string[]]$Extra = @()) {

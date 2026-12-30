@@ -23,6 +23,17 @@ Check 'a change by another tool is left alone, and the backup is kept' ([IO.File
 $ErrorActionPreference = 'Continue'; $in = "$t\Deadlock"; [void](mkdir "$in\game\Practice\scripts" -Force); Copy-Item "$root\scripts\setup-server.ps1", "$root\scripts\common.ps1" "$in\game\Practice\scripts"
 $said = try { & "$in\game\Practice\scripts\setup-server.ps1" -Deadlock $in } catch { "$_" }
 Check 'inside the Deadlock folder it refuses to copy itself' ("$said" -match 'inside the Deadlock folder' -and -not (Test-Path "$in\game\Practice\server"))
+$dl = "$t\common\Deadlock"; $next = "$t\common\Deadlock Practice Server\game"
+Check 'on the drive of Deadlock the server stays in the app folder' ((Get-ServerGame "$t\App" $dl) -eq "$t\App\server\game")
+Check 'on another drive the server goes next to Deadlock' ((Get-ServerGame 'Q:\App' $dl) -eq $next)
+function New-FakeServer($at) { [void](mkdir "$at\bin\win64" -Force); Set-Content "$at\bin\win64\deadworks.exe" x }
+New-FakeServer "$t\App\server\game"; Set-Content "$t\App\server\last-mode.txt" lane; New-FakeServer $next
+Remove-OldServer "$t\App\server\game" $next; Remove-OldServer $next $next
+Check 'an old server goes, the choices and the server in use stay' (-not (Test-Path "$t\App\server\game") -and (Test-Path "$t\App\server\last-mode.txt") -and (Test-Path "$next\bin\win64\deadworks.exe"))
+New-FakeServer "$t\else\game"; [void](mkdir "$t\B\server\game" -Force); Remove-OldServer "$t\else\game" $next; Remove-OldServer "$t\B\server\game" $next
+Check 'a folder that is not ours is never removed' ((Test-Path "$t\else\game\bin\win64\deadworks.exe") -and (Test-Path "$t\B\server\game"))
+Remove-OldServer $next "$t\App\server\game"
+Check 'no empty folder is left next to Deadlock' (-not (Test-Path (Split-Path $next)))
 [IO.File]::WriteAllText($gi, $dmm); $ours = Get-GameInfoWith $dmm @('citadel/x'); [void](mkdir $st -Force)
 [IO.File]::WriteAllText("$st\gameinfo.before", $dmm); [IO.File]::WriteAllText("$st\gameinfo.ours", $ours); [IO.File]::WriteAllText($gi, $ours)
 [void](Restore-GameInfo $c $st)

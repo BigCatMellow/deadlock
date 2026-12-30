@@ -39,14 +39,14 @@ Four free tools for **Deadlock**. This is a fan project. Valve did not make or a
 
 - 64-bit Windows 10 or 11.
 - Steam, with Deadlock installed.
-- 2 GB of free space on the drive that has Deadlock. On a different drive, you need about 40 GB.
+- 2 GB of free space on the drive that has Deadlock. If you put the app on a different drive, you also need 1 GB there.
 
-You do not install anything else. The server program (Deadworks) is already in the download.
+**You do not need to download Deadworks.** [Deadworks](https://github.com/Deadworks-net/deadworks) is the free program that runs the practice server. Other people make it. It is already in the download of the practice app, so you do not install anything else.
 
 **Do these steps one time:**
 
 1. [Open the download page](https://github.com/BigCatMellow/deadlock/releases/latest). Below **Assets**, click the file **Deadlock-Practice-v….zip**. Do not use **Source code**.
-2. Right-click the zip file and click **Extract All**. Choose a normal folder on the same drive as Deadlock, for example `C:\Games`. Do not use the Deadlock folder or **Program Files**. Windows makes a folder **Deadlock Practice** in it.
+2. Right-click the zip file and click **Extract All**. Choose a normal folder, for example `C:\Games`. Do not use the Deadlock folder or **Program Files**. Windows makes a folder **Deadlock Practice** in it.
 3. Open the folder **Deadlock Practice**. Then open **Deadlock Practice.exe**.
 4. If Windows shows a blue warning, click **More info**. Then click **Run anyway**. Windows shows this warning because the app is not signed.
 
@@ -58,7 +58,8 @@ You do not install anything else. The server program (Deadworks) is already in t
 | --- | --- |
 | **Could not find Deadlock** | Install Deadlock through Steam. Start it one time. Then open the app again. |
 | **Please close Deadlock** | Close the game. The practice then opens on its own. |
-| **Deadlock Practice needs … GB free** | Move the app folder to the drive that has Deadlock. On a different drive, the app must copy the full game. |
+| **Deadlock Practice needs … GB free** | Make room on the drive that the message names. If the message says that the drive with Deadlock is not an NTFS drive, the app must copy the full game (about 40 GB). |
+| **Windows says that the app or server folder is very large** | Windows also counts the files of Deadlock that the server shares. They do not use extra space. |
 | **Deadlock Practice is inside the Deadlock folder** | Move the app folder out of the Deadlock folder. |
 | **It didn't go there on its own** | In Deadlock, press **F7**. Then press **Ctrl+V** and **Enter**. |
 | **Deadlock did not open within 3 minutes** | Look at Steam. It can be busy with an update. Then click **PLAY** again. |
@@ -73,6 +74,8 @@ You do not install anything else. The server program (Deadworks) is already in t
 4. Click **Replace the files in the destination**.
 
 **Is your progress gone?** Then the new version is in a different folder. Close the app. Copy `my-progress.csv`, `my-school.txt` and `my-pick.txt` from the `resources` folder of the old version to the `resources` folder of the new one. If one of these files is not there, skip it.
+
+**To remove the app:** close Deadlock and the app. Then delete the app folder. If the app is on a different drive than Deadlock, also delete the folder **Deadlock Practice Server**. It is next to the Deadlock folder, in `steamapps\common`.
 
 If your problem is not here, [tell us about it](https://github.com/BigCatMellow/deadlock/issues). Write what the app shows.
 

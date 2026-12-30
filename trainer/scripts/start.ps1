@@ -8,10 +8,10 @@ if ($Pick) {
   function Write-Host($Text, $ForegroundColor) { [Console]::Out.WriteLine("$ForegroundColor|$("$Text".Trim() -replace '\s*\r?\n\s*', ' ')"); [Console]::Out.Flush() }
 }
 $root = Split-Path $PSScriptRoot
-$bin = "$root\server\game\bin\win64"
 . "$PSScriptRoot\common.ps1"
 . "$PSScriptRoot\client.ps1"
-$citadel = "$(Find-Deadlock)\game\citadel"
+$deadlock = Find-Deadlock; $citadel = "$deadlock\game\citadel"
+$bin = "$(Get-ServerGame $root $deadlock)\bin\win64"
 $state = "$root\server"
 $what = 'The orb lane'
 $ours = @{ room = 'The practice room'; lane = 'The orb lane'; duel = 'The 1v1 lane'; move = 'The movement school'; pop = 'The orb doors'; aim = 'The aim practice'; parry = 'The parry practice'; combo = 'The combo practice'; wave = 'The endless waves'; save = 'Save a bullet'; dodge = 'Dodge school'; trick = 'Fake punches'; fight = 'Fight or run'; escape = 'The escape practice'; tour = 'The map tour'; farm = 'The farm route'; push = 'The pushing practice'; urn = 'The urn run'; stay = 'One more building'; team = 'The team fight'; back = 'Back for the wave'; chase = 'Finish or let go'; hold = 'Hold your Guardian'; missing = 'Who is missing'; items = 'Use your items'; boss = 'The Mid Boss'; ride = 'The zipline practice'; looks = 'The popups'; warm = 'The warm-up' }
@@ -115,7 +115,7 @@ if (-not $NoGame -or $Pick) {
 $old = Get-NetUDPEndpoint -LocalPort $Port -ErrorAction SilentlyContinue | Select-Object -First 1
 if ($old) {
   $op = Get-Process -Id $old.OwningProcess
-  if ($op.Path -ne "$bin\deadworks.exe") { Write-Host "  Another program ($($op.ProcessName)) is using port $Port. Close it and try again." -ForegroundColor Yellow; return }
+  if ($op.Path -notin "$bin\deadworks.exe", "$root\server\game\bin\win64\deadworks.exe") { Write-Host "  Another program ($($op.ProcessName)) is using port $Port. Close it and try again." -ForegroundColor Yellow; return }
   Write-Host '  Closing the old one...'; Stop-Process -Id $op.Id -Force; [void]$op.WaitForExit(15000)
 }
 
