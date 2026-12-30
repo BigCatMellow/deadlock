@@ -38,7 +38,7 @@ function spot(id) {
 }
 function open(id, { to, quietly } = {}) {
   const have = windows[id];
-  if (!gone(have)) { if (have.isMinimized()) have.restore(); have.show(); have.view.webContents.focus(); if (to || have.view.state === 'failed') have.view.webContents.loadURL(to || SITES[id].url).catch(() => { }); return; }
+  if (!gone(have)) { if (quietly) { if (have.isMinimized()) have.showInactive(); return; } if (have.isMinimized()) have.restore(); have.show(); have.view.webContents.focus(); if (to || have.view.state === 'failed') have.view.webContents.loadURL(to || SITES[id].url).catch(() => { }); return; }
   const at = old(id); let { big, ...where } = spot(id);
   if (at.width) { const s = screen.getDisplayMatching(at).workArea; // that screen may be gone
     if (at.x < s.x + s.width - 100 && at.x + at.width > s.x + 100 && at.y >= s.y - 10 && at.y < s.y + s.height - 60) { where = { x: at.x, y: at.y, width: at.width, height: at.height }; big = at.big; } }
@@ -60,6 +60,8 @@ function open(id, { to, quietly } = {}) {
 
 module.exports = {
   open: id => { if (Object.hasOwn(SITES, id)) open(id); },
+  /** The normal game starts: the match app stands ready next to it, without taking the keyboard (user, 2026-12-29). */
+  beside: () => open('match', { quietly: true }),
   again: web => { const id = Object.keys(windows).find(k => !gone(windows[k]) && windows[k].webContents === web); if (id) windows[id].view.webContents.loadURL(SITES[id].url).catch(() => { }); },
   /** The launcher closes: these windows go with it, and come back with it. */
   start(window, options) {

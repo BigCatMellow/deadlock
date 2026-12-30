@@ -46,7 +46,9 @@ body.working .wheel{animation:turn 5s linear infinite}
 ::-webkit-scrollbar-thumb:hover{background-color:#d0b581}::-webkit-scrollbar-thumb:active{background-color:var(--bright)}
 
 #menu{position:fixed;left:0;top:44px;bottom:0;width:264px;padding:4px 6px 20px 18px;display:flex;flex-direction:column;z-index:10}
-#links{flex:none;display:flex;gap:6px;margin:8px 12px 0 0}#links button{flex:1 1 0;min-width:0;padding:0;white-space:nowrap;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid var(--gold2);border-radius:3px;background:#1a1c1ad0;color:#d9ccae;font:600 12px var(--head);font-stretch:87%;letter-spacing:.03em;transition:.12s}#links .glyph{width:36px;height:26px}#links button:hover{border-color:var(--gold);color:var(--bright)}
+#links{flex:none;display:flex;flex-wrap:wrap;gap:6px;margin:8px 12px 0 0}#links button{flex:1 1 0;min-width:0;padding:0;white-space:nowrap;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid var(--gold2);border-radius:3px;background:#1a1c1ad0;color:#d9ccae;font:600 12px var(--head);font-stretch:87%;letter-spacing:.03em;transition:.12s}#links .glyph{width:36px;height:26px}#links button:hover{border-color:var(--gold);color:var(--bright)}
+/* the match app is the main one while you play (user, 2026-12-29), the other two are for before a game */
+#links .main{flex:1 0 100%;height:66px;flex-direction:row;gap:12px;background:#7e6b47;border-color:var(--bright);color:#fff6e2;font-size:20px}#links .main .glyph{width:46px;height:34px}#links .main span{text-align:left;line-height:1.15}#links .main small{display:block;font-size:13px;letter-spacing:.01em;color:#f1e4c8}#links .main:hover{background:#917c54;color:#fff}
 #logo{display:flex;align-items:center;justify-content:center;gap:10px;padding:4px 12px 12px 0}
 #logo .wheel{width:42px}#logo img:last-child{width:158px}
 #list{flex:1;overflow:hidden auto;scrollbar-gutter:stable;padding-bottom:8px}
