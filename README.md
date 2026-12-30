@@ -1,18 +1,33 @@
 # Deadlock Practice + Companion
 
-Three free tools for **Deadlock**. Fans made them. Valve did not make or approve them.
+Four free tools for **Deadlock**. Fans made them. Valve did not make or approve them.
 
-| Tool | What it does | Get it |
-|---|---|---|
-| **Deadlock Practice** | A Windows app. You practice one skill at a time against bots, on your own PC. | [**Download**](https://github.com/BigCatMellow/deadlock/releases/latest) |
-| **Companion** | A web page. You learn about heroes and items. | [**Open**](https://bigcatmellow.github.io/deadlock/) |
-| **Match App** | A web page. It helps you choose items during a match. | [**Open**](https://bigcatmellow.github.io/deadlock_app/) |
+Each tool works alone. Click a picture to open it.
 
-![The Deadlock Practice window. The list of practices is on the left. The heroes are in the middle. The PLAY button is at the bottom.](docs/readme/practice-app.jpg)
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://bigcatmellow.github.io/deadlock_app/"><img src="docs/readme/tool-match.jpg" alt="The Match App, with a build and the enemy team"></a>
+<h3><a href="https://bigcatmellow.github.io/deadlock_app/">Match App: open</a></h3>
+<b>While you play.</b> It shows your build, what to buy next and what helps against the enemies. A web page.</td>
+<td width="50%" valign="top"><a href="https://bigcatmellow.github.io/deadlock/"><img src="docs/readme/tool-companion.jpg" alt="The home page of the Companion"></a>
+<h3><a href="https://bigcatmellow.github.io/deadlock/">Companion: open</a></h3>
+<b>Before a match.</b> Make builds, compare heroes and learn the game. A web page.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://bigcatmellow.github.io/deadlock/aim-coach/"><img src="docs/readme/tool-aim.jpg" alt="The first page of the Aim Trainer"></a>
+<h3><a href="https://bigcatmellow.github.io/deadlock/aim-coach/">Aim Trainer: open</a></h3>
+<b>Train your aim.</b> Short drills find your habits and help you set your sensitivity. A web page.</td>
+<td width="50%" valign="top"><a href="https://github.com/BigCatMellow/deadlock/releases/latest"><img src="docs/readme/tool-practice.jpg" alt="The Deadlock Practice window"></a>
+<h3><a href="https://github.com/BigCatMellow/deadlock/releases/latest">Deadlock Practice: download</a></h3>
+<b>Practice in the real game.</b> One skill at a time, against bots, on your own PC. A Windows app.</td>
+</tr>
+</table>
 
-**On this page:** [Install](#install) · [Start a practice](#start-a-practice) · [All practices](#all-practices) · [Messages in the game](#messages-in-the-game) · [Safety](#safety) · [Companion](#companion) · [Match App](#match-app)
+The practice app also has a button for each of the other three.
 
-## Install
+**On this page:** [Install the practice app](#install-the-practice-app) · [Start a practice](#start-a-practice) · [All practices](#all-practices) · [Messages in the game](#messages-in-the-game) · [Safety](#safety) · [Match App](#match-app) · [Aim Trainer](#aim-trainer) · [Companion](#companion)
+
+## Install the practice app
 
 You need 64-bit Windows 10 or 11, and Deadlock from Steam.
 
@@ -22,6 +37,8 @@ You need 64-bit Windows 10 or 11, and Deadlock from Steam.
 4. If Windows shows a warning, click **More info**. Then click **Run anyway**. Windows shows this warning because the app is not signed.
 
 ## Start a practice
+
+![The Deadlock Practice window. The list of practices is on the left. The heroes are in the middle. The PLAY button is at the bottom.](docs/readme/practice-app.jpg)
 
 1. Close Deadlock.
 2. Choose a practice from the list on the left.
@@ -153,6 +170,12 @@ Open the [Match App](https://bigcatmellow.github.io/deadlock_app/) on a second s
 
 <img src="docs/readme/match-app.jpg" alt="Choose a hero in the Match App" width="480">
 
+## Aim Trainer
+
+Open the [Aim Trainer](https://bigcatmellow.github.io/deadlock/aim-coach/) in your browser. You need a mouse. You do not need to start Deadlock.
+
+Choose your hero and click **Start session**. The trainer chooses the drills and tells you why. It also helps you find your sensitivity.
+
 ## Companion
 
 Open the [Companion](https://bigcatmellow.github.io/deadlock/) in your browser. You do not install anything. You do not need an account.
@@ -167,6 +190,8 @@ Open the [Companion](https://bigcatmellow.github.io/deadlock/) in your browser. 
 ![The heroes page of the Companion](docs/readme/companion.jpg)
 
 ![The page of one hero in the Companion](docs/readme/companion-hero.jpg)
+
+**Your builds go to the Match App.** Save a build in the Companion. Then open the Match App in the same browser, and your build is there.
 
 ### Use it
 
