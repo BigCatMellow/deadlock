@@ -2318,9 +2318,12 @@ html.companion-reduce-motion .fav-jolt{animation:none}
 #team .tb-or{font:700 .72rem/1 var(--game-head);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 #team .tb-bring .tb-face{width:44px;height:44px}
 .ux-team-busy{font:700 .58rem/1 var(--game-head);letter-spacing:.08em;color:#c77f71}
-@media(max-width:760px){
+/* An upright screen has height to spare, so the teams stack and each gets the full width (owner, 2026-12-29). */
+@media(max-width:760px),(orientation:portrait){
   #team .tb-board{grid-template-columns:minmax(0,1fr)}
   #team .tb-vs{margin:0;justify-self:center;font-size:1.8rem}
+}
+@media(max-width:760px){
   #team .tb-row{gap:4px}
   #team .tb-plate{height:14px}#team .tb-name{margin-top:-22px;font-size:.6rem}
   #team .tb-notes{grid-template-columns:minmax(0,1fr)}
