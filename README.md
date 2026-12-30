@@ -4,7 +4,9 @@ Four free tools for **Deadlock**. This is a fan project. Valve did not make or a
 
 > **Made with the help of AI.** AI tools wrote much of the code and text. Some pictures are also AI-assisted, such as the full-body hero figures and the "Cursed Apple" title. They are based on Valve's artwork. The [art list](docs/art-resource-inventory.md) shows where the pictures come from.
 
-Each tool works alone. Click a picture to open it.
+**Want all four? [Download Deadlock Practice](https://github.com/BigCatMellow/deadlock/releases/latest).** The Match App, the Companion and the Aim Trainer have buttons in it. Each one opens in its own window. These three come from the web, so they need the internet, and you always get the newest version.
+
+**Want only one?** The Match App, the Companion and the Aim Trainer also work alone in your browser. You do not download anything. Click a picture to open it.
 
 <table>
 <tr>
@@ -21,11 +23,11 @@ Each tool works alone. Click a picture to open it.
 <b>Train your aim.</b> Short drills find your habits and help you set your sensitivity. A web page.</td>
 <td width="50%" valign="top"><a href="https://github.com/BigCatMellow/deadlock/releases/latest"><img src="docs/readme/tool-practice.jpg" alt="The Deadlock Practice window"></a>
 <h3><a href="https://github.com/BigCatMellow/deadlock/releases/latest">Deadlock Practice: download</a></h3>
-<b>Practice in the real game.</b> One skill at a time, against bots, on your own PC. A Windows app.</td>
+<b>Practice in the real game, and open the other three.</b> One skill at a time, against bots, on your own PC. A Windows app.</td>
 </tr>
 </table>
 
-The practice app also has a button for each of the other three.
+**Use one place for your builds:** the app and your browser do not share saved builds. A build that you save in the app's Companion goes to the app's Match App, not to your browser.
 
 **On this page:** [Install the practice app](#install-the-practice-app) · [Start a practice](#start-a-practice) · [All practices](#all-practices) · [Messages in the game](#messages-in-the-game) · [Safety](#safety) · [Match App](#match-app) · [Aim Trainer](#aim-trainer) · [Companion](#companion)
 
