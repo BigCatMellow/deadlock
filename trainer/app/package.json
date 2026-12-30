@@ -1,7 +1,7 @@
 {
   "name": "deadlock-practice",
   "productName": "Deadlock Practice",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Private Deadlock practice launcher",
   "private": true,
   "main": "main.js",

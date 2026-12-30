@@ -72,6 +72,7 @@ ipcMain.handle('data', () => new Promise(done => {
 
 ipcMain.handle('play', (_, pick) => {
   if (job || typeof pick !== 'string' || !/^[\w-]+\|[\w, ]*(\|[\w,]*)?$/.test(pick)) return false;
+  if (pick === 'normal|') sites.beside();
   const extra = test ? ['-NoGame', '-StopAfter', '4', '-Port', '27298'] : [];
   const p = job = powershell(['-File', path.join(root, 'scripts', 'start.ps1'), '-Pick', pick, ...extra]);
   let rest = '', err = '', inGame = false, trouble = false;
@@ -82,7 +83,7 @@ ipcMain.handle('play', (_, pick) => {
       const colour = line.slice(0, cut), text = line.slice(cut + 1).trim();
       if (colour === 'Yellow') trouble = true;
       if (/^You are in/.test(text)) { inGame = true; trouble = false; if (!test) win.minimize(); }
-      if (/^Deadlock is open/.test(text) && !test) win.minimize(); // the normal game: nothing of ours runs next to it
+      if (/^Deadlock is open/.test(text) && !test) win.minimize(); // the normal game: only the match app stays next to it
       if (shot) console.log(`step ${colour}|${text}`);
       send('step', { text, trouble: colour === 'Yellow', inGame });
     }
