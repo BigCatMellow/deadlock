@@ -19,7 +19,7 @@
   if (typeof module === 'object' && module.exports) { module.exports = {matches, popular, leaves}; return; }
 
   const TREES = [['Orange', 'Weapon', 'weapon'], ['Purple', 'Spirit', 'spirit'], ['Green', 'Vitality', 'vitality']]; // the game's order
-  const TABS = [['all', 'All'], ['weapon', 'Weapon'], ['spirit', 'Spirit'], ['vitality', 'Vitality'], ['popular', 'Popular']];
+  const TABS = [['popular', 'Popular'], ['all', 'All'], ['weapon', 'Weapon'], ['spirit', 'Spirit'], ['vitality', 'Vitality']];
   const PRICES = [800, 1600, 3200, 6400];
   const SIGNS = {weapon: 'Fairfax. Artillery bought and sold', spirit: 'Curiosity Catalog, number 777', vitality: 'MPS. Mystic pharmaceutical stores'};
   // The icon the game puts next to each filter (ability_property_icons), by its name in native-ui.js.
@@ -121,6 +121,7 @@
     /** What the game prints on a card: round art for items you use, IMBUE, and the hero's face on popular ones. */
     function dress(tile, item) {
       const mat = tile.querySelector('.ux-shop-mat'); tile.dataset.tier = item.tier;
+      tile.classList.toggle('is-long', item.name.split(' ').some(word => word.length > 10)); // smaller letters, as in the game
       tile.classList.toggle('is-round', has(item, 'EShopFilterActive'));
       if (has(item, 'EShopFilterImbue')) { const word = node('span', 'bs-imbue', 'Imbue'); word.setAttribute('aria-hidden', 'true'); mat.append(word); tile.setAttribute('aria-label', tile.getAttribute('aria-label') + ' · Imbue'); }
       if (known.has(item.name)) {

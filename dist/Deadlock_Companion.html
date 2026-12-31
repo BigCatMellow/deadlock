@@ -4663,7 +4663,7 @@ html.art-disabled #builder .bs .ux-shop-tile{--sheet:none!important}
 #builder .bs .ux-shop-mat>.item-art:has(img.ready){border-radius:3px 3px 0 0;overflow:hidden}
 #builder .bs .ux-shop-mat>.item-art:has(img.ready){box-shadow:none}
 #builder .bs .is-round .ux-shop-mat>.item-art:has(img.ready){inset:2px;border-radius:50%}
-#builder .bs .ux-shop-name{min-height:2.7em;margin:0;padding:4px 3px;border-radius:0 0 3px 3px;background:none;box-shadow:none;color:var(--name);font:750 clamp(.78rem,15cqi,.9rem)/1.12 var(--game-head);letter-spacing:0;text-transform:none;text-wrap:balance;overflow-wrap:anywhere}
+#builder .bs .ux-shop-name{min-height:2.7em;margin:0;padding:4px 3px;border-radius:0 0 3px 3px;background:none;box-shadow:none;color:var(--name);font:750 clamp(.76rem,17.5cqi,.9rem)/1.12 var(--game-head);letter-spacing:0;text-transform:none;text-wrap:balance;overflow-wrap:anywhere}
 #builder .bs .ux-shop-tile:hover .ux-shop-mat{background:none}
 #builder .bs .bp-shop .ux-shop-num{display:none}
 #builder .bs .ux-shop-num{bottom:5px;left:5px}
@@ -4759,6 +4759,26 @@ html.art-disabled #builder .bs-face{left:0;top:0}
 #builder .bs .ux-shop-back{gap:2px;padding:5px 5px 3px}
 #builder .bs .ux-shop-cost{padding-bottom:0}
 #builder .bs .ux-tile-details{margin:0;padding:3px 4px}
+
+/* As in the game's shop (James's screenshots, 2026-12-31): darker paper, a purple Spirit column, four cards in a row */
+#builder .bs:is([data-shop=all],[data-shop=popular]) .bs-page{background-color:#c9bca6;background-blend-mode:multiply}
+html.art-disabled #builder .bs:is([data-shop=all],[data-shop=popular]) .bs-page{background-color:#b7a98d}
+@media(min-width:761px){#builder .bs:is([data-shop=all],[data-shop=popular]) .bp-shop{background:linear-gradient(90deg,#0000 33.33%,#8b68b83d 33.33% 66.66%,#4d6b2e1f 66.66%)}}
+@media(min-width:1360px){
+  #builder .bs:is([data-shop=all],[data-shop=popular]) .ux-shop-row{gap:14px 22px}
+  #builder .bs:is([data-shop=all],[data-shop=popular]) .ux-shop-items{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 7px}
+}
+/* The boxes have the game's widths: 5 and 6 cards across on top, 7 and 4 below */
+@container shop (min-width:880px){
+  #builder .bs .bp-shop.is-whole{grid-template-columns:5fr 2fr 4fr;grid-template-areas:"sign two two" "one two two" "three three four"}
+  #builder .bs .is-whole .ux-shop-tier{padding-inline:12px}
+  #builder .bs .is-whole .ux-shop-items{grid-template-columns:repeat(var(--across),minmax(0,1fr));gap:10px 7px}
+  #builder .bs .is-whole [data-tier="1"].ux-shop-tier{--across:5}#builder .bs .is-whole [data-tier="2"].ux-shop-tier{--across:6}#builder .bs .is-whole [data-tier="3"].ux-shop-tier{--across:7}#builder .bs .is-whole [data-tier="4"].ux-shop-tier{--across:4}
+}
+#builder .bs .ux-shop-tile.is-long .ux-shop-name{padding-inline:1px;font-size:clamp(.64rem,15cqi,.9rem)}
+@media(max-width:760px){html:not(.art-disabled) #builder .bs-sign[data-sign=popular]{aspect-ratio:auto;min-height:0;height:44px;margin-inline:-8px;background-size:150% auto;background-position:51% center}}
+/* Names follow the width of their card */
+#builder .bs .ux-shop-tile{container-type:inline-size}
 
 </style></head><body>
 <a class="skip" href="#workspace">Skip to content</a><header class="top"><a aria-label="Deadlock Companion — home" class="wordmark" href="#home"><img alt="" class="brand-art" data-art="logo" decoding="async" loading="lazy" referrerpolicy="no-referrer"/>DEADLOCK <span>COMPANION</span></a><div class="top-controls"><button id="globalButton" title="Search (Ctrl+K)">Search <kbd>Ctrl K</kbd></button><button aria-label="Toggle color theme" id="theme">Theme</button></div></header>
@@ -11919,7 +11939,7 @@ window.ShopFilters = {
   if (typeof module === 'object' && module.exports) { module.exports = {matches, popular, leaves}; return; }
 
   const TREES = [['Orange', 'Weapon', 'weapon'], ['Purple', 'Spirit', 'spirit'], ['Green', 'Vitality', 'vitality']]; // the game's order
-  const TABS = [['all', 'All'], ['weapon', 'Weapon'], ['spirit', 'Spirit'], ['vitality', 'Vitality'], ['popular', 'Popular']];
+  const TABS = [['popular', 'Popular'], ['all', 'All'], ['weapon', 'Weapon'], ['spirit', 'Spirit'], ['vitality', 'Vitality']];
   const PRICES = [800, 1600, 3200, 6400];
   const SIGNS = {weapon: 'Fairfax. Artillery bought and sold', spirit: 'Curiosity Catalog, number 777', vitality: 'MPS. Mystic pharmaceutical stores'};
   // The icon the game puts next to each filter (ability_property_icons), by its name in native-ui.js.
@@ -12021,6 +12041,7 @@ window.ShopFilters = {
     /** What the game prints on a card: round art for items you use, IMBUE, and the hero's face on popular ones. */
     function dress(tile, item) {
       const mat = tile.querySelector('.ux-shop-mat'); tile.dataset.tier = item.tier;
+      tile.classList.toggle('is-long', item.name.split(' ').some(word => word.length > 10)); // smaller letters, as in the game
       tile.classList.toggle('is-round', has(item, 'EShopFilterActive'));
       if (has(item, 'EShopFilterImbue')) { const word = node('span', 'bs-imbue', 'Imbue'); word.setAttribute('aria-hidden', 'true'); mat.append(word); tile.setAttribute('aria-label', tile.getAttribute('aria-label') + ' · Imbue'); }
       if (known.has(item.name)) {

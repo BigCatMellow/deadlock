@@ -319,7 +319,7 @@ async function outlined(p, sel, tag, what) {
     // Asked for 2026-12-31: the game's own shop. Side pages, a filter row with tick lists, four price boxes per category. It replaces "Shop for".
     { const shop = await p.evaluate(() => ({ tabs: [...document.querySelectorAll('#builder .bs-tab')].map(b => b.textContent.trim()).join(), menus: [...document.querySelectorAll('#builder .bs-filter')].map(b => b.textContent.trim()).join(),
         cols: [...document.querySelectorAll('#builder .bp-shop .ux-shop-tier:first-of-type .ux-shop-col')].map(c => c.dataset.color).join(), lists: document.querySelectorAll('#builder .bs-list:not([hidden])').length }));
-      check(shop.tabs === 'All,Weapon,Spirit,Vitality,Popular' && shop.menus === 'Physical,Spirit,Defense,Mobility,Disruption,Misc' && shop.cols === 'Orange,Purple,Green' && !shop.lists, `${tag} Build shop has the game's pages and filters (${JSON.stringify(shop)})`);
+      check(shop.tabs === 'Popular,All,Weapon,Spirit,Vitality' && shop.menus === 'Physical,Spirit,Defense,Mobility,Disruption,Misc' && shop.cols === 'Orange,Purple,Green' && !shop.lists, `${tag} Build shop has the game's pages and filters (${JSON.stringify(shop)})`);
       const count = () => p.locator('#builder .bp-shop .ux-shop-tile').count(), menu = p.locator('#builder .bs-menu[data-menu=physical]');
       await menu.locator('.bs-filter').click(); await menu.getByLabel('Melee', { exact: true }).check(); const melee = await count();
       await menu.getByLabel('Ammo', { exact: true }).check(); const both = await count();
@@ -331,8 +331,13 @@ async function outlined(p, sel, tag, what) {
         const got = await p.evaluate(() => [...document.querySelectorAll('#builder .bp-shop .ux-shop-tier')].map(t => t.querySelectorAll('.ux-shop-tile').length).join());
         check(got === want, `${tag} ${page} page: four price boxes with ${want} items (${got})`); }
       await p.locator('#builder .bs-tab[data-shop=popular]').click(); const pop = await count(), faces = await p.locator('#builder .bp-shop .bs-face').count();
+      const wide = await p.evaluate(() => [...document.querySelectorAll('#builder .bs *')].filter(e => e.getClientRects().length && e.getBoundingClientRect().right > innerWidth + 1).length);
+      check(wide === 0, `${tag} nothing on the Popular page is wider than the window (${wide})`);
       check(pop > 5 && pop === faces, `${tag} Popular page: every card has the hero's face (${pop}, ${faces})`);
       await p.locator('#builder .bs-tab[data-shop=all]').click();
+      const cut = await p.evaluate(() => [...document.querySelectorAll('#builder .bp-shop .ux-shop-name')].filter(n => { const t = document.createTreeWalker(n, 4).nextNode(); if (!t) return false;
+        return [...t.data.matchAll(/[^\s-]+/g)].some(m => { const r = document.createRange(); r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length); return new Set([...r.getClientRects()].map(b => Math.round(b.top))).size > 1; }); }).map(n => n.textContent));
+      check(!cut.length, `${tag} no item name breaks inside a word (${cut.join()})`);
       // Found in review 2026-12-31: a picked card must not leave the shop dimmed when its page is left.
       await p.locator('#builder .bp-shop [data-item-tip="Extended Magazine"]').click(); await p.locator('#builder .bs-tab[data-shop=spirit]').click(); await p.locator('#builder .bs-tab[data-shop=all]').click();
       check(await p.locator('#builder .bp-shop.ux-focus').count() === 0 && await p.locator('.ux-rel-panel').count() === 0, `${tag} leaving a page puts out the lights of the picked card`);
