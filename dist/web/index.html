@@ -11883,7 +11883,7 @@ window.ShopFilters = {
   // A picture from the shop, as a value for CSS. The source page uses the files in the repository.
   function art(name) {
     const packed = typeof artEmbedded === 'object' && artEmbedded['shop:' + name];
-    return `url("${packed || '../docs/wiki/art/game/shop-catalog/' + name + '.webp'}")`;
+    return `url("${packed || new URL('../docs/wiki/art/game/shop-catalog/' + name + '.webp', document.baseURI).href}")`;
   }
   const PICTURES = ['paper', 'bar', 'tab-edge', 'banner-popular', ...TREES.flatMap(([, , tree]) => ['banner-' + tree, 'sign-' + tree, 'box2-' + tree, 'box3-' + tree, ...[1, 2, 3, 4].map(t => `card-${tree}-${t}`)])];
 
