@@ -1,12 +1,12 @@
-# Builds or refreshes the private practice server in .\server from the Steam copy of Deadlock.
+# Builds or refreshes the private practice server (in .\server, or next to Deadlock: see Get-ServerGame) from the Steam copy of Deadlock.
 # Files over 4 MB are hardlinked (no extra disk space). Smaller ones are copied, because the
 # server may write to them. Nothing in the Steam folder is modified.
 param([string]$Deadlock)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
-$dst = Join-Path $root 'server\game'
 . "$PSScriptRoot\common.ps1"
 if (-not $Deadlock) { $Deadlock = Find-Deadlock }
+$dst = Get-ServerGame $root $Deadlock
 $src = Join-Path $Deadlock 'game'
 # Inside Deadlock's own folder the server would be copied into itself.
 if ("$([IO.Path]::GetFullPath($dst))\".StartsWith("$([IO.Path]::GetFullPath($Deadlock).TrimEnd('\'))\", 'OrdinalIgnoreCase')) { throw 'Deadlock Practice is inside the Deadlock folder. Move it to a folder of its own, outside Deadlock.' }
@@ -21,7 +21,7 @@ if (-not (Test-Path "$dst\bin\win64\deadworks.exe")) {
   $shared = $here.Name -eq $there.Name -and $here.DriveFormat -eq 'NTFS'
   $need = $(if ($shared) { $small } else { $all }) + 1GB
   if ($here.AvailableFreeSpace -lt $need) {
-    throw "Deadlock Practice needs $([Math]::Ceiling($need / 1GB)) GB free on drive $($here.Name). $(if (-not $shared) { "It needs far less on drive $($there.Name), where Deadlock is: move this folder there." })"
+    throw "Deadlock Practice needs $([Math]::Ceiling($need / 1GB)) GB free on drive $($here.Name). $(if (-not $shared) { "Drive $($there.Name), where Deadlock is, is not an NTFS drive, so the full game has to be copied." })"
   }
 }
 # Sharing a file can still fail, and then it is copied. Never fill the drive that way.
@@ -63,4 +63,9 @@ if (Test-Path "$dst\bin\win64\deadworks.exe") { Unblock-File "$dst\bin\win64\dea
 $dw = "$root\tools\deadworks\game"
 Get-ChildItem $dw -Recurse -File | ForEach-Object { Copy-Changed $_.FullName (Join-Path $dst $_.FullName.Substring($dw.Length + 1)) }
 Copy-Changed "$root\src\OrbTrainer\bin\Release\net10.0\OrbTrainer.dll" "$dst\bin\win64\managed\plugins\OrbTrainer.dll"
+# The new one is complete, so a server in an older place can go.
+$place = "$root\server\server-place.txt"
+Remove-OldServer "$root\server\game" $dst
+if (Test-Path -LiteralPath $place) { Remove-OldServer ([IO.File]::ReadAllText($place).Trim()) $dst }
+[void][IO.Directory]::CreateDirectory("$root\server"); [IO.File]::WriteAllText($place, $dst)
 "Server folder ready ($n files refreshed)."

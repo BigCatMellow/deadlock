@@ -4,12 +4,12 @@ Practice every part of Deadlock against bots, on your own PC.
 YOU NEED
 - Windows 10 or 11 (64-bit)
 - Deadlock, installed through Steam
+- 2 GB of free space on the drive that has Deadlock
+You do not need to download Deadworks. It is already in here.
 
 START
-1. Unzip the whole folder on the same drive as Deadlock,
-   in a folder of its own. Not inside the Deadlock folder
-   and not in Program Files.
-   On another drive it needs as much space as the game itself.
+1. Unzip the whole folder in a normal place, on any drive.
+   Not inside the Deadlock folder and not in Program Files.
 2. Open "Deadlock Practice.exe".
    Windows may warn you, because the app is not signed.
    Click "More info", then "Run anyway".
@@ -30,7 +30,9 @@ GOOD TO KNOW
   in it. Choose to replace the files. Your progress stays.
 - To remove it, close Deadlock and the app, then delete the folder.
   A small folder "practice_maps" stays in Deadlock\game\citadel.
-  You can delete that too.
+  You can delete that too. If the app was on another drive than
+  Deadlock, also delete "Deadlock Practice Server", next to the
+  Deadlock folder in steamapps\common.
 
 This is a fan project. It is not made or approved by Valve.
 It was made with the help of AI: much of the code and text, and some
