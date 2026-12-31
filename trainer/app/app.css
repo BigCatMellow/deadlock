@@ -15,9 +15,6 @@ button:focus{outline:0}button:focus-visible{outline:2px solid var(--bright);outl
 /* the hero's entrance, after the companion site's hero intro (hero-intro.js there); app.js moves it */
 #stage{position:fixed;left:264px;right:0;top:0;height:calc(44px + var(--title) + 13vh);overflow:hidden;pointer-events:none}
 .act{position:absolute;inset:0}
-.show{flex:1;min-height:0;position:relative}.show .drill{position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;border:0;background:none}
-.drill{position:absolute;right:26px;top:52px;height:calc(var(--title) - 14px);aspect-ratio:824/416;max-width:44%;border:2px solid var(--gold2);border-radius:3px;background:#111413;animation:come .35s both}.drill .you{filter:drop-shadow(0 0 4px #5cf2b0) drop-shadow(0 0 12px #5cf2b0)}.drill .foe{filter:drop-shadow(0 0 4px #ff9a3c) drop-shadow(0 0 12px #ff9a3c)}.drill .unknown{filter:brightness(0) drop-shadow(0 0 4px #ff9a3c) drop-shadow(0 0 12px #ff9a3c)}.drill .echo{filter:brightness(0) invert(59%) sepia(90%) saturate(1938%) hue-rotate(330deg)}
-.upright #stage .drill{left:18px;right:auto;width:calc(100% - 44px);max-width:none;aspect-ratio:auto}
 .act .ground{position:absolute;inset:0;mask:linear-gradient(90deg,transparent 4%,#000 46%) intersect,linear-gradient(#000 60%,transparent 96%)}
 .act .rings{position:absolute;inset:0;background:repeating-radial-gradient(circle at 80% 50%,transparent 0 78px,#ffffff0b 79px 80px),#121211e8}
 .act .back{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 30%}
