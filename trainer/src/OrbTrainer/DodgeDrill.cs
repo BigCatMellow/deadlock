@@ -22,7 +22,7 @@ internal sealed class DodgeDrill(Drills arena) : Drill(arena) {
 		new(Heroes.Synth, 0, 950, 0.7f, "Barrage", "Several shots in the same place. Keep moving to one side."),
 		new(Heroes.Bebop, 2, 900, 0.3f, "Hook", "Too fast to wait for. Keep changing direction, so he can't guess where you go."),
 	];
-	public static string Known => string.Join(", ", All.Select(t => t.Hero.ToDisplayName().ToLowerInvariant()).Distinct());
+	public static IEnumerable<string> Known => All.Select(t => t.Hero.ToDisplayName().ToLowerInvariant()).Distinct();
 	private const int Turns = 10;
 
 	private readonly Dictionary<Heroes, Puppet> _bots = new();

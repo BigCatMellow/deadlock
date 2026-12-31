@@ -130,7 +130,7 @@ public sealed class MovementSchool : DeadworksPluginBase {
 		_bar.Forget();
 		player.ChangeTeam(You);
 		Practice.GiveHero(player);
-		Timer.Once(8.Seconds(), () => { if (On && !Practice.Borrowed) Say("Movement school. Type /next to skip a lesson, /back to repeat one, /stuck to go back to the start of it, /showme to send the bot away or get it back, /pro for the pro moves, /run for the timed run."); });
+		Timer.Once(8.Seconds(), () => { if (On && !Practice.Borrowed) Say("Movement school. You can type:", "/next: next lesson", "/back: lesson before this one", "/stuck: back to the start", "/showme: the bot, on or off", "/pro: pro moves", "/run: timed run"); });
 	}
 
 	public override void OnClientDisconnect(ClientDisconnectedEvent args) {
@@ -343,13 +343,13 @@ public sealed class MovementSchool : DeadworksPluginBase {
 		else if (GlobalVars.CurTime - _pageAt > 1) { // no add-on: the same thing in chat, only when it changes
 			_pageAt = GlobalVars.CurTime;
 			var page = Now();
-			if (page.Title != _shown.Title) Say($"{page.Step}: {page.Title}. {page.Keys} {page.Why}");
-			if (page.Feedback != _shown.Feedback && page.Feedback != "" || !Running && page.Score != _shown.Score) Say($"{page.Score}  {page.Feedback}");
+			if (page.Title != _shown.Title) Say($"{page.Step}: {page.Title}", page.Keys, page.Why);
+			if (page.Feedback != _shown.Feedback && page.Feedback != "" || !Running && page.Score != _shown.Score) Say(page.Score, page.Feedback);
 			_shown = page;
 		}
 	}
 
-	private void Say(string text) { if (_slot >= 0) Chat.PrintToChat(_slot, text); }
+	private void Say(params string[] lines) => Talk.Say(_slot, lines);
 
 	// ─── chat commands ─────────────────────────────────────────────────────
 
@@ -369,7 +369,7 @@ public sealed class MovementSchool : DeadworksPluginBase {
 	public void CmdPro(CCitadelPlayerController caller) { if (On && caller.Slot == _slot && !Practice.Borrowed) GoTo(Lessons.Pro); }
 
 	[Command("showme", Description = "Movement school: the bot that shows the move, on or off", ChatOnly = true)]
-	public void CmdShowMe(CCitadelPlayerController caller) { if (On && caller.Slot == _slot && !Practice.Borrowed) { _showMe = !_showMe; Say(_showMe ? "The bot is back." : "The bot is gone. Type /showme to get it back."); } }
+	public void CmdShowMe(CCitadelPlayerController caller) { if (On && caller.Slot == _slot && !Practice.Borrowed) { _showMe = !_showMe; Say(_showMe ? "The bot is back." : "The bot is gone.\nType /showme to get it back."); } }
 
 	[Command("stuck", Description = "Movement school: back to the start of the lesson or run", ChatOnly = true)]
 	public void CmdStuck(CCitadelPlayerController caller) { if (On && caller.Slot == _slot) StartOver(); }

@@ -207,14 +207,3 @@ Copies of repository art used by `aim-coach/`. Manifest: [aim-coach/README.md](.
 ## Home banner pieces
 
 Two team frames and a sigil, cropped, tinted and compressed from Lovely's Graphical Library. Artwork by Valve. Sources and checksums: [manifest](wiki/art/home-banner/manifest.json). The "Cursed Apple" title is AI-assisted fan lettering modelled on the Deadlock wordmark, not an official logo.
-
-## Practice app drill pictures — 2026-12-30
-
-The pictures of the drills in `trainer/app/app.js`. All game art is Valve's, used under the project's artwork policy (Steam Subscriber Agreement 2.D, noncommercial). Every copy comes from an image already in this repository:
-
-| Path | From |
-|---|---|
-| `trainer/assets/hero-full/` | `docs/wiki/art/hero-fullbody/`, renamed to the game's hero ids, otherwise the same files. AI-assisted full-body figures; cutouts by Lovely (Deadlock Graphical Library) and the Deadlock Wiki. Credits: [manifest](wiki/art/hero-fullbody/manifest.json) |
-| `trainer/assets/abilities/<hero>/1.png` to `4.png` | `docs/wiki/art/game/abilities/`, renamed to hero id and ability slot, otherwise the same files. In-game icons from the [Deadlock API](https://api.deadlock-api.com/docs/) |
-| `trainer/assets/abilities/g.svg`, `m.svg` | `gun.svg` and `melee.svg` in `docs/wiki/art/game/companion-ui/property-icons/`, the same files |
-| `trainer/assets/drill/` | Pictures put together for this project from the art above, places in `trainer/assets/ui/`, and drawn arrows, signs and words. The commit that added them does not list the sources of each one |

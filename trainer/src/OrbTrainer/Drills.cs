@@ -149,10 +149,11 @@ public sealed class Drills : DeadworksPluginBase {
 		Practice.GiveHero(player);
 		Timer.Once(8.Seconds(), () => {
 			if (!Practice.Drill || _slot != player.Slot) return;
-			if (_now == _room) { Say("Welcome! Walk through a door to start a practice."); return; }
-			Say(Practice.Warm ? "Warm-up. Type /skip to go to the next part, /again to start over." : $"Rounds start by themselves. Type /again to start over, or /drill and a name to switch: {Names}.");
-			if (_now is ParryDrill && !Practice.Warm) Say("Parry: /fakes on or /fakes off.");
-			if (_now == Doors) Say("Doors: /orbs all, green or orange. /rival off, easy, medium or hard.");
+			if (_now == _room) { Say("Welcome!", "Walk through a door to start a practice."); return; }
+			if (Practice.Warm) { Say("Warm-up. You can type:", "/skip: next part", "/again: start over"); return; }
+			Say("Rounds start by themselves.", "Hold reload: all practices", "/again: start over");
+			if (_now is ParryDrill) Say("/fakes on: some punches are fake", "/fakes off: only real ones");
+			if (_now == Doors) Say("/orbs all, green or orange", "/rival off, easy, medium or hard");
 		});
 	}
 
@@ -206,7 +207,6 @@ public sealed class Drills : DeadworksPluginBase {
 
 	private static string Name_(string id) => id switch { "pop" => "Doors", "aim" => "Aim", "parry" => "Parry", "fakes" => "Parry", "wave" => "Waves", "save" => "Bullet", "dodge" => "Dodge", "farm" => "Farm", "fight" => "Fight",
 		"escape" => "Escape", "trick" => "Trick", "tour" => "Map", "push" => "Push", "urn" => "Urn", "stay" => "Building", "team" => "Team", "back" => "Back", "chase" => "Finish", "hold" => "Hold", "missing" => "Missing", "items" => "Items", "boss" => "Boss", "ride" => "Zipline", "looks" => "Popups", "room" => "Practice room", _ => "Combo" };
-	private string Names => string.Join(", ", _all.Select(d => Name_(d.Id).ToLowerInvariant()));
 
 	private void Next() {
 		if (!Practice.Warm) { Ready(); return; }
@@ -332,8 +332,8 @@ public sealed class Drills : DeadworksPluginBase {
 				string key = $"{_now.Id} {_phase} {(_phase == Phase.Go ? screens.Top : "")}";
 				if (key == _said) return;
 				_said = key;
-				Say(_phase switch { Phase.Ready => $"{_now.Heading}. {_now.Goal}", Phase.Result => $"{_now.Words}. {_now.Tip} Type /{string.Join(" or /", Buttons)}.",
-					Phase.Summary => $"All warmed up! {string.Join(" | ", _summary)}", _ => screens.Top == "" ? "Go!" : screens.Top });
+				Say(_phase switch { Phase.Ready => $"{_now.Heading}\n{_now.Goal}", Phase.Result => $"{_now.Words}\n{_now.Tip}\nType /{string.Join(" or /", Buttons)}",
+					Phase.Summary => $"All warmed up!\n{string.Join("\n", _summary)}", _ => screens.Top == "" ? "Go!" : screens.Top });
 				return;
 			}
 			if (_phase == Phase.Ready) PlayHud.Before(player, _now.Heading, _now.Goal, $"{Math.Max(1, MathF.Ceiling(_phaseAt - GlobalVars.CurTime)):F0}");
@@ -349,12 +349,12 @@ public sealed class Drills : DeadworksPluginBase {
 		else if (GlobalVars.CurTime - _chatAt > 1) { // no add-on: the main things in chat
 			_chatAt = GlobalVars.CurTime;
 			var page = Page();
-			if (page.Title != _shown.Title) Say($"{page.Title}. {page.Keys}");
+			if (page.Title != _shown.Title) Say(page.Title, page.Keys);
 			_shown = page;
 		}
 	}
 
-	private void Say(string text) { if (_slot >= 0) Chat.PrintToChat(_slot, text); }
+	private void Say(params string[] lines) => Talk.Say(_slot, lines);
 
 	// ─── chat commands ─────────────────────────────────────────────────────
 
@@ -376,13 +376,13 @@ public sealed class Drills : DeadworksPluginBase {
 	public void CmdDrill(CCitadelPlayerController caller, string name) {
 		if (!Mine(caller) || Practice.Warm) return;
 		if (_all.FirstOrDefault(d => Name_(d.Id).StartsWith(name, StringComparison.OrdinalIgnoreCase)) is { } d) Practice.Go(Mode(d));
-		else Say($"Type /drill and one of these: {Names}.");
+		else Say("I don't know that practice.", "Hold reload to see them all.", "Or type a name, like /drill aim");
 	}
 
 	[Command("orbs", Description = "Doors: /orbs all, green or orange", ChatOnly = true)]
 	public void CmdOrbs(CCitadelPlayerController caller, string which) {
 		if (!Mine(caller) || _now != Doors) return;
-		if (!Enum.TryParse<OrbDoors.Want>(which, true, out var w) || !Enum.IsDefined(w)) { Say("Type /orbs all, /orbs green or /orbs orange."); return; }
+		if (!Enum.TryParse<OrbDoors.Want>(which, true, out var w) || !Enum.IsDefined(w)) { Say("Type one of these:", "/orbs all", "/orbs green", "/orbs orange"); return; }
 		Doors.Colour = w; Ready();
 	}
 
@@ -396,10 +396,10 @@ public sealed class Drills : DeadworksPluginBase {
 	[Command("rival", Description = "How good the bot is, /rival off, easy, medium or hard", ChatOnly = true)]
 	public void CmdRival(CCitadelPlayerController caller, string how) {
 		if (!Mine(caller)) return;
-		if (!Enum.TryParse<OrbDoors.Skill>(how, true, out var s) || !Enum.IsDefined(s)) { Say("Type /rival off, easy, medium or hard."); return; }
+		if (!Enum.TryParse<OrbDoors.Skill>(how, true, out var s) || !Enum.IsDefined(s)) { Say("Type /rival and one of these:", "off, easy, medium, hard"); return; }
 		if (_now == Doors) Doors.Rival = s;
-		else if (_now is SaveBullet) { Say("The steps choose the rival here. Finish a round and pick HARDER."); return; }
-		else if (s == OrbDoors.Skill.Off) { Say("This one always has a rival. Try /rival easy."); return; }
+		else if (_now is SaveBullet) { Say("The steps choose the rival here.", "Finish a round and pick HARDER."); return; }
+		else if (s == OrbDoors.Skill.Off) { Say("This one always has a rival.", "Try /rival easy"); return; }
 		else if (_now == Wave) Wave.Rival = s;
 		else if (!_now.Rate(s)) { Say("There is no rival in this one."); return; }
 		Ready();
@@ -408,7 +408,7 @@ public sealed class Drills : DeadworksPluginBase {
 	[Command("enemy", Description = "Dodge: who attacks you, /enemy bebop or /enemy mixed", ChatOnly = true)]
 	public void CmdEnemy(CCitadelPlayerController caller, params string[] name) {
 		if (!Mine(caller) || _now is not DodgeDrill dodge) return;
-		if (!dodge.Choose(string.Join(' ', name))) { Say($"Type /enemy and one of these: mixed, {DodgeDrill.Known}."); return; }
+		if (!dodge.Choose(string.Join(' ', name))) { Say("Type /enemy and one of these:", "mixed", Talk.Rows(DodgeDrill.Known)); return; }
 		Ready();
 	}
 

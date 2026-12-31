@@ -174,9 +174,8 @@ public sealed class OrbTrainerPlugin : DeadworksPluginBase {
 		StartLane();
 		Timer.Once(6.Seconds(), () => {
 			if (!Practice.Lane || _slot != player.Slot) return;
-			Say(Practice.Duel ? "1v1: just you and one bot. Win the fights and the orbs. Too easy? Type /bots hard" : "Orb Trainer: shoot the orbs. It never ends, so play as long as you like.");
-			Say("Hold reload to go to the practice room.");
-			Say("Type in chat:  /hero infernus   /lane left   /bots easy   /stats   /reset   /restart");
+			Say(Practice.Duel ? "1v1 lane: win the fights and the orbs." : "Orb lane: shoot the orbs. It never ends.");
+			Say("Hold reload: all practices", "/hero infernus: change hero", "/lane left: change lane", "/bots hard: change the bots", "/stats: your numbers", "/reset: counters to zero", "/restart: start again");
 		});
 	}
 
@@ -346,12 +345,12 @@ public sealed class OrbTrainerPlugin : DeadworksPluginBase {
 	private void Changed(string what) {
 		if (Trainee is not { IsBot: false } player) return;
 		if (_panelUp) Refresh();
-		else Say($"{what}  Your orbs: shot {_tally.Orbs}, lost {_tally.Denied}  |  Enemy orbs: denied {_tally.Denies}, missed {_tally.Missed}");
+		else Say(what, $"Your orbs: shot {_tally.Orbs}, lost {_tally.Denied}", $"Enemy orbs: denied {_tally.Denies}, missed {_tally.Missed}");
 	}
 
 	private void OnResync(int slot) { if (slot == _slot) _panelUp = false; }
 
-	private void Say(string text) { if (_slot >= 0) Chat.PrintToChat(_slot, text); }
+	private void Say(params string[] lines) => Talk.Say(_slot, lines);
 
 	// ─── chat commands ─────────────────────────────────────────────────────
 
@@ -359,10 +358,10 @@ public sealed class OrbTrainerPlugin : DeadworksPluginBase {
 	public void CmdStats(CCitadelPlayerController caller) {
 		if (!Practice.Lane) return;
 		var t = _tally;
-		Say($"Your orbs: you shot {t.Orbs}, your teammate shot {t.MateShot}, {t.Popped} popped (still paid you), {t.Denied} were denied.");
-		Say($"Enemy orbs: you denied {t.Denies}, missed {t.Missed} ({t.MissedShot} they shot, {t.MissedPopped} popped and paid them).");
-		if (t.DenyPercent is { } p) Say($"You denied {p}% of the enemy orbs you had a chance at.");
-		if (t.Speed is { } s) Say($"You hit an orb {s:F2} seconds after it can be shot, on average.");
+		Say("YOUR ORBS", $"You shot {t.Orbs}, your teammate {t.MateShot}", $"Popped, still paid you: {t.Popped}", $"Lost to a deny: {t.Denied}");
+		Say("ENEMY ORBS", $"You denied {t.Denies}, missed {t.Missed}", $"Of those, they shot {t.MissedShot} and {t.MissedPopped} popped");
+		if (t.DenyPercent is { } p) Say($"You deny: {p}%");
+		if (t.Speed is { } s) Say($"Your speed: {s:F2} seconds");
 	}
 
 	[Command("reset", Description = "Set all counters back to zero", ChatOnly = true)]
@@ -378,7 +377,7 @@ public sealed class OrbTrainerPlugin : DeadworksPluginBase {
 	[Command("bots", Description = "Bot skill: /bots easy, medium or hard", ChatOnly = true)]
 	public void CmdBots(CCitadelPlayerController caller, string level) {
 		if (!Practice.Lane) return;
-		if (!Enum.TryParse<BotDifficulty>(level, true, out var d) || !Enum.IsDefined(d)) { Say("Type /bots easy, /bots medium or /bots hard."); return; }
+		if (!Enum.TryParse<BotDifficulty>(level, true, out var d) || !Enum.IsDefined(d)) { Say("Type one of these:", "/bots easy", "/bots medium", "/bots hard"); return; }
 		_difficulty = d;
 		StartLane();
 		Say($"Bots are now {level.ToLowerInvariant()}.");
@@ -387,7 +386,7 @@ public sealed class OrbTrainerPlugin : DeadworksPluginBase {
 	[Command("hero", Description = "Change hero: /hero infernus", ChatOnly = true)]
 	public void CmdHero(CCitadelPlayerController caller, params string[] name) {
 		if (caller.Slot != _slot && Practice.Lane) return;
-		if (FindHero(string.Join(' ', name)) is not { } hero) { Chat.PrintToChat(caller, "I don't know that hero. Try the name as the game spells it, like /hero infernus."); return; }
+		if (FindHero(string.Join(' ', name)) is not { } hero) { Talk.Say(caller.Slot, "I don't know that hero.", "Use the name from the game,", "like /hero infernus"); return; }
 		if (Practice.Lane) _wasDead.Add(_slot);
 		ChooseHero(caller, hero);
 	}
@@ -406,7 +405,7 @@ public sealed class OrbTrainerPlugin : DeadworksPluginBase {
 	[Command("lane", Description = "Change lane: /lane left, middle or right", ChatOnly = true)]
 	public void CmdLane(CCitadelPlayerController caller, string side) {
 		if (caller.Slot != _slot) return;
-		if (!Enum.TryParse<LaneSide>(side, true, out var lane) || !Enum.IsDefined(lane)) { Say("Type /lane left, /lane middle or /lane right."); return; }
+		if (!Enum.TryParse<LaneSide>(side, true, out var lane) || !Enum.IsDefined(lane)) { Say("Type one of these:", "/lane left", "/lane middle", "/lane right"); return; }
 		ChangeLane(lane);
 	}
 
@@ -416,7 +415,7 @@ public sealed class OrbTrainerPlugin : DeadworksPluginBase {
 		Set("citadel_active_lane", ((int)lane).ToString());
 		if (Trainee is { } me) { me.AssignedLane = (LaneColor)lane; me.GetHeroPawn()?.Teleport(position: Spot(You)); }
 		StartLane();
-		Say($"Now in the {lane.ToString().ToLowerInvariant()} lane. The next wave is on its way.");
+		Say($"Now in the {lane.ToString().ToLowerInvariant()} lane.", "The next wave is on its way.");
 	}
 
 	private void LoadChoice() {
