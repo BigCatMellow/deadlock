@@ -427,7 +427,11 @@
     // Light up an item's connections in the shop, like the Items tab. The panel carries
     // the build actions for that item.
     function connect(name, {scroll = false, flip = !saved.building, animate = true} = {}) {
-      if (!links || !shopTile(name)) { saved.selected = ''; return false; }
+      if (!links || !shopTile(name)) { // the open page doesn't have it: put its lights out too
+        saved.selected = '';
+        if (links?.host===shop) links.clear();
+        return false;
+      }
       saved.selected = name;
       links.select(name,scroll,flip,animate,{grid:shop,actions:panelActions,
         inBuild:picked=>saved.order.includes(picked),

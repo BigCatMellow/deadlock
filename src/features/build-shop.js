@@ -46,6 +46,10 @@
   }
   const PICTURES = ['paper', 'bar', 'tab-edge', 'banner-popular', ...TREES.flatMap(([, , tree]) => ['banner-' + tree, 'sign-' + tree, 'box2-' + tree, 'box3-' + tree, ...[1, 2, 3, 4].map(t => `card-${tree}-${t}`)])];
 
+  // Pressing anywhere else closes the open list. One listener for the page, for the shop that was made last.
+  let shutOutside = null;
+  document.addEventListener('pointerdown', e => shutOutside?.(e), true);
+
   /** The shop around the cards. saved: {tab, ticked, counters, search}; draw() shows the cards again. */
   function create({hero, saved, builds, search, draw}) {
     const known = popular(builds), root = node('div', 'bs'), page = node('div', 'bs-page'), tabs = node('div', 'bs-tabs');
@@ -80,9 +84,8 @@
       wrap.dataset.menu = id; wrap.append(button, list); row.append(wrap); menus.set(id, {button, list, ids: menu.groups.flatMap(leaves)});
     }
     root.addEventListener('keydown', e => { if (e.key === 'Escape' && open) { e.stopPropagation(); shut(true); } });
-    const away = e => { if (!root.isConnected) return document.removeEventListener('pointerdown', away, true); if (open && !(e.target instanceof Element && e.target.closest('.bs-menu')?.dataset.menu === open)) shut(); };
-    document.addEventListener('pointerdown', away, true);
-    root.addEventListener('focusin', e => { if (open && !e.target.closest('.bs-menu') && e.target.matches(':focus-visible')) shut(); });
+    shutOutside = e => { if (open && !(e.target instanceof Element && e.target.closest('.bs-menu')?.dataset.menu === open)) shut(); };
+    row.addEventListener('focusout', e => { if (open && e.relatedTarget instanceof Element && e.relatedTarget.closest('.bs-menu')?.dataset.menu !== open) shut(); });
 
     // Counters belongs to the enemy picker above, so it is a button of its own.
     const counters = press('bs-counters', '', () => { saved.counters = !saved.counters; if (saved.counters) saved.tab = 'all'; draw(); });
@@ -93,7 +96,10 @@
     sign.setAttribute('role', 'img'); sign.dataset.sign = 'popular'; sign.textContent = 'Popular items'; sign.setAttribute('aria-label', 'Popular items for ' + hero.name);
     root.append(tabs, page);
 
-    const names = new Map(); const learn = e => { names.set(e.id, e.name); (e.children || []).forEach(learn); }; DATA().menus.forEach(m => m.groups.forEach(learn));
+    // Physical and Spirit both have a "Range": on a chip such a name also says which menu it is from.
+    const names = new Map(), seen = new Map(), learn = (e, menu) => { if (e.children) return e.children.forEach(child => learn(child, menu)); names.set(e.id, [e.name, menu.name]); seen.set(e.name, (seen.get(e.name) || 0) + 1); };
+    DATA().menus.forEach(m => m.groups.forEach(g => learn(g, m)));
+    const nameOf = f => { const [name, menu] = names.get(f) || [f]; return seen.get(name) > 1 ? `${name} (${menu})` : name; };
     const tree = () => TREES.find(([, , id]) => id === saved.tab);
     const filtering = () => !tree(); // like the game: the filter row is on All and Popular only
     /** Does this item belong on the open page? Search and Counters are the planner's. */
@@ -106,7 +112,7 @@
       for (const m of menus.values()) { const n = m.ids.filter(f => saved.ticked.includes(f)).length; m.button.classList.toggle('is-on', n > 0); }
       active.replaceChildren(); active.hidden = !filtering() || !saved.ticked.length;
       if (!active.hidden) {
-        for (const f of saved.ticked) { const chip = press('bs-chip', names.get(f) || f, () => { setTicks([f], false); (active.querySelector('button') || row.querySelector('button')).focus(); }); chip.setAttribute('aria-label', 'Remove filter ' + (names.get(f) || f)); active.append(chip); }
+        for (const f of saved.ticked) { const chip = press('bs-chip', nameOf(f), () => { setTicks([f], false); (active.querySelector('button') || row.querySelector('button')).focus(); }); chip.setAttribute('aria-label', 'Remove filter ' + nameOf(f)); active.append(chip); }
         active.append(press('bs-chip bs-clear', 'Clear filters', () => { saved.ticked = []; draw(); row.querySelector('button').focus(); }));
       }
       sign.hidden = saved.tab !== 'popular';

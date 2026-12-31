@@ -332,7 +332,17 @@ async function outlined(p, sel, tag, what) {
         check(got === want, `${tag} ${page} page: four price boxes with ${want} items (${got})`); }
       await p.locator('#builder .bs-tab[data-shop=popular]').click(); const pop = await count(), faces = await p.locator('#builder .bp-shop .bs-face').count();
       check(pop > 5 && pop === faces, `${tag} Popular page: every card has the hero's face (${pop}, ${faces})`);
-      await p.locator('#builder .bs-tab[data-shop=all]').click(); }
+      await p.locator('#builder .bs-tab[data-shop=all]').click();
+      // Found in review 2026-12-31: a picked card must not leave the shop dimmed when its page is left.
+      await p.locator('#builder .bp-shop [data-item-tip="Extended Magazine"]').click(); await p.locator('#builder .bs-tab[data-shop=spirit]').click(); await p.locator('#builder .bs-tab[data-shop=all]').click();
+      check(await p.locator('#builder .bp-shop.ux-focus').count() === 0 && await p.locator('.ux-rel-panel').count() === 0, `${tag} leaving a page puts out the lights of the picked card`);
+      await menu.locator('.bs-filter').click(); await menu.getByLabel('Range', { exact: true }).check();
+      const magic = p.locator('#builder .bs-menu[data-menu=spirit]'); await magic.locator('.bs-filter').click(); await magic.getByLabel('Range', { exact: true }).check();
+      const chips = await p.evaluate(() => [...document.querySelectorAll('#builder .bs-active .bs-chip:not(.bs-clear)')].map(b => b.textContent).join());
+      check(chips === 'Range (Physical),Range (Spirit)', `${tag} two filters called Range can be told apart (${chips})`);
+      await magic.locator('input').last().focus(); await p.keyboard.press('Tab');
+      check(await p.locator('#builder .bs-list:visible').count() === 0, `${tag} tabbing out of a filter list closes it`);
+      await p.locator('#builder .bs-clear').click(); }
     // Approved 2026-12-15: suggested items are the same shop cards as the tiers, + in the corner, effect on the back, no extra text.
     const sug = await p.evaluate(() => { const li = [...document.querySelectorAll('#builder .bs .bp-sug-item')], shopT = document.querySelector('#builder .bp-shop .ux-shop-tile');
       return { n: li.length, cards: li.every(l => l.querySelector('.ux-shop-tile .ux-shop-mat') && l.querySelector('.bp-sug-add')?.textContent === '+'),
