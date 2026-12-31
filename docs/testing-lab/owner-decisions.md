@@ -6,6 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2026-12-31 | Build tab shop | The look and filters of the game's own shop: side pages All, Weapon, Spirit, Vitality, Popular; a filter row with tick lists (Physical, Spirit, Defense, Mobility, Disruption, Misc); four price boxes on each category page; columns in the game's order Weapon, Spirit, Vitality. The filter row replaces the "Shop for" buttons and the category and tier lists (older rows below). Counters stays, as its own button beside Search. Popular items carry the hero's face, without a percentage. Pointing at an item lights up what it upgrades into. A click still only looks, + stays in the corner. Look pending James's try-out | `src/features/build-shop.js`, `src/features/build-shop.css`, docs/shop-filters.md |
 | 2026-12-29 | Team builder | On an upright screen the teams stand on top of each other at full width, not side by side ("a lot of wasted space"). Wide screens keep them side by side | `src/fx/companion.css` |
 | 2026-12-29 | Menu | "Aim trainer" sits under Tools, and in More on phones. It opens the trainer in a new tab | src/features/prototype-ui.js |
 | 2026-12-29 | Aim Coach targets | Keep it feeling like a shooting range: character cutouts on dirty-white paper with rough edges, different characters moving around, and floating orbs. No ammo or reloading | aim-coach/range.js, aim-coach/engine.js |

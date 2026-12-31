@@ -965,8 +965,8 @@ with sync_playwright() as p:
         healing = planner.locator(".bp-threat", has=page.get_by_role("heading", name="Healing", exact=True))
         assert healing.get_by_label("Kelvin", exact=True).first.is_visible()  # inline heroes are minimap heads (owner decision 2026-12-14)
         assert healing.get_by_role("button", name="Healbane").is_visible()
-        goal = planner.get_by_role("group", name="Build goal")
-        goal.get_by_role("button", name="Counters").click()
+        counters = planner.get_by_role("button", name="Counters", exact=True)
+        counters.click()
         suggestions = planner.locator(".bp-suggested")
         assert suggestions.get_by_role("heading", name="Suggested items").is_visible()
         assert suggestions.get_by_role("button", name=re.compile(r"^Add Healbane to build")).is_visible()
@@ -993,7 +993,7 @@ with sync_playwright() as p:
                 getComputedStyle(e).color===sidebar.color;
             }""")
         clear.click()
-        goal.get_by_role("button", name="All items").click()
+        counters.click()
         # With a mouse a click only looks; right-click adds in order and lights connections.
         expect(planner.get_by_role("button", name="Build mode")).to_be_hidden()
         search = planner.get_by_role("searchbox", name="Search build items")

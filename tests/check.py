@@ -143,6 +143,8 @@ if build_planner.is_file():
     if node:
         r = subprocess.run([node, str(ROOT / "tests" / "build-planner.test.js")], capture_output=True, text=True)
         check(r.returncode == 0, "build planner model tests " + (r.stdout + r.stderr).strip()[:300])
+        r = subprocess.run([node, str(ROOT / "tests" / "build-shop.test.js")], capture_output=True, text=True)
+        check(r.returncode == 0, "build shop filter tests " + (r.stdout + r.stderr).strip()[:300])
 
 # City art direction: source, host allowlist and standalone checks.
 city_art = SRC / "features" / "city-art.js"

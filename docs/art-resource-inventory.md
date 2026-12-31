@@ -207,3 +207,9 @@ Copies of repository art used by `aim-coach/`. Manifest: [aim-coach/README.md](.
 ## Home banner pieces
 
 Two team frames and a sigil, cropped, tinted and compressed from Lovely's Graphical Library. Artwork by Valve. Sources and checksums: [manifest](wiki/art/home-banner/manifest.json). The "Cursed Apple" title is AI-assisted fan lettering modelled on the Deadlock wordmark, not an official logo.
+
+## Build tab shop (2026-12-31)
+
+39 pictures of the in-game shop in `docs/wiki/art/game/shop-catalog/`: paper, shop signs, column banners, side tabs, filter marks, box backgrounds and card papers. Artwork by Valve Corporation, read from `panorama/images/shop/catalog/` in the installed game's `pak01_dir.vpk`, cropped and shrunk to WebP by `tests/make_shop_art.py`. Used under the [Steam Subscriber Agreement §2.D](https://store.steampowered.com/subscriber_agreement/#2) basis above. Game path, change, size and checksum of each: [manifest](wiki/art/game/shop-catalog/manifest.json). With artwork off, the shop shows plain colours and words.
+
+58 pictures in `docs/wiki/art/game/shop-items/` were read again from the same game files on 2026-12-31. The first copies had been decoded wrongly: partly see-through and in the wrong colours.

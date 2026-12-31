@@ -1,0 +1,171 @@
+/* The look and the filters of the game's own shop, for the Build tab (owner request 2026-12-31).
+   Pages on the side (All, Weapon, Spirit, Vitality, Popular), a filter row with tick lists, and four
+   price boxes on each category page. build-planner.js owns the draft, the cards and every click on a
+   card; this file only decides which cards show and where they stand.
+   Which item has which filter: shop-filters-data.js. Pictures: docs/wiki/art/game/shop-catalog. */
+(() => {
+  'use strict';
+  const DATA = () => (typeof window === 'object' && window.ShopFilters) || {menus: [], items: {}};
+  const leaves = entry => entry.children ? entry.children.flatMap(leaves) : [entry.id];
+  // Several ticks show every item that has at least one of them.
+  const matches = (id, ticked, table = DATA().items) => !ticked.length || (table[id] || []).some(f => ticked.includes(f));
+  // Popular: in at least two of the hero's popular builds. Against the marks the game showed for Vindicta
+  // (2026-12-31) that agreed best of 1 to 5 builds: 20 of 24.
+  function popular(builds) {
+    const count = new Map();
+    for (const build of builds) for (const name of new Set(build.items)) count.set(name, (count.get(name) || 0) + 1);
+    return new Set([...count].filter(([, n]) => n >= Math.min(2, builds.length)).map(([name]) => name));
+  }
+  if (typeof module === 'object' && module.exports) { module.exports = {matches, popular, leaves}; return; }
+
+  const TREES = [['Orange', 'Weapon', 'weapon'], ['Purple', 'Spirit', 'spirit'], ['Green', 'Vitality', 'vitality']]; // the game's order
+  const TABS = [['all', 'All'], ['weapon', 'Weapon'], ['spirit', 'Spirit'], ['vitality', 'Vitality'], ['popular', 'Popular']];
+  const PRICES = [800, 1600, 3200, 6400];
+  const SIGNS = {weapon: 'Fairfax. Artillery bought and sold', spirit: 'Curiosity Catalog, number 777', vitality: 'MPS. Mystic pharmaceutical stores'};
+  // The icon the game puts next to each filter (ability_property_icons), by its name in native-ui.js.
+  const ICONS = {
+    WeaponDamage: 'cmp-gun', WeaponAmmo: 'ammo', WeaponFireRate: 'fire', WeaponBulletVelocity: 'cmp-burst', WeaponRange: 'cmp-range',
+    Melee: 'learn-melee', PhysicalAdditionalDamage: 'cmp-class', SpiritDamage: 'cmp-spirit', SpiritCooldownAndCharges: 'learn-cooldown',
+    SpiritDuration: 'learn-duration', SpiritRange: 'cmp-range', SpiritAdditionalDamage: 'learn-spirit', SpiritAdditionalDamagePct: 'shop-damage-time',
+    HP: 'learn-health', Regen: 'shop-regen', OutOfCombatRegen: 'shop-regen', Barrier: 'shop-barrier', Healing: 'learn-heal', Lifesteal: 'learn-lifesteal',
+    PhysicalResist: 'learn-bullet-resist', SpiritResist: 'learn-spirit-resist', MeleeResist: 'shop-melee-resist', DebuffResist: 'learn-cleanse',
+    SlowResist: 'learn-slow', AntiCC: 'shop-anti-cc', Invulnerability: 'shop-shield', MoveSpeed: 'learn-movement', Sprint: 'shop-sprint',
+    Stamina: 'learn-stamina', JumpAndDash: 'shop-slide', Teleport: 'shop-immobilize', Stealth: 'shop-stealth', AntiHeal: 'antiheal', BulletVuln: 'shred',
+    SpiritVuln: 'shop-spirit-shred', BulletDamageReduction: 'shop-less-gun', FireRateReduction: 'shop-less-fire', SpiritDamageReduction: 'shop-less-spirit',
+    MobilityReduction: 'shop-less-move', Status_Stun: 'learn-stun', Status_Disarm: 'learn-disarm', Status_Silence: 'learn-silence',
+    Status_Curse: 'shop-curse', Status_Immobilize: 'shop-immobilize'
+  };
+  const node = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const press = (cls, text, onclick) => { const b = node('button', cls, text); b.type = 'button'; b.addEventListener('click', onclick); return b; };
+  const has = (item, filter) => (DATA().items[item.id] || []).includes(filter);
+
+  // A picture from the shop, as a value for CSS. The source page uses the files in the repository.
+  function art(name) {
+    const packed = typeof artEmbedded === 'object' && artEmbedded['shop:' + name];
+    return `url("${packed || '../docs/wiki/art/game/shop-catalog/' + name + '.webp'}")`;
+  }
+  const PICTURES = ['paper', 'bar', 'tab-edge', 'banner-popular', ...TREES.flatMap(([, , tree]) => ['banner-' + tree, 'sign-' + tree, 'box2-' + tree, 'box3-' + tree, ...[1, 2, 3, 4].map(t => `card-${tree}-${t}`)])];
+
+  /** The shop around the cards. saved: {tab, ticked, counters, search}; draw() shows the cards again. */
+  function create({hero, saved, builds, search, draw}) {
+    const known = popular(builds), root = node('div', 'bs'), page = node('div', 'bs-page'), tabs = node('div', 'bs-tabs');
+    for (const name of PICTURES) root.style.setProperty('--bs-' + name, art(name));
+    tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'Shop pages');
+    for (const [id, label] of TABS) {
+      const b = press('bs-tab', '', () => { saved.tab = id; shut(); draw(); });
+      const icon = node('span', 'bs-tab-icon'); icon.setAttribute('aria-hidden', 'true'); icon.style.backgroundImage = art('tab-' + id);
+      b.dataset.shop = id; b.append(icon, node('span', 'bs-tab-name', label)); tabs.append(b);
+    }
+
+    // The filter row. One list is open at a time; it stays open while you tick.
+    const bar = node('div', 'bs-bar'), row = node('div', 'bs-filters'), menus = new Map(); let open = '';
+    row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Shop filters');
+    function shut(back) { if (!open) return; const m = menus.get(open); open = ''; m.list.hidden = true; m.button.setAttribute('aria-expanded', 'false'); if (back) m.button.focus(); }
+    const setTicks = (ids, on) => { saved.ticked = saved.ticked.filter(f => !ids.includes(f)); if (on) saved.ticked.push(...ids); draw(); };
+    function ticks(entry, depth) {
+      const ids = leaves(entry), line = node('label', 'bs-tick'), box = node('input'); box.type = 'checkbox'; box.dataset.filters = ids.join(' ');
+      line.style.setProperty('--depth', depth); line.append(box);
+      const icon = !entry.children && window.CompanionNativeUI?.icon(ICONS[entry.id.replace('EShopFilter', '')], 'bs-tick-icon'); if (icon) line.append(icon);
+      line.append(node('span', '', entry.name)); box.addEventListener('change', () => setTicks(ids, box.checked));
+      if (entry.children) line.classList.add('is-group');
+      return [line, ...(entry.children || []).flatMap(child => ticks(child, depth + 1))];
+    }
+    for (const menu of DATA().menus) {
+      const id = menu.id.toLowerCase(), wrap = node('div', 'bs-menu'), list = node('div', 'bs-list'), sigil = node('span', 'bs-sigil');
+      const button = press('bs-filter', '', () => { const again = open === id; shut(); if (again) return; open = id; list.hidden = false; button.setAttribute('aria-expanded', 'true'); });
+      sigil.setAttribute('aria-hidden', 'true'); sigil.style.backgroundImage = art('sigil-' + id);
+      button.append(sigil, node('span', 'bs-filter-name', menu.name)); button.setAttribute('aria-expanded', 'false'); button.setAttribute('aria-controls', 'bs-list-' + id);
+      list.id = 'bs-list-' + id; list.hidden = true; list.setAttribute('role', 'group'); list.setAttribute('aria-label', menu.name + ' filters');
+      list.append(...menu.groups.flatMap(g => ticks(g, 0)));
+      wrap.dataset.menu = id; wrap.append(button, list); row.append(wrap); menus.set(id, {button, list, ids: menu.groups.flatMap(leaves)});
+    }
+    root.addEventListener('keydown', e => { if (e.key === 'Escape' && open) { e.stopPropagation(); shut(true); } });
+    const away = e => { if (!root.isConnected) return document.removeEventListener('pointerdown', away, true); if (open && !(e.target instanceof Element && e.target.closest('.bs-menu')?.dataset.menu === open)) shut(); };
+    document.addEventListener('pointerdown', away, true);
+    root.addEventListener('focusin', e => { if (open && !e.target.closest('.bs-menu') && e.target.matches(':focus-visible')) shut(); });
+
+    // Counters belongs to the enemy picker above, so it is a button of its own.
+    const counters = press('bs-counters', '', () => { saved.counters = !saved.counters; if (saved.counters) saved.tab = 'all'; draw(); });
+    const shield = window.CompanionNativeUI?.icon('shred', 'bs-tick-icon'); if (shield) counters.append(shield); counters.append(node('span', '', 'Counters'));
+    counters.title = 'Only items that answer the enemy team';
+    const tools = node('div', 'bs-tools'); tools.append(counters, search); bar.append(row, tools);
+    const active = node('div', 'bs-active'), sign = node('div', 'bs-sign'); active.setAttribute('role', 'group'); active.setAttribute('aria-label', 'Filters that are on');
+    sign.setAttribute('role', 'img'); sign.dataset.sign = 'popular'; sign.textContent = 'Popular items'; sign.setAttribute('aria-label', 'Popular items for ' + hero.name);
+    root.append(tabs, page);
+
+    const names = new Map(); const learn = e => { names.set(e.id, e.name); (e.children || []).forEach(learn); }; DATA().menus.forEach(m => m.groups.forEach(learn));
+    const tree = () => TREES.find(([, , id]) => id === saved.tab);
+    const filtering = () => !tree(); // like the game: the filter row is on All and Popular only
+    /** Does this item belong on the open page? Search and Counters are the planner's. */
+    const shows = item => { const t = tree(); return t ? item.color === t[0] : (saved.tab !== 'popular' || known.has(item.name)) && matches(item.id, saved.ticked); };
+    function sync() {
+      root.dataset.shop = saved.tab;
+      for (const b of tabs.children) b.setAttribute('aria-pressed', String(b.dataset.shop === saved.tab));
+      row.hidden = !filtering(); counters.setAttribute('aria-pressed', String(saved.counters));
+      for (const box of row.querySelectorAll('input')) { const ids = box.dataset.filters.split(' '), n = ids.filter(f => saved.ticked.includes(f)).length; box.checked = n === ids.length; box.indeterminate = n > 0 && n < ids.length; }
+      for (const m of menus.values()) { const n = m.ids.filter(f => saved.ticked.includes(f)).length; m.button.classList.toggle('is-on', n > 0); }
+      active.replaceChildren(); active.hidden = !filtering() || !saved.ticked.length;
+      if (!active.hidden) {
+        for (const f of saved.ticked) { const chip = press('bs-chip', names.get(f) || f, () => { setTicks([f], false); (active.querySelector('button') || row.querySelector('button')).focus(); }); chip.setAttribute('aria-label', 'Remove filter ' + (names.get(f) || f)); active.append(chip); }
+        active.append(press('bs-chip bs-clear', 'Clear filters', () => { saved.ticked = []; draw(); row.querySelector('button').focus(); }));
+      }
+      sign.hidden = saved.tab !== 'popular';
+    }
+
+    /** What the game prints on a card: round art for items you use, IMBUE, and the hero's face on popular ones. */
+    function dress(tile, item) {
+      const mat = tile.querySelector('.ux-shop-mat'); tile.dataset.tier = item.tier;
+      tile.classList.toggle('is-round', has(item, 'EShopFilterActive'));
+      if (has(item, 'EShopFilterImbue')) { const word = node('span', 'bs-imbue', 'Imbue'); word.setAttribute('aria-hidden', 'true'); mat.append(word); tile.setAttribute('aria-label', tile.getAttribute('aria-label') + ' · Imbue'); }
+      if (known.has(item.name)) {
+        const face = window.CompanionThreats?.face?.(hero.id, 'bs-face'); if (!face) return;
+        face.setAttribute('aria-hidden', 'true'); face.title = 'Popular on ' + hero.name; face.append(node('span', 'bs-up')); mat.append(face);
+        tile.setAttribute('aria-label', tile.getAttribute('aria-label') + ' · Popular on ' + hero.name);
+      }
+    }
+    function column([color, label, id], list, card) {
+      const col = node('div', 'ux-shop-col'), tiles = node('div', 'ux-shop-items'); col.dataset.color = color; col.dataset.tree = id;
+      col.style.setProperty('--ux-color', `var(--${color.toLowerCase()})`); col.append(node('h3', '', label), tiles);
+      for (const item of list) tiles.append(card(item)); if (!list.length) col.classList.add('is-empty');
+      return col;
+    }
+    // Suggested items are the same size as the cards below them, in every window.
+    const measure = shop => { const card = shop.querySelector('.ux-shop-tile')?.getBoundingClientRect().width; if (card) root.style.setProperty('--bp-sug-w', card.toFixed(1) + 'px'); };
+    if (typeof ResizeObserver === 'function') new ResizeObserver(() => { const shop = page.querySelector('.bp-shop'); if (shop) requestAnimationFrame(() => measure(shop)); }).observe(page);
+    /** All and Popular: three columns, a row for every price. A category: one page with a box for every price. */
+    function grid(shop, visible, card) {
+      const mine = tree(), parts = [];
+      if (!mine && visible.length) { const heads = node('div', 'bs-heads'); heads.setAttribute('aria-hidden', 'true'); for (const [, , id] of TREES) { const h = node('span', 'bs-head'); h.dataset.tree = id; heads.append(h); } parts.push(heads); }
+      PRICES.forEach((souls, i) => {
+        const tier = i + 1, list = visible.filter(item => item.tier === tier).sort((a, b) => a.name.localeCompare(b.name)); if (!list.length) return;
+        const section = node('section', 'ux-shop-tier'), head = node('div', 'bs-price'), title = node('h2', '', String(souls)); section.dataset.tier = tier;
+        title.setAttribute('aria-label', `Tier ${tier}, ${souls.toLocaleString('en-US')} souls`); head.append(title);
+        if (mine) { head.append(node('span', 'bs-tier', 'Tier ' + tier)); if (tier === 4) head.append(node('span', 'bs-experts', 'Experts only')); }
+        const cols = node('div', 'ux-shop-row'); for (const t of mine ? [mine] : TREES) cols.append(column(t, list.filter(item => item.color === t[0]), card));
+        section.append(head, cols); parts.push(section);
+      });
+      if (mine) { // the shop's sign stands above the 800 box; when a search leaves boxes out, the rest just follow each other
+        const sign = node('div', 'bs-sign', mine[1]); sign.dataset.sign = mine[2]; sign.setAttribute('role', 'img'); sign.setAttribute('aria-label', mine[1] + ' items. ' + SIGNS[mine[2]]); parts.unshift(sign);
+      }
+      shop.classList.toggle('is-whole', Boolean(mine) && parts.length === 5); shop.dataset.color = '';
+      shop.replaceChildren(...parts); measure(shop);
+    }
+
+    // Point at an item: what it upgrades into stands out, the rest of its column steps back. A picked item has its own lights.
+    function point(shop, relations) {
+      let on = null, timer = 0;
+      const off = () => { clearTimeout(timer); if (!on) return; on = null; shop.classList.remove('is-pointing'); shop.querySelectorAll('.is-next,.is-back').forEach(t => t.classList.remove('is-next', 'is-back')); };
+      const show = tile => {
+        on = tile; const next = new Set(relations(tile.dataset.itemTip)?.into || []); if (!next.size || shop.classList.contains('ux-focus')) return;
+        shop.classList.add('is-pointing');
+        for (const t of shop.querySelectorAll('.ux-shop-tile')) { if (next.has(t.dataset.itemTip)) t.classList.add('is-next'); else if (t !== tile && t.dataset.color === tile.dataset.color) t.classList.add('is-back'); }
+      };
+      shop.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const t = e.target.closest('.ux-shop-tile'); if (t === on) return; off(); if (t) { clearTimeout(timer); timer = setTimeout(() => { if (t.isConnected) show(t); }, 90); } });
+      shop.addEventListener('pointerleave', off); shop.addEventListener('pointerdown', off, true);
+      shop.addEventListener('focusin', e => { const t = e.target.closest('.ux-shop-tile'); off(); if (t?.matches(':focus-visible')) show(t); }); shop.addEventListener('focusout', off);
+    }
+    const all = () => { saved.tab = 'all'; saved.ticked = []; };
+    return {root, page, bar, active, sign, shows, sync, grid, dress, point, all, get narrowed() { return saved.tab !== 'all' || saved.ticked.length > 0; }};
+  }
+  window.CompanionBuildShop = {create};
+})();

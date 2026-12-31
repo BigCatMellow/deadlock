@@ -82,14 +82,6 @@
     if (t?.closest('#builder,.bp-root') && !t.closest('input,textarea')) e.preventDefault();
   },true);
 
-  const goals = [ // [id, label, tag match, in-game icon]
-    ['all','All items',null,'nav-build'],
-    ['damage','Damage',/weapon damage|fire rate|bullet damage|headshot|precision|melee|spirit damage|shred/,'learn-bullet'],
-    ['abilities','Abilities',/spirit|cooldown|charges|duration|ability|range/,'learn-spirit'],
-    ['healing','Healing',/healing|regeneration|lifesteal|sustain|recovery/,'learn-heal'],
-    ['survival','Survival',/health|barrier|defense|armor|resistan|mobility|stamina|cleanse|survival/,'learn-health'],
-    ['counters','Counters',null,'shred']
-  ];
   const styles = [['weapon','Weapon alternative'],['spirit','Spirit alternative'],['vitality','Defensive alternative']];
   const drafts = new Map();
   const categories = {Orange:'Weapon',Green:'Vitality',Purple:'Spirit'};
@@ -341,7 +333,7 @@
       store = readStore();
       drafts.set(hero.id, {
         order: (fresh ? null : toNames(entry(hero.id).draft)) ?? [...plan], history: [],
-        goal:'all', category:'', tier:'', search:'', selected:''
+        tab:'all', ticked:[], counters:false, search:'', selected:''
       });
     }
     const saved = drafts.get(hero.id);
@@ -366,41 +358,28 @@
     const hintId = 'bp-drag-hint-'+hero.id;
     const announce = text => { status.textContent = text; };
 
-    // Shop toolbar: builder switch, goal, search, category and tier.
+    // Shop toolbar: builder switch and search. Pages and filters: build-shop.js.
     const builder = node('button','bp-builder');
     builder.type = 'button';
     builder.setAttribute('aria-pressed',String(saved.building));
     builder.append(node('span','bp-builder-box'),node('span','bp-builder-text','Build mode'));
     builder.title = 'On: tap items to add or remove them. Off: tap to see what an item does.';
     builder.hidden = mouse;
-    // Same look as Filter by need (Items); its own categories and behaviour (owner decision 2026-12-15).
-    const group = node('div','lab-needs bp-goals');
-    group.setAttribute('role','group');
-    group.setAttribute('aria-label','Build goal');
     const search = node('input','bp-search');
     search.type = 'search';
     search.placeholder = 'Search items';
     search.setAttribute('aria-label','Search build items');
     search.value = saved.search;
-    const filter = node('select','bp-category');
-    filter.setAttribute('aria-label','Item category');
-    filter.add(new Option('All categories',''));
-    for (const [key,label] of Object.entries(categories)) filter.add(new Option(label,key));
-    filter.value = saved.category;
-    const tierFilter = node('select','bp-tier');
-    tierFilter.setAttribute('aria-label','Item tier');
-    tierFilter.add(new Option('All tiers',''));
-    for (const tier of [1,2,3,4]) tierFilter.add(new Option('Tier '+tier+' · '+PRICES[tier].toLocaleString(),String(tier)));
-    tierFilter.value = saved.tier;
     const modeRow = node('div','bp-mode-row');
     const modeHelp = node('p','bp-mode-help');
     modeRow.append(builder,modeHelp);
-    const toolbar = node('div','bp-toolbar');
-    toolbar.append(search,filter,tierFilter);
     const suggestions = node('div','bp-suggested');
     const shop = node('div','bp-shop ux-shop');
     shop.setAttribute('aria-label','Item shop');
-    browser.append(node('h3','qb-title','Item shop'),modeRow,group,toolbar,suggestions,shop);
+    const front = window.CompanionBuildShop.create({hero,saved,builds:metaBuilds(hero.id),search,draw:()=>drawShop()});
+    front.page.append(front.bar,front.active,front.sign,modeRow,suggestions,shop);
+    front.point(shop,name=>links?.relations(name));
+    browser.append(node('h3','qb-title','Item shop'),front.root);
     aside.append(totals,library);
     layout.append(order,aside);
     const workbench=node('div','lab-planner-workbench');
@@ -414,11 +393,8 @@
     const stageItems = new Set(hero.stages.flatMap(stage => stage.items));
     const relations = name => links?.relations(name);
     const isMatch = item => {
-      const goal = goals.find(([id])=>id===saved.goal);
       const tags = item.tags || '';
-      return (!saved.category || saved.category===item.color) &&
-        (!saved.tier || String(item.tier)===saved.tier) &&
-        (saved.goal==='counters' ? answers.has(item.name) : !goal?.[2] || goal[2].test(tags)) &&
+      return front.shows(item) && (!saved.counters || answers.has(item.name)) &&
         (!saved.search.trim() || matches(saved.search, item.name + ' ' + tags));
     };
     const describe = item => {
@@ -488,6 +464,7 @@
     const lastToggle = {name:'',at:0};
     function decorate(item) {
       const tile = ux.shopTile(item);
+      front.dress(tile,item);
       const reason = describe(item);
       if (reason) {
         tile.title = reason;
@@ -561,6 +538,7 @@
         .sort((a,b)=>Number(answers.has(b.item.name))-Number(answers.has(a.item.name)) || a.item.tier-b.item.tier)
         .slice(0,6);
       suggestions.replaceChildren();
+      if (saved.tab!=='all') return; // the other pages stay one clean page, like in the game
       if (!picks.length) return;
       suggestions.append(node('h4','qb-title bp-suggested-title','Suggested items'));
       // Suggested items are shop cards, like the tiers (owner request 2026-12-15): tap to turn the
@@ -574,6 +552,7 @@
     function suggestionCard(item, reason, row, refocus) {
       const li = node('li','bp-sug-item');
       const tile = ux.shopTile(item);
+      tile.dataset.tier = item.tier;
       tile.removeAttribute('data-item-tip');
       tile.title = reason;
       tile.setAttribute('aria-label',tile.getAttribute('aria-label')+'. '+reason+'. Show what it does');
@@ -606,19 +585,24 @@
       return li;
     }
     function drawShop() {
-      for (const button of group.querySelectorAll('button')) {
-        button.setAttribute('aria-pressed',String(button.dataset.goal===saved.goal));
-      }
+      front.sync();
       builder.setAttribute('aria-pressed',String(saved.building));
       modeHelp.textContent = saved.building
         ? 'Tap items to add or remove them. Their upgrades and pairings light up.'
         : 'Tap an item to see what it does and how it connects.';
-      shop.dataset.color = saved.category;
       shop.classList.toggle('is-building',saved.building);
       const visible = catalog().filter(isMatch);
-      ux.shopGrid(shop,visible,decorate);
-      if (!visible.length) shop.append(node('p','notice',saved.goal==='counters'&&!threats.team.length
-        ? 'Pick the enemy team to filter for counters.' : 'No items match these filters.'));
+      front.grid(shop,visible,decorate);
+      if (!visible.length) {
+        shop.append(node('p','notice',saved.counters&&!threats.team.length
+          ? 'Pick the enemy team to filter for counters.' : 'No items match here.'));
+        if (front.narrowed) {
+          const all = node('button','bs-chip','Look in all items');
+          all.type = 'button';
+          all.addEventListener('click',()=>{ front.all(); drawShop(); search.focus(); });
+          shop.append(all);
+        }
+      }
       markShop();
       drawSuggestions();
       artRefresh();
@@ -653,7 +637,7 @@
           const it = typeof findItem === 'function' ? findItem(item) : null;
           if (it && typeof itemArt === 'function') { show.textContent = ''; show.insertAdjacentHTML('beforeend', itemArt(it)); show.append(node('span','',item)); }
           show.addEventListener('click',()=>{
-            if (!shopTile(item)) { saved.goal='counters'; saved.search=''; search.value=''; drawShop(); }
+            if (!shopTile(item)) { front.all(); saved.search=''; search.value=''; drawShop(); }
             connect(item,{scroll:true,flip:false});
           });
           options.append(show);
@@ -999,21 +983,7 @@
       drawShop();
       announce(saved.building ? 'Build mode on. Tap items to add or remove them.' : 'Build mode off. Tap items to see their connections.');
     });
-    group.append(node('span','lab-kicker','Shop for'));
-    for (const [id,label,,glyph] of goals) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'lab-need';
-      button.textContent = label;
-      const icon = window.CompanionNativeUI?.icon(glyph,'native-filter-glyph');
-      if (icon) button.prepend(icon);
-      button.dataset.goal = id;
-      button.addEventListener('click',()=>{saved.goal=id;drawShop()});
-      group.append(button);
-    }
     search.addEventListener('input',()=>{saved.search=search.value;drawShop()});
-    filter.addEventListener('change',()=>{saved.category=filter.value;drawShop()});
-    tierFilter.addEventListener('change',()=>{saved.tier=tierFilter.value;drawShop()});
     draw();
     return box;
   }

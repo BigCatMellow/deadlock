@@ -316,15 +316,28 @@ async function outlined(p, sel, tag, what) {
     }
 
     await open('hero/wraith/planner');
-    // Approved 2026-12-15: planner "Shop for" row has the Filter by need look but keeps its own categories.
-    await needGrid(p, '#builder .bp-goals', `${tag} Build planner Shop for`, desk);
-    const goals = await p.evaluate(() => [...document.querySelectorAll('#builder .bp-goals .lab-need')].map(b => b.textContent.trim()));
-    check(JSON.stringify(goals) === JSON.stringify(['All items', 'Damage', 'Abilities', 'Healing', 'Survival', 'Counters']), `${tag} planner keeps its own categories (${goals})`);
+    // Asked for 2026-12-31: the game's own shop. Side pages, a filter row with tick lists, four price boxes per category. It replaces "Shop for".
+    { const shop = await p.evaluate(() => ({ tabs: [...document.querySelectorAll('#builder .bs-tab')].map(b => b.textContent.trim()).join(), menus: [...document.querySelectorAll('#builder .bs-filter')].map(b => b.textContent.trim()).join(),
+        cols: [...document.querySelectorAll('#builder .bp-shop .ux-shop-tier:first-of-type .ux-shop-col')].map(c => c.dataset.color).join(), lists: document.querySelectorAll('#builder .bs-list:not([hidden])').length }));
+      check(shop.tabs === 'All,Weapon,Spirit,Vitality,Popular' && shop.menus === 'Physical,Spirit,Defense,Mobility,Disruption,Misc' && shop.cols === 'Orange,Purple,Green' && !shop.lists, `${tag} Build shop has the game's pages and filters (${JSON.stringify(shop)})`);
+      const count = () => p.locator('#builder .bp-shop .ux-shop-tile').count(), menu = p.locator('#builder .bs-menu[data-menu=physical]');
+      await menu.locator('.bs-filter').click(); await menu.getByLabel('Melee', { exact: true }).check(); const melee = await count();
+      await menu.getByLabel('Ammo', { exact: true }).check(); const both = await count();
+      const inside = await p.evaluate(() => { const r = document.querySelector('#builder .bs-list:not([hidden])').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; });
+      check(melee === 7 && both > melee && inside, `${tag} filters narrow the shop, a second tick adds items, the list fits the window (${melee}, ${both})`);
+      await p.keyboard.press('Escape'); check(await p.locator('#builder .bs-list:visible').count() === 0, `${tag} Escape closes the filter list`);
+      await p.locator('#builder .bs-clear').click(); check(await count() === 156, `${tag} Clear filters shows every item again`);
+      for (const [page, want] of [['weapon', '7,16,19,11'], ['spirit', '8,12,13,16'], ['vitality', '8,15,14,17']]) { await p.locator(`#builder .bs-tab[data-shop=${page}]`).click();
+        const got = await p.evaluate(() => [...document.querySelectorAll('#builder .bp-shop .ux-shop-tier')].map(t => t.querySelectorAll('.ux-shop-tile').length).join());
+        check(got === want, `${tag} ${page} page: four price boxes with ${want} items (${got})`); }
+      await p.locator('#builder .bs-tab[data-shop=popular]').click(); const pop = await count(), faces = await p.locator('#builder .bp-shop .bs-face').count();
+      check(pop > 5 && pop === faces, `${tag} Popular page: every card has the hero's face (${pop}, ${faces})`);
+      await p.locator('#builder .bs-tab[data-shop=all]').click(); }
     // Approved 2026-12-15: suggested items are the same shop cards as the tiers, + in the corner, effect on the back, no extra text.
-    const sug = await p.evaluate(() => { const li = [...document.querySelectorAll('#builder .bp-sug-item')], shopT = document.querySelector('#builder .bp-shop .ux-shop-tile');
+    const sug = await p.evaluate(() => { const li = [...document.querySelectorAll('#builder .bs .bp-sug-item')], shopT = document.querySelector('#builder .bp-shop .ux-shop-tile');
       return { n: li.length, cards: li.every(l => l.querySelector('.ux-shop-tile .ux-shop-mat') && l.querySelector('.bp-sug-add')?.textContent === '+'),
         text: li.some(l => /Pairs with|Counters /.test(l.innerText)), w: li[0] ? Math.abs(li[0].querySelector('.ux-shop-tile').getBoundingClientRect().width - shopT.getBoundingClientRect().width) : 99,
-        bg: li[0] ? getComputedStyle(li[0].querySelector('.ux-shop-name')).backgroundColor : '' }; });
+        bg: li[0] ? getComputedStyle(li[0].querySelector('.ux-shop-tile')).backgroundColor : '' }; });
     check(sug.n > 0 && sug.cards && !sug.text && sug.w <= 3 && sug.bg !== 'rgba(0, 0, 0, 0)', `${tag} suggested items are tier-style cards with a + (${JSON.stringify(sug)})`);
     if (sug.n) { await p.locator('#builder .bp-sug-item .ux-shop-tile').first().click(); await p.waitForTimeout(400);
       check(await p.locator('#builder .bp-sug-item .ux-shop-tile.is-flipped .ux-shop-effect').count() === 1, `${tag} tapping a suggested card shows its effect on the back`);
