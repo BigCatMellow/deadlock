@@ -212,7 +212,7 @@ html:not(.art-disabled) .top-controls .ux-tool-glyph+.ux-tool-fallback{display:n
 .page .hero-banner h1,.page .profile-head h1{color:#f1e4c8}.page .hero-banner h1{font-family:var(--game-head);font-weight:800;text-transform:uppercase;letter-spacing:.01em}
 body.light .page .profile-head h1{color:var(--fg)}
 .top .wordmark,.nav a{font-family:var(--game-head);font-weight:750;text-transform:uppercase;letter-spacing:.04em}.nav a{border-radius:3px}.nav a[aria-current=page]{color:var(--game-active-text);background:var(--game-active);box-shadow:none}
-button:not(.star):not(.ux-hero-open):not(.ux-pick):not(.ux-selection):not(.ux-search-result):not(.ux-shop-tile):not(.itembtn):not(.ux-switch),.filelabel{border-radius:3px}
+button:not(.star):not(.ux-hero-open):not(.ux-pick):not(.ux-selection):not(.ux-search-result):not(.ux-shop-tile):not(.itembtn):not(.mb-open):not(.mb-toggle):not([data-learning-key]):not(.ux-switch),.filelabel{border-radius:3px}
 .top-controls button,.actions button,.ux-dialog-footer button,.ux-setting-actions button,.ux-segments button,.tabbar button,#filterToggle{font-family:var(--game-head);font-stretch:condensed;font-weight:700;text-transform:uppercase;letter-spacing:.035em}
 .ux-setting-actions button,.ux-dialog-footer button:not(.primary),.top-controls button{background:var(--surface2);color:var(--fg);border-color:var(--game-frame)}
 .ux-setting-actions button:hover,.ux-dialog-footer button:not(.primary):hover{background:var(--game-hover);border-color:var(--accent)}
@@ -1807,8 +1807,9 @@ html.art-disabled #profile .mb-glyph-pair .mb-fallback-glyph{display:block}
 body.light :is(#profile,#builder) .qb-stat-icon{filter:brightness(.35)}
 html.art-disabled #profile :is(.qb-stat-icon){display:none}
 
-/* One action treatment for the entire Builds workspace, including its text fallback. */
-:is(#profile,#builder) .qb-root .qb-command{
+/* Keep the former three-class specificity on the base, primary and masked controls.
+   Otherwise the solid fallback covers the transparent edge of the paper. */
+:is(#profile,#builder) .qb-root .qb-command.qb-command.qb-command{
   position:relative;inset:auto;isolation:isolate;overflow:hidden;display:inline-flex;
   flex:none;align-items:center;justify-content:center;
   width:auto;height:auto;min-width:var(--qb-command-width,112px)!important;min-height:44px!important;
@@ -1816,7 +1817,7 @@ html.art-disabled #profile :is(.qb-stat-icon){display:none}
   box-shadow:none!important;background:var(--qb-button-bg,var(--surface2))!important;color:var(--qb-button-fg,var(--fg));
   font:750 .85rem/1.15 var(--game-head);letter-spacing:.035em;white-space:nowrap
 }
-:is(#profile,#builder) .qb-root .qb-command[data-qb-primary]{
+:is(#profile,#builder) .qb-root .qb-command.qb-command.qb-command[data-qb-primary]{
   background:var(--game-active)!important;color:var(--game-active-text)
 }
 :is(#profile,#builder) .qb-root button:focus-visible,:is(#profile,#builder) .qb-root summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -1833,7 +1834,7 @@ html.art-disabled .native-ui-glyph{display:none}
 
 /* Keep the angular SVG's aspect ratio inside the larger touch target. */
 @supports (mask: url("") center/contain no-repeat){
-  html:not(.art-disabled) :is(#profile,#builder) .qb-root .qb-command[data-native-button]{
+  html:not(.art-disabled) :is(#profile,#builder) .qb-root .qb-command.qb-command.qb-command[data-native-button]{
     background:transparent!important;--qb-action-face:var(--qb-svg-face,color-mix(in srgb,var(--game-active) 24%,var(--surface2)))
   }
   html:not(.art-disabled) :is(#profile,#builder) .qb-root .qb-command[data-native-button]:is(:hover,[aria-pressed="true"]){
