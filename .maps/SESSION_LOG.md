@@ -111,3 +111,11 @@ Owner requested the same depth across the entire Learn section. Added contextual
 ## 2026-12-29 12:17 — soma (unbound)
 - Did: Added the Companion How to play hero tab from the Match App snapshot for 44 heroes. Verified all 44 at 320 and 1440 pixels.
 - Next: Finish the approved UI checks and hand the local how-to-play commit to maze.
+
+## 2027-01-01 01:37 - Companion shop search, hcom Codex
+- Did: Measured shop search before and after. Same result sequence, 33.3 to 21.8 ms handler median. Added engineering notes and a reproducible check.
+- Next: Independent review of [shop sizing and timing](tasks/companion-performance.md).
+
+## 2027-01-01 01:53 - Companion catalog and art, hcom Codex
+- Did: Shared one catalog parse. Skipped redundant item lookups and verified recovery through 50 shop visits. Full suite passed.
+- Next: Independent review of [catalog and artwork recovery](tasks/companion-catalog.md) and T4. Recheck after combining with the current main branch and deferred shop.

@@ -197,9 +197,16 @@
       for (const item of list) tiles.append(card(item)); if (!list.length) col.classList.add('is-empty');
       return col;
     }
-    // Suggested items are the same size as the cards below them, in every window.
-    const measure = shop => { const card = shop.querySelector('.ux-shop-tile')?.getBoundingClientRect().width; if (card) root.style.setProperty('--bp-sug-w', card.toFixed(1) + 'px'); };
-    if (typeof ResizeObserver === 'function') new ResizeObserver(() => { const shop = page.querySelector('.bp-shop'); if (shop) requestAnimationFrame(() => measure(shop)); }).observe(page);
+    // Only Build's All page has suggestions. Observe the first card's actual size
+    // after layout instead of forcing layout on each search or filter change.
+    function sizeSuggestions(width) {
+      if (!width) return;
+      const size = width.toFixed(1) + 'px';
+      if (root.style.getPropertyValue('--bp-sug-w') !== size) root.style.setProperty('--bp-sug-w', size);
+    }
+    const cardSize = hero && typeof ResizeObserver === 'function' ? new ResizeObserver(([entry]) => {
+      sizeSuggestions(entry.borderBoxSize?.[0]?.inlineSize ?? entry.target.getBoundingClientRect().width);
+    }) : null;
     /** All and Popular: three columns, a row for every price. A category: one page with a box for every price. */
     function grid(shop, visible, card) {
       const mine = tree(), parts = [];
@@ -223,7 +230,13 @@
         const sign = node('div', 'bs-sign', mine[1]); sign.dataset.sign = mine[2]; sign.setAttribute('role', 'img'); sign.setAttribute('aria-label', mine[1] + ' items. ' + SIGNS[mine[2]]); parts.unshift(sign);
       }
       shop.classList.toggle('is-whole', whole); shop.dataset.color = '';
-      shop.replaceChildren(...parts); measure(shop);
+      cardSize?.disconnect();
+      shop.replaceChildren(...parts);
+      if (hero && saved.tab === 'all') {
+        const first = shop.querySelector('.ux-shop-tile');
+        if (first && cardSize) cardSize.observe(first, {box: 'border-box'});
+        else if (first) sizeSuggestions(first.getBoundingClientRect().width);
+      }
     }
 
     // Point at an item: what it upgrades into stands out, the rest of its column steps back. A picked item has its own lights.

@@ -7395,7 +7395,8 @@ A hero that makes you want to play another match despite a loss is a stronger ca
 
 </script><script>'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-const {heroes,items}=JSON.parse($('#data').textContent), H=new Map(heroes.map(h=>[h.id,h])), I=new Map(items.map(i=>[i.name,i]));
+const companionCatalog=JSON.parse($('#data').textContent);
+const {heroes,items}=companionCatalog, H=new Map(heroes.map(h=>[h.id,h])), I=new Map(items.map(i=>[i.name,i]));
 const itemRefKey=value=>String(value??'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const itemRefs=new Map(items.flatMap(item=>[item.id,item.name,...(item.aliases||[])].map(ref=>[itemRefKey(ref),item])));
 const findItem=ref=>itemRefs.get(itemRefKey(ref));
@@ -7531,18 +7532,24 @@ function teamIcon(h){
 function heroArt(h,large=false,profile=false,kind='hero'){return `<div class="hero-art ${large?'large':'small'}${profile?' profile-illustration':''}"><span class="art-fallback">${esc(h.name[0])}</span><img data-art="${artKey(profile?'profile':kind,h.name)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>`}
 function itemArt(i){return `<span class="item-art ${i.color.toLowerCase()}"><span class="art-fallback" aria-hidden="true">${i.tier===5?'L':i.tier}</span><img data-art="${artKey('item',i.id)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>`}
 let artOn=true;try{artOn=localStorage.getItem('deadlock-art-enabled')!=='false'}catch(e){}
-let artGeneration=0,artLoading=null,artCatalogReady=false;
+const hasLocalArt=k=>embeddedArt(artEmbedded[k])||(k.startsWith('ability:')&&embeddedSvg(artEmbedded[k]));
 const loadedArt=new Map(),artFailures=new Set();
 function artUpdateStatus(message){let el=document.getElementById('artStatus');if(el)el.textContent=message}
 function artCandidates(k){
-  const own=[...(embeddedArt(artEmbedded[k])||(k.startsWith('ability:')&&embeddedSvg(artEmbedded[k]))?[artEmbedded[k]]:[]),...(artOn?(artMap.get(k)||[]):[])];
+  const own=[...(hasLocalArt(k)?[artEmbedded[k]]:[]),...(artOn?(artMap.get(k)||[]):[])];
   if(k.startsWith('hero-icon:'))return [...new Set([...own,...artCandidates('hero:'+k.slice(10))])];
   if(k.startsWith('profile:'))return [...new Set([...own,...artCandidates('hero:'+k.slice(8))])];
   return own;
 }
 const artUrlIds=new Map();
 function artSignature(urls){return urls.map(url=>{if(!artUrlIds.has(url))artUrlIds.set(url,artUrlIds.size+1);return artUrlIds.get(url)}).join(',')}
-function artAttach(img){let key=img.dataset.art;if(!artOn){img.onload=null;img.onerror=null;img.removeAttribute('src');img.classList.remove('ready');delete img.dataset.artSignature;return}let urls=artCandidates(key),sig=artSignature(urls);if(img.dataset.artSignature===sig)return;img.dataset.artSignature=sig;let n=0;function next(){if(img.dataset.artSignature!==sig)return;if(n>=urls.length){img.removeAttribute('src');img.classList.remove('ready');return}let url=urls[n++];if(artFailures.has(url)){next();return}const ready=()=>{if(img.dataset.artSignature===sig&&img.getAttribute('src')===url){img.classList.add('ready');loadedArt.set(key,url)}};img.onload=ready;img.onerror=()=>{if(img.dataset.artSignature===sig&&img.getAttribute('src')===url){artFailures.add(url);next()}};if(img.getAttribute('src')===url&&img.complete&&img.naturalWidth>0){ready();return}img.classList.remove('ready');if(img.getAttribute('src')!==url)img.src=url}next()}
+function artAttach(img){let key=img.dataset.art;if(!artOn){img.onload=null;img.onerror=null;img.removeAttribute('src');img.classList.remove('ready');delete img.dataset.artSignature;return}let urls=artCandidates(key),sig=artSignature(urls);if(img.dataset.artSignature===sig)return;img.dataset.artSignature=sig;let n=0;function next(){if(img.dataset.artSignature!==sig)return;if(n>=urls.length){img.removeAttribute('src');img.classList.remove('ready');return}let url=urls[n++];if(artFailures.has(url)){next();return}const ready=()=>{if(img.dataset.artSignature===sig&&img.getAttribute('src')===url){img.classList.add('ready');loadedArt.set(key,url)}};img.onload=ready;img.onerror=()=>{
+  if(img.dataset.artSignature!==sig||img.getAttribute('src')!==url)return;
+  artFailures.add(url);
+  next();
+  const group=artGroup(key);
+  if(artOn&&group&&localArt(url))lookupArt(group);
+};if(img.getAttribute('src')===url&&img.complete&&img.naturalWidth>0){ready();return}img.classList.remove('ready');if(img.getAttribute('src')!==url)img.src=url}next()}
 function artRefresh(){document.querySelectorAll('img[data-art]').forEach(img=>{if(!artOn||(!img.closest('[hidden]')&&!img.closest('details:not([open]) .chapter-body')))artAttach(img)})}
 async function artJSON(url){let res=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error('HTTP '+res.status);return res.json()}
 async function artFirst(urls){for(let url of urls){try{return await artJSON(url)}catch(e){}}return null}
@@ -7556,8 +7563,43 @@ function applyAbilityAssets(data){let list=asArray(data,'items');let refs=heroes
 function applyItemAssets(data){applyAbilityAssets(data);let count=0;for(let a of asArray(data,'items')){let name=a.display_name||a.name,i=findItem(name)||items.find(x=>artNorm(x.name)===artNorm(name));if(!i)continue;let key=artKey('item',i.id);artAdd(key,...[a.image_webp,a.image,a.icon,a.images?.icon,a.images?.image].map(apiImage));if(artMap.has(key))count++}return count}
 function applyManifest(hm,im){for(let a of asArray(hm,'heroes')){let h=heroes.find(x=>artNorm(x.name)===artNorm(a.display_name));if(!h)continue;let path=a.images?.path_card||a.images?.path_sm;if(typeof path==='string'&&/^images\/deadlock\/[a-z0-9_/-]+\.png$/i.test(path)&&artNorm(path.split('/').pop().replace(/\.png$/i,''))===artNorm(h.name))artAdd(artKey('hero',h.name),assetRoot+path)}for(let a of asArray(im,'items')){let i=findItem(a.name)||items.find(x=>artNorm(x.name)===artNorm(a.name));if(i&&typeof a.image==='string'&&/^images\/deadlock\/[a-z0-9_/-]+\.png$/i.test(a.image))artAdd(artKey('item',i.id),assetRoot+a.image)}}
 const artRepo='https://raw.githubusercontent.com/0xThiagoAmaral/deadlock-open-assets/main/manifests/';
-async function loadArt(){if(!artOn)return;if(artLoading)return artLoading;let allKeys=allArtKeys();if(allKeys.every(k=>embeddedArt(artEmbedded[k]))){artRefresh();artUpdateStatus(`All ${allKeys.length} images are embedded. No network lookup needed.`);return;}if(artCatalogReady){artRefresh();return;}let gen=++artGeneration;artUpdateStatus('Looking up game art. Missing images use a fallback.');artRefresh();artLoading=(async()=>{const tasks=[artFirst(['https://api.deadlock-api.com/v1/assets/heroes','https://assets.deadlock-api.com/v2/heroes']),artFirst(['https://api.deadlock-api.com/v1/assets/items','https://assets.deadlock-api.com/v2/items']),artFirst([artRepo+'heroes.json']),artFirst([artRepo+'items.json'])];let [hd,id,hm,im]=await Promise.all(tasks);if(gen!==artGeneration||!artOn)return;applyHeroAssets(hd);applyItemAssets(id);applyManifest(hm,im);artCatalogReady=!!(hd||id||hm||im);artRefresh();let ac=heroes.flatMap(h=>h.abilities.map(a=>abilityKey(h,a))).filter(k=>artCandidates(k).length).length;let hc=heroes.filter(h=>artCandidates(artKey('hero',h.name)).length).length,ic=items.filter(i=>artCandidates(artKey('item',i.id)).length).length;artUpdateStatus(`Artwork links found: ${hc}/${heroes.length} heroes and ${ic}/${items.length} items and ${ac} ability icons. Images are loaded as needed; unverified or unavailable artwork may show a fallback.`)})().catch(()=>artUpdateStatus('Art lookup unavailable. All gameplay features still work.')).finally(()=>{artLoading=null;if(gen!==artGeneration&&artOn)loadArt()});return artLoading}
-function artSet(on){artOn=on;document.documentElement.classList.toggle('art-disabled',!on);document.getElementById('artToggle').textContent=on?'Hide artwork':'Show artwork';document.getElementById('artToggle').setAttribute('aria-pressed',String(on));try{localStorage.setItem('deadlock-art-enabled',String(on))}catch{}if(on){artRefresh();loadArt()}else{++artGeneration;artRefresh();artUpdateStatus('Artwork hidden. Gameplay tools remain available offline.')}}
+// The hero API supplies portraits. The item API also supplies ability icons.
+// Fetch each catalog only if its own local images are missing or fail to load.
+const artLookups=new Map(), failedLookups=new Set();
+function lookupArt(group){
+  if(artLookups.has(group))return artLookups.get(group);
+  const request=Promise.all([
+    artFirst(['https://api.deadlock-api.com/v1/assets/'+group,'https://assets.deadlock-api.com/v2/'+group]),
+    artFirst([artRepo+group+'.json'])
+  ]).then(([data,manifest])=>{
+    if(!data&&!manifest){failedLookups.add(group);return}
+    if(group==='heroes'){applyHeroAssets(data);applyManifest(manifest,null)}
+    else{applyItemAssets(data);applyManifest(null,manifest)}
+    if(artOn)artRefresh();
+  }).catch(()=>{failedLookups.add(group);if(artOn)artUpdateStatus('Art lookup unavailable. All gameplay features still work.')});
+  artLookups.set(group,request);
+  return request;
+}
+function artGroup(key){
+  if(/^(hero|profile|hero-icon):/.test(key))return 'heroes';
+  if(/^(item|ability):/.test(key))return 'items';
+}
+async function loadArt(){
+  if(!artOn)return;
+  // Retry unavailable services on explicit reload, never once per broken image.
+  for(const group of failedLookups)artLookups.delete(group);
+  failedLookups.clear();
+  const keys=allArtKeys();
+  const missing=keys.filter(k=>!hasLocalArt(k)||artFailures.has(artEmbedded[k]));
+  artRefresh();
+  if(!missing.length){artUpdateStatus(`All ${keys.length} images are embedded. No network lookup needed.`);return}
+  artUpdateStatus('Looking up game art. Missing images use a fallback.');
+  const groups=new Set(missing.map(artGroup).filter(Boolean));
+  await Promise.all([...groups].map(lookupArt));
+  if(!artOn)return;
+  let ac=heroes.flatMap(h=>h.abilities.map(a=>abilityKey(h,a))).filter(k=>artCandidates(k).length).length;let hc=heroes.filter(h=>artCandidates(artKey('hero',h.name)).length).length,ic=items.filter(i=>artCandidates(artKey('item',i.id)).length).length;artUpdateStatus(`Artwork links found: ${hc}/${heroes.length} heroes and ${ic}/${items.length} items and ${ac} ability icons. Images are loaded as needed; unverified or unavailable artwork may show a fallback.`)
+}
+function artSet(on){artOn=on;document.documentElement.classList.toggle('art-disabled',!on);document.getElementById('artToggle').textContent=on?'Hide artwork':'Show artwork';document.getElementById('artToggle').setAttribute('aria-pressed',String(on));try{localStorage.setItem('deadlock-art-enabled',String(on))}catch{}if(on){artRefresh();loadArt()}else{artRefresh();artUpdateStatus('Artwork hidden. Gameplay tools remain available offline.')}}
 function blobData(blob){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob)})}
 async function packOne(k){if(safeData(artEmbedded[k]))return artEmbedded[k];for(let url of [...(embeddedArt(artEmbedded[k])?[artEmbedded[k]]:[]),...(artMap.get(k)||[])]){try{let res=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});if(!res.ok)continue;let b=await res.blob();if(!/^image\/(png|jpeg|webp|gif)$/.test(b.type)||b.size>10*1024*1024)continue;let d=await blobData(b);if(safeData(d))return d}catch{}}return null}
 async function saveArtPack(){const offline=document.querySelector('meta[name="companion-offline-file"]')?.content;if(offline&&/^[\w./-]+\.html(?:\?offline)?$/.test(offline)&&!offline.includes('//')){let a=document.createElement('a');a.href=offline;a.download='Deadlock_Companion_Illustrated_Offline.html';document.body.append(a);a.click();a.remove();artUpdateStatus('Downloading the complete offline copy (every image and sound included, about 40 MB).');return}let btn=document.getElementById('artPack'),progress=document.getElementById('artProgress');btn.disabled=true;progress.hidden=false;try{if(!artOn){artSet(true)}await loadArt();let keys=allArtKeys(),available=keys.filter(k=>safeData(artEmbedded[k])||artMap.has(k));let packed={},done=0;progress.max=Math.max(available.length,1);progress.value=0;let index=0;async function worker(){while(index<available.length){let k=available[index++],d=await packOne(k);if(d)packed[k]=d;progress.value=++done;artUpdateStatus(`Saving artwork: ${done}/${available.length} processed; ${Object.keys(packed).length} embedded.`)}}await Promise.all(Array.from({length:4},worker));let n=Object.keys(packed).length;if(!n){artUpdateStatus('No image binaries could be downloaded. Browser or CDN restrictions may block offline packing.');return}let clone=document.documentElement.cloneNode(true);clone.querySelector('#art-embedded').textContent=JSON.stringify(packed);clone.querySelectorAll('img[data-art]').forEach(el=>{el.removeAttribute('src');el.removeAttribute('data-art-signature');el.classList.remove('ready')});clone.querySelector('#artPack').removeAttribute('disabled');clone.querySelector('#artProgress').setAttribute('hidden','');clone.querySelector('#artStatus').textContent=`${n} embedded images in this copy.`;clone.classList.remove('art-disabled');const learnShell=clone.querySelector('.zip-learn-shell');const originalChapters=learnShell?.querySelector('#chapters');if(originalChapters){learnShell.before(originalChapters);originalChapters.querySelectorAll('.chapter').forEach(c=>{c.hidden=false;c.open=false})}clone.querySelectorAll('[data-fx]').forEach(el=>el.remove());clone.querySelectorAll('[data-fx-seen],[data-fx-count]').forEach(el=>{el.removeAttribute('data-fx-seen');el.removeAttribute('data-fx-count')});let blob=new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Deadlock_Companion_Illustrated_Offline.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);artUpdateStatus(`Offline copy requested: ${n}/${keys.length} images embedded. Remaining images use fallbacks or load when online.`)}finally{btn.disabled=false;progress.hidden=true}}
@@ -7899,10 +7941,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     heading.prepend(artwork('title', 96, 96, ctx => emblem(ctx, seed(key), 'title')));
   }
 
-  const catalogNode = document.getElementById('data');
-  const catalog = catalogNode ? JSON.parse(catalogNode.textContent) : { heroes: [], items: [] };
-  const heroIndex = new Map(catalog.heroes.map(hero => [hero.id, hero]));
-  const itemIndex = new Map(catalog.items.map(item => [item.name, item]));
+  const heroIndex = H, itemIndex = I;
   const roleStyles = {
     Control: ['control', 'Crowd control'],
     Support: ['support', 'Support'],
@@ -12162,9 +12201,16 @@ window.ShopFilters = {
       for (const item of list) tiles.append(card(item)); if (!list.length) col.classList.add('is-empty');
       return col;
     }
-    // Suggested items are the same size as the cards below them, in every window.
-    const measure = shop => { const card = shop.querySelector('.ux-shop-tile')?.getBoundingClientRect().width; if (card) root.style.setProperty('--bp-sug-w', card.toFixed(1) + 'px'); };
-    if (typeof ResizeObserver === 'function') new ResizeObserver(() => { const shop = page.querySelector('.bp-shop'); if (shop) requestAnimationFrame(() => measure(shop)); }).observe(page);
+    // Only Build's All page has suggestions. Observe the first card's actual size
+    // after layout instead of forcing layout on each search or filter change.
+    function sizeSuggestions(width) {
+      if (!width) return;
+      const size = width.toFixed(1) + 'px';
+      if (root.style.getPropertyValue('--bp-sug-w') !== size) root.style.setProperty('--bp-sug-w', size);
+    }
+    const cardSize = hero && typeof ResizeObserver === 'function' ? new ResizeObserver(([entry]) => {
+      sizeSuggestions(entry.borderBoxSize?.[0]?.inlineSize ?? entry.target.getBoundingClientRect().width);
+    }) : null;
     /** All and Popular: three columns, a row for every price. A category: one page with a box for every price. */
     function grid(shop, visible, card) {
       const mine = tree(), parts = [];
@@ -12188,7 +12234,13 @@ window.ShopFilters = {
         const sign = node('div', 'bs-sign', mine[1]); sign.dataset.sign = mine[2]; sign.setAttribute('role', 'img'); sign.setAttribute('aria-label', mine[1] + ' items. ' + SIGNS[mine[2]]); parts.unshift(sign);
       }
       shop.classList.toggle('is-whole', whole); shop.dataset.color = '';
-      shop.replaceChildren(...parts); measure(shop);
+      cardSize?.disconnect();
+      shop.replaceChildren(...parts);
+      if (hero && saved.tab === 'all') {
+        const first = shop.querySelector('.ux-shop-tile');
+        if (first && cardSize) cardSize.observe(first, {box: 'border-box'});
+        else if (first) sizeSuggestions(first.getBoundingClientRect().width);
+      }
     }
 
     // Point at an item: what it upgrades into stands out, the rest of its column steps back. A picked item has its own lights.
@@ -12350,11 +12402,11 @@ window.ShopFilters = {
     return kept;
   }
   // Popular in-game published builds (snapshot from tests/fetch_meta_builds.py, read offline).
-  const META = (() => { try { return JSON.parse(document.getElementById('data').textContent).metaBuilds || null; } catch { return null; } })();
+  const META = companionCatalog.metaBuilds || null;
   const metaBuilds = heroId => (META?.builds || []).filter(build => build.hero === heroId);
   // Match-data facts (tests/fetch_game_insights.py): the average soul curve marks where a build
   // reaches Lane / Mid / Late, like the minute ranges on in-game and site builds.
-  const INSIGHTS = (() => { try { return JSON.parse(document.getElementById('data').textContent).insights || null; } catch { return null; } })();
+  const INSIGHTS = companionCatalog.insights || null;
   function phaseAt(souls) {
     const curve = INSIGHTS?.soulCurve || [], phases = INSIGHTS?.phases || [];
     if (!curve.length || !phases.length) return null;

@@ -321,10 +321,7 @@
     heading.prepend(artwork('title', 96, 96, ctx => emblem(ctx, seed(key), 'title')));
   }
 
-  const catalogNode = document.getElementById('data');
-  const catalog = catalogNode ? JSON.parse(catalogNode.textContent) : { heroes: [], items: [] };
-  const heroIndex = new Map(catalog.heroes.map(hero => [hero.id, hero]));
-  const itemIndex = new Map(catalog.items.map(item => [item.name, item]));
+  const heroIndex = H, itemIndex = I;
   const roleStyles = {
     Control: ['control', 'Crowd control'],
     Support: ['support', 'Support'],
