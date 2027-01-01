@@ -352,7 +352,22 @@ async function readData() {
   try { return await app.data(); }
   catch { return { error: 'The practice list could not be read.' }; }
 }
-async function refresh() { const d = await readData(); if (d.error) return; data = d; if (page === 'progress') draw(); }
+// Discovery or settings recovery can fail even when the practice list is usable.
+function showWarning(message) {
+  $('dataWarning')?.remove();
+  if (!message) return;
+  const warning = make('div.card', { id: 'dataWarning', role: 'alert' },
+    make('p', {}, message),
+    make('button.plain', { onclick: () => warning.remove() }, 'DISMISS'));
+  document.body.append(warning);
+}
+async function refresh() {
+  const d = await readData();
+  showWarning(d.error || d.note);
+  if (d.error) return;
+  data = d;
+  if (page === 'progress') draw();
+}
 async function start() {
   document.body.classList.add('working'); scene(art('ui/full-plaza.jpg'));
   $('main').replaceChildren(make('section.title', {}, make('h1', {}, 'Loading...')));
@@ -362,6 +377,7 @@ async function start() {
       make('p', {}, result.error), make('button.plain.main', { onclick: start }, 'TRY AGAIN')));
     await app.drawn(); return;
   }
+  showWarning(result.note);
   data = result;
   [hero, lane] = data.last.pick.split(','); [orbs, rival, doors] = data.last.orbs.split(','); if (doors !== 'Nonstop') doors = 'Doors'; fakes = data.last.fakes; enemy = data.last.enemy; mode = data.last.mode;
   if (!data.heroes.some(h => h.id === hero)) hero = 'Haze'; if (!['Left', 'Middle', 'Right'].includes(lane)) lane = 'Middle'; if (!practice(mode)) mode = 'lane';
