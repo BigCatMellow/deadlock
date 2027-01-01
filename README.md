@@ -273,6 +273,8 @@ python tests/hero_intro_check.py   # offline browser check of the hero introduct
 | `docs/readme/` | The pictures on this page |
 | `.maps/` | Project records (task logs, save points) from the agents that built it |
 
+See [Companion performance and reliability](docs/companion-performance.md) for measurements, experiments and checks.
+
 Follow the [game data update procedure](docs/update-game-data.md) to edit, build, and verify a patch.
 New exports use version 4 and store item IDs. The app can still read version 2 and 3 backups.
 
