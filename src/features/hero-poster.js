@@ -18,6 +18,29 @@
   const artOff = () => html.classList.contains('art-disabled') || (typeof artOn !== 'undefined' && artOn === false);
   const hero = () => (typeof currentHero !== 'undefined' ? currentHero : null);
   let layers = { id: '', value: null };
+  // The splash's scene is the background of the whole hero page: it stands still while the page moves
+  // over it, and gets darker as the splash leaves so everything below stays readable (James, 2026-12-31).
+  const ground = el('div', 'hp-ground'), groundScene = el('div', 'hp-ground-scene');
+  ground.setAttribute('aria-hidden', 'true'); ground.append(groundScene, el('div', 'hp-ground-side'), el('div', 'hp-ground-dim'));
+  function setGround(h, scene) {
+    if (!scene) { clearGround(); return; }
+    if (ground.dataset.hero !== h.id) { ground.dataset.hero = h.id; groundScene.replaceChildren(img('hp-scene-mirror', scene), img('', scene)); }
+    if (!ground.isConnected) document.body.prepend(ground);
+    if (!html.classList.contains('hero-ground')) html.classList.add('hero-ground'); dim();
+  }
+  // Only when it is there: sync() runs on every class change of the page, so a needless one here never ends.
+  function clearGround() { if (!html.classList.contains('hero-ground')) return; ground.remove(); html.classList.remove('hero-ground'); }
+  let dimming = 0;
+  function dim() {
+    cancelAnimationFrame(dimming);
+    dimming = requestAnimationFrame(() => {
+      const p = pc.querySelector(':scope>.hp-poster'); if (!p || !ground.isConnected) return;
+      const r = p.getBoundingClientRect(), gone = Math.min(1, Math.max(0, -r.top / (Math.min(r.height, innerHeight) * .7)));
+      ground.style.setProperty('--gone', gone.toFixed(3));
+    });
+  }
+  addEventListener('scroll', () => { if (ground.isConnected) dim(); }, { passive: true, capture: true });
+  addEventListener('resize', dim);
   function build(h) {
     const look = window.CompanionHeroSplash, head = pc.querySelector(':scope>.profile-head');
     const poster = el('section', 'hp-poster');
@@ -57,6 +80,7 @@
     if (fav) { const f = fav.cloneNode(true); f.addEventListener('click', () => { fav.click(); f.textContent = fav.textContent; f.setAttribute('aria-pressed', fav.getAttribute('aria-pressed')); }); f.classList.add('hp-star'); poster.append(f); }
     const fill = a => {
       if (!a) return;
+      if (hero()?.id === h.id) setGround(h, a.scene);
       // The game's scene art only covers the right side; a dimmed mirror copy fills the left (owner: background fills the space).
       if (a.scene) scene.replaceChildren(img('hp-scene-mirror', a.scene), img('', a.scene));
       // Full-body figure (owner, 2026-12-21; reviewed set in docs/wiki/art/hero-fullbody), else the intro cutout.
@@ -117,7 +141,7 @@
     html.classList.toggle('hero-poster-on', on);
     prof.classList.toggle('has-poster', on);
     const have = pc.querySelector(':scope>.hp-poster');
-    if (!on) { have?.remove(); return; }
+    if (!on) { have?.remove(); clearGround(); return; }
     window.CompanionHeroSplash?.paintAccent(prof, h);
     const head = pc.querySelector(':scope>.profile-head.proto-profile');
     if (!head) { if ((sync.tries = (sync.tries || 0) + 1) < 40) setTimeout(sync, 50); return; } // banner still being prepared

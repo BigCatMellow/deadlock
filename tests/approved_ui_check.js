@@ -105,6 +105,10 @@ async function outlined(p, sel, tag, what) {
         [...guide.querySelectorAll('li')].every(row => row.querySelector('img[data-art]') && row.querySelector('.play-move').textContent && row.scrollWidth <= row.clientWidth + 1) &&
         guide.scrollWidth <= guide.clientWidth + 1;
     }), `${tag} How to play shows Wraith's plan, combo and eight illustrated tips`);
+    // Asked for 2026-12-31: the splash's scene stands still behind the whole hero page and darkens on the way down.
+    { const g = () => p.evaluate(() => { const e = document.querySelector('.hp-ground'), i = e?.querySelector('img:last-child'); return e ? { y: Math.round(e.getBoundingClientRect().top), full: e.getBoundingClientRect().height >= innerHeight && e.getBoundingClientRect().width >= innerWidth - 20, img: !!i?.naturalWidth, dim: +getComputedStyle(e.querySelector('.hp-ground-dim')).opacity } : null; });
+      await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(400); const a = await g(); await p.evaluate(() => scrollTo(0, 900)); await p.waitForTimeout(400); const b = await g(); await p.evaluate(() => scrollTo(0, 0));
+      check(a && b && a.y === 0 && b.y === 0 && a.full && a.img && b.dim > a.dim + .3, `${tag} hero scene is a still page background (${JSON.stringify([a, b])})`); }
     // Asked for 2026-12-31: no solid box or heading strip on the patterned page; the cards themselves are solid.
     { const g = await p.evaluate(() => { const bare = e => [getComputedStyle(e), getComputedStyle(e, '::before'), getComputedStyle(e, '::after')].every((s, i) => (i && s.content === 'none') || (s.backgroundColor === 'rgba(0, 0, 0, 0)' && s.backgroundImage === 'none' && s.boxShadow === 'none'));
         return { box: bare(document.querySelector('.play-guide')), head: bare(document.querySelector('.play-plan')), cards: [...document.querySelectorAll('.play-guide li')].every(e => !/rgba\(|\/ 0?\./.test(getComputedStyle(e).backgroundColor)) }; });
@@ -233,7 +237,8 @@ async function outlined(p, sel, tag, what) {
       check(await p.locator('#builder .ux-shop-tile.is-flipped, #builder .ux-focus').count() === 0, `${tag} clicking off a card unselects it (Build planner)`);
     }
     check(await p.locator('#nav a[data-nav="quickbuy"]:visible, .ux-mobile-nav a[data-nav="quickbuy"]').count() === 0, `${tag} no Quick Buy nav entry`);
-    await open('home'); check(await p.locator('.dc-home-music').count() === 0, `${tag} no Play music button`);
+    await open('home'); check(await p.locator('.hp-ground').count() === 0, `${tag} the hero scene stays on hero pages`);
+    check(await p.locator('.dc-home-music').count() === 0, `${tag} no Play music button`);
     // Approved 2026-12-28: the page you are on lies on a strip of worn paper, in the sidebar and in the phone bar.
     await open('items'); await p.waitForTimeout(500);
     const strip = await p.evaluate(sel => { const n = document.querySelector(sel), on = n.querySelector('a[aria-current=page]'), s = n.querySelector('.paper-slip:not([hidden])');
