@@ -111,11 +111,11 @@
     if ('builds' in patch) window.CompanionQuickBuy?.tellMatchApp();
   }
   // Popular in-game published builds (snapshot from tests/fetch_meta_builds.py, read offline).
-  const META = (() => { try { return JSON.parse(document.getElementById('data').textContent).metaBuilds || null; } catch { return null; } })();
+  const META = companionCatalog.metaBuilds || null;
   const metaBuilds = heroId => (META?.builds || []).filter(build => build.hero === heroId);
   // Match-data facts (tests/fetch_game_insights.py): the average soul curve marks where a build
   // reaches Lane / Mid / Late, like the minute ranges on in-game and site builds.
-  const INSIGHTS = (() => { try { return JSON.parse(document.getElementById('data').textContent).insights || null; } catch { return null; } })();
+  const INSIGHTS = companionCatalog.insights || null;
   function phaseAt(souls) {
     const curve = INSIGHTS?.soulCurve || [], phases = INSIGHTS?.phases || [];
     if (!curve.length || !phases.length) return null;

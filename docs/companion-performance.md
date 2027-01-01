@@ -11,9 +11,9 @@ evidence and candidates. It adds no new project rules.
 | --- | --- | --- | --- |
 | 1 | Protect saved builds | On e70235a both builds announced a successful save after a rejected write. Separate repair in 4e7c449. Check that commit is present before relying on it. | Reject a write in a disposable profile. Verify a warning, recoverable draft, intact prior save, retry and reload. |
 | 2 | Shop search | This change observes the first card on Build's All page. It removes a layout read from each redraw and skips suggestion sizing on Items. | Compare the result sequence, search latency and suggestion widths below. |
-| 3 | Hidden content | On be9ee81, Learn and the closed shop account for 6,431 of 8,868 elements when opening Build. | Start with a trace of Learn on a non-Learn route. Compare startup and first lesson open. Preserve glossary search, reading progress, backup and direct links. |
+| 3 | Hidden content | On be9ee81, Learn and the closed shop account for 6,431 of 8,868 elements when opening Build. | The deferred shop is on a separate branch at 3d3ae1e. Recheck first open after integration. Measure Learn before changing it. Preserve glossary search, reading progress, backup and direct links. |
 | 4 | Assets and startup | The portable file pays for all art and audio up front. Shop prefetch landed in d51e4cf. | Compare first paint, first useful action and bytes requested on a slow connection. Keep offline use working. |
-| 5 | Code structure | Four parses of the same catalog were observed on e70235a. Each took about 1 ms. | Centralize catalog access when next changing data consumers. Test IDs, published builds, timings and export. Low priority for speed. |
+| 5 | Code structure | Four parses of the same catalog were observed on e70235a. Each took about 1 ms. | The [catalog change](../.maps/tasks/companion-catalog.md) shares the parse and indexes. Check the count with --stress. |
 
 ## Reproduce the measurements
 
@@ -25,6 +25,7 @@ contexts and blocks outside traffic. It never opens a real user profile.
 ```powershell
 python tests/build.py
 node tests/companion-performance.cjs
+node tests/companion-performance.cjs --stress
 node --test tests/build-shop.test.js tests/build-planner.test.js
 python tests/check.py
 ```
@@ -41,6 +42,38 @@ sequence hash between revisions. The test also checks repeated results and
 all 156 items after clearing search. It exercises zero matches followed by
 restored results and verifies that suggestion and grid widths agree within
 three pixels at 390 and 1440 pixels.
+
+### Catalog and artwork follow-up, January 1, 2027
+
+[T5](../.maps/tasks/companion-catalog.md) builds on f4cabc6. The page parses
+the catalog once. The planner reads published builds and insights from that
+object. Scene decoration uses the same hero and item indexes. Treat these
+shared records as read-only. The script in index.html must run first.
+
+The image loader now recognizes the same 176 bundled SVG ability icons as
+the renderer. On Wraith's hosted Build route with external requests blocked,
+startup attempted three external requests instead of six. The remaining
+requests are for hero art because two profile images lack local copies.
+An available primary API would avoid its secondary request. This count
+does not measure bytes saved or establish a faster first paint.
+
+The Chromium stress check intercepts the local Card Trick icon and blocks
+both remote catalogs. Search still works. After artwork is switched off and
+back on, a simulated API response supplies a replacement. Across 50 switches
+between Vindicta and Wraith, each shop opened and closed with one dialog.
+The item lookup ran once during failure and once at retry.
+
+| Switches | Nodes after collection | JS event listeners |
+| ---: | ---: | ---: |
+| 10 | 22,288 | 1,760 |
+| 30 | 22,307 | 1,760 |
+| 50 | 22,307 | 1,760 |
+
+DevTools console handles retained buttons in an initial heap snapshot.
+Clear those handles before collecting garbage. Counts include browser
+documents and detached nodes. Check for sustained growth across repeated
+runs. This exercise covers two heroes in Chromium and cannot rule out
+leaks elsewhere.
 
 ### January 1, 2027 comparison
 

@@ -100,6 +100,84 @@ async function run(browser, url, origin, measureSearch) {
   } finally { await ctx.close(); }
 }
 
+// Fail one local icon and serve a known replacement without contacting the API.
+// CDP counts include detached nodes. Report trends separately from live DOM checks.
+async function stress(browser, origin) {
+  const ctx = await browser.newContext({reducedMotion: 'reduce'});
+  try {
+    const page = await ctx.newPage();
+    page.setDefaultTimeout(8000);
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    const replacement = 'https://assets.deadlock-api.com/test/card.svg';
+    const requests = [];
+    let broken, available = false;
+    await ctx.route('**/*', route => {
+      const url = route.request().url();
+      if (url === broken) return route.abort();
+      if (url.startsWith(origin + '/')) return route.continue();
+      requests.push(url);
+      if (url === replacement) return route.fulfill({contentType:'image/svg+xml',
+        body:'<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"/>'});
+      if (available && url.endsWith('/assets/items')) return route.fulfill({json:[
+        {display_name:'Card Trick', type:'ability', image:replacement}
+      ]});
+      return route.abort();
+    });
+    await page.addInitScript(() => {
+      localStorage.setItem('deadlock-startup-splash-enabled', 'false');
+      const parse = JSON.parse;
+      window.catalogReads = 0;
+      JSON.parse = function(...args) {
+        const result = parse.apply(this, args);
+        if (result?.heroes && result?.items && result?.metaBuilds) window.catalogReads++;
+        return result;
+      };
+    });
+    await page.goto(origin + '/index.html#hero/vindicta/planner');
+    await page.locator('#builder .bs-door').waitFor();
+    assert.equal(await page.evaluate(() => window.catalogReads), 1);
+    const itemRequests = () => requests.filter(u => /\/items(?:\.json)?$/.test(u));
+    assert.deepEqual(itemRequests(), []);
+    broken = await page.evaluate(() => new URL(artEmbedded['ability:wraith:cardtrick'],location.href).href);
+    await page.evaluate(() => go('hero/wraith/planner'));
+    await page.waitForFunction(() => failedLookups.has('items'));
+    await page.locator('#builder .bs-door').click();
+    await page.locator('#builder .bs-screen[open] .bp-search').fill('spirit');
+    await page.locator('#builder .bp-shop .ux-shop-tile').first().waitFor();
+    await page.locator('#builder .bs-screen[open] .bp-search').fill('');
+    await page.locator('#builder .bs-done').click();
+    await page.waitForFunction(() => !history.state?.buildShop);
+    assert.equal(itemRequests().length, 3); // two API endpoints and one manifest
+    available = true;
+    await page.evaluate(() => artSet(false));
+    assert.equal(await page.locator('#profile img[data-art][src]').count(), 0);
+    await page.evaluate(() => artSet(true));
+    await page.waitForFunction(url => Array.from(document.images).some(i =>
+      i.dataset.art === 'ability:wraith:cardtrick' && i.src === url && i.naturalWidth === 12), replacement);
+    const cdp = await ctx.newCDPSession(page);
+    for (let i = 1; i <= 50; i++) {
+      const hero = i % 2 ? 'vindicta' : 'wraith';
+      await page.evaluate(id => go('hero/' + id + '/planner'), hero);
+      await page.waitForFunction(id => currentHero?.id === id && !!document.querySelector('#builder .bs-door'), hero);
+      await page.locator('#builder .bs-door').click();
+      await page.locator('#builder .bs-screen[open] .bp-shop .ux-shop-tile').first().waitFor();
+      assert.equal(await page.locator('#builder .bs-screen').count(), 1);
+      await page.locator('#builder .bs-done').click();
+      await page.waitForFunction(() => !history.state?.buildShop && !document.querySelector('#builder dialog[open]'));
+      if ([10,30,50].includes(i)) {
+        // Playwright console handles can keep old buttons and their dialog trees alive.
+        await cdp.send('Runtime.discardConsoleEntries');
+        await cdp.send('HeapProfiler.collectGarbage');
+        console.log('After',i,'switches',await cdp.send('Memory.getDOMCounters'));
+      }
+    }
+    assert.equal(itemRequests().length, 5); // a single retry of the primary API and manifest
+    assert.deepEqual(errors, []);
+    console.log('Catalog, fallback and repeat visits passed');
+  } finally { await ctx.close(); }
+}
+
 const percentile = (values, fraction) =>
   +values.slice().sort((a,b) => a-b)[Math.ceil(values.length * fraction)-1].toFixed(1);
 
@@ -108,6 +186,7 @@ async function main() {
   try {
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
     const origin = 'http://127.0.0.1:' + server.address().port;
+    if (process.argv.includes('--stress')) return await stress(browser, origin);
     const urls = { file: pathToFileURL(path.join(dist, 'Deadlock_Companion.html')).href, web: origin + '/index.html' };
     const startup = {file: [], web: []}, samples = [];
     console.log('Chromium', browser.version());
