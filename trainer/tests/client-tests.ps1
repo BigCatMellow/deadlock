@@ -77,7 +77,7 @@ Check 'shopping: every item and hero has a picture and a reason' (-not ($questio
 $d = (powershell -NoProfile -ExecutionPolicy Bypass -File "$root\scripts\app-data.ps1") | ConvertFrom-Json
 Check 'app: every practice has a text, a scene and an icon, and is in the menu once' (-not ($d.practices | Where-Object { -not $_.own } | Where-Object { -not $_.text -or -not (Test-Path "$root\assets\ui\full-$($_.scene).jpg") -or -not (Test-Path "$root\assets\ui\nav-$($_.icon).png") -or @($d.groups.ids -eq $_.id).Count -ne 1 }))
 Check 'app: every hero has a name plate, picture, backdrop, lettering and three voice lines' ($d.heroes.Count -ge 38 -and -not ($d.heroes | Where-Object { -not (Test-Path "$root\assets\hero-plates\$($_.id).jpg") -or -not (Test-Path "$root\assets\hero-art\$($_.id).webp") -or -not (Test-Path "$root\assets\hero-scene\$($_.id).webp") -or -not (Test-Path "$root\assets\hero-names\$($_.id).svg") -or @(Get-Item "$root\assets\hero-voice\$($_.id)-[123].mp3").Count -ne 3 }))
-Check 'picker: every practice can be started' (-not ('room', 'warm', 'duel', 'aim', 'combo', 'trick', 'fight', 'tour', 'farm', 'push', 'back', 'items', 'ride', 'looks' | Where-Object { (& "$root\scripts\picker.ps1" -Snapshot "$t\e.png" -Mode $_) -ne "$_|Haze,Middle" }))
+Check 'picker: every practice can be started' (-not ('room', 'warm', 'duel', 'aim', 'combo', 'trick', 'fight', 'tour', 'farm', 'push', 'back', 'items', 'ride' | Where-Object { (& "$root\scripts\picker.ps1" -Snapshot "$t\e.png" -Mode $_) -ne "$_|Haze,Middle" }))
 . "$root\scripts\progress.ps1"; $p = "$t\progress.csv"; $day = [datetime]'2026-05-10'
 $none = @(Get-Progress "$t\nope.csv" $day)
 Check 'progress: nothing yet' ($none.Count -eq 28 -and (Get-NextPractice $none).Reason -match "haven't tried")

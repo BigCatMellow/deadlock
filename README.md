@@ -119,7 +119,6 @@ These words are important:
 | **Practice room** | Run through a door to start a practice. | You can change practices and stay in the game. |
 | **Daily warm-up** | Do orb doors, aim, parry and two laps of the timed run. This takes about 5 minutes. | You prepare for a match. |
 | **Movement school** | Do one move at a time. A bot shows you the move. Then do a timed run. | Dash, slide, jump, climb, and use them together. |
-| **See the popups** | Look at all the messages at the same time. | You know each message before you play. |
 
 ### Lane
 
@@ -194,7 +193,7 @@ A card at the side shows your numbers. In this example, you kept 9 green orbs, l
 
 ![Two cards with the numbers KEPT, LOST and DENIED](docs/readme/popup-cards.jpg)
 
-Both pictures are from **See the popups**. The yellow numbers are only in that practice.
+The yellow numbers are only in these pictures, not in the game.
 
 At the end of a round, you can get a tip: one thing to do better. Click **MY PROGRESS** in the app to see your last results.
 
