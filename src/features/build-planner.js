@@ -90,30 +90,52 @@
   const resolve = ref => (typeof findItem === 'function' ? findItem(ref) : undefined) || I.get(ref);
   const souls = n => n.toLocaleString() + ' souls';
 
-  function readStore() {
+  // Two tabs can be open: sharedStore (index.html) looks at what is stored again before every change.
+  const store = sharedStore(STORE, text => {
     try {
-      const raw = JSON.parse(localStorage.getItem(STORE) || '{}');
+      const raw = JSON.parse(text || '{}');
       return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
     } catch { return {}; }
-  }
-  let store = readStore(), unkept = false; // unkept: the browser could not store the latest, so only this copy has it
+  });
   const toIds = names => unique(names).map(name => resolve(name)?.id).filter(Boolean);
   const toNames = ids => Array.isArray(ids) ? unique(ids.map(id => resolve(id)?.name).filter(Boolean)) : null;
   function entry(heroId) {
-    const value = store[heroId];
+    const value = store.get()[heroId];
     return value && typeof value === 'object' ? value : {};
   }
-  /** True when the browser kept it. If not (storage full or blocked), it only lasts until the page closes. */
-  function persist(heroId, patch) {
-    const next = {...entry(heroId), ...patch};
-    for (const key of Object.keys(next)) if (next[key] === undefined) delete next[key];
-    if (Object.keys(next).length) store[heroId] = next; else delete store[heroId];
-    let kept = true;
-    try { localStorage.setItem(STORE, JSON.stringify(store)); } catch { kept = false; }
-    if ('builds' in patch) window.CompanionQuickBuy?.tellMatchApp();
-    unkept = !kept;
+  /** True when the browser kept it. If not (storage full or blocked), it only lasts until the page closes.
+      `builds` is a function: it gets the hero's variants as they are stored now, maybe changed in another tab. */
+  function persist(heroId, {builds, ...patch}) {
+    const kept = store.change(all => {
+      const was = all[heroId] && typeof all[heroId] === 'object' ? all[heroId] : {}, next = {...was, ...patch};
+      if (builds) next.builds = builds((Array.isArray(was.builds) ? was.builds : []).filter(build => typeof build?.name === 'string'));
+      for (const key of Object.keys(next)) if (next[key] === undefined) delete next[key];
+      const {[heroId]: _, ...out} = all;
+      if (Object.keys(next).length) out[heroId] = next;
+      return out;
+    });
+    if (builds) window.CompanionQuickBuy?.tellMatchApp();
+    const open = drafts.get(heroId);
+    if (open) open.seen = listKey(heroId);
     return kept;
   }
+  // The list a hero's Build tab starts from: the unsaved one, else the saved one. Changed in another tab: take it over,
+  // and keep this tab's list for Undo.
+  const startList = heroId => toNames(entry(heroId).draft) ?? window.CompanionQuickBuy?.plan(H.get(heroId)) ?? [];
+  const listKey = heroId => startList(heroId).join('\n');
+  let live = null; // the Build tab on screen: {heroId, box, update}
+  function showOtherTab() {
+    for (const [heroId, open] of drafts) {
+      const key = listKey(heroId), changed = key !== open.seen && key !== open.order.join('\n');
+      open.seen = key;
+      if (changed) { open.history.push(open.order); open.order = startList(heroId); }
+      if (live?.heroId === heroId && live.box.isConnected) live.update(changed);
+    }
+  }
+  window.addEventListener('storage',event=>{ if (!event.key || event.key===STORE || event.key==='deadlock-quick-buy-v1') showOtherTab(); });
+  document.addEventListener('visibilitychange',()=>{ if (!document.hidden) showOtherTab(); });
+  // Add one named variant in front; the same name is replaced.
+  const withBuild = (name, names) => list => [{name, items: toIds(names)}, ...list.filter(build => build.name !== name)].slice(0, 12);
   // Popular in-game published builds (snapshot from tests/fetch_meta_builds.py, read offline).
   const META = companionCatalog.metaBuilds || null;
   const metaBuilds = heroId => (META?.builds || []).filter(build => build.hero === heroId);
@@ -334,11 +356,11 @@
     const links = window.CompanionItemConnections;
     links?.clear();
     if (!drafts.has(hero.id)) {
-      if (!unkept) store = readStore();
       drafts.set(hero.id, {
         order: (fresh ? null : toNames(entry(hero.id).draft)) ?? [...plan], history: [],
         tab:'all', ticked:[], counters:false, search:'', selected:''
       });
+      drafts.get(hero.id).seen = listKey(hero.id);
     }
     const saved = drafts.get(hero.id);
     // A click looks at an item; it never adds by itself (owner request). With a mouse,
@@ -968,9 +990,8 @@
       form.addEventListener('submit',event=>{
         event.preventDefault();
         if (!saved.order.length) return;
-        const label = name.value.trim() || hero.name+' build '+(builds.length+1);
-        const next = [{name:label,items:saved.order},...builds.filter(build=>build.name!==label)];
-        const kept = persist(hero.id,{builds:next.slice(0,12).map(build=>({name:build.name,items:toIds(build.items)}))});
+        const label = name.value.trim() || hero.name+' build '+(savedBuilds(hero.id).length+1);
+        const kept = persist(hero.id,{builds:withBuild(label,saved.order)});
         drawLibrary();
         drawOrder();
         announce(kept ? 'Saved "'+label+'".' : '"'+label+'" is here for this session only. Your browser could not save it.');
@@ -978,16 +999,19 @@
       });
       library.append(form);
       const list = node('ul','bp-build-list');
-      builds.forEach((build,index)=>{
+      builds.forEach(build=>{
         const li = node('li','bp-build');
         const text = node('span','bp-build-name');
         text.append(node('strong','',build.name),node('small','',build.items.length+' items · '+souls(ledger(build.items,resolve).total)));
         const load = command('Load',()=>changeOrder(build.items,'Loaded "'+build.name+'". Undo is available.'),'','Load '+build.name);
         const remove = command('Delete',()=>{
-          const kept = persist(hero.id,{builds:builds.filter((_,i)=>i!==index).map(b=>({name:b.name,items:toIds(b.items)}))});
+          // Only the variant on this button, not one with the same name that another tab saved since.
+          const isIt = b => b.name===build.name && (toNames(b.items) || []).join()===build.items.join();
+          const now = savedBuilds(hero.id), changed = !now.some(isIt) && now.some(b=>b.name===build.name);
+          const kept = persist(hero.id,{builds:list=>{ const at = list.findIndex(isIt); return list.filter((_,i)=>i!==at); }});
           drawLibrary();
           drawOrder();
-          announce(kept ? 'Deleted "'+build.name+'".' : '"'+build.name+'" is gone for this session only. Your browser could not save the change.');
+          announce(changed ? '"'+build.name+'" was changed in another tab, so it is still here.' : kept ? 'Deleted "'+build.name+'".' : '"'+build.name+'" is gone for this session only. Your browser could not save the change.');
           library.querySelector('.bp-save-name')?.focus();
         },'','Delete '+build.name);
         li.append(text,load,remove);
@@ -1058,13 +1082,19 @@
     });
     search.addEventListener('input',()=>{saved.search=search.value;drawShop()});
     draw();
+    live = {heroId:hero.id, box, update(changed) {
+      const typed = ['.bp-save-name','.bp-paste'].map(field=>library.querySelector(field)?.value || '');
+      plan = window.CompanionQuickBuy?.plan(hero) ?? plan;
+      if (changed) refresh(); else { drawOrder(); drawLibrary(); }
+      ['.bp-save-name','.bp-paste'].forEach((field,i)=>{ const input = library.querySelector(field); if (input) input.value = typed[i]; });
+      if (changed) announce('This build was changed in another tab. Undo brings yours back.');
+    }};
     return box;
   }
   // Backup: item IDs per hero. Restore replaces all planner data; open drafts reload from it.
   function backup() {
-    if (!unkept) store = readStore();
     const out = {};
-    for (const [heroId, value] of Object.entries(store)) {
+    for (const [heroId, value] of Object.entries(store.get())) {
       if (!H.has(heroId) || !value || typeof value !== 'object') continue;
       const clean = {};
       if (Array.isArray(value.draft)) clean.draft = toIds(toNames(value.draft));
@@ -1073,17 +1103,19 @@
     }
     return out;
   }
+  /** True when the browser kept it. */
   function restore(table) {
-    store = {};
+    const all = {};
     for (const [heroId, value] of Object.entries(table || {})) {
       const clean = {};
       if (Array.isArray(value?.draft)) clean.draft = toIds(value.draft);
       if (Array.isArray(value?.builds)) clean.builds = value.builds.map(build=>({name:build.name,items:toIds(build.items)}));
-      if (Object.keys(clean).length) store[heroId] = clean;
+      if (Object.keys(clean).length) all[heroId] = clean;
     }
-    try { localStorage.setItem(STORE, JSON.stringify(store)); unkept = false; } catch { unkept = true; }
+    const kept = store.change(() => all);
     window.CompanionQuickBuy?.tellMatchApp();
     drafts.clear();
+    return kept;
   }
   // ---- Quick build (owner request 2026-12-15): the one-sheet build maker, opened from the Build tab.
   // Starts from the hero's guide build, leans it toward the chosen style, slots in items for the
@@ -1128,9 +1160,7 @@
     return name.length > 40 ? name.slice(0, 39) + '…' : name;
   }
   function saveBuild(heroId, label, list) {
-    const builds = savedBuilds(heroId);
-    const next = [{name: label, items: list}, ...builds.filter(build => build.name !== label)];
-    return persist(heroId, {builds: next.slice(0, 12).map(build => ({name: build.name, items: toIds(build.items)}))});
+    return persist(heroId, {builds: withBuild(label, list)});
   }
   // What you are changing on the Build tab and have not saved yet (null when there is nothing).
   const draft = heroId => { const names = toNames(entry(heroId).draft); return names && [...names]; };

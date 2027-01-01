@@ -52,16 +52,10 @@
     return;
   }
 
-  function read(key, fallback = '{}') {
-    try { return convertMarks(JSON.parse(localStorage.getItem(key) ?? fallback), heroes, findItem, 'name'); }
-    catch { return {}; }
-  }
-  function write(key, table) {
-    let kept = true;
-    try { localStorage.setItem(key, JSON.stringify(convertMarks(table, heroes, findItem, 'id'))); }
-    catch { kept = false; }
-    return (key !== QUEUE || tellMatchApp()) && kept;
-  }
+  // Two tabs can be open: sharedStore (index.html) looks at what is stored again before every change.
+  const table = (key, fallback = '{}') => sharedStore(key, text => {
+    try { return convertMarks(JSON.parse(text ?? fallback), heroes, findItem, 'name'); } catch { return {}; }
+  }, data => convertMarks(data, heroes, findItem, 'id'));
   // The Match App is on the same web address, so it can read this: every list you made here waits for you there
   // (owner, 2026-12-29: build in the Companion, play with the Match App). The format is in docs/match-app-link.md.
   const READY = 'deadlock-match-ready-v1', MATCH_APP = 'https://bigcatmellow.github.io/deadlock_app/';
@@ -70,7 +64,7 @@
     return {v:1, hero:'', builds:{}};
   }
   function tellMatchApp(at = Date.now()) {
-    const was = readyLists(), now = {v:1, hero:was.hero, builds:{}}, lists = convertMarks(plans, heroes, findItem, 'id');
+    const was = readyLists(), now = {v:1, hero:was.hero, builds:{}}, lists = convertMarks(plans.get(), heroes, findItem, 'id');
     for (const [id, items] of Object.entries(lists)) {
       if (!items.length) continue;
       const same = was.builds[id]?.items?.join() === items.join();
@@ -88,12 +82,11 @@
     try { if (JSON.stringify(was) !== JSON.stringify(now)) localStorage.setItem(READY, JSON.stringify(now)); return true; } catch { return false; }
   }
   const legacy = (() => { try { return localStorage.getItem(LEGACY) || '{}'; } catch { return '{}'; } })();
-  let bought = read(OWNED, legacy);
-  let plans = read(QUEUE);
+  const bought = table(OWNED, legacy), plans = table(QUEUE);
   tellMatchApp(1); // lists from before there was a link
   addEventListener('load', () => tellMatchApp(1)); // and named builds, once the planner is there
   const snapshot = window.CompanionQuickBuyData;
-  const getPlan = (hero, stages) => plans[hero.id] ?? unique(stages.flatMap(stage => stage.items)).filter(name => I.has(name));
+  const getPlan = (hero, stages) => plans.get()[hero.id] ?? unique(stages.flatMap(stage => stage.items)).filter(name => I.has(name));
 
   function planBonus(order) {
     const active = new Set();
@@ -112,8 +105,8 @@
     plan: hero => getPlan(hero, hero.stages),
     /** True when the browser kept it and the Match App can read it. */
     save(hero, order) {
-      plans[hero.id] = order.filter(name => I.has(name));
-      return write(QUEUE, plans);
+      const names = order.filter(name => I.has(name)), kept = plans.change(all => ({...all, [hero.id]:names}));
+      return tellMatchApp() && kept;
     },
     // The build as the Build tab shows it: what you are still changing there, else the saved one.
     current(hero) { return window.CompanionBuildPlanner?.draft(hero.id) ?? this.plan(hero); },
@@ -147,14 +140,14 @@
     return bar;
   }
   window.companionMatchData = {
-    get: () => JSON.parse(JSON.stringify(bought)),
-    backup: () => convertMarks(bought, heroes, findItem, 'id'),
-    backupQueue: () => convertMarks(plans, heroes, findItem, 'id'),
+    get: () => JSON.parse(JSON.stringify(bought.get())),
+    backup: () => convertMarks(bought.get(), heroes, findItem, 'id'),
+    backupQueue: () => convertMarks(plans.get(), heroes, findItem, 'id'),
+    /** True when the browser kept all of it. */
     set: (old, queue) => {
-      bought = convertMarks(old, heroes, findItem, 'name');
-      if (queue !== undefined) { plans = convertMarks(queue, heroes, findItem, 'name'); }
-      write(OWNED, bought);
-      write(QUEUE, plans);
+      const marks = convertMarks(old, heroes, findItem, 'name'), lists = queue && convertMarks(queue, heroes, findItem, 'name');
+      const kept = [bought.change(() => marks), !lists || plans.change(() => lists), tellMatchApp()];
+      return kept.every(Boolean);
     }
   };
 

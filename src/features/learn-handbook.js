@@ -267,6 +267,8 @@
   const clean=value=>({completed:Array.isArray(value?.completed)?[...new Set(value.completed.filter(x=>ids.has(x)))]:[],last:ids.has(value?.last)?value.last:''});
   let reading=clean(null);
   try{reading=clean(JSON.parse(localStorage.getItem(storageKey)||'null'))}catch{}
+  // Another tab may have marked lessons since: look again first, then change one thing.
+  const look=()=>{try{const text=localStorage.getItem(storageKey);if(text)reading=clean(JSON.parse(text))}catch{}};
   const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(reading))}catch{}window.CompanionUX?.syncReading?.()};
   const legacy=['fundamentals-1','fundamentals-1','fundamentals-3','fundamentals-8','fundamentals-7','fundamentals-7','fundamentals-6','fundamentals-8','fundamentals-6','fundamentals-1','fundamentals-6','fundamentals-6','fundamentals-6','fundamentals-6','fundamentals-practice','reference-sources','fundamentals-1','reference-sources'];
   const canonical=id=>ids.has(id)?id:legacy[Number(/^section-(\d+)$/.exec(id||'')?.[1])-1]||'';
@@ -302,7 +304,7 @@
     shown=lesson?.id||'';
     if(lesson)contentsCurrent.textContent=String(lessons.filter(x=>x.group===lesson.group).indexOf(lesson)+1).padStart(2,'0')+' · '+lesson.title;
     if(q)contents.open=true;
-    if(lesson&&remember&&!learn.hidden){reading.last=lesson.id;save()}
+    if(lesson&&remember&&!learn.hidden){look();reading.last=lesson.id;save()}
     chapters.forEach(c=>{c.hidden=c.id!==shown;c.open=c.id===shown});
     groupButtons.forEach(b=>b.setAttribute('aria-pressed',String(!q&&b.dataset.group===activeGroup)));
     chapterButtons.forEach(b=>{b.hidden=!visible.some(l=>l.id===b.dataset.chapter);b.setAttribute('aria-current',b.dataset.chapter===shown?'page':'false');b.querySelector('.zip-read-check').textContent=reading.completed.includes(b.dataset.chapter)?'✓':''});
@@ -314,7 +316,7 @@
       let label=summary.querySelector('.hb-kicker');if(!label){label=make('span','hb-kicker',lesson.group+' / '+String(visible.findIndex(l=>l.id===lesson.id)+1).padStart(2,'0'));summary.prepend(label)}
       const controls=make('div','hb-complete');
       const done=reading.completed.includes(lesson.id);
-      const mark=btn(done?'Completed · undo':'Mark complete',()=>{reading.completed=done?reading.completed.filter(x=>x!==lesson.id):[...reading.completed,lesson.id];reading.last=lesson.id;save();show(lesson.id,false);pager.querySelector('.hb-complete button')?.focus({preventScroll:true})},done?'':'primary');
+      const mark=btn(done?'Completed · undo':'Mark complete',()=>{look();reading.completed=done?reading.completed.filter(x=>x!==lesson.id):[...new Set([...reading.completed,lesson.id])];reading.last=lesson.id;save();show(lesson.id,false);pager.querySelector('.hb-complete button')?.focus({preventScroll:true})},done?'':'primary');
       mark.setAttribute('aria-pressed',String(done));controls.append(mark);
 
       if(lesson.group==='Fundamentals'&&lesson.id!=='fundamentals-practice'){
@@ -339,7 +341,7 @@
   const ux=window.CompanionUX;
   if(ux){
     const exportData=ux.exportData,restore=ux.restoreExtras;
-    ux.exportData=()=>{const result=exportData();result.extras.handbook=clean(reading);return result};
+    ux.exportData=()=>{look();const result=exportData();result.extras.handbook=clean(reading);return result};
     ux.restoreExtras=raw=>{restore(raw);if(raw?.extras?.handbook){reading=clean(raw.extras.handbook);save();if(!learn.hidden)show(reading.last,true)}};
   }
   // Existing glossary plus definitions from the source quick-reference tables.
