@@ -3584,6 +3584,7 @@ html.companion-reduce-motion #profile .profile-head .proto-ability:hover{transfo
 :is(#profile,#builder) .bp-bundle{padding:10px;border:1px solid #e9dfcb26;border-radius:3px;background:rgba(233,223,203,.04)}
 :is(#profile,#builder) .bp-bundle-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 :is(#profile,#builder) .bp-bundle-name{font:800 1rem/1.2 var(--game-head,inherit);text-transform:uppercase;letter-spacing:.03em}
+:is(#profile,#builder) .bp-bundle-goal{margin:6px 0 10px;font-size:1rem;line-height:1.3;color:var(--fg);text-wrap:balance}
 :is(#profile,#builder) .bp-bundle .bp-sug-list{--bp-sug-w:104px;flex-wrap:nowrap}
 :is(#profile,#builder) .bp-bundle .bp-sug-item.is-in-build{opacity:.55}
 :is(#profile,#builder) .bp-bundle-gains{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.35}
@@ -13063,7 +13064,7 @@ window.ShopFilters = {
       if (sets.length) {
         box.append(node('h4','qb-title bp-suggested-title','Buy together'));
         const grid = node('ul','bp-bundles');
-        sets.forEach(({label,items:three,gains},n) => {
+        sets.forEach(({label,items:three,gains,goal},n) => {
           const li = node('li','bp-bundle');
           const head = node('div','bp-bundle-head');
           const missing = three.filter(item=>!saved.order.includes(item.name));
@@ -13081,7 +13082,8 @@ window.ShopFilters = {
           }
           const list = node('ul','bp-bundle-gains');
           for (const gain of gains) list.append(node('li','',gain));
-          li.append(head,row,list);
+          // What the combo is for, in one line (James, 2026-12-31).
+          li.append(head,...(goal?[node('p','bp-bundle-goal',goal)]:[]),row,list);
           grid.append(li);
         });
         box.append(grid);

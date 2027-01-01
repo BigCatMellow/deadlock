@@ -2940,6 +2940,7 @@ html.companion-reduce-motion #profile .profile-head .proto-ability:hover{transfo
 :is(#profile,#builder) .bp-bundle{padding:10px;border:1px solid #e9dfcb26;border-radius:3px;background:rgba(233,223,203,.04)}
 :is(#profile,#builder) .bp-bundle-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 :is(#profile,#builder) .bp-bundle-name{font:800 1rem/1.2 var(--game-head,inherit);text-transform:uppercase;letter-spacing:.03em}
+:is(#profile,#builder) .bp-bundle-goal{margin:6px 0 10px;font-size:1rem;line-height:1.3;color:var(--fg);text-wrap:balance}
 :is(#profile,#builder) .bp-bundle .bp-sug-list{--bp-sug-w:104px;flex-wrap:nowrap}
 :is(#profile,#builder) .bp-bundle .bp-sug-item.is-in-build{opacity:.55}
 :is(#profile,#builder) .bp-bundle-gains{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.35}

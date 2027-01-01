@@ -8,7 +8,7 @@ Source: the item x ability combo research in docs/item-ability-combos/output/com
 * links (top level): every item pair that works together, with its score, for "Pairs with your build".
 * abilities (top level): for each hero ability, the few items it scales with best ("Scales with").
 * bundles (top level): per hero, the research's best 3-item set for the whole kit, the gun and each
-  ability, with its three biggest gains ("Buy together" on the Build tab).
+  ability, with its three biggest gains and its goal in one line ("Buy together" on the Build tab; goals.json).
 
 Usage:
     python tests/build_item_combos.py
@@ -24,6 +24,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "docs" / "item-ability-combos" / "output" / "combos.json"
 DATA = ROOT / "src" / "data"
 OUT = DATA / "item-combos.json"
+# One line per "Buy together" set: what the combo is for. Written by hand, for exactly the items listed with it.
+GOALS = ROOT / "docs" / "item-ability-combos" / "goals.json"
 
 CHAINS_PER_ITEM = 4      # best "works with" items, clashes are always kept
 ABILITIES_PER_HERO = 2   # best abilities per hero for one item
@@ -107,6 +109,7 @@ def main():
 
     # "Buy together": the research's best BUNDLE_SIZE set per target, its biggest gains in distinct kinds.
     bundles = defaultdict(list)
+    goals, stale = json.loads(GOALS.read_text(encoding="utf-8")), []
     order = {"k": 0, "a": 1, "g": 2}
     for build in sorted(combos["builds"], key=lambda b: (order[b["e"][0]], b["e"])):
         if build["k"] != BUNDLE_SIZE or any(item_id.get(names[i]) not in shop for i in build["items"]):
@@ -132,7 +135,13 @@ def main():
         kit = [item_id[names[i]] for i in build["items"]]
         if any(sorted(kit) == sorted(other[1]) for other in bundles[hero]):
             continue  # same three items as the whole-kit set: show it once
-        bundles[hero].append([target, kit, gains])
+        written = goals.get(hero, {}).get(target)
+        if not written or written["items"] != sorted(kit):
+            stale.append(f"{hero} / {target}: {sorted(kit)} ({'; '.join(gains)})")
+            continue
+        bundles[hero].append([target, kit, gains, written["goal"]])
+    if stale:
+        raise SystemExit("Write or update these goals in docs/item-ability-combos/goals.json:\n  " + "\n  ".join(stale))
 
     # "Pairs with your build": every working pair, both ways, with its score.
     links = sorted({(min(item_id[names[a]], item_id[names[b]]), max(item_id[names[a]], item_id[names[b]])): round(score, 2)

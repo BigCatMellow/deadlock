@@ -105,6 +105,8 @@ async function outlined(p, sel, tag, what) {
         [...guide.querySelectorAll('li')].every(row => row.querySelector('img[data-art]') && row.querySelector('.play-move').textContent && row.scrollWidth <= row.clientWidth + 1) &&
         guide.scrollWidth <= guide.clientWidth + 1;
     }), `${tag} How to play shows Wraith's plan, combo and eight illustrated tips`);
+    // Asked for 2026-12-31: every Buy together combo says what it is for, for every hero.
+    { const none = await p.evaluate(() => heroes.flatMap(h => CompanionSynergy.bundles(h).filter(b => !b.goal).map(b => h.id + '/' + b.target))); check(!none.length, `${tag} every combo has a goal (${none})`); }
     // Asked for 2026-12-31: boxes on a hero page have a border on every side.
     { const sides = await p.evaluate(() => { const e = document.createElement('div'); e.className = 'panel'; document.querySelector('#profileContent').append(e); const s = getComputedStyle(e), r = ['Top', 'Right', 'Bottom', 'Left'].map(k => parseFloat(s['border' + k + 'Width'])); e.remove(); return r; });
       check(sides.every(w => w >= 2), `${tag} hero page boxes have a border all round (${sides})`); }

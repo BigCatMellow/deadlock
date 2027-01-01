@@ -64,12 +64,12 @@
   }
 
   // "Buy together": the best three-item set for the whole kit, the gun and each ability, with its biggest
-  // gains: [{target, label, ability, items, gains}]. target is 'kit', 'gun' or an ability ID.
+  // gains: [{target, label, ability, items, gains, goal}]. target is 'kit', 'gun' or an ability ID.
   function bundles(hero) {
-    return (load()?.bundles?.[hero.id] || []).map(([target, ids, gains]) => {
+    return (load()?.bundles?.[hero.id] || []).map(([target, ids, gains, goal]) => {
       const ability = hero.abilities.find(a => a.id === target);
       return {target, ability, label: ability ? ability.name : target === 'gun' ? 'Gun' : 'Whole kit',
-        items: ids.map(item).filter(Boolean), gains};
+        items: ids.map(item).filter(Boolean), gains, goal};
     }).filter(b => b.items.length);
   }
 

@@ -6,6 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2026-12-31 | Build tab: Buy together | One plain line under each combo's name says what it is for. Written per combo in `docs/item-ability-combos/goals.json`; the data build stops if the items change | `src/features/build-planner.js`, `tests/build_item_combos.py` |
 | 2026-12-31 | Hero page banner | Scrolling folds the full splash into a half one that stays: the figure stops first, at its head, then the name block (smaller), with the tabs right under it. Changing tab never moves it; the new tab starts just below. Replaces the slim sticky bar (still used with artwork off); its change-hero is now a button in the half banner | `src/features/hero-poster.js`, `hero-poster.css`, `usability.js` |
 | 2026-12-31 | Hero page tabs | The tabs you are not on have a faded stone background, not the hero's colour and not cream, so they read as tabs without looking picked | `src/features/hero-poster.css` |
 | 2026-12-31 | Hero page boxes | A border all the way round in the hero's colour (Abilities and other boxes; thinner on the How to play cards), so there is no bare edge between a box and the scene. Overview keeps its cream frames, with no outer box | `src/features/hero-poster.css` |

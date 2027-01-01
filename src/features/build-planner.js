@@ -907,7 +907,7 @@
       if (sets.length) {
         box.append(node('h4','qb-title bp-suggested-title','Buy together'));
         const grid = node('ul','bp-bundles');
-        sets.forEach(({label,items:three,gains},n) => {
+        sets.forEach(({label,items:three,gains,goal},n) => {
           const li = node('li','bp-bundle');
           const head = node('div','bp-bundle-head');
           const missing = three.filter(item=>!saved.order.includes(item.name));
@@ -925,7 +925,8 @@
           }
           const list = node('ul','bp-bundle-gains');
           for (const gain of gains) list.append(node('li','',gain));
-          li.append(head,row,list);
+          // What the combo is for, in one line (James, 2026-12-31).
+          li.append(head,...(goal?[node('p','bp-bundle-goal',goal)]:[]),row,list);
           grid.append(li);
         });
         box.append(grid);
