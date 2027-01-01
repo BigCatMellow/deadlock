@@ -44,6 +44,7 @@ with sync_playwright() as p:
     # Fire for real: which sounds start, and does a beam stop again.
     for hero, kind in [("haze", "fire"), ("bebop", "loop")]:
         page = browser.new_page(viewport={"width": 1280, "height": 720}); page.set_default_timeout(8000)
+        page.add_init_script("let held = null; const tell = () => document.dispatchEvent(new Event('pointerlockchange')); Object.defineProperty(Document.prototype, 'pointerLockElement', { get: () => held }); Element.prototype.requestPointerLock = async function () { held = this; tell(); }; Document.prototype.exitPointerLock = () => { held = null; tell(); }; window.addEventListener('mousemove', e => { if (e.isTrusted) e.stopImmediatePropagation(); }, true)")  # a pretend lock: a real one traps the mouse of whoever is at the PC
         page.add_init_script("""window.played = []; const names = new WeakMap(), ab = new WeakMap(), rd = Response.prototype.arrayBuffer, dec = BaseAudioContext.prototype.decodeAudioData, st = AudioBufferSourceNode.prototype.start, sp = AudioBufferSourceNode.prototype.stop;
           Response.prototype.arrayBuffer = async function () { const b = await rd.call(this); ab.set(b, this.url.split('/').pop()); return b };
           BaseAudioContext.prototype.decodeAudioData = async function (b) { const n = ab.get(b), r = await dec.call(this, b); names.set(r, n); return r };
