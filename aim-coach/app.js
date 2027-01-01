@@ -633,7 +633,7 @@
     return clamp(2 * Math.atan(Math.tan(cfg.fov / 2 * D2R) * asp / (4 / 3)) * R2D, 60, 150);
   }
   const backdrop = new Image(); backdrop.src = 'assets/ui/scene-plaza.jpg';
-  function applyEngine() { const h = heroOf(cfg.hero); E.set({ fov: hfov(), dpc: cfg.sens * yawOf(cfg.game), xhair: cfg.xhair, xc: cfg.xc, tc: cfg.tc, snd: cfg.snd, gun: h ? h.gun : null, roster: HEROES, backdrop }); Range.load(HEROES.map(x => x.id)); }
+  function applyEngine() { const h = heroOf(cfg.hero); E.set({ fov: hfov(), dpc: cfg.sens * yawOf(cfg.game), xhair: cfg.xhair, xc: cfg.xc, tc: cfg.tc, snd: cfg.snd, hero: h ? h.id : '', gun: h ? h.gun : null, roster: HEROES, backdrop }); Range.load(HEROES.map(x => x.id)); }
 
   /* ---------- live sens tune: a staircase that nudges sens between targets ---------- */
   // Up when you stop short or are slow to arrive, down when you overshoot or need many corrections.
@@ -832,7 +832,7 @@
     $('heroPick').onclick = openHeroes;
   }
   function openHeroes() {
-    $('plates').innerHTML = HEROES.map(h => `<button class="plate${h.id === cfg.hero ? ' on' : ''}" data-h="${esc(h.id)}" style="background-image:url(assets/plates/${esc(h.id)}.jpg)" aria-label="${esc(h.name)}"><span>${esc(h.name)}</span></button>`).join('');
+    $('plates').innerHTML = HEROES.map(h => `<button class="plate${h.id === cfg.hero ? ' on' : ''}" data-h="${esc(h.id)}" style="background-image:url(assets/plates/${esc(h.id)}.jpg)" aria-label="${esc(h.name)}" aria-pressed="${h.id === cfg.hero}"></button>`).join('');
     show('heroes');
   }
   $('plates').addEventListener('click', e => {
