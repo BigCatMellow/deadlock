@@ -51,6 +51,14 @@ with sync_playwright() as p:
     lane = page.evaluate("""async () => { const d = E.SC.lane, tick = d.tick, seen = []; document.querySelector('#rClose').click();
       d.tick = (R, dt) => { tick.call(d, R, dt); for (const t of R.targets) if (t.kind === 'orb') seen.push([t.open, t.life]); }; await E.lock(); E.start('lane'); await new Promise(r => setTimeout(r, 9000)); E.abort(); return seen; }""")
     check(lane and all(o == [0.65, 1.35] for o in lane), "orbs in Orb lane have the same window")
+    # Free play: every Play button sits inside its card, at each width.
+    out = []
+    page.evaluate("__aim.go('train')")
+    for w in [1920, 1280, 1100, 820, 390]:
+        page.set_viewport_size({"width": w, "height": 800}); page.wait_for_timeout(200)
+        out += page.evaluate("w => [...document.querySelectorAll('#cards .card')].filter(c => { const b = c.querySelector('button').getBoundingClientRect(), r = c.getBoundingClientRect(); return !b.height || b.bottom > r.bottom || b.right > r.right; }).map(c => w + ' ' + c.querySelector('h3').textContent)", w)
+        if SHOTS: page.screenshot(path=f"{SHOTS}/cards-{w}.png")
+    check(not out, f"every Play button sits inside its card {out}")
     check(not errors, f"no errors on the page {errors[:2]}")
     browser.close()
 print(f"\n{bad} failure(s)")
