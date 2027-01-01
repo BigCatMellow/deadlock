@@ -12389,19 +12389,23 @@ window.ShopFilters = {
       return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
     } catch { return {}; }
   }
-  let store = readStore();
+  let store = readStore(), unkept = false; // unkept: the browser could not store the latest, so only this copy has it
   const toIds = names => unique(names).map(name => resolve(name)?.id).filter(Boolean);
   const toNames = ids => Array.isArray(ids) ? unique(ids.map(id => resolve(id)?.name).filter(Boolean)) : null;
   function entry(heroId) {
     const value = store[heroId];
     return value && typeof value === 'object' ? value : {};
   }
+  /** True when the browser kept it. If not (storage full or blocked), it only lasts until the page closes. */
   function persist(heroId, patch) {
     const next = {...entry(heroId), ...patch};
     for (const key of Object.keys(next)) if (next[key] === undefined) delete next[key];
     if (Object.keys(next).length) store[heroId] = next; else delete store[heroId];
-    try { localStorage.setItem(STORE, JSON.stringify(store)); } catch {}
+    let kept = true;
+    try { localStorage.setItem(STORE, JSON.stringify(store)); } catch { kept = false; }
     if ('builds' in patch) window.CompanionQuickBuy?.tellMatchApp();
+    unkept = !kept;
+    return kept;
   }
   // Popular in-game published builds (snapshot from tests/fetch_meta_builds.py, read offline).
   const META = (() => { try { return JSON.parse(document.getElementById('data').textContent).metaBuilds || null; } catch { return null; } })();
@@ -12623,7 +12627,7 @@ window.ShopFilters = {
     const links = window.CompanionItemConnections;
     links?.clear();
     if (!drafts.has(hero.id)) {
-      store = readStore();
+      if (!unkept) store = readStore();
       drafts.set(hero.id, {
         order: (fresh ? null : toNames(entry(hero.id).draft)) ?? [...plan], history: [],
         tab:'all', ticked:[], counters:false, search:'', selected:''
@@ -13247,10 +13251,10 @@ window.ShopFilters = {
         if (!saved.order.length) return;
         const label = name.value.trim() || hero.name+' build '+(builds.length+1);
         const next = [{name:label,items:saved.order},...builds.filter(build=>build.name!==label)];
-        persist(hero.id,{builds:next.slice(0,12).map(build=>({name:build.name,items:toIds(build.items)}))});
+        const kept = persist(hero.id,{builds:next.slice(0,12).map(build=>({name:build.name,items:toIds(build.items)}))});
         drawLibrary();
         drawOrder();
-        announce('Saved "'+label+'".');
+        announce(kept ? 'Saved "'+label+'".' : '"'+label+'" is here for this session only. Your browser could not save it.');
         library.querySelector('.bp-save-name')?.focus();
       });
       library.append(form);
@@ -13261,10 +13265,10 @@ window.ShopFilters = {
         text.append(node('strong','',build.name),node('small','',build.items.length+' items · '+souls(ledger(build.items,resolve).total)));
         const load = command('Load',()=>changeOrder(build.items,'Loaded "'+build.name+'". Undo is available.'),'','Load '+build.name);
         const remove = command('Delete',()=>{
-          persist(hero.id,{builds:builds.filter((_,i)=>i!==index).map(b=>({name:b.name,items:toIds(b.items)}))});
+          const kept = persist(hero.id,{builds:builds.filter((_,i)=>i!==index).map(b=>({name:b.name,items:toIds(b.items)}))});
           drawLibrary();
           drawOrder();
-          announce('Deleted "'+build.name+'".');
+          announce(kept ? 'Deleted "'+build.name+'".' : '"'+build.name+'" is gone for this session only. Your browser could not save the change.');
           library.querySelector('.bp-save-name')?.focus();
         },'','Delete '+build.name);
         li.append(text,load,remove);
@@ -13339,7 +13343,7 @@ window.ShopFilters = {
   }
   // Backup: item IDs per hero. Restore replaces all planner data; open drafts reload from it.
   function backup() {
-    store = readStore();
+    if (!unkept) store = readStore();
     const out = {};
     for (const [heroId, value] of Object.entries(store)) {
       if (!H.has(heroId) || !value || typeof value !== 'object') continue;
@@ -13358,7 +13362,7 @@ window.ShopFilters = {
       if (Array.isArray(value?.builds)) clean.builds = value.builds.map(build=>({name:build.name,items:toIds(build.items)}));
       if (Object.keys(clean).length) store[heroId] = clean;
     }
-    try { localStorage.setItem(STORE, JSON.stringify(store)); } catch {}
+    try { localStorage.setItem(STORE, JSON.stringify(store)); unkept = false; } catch { unkept = true; }
     window.CompanionQuickBuy?.tellMatchApp();
     drafts.clear();
   }
@@ -13407,7 +13411,7 @@ window.ShopFilters = {
   function saveBuild(heroId, label, list) {
     const builds = savedBuilds(heroId);
     const next = [{name: label, items: list}, ...builds.filter(build => build.name !== label)];
-    persist(heroId, {builds: next.slice(0, 12).map(build => ({name: build.name, items: toIds(build.items)}))});
+    return persist(heroId, {builds: next.slice(0, 12).map(build => ({name: build.name, items: toIds(build.items)}))});
   }
   // What you are changing on the Build tab and have not saved yet (null when there is nothing).
   const draft = heroId => { const names = toNames(entry(heroId).draft); return names && [...names]; };
@@ -13476,9 +13480,10 @@ window.ShopFilters = {
     catch { return {}; }
   }
   function write(key, table) {
+    let kept = true;
     try { localStorage.setItem(key, JSON.stringify(convertMarks(table, heroes, findItem, 'id'))); }
-    catch {}
-    if (key === QUEUE) tellMatchApp();
+    catch { kept = false; }
+    return (key !== QUEUE || tellMatchApp()) && kept;
   }
   // The Match App is on the same web address, so it can read this: every list you made here waits for you there
   // (owner, 2026-12-29: build in the Companion, play with the Match App). The format is in docs/match-app-link.md.
@@ -13503,7 +13508,7 @@ window.ShopFilters = {
       const list = named(h.id).map(b => ({name:String(b.name), items:b.items.map(n => I.get(n)?.id).filter(Boolean)})).filter(b => b.items.length).slice(0,12);
       if (list.length) (now.guides ||= {})[h.id] = list;
     }
-    try { if (JSON.stringify(was) !== JSON.stringify(now)) localStorage.setItem(READY, JSON.stringify(now)); } catch {}
+    try { if (JSON.stringify(was) !== JSON.stringify(now)) localStorage.setItem(READY, JSON.stringify(now)); return true; } catch { return false; }
   }
   const legacy = (() => { try { return localStorage.getItem(LEGACY) || '{}'; } catch { return '{}'; } })();
   let bought = read(OWNED, legacy);
@@ -13523,12 +13528,15 @@ window.ShopFilters = {
     }
     return renderBonus([...active]);
   }
+  // Said instead of "Saved" when the browser could not store it (full or blocked).
+  const notKept = {kind:'warn',sub:'This session only. Your browser could not save it.'};
   // Used by the Build tab, search and the enemy sheet: read, save and add to a hero's build.
   window.CompanionQuickBuy = {
     plan: hero => getPlan(hero, hero.stages),
+    /** True when the browser kept it and the Match App can read it. */
     save(hero, order) {
       plans[hero.id] = order.filter(name => I.has(name));
-      write(QUEUE, plans);
+      return write(QUEUE, plans);
     },
     // The build as the Build tab shows it: what you are still changing there, else the saved one.
     current(hero) { return window.CompanionBuildPlanner?.draft(hero.id) ?? this.plan(hero); },
@@ -13539,6 +13547,7 @@ window.ShopFilters = {
       else { this.save(hero, placeInOrder(this.plan(hero),name,tier)); planner?.setDraft(hero.id); }
       return true;
     },
+    notKept,
     command: (...args) => command(...args),
     bonus: order => planBonus(order),
     quickBuild: openQuickBuild,
@@ -13713,19 +13722,18 @@ window.ShopFilters = {
       // Switching builds always offers Undo, and an unsaved change on the Build tab comes back with it.
       function use(items,name) {
         const before = window.CompanionQuickBuy.plan(hero), draft = P.draft(hero.id);
-        const put = (order,unsaved) => { window.CompanionQuickBuy.save(hero,order); P.setDraft(hero.id,unsaved); window.CompanionBuildPage?.render(); };
-        put(items); d.close();
-        window.dcToast?.({title:'Using '+name,action:{label:'Undo',run:() => put(before,draft)}});
+        const put = (order,unsaved) => { const kept = window.CompanionQuickBuy.save(hero,order); P.setDraft(hero.id,unsaved); window.CompanionBuildPage?.render(); return kept; };
+        const kept = put(items); d.close();
+        window.dcToast?.({title:'Using '+name,...(kept ? {} : notKept),action:{label:'Undo',run:() => put(before,draft)}});
       }
       const make = () => {
         const {items} = P.quickBuild(hero,{style:pick.style,needs:pick.needs});
         const name = P.quickName(pick.style,pick.needs,team);
-        P.saveBuild(hero.id,name,items);
-        return {items,name};
+        return {items,name,kept:P.saveBuild(hero.id,name,items)};
       };
       footer.append(
         command('Cancel',() => d.close()),
-        command('Save only',() => { const {name} = make(); d.close(); window.CompanionBuildPage?.render(); window.dcToast?.({title:'Saved '+name}); }),
+        command('Save only',() => { const {name,kept} = make(); d.close(); window.CompanionBuildPage?.render(); window.dcToast?.(kept ? {title:'Saved '+name} : {title:name,...notKept}); }),
         command('Save and use',() => { const {items,name} = make(); use(items,name); },'','',true));
     },opener);
   }
@@ -13762,7 +13770,7 @@ window.ShopFilters = {
     if (qb && planner) {
       root.append(planner.render({
         hero, plan: qb.plan(hero), command: qb.command, bonus: qb.bonus, fresh: fresh === hero.id,
-        apply(order) { qb.save(hero, order); render(); const bar = host()?.querySelector('.mb-link'); bar?.classList.add('is-new'); bar?.querySelector('a')?.focus({ preventScroll: true }); bar?.scrollIntoView({ block: 'nearest' }); }
+        apply(order) { if (!qb.save(hero, order)) window.dcToast?.({ title: 'Not sent to the Match App', ...qb.notKept }); render(); const bar = host()?.querySelector('.mb-link'); bar?.classList.add('is-new'); bar?.querySelector('a')?.focus({ preventScroll: true }); bar?.scrollIntoView({ block: 'nearest' }); }
       }));
     } else root.append(node('p', 'muted', 'The planner did not load.'));
     fresh = '';
