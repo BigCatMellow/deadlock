@@ -2666,7 +2666,7 @@ for(const id of ['draftHero','trackHero','offer1','offer2','offer3','resetOffers
 for(const [id,url] of Object.entries(profileReleaseArt))artAdd('profile:'+id,url);
 applyTheme();persist();route();refreshArtPreviews();
 // Watch only newly inserted artwork nodes; never rerender the app or reset its state.
-document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new MutationObserver(records=>{if(records.some(r=>r.addedNodes.length))artRefresh()});artObserver.observe(document.body,{childList:true,subtree:true});document.getElementById('artToggle').onclick=()=>artSet(!artOn);document.getElementById('artRetry').onclick=()=>{artFailures.clear();artCatalogReady=false;document.querySelectorAll('img[data-art]').forEach(el=>delete el.dataset.artSignature);if(!artOn)artSet(true);else{artRefresh();loadArt()}};document.getElementById('artPack').onclick=saveArtPack;artSet(artOn);
+document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new MutationObserver(records=>{if(records.some(r=>r.addedNodes.length))artRefresh()});artObserver.observe(document.body,{childList:true,subtree:true});document.getElementById('artToggle').onclick=()=>artSet(!artOn);document.getElementById('artRetry').onclick=()=>{artFailures.clear();document.querySelectorAll('img[data-art]').forEach(el=>delete el.dataset.artSignature);if(!artOn)artSet(true);else{artRefresh();loadArt()}};document.getElementById('artPack').onclick=saveArtPack;artSet(artOn);
 </script>
 <!-- fx layers (additive; see AGENTS.md). Injected nodes carry data-fx and are stripped from offline copies. -->
 <script src="fx/scene.js" data-fx-src></script><script src="fx/motion.js" data-fx-src></script>
