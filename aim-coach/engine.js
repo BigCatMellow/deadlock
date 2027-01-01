@@ -66,7 +66,11 @@ window.E = (() => {
     const lo = [t.p[0], t.p[1] + t.r, t.p[2]], hi = [t.p[0], t.p[1] + t.bh - t.r, t.p[2]], [db, sb] = segSeg(a, b, lo, hi);
     return db <= (t.r + 0.04) ** 2 ? ['body', sb] : null;
   }
-  const rayHit = t => hitSeg(t, [0, 0, 0], addv([0, 0, 0], B.f, 200));
+  // The game's soul orbs: shots do nothing for the first 0.65 s, then it lights up and can be hit for 0.70 s. Measured in the real
+  // game (trainer/AGENTS.md, "An orb on demand"). Orbs without `open` can be hit straight away.
+  const ORB = { open: 0.65, life: 1.35 };
+  const waiting = t => !!t.open && R.c - t.born < t.open;
+  const rayHit = t => !waiting(t) && hitSeg(t, [0, 0, 0], addv([0, 0, 0], B.f, 200));
   function angTo(t) { const P = aimPt(t), l = len(P); return Math.acos(clamp(dot(P, B.f) / l, -1, 1)) * R2D; }
   const angR = t => Math.atan((t.kind === 'orb' ? t.r : t.r * 1.1) / Math.max(0.5, len(aimPt(t)))) * R2D;
   function local(t) { const c = cam3(aimPt(t)); return [Math.atan2(c[0], c[2]) * R2D, Math.atan2(c[1], c[2]) * R2D]; }
@@ -191,10 +195,31 @@ window.E = (() => {
   const def = (id, o) => { SC[id] = Object.assign({ id }, o); };
   const add = t => { R.targets.push(t); return t; };
 
-  def('orbs', { name: 'Soul orbs', cat: 'Precision', type: 'click', count: 25, icon: 'orbs', desc: 'Orbs pop up and float away. Secure each one before it fades.',
+  def('orbs', { name: 'Soul orbs', cat: 'Precision', type: 'click', count: 25, icon: 'orbs', desc: 'Flick practice: these orbs can be hit straight away. For the real window, play Orb timing.',
     spawn() { add(mkOrb(relYaw(6, Math.min(40, maxFlick())), rand(9, 18))); },
     init() { this.spawn(); }, kill() { this.spawn(); },
     tick(R, dt) { for (const t of R.targets) { t.v[1] -= 1.6 * dt; t.p = addv(t.p, t.v, dt); } } });
+
+  // Teaches when to shoot, not only where: one orb at a time with the game's own window. A ring closes on the first half of them
+  // and is full when the orb lights up; the rest have none, as in the game. free: its numbers mean something else than a flick drill's.
+  def('orbtime', { name: 'Orb timing', cat: 'Timing', type: 'click', count: 20, icon: 'orbs', free: 1, fixed: 1, desc: 'The real orb window. Get on the orb while it is dim, and shoot the moment it lights up. You have 0.7 seconds. A ring shows the timing for the first half.',
+    init(R) { R.next = 0.6; R.timing = { n: 0, hit: 0, clean: 0, early: 0, slow: 0, missed: 0, sum: 0 }; },
+    tick(R, dt) {
+      if (!R.targets.length && R.c >= R.next) { const t = add(mkOrb(relYaw(4, 26), rand(9, 18), Object.assign({ ring: R.timing.n < R.count / 2 }, ORB))); newSeg(); t.born = R.c; R.timing.n++; }
+      for (const t of R.targets) { t.v[1] -= 1.6 * dt; t.p = addv(t.p, t.v, dt); }
+    },
+    kill(R) { R.next = R.c + rand(0.4, 1.5); } });
+  function say(t, str, good) { fx.push({ k: 'say', d: t.p.slice(), c: now(), str, good }); }
+  // How an orb of the timing drill ended. shotAt: when the winning shot was fired, or null if it got away.
+  function timed(t, shotAt) {
+    const T = R.timing; if (!T || !t.open) return;
+    if (shotAt != null) {
+      const late = Math.max(0, shotAt - t.born - t.open); T.hit++; T.sum += late;
+      if (t.early) { T.early++; say(t, 'Hit, but you started too early', false); } else { T.clean++; say(t, `${late.toFixed(2)} s`, true); }
+    } else if (t.tries) { T.missed++; say(t, 'Missed', false); }
+    else if (t.early) { T.early++; say(t, 'Too early', false); }
+    else { T.slow++; say(t, 'Too slow', false); }
+  }
 
   def('peek', { name: 'Peek flicks', cat: 'Flicking', type: 'click', count: 20, icon: 'duel', desc: 'Enemy heroes step out 15° to 60° away. Drop them before they step back. Heads count more.',
     spawn() { const d = rand(12, 22); add(mkHero(relYaw(15, maxFlick()), d, { dist: d, hp: gunShotDmg() * 3, max: gunShotDmg() * 3, life: 2.6 })); },
@@ -235,7 +260,7 @@ window.E = (() => {
     init() { for (let i = 0; i < 3; i++) this.spawn(); }, kill() { this.spawn(); },
     tick(R, dt) { for (const t of R.targets) strafe(t, dt, { range: 10, speed: t.mv * 0.6 }); } });
 
-  def('lane', { name: 'Orb lane', cat: 'Precision', type: 'click', dur: 40, icon: 'lane', desc: 'Troopers fight in front of you. When one dies, its soul orb pops: shoot it fast. Landing the last hit yourself is a bonus.',
+  def('lane', { name: 'Orb lane', cat: 'Precision', type: 'click', dur: 40, icon: 'lane', desc: 'Troopers fight in front of you. When one dies, its soul orb pops: shoot it as soon as it lights up. Landing the last hit yourself is a bonus.',
     init(R) { R.lane = { next: 0.5, secured: 0, lost: 0, last: 0 }; },
     tick(R, dt) {
       const L = R.lane;
@@ -250,7 +275,7 @@ window.E = (() => {
       }
     },
     killed(R, t) { if (t.kind === 'troop') { R.lane.last++; popOrb(t, true); } } });
-  function popOrb(t, mine) { const o = add(mkOrb(yawOfP(t.p), Math.hypot(t.p[0], t.p[2]), { color: mine ? '#8fd694' : '#f0a35c', life: 1.7 })); o.p = [t.p[0], t.p[1] + 1.2, t.p[2]]; o.lane = 1; newSegFor(o); }
+  function popOrb(t, mine) { const o = add(mkOrb(yawOfP(t.p), Math.hypot(t.p[0], t.p[2]), { color: mine ? '#8fd694' : '#f0a35c', ...ORB })); o.p = [t.p[0], t.p[1] + 1.2, t.p[2]]; o.lane = 1; newSegFor(o); }
 
   // Paper heroes on three rails with soul orbs drifting between them. Mixed targets, so it does not feed the sens tuner or the habits.
   def('range', { name: 'Shooting range', cat: 'Warm-up', type: 'click', dur: 45, icon: 'aim', free: 1, desc: 'Paper heroes slide, hop and dash on rails while soul orbs float past. Shoot anything you like.',
@@ -274,6 +299,7 @@ window.E = (() => {
 
   function start(id, p) {
     const d = SC[id];
+    if (d.fixed) p = Object.assign({}, p, { adaptive: false });
     p = Object.assign({ size: 1, speed: 1, adaptive: false, sensMult: 1, distMul: 1, vary: false }, p || {});
     cam.yaw = 0; cam.pitch = 0; lastYaw = 0; down = false;
     const g = S.gun || { dmg: 20, pellets: 1, cycle: 0.2, burst: 1, ibt: 0, speed: 600, grav: 0.5, spread: 0.3, crit: 1.6, critEnd: 1.6, fs: 20, fe: 50, fscale: 0.3, pen: 0.2, pdecay: 2 };
@@ -293,7 +319,7 @@ window.E = (() => {
     const dist = angBetween(s.yaw, s.pitch, ty, tp);
     let dirErr = null;
     if (s.early && dist > 6) { const ve = [(s.early.yaw - s.yaw) * cs, s.early.pitch - s.pitch], le = Math.hypot(ve[0], ve[1]); if (le > 0) dirErr = Math.acos(clamp((ve[0] * v0[0] + ve[1] * v0[1]) / (le * L), -1, 1)) * R2D; }
-    const start = Math.max(s.c, t.born), fc = Math.max(b.fc, start);
+    const start = Math.max(s.c, t.born + (t.open || 0)), fc = Math.max(b.fc, start);
     R.recs.push({ c: R.c, mt: fc - start, rt: s.onset != null ? Math.max(0, s.onset - start) : null, d: dist, w: 2 * ar, path: s.path, os: clamp((pj - 1) * 100, -100, 150), lat: clamp(lat, 0, 150),
       subs: Math.max(0, s.subs - 1), miss: s.miss, ang: Math.atan2(v0[1], v0[0]) * R2D, nd: s.nd, big: L > 8, dwell: b.enter != null ? Math.max(0, b.fc - b.enter) : 0, pass: s.pass, dirErr, cspd: b.spd,
       tr: { p: s.tr, t: [+(ty - s.yaw).toFixed(2), +(tp - s.pitch).toFixed(2)], r: +ar.toFixed(2), e: s.prim ? [+(s.prim.yaw - s.yaw).toFixed(2), +(s.prim.pitch - s.pitch).toFixed(2)] : null }, travel: R.c - b.fc });
@@ -323,6 +349,7 @@ window.E = (() => {
     if (!R.hitIds.has(b.id)) { R.hitIds.add(b.id); R.shotHit++; }
     if (!t.acq && !t.noAcq) acquire(t, b);
     t.hp -= dmg;
+    if (t.hp <= 0) timed(t, b.fc);
     fx.push({ k: part === 'head' ? 'hs' : 'hit', c: now(), n: Math.round(dmg), d: b.p.slice() });
     hitSound(part === 'head', b.id);
     if (t.hp <= 0 && R.targets.includes(t)) killT(t);
@@ -353,8 +380,14 @@ window.E = (() => {
     }
     f.pen = Math.min(1, f.pen + (g.pen || 0));
     shotSound();
-    if (!inside) { // a shot fired with nothing under the crosshair: record how close it was
-      let near = 1e9; for (const t of R.targets) if (!t.noAcq) near = Math.min(near, angTo(t) / angR(t));
+    // Shots near an orb count as too early when the bullet gets there before it lights up.
+    let held = false;
+    for (const t of R.targets) if (t.open) {
+      const near = angTo(t) < Math.max(3, 3 * angR(t)), early = R.c + len(t.p) / g.speed < t.born + t.open;
+      if (near && early) { t.early = (t.early || 0) + 1; held = true; } else if (!early) t.tries = (t.tries || 0) + 1;
+    }
+    if (!inside && !held) { // a shot fired with nothing under the crosshair: record how close it was
+      let near = 1e9; for (const t of R.targets) if (!t.noAcq && !waiting(t)) near = Math.min(near, angTo(t) / angR(t));
       if (near < 1e9) { R.seg.nd.push(near); R.seg.miss++; }
     }
     if (g.burst > 1) { f.burst = f.burst > 0 ? f.burst - 1 : g.burst - 1; f.next = R.c + (f.burst > 0 ? Math.max(0.03, g.ibt) : g.cycle); }
@@ -371,7 +404,7 @@ window.E = (() => {
     for (const b of R.bul.slice()) {
       const a = b.p, nb = addv(a, b.v, dt); b.v = [b.v[0], b.v[1] - grav * dt, b.v[2]];
       let best = null;
-      for (const t of R.targets) { const h = hitSeg(t, a, nb); if (h && (!best || h[1] < best[2])) best = [t, h[0], h[1]]; }
+      for (const t of R.targets) { const h = !waiting(t) && hitSeg(t, a, nb); if (h && (!best || h[1] < best[2])) best = [t, h[0], h[1]]; }
       const step = len(sub(nb, a)), go = sub(nb, a);
       for (const t of R.targets) if (!best) punch(t, a, go, 1); else if (t === best[0]) punch(t, a, go, 1e3); else punch(t, a, go, best[2]);
       if (best) {
@@ -409,7 +442,7 @@ window.E = (() => {
   function checkEnd() { if (R && R.count && R.kills.length + R.to >= R.count) end(); }
   function end() {
     if (!R) return;
-    const out = { id: R.d.id, p: R.p, c: R.c, recs: R.recs, kills: R.kills, hits: R.kills.length, miss: R.miss, shots: R.shots, shotHit: R.shotHit, pelHit: R.pelHit, pelHead: R.pelHead, dmg: R.dmg, to: R.to, fs: R.fs, tk: R.tk, gunDps: R.g.dps || 0, lane: R.lane || null };
+    const out = { id: R.d.id, p: R.p, c: R.c, recs: R.recs, kills: R.kills, hits: R.kills.length, miss: R.miss, shots: R.shots, shotHit: R.shotHit, pelHit: R.pelHit, pelHead: R.pelHead, dmg: R.dmg, to: R.to, fs: R.fs, tk: R.tk, gunDps: R.g.dps || 0, lane: R.lane || null, timing: R.timing || null };
     R = null; fx = []; down = false;
     hooks.done && hooks.done(out);
   }
@@ -439,6 +472,7 @@ window.E = (() => {
     for (const t of R.targets.slice()) {
       if (t.life && R.c - t.born > t.life) {
         R.targets.splice(R.targets.indexOf(t), 1);
+        timed(t, null);
         if (!t.noAcq) {
           if (!t.acq && !t.lane) R.recs.push({ c: R.c, mt: t.life, rt: null, d: angBetween(s.yaw, s.pitch, yawOfP(aimPt(t)), pitchOfP(aimPt(t))), w: 2 * angR(t), path: s.path, os: 0, lat: 0, subs: 0, miss: s.miss, ang: 0, nd: s.nd, fail: 1, dwell: null, pass: s.pass, dirErr: null, cspd: null });
           if (t.lane) R.lane.lost++; else R.to++;
@@ -521,7 +555,15 @@ window.E = (() => {
   }
   function drawOrb(t) {
     const s = proj(t.p); if (!s) return;
-    const r = t.r * F / s[2], fade = t.life ? clamp(1 - (R.c - t.born) / t.life, 0.25, 1) : 1;
+    const r = t.r * F / s[2];
+    if (waiting(t)) { // dim: shots do nothing yet
+      const left = 1 - (R.c - t.born) / t.open;
+      ctx.globalAlpha = R.pre > 0 ? 0.3 : 0.75; ctx.fillStyle = t.color + '66'; ctx.beginPath(); ctx.arc(s[0], s[1], r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = t.color; ctx.lineWidth = Math.max(1, r * 0.2); ctx.stroke();
+      if (t.ring) { ctx.globalAlpha = 0.9; ctx.strokeStyle = '#f1e4c8'; ctx.lineWidth = 2 * dpr; ctx.beginPath(); ctx.arc(s[0], s[1], r * (1 + 2.6 * left), 0, Math.PI * 2); ctx.stroke(); }
+      ctx.globalAlpha = 1; return;
+    }
+    const fade = t.open ? 1 : t.life ? clamp(1 - (R.c - t.born) / t.life, 0.25, 1) : 1;
     const g = ctx.createRadialGradient(s[0], s[1], r * 0.2, s[0], s[1], r * 2.4);
     g.addColorStop(0, t.color); g.addColorStop(0.42, t.color + 'aa'); g.addColorStop(1, t.color + '00');
     ctx.globalAlpha = fade * (R.pre > 0 ? 0.4 : 1);
@@ -557,9 +599,10 @@ window.E = (() => {
       if (R.pre > 0) text('Ready', W2, H2 - 70 * dpr, 40, '#f1e4c8', 1);
       if (R.lane) text(`Souls ${R.lane.secured}  ·  lost ${R.lane.lost}`, 30 * dpr, H - 40 * dpr, 18, '#bca477', 1, 'left');
     }
-    fx = fx.filter(f => t - f.c < (f.k === 'pop' ? 0.25 : f.k === 'fall' ? 0.35 : 0.6));
+    fx = fx.filter(f => t - f.c < (f.k === 'pop' ? 0.25 : f.k === 'fall' ? 0.35 : f.k === 'say' ? 0.9 : 0.6));
     for (const f of fx) {
       if (f.k === 'fall') continue;
+      if (f.k === 'say') { const s = proj(f.d); if (s) { ctx.globalAlpha = clamp((0.9 - t + f.c) * 4, 0, 1); text(f.str, s[0], s[1] + 46 * dpr, 24, f.good ? '#8fd694' : '#f0a35c', 1); ctx.globalAlpha = 1; } continue; }
       const k = (t - f.c) / (f.k === 'pop' ? 0.25 : 0.6);
       if (f.k === 'pop') { const s = proj(f.d); if (!s) continue; ctx.strokeStyle = f.col; ctx.globalAlpha = 1 - k; ctx.lineWidth = 2 * dpr; ctx.beginPath(); ctx.arc(s[0], s[1], f.r * F / s[2] * (1 + k * 1.6), 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1; }
       else {

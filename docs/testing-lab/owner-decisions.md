@@ -6,6 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2027-01-01 | Aim trainer: orb timing | Teach the moment to shoot an orb, not only the aim: in the game you only have a second or so. New drill Orb timing with the real window, also in Orb lane and once in every session. Pending James's try-out | `aim-coach/engine.js`, `aim-coach/app.js`, `tests/aim_orb_timing_check.py` |
 | 2027-01-01 | Practice app: no "See the popups" | It was only for testing, so it is not in the menu. The screen stays in the code for the in-game test | `trainer/scripts/practices.ps1` |
 | 2027-01-01 | Practice app: hero at the top | The hero is as big as the space allows, with the name centred under them, in every window shape. Never a small figure in an empty corner | `trainer/app/app.css` |
 | 2027-01-01 | Window shapes | In tall and squarish windows (up to 4:3) the hero fills the space and the name is centred under them, never a small figure with empty space beside it. Nothing slides sideways or runs into the gun labels | `src/features/hero-poster.css`, `tests/window_shapes_check.py` |
