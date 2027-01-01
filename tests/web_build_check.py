@@ -221,6 +221,27 @@ with sync_playwright() as p:
     page.wait_for_function("tracks.home?.currentTime > .1", timeout=8000)
     check(page.locator(".dc-home-music").count() == 0, "no Play music button on Home (owner decision)")
     ctx.close()
+
+    # On a hero's page the shop's pictures come in early, before the shop is opened. Not with data saver on.
+    for saver in (False, True):
+        ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+        ctx.route(re.compile(r"^https?://(?!127\.0\.0\.1)"), lambda r: r.abort())
+        if saver:
+            ctx.add_init_script("Object.defineProperty(Navigator.prototype, 'connection', {get: () => ({saveData: true, effectiveType: '4g'})})")
+        page = ctx.new_page()
+        asked = set()
+        page.on("requestfinished", lambda r: asked.add(r.url.split("/dist/web/")[-1]))
+        page.goto(BASE + "/dist/web/#hero/vindicta/abilities", wait_until="load")
+        want = set(page.evaluate("Object.entries(artEmbedded).filter(([k, v]) => /^(item|shop):/.test(k) && v.startsWith('art/')).map(([, v]) => v)"))
+        for _ in range(8 if saver else 60):
+            if want <= asked:
+                break
+            page.wait_for_timeout(500)
+        if saver:
+            check(len(want & asked) < len(want) / 2, f"data saver: the shop's pictures wait until it opens ({len(want & asked)} of {len(want)})")
+        else:
+            check(len(want) > 150 and want <= asked, f"a hero's page brings in the shop's pictures early ({len(want & asked)} of {len(want)})")
+        ctx.close()
     browser.close()
 server.shutdown()
 
