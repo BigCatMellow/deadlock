@@ -45,14 +45,14 @@ with sync_playwright() as p:
             page.locator("#heroActive .lab-filter-chip").first.click()
             expect(page.locator("#heroActive .lab-filter-chip")).to_have_count(0)
             page.evaluate("go('items')")
-            need=page.locator(".lab-need[data-purpose=antiheal]")
-            expect(need).to_be_enabled()
-            need.click()
-            expect(need).to_have_attribute("aria-pressed","true")
-            expect(page.locator("#itemGrid .lab-item-effect").first).to_be_visible()
-            expect(page.locator("#labItemActive .lab-filter-chip")).to_contain_text("Anti-heal")
-            page.locator("#labItemActive .lab-filter-chip").click()
-            expect(need).to_have_attribute("aria-pressed","false")
+            menu=page.locator("#items .bs-menu[data-menu=disruption]")
+            menu.locator(".bs-filter").click()
+            menu.locator(".bs-tick",has_text="Anti-Healing").click()
+            page.keyboard.press("Escape")
+            chip=page.locator("#items .bs-active .bs-chip").first
+            expect(chip).to_contain_text("Anti-Healing")
+            chip.click()
+            expect(page.locator("#items .bs-active .bs-chip")).to_have_count(0)
             if width<760:
                 # Phone bar is Home, Heroes, Items, Team, More (owner decision 2026-12-14); Search is in More.
                 labels=page.locator(".ux-mobile-nav > :not([hidden]):not(.paper-slip)").evaluate_all("els=>els.map(e=>e.textContent.replace(/[^A-Za-z]/g,''))")

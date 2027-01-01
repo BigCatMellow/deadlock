@@ -73,7 +73,7 @@ def main():
                             elif route=="hero/wraith/planner":
                                 page.evaluate("CompanionThreats.setTeam(['haze','warden','abrams']);companionMatchData.set({}, {})")
                             elif route=="items":
-                                page.locator("#itemFilterToggle").wait_for()
+                                page.locator("#items .bs-filter >> nth=0").wait_for()
                             page.wait_for_function(
                                 "id => document.querySelector('.page:not([hidden])')?.id === id",
                                 arg=expected,

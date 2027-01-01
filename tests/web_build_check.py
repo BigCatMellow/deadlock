@@ -147,8 +147,8 @@ with sync_playwright() as p:
                 Math.abs(art.left - frame.left - mat.clientLeft) < 1 &&
                 Math.abs(art.top - frame.top - mat.clientTop) < 1 &&
                 getComputedStyle(image).objectFit === 'cover' &&
-                name.top > art.top && name.top < art.bottom;
-        }"""), f"item art fills the square behind the overlapping nameplate at {width}px")
+                Math.abs(name.top - art.bottom) < 1; // the name is under the picture, as in the game
+        }"""), f"item art fills the square above its name at {width}px")
     page.set_viewport_size({"width": 390, "height": 844})
 
     shop = json.loads((ROOT / "docs/wiki/art/game/shop-items/manifest.json").read_text(encoding="utf-8"))["assets"]

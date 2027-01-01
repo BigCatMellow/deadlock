@@ -69,9 +69,6 @@
     cleanExtras(raw.extras,heroExists,itemExists);
     return validate(raw.core);
   }
-  function shopGroups(list){
-    return [1,2,3,4,5].map(tier=>({tier,columns:['Orange','Green','Purple'].map(color=>({color,items:list.filter(i=>i.tier===tier&&i.color===color)}))}));
-  }
   // Match curated item tags, not inferred numerical stats or hero recommendations.
   const shopPurposeOptions=[
     ['','Any purpose',/.*/],
@@ -93,15 +90,13 @@
     ['melee','Melee',/\bmelee\b/i],
     ['economy','Farming / scaling',/\b(?:farm|economy|scaling)\b/i]
   ];
-  // Need-only purposes (Filter by need, not the Filters dialog): "More damage" covers gun and spirit damage.
+  // Need-only purposes (Quick build): "More damage" covers gun and spirit damage.
   const needPurposes=[['damage','More damage',/\b(?:weapon damage|bullet damage|headshot|burst|area damage|spirit on hit)\b|\bfire rate\b(?! reduction)|\bspirit (?:damage|power)\b(?! reduction)/i]];
   function shopMatches(item,{color='',tier='',purpose=''}={}){
     const option=shopPurposeOptions.find(([id])=>id===purpose)||needPurposes.find(([id])=>id===purpose);
     return (!color||item.color===color)&&(!tier||item.tier===Number(tier))&&Boolean(option?.[2].test(item.tags||''));
   }
-  // A lower-level choice is available only if the current item data contains a match.
-  const shopAvailable=(list,filters)=>list.some(i=>shopMatches(i,filters));
-  if(typeof module==='object'&&module.exports){module.exports={cleanExtras,backupEnvelope,backupCore,shopGroups,shopMatches,shopPurposeOptions,shopAvailable};return}
+  if(typeof module==='object'&&module.exports){module.exports={cleanExtras,backupEnvelope,backupCore,shopMatches,shopPurposeOptions};return}
   const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;n.dataset.fx='ux';return n};
   const button=(txt,fn,cls='')=>{const b=el('button',cls,txt);b.type='button';b.onclick=fn;return b};
   const byId=id=>document.getElementById(id);
@@ -366,78 +361,22 @@
   ux.renderWeaponMode=()=>{renderHeroes();ux.syncRosterMode()};
   byId('filterToggle').onclick=()=>openFilters(byId('filterToggle'));
   byId('heroGrid')&&new MutationObserver(()=>ux.syncRosterMode()).observe(byId('heroGrid'),{childList:true});
-  // Shop board: search and build-purpose filters share the same result set.
-  const itemColor=byId('itemColor'),itemTier=byId('itemTier');
-  let itemPurpose='';
-  const itemFilter=button('Filters',()=>openItemFilters(),'ux-item-filter');
-  itemFilter.id='itemFilterToggle';itemFilter.setAttribute('aria-haspopup','dialog');
-  itemColor.classList.add('ux-hidden');itemTier.classList.add('ux-hidden');byId('clearItems').classList.add('ux-hidden');
-  byId('itemSearch').after(itemFilter);
-  const itemActive=el('div','ux-active lab-active-filters');itemActive.id='labItemActive';
-  itemActive.hidden=true;itemFilter.closest('.filters').after(itemActive);
-  const needsBar=el('div','lab-needs');needsBar.setAttribute('role','group');needsBar.setAttribute('aria-label','Find items by need');
-  needsBar.append(el('span','lab-kicker','Filter by need'));
-  const needButtons=[];
-  for(const [id,label,glyph] of ux.needs){
-    const b=ux.needButton(id,label,glyph,()=>{
-      itemPurpose=itemPurpose===id?'':id;
-      renderItems();
-    });
-    needButtons.push(b);needsBar.append(b);
+  // Items: the shop of the Build tab as a page (build-shop.js), without a hero (owner request 2026-12-31).
+  // Its pages and filter row replace Filter by need and the Filters dialog.
+  const itemShop={tab:'all',ticked:[],counters:false};
+  const itemSearch=byId('itemSearch'),itemGrid=byId('itemGrid');
+  const itemFront=window.CompanionBuildShop.create({saved:itemShop,search:itemSearch,draw:()=>renderItems()});
+  {
+    const sticky=document.querySelector('#items .stickyfilters');
+    for(const id of ['itemColor','itemTier','clearItems'])byId(id).classList.add('ux-hidden');
+    itemSearch.classList.add('bs-search');itemSearch.placeholder='Search items';
+    sticky.before(itemFront.root);sticky.prepend(itemFront.bar);
+    itemGrid.className='ux-shop bp-shop';
+    itemFront.page.append(sticky,itemFront.active,itemGrid);
+    itemFront.point(itemGrid,name=>window.CompanionItemConnections?.relations(name));
   }
-  itemFilter.closest('.stickyfilters').after(needsBar);
-  const problemContext=el('div','lab-item-context');
-  problemContext.setAttribute('role','status');problemContext.hidden=true;
-  needsBar.after(problemContext);
-  const clearItems=byId('clearItems'),originalClearItems=clearItems.onclick;
-  clearItems.onclick=()=>{itemPurpose='';originalClearItems()};
-  const itemResults=(filters,q=byId('itemSearch').value.trim())=>items.filter(i=>shopMatches(i,filters)&&matches(q,itemText(i)));
-  const FILTER_ICONS={weapon:'learn-bullet',spirit:'learn-spirit',cooldown:'learn-cooldown',range:'learn-duration',healing:'learn-heal',lifesteal:'learn-lifesteal',survival:'learn-health',defense:'learn-bullet-resist',mobility:'learn-stamina',control:'learn-stun',shred:'shred',cleanse:'learn-cleanse',melee:'learn-melee'};
-  const CATEGORY_ICONS={Orange:'learn-bullet',Green:'learn-health',Purple:'learn-spirit'};
-  const itemColorOptions=[['','All categories'],['Orange','Weapon'],['Green','Vitality'],['Purple','Spirit']];
-  const itemTierOptions=[['','All tiers'],['1','Tier 1'],['2','Tier 2'],['3','Tier 3'],['4','Tier 4'],['5','Brawl legendary']];
-  function openItemFilters(){
-    window.CompanionItemTips?.hide();
-    modal('item-filters','Item filters',(body,footer,d)=>{
-      let color=itemColor.value,tier=itemTier.value,purpose=itemPurpose;
-      // Like the hero filters: each choice applies at once; the button just closes.
-      const apply=button('',()=>d.close(),'primary');
-      const updateCount=()=>{apply.textContent='Show '+itemResults({color,tier,purpose}).length+' items'};
-      const tierAvailable=v=>!v||shopAvailable(items,{color,tier:v});
-      const purposeAvailable=v=>!v||shopAvailable(items,{color,tier,purpose:v});
-      function group(label,entries,get,set,available=()=>true){
-        body.append(el('h3','',label));
-        const g=el('div','ux-segments ux-item-filter-options');g.setAttribute('role','group');g.setAttribute('aria-label',label);
-        for(const [v,title] of entries){
-          const b=button(title,()=>{set(v);syncFilters()});
-          b.dataset.value=v;
-          // Every choice with a matching game icon gets one, so no row is half iconed.
-          const key=label==='Build purpose'?(FILTER_ICONS[v]||v):label==='Category'?CATEGORY_ICONS[v]:'';
-          const glyph=key&&window.CompanionNativeUI?.icon(key,'native-filter-glyph');
-          if(glyph)b.prepend(glyph);
-          g.append(b);
-        }
-        const refresh=()=>[...g.children].forEach(b=>{
-          b.disabled=!available(b.dataset.value);
-          b.setAttribute('aria-pressed',String(b.dataset.value===get()));
-          b.title=b.disabled?'No matching items for the selected filters':'';
-        });
-        body.append(g);return refresh;
-      }
-      const syncColor=group('Category',itemColorOptions,()=>color,v=>color=v);
-      const syncTier=group('Tier',itemTierOptions,()=>tier,v=>tier=v,tierAvailable);
-      
-      const syncPurpose=group('Build purpose',shopPurposeOptions.map(([id,label])=>[id,label]),()=>purpose,v=>purpose=v,purposeAvailable);
-      function syncFilters(){
-        if(!tierAvailable(tier))tier='';
-        if(!purposeAvailable(purpose))purpose='';
-        syncColor();syncTier();syncPurpose();updateCount();
-        if(itemColor.value!==color||itemTier.value!==tier||itemPurpose!==purpose){itemColor.value=color;itemTier.value=tier;itemPurpose=purpose;renderItems()}
-      }
-      footer.append(button('Reset',()=>{color='';tier='';purpose='';syncFilters()}),apply);
-      syncFilters();
-    },itemFilter)
-  }
+  const clearItemFilters=()=>{itemSearch.value='';itemFront.all();renderItems()};
+  byId('clearItems').onclick=clearItemFilters;
   ux.shopTile=item=>{
     const tier=item.tier===5?'Brawl legendary':'Tier '+item.tier;
     const tile=el('button','ux-shop-tile');
@@ -448,57 +387,17 @@
       (item.tier===5?'L':'T'+item.tier)+'</span></span><span class="ux-shop-name">'+esc(item.name)+'</span>';
     return tile;
   };
-  // The Items tab shop: one section per tier, Weapon / Vitality / Spirit columns of shop tiles.
-  // Shared with the Build Planner; tile(item) can decorate each tile.
-  ux.shopGrid=(grid,visible,tile=ux.shopTile)=>{
-    grid.replaceChildren();
-    for(const group of shopGroups(visible).filter(g=>g.columns.some(column=>column.items.length))){
-      const section=el('section','ux-shop-tier');const tierHead=el('div','lab-tier-head');
-      tierHead.append(el('h2','',group.tier===5?'Street Brawl legendary':'Tier '+group.tier));
-      if(group.tier>=1&&group.tier<=4)tierHead.append(el('span','lab-tier-cost',[800,1600,3200,6400][group.tier-1].toLocaleString()+' souls'));
-      section.append(tierHead);const row=el('div','ux-shop-row');section.append(row);
-      for(const column of group.columns){const i=colors.indexOf(column.color),col=el('div','ux-shop-col');col.dataset.color=column.color;col.style.setProperty('--ux-color','var(--'+column.color.toLowerCase()+')');col.append(el('h3','',cats[i]));const tiles=el('div','ux-shop-items');
-        for(const item of column.items)tiles.append(tile(item));
-        if(!column.items.length)tiles.append(el('span','muted small','No items'));col.append(tiles);row.append(col)
-      }
-      grid.append(section)
-    }
-    return grid;
-  };
   ux.renderItems=()=>{
-    const q=byId('itemSearch').value.trim(),c=byId('itemColor').value,t=byId('itemTier').value;
-    const grid=byId('itemGrid');grid.classList.add('ux-shop');grid.dataset.color=c||'';
-    const visible=itemResults({color:c,tier:t,purpose:itemPurpose},q);
+    const q=itemSearch.value.trim();
+    const visible=items.filter(i=>itemFront.shows(i)&&matches(q,itemText(i)));
     byId('itemCount').textContent=visible.length+' of '+items.length;
-    const activeCount=Number(Boolean(c))+Number(Boolean(t))+Number(Boolean(itemPurpose));
-    itemFilter.textContent='Filters'+(activeCount?' ('+activeCount+')':'');
-    itemActive.replaceChildren();itemActive.hidden=!activeCount;
-    const selections=[
-      [c,itemColorOptions.find(([v])=>v===c)?.[1],()=>{itemColor.value=''}],
-      [t,itemTierOptions.find(([v])=>v===t)?.[1],()=>{itemTier.value=''}],
-      [itemPurpose,shopPurposeOptions.find(([v])=>v===itemPurpose)?.[1],()=>{itemPurpose=''}]
-    ];
-    for(const [value,label,remove] of selections)if(value){
-      const chip=button(label+' ×',()=>{remove();renderItems();itemFilter.focus({preventScroll:true})},'lab-filter-chip');
-      chip.setAttribute('aria-label','Remove filter: '+label);itemActive.append(chip);
-    }
-    if(activeCount>1)itemActive.append(button('Reset filters',()=>{itemColor.value='';itemTier.value='';itemPurpose='';renderItems();itemFilter.focus({preventScroll:true})},'lab-filter-reset'));
-    for(const b of needButtons){
-      const id=b.dataset.purpose;
-      b.setAttribute('aria-pressed',String(itemPurpose===id));
-      b.disabled=!shopAvailable(items,{color:c,tier:t,purpose:id});
-      b.title=b.disabled?'No matching items in the selected category and tier':'';
-    }
-    // A need filter keeps the same icon cards (owner rule 2026-12-15): no wide rows with descriptions,
-    // no extra heading; the filter chip and the "n of 173" count already say what is shown.
-    grid.classList.remove('lab-problem-view');grid.classList.toggle('is-need',Boolean(itemPurpose));
-    problemContext.hidden=true;problemContext.replaceChildren();
-    ux.shopGrid(grid,visible);
+    itemFront.sync();
+    itemFront.grid(itemGrid,visible,item=>{const tile=ux.shopTile(item);itemFront.dress(tile,item);return tile});
     if(!visible.length){
       const empty=el('div','lab-empty');
-      empty.append(el('strong','','No matching items'),el('p','muted','Try another search or remove the selected filters.'));
-      empty.append(button('Clear search and filters',()=>{byId('itemSearch').value='';itemColor.value='';itemTier.value='';itemPurpose='';renderItems();byId('itemSearch').focus()},'primary'));
-      grid.prepend(empty);
+      empty.append(el('strong','','No matching items'),el('p','muted','Try another search or remove the filters.'));
+      empty.append(button('Clear search and filters',()=>{clearItemFilters();itemSearch.focus()},'primary'));
+      itemGrid.prepend(empty);
     }
     artRefresh()
   };
@@ -789,7 +688,7 @@
   let browseRoute=location.hash;
   const browseKey=route=>{
     if(route==='#heroes')return route+'|'+[byId('heroSearch').value,...rosterFilterIds().map(id=>id+':'+byId(id).value)].join('|');
-    if(route==='#items')return route+'|'+[byId('itemSearch').value,itemColor.value,itemTier.value,itemPurpose].join('|');
+    if(route==='#items')return route+'|'+[itemSearch.value,itemShop.tab,...itemShop.ticked].join('|');
     return '';
   };
   window.addEventListener('scroll',()=>{

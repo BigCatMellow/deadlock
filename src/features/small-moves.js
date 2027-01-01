@@ -133,13 +133,13 @@ document.addEventListener('pointerover', e => {
 });
 document.addEventListener('focusin', e => { if (e.target.matches?.('.ux-hero-open:focus-visible')) sceneBehind(e.target.closest('.ux-hero')); });
 
-// Items: pick a need, and what helps lights up, one after the other.
+// Items: tick a filter, and what it finds lights up, one after the other.
 let wave = 0;
-document.addEventListener('click', e => {
-  const need = e.target.closest?.('#items .lab-need'); if (!need || calm()) return;
-  const mine = ++wave, id = need.dataset.purpose;
+document.addEventListener('change', e => {
+  const tick = e.target.closest?.('#items .bs-tick input'); if (!tick || calm()) return;
+  const mine = ++wave;
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    if (mine !== wave || !document.querySelector(`#items .lab-need[data-purpose="${CSS.escape(id || '')}"][aria-pressed=true]`)) return; // another one was picked since, or this one let go
+    if (mine !== wave || !tick.checked) return; // another one was ticked since, or this one let go
     all('#itemGrid .ux-shop-tile', document).filter(t => seen(t.getBoundingClientRect())).slice(0, 24).forEach((t, i) =>
       move(t, [{ transform: 'translateY(10px) scale(.94)', filter: 'brightness(.7)' }, { transform: 'translateY(-3px) scale(1.05)', filter: 'brightness(1.3)', offset: .55 }, { transform: 'none', filter: 'none' }], 300, i * 32, 'ease-out'));
   }));

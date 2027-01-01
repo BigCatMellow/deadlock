@@ -69,9 +69,9 @@ async function outlined(p, sel, tag, what) {
     p.on('pageerror', e => errs.push(e.message));
     const open = async hash => { await p.goto(U + '#' + hash); await p.waitForTimeout(2500); };
 
-    await open('items'); await needGrid(p, '#items', `${tag} Items`, desk);
-    // Approved 2026-12-16: on phones Filter by need is a compact 4 x 2 block (no sideways scroll, no kicker on Items).
-    if (!desk) { const cols = await p.evaluate(() => new Set([...document.querySelectorAll('#items .lab-need')].map(b => Math.round(b.getBoundingClientRect().left))).size); check(cols === 4, `${tag} Items need filters 4 per row (${cols})`); }
+    // Asked for 2026-12-31: Items has the look and filters of the game's shop. It replaces Filter by need.
+    await open('items'); { const r = await p.evaluate(() => ({ tabs: [...document.querySelectorAll('#items .bs-tab')].map(b => b.textContent.trim()).join(), menus: document.querySelectorAll('#items .bs-filter').length, needs: document.querySelectorAll('#items .lab-need').length, wide: document.documentElement.scrollWidth > innerWidth }));
+      check(r.tabs === 'All,Weapon,Spirit,Vitality' && r.menus === 6 && !r.needs && !r.wide, `${tag} Items is the game's shop (${JSON.stringify(r)})`); }
     // Owner, 2026-12-29: the Companion is for building, the Match App for playing. No Quick Buy tab; old links open the Build tab with the saved list.
     await p.evaluate(() => localStorage.setItem('deadlock-quick-buy-v1', JSON.stringify({ haze: ['Extra Health', 'Burst Fire'] })));
     await open('home'); await p.reload(); await open('hero/haze/builds');
@@ -160,11 +160,10 @@ async function outlined(p, sel, tag, what) {
       const sw = await p.evaluate(() => { const s = document.querySelector('.page:not([hidden]) .lab-items-switch'); return s && s.offsetParent ? [...s.querySelectorAll('button')].map(b => b.textContent + ':' + b.getAttribute('aria-pressed')) : null; });
       check(sw && sw.length >= 2 && sw.includes(on + ':true'), `${tag} ${r}: Explore switch, ${on} on (${sw})`);
     }
-    // Approved 2026-12-15: a need filter on Items keeps the icon cards (no description rows, no extra heading).
-    await open('items'); await p.locator('#items .lab-need', { hasText: 'Kill tanks' }).click(); await p.waitForTimeout(600);
-    { const r = await p.evaluate(() => ({ cards: document.querySelectorAll('#itemGrid .ux-shop-tile').length, eff: document.querySelectorAll('#itemGrid .lab-item-effect').length, rows: document.getElementById('itemGrid').classList.contains('lab-problem-view'), ctx: [...document.querySelectorAll('#items .lab-problem-context, #items [class*=problem]')].filter(e => e.offsetParent && e.id !== 'itemGrid').length }));
-      check(r.cards > 0 && !r.eff && !r.rows && !r.ctx, `${tag} need filter keeps icon cards (${JSON.stringify(r)})`); }
-    await p.locator('#items .lab-need', { hasText: 'Kill tanks' }).click(); await p.waitForTimeout(300);
+    // Approved 2026-12-15: a filter on Items keeps the icon cards (no description rows).
+    await open('items'); { const menu = p.locator('#items .bs-menu[data-menu=disruption]'); await menu.locator('.bs-filter').click(); await menu.locator('.bs-tick', { hasText: 'Spirit Vulnerability' }).click(); await p.keyboard.press('Escape'); await p.waitForTimeout(600);
+      const r = await p.evaluate(() => ({ cards: document.querySelectorAll('#itemGrid .ux-shop-tile').length, eff: document.querySelectorAll('#itemGrid .lab-item-effect').length }));
+      check(r.cards > 0 && r.cards < 60 && !r.eff, `${tag} a filter keeps icon cards (${JSON.stringify(r)})`); await p.locator('#items .bs-clear').click(); }
     // Approved 2026-12-14: picking an item on Items shows Details and ✕ on the card itself, no floating bar.
     await open('items'); await p.locator('#itemGrid .ux-shop-tile', { hasText: 'Extra Health' }).first().click(); await p.waitForTimeout(800);
     const sel = await p.evaluate(() => { const r = document.querySelector('.ux-rel-panel')?.getBoundingClientRect(); const t = document.querySelector('#itemGrid .ux-shop-tile[aria-pressed=true]');
@@ -290,9 +289,9 @@ async function outlined(p, sel, tag, what) {
     check(titles.every(t => t.f === t0.f && t.w === t0.w && t.fs === t0.fs), `${tag} page titles share one style (${titles.filter(t => t.f !== t0.f || t.w !== t0.w || t.fs !== t0.fs).map(t => t.r)})`);
     check(titles.every(t => t.mark), `${tag} every page title has its emblem (${titles.filter(t => !t.mark).map(t => t.r)})`);
     // Approved 2026-12-15: no usage hints in dialogs (no Esc/Back chip, no search/filter/gun-label explanations).
-    await open('items'); await p.locator('#items button', { hasText: 'Filters' }).first().click(); await p.waitForTimeout(500);
+    await open('heroes'); await p.locator('#filterToggle').click(); await p.waitForTimeout(500);
     check(await p.locator('dialog[open] .ux-escape-hint').count() === 0, `${tag} dialogs have no Esc/Back chip`);
-    check(!/Dimmed options/.test(await p.locator('dialog[open]').innerText()), `${tag} item filters have no explanation line`);
+    check(!/Dimmed options/.test(await p.locator('dialog[open]').innerText()), `${tag} filters have no explanation line`);
     await p.keyboard.press('Escape');
     await open('home'); await p.evaluate(() => document.getElementById('globalButton')?.click() || window.CompanionUX?.openSearch?.()); await p.waitForTimeout(500);
     const sd = await p.evaluate(() => { const d = document.getElementById('globalDialog'); return d?.open ? { hint: /Search heroes, items, abilities/.test(d.innerText), x: !!d.querySelector('.dialog-head .ux-icon-control svg') } : null; });

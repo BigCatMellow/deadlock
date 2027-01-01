@@ -27,14 +27,10 @@ with sync_playwright() as p:
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         tag = f"[{width}]"
-        # Filters: item choices apply at once, like hero filters; closing keeps them.
+        # Items: a shop page and its filters apply at once.
         page.goto(HTML + "#items")
-        page.locator("#itemFilterToggle").click()
-        page.locator("#ux-item-filters button", has_text="Vitality").click()
-        check(page.evaluate("document.getElementById('itemGrid').dataset.color") == "Green", f"{tag} item filters apply at once")
-        check(page.locator("#ux-item-filters .ux-dialog-footer button", has_text="Cancel").count() == 0, f"{tag} item filters have no Cancel (like hero filters)")
-        page.keyboard.press("Escape")
-        check(page.locator("#itemFilterToggle").inner_text().strip().lower() == "filters (1)", f"{tag} closing with Escape keeps the filter")
+        page.locator("#items .bs-tab[data-shop=vitality]").click()
+        check(page.locator("#itemGrid .ux-shop-tile:not([data-color=Green])").count() == 0, f"{tag} an Items page applies at once")
         # Item details: an item's details card has a Details button that opens the item dialog.
         page.goto(HTML + "#hero/haze/overview")
         page.locator(".vs-panel").wait_for()

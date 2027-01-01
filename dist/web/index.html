@@ -825,21 +825,18 @@ html.ux-sidebar-layout{--top:0px;scroll-padding-top:64px}
 .top-controls #globalButton:has(.ux-tool-glyph)::after{content:none}
 html:not(.art-disabled) .top-controls .ux-tool-glyph+.ux-tool-fallback{display:none}
 @media(max-width:760px){.ux-sidebar-layout #nav{display:none!important}.ux-sidebar-layout .layout{display:block}.ux-sidebar-layout #heroes .roster,.ux-sidebar-layout #items .roster{scroll-margin-top:0}}
-#items #itemSearch{width:100%;min-width:0;grid-column:auto}
-#itemFilterToggle{min-height:44px;white-space:nowrap;font-family:var(--game-head);font-weight:750;text-transform:uppercase}
 /* Size each option to its full label; wrap whole buttons, never their text. */
-:is(#ux-item-filters,#ux-filters) :is(.ux-item-filter-options,.ux-chip-row){display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-bottom:20px}
-:is(#ux-item-filters,#ux-filters) :is(.ux-item-filter-options,.ux-chip-row) button{display:flex;align-items:center;justify-content:center;flex:1 0 auto;min-width:max-content;min-height:48px;margin:0;padding:10px 12px;font:600 .82rem/1.35 system-ui,sans-serif;font-stretch:normal;text-transform:none;letter-spacing:0;white-space:nowrap;overflow-wrap:normal;border-radius:3px!important}
-:is(#ux-item-filters,#ux-filters) .ux-dialog-body h3{margin:16px 0 10px;font:700 .95rem/1.35 system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--fg)}
-:is(#ux-item-filters,#ux-filters) .ux-dialog-body>h3:first-child,#ux-filters .ux-filter-block:first-child h3{margin-top:4px}
+#ux-filters :is(.ux-item-filter-options,.ux-chip-row){display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-bottom:20px}
+#ux-filters :is(.ux-item-filter-options,.ux-chip-row) button{display:flex;align-items:center;justify-content:center;flex:1 0 auto;min-width:max-content;min-height:48px;margin:0;padding:10px 12px;font:600 .82rem/1.35 system-ui,sans-serif;font-stretch:normal;text-transform:none;letter-spacing:0;white-space:nowrap;overflow-wrap:normal;border-radius:3px!important}
+#ux-filters .ux-dialog-body h3{margin:16px 0 10px;font:700 .95rem/1.35 system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--fg)}
+#ux-filters .ux-dialog-body>h3:first-child,#ux-filters .ux-filter-block:first-child h3{margin-top:4px}
 #ux-filters .ux-filter-block{margin:0}
-#ux-item-filters .ux-dialog-body>p{margin:0 0 20px;line-height:1.5;max-width:65ch}
 @media(max-width:520px){
-  :is(#ux-item-filters,#ux-filters) :is(.ux-item-filter-options,.ux-chip-row){gap:6px}
-  :is(#ux-item-filters,#ux-filters) :is(.ux-item-filter-options,.ux-chip-row) button{padding:9px 8px}
+  #ux-filters :is(.ux-item-filter-options,.ux-chip-row){gap:6px}
+  #ux-filters :is(.ux-item-filter-options,.ux-chip-row) button{padding:9px 8px}
 }
-:is(#ux-item-filters,#ux-filters) :is(.ux-item-filter-options,.ux-chip-row) button:disabled{opacity:.32;cursor:not-allowed;border-color:var(--line);box-shadow:none;transform:none}
-:is(#ux-item-filters,#ux-filters) .ux-dialog-footer{flex-wrap:wrap}
+#ux-filters :is(.ux-item-filter-options,.ux-chip-row) button:disabled{opacity:.32;cursor:not-allowed;border-color:var(--line);box-shadow:none;transform:none}
+#ux-filters .ux-dialog-footer{flex-wrap:wrap}
 .ux-compare-table{width:100%;table-layout:fixed;border-collapse:collapse}.ux-compare-table th,.ux-compare-table td{padding:10px 8px;overflow-wrap:anywhere;vertical-align:top}.ux-compare-table th{width:22%;text-align:center;color:var(--muted)}.ux-compare-table td{width:39%;background:var(--surface)}.ux-compare-table .hero-art{margin:0 auto 6px}.ux-compare-table td>h3{text-align:center;margin:0}.ux-compare-table .bar-label{font-size:.7rem}.ux-compare-table .itembtn{max-width:100%;overflow-wrap:anywhere}.ux-compare-table .tags{gap:3px}
 #home>.art-controls,#tracker .ux-backup-panel,#tracker .ux-playtest-original{display:none!important}
 .ux-log{margin:12px 0}.ux-rating-row{margin:13px 0}.ux-rating-row .ux-segments{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.ux-rating-row button{padding:0;min-width:0}.ux-dialog textarea{width:100%;min-height:90px}
@@ -2518,7 +2515,6 @@ html.art-disabled #profile :is(.qb-stat-icon,.qb-item-art){display:none}
   mask:var(--native-ui-image) center/contain no-repeat
 }
 html.art-disabled .native-ui-glyph{display:none}
-#ux-item-filters .ux-item-filter-options button:has(.native-filter-glyph){gap:.42em}
 #companion-item-tooltip .tip-stats dt:has(.native-stat-glyph){display:flex;align-items:center;gap:.42em}
 #learn .native-learn-glyph{width:1.42em;height:1.42em;vertical-align:middle;margin-inline-end:.4em}
 
@@ -2870,19 +2866,6 @@ html.art-disabled #learn .hb-case-item-art{display:none}
 
 
 
-#items .lab-item-context[hidden]{display:none}
-#items .lab-item-context{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:14px 0;border-bottom:1px solid var(--dispatch-rule);margin:0 0 18px}
-#items .lab-item-context strong{font:800 1.25rem/1.1 var(--game-head);color:var(--game-title)}
-#items .lab-item-context span{color:var(--muted);font-size:.8rem}
-#items #itemGrid.lab-problem-view .ux-shop-row{grid-template-columns:1fr;gap:12px}
-#items #itemGrid.lab-problem-view .ux-shop-col:not(:has(.ux-shop-tile)){display:none}
-#items #itemGrid.lab-problem-view .ux-shop-items{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px}
-#items #itemGrid.lab-problem-view .ux-shop-tile{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto 1fr;gap:4px 10px;min-height:96px;padding:10px;background:var(--surface);border:1px solid var(--line);border-inline-start:3px solid var(--ux-paint,var(--ux-color));text-align:left}
-#items #itemGrid.lab-problem-view .ux-shop-mat{grid-row:1/3;align-self:start;width:64px;aspect-ratio:1;border:0;padding:0;background:transparent}
-#items #itemGrid.lab-problem-view .ux-shop-mat .item-art{width:100%;height:100%;margin:0}
-#items #itemGrid.lab-problem-view .ux-shop-name{grid-column:2;min-height:0;padding:0;margin:0;justify-content:flex-start;text-align:left;background:none;color:var(--fg);box-shadow:none;font-size:.9rem;line-height:1.2}
-#items #itemGrid.lab-problem-view .lab-item-effect{grid-column:2;font-size:.79rem;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
-#items #itemGrid.lab-problem-view .ux-shop-tile:hover{border-color:var(--game-title)}
 #team.lab-team-compact .tb-row.lab-team-slots{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #team.lab-team-compact .tb-strip{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;min-height:64px;padding:6px!important;text-align:left}
 #team.lab-team-compact .tb-compact-face{grid-row:1/3;width:44px}
@@ -2972,9 +2955,6 @@ html.art-disabled #learn .hb-case-item-art{display:none}
 .lab-tier-cost{font-size:.77rem;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
 #items .lab-empty{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:22px 0;line-height:1.4}
 #items .lab-empty p{margin:0 0 4px}
-#items .lab-needs{gap:6px}
-#items .lab-need{border-radius:3px!important}
-#items .lab-item-context{border-bottom:1px solid var(--game-frame);padding-bottom:10px}
 #team .lab-team-brief{margin:0 0 16px;color:var(--muted);font-size:.88rem;line-height:1.4;max-width:75ch}
 #team .tb-board{border-radius:4px}
 #team .tb-card{border-top:2px solid var(--game-frame);padding-top:12px}
@@ -3024,19 +3004,12 @@ html.art-disabled #learn .hb-case-item-art{display:none}
 
 /* Playskool live tools: one obvious purchase, one conditional response. */
 :is(#profile,#builder) .mb-team .mb-slot{width:48px;height:48px}
-#items .lab-needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 0 12px}
-#items .lab-needs>.lab-kicker{grid-column:1/-1;margin:0 0 2px;font-size:.85rem}
-#items .lab-needs .lab-need{display:flex;align-items:center;justify-content:flex-start;gap:9px;min-height:56px;text-align:left;font-size:.94rem;line-height:1.15;white-space:normal;padding:8px 10px}
-#items .lab-need .native-filter-glyph{width:25px;height:25px;flex:none}
 .lab-picker-selection{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid var(--game-frame);font-size:.85rem}
 .lab-picker-chosen{border:1px solid var(--game-frame);padding:4px 8px;border-radius:3px}
 #ux-team .ux-team-grid.is-enemy .ux-team-pick{min-height:86px;font-size:.8rem}
 #ux-team .ux-team-grid.is-enemy .ux-team-pick[aria-pressed="true"]{border-color:#c77f71!important;box-shadow:inset 0 0 0 1px #c77f71}
 @media(max-width:760px){
- #items .lab-needs{grid-template-columns:repeat(2,minmax(0,1fr))}
- #items .lab-needs .lab-need{font-size:.9rem;padding:8px;min-height:54px}
  /* Typing a name means you know what you want: fold the need grid so results start on the first screen. */
- #items:has(#itemSearch:not(:placeholder-shown)):not(:has(.lab-need[aria-pressed="true"])) .lab-needs{display:none}
  
  
  
@@ -3160,8 +3133,6 @@ body.light :is(#profile,#builder) .qb-root{--im-amber:#9a6412;--im-amber-ink:#ff
 .lab-nav-qb .lab-nav-qb-art img{object-fit:contain!important;filter:drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000)}
 .lab-nav-qb .lab-nav-qb-art .hero-art:has(img.ready) .art-fallback{display:none}
 /* Items list view (need filter): the effect is already written beside the art, so the tile doesn't flip its tiny art box into text. */
-#items #itemGrid.lab-problem-view .ux-shop-tile .ux-shop-back{display:none!important}
-#items #itemGrid.lab-problem-view .ux-shop-tile.is-flipped :is(.item-art,.item-art img){opacity:1!important;visibility:visible!important;transform:none!important}
 /* Team counters: which one Quick Buy is showing now, and which are already handled. */
 #team .tb-now{margin-left:8px;padding:1px 6px;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);border-radius:3px;vertical-align:middle}
 #team .tb-done{margin-left:8px;font-size:.7rem;color:var(--green,#7fd49b);text-transform:uppercase;letter-spacing:.06em}
@@ -3205,21 +3176,6 @@ html.art-disabled .ux-mobile-nav .lab-mobile-search .lab-dock-glyph{display:none
 #builder .bp-link-item{display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 4px}
 #builder .bp-link-item .item-art{width:30px;height:30px;min-width:30px;margin:0}
 html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{display:none}
-/* Items "Filter by need" matches Quick Buy (owner request 2026-12-14); the Build planner's
-   "Shop for" row uses the same look but keeps its own categories (owner decision 2026-12-15): one even row of caps boxes, bigger icon above the label. */
-#items .lab-needs{display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));align-items:stretch;gap:8px}
-#items .lab-needs>.lab-kicker{grid-column:auto;align-self:center;margin:0 6px 0 0}
-#items .lab-needs .lab-need{width:100%;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:72px;padding:8px 6px;text-align:center;white-space:normal;
-  font:750 .78rem/1.1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase}
-#items .lab-needs .lab-need .native-filter-glyph{width:28px;height:28px;flex:none}
-@media(max-width:1050px){
-  #items .lab-needs{grid-template-columns:repeat(3,minmax(0,1fr))}
-  #items .lab-needs>.lab-kicker{grid-column:1/-1;margin:0}
-}
-@media(max-width:480px){
-  #items .lab-needs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #items .lab-needs .lab-need{min-height:76px;font-size:.8rem;padding:8px 6px}
-}
 /* Bigger chooser name plates (owner request 2026-12-14): desktop 3 per row at a taller plate;
    phone one plate per row, full width, so the logo and head both read at a glance. No search box. */
 :is(.ux-hero-picker,.ux-team-grid) .lab-plate{--ph:108px}
@@ -3313,9 +3269,9 @@ html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{displ
 :is(#profile,#builder) .bp-sug-item:has(>.ux-shop-tile.is-flipped) .bp-sug-add{display:none}
 /* Filter by need has 8 needs (owner request 2026-12-15: + More damage, Kill tanks). One even row on
    desktop, 4 per row on tablets, 2 per row on phones; the planner's 6 "Shop for" boxes keep 3 per row. */
-:is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs){grid-template-columns:auto repeat(8,minmax(0,1fr))}
-@media(max-width:1050px){:is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs){grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:480px){:is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs){grid-template-columns:repeat(2,minmax(0,1fr))}}
+:is(#profile,#builder) .qb-root .lab-im-needs{grid-template-columns:auto repeat(8,minmax(0,1fr))}
+@media(max-width:1050px){:is(#profile,#builder) .qb-root .lab-im-needs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){:is(#profile,#builder) .qb-root .lab-im-needs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Quick build sheet (owner request 2026-12-15): shared dialog, .ux-segments, Filter by need grid. */
 #ux-quickbuild .qb-quick-part{margin:0 0 16px}
 #ux-quickbuild .qb-quick-part>.lab-kicker{display:block;margin:0 0 8px}
@@ -3407,10 +3363,9 @@ html.art-disabled #compare .ux-compare-table th .ux-cmp-word{position:static!imp
 #heroes .lab-hero-title>#filterToggle+#heroCount{margin-inline-start:0}
 /* Filter by need on phones: one compact 4 x 2 block, everything visible, no sideways scroll. */
 @media(max-width:480px){
-  :is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs,#ux-quickbuild .qb-quick-needs){grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-  #items .lab-needs>.lab-kicker{display:none}
-  :is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs,#ux-quickbuild .qb-quick-needs) .lab-need{min-height:64px;padding:6px 2px;gap:4px;font-size:.6rem;line-height:1.1;letter-spacing:.02em}
-  :is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs,#ux-quickbuild .qb-quick-needs) .lab-need .native-filter-glyph{width:26px;height:26px}
+  :is(:is(#profile,#builder) .qb-root .lab-im-needs,#ux-quickbuild .qb-quick-needs){grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  :is(:is(#profile,#builder) .qb-root .lab-im-needs,#ux-quickbuild .qb-quick-needs) .lab-need{min-height:64px;padding:6px 2px;gap:4px;font-size:.6rem;line-height:1.1;letter-spacing:.02em}
+  :is(:is(#profile,#builder) .qb-root .lab-im-needs,#ux-quickbuild .qb-quick-needs) .lab-need .native-filter-glyph{width:26px;height:26px}
 }
 /* Learn contents: one page scroll, never a box that scrolls inside the page. Phone summary names the lesson. */
 #learn .zip-toc,#learn .hb-toc{max-height:none!important;overflow:visible!important}
@@ -4637,212 +4592,215 @@ html.art-disabled .dc-splash{display:none!important}
 body:has(> .dc-splash) #home .hero-banner > button.dc-home-music{display:none}
 
 </style><style data-fx-src>
-/* The Build tab's shop in the look of the game's own shop (owner request 2026-12-31). Logic: build-shop.js.
+/* The shop on the Build tab and the Items page, in the look of the game's own shop (owner requests 2026-12-31). Logic: build-shop.js.
    The page is paper in the dark and the light theme alike, so ink colours are fixed inside it. */
-#builder .bs{--ink:#1b160f;--ink2:#43392a;--rule:#1b160f66;--paint:#c9c2b0;--edge:#c9c2b0;display:grid;grid-template-columns:78px minmax(0,1fr);align-items:start;margin-top:10px;color:var(--ink)}
-#builder .bs :is(.bs-page,.bs-list,.bp-mode-help,.notice,.qb-title){color:var(--ink)}
-#builder .bs [hidden]{display:none!important}
+:is(#builder,#items) .bs{--ink:#1b160f;--ink2:#43392a;--rule:#1b160f66;--paint:#c9c2b0;--edge:#c9c2b0;display:grid;grid-template-columns:78px minmax(0,1fr);align-items:start;margin-top:10px;color:var(--ink)}
+:is(#builder,#items) .bs :is(.bs-page,.bs-list,.bp-mode-help,.notice,.qb-title){color:var(--ink)}
+:is(#builder,#items) .bs [hidden]{display:none!important}
 
 /* Side pages: paper file tabs. The open one is taller and joins the page. */
-#builder .bs-tabs{display:grid;gap:8px;padding-top:10px}
-#builder .bs-tab{position:relative;display:grid;place-content:center;justify-items:center;gap:3px;min-height:84px;margin:0 0 0 10px;padding:8px 4px;border:0;border-radius:10px 0 0 10px;background:var(--tab) var(--bs-tab-edge) left center/100% 100% no-repeat;color:#17130d;box-shadow:inset -10px 0 12px -10px #0009;font:800 .74rem/1 var(--game-head);letter-spacing:.03em;text-transform:uppercase;cursor:pointer}
-#builder .bs-tab[data-shop=all]{--tab:#b9b6ac}#builder .bs-tab[data-shop=weapon]{--tab:#e6b012}#builder .bs-tab[data-shop=spirit]{--tab:#b867de}#builder .bs-tab[data-shop=vitality]{--tab:#a3cf3b}#builder .bs-tab[data-shop=popular]{--tab:#e8694a}
-#builder .bs-tab[aria-pressed=true]{min-height:132px;margin-left:0;box-shadow:none}
-#builder .bs-tab:focus-visible{outline:3px solid var(--fg);outline-offset:2px;z-index:2}
-#builder .bs-tab-icon{width:46px;height:46px;background:center/contain no-repeat}
-html.art-disabled #builder .bs-tab-icon{display:none}
+:is(#builder,#items) .bs-tabs{display:grid;gap:8px;padding-top:10px}
+:is(#builder,#items) .bs-tab{position:relative;display:grid;place-content:center;justify-items:center;gap:3px;min-height:84px;margin:0 0 0 10px;padding:8px 4px;border:0;border-radius:10px 0 0 10px;background:var(--tab) var(--bs-tab-edge) left center/100% 100% no-repeat;color:#17130d;box-shadow:inset -10px 0 12px -10px #0009;font:800 .74rem/1 var(--game-head);letter-spacing:.03em;text-transform:uppercase;cursor:pointer}
+:is(#builder,#items) .bs-tab[data-shop=all]{--tab:#b9b6ac}:is(#builder,#items) .bs-tab[data-shop=weapon]{--tab:#e6b012}:is(#builder,#items) .bs-tab[data-shop=spirit]{--tab:#b867de}:is(#builder,#items) .bs-tab[data-shop=vitality]{--tab:#a3cf3b}:is(#builder,#items) .bs-tab[data-shop=popular]{--tab:#e8694a}
+:is(#builder,#items) .bs-tab[aria-pressed=true]{min-height:132px;margin-left:0;box-shadow:none}
+:is(#builder,#items) .bs-tab:focus-visible{outline:3px solid var(--fg);outline-offset:2px;z-index:2}
+:is(#builder,#items) .bs-tab-icon{width:46px;height:46px;background:center/contain no-repeat}
+html.art-disabled :is(#builder,#items) .bs-tab-icon{display:none}
 
 /* The page */
-#builder .bs-page{position:relative;min-width:0;min-height:520px;padding:0 16px 22px;border-left:10px solid var(--edge);background:#c4b598 var(--bs-paper) top center/100% auto repeat-y;box-shadow:0 10px 30px #0007}
-#builder .bs[data-shop=weapon] .bs-page{--edge:#e6b012}
-#builder .bs[data-shop=spirit] .bs-page{--edge:#b867de;background-color:#bdb0bd;background-blend-mode:multiply}
-#builder .bs[data-shop=vitality] .bs-page{--edge:#a3cf3b;background-color:#bcc3a6;background-blend-mode:multiply}
-#builder .bs[data-shop=popular] .bs-page{--edge:#e8694a}
-#builder .bs-page>.bp-mode-row{margin:10px 0 0}
-#builder .bs .bp-mode-help{font-size:.86rem;font-weight:600}
-#builder .bs .bp-builder{border-color:var(--ink);color:var(--ink)}
+:is(#builder,#items) .bs-page{position:relative;min-width:0;min-height:520px;padding:0 16px 22px;border-left:10px solid var(--edge);background:#c4b598 var(--bs-paper) top center/100% auto repeat-y;box-shadow:0 10px 30px #0007}
+:is(#builder,#items) .bs[data-shop=weapon] .bs-page{--edge:#e6b012}
+:is(#builder,#items) .bs[data-shop=spirit] .bs-page{--edge:#b867de;background-color:#bdb0bd;background-blend-mode:multiply}
+:is(#builder,#items) .bs[data-shop=vitality] .bs-page{--edge:#a3cf3b;background-color:#bcc3a6;background-blend-mode:multiply}
+:is(#builder,#items) .bs[data-shop=popular] .bs-page{--edge:#e8694a}
+:is(#builder,#items) .bs-page>.bp-mode-row{margin:10px 0 0}
+:is(#builder,#items) .bs .bp-mode-help{font-size:.86rem;font-weight:600}
+:is(#builder,#items) .bs .bp-builder{border-color:var(--ink);color:var(--ink)}
 
 /* Filter row */
-#builder .bs-bar{position:relative;z-index:6;display:flex;flex-wrap:wrap;align-items:stretch;gap:0 12px;margin:0 -16px;padding:6px 12px 6px 8px;background:#51483a var(--bs-bar) left top/100% 100%;color:#e9dfcb}
-#builder .bs-filters{position:relative;display:flex;flex:1 1 560px;min-width:0}
-#builder .bs-menu{position:relative;flex:1 1 0;min-width:0}
-#builder .bs-filter{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:54px;padding:4px 6px;border:0;border-radius:4px 4px 0 0;background:none;color:#efe6d2;box-shadow:none;font:800 1rem/1 var(--game-head);letter-spacing:.02em;cursor:pointer}
-#builder .bs-sigil{flex:none;width:30px;height:42px;background:center/contain no-repeat}
-html.art-disabled #builder .bs-sigil{display:none}
-#builder .bs-menu[data-menu=physical]{--menu:#d17a4c}#builder .bs-menu[data-menu=spirit]{--menu:#c08ceb}#builder .bs-menu[data-menu=defense]{--menu:#35b85b}#builder .bs-menu[data-menu=mobility]{--menu:#3fb3ea}#builder .bs-menu[data-menu=disruption]{--menu:#e3b018}#builder .bs-menu[data-menu=misc]{--menu:#c09674}
-#builder .bs-filter:is(.is-on,[aria-expanded=true]){background:var(--menu);color:#14110c}
-#builder .bs-filter:focus-visible,#builder .bs-counters:focus-visible{outline:3px solid #fff;outline-offset:-3px}
-#builder .bs-list{position:absolute;left:0;top:100%;z-index:7;width:max-content;min-width:max(100%,250px);max-width:330px;padding:8px 10px 12px;background:radial-gradient(#0000001f 1px,transparent 1.4px) 0 0/6px 6px var(--menu);box-shadow:0 14px 26px #0008}
-#builder .bs-menu:nth-child(n+5) .bs-list{left:auto;right:0}
-#builder .bs-tick{display:flex;align-items:center;gap:9px;min-height:38px;margin:0;padding:2px 6px 2px calc(4px + var(--depth)*18px);border-radius:3px;color:#14110c;font:700 1rem/1.15 var(--game-head);letter-spacing:.01em;text-transform:none;cursor:pointer}
-#builder .bs-tick input{appearance:none;flex:none;display:grid;place-items:center;width:20px;height:20px;min-height:0;margin:0;padding:0;border:2px solid #14110c;border-radius:3px;background:none;cursor:pointer}
-#builder .bs-tick input:checked{background:#14110c}
-#builder .bs-tick input:checked::after{content:"✓";color:#fff;font:900 .86rem/1 system-ui}
-#builder .bs-tick input:indeterminate::after{content:"";width:10px;height:3px;background:#14110c}
-#builder .bs-tick:focus-within:has(:focus-visible){outline:3px solid #14110c;outline-offset:-2px}
-#builder .bs-tick-icon{flex:none;width:22px;height:22px;color:inherit;background-color:currentColor}
-#builder .bs-tools{display:flex;flex:1 1 300px;gap:8px;align-items:center;justify-content:flex-end}
-#builder .bs .bp-search{flex:1 1 150px;max-width:340px;min-width:120px;min-height:44px;margin:0;border:2px solid #8f846f;border-radius:3px;background:#1d1a15;color:#f2ede2}
-#builder .bs .bp-search::placeholder{color:#c2b9a5}
-#builder .bs-counters{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border:2px solid #8f846f;border-radius:3px;background:none;color:#efe6d2;font:800 .95rem/1 var(--game-head);cursor:pointer}
-#builder .bs-counters[aria-pressed=true]{background:#efe6d2;color:#1b160f;border-color:#efe6d2}
-#builder .bs-active{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-#builder .bs-chip{min-height:38px;padding:4px 12px;border:2px solid var(--ink);border-radius:3px;background:#1b160f;color:#f2ede2;font:700 .92rem/1 var(--game-head);cursor:pointer}
-#builder .bs-active .bs-chip:not(.bs-clear)::after{content:" ✕";font-size:.8em}
-#builder .bs-chip.bs-clear{background:none;color:var(--ink)}
+:is(#builder,#items) .bs-bar{position:relative;z-index:6;display:flex;flex-wrap:wrap;align-items:stretch;gap:0 12px;margin:0 -16px;padding:6px 12px 6px 8px;background:#51483a var(--bs-bar) left top/100% 100%;color:#e9dfcb}
+:is(#builder,#items) .bs-filters{position:relative;display:flex;flex:1 1 560px;min-width:0}
+:is(#builder,#items) .bs-menu{position:relative;flex:1 1 0;min-width:0}
+:is(#builder,#items) .bs-filter{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:54px;padding:4px 6px;border:0;border-radius:4px 4px 0 0;background:none;color:#efe6d2;box-shadow:none;font:800 1rem/1 var(--game-head);letter-spacing:.02em;cursor:pointer}
+:is(#builder,#items) .bs-sigil{flex:none;width:30px;height:42px;background:center/contain no-repeat}
+html.art-disabled :is(#builder,#items) .bs-sigil{display:none}
+:is(#builder,#items) .bs-menu[data-menu=physical]{--menu:#d17a4c}:is(#builder,#items) .bs-menu[data-menu=spirit]{--menu:#c08ceb}:is(#builder,#items) .bs-menu[data-menu=defense]{--menu:#35b85b}:is(#builder,#items) .bs-menu[data-menu=mobility]{--menu:#3fb3ea}:is(#builder,#items) .bs-menu[data-menu=disruption]{--menu:#e3b018}:is(#builder,#items) .bs-menu[data-menu=misc]{--menu:#c09674}
+:is(#builder,#items) .bs-filter:is(.is-on,[aria-expanded=true]){background:var(--menu);color:#14110c}
+:is(#builder,#items) .bs-filter:focus-visible,:is(#builder,#items) .bs-counters:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+:is(#builder,#items) .bs-list{position:absolute;left:0;top:100%;z-index:7;width:max-content;min-width:max(100%,250px);max-width:330px;padding:8px 10px 12px;background:radial-gradient(#0000001f 1px,transparent 1.4px) 0 0/6px 6px var(--menu);box-shadow:0 14px 26px #0008}
+:is(#builder,#items) .bs-menu:nth-child(n+5) .bs-list{left:auto;right:0}
+:is(#builder,#items) .bs-tick{display:flex;align-items:center;gap:9px;min-height:38px;margin:0;padding:2px 6px 2px calc(4px + var(--depth)*18px);border-radius:3px;color:#14110c;font:700 1rem/1.15 var(--game-head);letter-spacing:.01em;text-transform:none;cursor:pointer}
+:is(#builder,#items) .bs-tick input{appearance:none;flex:none;display:grid;place-items:center;width:20px;height:20px;min-height:0;margin:0;padding:0;border:2px solid #14110c;border-radius:3px;background:none;cursor:pointer}
+:is(#builder,#items) .bs-tick input:checked{background:#14110c}
+:is(#builder,#items) .bs-tick input:checked::after{content:"✓";color:#fff;font:900 .86rem/1 system-ui}
+:is(#builder,#items) .bs-tick input:indeterminate::after{content:"";width:10px;height:3px;background:#14110c}
+:is(#builder,#items) .bs-tick:focus-within:has(:focus-visible){outline:3px solid #14110c;outline-offset:-2px}
+:is(#builder,#items) .bs-tick-icon{flex:none;width:22px;height:22px;color:inherit;background-color:currentColor}
+:is(#builder,#items) .bs-tools{display:flex;flex:1 1 300px;gap:8px;align-items:center;justify-content:flex-end}
+:is(#builder,#items) .bs .bp-search{flex:1 1 150px;max-width:340px;min-width:120px;min-height:44px;margin:0;border:2px solid #8f846f;border-radius:3px;background:#1d1a15;color:#f2ede2}
+:is(#builder,#items) .bs .bp-search::placeholder{color:#c2b9a5}
+:is(#builder,#items) .bs-counters{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border:2px solid #8f846f;border-radius:3px;background:none;color:#efe6d2;font:800 .95rem/1 var(--game-head);cursor:pointer}
+:is(#builder,#items) .bs-counters[aria-pressed=true]{background:#efe6d2;color:#1b160f;border-color:#efe6d2}
+:is(#builder,#items) .bs-active{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+:is(#builder,#items) .bs-chip{min-height:38px;padding:4px 12px;border:2px solid var(--ink);border-radius:3px;background:#1b160f;color:#f2ede2;font:700 .92rem/1 var(--game-head);cursor:pointer}
+:is(#builder,#items) .bs-active .bs-chip:not(.bs-clear)::after{content:" ✕";font-size:.8em}
+:is(#builder,#items) .bs-chip.bs-clear{background:none;color:var(--ink)}
 
 /* Signs: the shop's name on a category page, the red strip on Popular */
-#builder .bs-sign{min-height:44px;margin-top:14px;font:800 1.7rem/1 var(--game-head);text-transform:uppercase;color:var(--ink)}
-html:not(.art-disabled) #builder .bs-sign{color:transparent;background:center/contain no-repeat;user-select:none}
-html:not(.art-disabled) #builder .bs-sign[data-sign=popular]{aspect-ratio:1200/88;min-height:46px;margin-inline:-12px;background-image:var(--bs-banner-popular);background-size:cover;background-position:left center}
+:is(#builder,#items) .bs-sign{min-height:44px;margin-top:14px;font:800 1.7rem/1 var(--game-head);text-transform:uppercase;color:var(--ink)}
+html:not(.art-disabled) :is(#builder,#items) .bs-sign{color:transparent;background:center/contain no-repeat;user-select:none}
+html:not(.art-disabled) :is(#builder,#items) .bs-sign[data-sign=popular]{aspect-ratio:1200/88;min-height:46px;margin-inline:-12px;background-image:var(--bs-banner-popular);background-size:cover;background-position:left center}
 
 /* All and Popular: three columns, a line for every price */
-#builder .bs .bp-shop{--gap:14px;margin-top:8px}
-#builder .bs-heads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:4px -12px 0}
-#builder .bs-head{aspect-ratio:640/153;background:center/100% 100% no-repeat}
-#builder .bs-head[data-tree=weapon]{background-image:var(--bs-banner-weapon)}#builder .bs-head[data-tree=spirit]{background-image:var(--bs-banner-spirit)}#builder .bs-head[data-tree=vitality]{background-image:var(--bs-banner-vitality)}
-#builder .bs .ux-shop-tier{margin:18px 0 26px}
-#builder .bs-price{display:flex;align-items:center;gap:10px;margin:0 0 12px}
-#builder .bs-price h2{margin:0;color:var(--ink);font:800 1.5rem/1 var(--game-head);letter-spacing:.01em;text-transform:none}
-#builder .bs:is([data-shop=all],[data-shop=popular]) .bs-price::after{content:"";flex:1;height:2px;background:var(--rule)}
-#builder .bs .ux-shop-row{gap:14px 26px}
-#builder .bs .item-art{border:0;box-shadow:none}
-#builder .bs .ux-shop-col{--gap:12px;border:0;padding:0;background:none}
-html:not(.art-disabled) #builder .bs .ux-shop-col>h3{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-html.art-disabled #builder .bs-heads{display:none}
-html.art-disabled #builder .bs .ux-shop-col>h3{color:var(--ink)}
-#builder .bs .ux-shop-items{grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:12px 10px}
+:is(#builder,#items) .bs .bp-shop{--gap:14px;margin-top:8px}
+:is(#builder,#items) .bs-heads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:4px -12px 0}
+:is(#builder,#items) .bs-head{aspect-ratio:640/153;background:center/100% 100% no-repeat}
+:is(#builder,#items) .bs-head[data-tree=weapon]{background-image:var(--bs-banner-weapon)}:is(#builder,#items) .bs-head[data-tree=spirit]{background-image:var(--bs-banner-spirit)}:is(#builder,#items) .bs-head[data-tree=vitality]{background-image:var(--bs-banner-vitality)}
+:is(#builder,#items) .bs .ux-shop-tier{margin:18px 0 26px}
+:is(#builder,#items) .bs-price{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+:is(#builder,#items) .bs-price h2{margin:0;color:var(--ink);font:800 1.5rem/1 var(--game-head);letter-spacing:.01em;text-transform:none}
+:is(#builder,#items) .bs:is([data-shop=all],[data-shop=popular]) .bs-price::after{content:"";flex:1;height:2px;background:var(--rule)}
+:is(#builder,#items) .bs .ux-shop-row{gap:14px 26px}
+:is(#builder,#items) .bs .item-art{border:0;box-shadow:none}
+:is(#builder,#items) .bs .ux-shop-col{--gap:12px;border:0;padding:0;background:none}
+html:not(.art-disabled) :is(#builder,#items) .bs .ux-shop-col>h3{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html.art-disabled :is(#builder,#items) .bs-heads{display:none}
+html.art-disabled :is(#builder,#items) .bs .ux-shop-col>h3{color:var(--ink)}
+:is(#builder,#items) .bs .ux-shop-items{grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:12px 10px}
 
 /* Cards: the picture on top, the name below on card paper that gets darker with the price */
-#builder .bs .ux-shop-tile{--card:#e2c792;--name:#1b160f;padding:0;border-radius:3px;background:var(--card) var(--sheet,none) center/cover;box-shadow:0 2px 5px #0007;overflow:visible}
-#builder .bs .ux-shop-tile[data-color=Orange]{--ux-paint:#efa64a;--card:#e2c792;--sheet:var(--bs-card-weapon-1)}
-#builder .bs .ux-shop-tile[data-color=Orange][data-tier="2"]{--card:#c59f64;--sheet:var(--bs-card-weapon-2)}#builder .bs .ux-shop-tile[data-color=Orange][data-tier="3"]{--card:#b18050;--sheet:var(--bs-card-weapon-3)}#builder .bs .ux-shop-tile[data-color=Orange][data-tier="4"]{--card:#3a302a;--sheet:var(--bs-card-weapon-4)}
-#builder .bs .ux-shop-tile[data-color=Purple]{--ux-paint:#b495ed;--card:#ddd0ee;--sheet:var(--bs-card-spirit-1)}
-#builder .bs .ux-shop-tile[data-color=Purple][data-tier="2"]{--card:#9d95c4;--sheet:var(--bs-card-spirit-2)}#builder .bs .ux-shop-tile[data-color=Purple][data-tier="3"]{--card:#8d84ba;--sheet:var(--bs-card-spirit-3)}#builder .bs .ux-shop-tile[data-color=Purple][data-tier="4"]{--card:#433c3e;--sheet:var(--bs-card-spirit-4)}
-#builder .bs .ux-shop-tile[data-color=Green]{--ux-paint:#82d5a0;--card:#d3dd95;--sheet:var(--bs-card-vitality-1)}
-#builder .bs .ux-shop-tile[data-color=Green][data-tier="2"]{--card:#a2b277;--sheet:var(--bs-card-vitality-2)}#builder .bs .ux-shop-tile[data-color=Green][data-tier="3"]{--card:#8f9d69;--sheet:var(--bs-card-vitality-3)}#builder .bs .ux-shop-tile[data-color=Green][data-tier="4"]{--card:#3b3b2d;--sheet:var(--bs-card-vitality-4)}
-#builder .bs .ux-shop-tile[data-tier="4"]{--name:#efe6d2}
-html.art-disabled #builder .bs .ux-shop-tile{--sheet:none!important}
-#builder .bs .ux-shop-mat{padding:0;border:0;background:none;border-radius:3px 3px 0 0}
-#builder .bs .ux-shop-mat>.item-art:has(img.ready){border-radius:3px 3px 0 0;overflow:hidden}
-#builder .bs .ux-shop-mat>.item-art:has(img.ready){box-shadow:none}
-#builder .bs .is-round .ux-shop-mat>.item-art:has(img.ready){inset:2px;border-radius:50%}
-#builder .bs .ux-shop-name{min-height:2.7em;margin:0;padding:4px 3px;border-radius:0 0 3px 3px;background:none;box-shadow:none;color:var(--name);font:750 clamp(.76rem,17.5cqi,.9rem)/1.12 var(--game-head);letter-spacing:0;text-transform:none;text-wrap:balance;overflow-wrap:anywhere}
-#builder .bs .ux-shop-tile:hover .ux-shop-mat{background:none}
-#builder .bs .bp-shop .ux-shop-num{display:none}
-#builder .bs .ux-shop-num{bottom:5px;left:5px}
-#builder .bs-imbue{position:absolute;left:0;right:0;bottom:3px;z-index:1;text-align:center;color:#fff;font:italic 800 .8rem/1 var(--game-head);letter-spacing:.03em;text-transform:uppercase;text-shadow:0 0 3px #000,0 1px 2px #000,0 0 5px #000;pointer-events:none}
-#builder .bs-face{position:absolute;left:-4px;top:-5px;z-index:2;width:31px;height:31px;pointer-events:none}
-#builder .bs-face .hero-art{width:31px;height:31px;margin:0;border:0;background:none}
-#builder .bs-up{position:absolute;right:-6px;bottom:0;width:10px;height:15px;background:#25d991;clip-path:polygon(50% 0,100% 34%,72% 34%,100% 67%,72% 67%,100% 100%,0 100%,28% 67%,0 67%,28% 34%,0 34%);filter:drop-shadow(0 0 1px #000)}
-html.art-disabled #builder .bs-face .hero-art{display:none}
+:is(#builder,#items) .bs .ux-shop-tile{--card:#e2c792;--name:#1b160f;padding:0;border-radius:3px;background:var(--card) var(--sheet,none) center/cover;box-shadow:0 2px 5px #0007;overflow:visible}
+:is(#builder,#items) .bs .ux-shop-tile[data-color=Orange]{--ux-paint:#efa64a;--card:#e2c792;--sheet:var(--bs-card-weapon-1)}
+:is(#builder,#items) .bs .ux-shop-tile[data-color=Orange][data-tier="2"]{--card:#c59f64;--sheet:var(--bs-card-weapon-2)}:is(#builder,#items) .bs .ux-shop-tile[data-color=Orange][data-tier="3"]{--card:#b18050;--sheet:var(--bs-card-weapon-3)}:is(#builder,#items) .bs .ux-shop-tile[data-color=Orange][data-tier="4"]{--card:#3a302a;--sheet:var(--bs-card-weapon-4)}
+:is(#builder,#items) .bs .ux-shop-tile[data-color=Purple]{--ux-paint:#b495ed;--card:#ddd0ee;--sheet:var(--bs-card-spirit-1)}
+:is(#builder,#items) .bs .ux-shop-tile[data-color=Purple][data-tier="2"]{--card:#9d95c4;--sheet:var(--bs-card-spirit-2)}:is(#builder,#items) .bs .ux-shop-tile[data-color=Purple][data-tier="3"]{--card:#8d84ba;--sheet:var(--bs-card-spirit-3)}:is(#builder,#items) .bs .ux-shop-tile[data-color=Purple][data-tier="4"]{--card:#433c3e;--sheet:var(--bs-card-spirit-4)}
+:is(#builder,#items) .bs .ux-shop-tile[data-color=Green]{--ux-paint:#82d5a0;--card:#d3dd95;--sheet:var(--bs-card-vitality-1)}
+:is(#builder,#items) .bs .ux-shop-tile[data-color=Green][data-tier="2"]{--card:#a2b277;--sheet:var(--bs-card-vitality-2)}:is(#builder,#items) .bs .ux-shop-tile[data-color=Green][data-tier="3"]{--card:#8f9d69;--sheet:var(--bs-card-vitality-3)}:is(#builder,#items) .bs .ux-shop-tile[data-color=Green][data-tier="4"]{--card:#3b3b2d;--sheet:var(--bs-card-vitality-4)}
+:is(#builder,#items) .bs .ux-shop-tile[data-tier="4"]{--name:#efe6d2}
+html.art-disabled :is(#builder,#items) .bs .ux-shop-tile{--sheet:none!important}
+:is(#builder,#items) .bs .ux-shop-mat{padding:0;border:0;background:none;border-radius:3px 3px 0 0}
+:is(#builder,#items) .bs .ux-shop-mat>.item-art:has(img.ready){border-radius:3px 3px 0 0;overflow:hidden}
+:is(#builder,#items) .bs .ux-shop-mat>.item-art:has(img.ready){box-shadow:none}
+:is(#builder,#items) .bs .is-round .ux-shop-mat>.item-art:has(img.ready){inset:2px;border-radius:50%}
+:is(#builder,#items) .bs .ux-shop-name{min-height:2.7em;margin:0;padding:4px 3px;border-radius:0 0 3px 3px;background:none;box-shadow:none;color:var(--name);font:750 clamp(.76rem,17.5cqi,.9rem)/1.12 var(--game-head);letter-spacing:0;text-transform:none;text-wrap:balance;overflow-wrap:anywhere}
+:is(#builder,#items) .bs .ux-shop-tile:hover .ux-shop-mat{background:none}
+:is(#builder,#items) .bs .bp-shop .ux-shop-num{display:none}
+:is(#builder,#items) .bs .ux-shop-num{bottom:5px;left:5px}
+:is(#builder,#items) .bs-imbue{position:absolute;left:0;right:0;bottom:3px;z-index:1;text-align:center;color:#fff;font:italic 800 .8rem/1 var(--game-head);letter-spacing:.03em;text-transform:uppercase;text-shadow:0 0 3px #000,0 1px 2px #000,0 0 5px #000;pointer-events:none}
+:is(#builder,#items) .bs-face{position:absolute;left:-4px;top:-5px;z-index:2;width:31px;height:31px;pointer-events:none}
+:is(#builder,#items) .bs-face .hero-art{width:31px;height:31px;margin:0;border:0;background:none}
+:is(#builder,#items) .bs-up{position:absolute;right:-6px;bottom:0;width:10px;height:15px;background:#25d991;clip-path:polygon(50% 0,100% 34%,72% 34%,100% 67%,72% 67%,100% 100%,0 100%,28% 67%,0 67%,28% 34%,0 34%);filter:drop-shadow(0 0 1px #000)}
+html.art-disabled :is(#builder,#items) .bs-face .hero-art{display:none}
 /* Suggested and Counter sit at the foot of the picture, so they never cover the hero's face. In the build, the number says enough. */
-#builder .bs .bp-shop .ux-shop-tile .bp-suggest{inset:auto 0 0;background:#1b160fe0;color:#f2ede2}
-#builder .bs .is-in-build :is(.bp-suggest,.bs-imbue),#builder .bs .is-flipped :is(.bp-suggest,.bs-imbue,.bs-face),#builder .bs .ux-shop-mat:has(.bp-suggest) .bs-imbue{display:none!important}
-#builder .bs .bp-shop .ux-shop-tile.is-in-build{outline:3px solid #25d991;outline-offset:0}
-#builder .bs .bp-shop .ux-shop-tile.is-in-build .ux-shop-mat{box-shadow:none}
-#builder .bs .bp-shop .ux-shop-tile.is-in-build .ux-shop-name{background:none}
-#builder .bs .bp-in-build{display:flex;align-items:center;white-space:nowrap;right:4px;bottom:4px;background:#25d991;color:#0f1a14}
-#builder .bs .ux-shop-back{inset:0;border-radius:3px 3px 0 0}
-#builder .bs .bp-suggested{margin-top:12px}
-#builder .bs .bp-sug-item{width:var(--bp-sug-w,96px)}
-#builder .bs .bp-shop .ux-links path{stroke:var(--ink)}
+:is(#builder,#items) .bs .bp-shop .ux-shop-tile .bp-suggest{inset:auto 0 0;background:#1b160fe0;color:#f2ede2}
+:is(#builder,#items) .bs .is-in-build :is(.bp-suggest,.bs-imbue),:is(#builder,#items) .bs .is-flipped :is(.bp-suggest,.bs-imbue,.bs-face),:is(#builder,#items) .bs .ux-shop-mat:has(.bp-suggest) .bs-imbue{display:none!important}
+:is(#builder,#items) .bs .bp-shop .ux-shop-tile.is-in-build{outline:3px solid #25d991;outline-offset:0}
+:is(#builder,#items) .bs .bp-shop .ux-shop-tile.is-in-build .ux-shop-mat{box-shadow:none}
+:is(#builder,#items) .bs .bp-shop .ux-shop-tile.is-in-build .ux-shop-name{background:none}
+:is(#builder,#items) .bs .bp-in-build{display:flex;align-items:center;white-space:nowrap;right:4px;bottom:4px;background:#25d991;color:#0f1a14}
+:is(#builder,#items) .bs .ux-shop-back{inset:0;border-radius:3px 3px 0 0}
+:is(#builder,#items) .bs .bp-suggested{margin-top:12px}
+:is(#builder,#items) .bs .bp-sug-item{width:var(--bp-sug-w,96px)}
+:is(#builder,#items) .bs .bp-shop .ux-links path{stroke:var(--ink)}
 
 /* A category: the sign and four boxes */
-#builder .bs:not([data-shop=all],[data-shop=popular]) .bs-page{container:shop/inline-size}
-#builder .bs:not([data-shop=all],[data-shop=popular]) .bp-shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;align-items:stretch;margin-top:26px}
-#builder .bs:not([data-shop=all],[data-shop=popular]) .ux-shop-tier{position:relative;margin:0;padding:52px 14px 18px;border:3px double var(--frame);background:var(--inside,none) center/cover}
-#builder .bs:not([data-shop=all],[data-shop=popular]) .bs-sign{min-height:110px;margin:0}
-#builder .bs .bp-shop.is-whole{grid-template-areas:"sign two" "one two" "three four";grid-template-rows:auto 1fr auto}
-#builder .bs .is-whole .bs-sign{grid-area:sign}#builder .bs .is-whole [data-tier="1"].ux-shop-tier{grid-area:one}#builder .bs .is-whole [data-tier="2"].ux-shop-tier{grid-area:two}#builder .bs .is-whole [data-tier="3"].ux-shop-tier{grid-area:three}#builder .bs .is-whole [data-tier="4"].ux-shop-tier{grid-area:four}
-#builder .bs .bp-shop:not(.is-whole)>.bs-sign{grid-column:1/-1}
-#builder .bs:not([data-shop=all],[data-shop=popular]) .ux-shop-row{display:block}
-#builder .bs[data-shop=weapon]{--frame:#a86f14;--bs-t2:var(--bs-box2-weapon);--bs-t3:var(--bs-box3-weapon)}#builder .bs[data-shop=spirit]{--frame:#6b4a86;--bs-t2:var(--bs-box2-spirit);--bs-t3:var(--bs-box3-spirit)}#builder .bs[data-shop=vitality]{--frame:#5b7a42;--bs-t2:var(--bs-box2-vitality);--bs-t3:var(--bs-box3-vitality)}
-#builder .bs-sign[data-sign=weapon]{background-image:var(--bs-sign-weapon)!important}#builder .bs-sign[data-sign=spirit]{background-image:var(--bs-sign-spirit)!important}#builder .bs-sign[data-sign=vitality]{background-image:var(--bs-sign-vitality)!important}
-html:not(.art-disabled) #builder .bs-sign[data-sign=spirit]{mask:radial-gradient(70% 62% at center,#000 72%,#0000)}
-html.art-disabled #builder .bs-sign{background-image:none!important}
-html:not(.art-disabled) #builder .bs:not([data-shop=all],[data-shop=popular]) .ux-shop-tier[data-tier="3"]{--ink:#f6ecd6}
-#builder .bs:not([data-shop=all],[data-shop=popular]) .ux-shop-tier[data-tier="1"]{--inside:repeating-linear-gradient(135deg,transparent 0 13px,color-mix(in srgb,var(--frame) 32%,transparent) 13px 14px)}
-html:not(.art-disabled) #builder .bs .ux-shop-tier[data-tier="2"]{--inside:var(--bs-t2)}html:not(.art-disabled) #builder .bs .ux-shop-tier[data-tier="3"]{--inside:var(--bs-t3)}
-#builder .bs:not([data-shop=all],[data-shop=popular]) .ux-shop-tier[data-tier="4"]{border-color:#8d8371;background:#0f0c09;--ink:#d9cfba;--ink2:#d9cfba}
-#builder .bs:not([data-shop=all],[data-shop=popular]) .bs-price{position:absolute;left:-10px;top:-20px;margin:0}
-#builder .bs:not([data-shop=all],[data-shop=popular]) .bs-price h2{padding:9px 20px 8px;background:#14110d;color:#8dfcd0;font-size:1.5rem;outline:1px solid #8d8371;outline-offset:-4px;transform:rotate(-3deg)}
-#builder .bs-tier{padding-top:42px;color:var(--ink);font:800 1.1rem/1 var(--game-head);text-transform:uppercase}
-#builder .bs-experts{padding-top:42px;color:#e0a23c;font:italic 700 1.05rem/1 var(--game-head);text-transform:uppercase}
-#builder .bs:not([data-shop=all],[data-shop=popular]) .ux-shop-items{padding-top:8px}
-@container shop (max-width:700px){#builder .bs:not([data-shop=all],[data-shop=popular]) .bp-shop,#builder .bs .bp-shop.is-whole{grid-template:none;grid-template-columns:minmax(0,1fr)}#builder .bs .bp-shop.is-whole>*{grid-area:auto!important}}
+:is(#builder,#items) .bs:not([data-shop=all],[data-shop=popular]) .bs-page{container:shop/inline-size}
+:is(#builder,#items) .bs:not([data-shop=all],[data-shop=popular]) .bp-shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;align-items:stretch;margin-top:26px}
+:is(#builder,#items) .bs:not([data-shop=all],[data-shop=popular]) .ux-shop-tier{position:relative;margin:0;padding:52px 14px 18px;border:3px double var(--frame);background:var(--inside,none) center/cover}
+:is(#builder,#items) .bs:not([data-shop=all],[data-shop=popular]) .bs-sign{min-height:110px;margin:0}
+:is(#builder,#items) .bs .bp-shop.is-whole{grid-template-areas:"sign two" "one two" "three four";grid-template-rows:auto 1fr auto}
+:is(#builder,#items) .bs .is-whole .bs-sign{grid-area:sign}:is(#builder,#items) .bs .is-whole [data-tier="1"].ux-shop-tier{grid-area:one}:is(#builder,#items) .bs .is-whole [data-tier="2"].ux-shop-tier{grid-area:two}:is(#builder,#items) .bs .is-whole [data-tier="3"].ux-shop-tier{grid-area:three}:is(#builder,#items) .bs .is-whole [data-tier="4"].ux-shop-tier{grid-area:four}
+:is(#builder,#items) .bs .bp-shop:not(.is-whole)>.bs-sign{grid-column:1/-1}
+:is(#builder,#items) .bs:not([data-shop=all],[data-shop=popular]) .ux-shop-row{display:block}
+:is(#builder,#items) .bs[data-shop=weapon]{--frame:#a86f14;--bs-t2:var(--bs-box2-weapon);--bs-t3:var(--bs-box3-weapon)}:is(#builder,#items) .bs[data-shop=spirit]{--frame:#6b4a86;--bs-t2:var(--bs-box2-spirit);--bs-t3:var(--bs-box3-spirit)}:is(#builder,#items) .bs[data-shop=vitality]{--frame:#5b7a42;--bs-t2:var(--bs-box2-vitality);--bs-t3:var(--bs-box3-vitality)}
+:is(#builder,#items) .bs-sign[data-sign=weapon]{background-image:var(--bs-sign-weapon)!important}:is(#builder,#items) .bs-sign[data-sign=spirit]{background-image:var(--bs-sign-spirit)!important}:is(#builder,#items) .bs-sign[data-sign=vitality]{background-image:var(--bs-sign-vitality)!important}
+html:not(.art-disabled) :is(#builder,#items) .bs-sign[data-sign=spirit]{mask:radial-gradient(70% 62% at center,#000 72%,#0000)}
+html.art-disabled :is(#builder,#items) .bs-sign{background-image:none!important}
+html:not(.art-disabled) :is(#builder,#items) .bs:not([data-shop=all],[data-shop=popular]) .ux-shop-tier[data-tier="3"]{--ink:#f6ecd6}
+:is(#builder,#items) .bs:not([data-shop=all],[data-shop=popular]) .ux-shop-tier[data-tier="1"]{--inside:repeating-linear-gradient(135deg,transparent 0 13px,color-mix(in srgb,var(--frame) 32%,transparent) 13px 14px)}
+html:not(.art-disabled) :is(#builder,#items) .bs .ux-shop-tier[data-tier="2"]{--inside:var(--bs-t2)}html:not(.art-disabled) :is(#builder,#items) .bs .ux-shop-tier[data-tier="3"]{--inside:var(--bs-t3)}
+:is(#builder,#items) .bs:not([data-shop=all],[data-shop=popular]) .ux-shop-tier[data-tier="4"]{border-color:#8d8371;background:#0f0c09;--ink:#d9cfba;--ink2:#d9cfba}
+:is(#builder,#items) .bs:not([data-shop=all],[data-shop=popular]) .bs-price{position:absolute;left:-10px;top:-20px;margin:0}
+:is(#builder,#items) .bs:not([data-shop=all],[data-shop=popular]) .bs-price h2{padding:9px 20px 8px;background:#14110d;color:#8dfcd0;font-size:1.5rem;outline:1px solid #8d8371;outline-offset:-4px;transform:rotate(-3deg)}
+:is(#builder,#items) .bs-tier{padding-top:42px;color:var(--ink);font:800 1.1rem/1 var(--game-head);text-transform:uppercase}
+:is(#builder,#items) .bs-experts{padding-top:42px;color:#e0a23c;font:italic 700 1.05rem/1 var(--game-head);text-transform:uppercase}
+:is(#builder,#items) .bs:not([data-shop=all],[data-shop=popular]) .ux-shop-items{padding-top:8px}
+@container shop (max-width:700px){:is(#builder,#items) .bs:not([data-shop=all],[data-shop=popular]) .bp-shop,:is(#builder,#items) .bs .bp-shop.is-whole{grid-template:none;grid-template-columns:minmax(0,1fr)}:is(#builder,#items) .bs .bp-shop.is-whole>*{grid-area:auto!important}}
 
 /* Pointing at a card */
-#builder .bs .bp-shop.is-pointing .is-next{outline:3px solid #fff;outline-offset:1px;z-index:2}
-#builder .bs .bp-shop.is-pointing .is-back{opacity:.42}
-html:not(.companion-reduce-motion) #builder .bs .bp-shop .ux-shop-tile{transition:transform .18s cubic-bezier(.2,.7,.3,1),opacity .16s ease}
-@media(prefers-reduced-motion:reduce){#builder .bs .bp-shop .ux-shop-tile{transition:none!important}}
+:is(#builder,#items) .bs .bp-shop.is-pointing .is-next{outline:3px solid #fff;outline-offset:1px;z-index:2}
+:is(#builder,#items) .bs .bp-shop.is-pointing .is-back{opacity:.42}
+html:not(.companion-reduce-motion) :is(#builder,#items) .bs .bp-shop .ux-shop-tile{transition:transform .18s cubic-bezier(.2,.7,.3,1),opacity .16s ease}
+@media(prefers-reduced-motion:reduce){:is(#builder,#items) .bs .bp-shop .ux-shop-tile{transition:none!important}}
 
 /* Smaller windows and phones: pages in a row on top, nothing scrolls sideways */
 @media(max-width:1000px){
-  #builder .bs{grid-template-columns:minmax(0,1fr)}
-  #builder .bs-tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;align-items:end;padding:0 6px}
-  #builder .bs-tab,#builder .bs-tab[aria-pressed=true]{min-height:62px;margin:0;padding:6px 2px;border-radius:8px 8px 0 0;background-image:none;box-shadow:none}
-  #builder .bs-tab[aria-pressed=true]{min-height:74px}
-  #builder .bs-tab-icon{width:34px;height:34px}
-  #builder .bs .ux-shop-row{gap:14px 16px}
-  #builder .bs .ux-shop-items{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:12px 8px}
-  #builder .bs-page{border-left:0;border-top:8px solid var(--edge)}
+  :is(#builder,#items) .bs{grid-template-columns:minmax(0,1fr)}
+  :is(#builder,#items) .bs-tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;align-items:end;padding:0 6px}
+  :is(#builder,#items) .bs-tab,:is(#builder,#items) .bs-tab[aria-pressed=true]{min-height:62px;margin:0;padding:6px 2px;border-radius:8px 8px 0 0;background-image:none;box-shadow:none}
+  :is(#builder,#items) .bs-tab[aria-pressed=true]{min-height:74px}
+  :is(#builder,#items) .bs-tab-icon{width:34px;height:34px}
+  :is(#builder,#items) .bs .ux-shop-row{gap:14px 16px}
+  :is(#builder,#items) .bs .ux-shop-items{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:12px 8px}
+  :is(#builder,#items) .bs-page{border-left:0;border-top:8px solid var(--edge)}
 }
 @media(max-width:760px){
-  #builder .bs-page{padding:0 8px 18px}
-  #builder .bs-bar{margin:0 -8px;padding:4px 8px 8px}
-  #builder .bs-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex-basis:100%}
-  #builder .bs-menu{position:static}
-  #builder .bs-list,#builder .bs-menu:nth-child(n+5) .bs-list{left:0;right:0;width:auto;max-width:none}
-  #builder .bs-tick{min-height:44px}
-  #builder .bs-filter{min-height:48px;font-size:.95rem}
-  #builder .bs-sigil{width:22px;height:32px}
-  #builder .bs-tools{flex-basis:100%}
-  #builder .bs .bp-search{max-width:none}
-  #builder .bs-tab{font-size:.68rem;letter-spacing:0}
-  #builder .bs-heads{display:none}
-  #builder .bs .ux-shop-row{grid-template-columns:minmax(0,1fr)}
-  html:not(.art-disabled) #builder .bs .ux-shop-row:has(>:nth-child(2))>.ux-shop-col>h3{position:static;width:auto;height:44px;margin:0 0 10px;clip-path:none;color:transparent;background:left center/contain no-repeat}
-  html:not(.art-disabled) #builder .bs .ux-shop-row .ux-shop-col>h3::after{display:none}
-  #builder .bs [data-tree=weapon]>h3{background-image:var(--bs-banner-weapon)!important}#builder .bs [data-tree=spirit]>h3{background-image:var(--bs-banner-spirit)!important}#builder .bs [data-tree=vitality]>h3{background-image:var(--bs-banner-vitality)!important}
-  html.art-disabled #builder .bs .ux-shop-col>h3{background-image:none!important}
-  #builder .bs .ux-shop-col.is-empty{display:none}
-  #builder .bs .ux-shop-items{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:12px 8px}
+  :is(#builder,#items) .bs-page{padding:0 8px 18px}
+  :is(#builder,#items) .bs-bar{margin:0 -8px;padding:4px 8px 8px}
+  :is(#builder,#items) .bs-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex-basis:100%}
+  :is(#builder,#items) .bs-menu{position:static}
+  :is(#builder,#items) .bs-list,:is(#builder,#items) .bs-menu:nth-child(n+5) .bs-list{left:0;right:0;width:auto;max-width:none}
+  :is(#builder,#items) .bs-tick{min-height:44px}
+  :is(#builder,#items) .bs-filter{min-height:48px;font-size:.95rem}
+  :is(#builder,#items) .bs-sigil{width:22px;height:32px}
+  :is(#builder,#items) .bs-tools{flex-basis:100%}
+  :is(#builder,#items) .bs .bp-search{max-width:none}
+  :is(#builder,#items) .bs-tab{font-size:.68rem;letter-spacing:0}
+  :is(#builder,#items) .bs-heads{display:none}
+  :is(#builder,#items) .bs .ux-shop-row{grid-template-columns:minmax(0,1fr)}
+  html:not(.art-disabled) :is(#builder,#items) .bs .ux-shop-row:has(>:nth-child(2))>.ux-shop-col>h3{position:static;width:auto;height:44px;margin:0 0 10px;clip-path:none;color:transparent;background:left center/contain no-repeat}
+  html:not(.art-disabled) :is(#builder,#items) .bs .ux-shop-row .ux-shop-col>h3::after{display:none}
+  :is(#builder,#items) .bs [data-tree=weapon]>h3{background-image:var(--bs-banner-weapon)!important}:is(#builder,#items) .bs [data-tree=spirit]>h3{background-image:var(--bs-banner-spirit)!important}:is(#builder,#items) .bs [data-tree=vitality]>h3{background-image:var(--bs-banner-vitality)!important}
+  html.art-disabled :is(#builder,#items) .bs .ux-shop-col>h3{background-image:none!important}
+  :is(#builder,#items) .bs .ux-shop-col.is-empty{display:none}
+  :is(#builder,#items) .bs .ux-shop-items{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:12px 8px}
 }
 
 /* Artwork off: plain colours only, and small marks in place of the pictures */
-html.art-disabled #builder .bs :is(.bs-page,.bs-bar,.bs-tab,.ux-shop-tier){background-image:none}
-html.art-disabled #builder .bs .ux-shop-mat .item-art{box-shadow:none;width:32px;height:32px}
-html.art-disabled #builder .bs-face{left:0;top:0}
+html.art-disabled :is(#builder,#items) .bs :is(.bs-page,.bs-bar,.bs-tab,.ux-shop-tier){background-image:none}
+html.art-disabled :is(#builder,#items) .bs .ux-shop-mat .item-art{box-shadow:none;width:32px;height:32px}
+html.art-disabled :is(#builder,#items) .bs-face{left:0;top:0}
 
 /* A picked card: the labels on related cards stand at the foot of the picture, clear of the face and the + */
-#builder .bs .bp-shop .ux-rel{inset:auto 0 0;max-width:none;padding:4px 2px 3px;border-radius:0;text-align:center;z-index:2}
-#builder .bs .bp-shop .is-in-build .ux-rel{right:34px}
-#builder .bs .bp-shop [data-rel] :is(.bp-suggest,.bs-imbue){display:none!important}
-#builder .bs .ux-shop-back{gap:2px;padding:5px 5px 3px}
-#builder .bs .ux-shop-cost{padding-bottom:0}
-#builder .bs .ux-tile-details{margin:0;padding:3px 4px}
+:is(#builder,#items) .bs .bp-shop .ux-rel{inset:auto 0 0;max-width:none;padding:4px 2px 3px;border-radius:0;text-align:center;z-index:2}
+:is(#builder,#items) .bs .bp-shop .is-in-build .ux-rel{right:34px}
+:is(#builder,#items) .bs .bp-shop [data-rel] :is(.bp-suggest,.bs-imbue){display:none!important}
+:is(#builder,#items) .bs .ux-shop-back{gap:1px;padding:4px 4px 15px;overflow:hidden}
+:is(#builder,#items) .bs .ux-shop-cost{padding-bottom:0}
+/* Details is fixed to the foot of the picture, under the middle of the card, however long the text is: a second tap in the middle turns the card back.
+   Narrow cards leave the price to the row's heading. */
+:is(#builder,#items) .bs .ux-tile-details{position:absolute;inset:auto 0 0;margin:0;padding:1px 0 0;font-size:.66rem;line-height:13px;text-align:center;background:inherit}
+@container (max-width:72px){:is(#builder,#items) .bs .ux-shop-cost{display:none}:is(#builder,#items) .bs .ux-tile-details{padding:0;line-height:12px}}
 
 /* As in the game's shop (James's screenshots, 2026-12-31): darker paper, a purple Spirit column, four cards in a row */
-#builder .bs:is([data-shop=all],[data-shop=popular]) .bs-page{background-color:#c9bca6;background-blend-mode:multiply}
-html.art-disabled #builder .bs:is([data-shop=all],[data-shop=popular]) .bs-page{background-color:#b7a98d}
-@media(min-width:761px){#builder .bs:is([data-shop=all],[data-shop=popular]) .bp-shop{background:linear-gradient(90deg,#0000 33.33%,#8b68b83d 33.33% 66.66%,#4d6b2e1f 66.66%)}}
+:is(#builder,#items) .bs:is([data-shop=all],[data-shop=popular]) .bs-page{background-color:#c9bca6;background-blend-mode:multiply}
+html.art-disabled :is(#builder,#items) .bs:is([data-shop=all],[data-shop=popular]) .bs-page{background-color:#b7a98d}
+@media(min-width:761px){:is(#builder,#items) .bs:is([data-shop=all],[data-shop=popular]) .bp-shop{background:linear-gradient(90deg,#0000 33.33%,#8b68b83d 33.33% 66.66%,#4d6b2e1f 66.66%)}}
 @media(min-width:1180px){
-  #builder .bs:is([data-shop=all],[data-shop=popular]) .ux-shop-row{gap:14px 22px}
-  #builder .bs:is([data-shop=all],[data-shop=popular]) .ux-shop-items{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 7px}
+  :is(#builder,#items) .bs:is([data-shop=all],[data-shop=popular]) .ux-shop-row{gap:14px 22px}
+  :is(#builder,#items) .bs:is([data-shop=all],[data-shop=popular]) .ux-shop-items{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 7px}
 }
 /* The boxes have the game's widths: 5 and 6 cards across on top, 7 and 4 below */
 @container shop (min-width:880px){
-  #builder .bs .bp-shop.is-whole{grid-template-columns:5fr 2fr 4fr;grid-template-areas:"sign two two" "one two two" "three three four"}
-  #builder .bs .is-whole .ux-shop-tier{padding-inline:12px}
-  #builder .bs .is-whole .ux-shop-items{grid-template-columns:repeat(var(--across),minmax(0,1fr));gap:10px 7px}
-  #builder .bs .is-whole [data-tier="1"].ux-shop-tier{--across:5}#builder .bs .is-whole [data-tier="2"].ux-shop-tier{--across:6}#builder .bs .is-whole [data-tier="3"].ux-shop-tier{--across:7}#builder .bs .is-whole [data-tier="4"].ux-shop-tier{--across:4}
+  :is(#builder,#items) .bs .bp-shop.is-whole{grid-template-columns:5fr 2fr 4fr;grid-template-areas:"sign two two" "one two two" "three three four"}
+  :is(#builder,#items) .bs .is-whole .ux-shop-tier{padding-inline:12px}
+  :is(#builder,#items) .bs .is-whole .ux-shop-items{grid-template-columns:repeat(var(--across),minmax(0,1fr));gap:10px 7px}
+  :is(#builder,#items) .bs .is-whole [data-tier="1"].ux-shop-tier{--across:5}:is(#builder,#items) .bs .is-whole [data-tier="2"].ux-shop-tier{--across:6}:is(#builder,#items) .bs .is-whole [data-tier="3"].ux-shop-tier{--across:7}:is(#builder,#items) .bs .is-whole [data-tier="4"].ux-shop-tier{--across:4}
 }
-#builder .bs .ux-shop-tile.is-long .ux-shop-name{padding-inline:1px;font-size:clamp(.64rem,15cqi,.9rem)}
-@media(max-width:760px){html:not(.art-disabled) #builder .bs-sign[data-sign=popular]{aspect-ratio:auto;min-height:0;height:44px;margin-inline:-8px;background-size:150% auto;background-position:51% center}}
+:is(#builder,#items) .bs .ux-shop-tile.is-long .ux-shop-name{padding-inline:1px;font-size:clamp(.64rem,15cqi,.9rem)}
+@media(max-width:760px){html:not(.art-disabled) :is(#builder,#items) .bs-sign[data-sign=popular]{aspect-ratio:auto;min-height:0;height:44px;margin-inline:-8px;background-size:150% auto;background-position:51% center}}
 /* Names follow the width of their card */
-#builder .bs .ux-shop-tile{container-type:inline-size}
+:is(#builder,#items) .bs .ux-shop-tile{container-type:inline-size}
 
 /* The shop is a screen of its own over the Build tab (James, 2026-12-31) */
 #builder .bs-door{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;min-height:76px;margin:4px 0 18px;padding:8px 18px;border:0;border-left:10px solid #e6b012;border-radius:3px;background:#c4b598 var(--bs-paper) center/cover;color:#1b160f;font:800 1.6rem/1 var(--game-head);letter-spacing:.03em;text-transform:uppercase;box-shadow:0 4px 14px #0007;cursor:pointer}
@@ -4893,6 +4851,24 @@ html:not(.companion-reduce-motion) #builder dialog.bs-screen[open]{animation:bs-
   #builder .bs-undo{margin-left:auto}
   #builder :is(.bs-undo,.bs-done){min-height:44px;padding:0 14px}
   #builder .bs-door{font-size:1.35rem}
+}
+
+/* The Items page: the same shop, as the page itself. The search stays in view while you scroll. */
+#items .bs{--stuck:0px}
+#items .bs .stickyfilters{position:sticky;top:var(--stuck);z-index:10;margin:0;padding:0;border:0;background:none}
+#items .bs-tools .bs-search{flex:1 1 150px;width:auto;max-width:340px;min-width:120px;min-height:44px;margin:0;border:2px solid #8f846f;border-radius:3px;background:#1d1a15;color:#f2ede2}
+#items .bs-search::placeholder{color:#c2b9a5}
+#items .bs-list{max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:contain}
+#items .bs .ux-shop-tile[data-tier="5"]{--name:#efe6d2}
+#items .bs .ux-shop-tile[data-tier="5"][data-color=Orange]{--card:#3a302a;--sheet:var(--bs-card-weapon-4)}#items .bs .ux-shop-tile[data-tier="5"][data-color=Purple]{--card:#433c3e;--sheet:var(--bs-card-spirit-4)}#items .bs .ux-shop-tile[data-tier="5"][data-color=Green]{--card:#3b3b2d;--sheet:var(--bs-card-vitality-4)}
+#items .bs:not([data-shop=all]) .ux-shop-tier[data-tier="5"]{grid-column:1/-1;border-color:#8d8371;background:#0f0c09;--ink:#d9cfba}
+#items .bs .lab-empty{grid-column:1/-1;color:var(--ink)}
+#items .bs .lab-empty .muted{color:var(--ink2)}
+@media(min-width:1001px){#items .bs-tabs{position:sticky;top:10px}}@media(max-width:1000px){#items .bs-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){
+  #items .bs{--stuck:-100px}#items .bs:not([data-shop=all]){--stuck:0px}
+  #items .bs-list{max-height:min(60dvh,480px)}
+  #items .bs-tools .bs-search{max-width:none}
 }
 
 </style></head><body>
@@ -11957,10 +11933,11 @@ window.ShopFilters = {
 
 </script>
 <script data-fx-src>
-/* The look and the filters of the game's own shop, for the Build tab (owner request 2026-12-31).
+/* The look and the filters of the game's own shop, for the Build tab and the Items page (owner requests 2026-12-31).
    Pages on the side (All, Weapon, Spirit, Vitality, Popular), a filter row with tick lists, and four
    price boxes on each category page. build-planner.js owns the draft, the cards and every click on a
-   card; this file only decides which cards show and where they stand.
+   card; this file only decides which cards show and where they stand. The Items page (usability.js) has
+   no hero, so no Popular and no Counters, and it also shows the Street Brawl legendaries.
    Which item has which filter: shop-filters-data.js. Pictures: docs/wiki/art/game/shop-catalog. */
 (() => {
   'use strict';
@@ -12005,7 +11982,7 @@ window.ShopFilters = {
   }
   const PICTURES = ['paper', 'bar', 'tab-edge', 'banner-popular', ...TREES.flatMap(([, , tree]) => ['banner-' + tree, 'sign-' + tree, 'box2-' + tree, 'box3-' + tree, ...[1, 2, 3, 4].map(t => `card-${tree}-${t}`)])];
 
-  // Pressing anywhere else closes the open list. One listener for the page, for the shop that was made last.
+  // Pressing anywhere else closes the open list. One listener for the page, for the shop that opened a list last.
   let shutOutside = null;
   document.addEventListener('pointerdown', e => shutOutside?.(e), true);
 
@@ -12026,18 +12003,20 @@ window.ShopFilters = {
     return {box, door, strip, open, close: () => box.close()};
   }
 
-  /** The shop around the cards. saved: {tab, ticked, counters, search}; draw() shows the cards again. */
-  function create({hero, saved, builds, search, draw}) {
+  /** The shop around the cards. saved: {tab, ticked, counters, search}; draw() shows the cards again. hero: none on the Items page. */
+  function create({hero = null, saved, builds = [], search, draw}) {
     const known = popular(builds), root = node('div', 'bs'), page = node('div', 'bs-page'), tabs = node('div', 'bs-tabs');
     for (const name of PICTURES) root.style.setProperty('--bs-' + name, art(name));
     tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'Shop pages');
     for (const [id, label] of TABS) {
+      if (id === 'popular' && !hero) continue;
       const b = press('bs-tab', '', () => { saved.tab = id; shut(); draw(); });
       const icon = node('span', 'bs-tab-icon'); icon.setAttribute('aria-hidden', 'true'); icon.style.backgroundImage = art('tab-' + id);
       b.dataset.shop = id; b.append(icon, node('span', 'bs-tab-name', label)); tabs.append(b);
     }
 
     // The filter row. One list is open at a time; it stays open while you tick.
+    const listId = hero ? 'bs-list-' : 'bs-items-list-';
     const bar = node('div', 'bs-bar'), row = node('div', 'bs-filters'), menus = new Map(); let open = '';
     row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Shop filters');
     function shut(back) { if (!open) return; const m = menus.get(open); open = ''; m.list.hidden = true; m.button.setAttribute('aria-expanded', 'false'); if (back) m.button.focus(); }
@@ -12052,24 +12031,24 @@ window.ShopFilters = {
     }
     for (const menu of DATA().menus) {
       const id = menu.id.toLowerCase(), wrap = node('div', 'bs-menu'), list = node('div', 'bs-list'), sigil = node('span', 'bs-sigil');
-      const button = press('bs-filter', '', () => { const again = open === id; shut(); if (again) return; open = id; list.hidden = false; button.setAttribute('aria-expanded', 'true'); });
+      const button = press('bs-filter', '', () => { const again = open === id; shut(); if (again) return; open = id; shutOutside = outside; list.hidden = false; button.setAttribute('aria-expanded', 'true'); });
       sigil.setAttribute('aria-hidden', 'true'); sigil.style.backgroundImage = art('sigil-' + id);
-      button.append(sigil, node('span', 'bs-filter-name', menu.name)); button.setAttribute('aria-expanded', 'false'); button.setAttribute('aria-controls', 'bs-list-' + id);
-      list.id = 'bs-list-' + id; list.hidden = true; list.setAttribute('role', 'group'); list.setAttribute('aria-label', menu.name + ' filters');
+      button.append(sigil, node('span', 'bs-filter-name', menu.name)); button.setAttribute('aria-expanded', 'false'); button.setAttribute('aria-controls', listId + id);
+      list.id = listId + id; list.hidden = true; list.setAttribute('role', 'group'); list.setAttribute('aria-label', menu.name + ' filters');
       list.append(...menu.groups.flatMap(g => ticks(g, 0)));
       wrap.dataset.menu = id; wrap.append(button, list); row.append(wrap); menus.set(id, {button, list, ids: menu.groups.flatMap(leaves)});
     }
     root.addEventListener('keydown', e => { if (e.key === 'Escape' && open) { e.preventDefault(); e.stopPropagation(); shut(true); } });
-    shutOutside = e => { if (open && !(e.target instanceof Element && e.target.closest('.bs-menu')?.dataset.menu === open)) shut(); };
-    row.addEventListener('focusout', e => { if (open && e.relatedTarget instanceof Element && e.relatedTarget.closest('.bs-menu')?.dataset.menu !== open) shut(); });
+    const outside = e => { if (open && !(e.target instanceof Element && e.target.closest('.bs-menu')?.dataset.menu === open)) shut(); };
+    row.addEventListener('focusout', e => { if (open && e.relatedTarget instanceof Element && !e.relatedTarget.contains(row) && e.relatedTarget.closest('.bs-menu')?.dataset.menu !== open) shut(); });
 
     // Counters belongs to the enemy picker above, so it is a button of its own.
     const counters = press('bs-counters', '', () => { saved.counters = !saved.counters; if (saved.counters) saved.tab = 'all'; draw(); });
     const shield = window.CompanionNativeUI?.icon('shred', 'bs-tick-icon'); if (shield) counters.append(shield); counters.append(node('span', '', 'Counters'));
     counters.title = 'Only items that answer the enemy team';
-    const tools = node('div', 'bs-tools'); tools.append(counters, search); bar.append(row, tools);
+    const tools = node('div', 'bs-tools'); if (hero) tools.append(counters); tools.append(search); bar.append(row, tools);
     const active = node('div', 'bs-active'), sign = node('div', 'bs-sign'); active.setAttribute('role', 'group'); active.setAttribute('aria-label', 'Filters that are on');
-    sign.setAttribute('role', 'img'); sign.dataset.sign = 'popular'; sign.textContent = 'Popular items'; sign.setAttribute('aria-label', 'Popular items for ' + hero.name);
+    sign.setAttribute('role', 'img'); sign.dataset.sign = 'popular'; sign.textContent = 'Popular items'; if (hero) sign.setAttribute('aria-label', 'Popular items for ' + hero.name);
     root.append(tabs, page);
 
     // Physical and Spirit both have a "Range": on a chip such a name also says which menu it is from.
@@ -12127,10 +12106,17 @@ window.ShopFilters = {
         const cols = node('div', 'ux-shop-row'); for (const t of mine ? [mine] : TREES) cols.append(column(t, list.filter(item => item.color === t[0]), card));
         section.append(head, cols); parts.push(section);
       });
+      const legends = hero ? [] : visible.filter(item => item.tier === 5).sort((a, b) => a.name.localeCompare(b.name));
+      const whole = Boolean(mine) && parts.length === 4;
+      if (legends.length) { // not sold in the normal shop, so they have no price
+        const section = node('section', 'ux-shop-tier'), head = node('div', 'bs-price'), cols = node('div', 'ux-shop-row'); section.dataset.tier = 5;
+        head.append(node('h2', '', 'Street Brawl')); for (const t of mine ? [mine] : TREES) cols.append(column(t, legends.filter(item => item.color === t[0]), card));
+        section.append(head, cols); parts.push(section);
+      }
       if (mine) { // the shop's sign stands above the 800 box; when a search leaves boxes out, the rest just follow each other
         const sign = node('div', 'bs-sign', mine[1]); sign.dataset.sign = mine[2]; sign.setAttribute('role', 'img'); sign.setAttribute('aria-label', mine[1] + ' items. ' + SIGNS[mine[2]]); parts.unshift(sign);
       }
-      shop.classList.toggle('is-whole', Boolean(mine) && parts.length === 5); shop.dataset.color = '';
+      shop.classList.toggle('is-whole', whole); shop.dataset.color = '';
       shop.replaceChildren(...parts); measure(shop);
     }
 
@@ -13870,9 +13856,6 @@ window.ShopFilters = {
     cleanExtras(raw.extras,heroExists,itemExists);
     return validate(raw.core);
   }
-  function shopGroups(list){
-    return [1,2,3,4,5].map(tier=>({tier,columns:['Orange','Green','Purple'].map(color=>({color,items:list.filter(i=>i.tier===tier&&i.color===color)}))}));
-  }
   // Match curated item tags, not inferred numerical stats or hero recommendations.
   const shopPurposeOptions=[
     ['','Any purpose',/.*/],
@@ -13894,15 +13877,13 @@ window.ShopFilters = {
     ['melee','Melee',/\bmelee\b/i],
     ['economy','Farming / scaling',/\b(?:farm|economy|scaling)\b/i]
   ];
-  // Need-only purposes (Filter by need, not the Filters dialog): "More damage" covers gun and spirit damage.
+  // Need-only purposes (Quick build): "More damage" covers gun and spirit damage.
   const needPurposes=[['damage','More damage',/\b(?:weapon damage|bullet damage|headshot|burst|area damage|spirit on hit)\b|\bfire rate\b(?! reduction)|\bspirit (?:damage|power)\b(?! reduction)/i]];
   function shopMatches(item,{color='',tier='',purpose=''}={}){
     const option=shopPurposeOptions.find(([id])=>id===purpose)||needPurposes.find(([id])=>id===purpose);
     return (!color||item.color===color)&&(!tier||item.tier===Number(tier))&&Boolean(option?.[2].test(item.tags||''));
   }
-  // A lower-level choice is available only if the current item data contains a match.
-  const shopAvailable=(list,filters)=>list.some(i=>shopMatches(i,filters));
-  if(typeof module==='object'&&module.exports){module.exports={cleanExtras,backupEnvelope,backupCore,shopGroups,shopMatches,shopPurposeOptions,shopAvailable};return}
+  if(typeof module==='object'&&module.exports){module.exports={cleanExtras,backupEnvelope,backupCore,shopMatches,shopPurposeOptions};return}
   const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;n.dataset.fx='ux';return n};
   const button=(txt,fn,cls='')=>{const b=el('button',cls,txt);b.type='button';b.onclick=fn;return b};
   const byId=id=>document.getElementById(id);
@@ -14167,78 +14148,22 @@ window.ShopFilters = {
   ux.renderWeaponMode=()=>{renderHeroes();ux.syncRosterMode()};
   byId('filterToggle').onclick=()=>openFilters(byId('filterToggle'));
   byId('heroGrid')&&new MutationObserver(()=>ux.syncRosterMode()).observe(byId('heroGrid'),{childList:true});
-  // Shop board: search and build-purpose filters share the same result set.
-  const itemColor=byId('itemColor'),itemTier=byId('itemTier');
-  let itemPurpose='';
-  const itemFilter=button('Filters',()=>openItemFilters(),'ux-item-filter');
-  itemFilter.id='itemFilterToggle';itemFilter.setAttribute('aria-haspopup','dialog');
-  itemColor.classList.add('ux-hidden');itemTier.classList.add('ux-hidden');byId('clearItems').classList.add('ux-hidden');
-  byId('itemSearch').after(itemFilter);
-  const itemActive=el('div','ux-active lab-active-filters');itemActive.id='labItemActive';
-  itemActive.hidden=true;itemFilter.closest('.filters').after(itemActive);
-  const needsBar=el('div','lab-needs');needsBar.setAttribute('role','group');needsBar.setAttribute('aria-label','Find items by need');
-  needsBar.append(el('span','lab-kicker','Filter by need'));
-  const needButtons=[];
-  for(const [id,label,glyph] of ux.needs){
-    const b=ux.needButton(id,label,glyph,()=>{
-      itemPurpose=itemPurpose===id?'':id;
-      renderItems();
-    });
-    needButtons.push(b);needsBar.append(b);
+  // Items: the shop of the Build tab as a page (build-shop.js), without a hero (owner request 2026-12-31).
+  // Its pages and filter row replace Filter by need and the Filters dialog.
+  const itemShop={tab:'all',ticked:[],counters:false};
+  const itemSearch=byId('itemSearch'),itemGrid=byId('itemGrid');
+  const itemFront=window.CompanionBuildShop.create({saved:itemShop,search:itemSearch,draw:()=>renderItems()});
+  {
+    const sticky=document.querySelector('#items .stickyfilters');
+    for(const id of ['itemColor','itemTier','clearItems'])byId(id).classList.add('ux-hidden');
+    itemSearch.classList.add('bs-search');itemSearch.placeholder='Search items';
+    sticky.before(itemFront.root);sticky.prepend(itemFront.bar);
+    itemGrid.className='ux-shop bp-shop';
+    itemFront.page.append(sticky,itemFront.active,itemGrid);
+    itemFront.point(itemGrid,name=>window.CompanionItemConnections?.relations(name));
   }
-  itemFilter.closest('.stickyfilters').after(needsBar);
-  const problemContext=el('div','lab-item-context');
-  problemContext.setAttribute('role','status');problemContext.hidden=true;
-  needsBar.after(problemContext);
-  const clearItems=byId('clearItems'),originalClearItems=clearItems.onclick;
-  clearItems.onclick=()=>{itemPurpose='';originalClearItems()};
-  const itemResults=(filters,q=byId('itemSearch').value.trim())=>items.filter(i=>shopMatches(i,filters)&&matches(q,itemText(i)));
-  const FILTER_ICONS={weapon:'learn-bullet',spirit:'learn-spirit',cooldown:'learn-cooldown',range:'learn-duration',healing:'learn-heal',lifesteal:'learn-lifesteal',survival:'learn-health',defense:'learn-bullet-resist',mobility:'learn-stamina',control:'learn-stun',shred:'shred',cleanse:'learn-cleanse',melee:'learn-melee'};
-  const CATEGORY_ICONS={Orange:'learn-bullet',Green:'learn-health',Purple:'learn-spirit'};
-  const itemColorOptions=[['','All categories'],['Orange','Weapon'],['Green','Vitality'],['Purple','Spirit']];
-  const itemTierOptions=[['','All tiers'],['1','Tier 1'],['2','Tier 2'],['3','Tier 3'],['4','Tier 4'],['5','Brawl legendary']];
-  function openItemFilters(){
-    window.CompanionItemTips?.hide();
-    modal('item-filters','Item filters',(body,footer,d)=>{
-      let color=itemColor.value,tier=itemTier.value,purpose=itemPurpose;
-      // Like the hero filters: each choice applies at once; the button just closes.
-      const apply=button('',()=>d.close(),'primary');
-      const updateCount=()=>{apply.textContent='Show '+itemResults({color,tier,purpose}).length+' items'};
-      const tierAvailable=v=>!v||shopAvailable(items,{color,tier:v});
-      const purposeAvailable=v=>!v||shopAvailable(items,{color,tier,purpose:v});
-      function group(label,entries,get,set,available=()=>true){
-        body.append(el('h3','',label));
-        const g=el('div','ux-segments ux-item-filter-options');g.setAttribute('role','group');g.setAttribute('aria-label',label);
-        for(const [v,title] of entries){
-          const b=button(title,()=>{set(v);syncFilters()});
-          b.dataset.value=v;
-          // Every choice with a matching game icon gets one, so no row is half iconed.
-          const key=label==='Build purpose'?(FILTER_ICONS[v]||v):label==='Category'?CATEGORY_ICONS[v]:'';
-          const glyph=key&&window.CompanionNativeUI?.icon(key,'native-filter-glyph');
-          if(glyph)b.prepend(glyph);
-          g.append(b);
-        }
-        const refresh=()=>[...g.children].forEach(b=>{
-          b.disabled=!available(b.dataset.value);
-          b.setAttribute('aria-pressed',String(b.dataset.value===get()));
-          b.title=b.disabled?'No matching items for the selected filters':'';
-        });
-        body.append(g);return refresh;
-      }
-      const syncColor=group('Category',itemColorOptions,()=>color,v=>color=v);
-      const syncTier=group('Tier',itemTierOptions,()=>tier,v=>tier=v,tierAvailable);
-      
-      const syncPurpose=group('Build purpose',shopPurposeOptions.map(([id,label])=>[id,label]),()=>purpose,v=>purpose=v,purposeAvailable);
-      function syncFilters(){
-        if(!tierAvailable(tier))tier='';
-        if(!purposeAvailable(purpose))purpose='';
-        syncColor();syncTier();syncPurpose();updateCount();
-        if(itemColor.value!==color||itemTier.value!==tier||itemPurpose!==purpose){itemColor.value=color;itemTier.value=tier;itemPurpose=purpose;renderItems()}
-      }
-      footer.append(button('Reset',()=>{color='';tier='';purpose='';syncFilters()}),apply);
-      syncFilters();
-    },itemFilter)
-  }
+  const clearItemFilters=()=>{itemSearch.value='';itemFront.all();renderItems()};
+  byId('clearItems').onclick=clearItemFilters;
   ux.shopTile=item=>{
     const tier=item.tier===5?'Brawl legendary':'Tier '+item.tier;
     const tile=el('button','ux-shop-tile');
@@ -14249,57 +14174,17 @@ window.ShopFilters = {
       (item.tier===5?'L':'T'+item.tier)+'</span></span><span class="ux-shop-name">'+esc(item.name)+'</span>';
     return tile;
   };
-  // The Items tab shop: one section per tier, Weapon / Vitality / Spirit columns of shop tiles.
-  // Shared with the Build Planner; tile(item) can decorate each tile.
-  ux.shopGrid=(grid,visible,tile=ux.shopTile)=>{
-    grid.replaceChildren();
-    for(const group of shopGroups(visible).filter(g=>g.columns.some(column=>column.items.length))){
-      const section=el('section','ux-shop-tier');const tierHead=el('div','lab-tier-head');
-      tierHead.append(el('h2','',group.tier===5?'Street Brawl legendary':'Tier '+group.tier));
-      if(group.tier>=1&&group.tier<=4)tierHead.append(el('span','lab-tier-cost',[800,1600,3200,6400][group.tier-1].toLocaleString()+' souls'));
-      section.append(tierHead);const row=el('div','ux-shop-row');section.append(row);
-      for(const column of group.columns){const i=colors.indexOf(column.color),col=el('div','ux-shop-col');col.dataset.color=column.color;col.style.setProperty('--ux-color','var(--'+column.color.toLowerCase()+')');col.append(el('h3','',cats[i]));const tiles=el('div','ux-shop-items');
-        for(const item of column.items)tiles.append(tile(item));
-        if(!column.items.length)tiles.append(el('span','muted small','No items'));col.append(tiles);row.append(col)
-      }
-      grid.append(section)
-    }
-    return grid;
-  };
   ux.renderItems=()=>{
-    const q=byId('itemSearch').value.trim(),c=byId('itemColor').value,t=byId('itemTier').value;
-    const grid=byId('itemGrid');grid.classList.add('ux-shop');grid.dataset.color=c||'';
-    const visible=itemResults({color:c,tier:t,purpose:itemPurpose},q);
+    const q=itemSearch.value.trim();
+    const visible=items.filter(i=>itemFront.shows(i)&&matches(q,itemText(i)));
     byId('itemCount').textContent=visible.length+' of '+items.length;
-    const activeCount=Number(Boolean(c))+Number(Boolean(t))+Number(Boolean(itemPurpose));
-    itemFilter.textContent='Filters'+(activeCount?' ('+activeCount+')':'');
-    itemActive.replaceChildren();itemActive.hidden=!activeCount;
-    const selections=[
-      [c,itemColorOptions.find(([v])=>v===c)?.[1],()=>{itemColor.value=''}],
-      [t,itemTierOptions.find(([v])=>v===t)?.[1],()=>{itemTier.value=''}],
-      [itemPurpose,shopPurposeOptions.find(([v])=>v===itemPurpose)?.[1],()=>{itemPurpose=''}]
-    ];
-    for(const [value,label,remove] of selections)if(value){
-      const chip=button(label+' ×',()=>{remove();renderItems();itemFilter.focus({preventScroll:true})},'lab-filter-chip');
-      chip.setAttribute('aria-label','Remove filter: '+label);itemActive.append(chip);
-    }
-    if(activeCount>1)itemActive.append(button('Reset filters',()=>{itemColor.value='';itemTier.value='';itemPurpose='';renderItems();itemFilter.focus({preventScroll:true})},'lab-filter-reset'));
-    for(const b of needButtons){
-      const id=b.dataset.purpose;
-      b.setAttribute('aria-pressed',String(itemPurpose===id));
-      b.disabled=!shopAvailable(items,{color:c,tier:t,purpose:id});
-      b.title=b.disabled?'No matching items in the selected category and tier':'';
-    }
-    // A need filter keeps the same icon cards (owner rule 2026-12-15): no wide rows with descriptions,
-    // no extra heading; the filter chip and the "n of 173" count already say what is shown.
-    grid.classList.remove('lab-problem-view');grid.classList.toggle('is-need',Boolean(itemPurpose));
-    problemContext.hidden=true;problemContext.replaceChildren();
-    ux.shopGrid(grid,visible);
+    itemFront.sync();
+    itemFront.grid(itemGrid,visible,item=>{const tile=ux.shopTile(item);itemFront.dress(tile,item);return tile});
     if(!visible.length){
       const empty=el('div','lab-empty');
-      empty.append(el('strong','','No matching items'),el('p','muted','Try another search or remove the selected filters.'));
-      empty.append(button('Clear search and filters',()=>{byId('itemSearch').value='';itemColor.value='';itemTier.value='';itemPurpose='';renderItems();byId('itemSearch').focus()},'primary'));
-      grid.prepend(empty);
+      empty.append(el('strong','','No matching items'),el('p','muted','Try another search or remove the filters.'));
+      empty.append(button('Clear search and filters',()=>{clearItemFilters();itemSearch.focus()},'primary'));
+      itemGrid.prepend(empty);
     }
     artRefresh()
   };
@@ -14590,7 +14475,7 @@ window.ShopFilters = {
   let browseRoute=location.hash;
   const browseKey=route=>{
     if(route==='#heroes')return route+'|'+[byId('heroSearch').value,...rosterFilterIds().map(id=>id+':'+byId(id).value)].join('|');
-    if(route==='#items')return route+'|'+[byId('itemSearch').value,itemColor.value,itemTier.value,itemPurpose].join('|');
+    if(route==='#items')return route+'|'+[itemSearch.value,itemShop.tab,...itemShop.ticked].join('|');
     return '';
   };
   window.addEventListener('scroll',()=>{
@@ -17148,13 +17033,13 @@ document.addEventListener('pointerover', e => {
 });
 document.addEventListener('focusin', e => { if (e.target.matches?.('.ux-hero-open:focus-visible')) sceneBehind(e.target.closest('.ux-hero')); });
 
-// Items: pick a need, and what helps lights up, one after the other.
+// Items: tick a filter, and what it finds lights up, one after the other.
 let wave = 0;
-document.addEventListener('click', e => {
-  const need = e.target.closest?.('#items .lab-need'); if (!need || calm()) return;
-  const mine = ++wave, id = need.dataset.purpose;
+document.addEventListener('change', e => {
+  const tick = e.target.closest?.('#items .bs-tick input'); if (!tick || calm()) return;
+  const mine = ++wave;
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    if (mine !== wave || !document.querySelector(`#items .lab-need[data-purpose="${CSS.escape(id || '')}"][aria-pressed=true]`)) return; // another one was picked since, or this one let go
+    if (mine !== wave || !tick.checked) return; // another one was ticked since, or this one let go
     all('#itemGrid .ux-shop-tile', document).filter(t => seen(t.getBoundingClientRect())).slice(0, 24).forEach((t, i) =>
       move(t, [{ transform: 'translateY(10px) scale(.94)', filter: 'brightness(.7)' }, { transform: 'translateY(-3px) scale(1.05)', filter: 'brightness(1.3)', offset: .55 }, { transform: 'none', filter: 'none' }], 300, i * 32, 'ease-out'));
   }));
