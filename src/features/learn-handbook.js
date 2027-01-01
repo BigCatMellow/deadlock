@@ -267,7 +267,7 @@
   const clean=value=>({completed:Array.isArray(value?.completed)?[...new Set(value.completed.filter(x=>ids.has(x)))]:[],last:ids.has(value?.last)?value.last:''});
   let reading=clean(null);
   try{reading=clean(JSON.parse(localStorage.getItem(storageKey)||'null'))}catch{}
-  const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(reading))}catch{}window.CompanionUX?.syncReading?.()};
+  const save=()=>{let kept=true;try{localStorage.setItem(storageKey,JSON.stringify(reading))}catch{kept=false}window.CompanionUX?.syncReading?.();return kept};
   const legacy=['fundamentals-1','fundamentals-1','fundamentals-3','fundamentals-8','fundamentals-7','fundamentals-7','fundamentals-6','fundamentals-8','fundamentals-6','fundamentals-1','fundamentals-6','fundamentals-6','fundamentals-6','fundamentals-6','fundamentals-practice','reference-sources','fundamentals-1','reference-sources'];
   const canonical=id=>ids.has(id)?id:legacy[Number(/^section-(\d+)$/.exec(id||'')?.[1])-1]||'';
   const toc=make('nav','zip-toc hb-toc');toc.setAttribute('aria-label','Guide chapters');
@@ -340,7 +340,14 @@
   if(ux){
     const exportData=ux.exportData,restore=ux.restoreExtras;
     ux.exportData=()=>{const result=exportData();result.extras.handbook=clean(reading);return result};
-    ux.restoreExtras=raw=>{restore(raw);if(raw?.extras?.handbook){reading=clean(raw.extras.handbook);save();if(!learn.hidden)show(reading.last,true)}};
+    ux.restoreExtras=raw=>{
+      const kept=restore(raw);
+      if(raw.version===2||!raw.extras.handbook)return kept;
+      reading=clean(raw.extras.handbook);
+      const saved=save();
+      if(!learn.hidden)show(reading.last,true);
+      return kept&&saved;
+    };
   }
   // Existing glossary plus definitions from the source quick-reference tables.
   const glossary=[];

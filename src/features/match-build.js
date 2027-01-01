@@ -153,8 +153,8 @@
     set: (old, queue) => {
       bought = convertMarks(old, heroes, findItem, 'name');
       if (queue !== undefined) { plans = convertMarks(queue, heroes, findItem, 'name'); }
-      write(OWNED, bought);
-      write(QUEUE, plans);
+      const kept = write(OWNED, bought);
+      return write(QUEUE, plans) && kept;
     }
   };
 

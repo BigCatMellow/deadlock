@@ -1084,6 +1084,7 @@
     try { localStorage.setItem(STORE, JSON.stringify(store)); unkept = false; } catch { unkept = true; }
     window.CompanionQuickBuy?.tellMatchApp();
     drafts.clear();
+    return !unkept;
   }
   // ---- Quick build (owner request 2026-12-15): the one-sheet build maker, opened from the Build tab.
   // Starts from the hero's guide build, leans it toward the chosen style, slots in items for the
