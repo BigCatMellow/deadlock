@@ -14,8 +14,8 @@ server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Qui
 threading.Thread(target=server.serve_forever, daemon=True).start()
 with sync_playwright() as p:
     browser = p.chromium.launch(); page = browser.new_page(viewport={"width": 1280, "height": 720}); page.set_default_timeout(9000)
-    # The locked browser also hears the real mouse on the desk: leave that out.
-    page.add_init_script("window.addEventListener('mousemove', e => { if (e.isTrusted) e.stopImmediatePropagation(); }, true)")
+    # Only pretend to lock the mouse: a real lock, even in a hidden browser, traps the mouse of whoever is at the PC.
+    page.add_init_script("let held = null; const tell = () => document.dispatchEvent(new Event('pointerlockchange')); Object.defineProperty(Document.prototype, 'pointerLockElement', { get: () => held }); Element.prototype.requestPointerLock = async function () { held = this; tell(); }; Document.prototype.exitPointerLock = () => { held = null; tell(); }; window.addEventListener('mousemove', e => { if (e.isTrusted) e.stopImmediatePropagation(); }, true)")
     page.goto(f"http://127.0.0.1:{server.server_port}/index.html?debug"); page.locator("#heroPick").wait_for()
     page.evaluate("""() => { E.SC.still = { id: 'still', name: 'Still', type: 'click', dur: 60, free: 1, init(R) { window.run = R;
       R.targets.push({ kind: 'hero', holes: [], p: [0, -1.1, 18], v: [0, 0, 0], r: .36, bh: 1.55, hy: 1.72, hr: .16, hp: 1e9, max: 1, born: 0, id: 1, color: '#888', name: 'Still' }); } }; }""")
