@@ -44,7 +44,6 @@
     render();
   }
 
-  let last = '';
   function sync() {
     let hash = location.hash.slice(1);
     // hero/<id>/planner/queue: open once on the saved build, then drop the suffix.
@@ -56,7 +55,6 @@
       location.replace('#' + hash);
       return;
     }
-    last = hash;
     mount();
   }
   const target = document.getElementById('profileContent');

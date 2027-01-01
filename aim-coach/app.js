@@ -163,7 +163,6 @@
     { k: 'switch', n: 'Switching', from: ['teamfight'], f: s => (s.mt != null ? lg(-s.mt, -0.9, 0.18) : null), why: 'time from one kill to the next target' },
     { k: 'ctrl', n: 'Control', from: ['peek', 'headline', 'orbs'], f: s => mean2(s.osAbs != null ? lg(-s.osAbs, -14, 5) : null, s.subs != null ? lg(-s.subs, -1.8, 0.4) : null, s.eff != null ? lg(s.eff, 0.8, 0.06) : null), why: 'overshoot, corrections and path straightness' }
   ];
-  const dimOf = k => DIMS.find(d => d.k === k);
   function mean2(...v) { const a = v.filter(x => x != null && isFinite(x)); return a.length ? avg(a) : null; }
   function profile(pool) {
     pool = pool || Store.sessions.filter(formal);
@@ -727,7 +726,7 @@
   }
 
   /* =================== modals =================== */
-  function show(id) { for (const m of ['pause', 'result', 'settings', 'lesson', 'heroes']) $(m).hidden = m !== id; }
+  function show(id) { for (const m of ['pause', 'result', 'settings', 'heroes']) $(m).hidden = m !== id; }
   function showMsg(t, p) { $('resCard').innerHTML = `<h2>${esc(t)}</h2><p class="muted">${esc(p)}</p><div class="row"><button id="rClose">OK</button></div>`; show('result'); $('rClose').onclick = () => show(null); }
   function pbOf(scn, excludeId) { const xs = Store.sessions.filter(s => s.scn === scn && formal(s) && s.id !== excludeId).map(s => Number(s.score) || 0); return xs.length ? Math.max(...xs) : null; }
   function statsHTML(s) {
@@ -1233,7 +1232,7 @@ You may recommend scenarios from this list by name:\n${SCN_LIST}\n\n${GLOSSARY}\
   $('copyData').onclick = async () => { try { await navigator.clipboard.writeText(JSON.stringify({ cfg, sessions: Store.sessions, sens: Store.sens, coach: Store.coach })); $('dataNote').textContent = 'Copied to clipboard.'; } catch (e) { $('dataNote').textContent = 'Copy was blocked by the browser.'; } };
   $('resetData').onclick = async () => {
     const b = $('resetData');
-    if (b.textContent !== 'Click again to erase everything') { b.textContent = 'Click again to erase everything'; $('dataNote').textContent = 'This deletes every run, sens test, skill arc and coach plan, here and in sync. It cannot be undone.'; return; }
+    if (b.textContent !== 'Click again to erase everything') { b.textContent = 'Click again to erase everything'; $('dataNote').textContent = 'This deletes every run, sens test and coach plan, here and in sync. It cannot be undone.'; return; }
     b.disabled = true; await Store.wipe(); b.disabled = false; b.textContent = 'Reset all data'; $('dataNote').textContent = 'All data erased.'; render();
   };
 

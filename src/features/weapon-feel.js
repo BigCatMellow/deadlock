@@ -62,5 +62,5 @@
   const magSize = n => (n < 12 ? 'Small' : n >= 40 ? 'Huge' : 'Medium');
   // Full profile for a hero object from the app data (adds magazine from its real size).
   const profile = h => { const g = heroes[h.id]; return g ? { ...g, mag: magSize(h.mag) } : null; };
-  window.WEAPON_FEEL = { heroes, fields, profile, magSize };
+  window.WEAPON_FEEL = { heroes, fields, profile };
 })();

@@ -43,6 +43,25 @@ async function inspectWindow() {
   record('draw ms ' + Math.round(performance.now()));
   check.equal(await evaluate("document.querySelectorAll('.hero').length"), 44);
   if (!arg('retry')) { app.exit(0); return; }
+  const warning = () => evaluate("document.querySelector('#dataWarning')?.innerText || ''");
+  check.match(await warning(), /Offline test/);
+  await evaluate("document.querySelector('#dataWarning button').click()");
+  check.equal(await warning(), '');
+  await evaluate("refresh()");
+  check.match(await warning(), /Offline test/);
+  await evaluate(`(async () => {
+    const original = readData;
+    try {
+      readData = async () => ({error: 'Refresh failed'});
+      await refresh();
+      if (!$('dataWarning').innerText.includes('Refresh failed')) throw Error('Missing refresh error');
+      readData = async () => ({...data, note: ''});
+      await refresh();
+    } finally { readData = original; }
+  })()`);
+  check.equal(await warning(), '');
+  check.equal(await evaluate("document.querySelectorAll('.hero').length"), 44);
+  record('startup and refresh warnings, dismissal and recovery passed');
   await evaluate("document.getElementById('go').click()");
   await until(() => evaluate("document.getElementById('busy').textContent.includes('stopped unexpectedly')"));
   await evaluate("document.querySelector('#busy button').click()");

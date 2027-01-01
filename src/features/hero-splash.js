@@ -41,5 +41,5 @@
     }
     return row;
   }
-  root.CompanionHeroSplash = { accentInk, paintAccent, stickers };
+  root.CompanionHeroSplash = { paintAccent, stickers };
 })(typeof window !== 'undefined' ? window : globalThis);

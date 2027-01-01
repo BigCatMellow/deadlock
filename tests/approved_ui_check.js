@@ -78,6 +78,11 @@ async function outlined(p, sel, tag, what) {
     { const r = await p.evaluate(() => ({ hash: location.hash, names: [...document.querySelectorAll('.bp-order-list [data-bp-name]')].map(e => e.dataset.bpName).join(), ready: !!document.querySelector('.mb-link.is-ready') }));
       check(r.hash === '#hero/haze/planner' && r.names === 'Extra Health,Burst Fire' && r.ready, `${tag} an old Quick Buy link opens the Build tab with that list, ready in the Match App (${JSON.stringify(r)})`); }
     await open('hero/wraith/planner'); await outlined(p, '.mb-slot.is-on img', tag, 'Build tab enemies');
+    // The paper edge comes from a masked layer. A solid button behind it fills in the tears.
+    const paperSave = await p.locator('#builder .mb-link-save').evaluate(b => ({
+      background: getComputedStyle(b).backgroundColor, mask: getComputedStyle(b, '::before').maskImage
+    }));
+    check(paperSave.background === 'rgba(0, 0, 0, 0)' && paperSave.mask !== 'none', `${tag} Save for Match keeps its torn paper edge`);
     // Approved 2026-12-16: minimap hero heads 15% bigger everywhere (enemy slot faces 46px box -> about 55px on screen).
     { const w = await p.evaluate(() => Math.round(document.querySelector('.qb-root .mb-slot.is-on')?.getBoundingClientRect().width || 0)); check(w >= 52, `${tag} Build tab enemy faces are the bigger size (${w}px)`); }
 
