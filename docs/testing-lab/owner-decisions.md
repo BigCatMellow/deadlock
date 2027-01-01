@@ -6,6 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2027-01-01 | Build tab builds only what you see | The Build tab shows first. The shop's cards are made in the first quiet moment after it, or at once when you reach for Open shop | `src/features/build-planner.js` |
 | 2027-01-01 | Pictures stay between visits | The hosted site keeps the pictures you have seen on your device. Only files named after their contents are kept, never the page, so an update shows at once | `src/web-pictures-sw.js`, `tests/build.py`, `tests/keep_pictures_check.py` |
 | 2027-01-01 | Shop pictures load early | On any page of a hero the shop's pictures come in quietly in the background, so the shop opens with them in place. Not with data saver, a very slow line or the artwork off | `src/features/build-shop.js` |
 | 2027-01-01 | Build tab shop: bonus ladder | What the souls in your build give, as in the game: the full ladder on the Weapon, Spirit and Vitality pages, and a small one for each on All and Popular, where a click opens that page. The 4,800 step has the game's star. Asked for weapon; the other two work the same. Not on the Items page: no build there. Pending James's try-out | `src/features/build-shop.js`, docs/shop-filters.md |

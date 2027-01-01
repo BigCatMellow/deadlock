@@ -242,6 +242,23 @@ with sync_playwright() as p:
         else:
             check(len(want) > 150 and want <= asked, f"a hero's page brings in the shop's pictures early ({len(want & asked)} of {len(want)})")
         ctx.close()
+
+    # The Build tab shows first; the closed shop's cards come in a quiet moment after it, or at once when it is opened.
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+    ctx.add_init_script("window.CompanionSplash={settingsRow(){},stub:true}")
+    ctx.route(re.compile(r"^https?://(?!127\.0\.0\.1)"), lambda r: r.abort())
+    page = ctx.new_page()
+    page.goto(BASE + "/dist/web/#hero/vindicta/abilities", wait_until="load")
+    go = """async ([hero, press]) => { const count = () => document.querySelectorAll('#builder .bp-shop .ux-shop-tile').length;
+      location.hash = 'hero/' + hero + '/planner'; await new Promise(r => addEventListener('hashchange', r, {once: true})); await new Promise(r => setTimeout(r));
+      const first = count(); if (press) document.querySelector('#builder .bs-door').click(); return [first, count()]; }"""
+    first, _ = page.evaluate(go, ["vindicta", False])
+    check(first == 0, f"the Build tab opens without making the closed shop's cards ({first})")
+    page.wait_for_function("document.querySelectorAll('#builder .bp-shop .ux-shop-tile').length > 100", timeout=10000)
+    check(page.locator("#builder dialog.bs-screen[open]").count() == 0, "the cards are made soon after, with the shop still closed")
+    first, opened = page.evaluate(go, ["haze", True])
+    check(first == 0 and opened > 100, f"opening the shop right away makes them at once ({first}, then {opened})")
+    ctx.close()
     browser.close()
 server.shutdown()
 
