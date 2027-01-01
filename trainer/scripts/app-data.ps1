@@ -8,7 +8,7 @@ $root = Split-Path $PSScriptRoot
 $state = "$root\server"; $Maps = @(); $note = ''
 try {
   $citadel = "$(Find-Deadlock)\game\citadel"
-  if ((Test-Path "$state\gameinfo.before") -and -not (Get-Process deadlock -ErrorAction SilentlyContinue)) { [void](Restore-GameInfo $citadel $state) } # the app was closed early last time
+  if ((Test-Path -LiteralPath "$state\gameinfo.before") -and -not (Get-Process deadlock -ErrorAction SilentlyContinue)) { [void](Restore-GameInfo $citadel $state 2) } # the app was closed early last time
   $Maps = @(Get-InstalledMaps $citadel)
 } catch { $note = "$_" }
 . "$PSScriptRoot\practices.ps1"

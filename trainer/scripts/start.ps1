@@ -47,7 +47,26 @@ function Close-Practice {
     if ($script:kept) { Write-Host "  Another program changed Deadlock's settings file (gameinfo.gi) while you practiced, so it was left alone. Your old one is kept here: $script:kept" -ForegroundColor Yellow }
     else { Write-Host '  Your normal Deadlock settings are back.' }
   }
-  else { Write-Host '  Your normal Deadlock settings could not be put back yet. Open this again once and it will be done.' -ForegroundColor Yellow }
+  else { Write-Host '  Your normal Deadlock settings could not be put back yet. Open this again in a few minutes and it will be done.' -ForegroundColor Yellow }
+}
+
+# Join-Lane already waited for the game. If it never opened, return to cleanup.
+function Wait-PracticeServer($Server, [bool]$WithoutGame, [int]$Limit) {
+  if (-not $WithoutGame -and -not (Get-Process deadlock -ErrorAction SilentlyContinue)) { return }
+  Write-Host '  Leave this window open. It stops when you close Deadlock.'
+  $watch = [Diagnostics.Stopwatch]::StartNew()
+  do {
+    if ($Limit -and $watch.Elapsed.TotalSeconds -ge $Limit) { return }
+    if ($Server.WaitForExit(2000)) {
+      Write-Host "  The practice server stopped unexpectedly (code $($Server.ExitCode))." -ForegroundColor Yellow
+      # The game still holds gameinfo.gi. Stay alive so finally can put it back.
+      if (-not $WithoutGame -and (Get-Process deadlock -ErrorAction SilentlyContinue)) {
+        Write-Host '  Close Deadlock and leave this window open to restore your settings.' -ForegroundColor Yellow
+        while (Get-Process deadlock -ErrorAction SilentlyContinue) { Start-Sleep 1 }
+      }
+      return
+    }
+  } while ($WithoutGame -or (Get-Process deadlock -ErrorAction SilentlyContinue))
 }
 
 function Join-Lane {
@@ -75,7 +94,7 @@ function Play-Map($Map) {
 # The normal game, with the player's own mods and settings: nothing of ours, and nothing to put back later.
 function Open-Normal {
   if (Get-Process deadlock -ErrorAction SilentlyContinue) { Write-Host '  Deadlock is already open.' -ForegroundColor Yellow; return }
-  if (Test-Path "$state\gameinfo.before") { Write-Host '  Deadlock still has the practice settings, so it was not opened. Try again in a moment.' -ForegroundColor Yellow; return }
+  if (Test-Path -LiteralPath "$state\gameinfo.before") { Write-Host '  Deadlock still has the practice settings, so it was not opened. Try again in a moment.' -ForegroundColor Yellow; return }
   if ($NoGame) { Write-Host '  (test) would open the normal Deadlock.'; return }
   Write-Host '  Opening your normal Deadlock...'
   Start-Process (Get-ItemProperty 'HKCU:\Software\Valve\Steam').SteamExe '-applaunch 1422450'
@@ -86,7 +105,7 @@ function Open-Normal {
 
 Write-Host "`n  DEADLOCK PRACTICE`n" -ForegroundColor Green
 $choice = "$root\my-pick.txt"
-if (-not $NoGame -and (Test-Path "$state\gameinfo.before")) { Close-Practice } # the last window was closed early
+if (-not $NoGame -and (Test-Path -LiteralPath "$state\gameinfo.before")) { Close-Practice } # the last window was closed early
 if ($Pick -eq 'normal|') { Open-Normal; return }
 $last = if (Test-Path $choice) { (Get-Content $choice -Raw).Trim() } else { 'Haze,Middle' }
 if (-not $NoGame -or $Pick) {
@@ -160,14 +179,7 @@ try {
   }
   Write-Host "  Ready in $([int]$t.Elapsed.TotalSeconds) seconds."
   Join-Lane
-  Write-Host '  Leave this window open. It stops when you close Deadlock.'
-  $seen = $false; $t.Restart()
-  while (-not $server.HasExited) {
-    $game = Get-Process deadlock -ErrorAction SilentlyContinue
-    if ($game) { $seen = $true } elseif ($seen) { break }
-    if ($StopAfter -and $t.Elapsed.TotalSeconds -gt $StopAfter) { break }
-    Start-Sleep 2
-  }
+  Wait-PracticeServer $server $NoGame $StopAfter
 } finally {
   if (-not $server.HasExited) { Stop-Process -Id $server.Id -Force }
   Remove-Item $ready -ErrorAction SilentlyContinue

@@ -1,4 +1,3 @@
-using System.Globalization;
 using DeadworksManaged.Api;
 
 namespace OrbTrainer;
@@ -82,41 +81,5 @@ internal static class Practice {
 		if (ConVar.Find(name) is not { } v) return false;
 		_before.TryAdd(name, v.GetString());
 		return v.SetString(value);
-	}
-}
-
-/// <summary>One line per round in my-progress.csv: when, what, score, and the same in words. The window draws it.</summary>
-internal static class Progress {
-	private static readonly string File_ = Environment.GetEnvironmentVariable("PRACTICE_PROGRESS_FILE") ?? "";
-	private static string Started = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-	/// <summary>The next lane session gets its own line.</summary>
-	public static void NewSession() => Started = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-
-	/// <summary>The average of your last ten rounds before this one, or null the first time.</summary>
-	public static float? Usual(string what) {
-		var past = Lines().Select(l => l.Split(',')).Where(p => p.Length > 2 && p[1] == what)
-			.Select(p => float.TryParse(p[2], CultureInfo.InvariantCulture, out float v) ? v : float.NaN).Where(v => !float.IsNaN(v)).TakeLast(10).ToArray();
-		return past.Length == 0 ? null : past.Average();
-	}
-
-	public static void Add(string what, float score, string words) => Write(Lines().Append(Line(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), what, score, words)));
-
-	/// <summary>For the endless lane: one line for this session, kept up to date while you play.</summary>
-	public static void Session(string what, float score, string words) =>
-		Write(Lines().Where(l => !l.StartsWith($"{Started},{what},")).Append(Line(Started, what, score, words)));
-
-	private static string Line(string when, string what, float score, string words) =>
-		string.Create(CultureInfo.InvariantCulture, $"{when},{what},{score:F2},{words.Replace(',', ' ')}");
-
-	private static string[] Lines() {
-		try { return File_ != "" && File.Exists(File_) ? File.ReadAllLines(File_).Where(l => l != "").ToArray() : []; } catch (IOException) { return []; }
-	}
-
-	private static void Write(IEnumerable<string> lines) {
-		if (File_ == "") return;
-		try {
-			File.WriteAllLines(File_ + ".new", lines);
-			File.Move(File_ + ".new", File_, true); // in one go, so a crash can't leave half a file
-		} catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Console.WriteLine($"[Progress] could not save: {e.Message}"); }
 	}
 }
