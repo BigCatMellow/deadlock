@@ -27,7 +27,7 @@
     if (qb && planner) {
       root.append(planner.render({
         hero, plan: qb.plan(hero), command: qb.command, bonus: qb.bonus, fresh: fresh === hero.id,
-        apply(order) { qb.save(hero, order); render(); const bar = host()?.querySelector('.mb-link'); bar?.classList.add('is-new'); bar?.querySelector('a')?.focus({ preventScroll: true }); bar?.scrollIntoView({ block: 'nearest' }); }
+        apply(order) { if (!qb.save(hero, order)) window.dcToast?.({ title: 'Not sent to the Match App', ...qb.notKept }); render(); const bar = host()?.querySelector('.mb-link'); bar?.classList.add('is-new'); bar?.querySelector('a')?.focus({ preventScroll: true }); bar?.scrollIntoView({ block: 'nearest' }); }
       }));
     } else root.append(node('p', 'muted', 'The planner did not load.'));
     fresh = '';

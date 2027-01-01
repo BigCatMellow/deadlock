@@ -96,19 +96,23 @@
       return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
     } catch { return {}; }
   }
-  let store = readStore();
+  let store = readStore(), unkept = false; // unkept: the browser could not store the latest, so only this copy has it
   const toIds = names => unique(names).map(name => resolve(name)?.id).filter(Boolean);
   const toNames = ids => Array.isArray(ids) ? unique(ids.map(id => resolve(id)?.name).filter(Boolean)) : null;
   function entry(heroId) {
     const value = store[heroId];
     return value && typeof value === 'object' ? value : {};
   }
+  /** True when the browser kept it. If not (storage full or blocked), it only lasts until the page closes. */
   function persist(heroId, patch) {
     const next = {...entry(heroId), ...patch};
     for (const key of Object.keys(next)) if (next[key] === undefined) delete next[key];
     if (Object.keys(next).length) store[heroId] = next; else delete store[heroId];
-    try { localStorage.setItem(STORE, JSON.stringify(store)); } catch {}
+    let kept = true;
+    try { localStorage.setItem(STORE, JSON.stringify(store)); } catch { kept = false; }
     if ('builds' in patch) window.CompanionQuickBuy?.tellMatchApp();
+    unkept = !kept;
+    return kept;
   }
   // Popular in-game published builds (snapshot from tests/fetch_meta_builds.py, read offline).
   const META = (() => { try { return JSON.parse(document.getElementById('data').textContent).metaBuilds || null; } catch { return null; } })();
@@ -330,7 +334,7 @@
     const links = window.CompanionItemConnections;
     links?.clear();
     if (!drafts.has(hero.id)) {
-      store = readStore();
+      if (!unkept) store = readStore();
       drafts.set(hero.id, {
         order: (fresh ? null : toNames(entry(hero.id).draft)) ?? [...plan], history: [],
         tab:'all', ticked:[], counters:false, search:'', selected:''
@@ -954,10 +958,10 @@
         if (!saved.order.length) return;
         const label = name.value.trim() || hero.name+' build '+(builds.length+1);
         const next = [{name:label,items:saved.order},...builds.filter(build=>build.name!==label)];
-        persist(hero.id,{builds:next.slice(0,12).map(build=>({name:build.name,items:toIds(build.items)}))});
+        const kept = persist(hero.id,{builds:next.slice(0,12).map(build=>({name:build.name,items:toIds(build.items)}))});
         drawLibrary();
         drawOrder();
-        announce('Saved "'+label+'".');
+        announce(kept ? 'Saved "'+label+'".' : '"'+label+'" is here for this session only. Your browser could not save it.');
         library.querySelector('.bp-save-name')?.focus();
       });
       library.append(form);
@@ -968,10 +972,10 @@
         text.append(node('strong','',build.name),node('small','',build.items.length+' items · '+souls(ledger(build.items,resolve).total)));
         const load = command('Load',()=>changeOrder(build.items,'Loaded "'+build.name+'". Undo is available.'),'','Load '+build.name);
         const remove = command('Delete',()=>{
-          persist(hero.id,{builds:builds.filter((_,i)=>i!==index).map(b=>({name:b.name,items:toIds(b.items)}))});
+          const kept = persist(hero.id,{builds:builds.filter((_,i)=>i!==index).map(b=>({name:b.name,items:toIds(b.items)}))});
           drawLibrary();
           drawOrder();
-          announce('Deleted "'+build.name+'".');
+          announce(kept ? 'Deleted "'+build.name+'".' : '"'+build.name+'" is gone for this session only. Your browser could not save the change.');
           library.querySelector('.bp-save-name')?.focus();
         },'','Delete '+build.name);
         li.append(text,load,remove);
@@ -1046,7 +1050,7 @@
   }
   // Backup: item IDs per hero. Restore replaces all planner data; open drafts reload from it.
   function backup() {
-    store = readStore();
+    if (!unkept) store = readStore();
     const out = {};
     for (const [heroId, value] of Object.entries(store)) {
       if (!H.has(heroId) || !value || typeof value !== 'object') continue;
@@ -1065,7 +1069,7 @@
       if (Array.isArray(value?.builds)) clean.builds = value.builds.map(build=>({name:build.name,items:toIds(build.items)}));
       if (Object.keys(clean).length) store[heroId] = clean;
     }
-    try { localStorage.setItem(STORE, JSON.stringify(store)); } catch {}
+    try { localStorage.setItem(STORE, JSON.stringify(store)); unkept = false; } catch { unkept = true; }
     window.CompanionQuickBuy?.tellMatchApp();
     drafts.clear();
   }
@@ -1114,7 +1118,7 @@
   function saveBuild(heroId, label, list) {
     const builds = savedBuilds(heroId);
     const next = [{name: label, items: list}, ...builds.filter(build => build.name !== label)];
-    persist(heroId, {builds: next.slice(0, 12).map(build => ({name: build.name, items: toIds(build.items)}))});
+    return persist(heroId, {builds: next.slice(0, 12).map(build => ({name: build.name, items: toIds(build.items)}))});
   }
   // What you are changing on the Build tab and have not saved yet (null when there is nothing).
   const draft = heroId => { const names = toNames(entry(heroId).draft); return names && [...names]; };

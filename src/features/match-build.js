@@ -57,9 +57,10 @@
     catch { return {}; }
   }
   function write(key, table) {
+    let kept = true;
     try { localStorage.setItem(key, JSON.stringify(convertMarks(table, heroes, findItem, 'id'))); }
-    catch {}
-    if (key === QUEUE) tellMatchApp();
+    catch { kept = false; }
+    return (key !== QUEUE || tellMatchApp()) && kept;
   }
   // The Match App is on the same web address, so it can read this: every list you made here waits for you there
   // (owner, 2026-12-29: build in the Companion, play with the Match App). The format is in docs/match-app-link.md.
@@ -84,7 +85,7 @@
       const list = named(h.id).map(b => ({name:String(b.name), items:b.items.map(n => I.get(n)?.id).filter(Boolean)})).filter(b => b.items.length).slice(0,12);
       if (list.length) (now.guides ||= {})[h.id] = list;
     }
-    try { if (JSON.stringify(was) !== JSON.stringify(now)) localStorage.setItem(READY, JSON.stringify(now)); } catch {}
+    try { if (JSON.stringify(was) !== JSON.stringify(now)) localStorage.setItem(READY, JSON.stringify(now)); return true; } catch { return false; }
   }
   const legacy = (() => { try { return localStorage.getItem(LEGACY) || '{}'; } catch { return '{}'; } })();
   let bought = read(OWNED, legacy);
@@ -104,12 +105,15 @@
     }
     return renderBonus([...active]);
   }
+  // Said instead of "Saved" when the browser could not store it (full or blocked).
+  const notKept = {kind:'warn',sub:'This session only. Your browser could not save it.'};
   // Used by the Build tab, search and the enemy sheet: read, save and add to a hero's build.
   window.CompanionQuickBuy = {
     plan: hero => getPlan(hero, hero.stages),
+    /** True when the browser kept it and the Match App can read it. */
     save(hero, order) {
       plans[hero.id] = order.filter(name => I.has(name));
-      write(QUEUE, plans);
+      return write(QUEUE, plans);
     },
     // The build as the Build tab shows it: what you are still changing there, else the saved one.
     current(hero) { return window.CompanionBuildPlanner?.draft(hero.id) ?? this.plan(hero); },
@@ -120,6 +124,7 @@
       else { this.save(hero, placeInOrder(this.plan(hero),name,tier)); planner?.setDraft(hero.id); }
       return true;
     },
+    notKept,
     command: (...args) => command(...args),
     bonus: order => planBonus(order),
     quickBuild: openQuickBuild,
@@ -294,19 +299,18 @@
       // Switching builds always offers Undo, and an unsaved change on the Build tab comes back with it.
       function use(items,name) {
         const before = window.CompanionQuickBuy.plan(hero), draft = P.draft(hero.id);
-        const put = (order,unsaved) => { window.CompanionQuickBuy.save(hero,order); P.setDraft(hero.id,unsaved); window.CompanionBuildPage?.render(); };
-        put(items); d.close();
-        window.dcToast?.({title:'Using '+name,action:{label:'Undo',run:() => put(before,draft)}});
+        const put = (order,unsaved) => { const kept = window.CompanionQuickBuy.save(hero,order); P.setDraft(hero.id,unsaved); window.CompanionBuildPage?.render(); return kept; };
+        const kept = put(items); d.close();
+        window.dcToast?.({title:'Using '+name,...(kept ? {} : notKept),action:{label:'Undo',run:() => put(before,draft)}});
       }
       const make = () => {
         const {items} = P.quickBuild(hero,{style:pick.style,needs:pick.needs});
         const name = P.quickName(pick.style,pick.needs,team);
-        P.saveBuild(hero.id,name,items);
-        return {items,name};
+        return {items,name,kept:P.saveBuild(hero.id,name,items)};
       };
       footer.append(
         command('Cancel',() => d.close()),
-        command('Save only',() => { const {name} = make(); d.close(); window.CompanionBuildPage?.render(); window.dcToast?.({title:'Saved '+name}); }),
+        command('Save only',() => { const {name,kept} = make(); d.close(); window.CompanionBuildPage?.render(); window.dcToast?.(kept ? {title:'Saved '+name} : {title:name,...notKept}); }),
         command('Save and use',() => { const {items,name} = make(); use(items,name); },'','',true));
     },opener);
   }
