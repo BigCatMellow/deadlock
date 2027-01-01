@@ -395,7 +395,7 @@
     const shopTools = node('div','bs-top-tools');
     shopTools.append(spent,shopUndo);
     const shopScreen = window.CompanionBuildShop.screen({hero,inside:browser,tools:shopTools,
-      onOpen:()=>{ artRefresh(); },
+      onOpen:()=>{ if (shopStale) drawShop(); artRefresh(); },
       onClose:()=>{ saved.selected=''; if (links?.host===shop) links.clear(); }});
     shopScreen.box.addEventListener('cancel',e=>{ // Esc first puts a picked card back, then leaves the shop
       if (e.target===shopScreen.box && links?.selected && links.host===shop) { e.preventDefault(); saved.selected=''; links.clear(); }
@@ -406,6 +406,7 @@
     workbench.append(layout);
     const guide=node('p','lab-planner-guide','Save for match, and this build waits for you in the Match App.');
     // The page header already explains saving; no second "Your list" heading.
+    for (const type of ['pointerenter','pointerdown','focus']) shopScreen.door.addEventListener(type,()=>{ if (shopStale) drawShop(true); });
     box.append(shopScreen.door,counter,workbench,status,shopScreen.box); // the door comes first: enemy advice can be long
 
     let answers = new Map();
@@ -647,7 +648,18 @@
       li.append(tile,add);
       return li;
     }
-    function drawShop() {
+    // The page comes first. The shop's cards, two thirds of the work, are made in the first quiet moment after it,
+    // or at once when you reach for the shop. While the shop is closed, a change only marks them as out of date.
+    let shopStale = true, shopSoon = 0;
+    const quiet = window.requestIdleCallback ? fn => requestIdleCallback(fn,{timeout:3000}) : fn => setTimeout(fn,300);
+    function drawShop(ahead = false) {
+      if (!shopScreen.box.open && !ahead) {
+        shopStale = true;
+        clearTimeout(shopSoon);
+        shopSoon = setTimeout(()=>quiet(()=>{ if (shopStale && box.isConnected) drawShop(true); }),500);
+        return;
+      }
+      shopStale = false;
       front.sync();
       enemies.replaceChildren(...(saved.counters ? [node('span','bs-enemies-name','Enemy team'),threats.enemyPicker(draw)] : []));
       builder.setAttribute('aria-pressed',String(saved.building));
