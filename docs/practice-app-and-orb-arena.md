@@ -69,7 +69,6 @@ Written 2026-12-28, last updated that evening, to pick up later. These are two s
 
 **Popups in the game**
 - Every practice has the new look: a small card on the left, a cue under the health bar, and what went wrong beside the hero. You approved it.
-- "See the popups" shows all of them at once.
 
 **The app**
 - A real program with its own window frame and scroll bars.
