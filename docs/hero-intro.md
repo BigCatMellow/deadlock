@@ -54,7 +54,8 @@ of backdrop, and the full background art then builds behind it as usual.
 | Stage | Time | What happens |
 |---|---|---|
 | A — Entrance | 0–600 ms | The character arrives **alone**, sweeping left to right across the dimmed page to its place on the right |
-| B — Build | 450–1150 ms | The dark ground grows out from behind the character (circle reveal), then the game's background art slides and settles in behind them |
+| Background | 0 ms | The dark ground and the game's background art are complete in the first frame, so the hero page is never seen before the splash (owner, 2026-12-31) |
+| B — Name | 1000–1400 ms | The name logo comes in, then the three tags |
 | B — Name | 850–1840 ms | The name comes in the hero's own way (owner, 2026-12-28); then the untouched logo takes over. If the letters can't be read, the logo wipes in, 1000–1400 ms |
 | B — Hold | to 2300 ms | Settled splash card |
 | C — Exit | 2300–3510 ms | Reverse of the build: the logo wipes out, the background art recedes, the ground shrinks back into the character. Then the character **bounces out**: a small wind-up to the left, then off to the right |
@@ -144,7 +145,7 @@ If the requested hash change does not arrive within 600 ms (navigation cancelled
 ## Failures and limitations
 
 - The hero page renders in the same moment as the click, so while the figure enters alone the new
-  page is visible, dimmed, behind it until the backdrop covers it. Holding the old page would mean
+  page is covered from the first frame (since 2026-12-31) and shows again as the backdrop closes on the way out. Holding the old page would mean
   touching routing, which this task forbids.
 - The standalone grows by about 11 MB for the 132 embedded layers (now about 25.7 MB in all).
   Smaller background derivatives would trim it if size matters.

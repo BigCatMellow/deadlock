@@ -17765,12 +17765,12 @@ root.HeroNames = { NAMES, IDS, load, enter };
   'use strict';
 
   // Splash title card built from the game's own layers: a character cutout, the hero's
-  // background art and the official name logo. Stage A: the character enters alone.
-  // Stage B: the backdrop grows from behind them, the background art builds, then the
-  // name. Stage C: the layers leave the way they came, in reverse; only the character
+  // background art and the official name logo. The background is there from the very first
+  // frame, so the hero page never shows before the splash (James, 2026-12-31). Stage A: the
+  // character enters over it. Stage B: the name. Stage C: the layers leave the way they came, in reverse; only the character
   // bounces out (a small wind-up left, then off to the right).
   // Stage B start/end, ms from the click. Tune feel here.
-  const STEPS = { scrim: [300, 900], backdrop: [450, 1050], scene: [600, 1150], name: [1000, 1400] };
+  const STEPS = { name: [1000, 1400] };
   // Stage C start/end, ms from the end of the hold. figure: [wind-up, leave, gone].
   const EXIT = { name: [0, 320], scene: [240, 620], backdrop: [420, 880], figure: [760, 910, 1210], pull: '-3.5vw' };
   const TIMING = { enter: 600, reveal: 2350, dismiss: 180, intent: 600 };
@@ -18028,7 +18028,7 @@ root.HeroNames = { NAMES, IDS, load, enter };
     const out = 'cubic-bezier(.16,.84,.3,1)', soft = 'cubic-bezier(.3,.6,.3,1)', back = 'cubic-bezier(.5,0,.75,.2)';
     const grow = 'cubic-bezier(.45,.05,.35,1)';
     const run = (node, frames) => { const an = node.animate(frames, { duration: T, fill: 'both' }); a.anims.push(an); return an; };
-    // The backdrop grows outward from behind the character and shrinks back into it.
+    // On the way out the backdrop shrinks back into the character.
     const r = parts.fig.getBoundingClientRect();
     const cx = Math.round(r.left + r.width * (parseFloat(cfg.x || '60') / 100)), cy = Math.round(r.top + r.height * .45);
     const at = 'at ' + cx + 'px ' + cy + 'px';
@@ -18036,31 +18036,27 @@ root.HeroNames = { NAMES, IDS, load, enter };
     const none = 'circle(0px ' + at + ')', full = 'circle(' + reach + 'px ' + at + ')';
     const grain = parseFloat(getComputedStyle(parts.grain).opacity) || 0;
     run(parts.scrim, [
-      // Dims the page enough for the lone figure to read, but stays translucent so the
-      // backdrop is seen growing out from behind the character.
-      { offset: 0, opacity: 0, easing: out }, { offset: k(S.scrim[0]), opacity: .45, easing: soft }, { offset: k(S.scrim[1]), opacity: .7 },
+      // Only seen on the way out, when the backdrop has shrunk away behind the character.
+      { offset: 0, opacity: .7 },
       { offset: x(C.backdrop[0]), opacity: .7, easing: 'ease-in-out' }, { offset: x(C.figure[1]), opacity: .45, easing: 'ease-in' },
       { offset: 1, opacity: 0 }]);
-    // A: the character arrives alone, left to right, across the page; it leaves last.
+    // A: the character arrives, left to right, over the background; it leaves last.
     const lead = run(parts.fig, [
       { offset: 0, transform: 'translate3d(-105vw,0,0)', easing: out },
       { offset: E, transform: 'translate3d(0,0,0)', easing: soft },
       { offset: x(C.figure[0]), transform: 'translate3d(0,0,0)', easing: 'cubic-bezier(.3,0,.35,1)' },
       { offset: x(C.figure[1]), transform: 'translate3d(' + C.pull + ',0,0)', easing: 'cubic-bezier(.42,0,.68,.32)' },
       { offset: 1, transform: 'translate3d(110vw,0,0)' }]);
-    // B: the backdrop grows from behind them, then the game's background art builds in.
+    // The backdrop and the game's background art: in place from the start, no entrance.
     run(parts.bg, [
-      { offset: 0, clipPath: none }, { offset: k(S.backdrop[0]), clipPath: none, easing: grow },
-      { offset: k(S.backdrop[1]), clipPath: full }, { offset: x(C.backdrop[0]), clipPath: full, easing: grow },
+      { offset: 0, clipPath: full }, { offset: x(C.backdrop[0]), clipPath: full, easing: grow },
       { offset: x(C.backdrop[1]), clipPath: none }, { offset: 1, clipPath: none }]);
     run(parts.grain, [
-      { offset: 0, opacity: 0 }, { offset: k(S.backdrop[0]), opacity: 0, easing: out },
-      { offset: k(S.backdrop[1]), opacity: grain }, { offset: x(C.backdrop[0]), opacity: grain, easing: back },
+      { offset: 0, opacity: grain }, { offset: x(C.backdrop[0]), opacity: grain, easing: back },
       { offset: x(C.backdrop[1]), opacity: 0 }, { offset: 1, opacity: 0 }]);
     const sceneOff = { transform: 'translate3d(4vw,0,0) scale(1.06)', opacity: 0 }, sceneOn = { transform: 'translate3d(0,0,0) scale(1)', opacity: 1 };
     run(parts.scene, [
-      { offset: 0, ...sceneOff }, { offset: k(S.scene[0]), ...sceneOff, easing: out },
-      { offset: k(S.scene[1]), ...sceneOn }, { offset: x(C.scene[0]), ...sceneOn, easing: back },
+      { offset: 0, ...sceneOn }, { offset: x(C.scene[0]), ...sceneOn, easing: back },
       { offset: x(C.scene[1]), ...sceneOff }, { offset: 1, ...sceneOff }]);
     // Then the name comes in the hero's own way (hero-names.js), and the untouched logo takes over
     // once it has landed. Without that, the logo wipes in, left to right. On exit it wipes back out.

@@ -13,7 +13,6 @@ const order=['name','scene','backdrop'].map(n=>EXIT[n][0]);
 assert.deepEqual([...order].sort((a,b)=>a-b),order,'reverse of arrival order');
 for(const n of ['name','scene','backdrop'])assert.ok(EXIT[n][1]>EXIT[n][0],n);
 // Arrival order is the mirror image: backdrop, then scene, then name.
-assert.ok(STEPS.backdrop[0]<STEPS.scene[0]&&STEPS.scene[0]<STEPS.name[0]);
 const [fw,fp,fe]=EXIT.figure;
 assert.ok(fw>=EXIT.backdrop[0]&&fw<fp&&fp<fe,'figure winds up, then leaves, after the backdrop starts closing');
 assert.match(EXIT.pull,/^-\d/,'wind-up moves left');
@@ -21,8 +20,8 @@ assert.equal(TIMING.exit,EXIT.figure[2]);
 assert.ok(TIMING.cap>TIMING.total+300&&TIMING.cap<=TIMING.total+2000);
 const holdEnd=TIMING.enter+TIMING.reveal;
 for(const [k,[a,b=a]] of Object.entries(STEPS)){assert.ok(a>0&&b<=holdEnd&&a<=b,k)}
-assert.ok(STEPS.backdrop[0]<TIMING.enter&&STEPS.backdrop[0]>0,'backdrop starts after the figure is moving');
-assert.ok(STEPS.name[0]>=STEPS.backdrop[0]&&STEPS.name[1]<holdEnd-400,'name settles with time to read');
+assert.ok(!STEPS.backdrop&&!STEPS.scene,'the background has no entrance: it is there from the first frame');
+assert.ok(STEPS.name[0]>=TIMING.enter&&STEPS.name[1]<holdEnd-400,'name settles with time to read');
 
 // Prototype heroes exist in the roster and use the dedicated intro cutouts, never card or profile art.
 // Every hero with a recorded cutout gets an intro, and only those.
