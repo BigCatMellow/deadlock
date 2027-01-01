@@ -105,6 +105,9 @@ async function outlined(p, sel, tag, what) {
         [...guide.querySelectorAll('li')].every(row => row.querySelector('img[data-art]') && row.querySelector('.play-move').textContent && row.scrollWidth <= row.clientWidth + 1) &&
         guide.scrollWidth <= guide.clientWidth + 1;
     }), `${tag} How to play shows Wraith's plan, combo and eight illustrated tips`);
+    // Asked for 2026-12-31: boxes on a hero page have a border on every side.
+    { const sides = await p.evaluate(() => { const e = document.createElement('div'); e.className = 'panel'; document.querySelector('#profileContent').append(e); const s = getComputedStyle(e), r = ['Top', 'Right', 'Bottom', 'Left'].map(k => parseFloat(s['border' + k + 'Width'])); e.remove(); return r; });
+      check(sides.every(w => w >= 2), `${tag} hero page boxes have a border all round (${sides})`); }
     // Asked for 2026-12-31: the splash's scene stands still behind the whole hero page and darkens on the way down.
     { const g = () => p.evaluate(() => { const e = document.querySelector('.hp-ground'), i = e?.querySelector('img:last-child'); return e ? { y: Math.round(e.getBoundingClientRect().top), full: e.getBoundingClientRect().height >= innerHeight && e.getBoundingClientRect().width >= innerWidth - 20, img: !!i?.naturalWidth, dim: +getComputedStyle(e.querySelector('.hp-ground-dim')).opacity } : null; });
       await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(400); const a = await g(); await p.evaluate(() => scrollTo(0, 900)); await p.waitForTimeout(400); const b = await g(); await p.evaluate(() => scrollTo(0, 0));

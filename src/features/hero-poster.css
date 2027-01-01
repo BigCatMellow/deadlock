@@ -137,3 +137,9 @@ html.hero-ground #profile.hero-themed::before{display:none}
   html.hero-ground .hp-poster.hp-placed .hp-copy{padding-bottom:44px;margin-bottom:-20px;background:linear-gradient(180deg,transparent,rgba(10,10,9,.68) 40px,rgba(10,10,9,.68) calc(100% - 90px),transparent)}
   .hp-ground-dim{opacity:calc(.3 + var(--gone,0)*.46)}
 }
+/* The boxes on a hero page have a border all the way round in the hero's colour, so they read as cards on the scene (James, 2026-12-31). */
+#profile.hero-themed .panel{border:4px solid var(--hero-accent);box-shadow:0 6px 0 #000,0 14px 34px #000a}
+@media(max-width:700px){#profile.hero-themed .panel{border-width:3px}}
+/* Overview's sections have their own cream frames, so no second box around them. */
+#profile.hero-themed .panel.proto-overview{background:none;border:0;box-shadow:none}
+html body #profile.hero-themed #profileContent .play-guide li{border:2px solid color-mix(in srgb,var(--hero-accent) 60%,#161614)}

@@ -6,6 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2026-12-31 | Hero page boxes | A border all the way round in the hero's colour (Abilities and other boxes; thinner on the How to play cards), so there is no bare edge between a box and the scene. Overview keeps its cream frames, with no outer box | `src/features/hero-poster.css` |
 | 2026-12-31 | Hero page background | The splash's scene is the background of the whole hero page, on every tab. It stands still while the figure, name, tabs and content move over it, and gets darker as the splash leaves so the page stays readable. Replaces the ring pattern and colour glow there (kept with artwork off) | `src/features/hero-poster.js`, `hero-poster.css` |
 | 2026-12-31 | Hero page: How to play | No solid box behind the guide and no strip behind its heading: on the patterned page that made a hard edge. Each card keeps its own solid background, so it stays readable. All heroes | `src/fx/companion.css` |
 | 2026-12-31 | Build tab shop: own screen | The shop is not part of the Build page: it felt tacked on and in the way. One big **Open shop** button, first on the Build tab, opens it over the whole window. Your build, its cost and Undo stay along the top while you shop. Done, Esc or Back returns to the build. Clicking an item in your build list opens its details. Pending James's try-out | `src/features/build-shop.js` |
