@@ -316,6 +316,9 @@ window.E = (() => {
     if (t.hp <= 0 && R.targets.includes(t)) killT(t);
   }
 
+  // Holding fire widens the spread, as in the game: each shot adds a share (pen), it fades (pdecay per second), and a full
+  // share is the gun's own maximum in degrees (penMax; Wraith 0.2). abilities.vdata: m_AimingShootSpreadPenalty.
+  const spreadGrowth = (g, share) => { const a = g.penMin || 0, b = g.penMax ?? 0.5; return a + (b - a) * clamp(share, 0, 1); };
   function fireShot() {
     const g = R.g, f = R.fire;
     basis();
@@ -323,14 +326,14 @@ window.E = (() => {
     let enter = null, inside = false;
     for (const t of R.targets) if (!t.noAcq && rayHit(t)) { inside = true; break; }
     if (inside && R.seg.inside) enter = R.seg.enter;
-    const spread = (g.spread + f.pen) * D2R;
+    const spread = (g.spread + spreadGrowth(g, f.pen)) * D2R;
     for (let k = 0; k < g.pellets; k++) {
       const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * Math.tan(spread);
       const dir = addv(addv(B.f, B.r, Math.cos(a) * r), B.u, Math.sin(a) * r), l = len(dir);
       const v = dir.map(x => x / l * g.speed);
       R.bul.push({ id, p: [0, 0, 0], v, dist: 0, life: 2, fc: R.c, cy: cam.yaw, cp: cam.pitch, spd, enter, tp: null });
     }
-    f.pen = Math.min(3, f.pen + (g.pen || 0) * 0.5);
+    f.pen = Math.min(1, f.pen + (g.pen || 0));
     shotSound();
     if (!inside) { // a shot fired with nothing under the crosshair: record how close it was
       let near = 1e9; for (const t of R.targets) if (!t.noAcq) near = Math.min(near, angTo(t) / angR(t));
