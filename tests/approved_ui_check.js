@@ -105,6 +105,10 @@ async function outlined(p, sel, tag, what) {
         [...guide.querySelectorAll('li')].every(row => row.querySelector('img[data-art]') && row.querySelector('.play-move').textContent && row.scrollWidth <= row.clientWidth + 1) &&
         guide.scrollWidth <= guide.clientWidth + 1;
     }), `${tag} How to play shows Wraith's plan, combo and eight illustrated tips`);
+    // Asked for 2026-12-31: no solid box or heading strip on the patterned page; the cards themselves are solid.
+    { const g = await p.evaluate(() => { const bare = e => [getComputedStyle(e), getComputedStyle(e, '::before'), getComputedStyle(e, '::after')].every((s, i) => (i && s.content === 'none') || (s.backgroundColor === 'rgba(0, 0, 0, 0)' && s.backgroundImage === 'none' && s.boxShadow === 'none'));
+        return { box: bare(document.querySelector('.play-guide')), head: bare(document.querySelector('.play-plan')), cards: [...document.querySelectorAll('.play-guide li')].every(e => !/rgba\(|\/ 0?\./.test(getComputedStyle(e).backgroundColor)) }; });
+      check(g.box && g.head && g.cards, `${tag} How to play has no box behind it, and solid cards (${JSON.stringify(g)})`); }
     // Approved 2026-12-16: sticky hero bar (name plate + the hero tabs) appears once the portrait card scrolls away, on every hero tab.
     { const st = () => p.evaluate(() => { const b = document.querySelector('.lab-hero-sticky'), r = b?.getBoundingClientRect(), s = b && getComputedStyle(b);
         return { on: !!b && s.visibility === 'visible' && +s.opacity > 0.9, top: Math.round(r?.top ?? -1), plate: !!b?.querySelector('.lab-plate .lab-plate-closeup'), tabs: [...(b?.querySelectorAll('[data-tab]') || [])].map(t => t.textContent.trim()) }; });

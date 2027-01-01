@@ -3138,18 +3138,21 @@ html.companion-reduce-motion .ux-card-scene{transform:none;transition:none}
 @media(prefers-reduced-motion:reduce){.mb-link.is-new,.mb-link.is-new .mb-link-sign{animation:none}}
 html.companion-reduce-motion :is(.mb-link.is-new,.mb-link.is-new .mb-link-sign){animation:none}
 /* How to play uses the same ability discs and text as Playing against. */
-#profile .play-guide{container-type:inline-size;background:transparent;border:0;box-shadow:none;padding:0}
+/* No box behind the guide or its heading: a solid block on the patterned page made a hard edge (James, 2026-12-31). The cards carry their own colour. */
+html body #profile #profileContent .panel.play-guide{container-type:inline-size;background:none;border:0;box-shadow:none;padding:0}
+html body #profile #profileContent .panel.play-guide::before,html body #profile #profileContent .panel.play-guide::after,html body #profile #profileContent .play-guide .play-plan::before,html body #profile #profileContent .play-guide .play-plan::after{content:none}
+html body #profile #profileContent .play-guide .play-plan{background:none;border:0;box-shadow:none;clip-path:none;transform:none;rotate:none;padding:0}
 #profile .play-plan{font:800 clamp(1.45rem,3vw,2.45rem)/1.12 var(--game-head);margin:20px 0 16px;color:var(--fg);text-wrap:balance}
 .play-guide :is(ol,ul){display:grid;gap:12px;list-style:none;padding:0;margin:0}
 .play-guide .play-combo{grid-auto-flow:column;grid-auto-columns:1fr;margin-bottom:20px}
 .play-guide .play-tips{grid-template-columns:repeat(2,minmax(0,1fr))}
-.play-guide .vs-watch{gap:16px;padding:18px;border-radius:5px;background:color-mix(in srgb,var(--fg) 6%,transparent)}
+.play-guide .vs-watch{gap:16px;padding:18px;border-radius:5px;background:color-mix(in srgb,var(--fg) 6%,var(--surface))}
 .play-guide .vs-disc{width:64px;height:64px;background:var(--hero-accent,#f0e6d0)}
 .play-guide .vs-disc img{filter:var(--hero-accent-icon,brightness(0))}
 .play-guide .vs-words{gap:5px;overflow-wrap:anywhere}
 .play-guide .play-move{font:700 .9rem/1.12 var(--game-head);text-transform:uppercase;letter-spacing:.04em;color:color-mix(in srgb,var(--hero-accent,#e9dfcb) 55%,var(--fg))}
 .play-guide .vs-words b{font-size:1.38rem}
-.play-guide .play-combo li{position:relative;background:color-mix(in srgb,var(--hero-accent,#e9dfcb) 17%,transparent);padding:14px;gap:10px}
+.play-guide .play-combo li{position:relative;background:color-mix(in srgb,var(--hero-accent,#e9dfcb) 17%,var(--surface));padding:14px;gap:10px}
 .play-guide .play-combo .vs-disc{width:48px;height:48px}
 .play-guide .play-combo li+li:before{content:'\203A';position:absolute;left:-12px;font:800 28px/1 var(--game-head);color:var(--fg)}
 @container (max-width:900px){
