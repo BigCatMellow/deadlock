@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Theme from the Deadlock companion / practice app: dark ground, cream text, brass double lines, condensed caps heads, worn-paper picks, green go button. */
-:root{color-scheme:dark;--bg:#111413;--surface:#1a1c1a;--surface2:#2b2926;--field:#141817;--line:#49463e;--ink:#e9dfcb;--cream:#f1e4c8;--dim:#b8b2a5;--gold:#bca477;--gold2:#7e6b47;--bright:#f0dca8;--green:#8fd694;--orange:#f0a35c;--paper:#e5dbc4;--paper-ink:#24231f;
+:root{color-scheme:dark;--bg:#111413;--field:#141817;--line:#49463e;--ink:#e9dfcb;--cream:#f1e4c8;--dim:#b8b2a5;--gold:#bca477;--gold2:#7e6b47;--bright:#f0dca8;--green:#8fd694;--orange:#f0a35c;--paper:#e5dbc4;--paper-ink:#24231f;
 --head:Bahnschrift,"Bahnschrift SemiCondensed","Avenir Next Condensed","DIN Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;--body:"Segoe UI",system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -125,10 +125,6 @@ body.playing #views,body.playing #nav,body.playing #shade,body.playing #scene{di
       .dimList div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #49463e80;padding-bottom:3px}
       .dimList b{font-family:var(--head)}
       .plan{display:grid;gap:6px}
-      .pi{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;background:#2b2926e6;border:1px solid var(--line);border-radius:3px;padding:9px 12px}
-      .pi .n{width:30px;height:30px;border:1px solid var(--gold2);border-radius:3px;display:grid;place-items:center;font:700 15px var(--head);color:var(--gold)}
-      .pi b{font:600 17px var(--head);font-stretch:87%;text-transform:uppercase;letter-spacing:.02em}
-      .pi .cue{font-size:13px;color:var(--dim)}
       .focus{border-color:var(--gold2);box-shadow:inset 0 0 0 3px #161918,inset 0 0 0 4px #7e6b4780}
       .focus>h3{display:block;font:700 clamp(30px,3.4vw,42px)/1.05 var(--head);font-stretch:87%;letter-spacing:.02em;text-transform:uppercase;color:var(--cream)}.focus>h3:after{display:none}
       .act{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--dim)}
@@ -328,7 +324,6 @@ body.playing #views,body.playing #nav,body.playing #shade,body.playing #scene{di
   </style>
   <div class="modal" id="pause" hidden><div class="mcard"><h2>Paused</h2><p class="muted">The current drill picks up after a short countdown.</p><div class="row"><button id="resume">Resume</button><button class="ghost" id="quit">Quit</button></div></div></div>
   <div class="modal" id="heroes" hidden><div class="mcard wide"><h2>Pick your hero</h2><p class="muted">Their gun sets your fire rate, bullet speed, damage and sound.</p><style>#heroes .mcard{width:min(1240px,100%);padding-bottom:0}.plates{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.plate{all:unset;position:relative;aspect-ratio:480/162;background:#111010 center/cover;border-radius:3px;box-shadow:0 0 0 1px #5d5440;filter:brightness(.88);cursor:pointer;transition:filter .12s,transform .12s,box-shadow .12s}.plate:hover,.plate:focus-visible{filter:none;transform:scale(1.04);box-shadow:0 0 0 2px var(--gold),0 6px 16px #000a;z-index:2}.plate.on{filter:none;box-shadow:0 0 0 3px var(--bright),0 0 18px #f0dca859}.plate:after{display:none}#heroes .row{position:sticky;bottom:0;z-index:3;padding:12px 0 18px;background:#161918}@media(max-width:600px){#heroes .mcard{padding-inline:14px}.plates{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}@media(prefers-reduced-motion:reduce){.plate{transition:none}.plate:hover{transform:none}}</style><div class="plates" id="plates"></div><div class="row"><button class="ghost" id="heroX">Close</button></div></div></div>
-  <div class="modal" id="lesson" hidden><div class="mcard" id="lessonCard"></div></div>
   <div class="modal" id="result" hidden><div class="mcard wide" id="resCard"></div></div>
   <div class="modal" id="settings" hidden>
     <div class="mcard">
