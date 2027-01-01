@@ -3,7 +3,7 @@ name: Aim trainer and saving tests
 on:
   pull_request:
     branches: [main]
-    paths: ["aim-coach/**", "src/**", "dist/**", "tests/**", ".github/workflows/aim-trainer-tests.yml"]
+    paths: ["aim-coach/**", "match-coach/**", "src/**", "dist/**", "tests/**", ".github/workflows/aim-trainer-tests.yml"]
 permissions:
   contents: read
 jobs:
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        check: [aim_spread_check, aim_hit_area_check, aim_sound_check, aim_orb_timing_check, aim_first_question_check, save_message_check, two_tabs_check, damaged_backup_check, window_shapes_check, keep_pictures_check]
+        check: [aim_spread_check, aim_hit_area_check, aim_sound_check, aim_orb_timing_check, aim_first_question_check, match_coach_check, save_message_check, two_tabs_check, damaged_backup_check, window_shapes_check, keep_pictures_check]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

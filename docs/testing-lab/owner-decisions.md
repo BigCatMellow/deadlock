@@ -6,6 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2027-01-01 | Match Coach, a new page | Players look up their own matches and get one thing to work on, one thing they are good at, and a button to the drill. Its own page, so the Companion itself still looks nobody up. Asks deadlock-api.com only on a button press; remembers only the picked player, in the browser. Pending James's try-out | `match-coach/`, `tests/match_coach_check.py` |
 | 2027-01-01 | Aim trainer: first-time question | Ask for mouse DPI and sens the first time, in two big boxes, instead of assuming 800. Skippable, asked once | `aim-coach/index.html`, `aim-coach/app.js`, `tests/aim_first_question_check.py` |
 | 2027-01-01 | Aim trainer: orb timing | Teach the moment to shoot an orb, not only the aim: in the game you only have a second or so. New drill Orb timing with the real window, also in Orb lane and once in every session. Pending James's try-out | `aim-coach/engine.js`, `aim-coach/app.js`, `tests/aim_orb_timing_check.py` |
 | 2027-01-01 | Practice app: no "See the popups" | It was only for testing, so it is not in the menu. The screen stays in the code for the in-game test | `trainer/scripts/practices.ps1` |

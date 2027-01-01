@@ -930,12 +930,14 @@
       return `<div class="li"><span>${esc(r.F.n)}<br><span class="small">${r.base == null ? '' : esc(r.F.fmt(r.base))} · goal ${esc(r.F.goal)}</span></span><span class="muted">${r.n} of ${r.of} runs · ${st}</span></div>`;
     }).join('') : '<p class="muted">Play a session so there is something to look at.</p>';
   }
+  // The Match Coach page links here with ?drill=orbtime: that drill comes first, with a bright edge.
+  const asked4 = new URLSearchParams(location.search).get('drill'), wanted = Object.hasOwn(SC, asked4 || '') ? asked4 : null;
   function renderTrain() {
     $('adaptive').checked = !!cfg.adaptive;
-    $('cards').innerHTML = Object.values(SC).map(d => {
+    $('cards').innerHTML = Object.values(SC).sort((a, b) => (b.id === wanted) - (a.id === wanted)).map(d => {
       const pb = pbOf(d.id), runs = Store.sessions.filter(s => s.scn === d.id).length, df = cfg.diff[d.id];
       const lvl = cfg.adaptive && df ? (d.type === 'track' ? `speed ${num(df.speed, 2)}×` : `size ${num(df.size, 2)}×`) : '';
-      return `<div class="card"><i class="ico" style="--pic:url(assets/nav/${d.icon}.png)"></i><h3>${d.name}</h3><span class="tag">${d.cat}</span><p>${d.desc}</p>
+      return `<div class="card"${d.id === wanted ? ' style="outline:3px solid var(--green)"' : ''}><i class="ico" style="--pic:url(assets/nav/${d.icon}.png)"></i><h3>${d.name}</h3><span class="tag">${d.cat}</span><p>${d.desc}</p>
         <div class="foot"><div class="pb"><b>${pb == null ? '–' : pb}</b>best · ${runs} runs${lvl ? ' · ' + lvl : ''}</div><button class="sm" data-play="${d.id}">Play</button></div></div>`;
     }).join('');
   }
@@ -1272,7 +1274,7 @@ You may recommend scenarios from this list by name:\n${SCN_LIST}\n\n${GLOSSARY}\
     delete cfg.arcs; delete cfg.focus; prog(); if (!Array.isArray(cfg.calib)) cfg.calib = [];
     $('scene').style.backgroundImage = 'url(assets/ui/full-plaza.jpg)';
     applyEngine();
-    go(d && TABS.some(t => t[0] === d.view) ? d.view : 'home');
+    go(d && TABS.some(t => t[0] === d.view) ? d.view : wanted ? 'train' : 'home');
     fetch('heroes.json').then(r => r.json()).then(h => { if (Array.isArray(h)) { HEROES = h; if (!HEROES.some(x => x.id === cfg.hero)) cfg.hero = 'inferno'; applyEngine(); if (!Q) render(); } }).catch(() => {});
     Store.initCloud().then(askMouse, askMouse); // after the sync, or the answer would be newer than the synced settings and replace them
     if (window.claude && window.claude.use) window.claude.use('sample').then(s => { sample = s; if (cur === 'coach') renderCoachView(); });
