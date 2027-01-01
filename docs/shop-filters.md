@@ -115,3 +115,16 @@ JavaScript is written to the repository. The check mode compares without
 writing. Review the diff, recheck the native rule when the build changes,
 and refresh the API join for new or renamed items. The generator warns on
 version changes and fails on missing joins, tier mismatches or empty filters.
+
+## Bonus ladder
+
+Souls spent in one category give a bonus: weapon damage (%), health (%) or spirit
+power. The steps in [build-shop.js](../src/features/build-shop.js) come from
+`m_MapModCostBonuses` in `scripts/heroes.vdata`, build 6965. All 68 hero entries have
+the same table, and the weapon column matches James's screenshot 171502. The names
+come from `Citadel_ModBonus_*InvestmentDesc`.
+
+The shop counts the full price of the items you still have at the end of the build. An
+item that went into an upgrade no longer counts; the upgrade does, in its own category.
+That is how the planner already counted souls per category. It has not been compared
+with the game for upgrades that change category.

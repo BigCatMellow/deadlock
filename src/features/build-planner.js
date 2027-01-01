@@ -379,7 +379,7 @@
     const shop = node('div','bp-shop ux-shop');
     shop.setAttribute('aria-label','Item shop');
     const front = window.CompanionBuildShop.create({hero,saved,builds:metaBuilds(hero.id),search,draw:()=>drawShop()});
-    front.page.append(front.bar,front.active,front.sign,modeRow,suggestions,shop);
+    front.page.append(front.bar,front.active,front.sign,front.bonus,modeRow,suggestions,shop);
     front.point(shop,name=>links?.relations(name));
     const enemies = node('div','bs-enemies'); // Counters needs the enemy team, so the shop can ask for it
     front.active.before(enemies);
@@ -491,6 +491,8 @@
     // The build along the top of the shop: click looks, right-click removes, like the cards below it.
     function drawStrip() {
       spent.textContent = souls(book.total);
+      const worth = mix(book.held,resolve).souls; // an item that went into another one no longer counts, its upgrade does
+      front.invest(Object.fromEntries(COLORS.map((color,i)=>[color,worth[i]])));
       shopUndo.disabled = !saved.history.length;
       if (!saved.order.length) {
         shopScreen.strip.replaceChildren(node('p','bs-empty',mouse ? 'Your build is empty. Right-click an item or press + to add it.' : 'Your build is empty. Press + on an item to add it.'));

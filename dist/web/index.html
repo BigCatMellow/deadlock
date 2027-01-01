@@ -4871,6 +4871,36 @@ html:not(.companion-reduce-motion) #builder dialog.bs-screen[open]{animation:bs-
   #items .bs-tools .bs-search{max-width:none}
 }
 
+/* The bonus ladder (James, 2027-01-01): what the souls in your build give per category. The box is dark, as in the game. */
+#builder .bs-bonus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+#builder .bs-bonus.is-full{grid-template-columns:minmax(0,1fr)}
+#builder .bs-ladder{--lit:#efa64a;position:relative;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;min-width:0;min-height:0;margin:0;padding:10px 14px 16px;border:0;border-radius:3px;background:#17130e;color:#efe6d2;box-shadow:0 2px 6px #0006;text-align:left;text-transform:none;letter-spacing:0;overflow:hidden}
+#builder .bs-ladder[data-tree=spirit]{--lit:#c9a2f5}#builder .bs-ladder[data-tree=vitality]{--lit:#a3cf3b}
+#builder button.bs-ladder{cursor:pointer}
+#builder button.bs-ladder:hover{background:#2a2218}
+#builder button.bs-ladder:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#builder .bs-ladder-text{display:flex;align-items:baseline;gap:7px}
+#builder .bs-ladder-now{color:var(--lit);font:800 1.7rem/1 var(--game-head)}
+#builder .bs-ladder-what{font:700 1rem/1.1 var(--game-head)}
+#builder .bs-ladder-next{color:#d9cfba;font:600 .95rem/1.2 var(--game-head)}
+#builder .bs-ladder-fill{position:absolute;inset:auto 0 0;height:6px;background:linear-gradient(var(--lit),var(--lit)) left/calc(var(--part)*100%) 100% no-repeat #463c2e}
+#builder .bs-steps{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;width:100%;margin:6px 0 0;padding:0;list-style:none}
+#builder .bs-step{position:relative;display:grid;justify-items:center;gap:3px;margin:0;padding:8px 2px 7px;border-radius:2px;background:#2b241a;color:#cfc4ad;font:600 .9rem/1 var(--game-head)}
+#builder .bs-step strong{font:800 1.1rem/1 var(--game-head)}
+#builder .bs-step.is-star strong::after{content:" ★";color:#ffc94d}
+#builder .bs-step.is-on{background:var(--lit);color:#17130e}
+#builder .bs-step.is-on.is-star strong::after{color:inherit}
+#builder .bs-step.is-next{box-shadow:inset 0 0 0 2px var(--lit)}
+@media(max-width:760px){
+  #builder .bs-bonus{gap:6px}
+  #builder .bs-bonus:not(.is-full) .bs-ladder{display:block;padding:8px 8px 14px}
+  #builder .bs-bonus:not(.is-full) .bs-ladder-text{display:grid;gap:2px}
+  #builder .bs-bonus:not(.is-full) .bs-ladder-now{font-size:1.4rem}
+  #builder .bs-bonus:not(.is-full) :is(.bs-ladder-what,.bs-ladder-next){font-size:.84rem}
+  #builder .bs-bonus:not(.is-full) .bs-ladder-next{display:block;margin-top:5px}
+  #builder .bs-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
 </style></head><body>
 <a class="skip" href="#workspace">Skip to content</a><header class="top"><a aria-label="Deadlock Companion — home" class="wordmark" href="#home"><img alt="" class="brand-art" data-art="logo" decoding="async" loading="lazy" referrerpolicy="no-referrer"/>DEADLOCK <span>COMPANION</span></a><div class="top-controls"><button id="globalButton" title="Search (Ctrl+K)">Search <kbd>Ctrl K</kbd></button><button aria-label="Toggle color theme" id="theme">Theme</button></div></header>
 <div class="layout"><nav aria-label="Main navigation" class="nav" id="nav"></nav><main id="workspace" tabindex="-1">
@@ -11952,11 +11982,23 @@ window.ShopFilters = {
     for (const build of builds) for (const name of new Set(build.items)) count.set(name, (count.get(name) || 0) + 1);
     return new Set([...count].filter(([, n]) => n >= Math.min(2, builds.length)).map(([name]) => name));
   }
-  if (typeof module === 'object' && module.exports) { module.exports = {matches, popular, leaves}; return; }
+  // The bonus for souls spent in one category. heroes.vdata, m_MapModCostBonuses, build 6965: the same for every hero.
+  const BONUS = {
+    souls: [800, 1600, 2400, 3200, 4800, 6400, 8000, 11200, 16000, 22400, 28800],
+    weapon: [9, 12, 15, 18, 46, 54, 62, 74, 86, 100, 115], spirit: [7, 11, 15, 19, 38, 45, 52, 59, 66, 75, 100], vitality: [9, 12, 15, 20, 38, 42, 46, 50, 54, 60, 66]
+  };
+  const STAR = 4; // 4,800 souls: the big jump, which the game marks with a star
+  /** Where this many souls stand on a ladder. step: -1 before the first one; next: null at the top. */
+  function rung(tree, souls) {
+    const step = BONUS.souls.filter(s => s <= souls).length - 1, up = step + 1, from = step < 0 ? 0 : BONUS.souls[step], to = BONUS.souls[up];
+    return {step, now: step < 0 ? 0 : BONUS[tree][step], next: to ? {step: up, bonus: BONUS[tree][up], need: to - souls, part: (souls - from) / (to - from)} : null};
+  }
+  if (typeof module === 'object' && module.exports) { module.exports = {matches, popular, leaves, rung, BONUS}; return; }
 
   const TREES = [['Orange', 'Weapon', 'weapon'], ['Purple', 'Spirit', 'spirit'], ['Green', 'Vitality', 'vitality']]; // the game's order
   const TABS = [['popular', 'Popular'], ['all', 'All'], ['weapon', 'Weapon'], ['spirit', 'Spirit'], ['vitality', 'Vitality']];
   const PRICES = [800, 1600, 3200, 6400];
+  const GIVES = {weapon: ['%', 'weapon damage'], spirit: ['', 'spirit power'], vitality: ['%', 'health']};
   const SIGNS = {weapon: 'Fairfax. Artillery bought and sold', spirit: 'Curiosity Catalog, number 777', vitality: 'MPS. Mystic pharmaceutical stores'};
   // The icon the game puts next to each filter (ability_property_icons), by its name in native-ui.js.
   const ICONS = {
@@ -12051,6 +12093,35 @@ window.ShopFilters = {
     sign.setAttribute('role', 'img'); sign.dataset.sign = 'popular'; sign.textContent = 'Popular items'; if (hero) sign.setAttribute('aria-label', 'Popular items for ' + hero.name);
     root.append(tabs, page);
 
+    // The bonus ladder: what the souls of your build give per category. All three on All and Popular, one in full on its own page.
+    const bonus = node('div', 'bs-bonus'); let spent = {};
+    bonus.setAttribute('role', 'group'); bonus.setAttribute('aria-label', 'Bonus for souls spent');
+    function drawBonus() {
+      const mine = tree(); bonus.classList.toggle('is-full', Boolean(mine));
+      bonus.replaceChildren(...(mine ? [mine] : TREES).map(([color, label, id]) => {
+        const souls = spent[color] || 0, r = rung(id, souls), [unit, what] = GIVES[id], n = r.next, star = n && n.step === STAR ? ' ★' : '';
+        const card = mine ? node('div', 'bs-ladder') : press('bs-ladder', '', () => { saved.tab = id; draw(); });
+        const text = node('span', 'bs-ladder-text'), fill = node('span', 'bs-ladder-fill'); card.dataset.tree = id;
+        text.append(node('strong', 'bs-ladder-now', `+${r.now}${unit}`), node('span', 'bs-ladder-what', what));
+        const next = node('span', 'bs-ladder-next', n ? `${n.need.toLocaleString('en-US')} more souls: +${n.bonus}${unit}${star}` : 'Max!');
+        card.append(text, next);
+        if (mine) {
+          const list = node('ol', 'bs-steps'); list.setAttribute('aria-label', label + ' bonus steps');
+          BONUS.souls.forEach((cost, i) => {
+            const li = node('li', 'bs-step'); li.classList.toggle('is-on', i <= r.step); li.classList.toggle('is-next', i === r.step + 1); li.classList.toggle('is-star', i === STAR);
+            li.append(node('strong', '', `+${BONUS[id][i]}${unit}`), node('span', '', cost.toLocaleString('en-US'))); if (i === r.step) li.setAttribute('aria-current', 'step'); list.append(li);
+          });
+          card.append(list);
+        } else {
+          fill.style.setProperty('--part', n ? n.part : 1); fill.setAttribute('aria-hidden', 'true'); card.append(fill);
+          card.title = `Show every ${label} bonus`; card.setAttribute('aria-label', `${label}: +${r.now}${unit} ${what}. ${next.textContent}. Show every step`);
+        }
+        return card;
+      }));
+    }
+    /** souls: {Orange, Purple, Green}, for the items you still have at the end of the build. */
+    const invest = souls => { spent = souls; drawBonus(); };
+
     // Physical and Spirit both have a "Range": on a chip such a name also says which menu it is from.
     const names = new Map(), seen = new Map(), learn = (e, menu) => { if (e.children) return e.children.forEach(child => learn(child, menu)); names.set(e.id, [e.name, menu.name]); seen.set(e.name, (seen.get(e.name) || 0) + 1); };
     DATA().menus.forEach(m => m.groups.forEach(g => learn(g, m)));
@@ -12070,7 +12141,7 @@ window.ShopFilters = {
         for (const f of saved.ticked) { const chip = press('bs-chip', nameOf(f), () => { setTicks([f], false); (active.querySelector('button') || row.querySelector('button')).focus(); }); chip.setAttribute('aria-label', 'Remove filter ' + nameOf(f)); active.append(chip); }
         active.append(press('bs-chip bs-clear', 'Clear filters', () => { saved.ticked = []; draw(); row.querySelector('button').focus(); }));
       }
-      sign.hidden = saved.tab !== 'popular';
+      sign.hidden = saved.tab !== 'popular'; if (hero) drawBonus();
     }
 
     /** What the game prints on a card: round art for items you use, IMBUE, and the hero's face on popular ones. */
@@ -12134,7 +12205,7 @@ window.ShopFilters = {
       shop.addEventListener('focusin', e => { const t = e.target.closest('.ux-shop-tile'); off(); if (t?.matches(':focus-visible')) show(t); }); shop.addEventListener('focusout', off);
     }
     const all = () => { saved.tab = 'all'; saved.ticked = []; };
-    return {root, page, bar, active, sign, shows, sync, grid, dress, point, all, get narrowed() { return saved.tab !== 'all' || saved.ticked.length > 0; }};
+    return {root, page, bar, active, sign, bonus, invest, shows, sync, grid, dress, point, all, get narrowed() { return saved.tab !== 'all' || saved.ticked.length > 0; }};
   }
   window.CompanionBuildShop = {create, screen};
 })();
@@ -12522,7 +12593,7 @@ window.ShopFilters = {
     const shop = node('div','bp-shop ux-shop');
     shop.setAttribute('aria-label','Item shop');
     const front = window.CompanionBuildShop.create({hero,saved,builds:metaBuilds(hero.id),search,draw:()=>drawShop()});
-    front.page.append(front.bar,front.active,front.sign,modeRow,suggestions,shop);
+    front.page.append(front.bar,front.active,front.sign,front.bonus,modeRow,suggestions,shop);
     front.point(shop,name=>links?.relations(name));
     const enemies = node('div','bs-enemies'); // Counters needs the enemy team, so the shop can ask for it
     front.active.before(enemies);
@@ -12634,6 +12705,8 @@ window.ShopFilters = {
     // The build along the top of the shop: click looks, right-click removes, like the cards below it.
     function drawStrip() {
       spent.textContent = souls(book.total);
+      const worth = mix(book.held,resolve).souls; // an item that went into another one no longer counts, its upgrade does
+      front.invest(Object.fromEntries(COLORS.map((color,i)=>[color,worth[i]])));
       shopUndo.disabled = !saved.history.length;
       if (!saved.order.length) {
         shopScreen.strip.replaceChildren(node('p','bs-empty',mouse ? 'Your build is empty. Right-click an item or press + to add it.' : 'Your build is empty. Press + on an item to add it.'));

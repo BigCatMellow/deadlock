@@ -17,11 +17,23 @@
     for (const build of builds) for (const name of new Set(build.items)) count.set(name, (count.get(name) || 0) + 1);
     return new Set([...count].filter(([, n]) => n >= Math.min(2, builds.length)).map(([name]) => name));
   }
-  if (typeof module === 'object' && module.exports) { module.exports = {matches, popular, leaves}; return; }
+  // The bonus for souls spent in one category. heroes.vdata, m_MapModCostBonuses, build 6965: the same for every hero.
+  const BONUS = {
+    souls: [800, 1600, 2400, 3200, 4800, 6400, 8000, 11200, 16000, 22400, 28800],
+    weapon: [9, 12, 15, 18, 46, 54, 62, 74, 86, 100, 115], spirit: [7, 11, 15, 19, 38, 45, 52, 59, 66, 75, 100], vitality: [9, 12, 15, 20, 38, 42, 46, 50, 54, 60, 66]
+  };
+  const STAR = 4; // 4,800 souls: the big jump, which the game marks with a star
+  /** Where this many souls stand on a ladder. step: -1 before the first one; next: null at the top. */
+  function rung(tree, souls) {
+    const step = BONUS.souls.filter(s => s <= souls).length - 1, up = step + 1, from = step < 0 ? 0 : BONUS.souls[step], to = BONUS.souls[up];
+    return {step, now: step < 0 ? 0 : BONUS[tree][step], next: to ? {step: up, bonus: BONUS[tree][up], need: to - souls, part: (souls - from) / (to - from)} : null};
+  }
+  if (typeof module === 'object' && module.exports) { module.exports = {matches, popular, leaves, rung, BONUS}; return; }
 
   const TREES = [['Orange', 'Weapon', 'weapon'], ['Purple', 'Spirit', 'spirit'], ['Green', 'Vitality', 'vitality']]; // the game's order
   const TABS = [['popular', 'Popular'], ['all', 'All'], ['weapon', 'Weapon'], ['spirit', 'Spirit'], ['vitality', 'Vitality']];
   const PRICES = [800, 1600, 3200, 6400];
+  const GIVES = {weapon: ['%', 'weapon damage'], spirit: ['', 'spirit power'], vitality: ['%', 'health']};
   const SIGNS = {weapon: 'Fairfax. Artillery bought and sold', spirit: 'Curiosity Catalog, number 777', vitality: 'MPS. Mystic pharmaceutical stores'};
   // The icon the game puts next to each filter (ability_property_icons), by its name in native-ui.js.
   const ICONS = {
@@ -116,6 +128,35 @@
     sign.setAttribute('role', 'img'); sign.dataset.sign = 'popular'; sign.textContent = 'Popular items'; if (hero) sign.setAttribute('aria-label', 'Popular items for ' + hero.name);
     root.append(tabs, page);
 
+    // The bonus ladder: what the souls of your build give per category. All three on All and Popular, one in full on its own page.
+    const bonus = node('div', 'bs-bonus'); let spent = {};
+    bonus.setAttribute('role', 'group'); bonus.setAttribute('aria-label', 'Bonus for souls spent');
+    function drawBonus() {
+      const mine = tree(); bonus.classList.toggle('is-full', Boolean(mine));
+      bonus.replaceChildren(...(mine ? [mine] : TREES).map(([color, label, id]) => {
+        const souls = spent[color] || 0, r = rung(id, souls), [unit, what] = GIVES[id], n = r.next, star = n && n.step === STAR ? ' ★' : '';
+        const card = mine ? node('div', 'bs-ladder') : press('bs-ladder', '', () => { saved.tab = id; draw(); });
+        const text = node('span', 'bs-ladder-text'), fill = node('span', 'bs-ladder-fill'); card.dataset.tree = id;
+        text.append(node('strong', 'bs-ladder-now', `+${r.now}${unit}`), node('span', 'bs-ladder-what', what));
+        const next = node('span', 'bs-ladder-next', n ? `${n.need.toLocaleString('en-US')} more souls: +${n.bonus}${unit}${star}` : 'Max!');
+        card.append(text, next);
+        if (mine) {
+          const list = node('ol', 'bs-steps'); list.setAttribute('aria-label', label + ' bonus steps');
+          BONUS.souls.forEach((cost, i) => {
+            const li = node('li', 'bs-step'); li.classList.toggle('is-on', i <= r.step); li.classList.toggle('is-next', i === r.step + 1); li.classList.toggle('is-star', i === STAR);
+            li.append(node('strong', '', `+${BONUS[id][i]}${unit}`), node('span', '', cost.toLocaleString('en-US'))); if (i === r.step) li.setAttribute('aria-current', 'step'); list.append(li);
+          });
+          card.append(list);
+        } else {
+          fill.style.setProperty('--part', n ? n.part : 1); fill.setAttribute('aria-hidden', 'true'); card.append(fill);
+          card.title = `Show every ${label} bonus`; card.setAttribute('aria-label', `${label}: +${r.now}${unit} ${what}. ${next.textContent}. Show every step`);
+        }
+        return card;
+      }));
+    }
+    /** souls: {Orange, Purple, Green}, for the items you still have at the end of the build. */
+    const invest = souls => { spent = souls; drawBonus(); };
+
     // Physical and Spirit both have a "Range": on a chip such a name also says which menu it is from.
     const names = new Map(), seen = new Map(), learn = (e, menu) => { if (e.children) return e.children.forEach(child => learn(child, menu)); names.set(e.id, [e.name, menu.name]); seen.set(e.name, (seen.get(e.name) || 0) + 1); };
     DATA().menus.forEach(m => m.groups.forEach(g => learn(g, m)));
@@ -135,7 +176,7 @@
         for (const f of saved.ticked) { const chip = press('bs-chip', nameOf(f), () => { setTicks([f], false); (active.querySelector('button') || row.querySelector('button')).focus(); }); chip.setAttribute('aria-label', 'Remove filter ' + nameOf(f)); active.append(chip); }
         active.append(press('bs-chip bs-clear', 'Clear filters', () => { saved.ticked = []; draw(); row.querySelector('button').focus(); }));
       }
-      sign.hidden = saved.tab !== 'popular';
+      sign.hidden = saved.tab !== 'popular'; if (hero) drawBonus();
     }
 
     /** What the game prints on a card: round art for items you use, IMBUE, and the hero's face on popular ones. */
@@ -199,7 +240,7 @@
       shop.addEventListener('focusin', e => { const t = e.target.closest('.ux-shop-tile'); off(); if (t?.matches(':focus-visible')) show(t); }); shop.addEventListener('focusout', off);
     }
     const all = () => { saved.tab = 'all'; saved.ticked = []; };
-    return {root, page, bar, active, sign, shows, sync, grid, dress, point, all, get narrowed() { return saved.tab !== 'all' || saved.ticked.length > 0; }};
+    return {root, page, bar, active, sign, bonus, invest, shows, sync, grid, dress, point, all, get narrowed() { return saved.tab !== 'all' || saved.ticked.length > 0; }};
   }
   window.CompanionBuildShop = {create, screen};
 })();

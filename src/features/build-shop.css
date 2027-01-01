@@ -276,3 +276,33 @@ html:not(.companion-reduce-motion) #builder dialog.bs-screen[open]{animation:bs-
   #items .bs-list{max-height:min(60dvh,480px)}
   #items .bs-tools .bs-search{max-width:none}
 }
+
+/* The bonus ladder (James, 2027-01-01): what the souls in your build give per category. The box is dark, as in the game. */
+#builder .bs-bonus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+#builder .bs-bonus.is-full{grid-template-columns:minmax(0,1fr)}
+#builder .bs-ladder{--lit:#efa64a;position:relative;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;min-width:0;min-height:0;margin:0;padding:10px 14px 16px;border:0;border-radius:3px;background:#17130e;color:#efe6d2;box-shadow:0 2px 6px #0006;text-align:left;text-transform:none;letter-spacing:0;overflow:hidden}
+#builder .bs-ladder[data-tree=spirit]{--lit:#c9a2f5}#builder .bs-ladder[data-tree=vitality]{--lit:#a3cf3b}
+#builder button.bs-ladder{cursor:pointer}
+#builder button.bs-ladder:hover{background:#2a2218}
+#builder button.bs-ladder:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#builder .bs-ladder-text{display:flex;align-items:baseline;gap:7px}
+#builder .bs-ladder-now{color:var(--lit);font:800 1.7rem/1 var(--game-head)}
+#builder .bs-ladder-what{font:700 1rem/1.1 var(--game-head)}
+#builder .bs-ladder-next{color:#d9cfba;font:600 .95rem/1.2 var(--game-head)}
+#builder .bs-ladder-fill{position:absolute;inset:auto 0 0;height:6px;background:linear-gradient(var(--lit),var(--lit)) left/calc(var(--part)*100%) 100% no-repeat #463c2e}
+#builder .bs-steps{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;width:100%;margin:6px 0 0;padding:0;list-style:none}
+#builder .bs-step{position:relative;display:grid;justify-items:center;gap:3px;margin:0;padding:8px 2px 7px;border-radius:2px;background:#2b241a;color:#cfc4ad;font:600 .9rem/1 var(--game-head)}
+#builder .bs-step strong{font:800 1.1rem/1 var(--game-head)}
+#builder .bs-step.is-star strong::after{content:" ★";color:#ffc94d}
+#builder .bs-step.is-on{background:var(--lit);color:#17130e}
+#builder .bs-step.is-on.is-star strong::after{color:inherit}
+#builder .bs-step.is-next{box-shadow:inset 0 0 0 2px var(--lit)}
+@media(max-width:760px){
+  #builder .bs-bonus{gap:6px}
+  #builder .bs-bonus:not(.is-full) .bs-ladder{display:block;padding:8px 8px 14px}
+  #builder .bs-bonus:not(.is-full) .bs-ladder-text{display:grid;gap:2px}
+  #builder .bs-bonus:not(.is-full) .bs-ladder-now{font-size:1.4rem}
+  #builder .bs-bonus:not(.is-full) :is(.bs-ladder-what,.bs-ladder-next){font-size:.84rem}
+  #builder .bs-bonus:not(.is-full) .bs-ladder-next{display:block;margin-top:5px}
+  #builder .bs-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+}

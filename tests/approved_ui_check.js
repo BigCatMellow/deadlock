@@ -378,7 +378,17 @@ async function outlined(p, sel, tag, what) {
       check(chips === 'Range (Physical),Range (Spirit)', `${tag} two filters called Range can be told apart (${chips})`);
       await magic.locator('input').last().focus(); await p.keyboard.press('Tab');
       check(await p.locator('#builder .bs-list:visible').count() === 0, `${tag} tabbing out of a filter list closes it`);
-      await p.locator('#builder .bs-clear').click(); }
+      await p.locator('#builder .bs-clear').click(); 
+      // Asked for 2027-01-01: the bonus ladder. Three small ones on All; the full one on a category page; it follows the build.
+      const ladders = () => p.evaluate(() => [...document.querySelectorAll('#builder .bs-ladder')].map(e => ({ tree: e.dataset.tree, now: e.querySelector('.bs-ladder-now').textContent, steps: e.querySelectorAll('.bs-step').length, on: e.querySelectorAll('.bs-step.is-on').length })));
+      const small = await ladders(); check(small.map(l => l.tree).join() === 'weapon,spirit,vitality' && small.every(l => !l.steps), `${tag} All shows a small bonus ladder per category (${JSON.stringify(small)})`);
+      await p.locator('#builder button.bs-ladder[data-tree=weapon]').click(); const before = (await ladders())[0];
+      check(before.steps === 11 && before.now === small[0].now, `${tag} a click opens the full weapon ladder (${JSON.stringify(before)})`);
+      const plus = p.locator('#builder .bp-shop [data-tier="4"] .bp-shop-add:visible').first(); await plus.click(); await p.waitForTimeout(300); const after = (await ladders())[0];
+      check(after.on > before.on || before.on === 11, `${tag} a 6,400 item moves the weapon ladder up (${before.on} to ${after.on})`);
+      check(await p.evaluate(() => { const d = document.querySelector('#builder dialog.bs-screen'); return d.scrollWidth <= d.clientWidth; }), `${tag} the ladder never scrolls sideways`);
+      await p.locator('#builder .bs-undo').click(); await p.waitForTimeout(300); check((await ladders())[0].on === before.on, `${tag} Undo moves the ladder back`);
+      await p.locator('#builder .bs-tab[data-shop=all]').click(); }
     // Approved 2026-12-15: suggested items are the same shop cards as the tiers, + in the corner, effect on the back, no extra text.
     const sug = await p.evaluate(() => { const li = [...document.querySelectorAll('#builder .bs .bp-sug-item')], shopT = document.querySelector('#builder .bp-shop .ux-shop-tile');
       return { n: li.length, cards: li.every(l => l.querySelector('.ux-shop-tile .ux-shop-mat') && l.querySelector('.bp-sug-add')?.textContent === '+'),
