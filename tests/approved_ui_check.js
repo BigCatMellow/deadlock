@@ -159,7 +159,7 @@ async function outlined(p, sel, tag, what) {
       return { bar: r ? r.width > 2 : false, details: !!t?.querySelector('.ux-tile-details'), x: !!t?.querySelector('.ux-tile-x') }; });
     check(!sel.bar && sel.details && sel.x, `${tag} Items selection: no floating bar, Details and ✕ on the card (${JSON.stringify(sel)})`);
     // Approved 2026-12-15: Build planner the same, no selection bar; the card's back has Details › only (no +), ✕ in the corner.
-    await open('hero/wraith/planner');
+    await open('hero/wraith/planner'); await p.locator('#builder .bs-door').click(); await p.waitForTimeout(400);
     { const t = p.locator('#builder .bp-shop .ux-shop-tile:not(.is-in-build)').first(); await t.scrollIntoViewIfNeeded(); await t.click(); await p.waitForTimeout(700);
       const ps = await p.evaluate(() => { const r = document.querySelector('.ux-rel-panel')?.getBoundingClientRect(); const t = document.querySelector('#builder .bp-shop .ux-shop-tile[aria-pressed=true]');
         return { bar: r ? r.width > 2 : false, details: !!t?.querySelector('.ux-tile-details'), x: !!t?.querySelector('.ux-tile-x'), plus: !!t?.querySelector('.ux-shop-back .ux-tile-act') }; });
@@ -197,7 +197,7 @@ async function outlined(p, sel, tag, what) {
       check(/^burst size$/i.test(t.trim()), `${tag} Compare icon tooltip just names the row (${JSON.stringify(t.slice(0, 60))})`); await p.keyboard.press('Escape'); }
     if (desk) {
       await p.evaluate(() => localStorage.removeItem('deadlock-build-planner-v1'));
-      await open('hero/wraith/planner');
+      await open('hero/wraith/planner'); await p.locator('#builder .bs-door').click(); await p.waitForTimeout(400);
       const before = await p.locator('#builder .bp-order-list > li').count();
       const t = p.locator('#builder .bp-shop .ux-shop-tile:not(.is-in-build)').first(); const nm = await t.getAttribute('data-item-tip');
       await t.click({ button: 'right' }); await p.waitForTimeout(600);
@@ -316,6 +316,25 @@ async function outlined(p, sel, tag, what) {
     }
 
     await open('hero/wraith/planner');
+    // Asked for 2026-12-31: the shop is a screen of its own, opened from the Build tab, with your build along the top.
+    { const box = p.locator('#builder dialog.bs-screen'), door = p.locator('#builder .bs-door');
+      check(!await box.isVisible() && await p.locator('#builder .bp-shop:visible').count() === 0, `${tag} the Build tab itself shows no shop`);
+      const top = await door.evaluate(e => e.getBoundingClientRect().top - document.querySelector('#builder .bp-root').getBoundingClientRect().top);
+      check(top < 40, `${tag} Open shop is the first thing on the Build tab (${Math.round(top)})`);
+      const url = p.url(); await door.click(); await p.waitForTimeout(400);
+      const full = await box.evaluate(e => { const r = e.getBoundingClientRect(); return r.left === 0 && r.top === 0 && r.width >= innerWidth - 1 && r.height >= innerHeight - 1 && e.scrollWidth <= e.clientWidth; });
+      const own = () => p.locator('#builder .bs-own').count(), list = () => p.locator('#builder .bp-order-list > li').count();
+      check(full && await own() === await list(), `${tag} the shop fills the window, with the build along the top (${await own()})`);
+      const n = await own(); await p.locator('#builder .bp-shop .bp-shop-cell:not(:has(.is-in-build)) .bp-shop-add').first().click(); await p.waitForTimeout(300);
+      check(await own() === n + 1 && await list() === n + 1, `${tag} an added item shows up along the top`);
+      await p.locator('#builder .bs-undo').click(); await p.waitForTimeout(300); check(await own() === n, `${tag} Undo works in the shop`);
+      await p.keyboard.press('Escape'); await p.waitForTimeout(200); if (await box.isVisible()) await p.keyboard.press('Escape'); await p.waitForTimeout(400);
+      check(!await box.isVisible() && p.url() === url, `${tag} Esc leaves the shop`);
+      await door.click(); await p.waitForTimeout(300); check(await p.evaluate(() => window.history.state?.buildShop === true), `${tag} the open shop has its own Back step`); await p.goBack(); await p.waitForTimeout(400);
+      check(!await box.isVisible() && p.url() === url, `${tag} Back leaves the shop, not the page`);
+      await door.click(); await p.waitForTimeout(300); await p.locator('#builder .bs-done').click(); await p.waitForTimeout(400);
+      check(!await box.isVisible() && await door.evaluate(e => e === document.activeElement), `${tag} Done leaves the shop and returns to the button`);
+      await door.click(); await p.waitForTimeout(400); }
     // Asked for 2026-12-31: the game's own shop. Side pages, a filter row with tick lists, four price boxes per category. It replaces "Shop for".
     { const shop = await p.evaluate(() => ({ tabs: [...document.querySelectorAll('#builder .bs-tab')].map(b => b.textContent.trim()).join(), menus: [...document.querySelectorAll('#builder .bs-filter')].map(b => b.textContent.trim()).join(),
         cols: [...document.querySelectorAll('#builder .bp-shop .ux-shop-tier:first-of-type .ux-shop-col')].map(c => c.dataset.color).join(), lists: document.querySelectorAll('#builder .bs-list:not([hidden])').length }));
@@ -354,11 +373,11 @@ async function outlined(p, sel, tag, what) {
         text: li.some(l => /Pairs with|Counters /.test(l.innerText)), w: li[0] ? Math.abs(li[0].querySelector('.ux-shop-tile').getBoundingClientRect().width - shopT.getBoundingClientRect().width) : 99,
         bg: li[0] ? getComputedStyle(li[0].querySelector('.ux-shop-tile')).backgroundColor : '' }; });
     check(sug.n > 0 && sug.cards && !sug.text && sug.w <= 3 && sug.bg !== 'rgba(0, 0, 0, 0)', `${tag} suggested items are tier-style cards with a + (${JSON.stringify(sug)})`);
-    if (sug.n) { await p.locator('#builder .bp-sug-item .ux-shop-tile').first().click(); await p.waitForTimeout(400);
-      check(await p.locator('#builder .bp-sug-item .ux-shop-tile.is-flipped .ux-shop-effect').count() === 1, `${tag} tapping a suggested card shows its effect on the back`);
-      check(await p.locator('#builder .bp-sug-item').first().locator('.bp-sug-add').isHidden(), `${tag} + only on the front of a suggested card`);
-      await p.locator('#builder .bp-sug-item .ux-shop-tile').first().click(); await p.waitForTimeout(300);
-      const before = await p.locator('#builder .bp-order-list > li').count(); await p.locator('#builder .bp-sug-add').first().click(); await p.waitForTimeout(500);
+    if (sug.n) { await p.locator('#builder .bs .bp-sug-item .ux-shop-tile').first().click(); await p.waitForTimeout(400);
+      check(await p.locator('#builder .bs .bp-sug-item .ux-shop-tile.is-flipped .ux-shop-effect').count() === 1, `${tag} tapping a suggested card shows its effect on the back`);
+      check(await p.locator('#builder .bs .bp-sug-item').first().locator('.bp-sug-add').isHidden(), `${tag} + only on the front of a suggested card`);
+      await p.locator('#builder .bs .bp-sug-item .ux-shop-tile').first().click(); await p.waitForTimeout(300);
+      const before = await p.locator('#builder .bp-order-list > li').count(); await p.locator('#builder .bs .bp-sug-add').first().click(); await p.waitForTimeout(500);
       check(await p.locator('#builder .bp-order-list > li').count() === before + 1, `${tag} suggested + adds the item to the build`); }
     // Approved 2026-12-17: every shop card in the Build tab has the + (front only, hidden once in the build).
     { const r = await p.evaluate(() => { const c = [...document.querySelectorAll('#builder .bp-shop .bp-shop-cell')], out = c.filter(x => !x.querySelector('.ux-shop-tile.is-in-build'));

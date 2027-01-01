@@ -356,7 +356,9 @@
     const status = node('p','bp-status');
     status.setAttribute('role','status');
     const hintId = 'bp-drag-hint-'+hero.id;
-    const announce = text => { status.textContent = text; };
+    const shopStatus = node('p','bp-status'); // the page behind the open shop is silent, so the shop has its own
+    shopStatus.setAttribute('role','status');
+    const announce = text => { status.textContent = shopStatus.textContent = text; };
 
     // Shop toolbar: builder switch and search. Pages and filters: build-shop.js.
     const builder = node('button','bp-builder');
@@ -379,14 +381,28 @@
     const front = window.CompanionBuildShop.create({hero,saved,builds:metaBuilds(hero.id),search,draw:()=>drawShop()});
     front.page.append(front.bar,front.active,front.sign,modeRow,suggestions,shop);
     front.point(shop,name=>links?.relations(name));
-    browser.append(node('h3','qb-title','Item shop'),front.root);
+    const enemies = node('div','bs-enemies'); // Counters needs the enemy team, so the shop can ask for it
+    front.active.before(enemies);
+    browser.append(front.root,shopStatus);
+    const spent = node('strong','bs-spent');
+    const shopUndo = node('button','bs-undo','Undo');
+    shopUndo.type = 'button';
+    shopUndo.addEventListener('click',undoLast);
+    const shopTools = node('div','bs-top-tools');
+    shopTools.append(spent,shopUndo);
+    const shopScreen = window.CompanionBuildShop.screen({hero,inside:browser,tools:shopTools,
+      onOpen:()=>{ artRefresh(); },
+      onClose:()=>{ saved.selected=''; if (links?.host===shop) links.clear(); }});
+    shopScreen.box.addEventListener('cancel',e=>{ // Esc first puts a picked card back, then leaves the shop
+      if (e.target===shopScreen.box && links?.selected && links.host===shop) { e.preventDefault(); saved.selected=''; links.clear(); }
+    });
     aside.append(totals,library);
     layout.append(order,aside);
     const workbench=node('div','lab-planner-workbench');
-    workbench.append(layout,browser);
+    workbench.append(layout);
     const guide=node('p','lab-planner-guide','Save for match, and this build waits for you in the Match App.');
     // The page header already explains saving; no second "Your list" heading.
-    box.append(counter,workbench,status);
+    box.append(shopScreen.door,counter,workbench,status,shopScreen.box); // the door comes first: enemy advice can be long
 
     let answers = new Map();
     let book;
@@ -427,6 +443,7 @@
     // Light up an item's connections in the shop, like the Items tab. The panel carries
     // the build actions for that item.
     function connect(name, {scroll = false, flip = !saved.building, animate = true} = {}) {
+      if (!shopScreen.box.open) return false;
       if (!links || !shopTile(name)) { // the open page doesn't have it: put its lights out too
         saved.selected = '';
         if (links?.host===shop) links.clear();
@@ -464,6 +481,42 @@
         wrap.append(chain);
       }
       return wrap;
+    }
+    // Open the shop at one item.
+    function showInShop(name) {
+      shopScreen.open();
+      if (!shopTile(name)) { front.all(); saved.counters=false; saved.search=''; search.value=''; drawShop(); }
+      connect(name,{scroll:true,flip:false});
+    }
+    // The build along the top of the shop: click looks, right-click removes, like the cards below it.
+    function drawStrip() {
+      spent.textContent = souls(book.total);
+      shopUndo.disabled = !saved.history.length;
+      if (!saved.order.length) {
+        shopScreen.strip.replaceChildren(node('p','bs-empty',mouse ? 'Your build is empty. Right-click an item or press + to add it.' : 'Your build is empty. Press + on an item to add it.'));
+        return;
+      }
+      shopScreen.strip.replaceChildren(...book.rows.map((row,index)=>{
+        const b = node('button','bs-own');
+        b.type = 'button';
+        b.dataset.color = row.item.color;
+        b.title = row.name + (mouse ? '. Right-click removes it' : '');
+        b.setAttribute('aria-label',(index+1)+'. '+row.name+', show in shop');
+        if (row.into) b.classList.add('is-absorbed');
+        b.insertAdjacentHTML('beforeend',itemArt(row.item));
+        b.addEventListener('click',()=>showInShop(row.name));
+        b.addEventListener('contextmenu',e=>{ e.preventDefault(); changeOrder(saved.order.filter(n=>n!==row.name),row.name+' removed from the build.'); });
+        return b;
+      }));
+    }
+    function undoLast() {
+      const previous = saved.history.pop();
+      if (!previous) return false;
+      saved.order = previous;
+      persist(hero.id,{draft:toIds(saved.order)});
+      refresh();
+      announce('Last change undone.');
+      return true;
     }
     const lastToggle = {name:'',at:0};
     function decorate(item) {
@@ -590,6 +643,7 @@
     }
     function drawShop() {
       front.sync();
+      enemies.replaceChildren(...(saved.counters ? [node('span','bs-enemies-name','Enemy team'),threats.enemyPicker(draw)] : []));
       builder.setAttribute('aria-pressed',String(saved.building));
       modeHelp.textContent = saved.building
         ? 'Tap items to add or remove them. Their upgrades and pairings light up.'
@@ -641,8 +695,7 @@
           const it = typeof findItem === 'function' ? findItem(item) : null;
           if (it && typeof itemArt === 'function') { show.textContent = ''; show.insertAdjacentHTML('beforeend', itemArt(it)); show.append(node('span','',item)); }
           show.addEventListener('click',()=>{
-            if (!shopTile(item)) { front.all(); saved.search=''; search.value=''; drawShop(); }
-            connect(item,{scroll:true,flip:false});
+            showInShop(item);
           });
           options.append(show);
         }
@@ -728,12 +781,7 @@
         apply(saved.order);
       });
       const undo = command('Undo',()=>{
-        const previous = saved.history.pop();
-        if (!previous) return;
-        saved.order = previous;
-        persist(hero.id,{draft:toIds(saved.order)});
-        refresh();
-        announce('Last change undone.');
+        if (!undoLast()) return;
         order.querySelector('[data-bp-undo]:not(:disabled)')?.focus();
       },'','Undo last build change');
       undo.dataset.bpUndo = '';
@@ -746,7 +794,7 @@
       head.append(node('h3','qb-title','Your build'),actions);
       order.replaceChildren(link,head);
       if (!saved.order.length) {
-        order.append(node('p','qb-note','Turn on Build mode and tap items in the shop, or pick a starting build above.'));
+        order.append(node('p','qb-note','Open the shop to pick items, or choose a starting build above.'));
         drawSynergy();
         return;
       }
@@ -771,9 +819,9 @@
         const tile = ux.shopTile(item);
         tile.removeAttribute('data-item-tip');
         tile.dataset.bpPlan = name;
-        tile.setAttribute('aria-label',(index+1)+'. '+tile.getAttribute('aria-label')+'. Show connections');
+        tile.setAttribute('aria-label',(index+1)+'. '+tile.getAttribute('aria-label')+'. Show details');
         tile.addEventListener('click',()=>{
-          if (!connect(name,{flip:false})) announce(name+' is hidden by the shop filters.');
+          if (typeof openItem==='function') openItem(name);
         });
         // Corner notches, like the favourite star on hero cards: grip at the top left,
         // remove at the top right.
@@ -963,6 +1011,7 @@
       book = ledger(saved.order,resolve);
       drawCounters(threats.analyseTeam());
       drawOrder();
+      drawStrip();
       markShop();
       drawSuggestions();
       drawLibrary();
@@ -976,6 +1025,7 @@
       book = ledger(saved.order,resolve);
       drawCounters(rows);
       drawOrder();
+      drawStrip();
       drawLibrary();
       totals.replaceChildren(bonus(saved.order));
       drawShop();

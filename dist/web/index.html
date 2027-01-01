@@ -4764,7 +4764,7 @@ html.art-disabled #builder .bs-face{left:0;top:0}
 #builder .bs:is([data-shop=all],[data-shop=popular]) .bs-page{background-color:#c9bca6;background-blend-mode:multiply}
 html.art-disabled #builder .bs:is([data-shop=all],[data-shop=popular]) .bs-page{background-color:#b7a98d}
 @media(min-width:761px){#builder .bs:is([data-shop=all],[data-shop=popular]) .bp-shop{background:linear-gradient(90deg,#0000 33.33%,#8b68b83d 33.33% 66.66%,#4d6b2e1f 66.66%)}}
-@media(min-width:1360px){
+@media(min-width:1180px){
   #builder .bs:is([data-shop=all],[data-shop=popular]) .ux-shop-row{gap:14px 22px}
   #builder .bs:is([data-shop=all],[data-shop=popular]) .ux-shop-items{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 7px}
 }
@@ -4779,6 +4779,57 @@ html.art-disabled #builder .bs:is([data-shop=all],[data-shop=popular]) .bs-page{
 @media(max-width:760px){html:not(.art-disabled) #builder .bs-sign[data-sign=popular]{aspect-ratio:auto;min-height:0;height:44px;margin-inline:-8px;background-size:150% auto;background-position:51% center}}
 /* Names follow the width of their card */
 #builder .bs .ux-shop-tile{container-type:inline-size}
+
+/* The shop is a screen of its own over the Build tab (James, 2026-12-31) */
+#builder .bs-door{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;min-height:76px;margin:4px 0 18px;padding:8px 18px;border:0;border-left:10px solid #e6b012;border-radius:3px;background:#c4b598 var(--bs-paper) center/cover;color:#1b160f;font:800 1.6rem/1 var(--game-head);letter-spacing:.03em;text-transform:uppercase;box-shadow:0 4px 14px #0007;cursor:pointer}
+#builder .bs-door:hover{filter:brightness(1.08)}
+#builder .bs-door:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+#builder .bs-door-tabs{display:flex;gap:5px}
+#builder .bs-door-tab{width:44px;height:44px;border-radius:5px;background:#e6b012 center/34px no-repeat}
+#builder .bs-door-tab[data-shop=spirit]{background-color:#b867de}#builder .bs-door-tab[data-shop=vitality]{background-color:#a3cf3b}
+html.art-disabled #builder .bs-door,html.art-disabled #builder .bs-door-tab{background-image:none!important}
+
+#builder dialog.bs-screen{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:#14120f;color:#efe6d2;overflow:hidden auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+#builder dialog.bs-screen::backdrop{background:#000}
+html:has(dialog.bs-screen[open]){overflow:hidden}
+html:not(.companion-reduce-motion) #builder dialog.bs-screen[open]{animation:bs-open .2s cubic-bezier(.2,.7,.3,1)}
+@keyframes bs-open{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){#builder dialog.bs-screen[open]{animation:none!important}}
+#builder .bs-screen>.bp-catalog{max-width:1500px;margin:0 auto;padding:0 16px 20px;border:0;background:none}
+#builder .bs-screen .bs{margin-top:12px}
+#builder .bs-screen .bs-page{min-height:calc(100dvh - 110px)}
+#builder .bs-screen .bs-tabs{position:sticky;top:84px}
+
+/* Your build along the top: it stays in view while you shop */
+#builder .bs-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;min-height:72px;padding:8px 16px;background:#14120f;border-bottom:2px solid #5b503c}
+#builder .bs-have{display:flex;flex:1 1 auto;flex-wrap:wrap;gap:6px;min-width:0}
+#builder .bs-own{position:relative;width:50px;height:50px;min-height:0;padding:0;border:0;border-bottom:4px solid #efa64a;border-radius:3px;background:#2a251d;overflow:hidden;cursor:pointer}
+#builder .bs-own[data-color=Purple]{border-color:#b867de}#builder .bs-own[data-color=Green]{border-color:#a3cf3b}
+#builder .bs-own .item-art{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;box-shadow:none}
+#builder .bs-own .item-art img{width:100%;height:100%;object-fit:cover}
+#builder .bs-own.is-absorbed{opacity:.5}
+#builder .bs-own:hover{filter:brightness(1.15)}
+#builder .bs-own:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#builder .bs-empty{margin:0;font-weight:600;color:#efe6d2}
+#builder .bs-top-tools{display:flex;flex:none;align-items:center;gap:12px}
+#builder .bs-spent{color:#8dfcd0;font:800 1.15rem/1 var(--game-head);white-space:nowrap}
+#builder :is(.bs-undo,.bs-done){min-height:48px;padding:0 18px;border:2px solid #8f846f;border-radius:3px;background:none;color:#efe6d2;font:800 1.05rem/1 var(--game-head);text-transform:uppercase;cursor:pointer}
+#builder .bs-undo:disabled{opacity:.4;cursor:default}
+#builder .bs-done{flex:none;border-color:#25d991;background:#25d991;color:#0f1a14}
+#builder :is(.bs-undo,.bs-done):focus-visible{outline:3px solid #fff;outline-offset:2px}
+#builder .bs-enemies:not(:empty){display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px}
+#builder .bs-enemies-name{font:800 1.05rem/1 var(--game-head);text-transform:uppercase}
+@media(max-width:1000px){#builder .bs-screen .bs-tabs{position:static}}
+@media(max-width:760px){
+  #builder .bs-screen>.bp-catalog{padding:0 0 12px}
+  #builder .bs-top{flex-wrap:wrap;gap:8px;min-height:0;padding:8px}
+  #builder .bs-have{order:3;flex-basis:100%;gap:4px}
+  #builder .bs-own{width:38px;height:38px}
+  #builder .bs-top-tools{flex:1}
+  #builder .bs-undo{margin-left:auto}
+  #builder :is(.bs-undo,.bs-done){min-height:44px;padding:0 14px}
+  #builder .bs-door{font-size:1.35rem}
+}
 
 </style></head><body>
 <a class="skip" href="#workspace">Skip to content</a><header class="top"><a aria-label="Deadlock Companion — home" class="wordmark" href="#home"><img alt="" class="brand-art" data-art="logo" decoding="async" loading="lazy" referrerpolicy="no-referrer"/>DEADLOCK <span>COMPANION</span></a><div class="top-controls"><button id="globalButton" title="Search (Ctrl+K)">Search <kbd>Ctrl K</kbd></button><button aria-label="Toggle color theme" id="theme">Theme</button></div></header>
@@ -7367,18 +7418,18 @@ function rankDraft(){let h=H.get($('#draftHero').value),style=$('#draftStyle').v
 $('#rankDraft').onclick=rankDraft;$('#resetOffers').onclick=()=>{$$('.offer').forEach(e=>e.value='');$('#draftResults').innerHTML=''};$('#addOwned').onclick=()=>{let n=$('#ownedSelect').value;if(n&&!owned.includes(n)){owned.push(n);renderOwned();if($('#draftResults').children.length)rankDraft()}};$('#resetOwned').onclick=()=>{owned=[];renderOwned();if($('#draftResults').children.length)rankDraft()};$('#draftHero').onchange=()=>{owned=[];renderOwned();$('#draftResults').innerHTML='';$$('.offer').forEach(e=>e.value='')};for(let id of ['draftStyle','draftNeed','draftRound'])$('#'+id).onchange=()=>{if($('#draftResults').children.length)rankDraft()};
 function compare(){if(window.CompanionUX)return window.CompanionUX.compare();let aa=[H.get($('#compareA').value),H.get($('#compareB').value)];$('#compareResult').innerHTML=`<div class="compare-grid">${aa.map(h=>`<article class="panel"><div class="compare-portrait">${heroArt(h)}<div><h2>${esc(h.name)}</h2><p>${esc(h.weapon)}</p></div></div><div class="table-wrap"><table><tbody><tr><th>Class</th><td>${esc(h.weaponClass)}</td></tr><tr><th>Magazine</th><td>${h.mag}</td></tr><tr><th>Burst</th><td>${h.burst??'Not recorded'}</td></tr><tr><th>RPM</th><td>${h.rpm??'Not recorded'}</td></tr></tbody></table></div>${bar(h.ratio)}<h3>Playstyle</h3><p>${esc(h.role)}</p><div class="tags">${tags(h)}</div><h3>Abilities</h3>${abilities(h)}<h3>Build starters</h3>${h.stages[0].items.map(itemButton).join('')}<p><button data-go="hero/${h.id}">Full profile</button></p></article>`).join('')}</div><p class="notice">Historical weapon values are retained from the original guide. Missing RPM, cooldown and range values are not guessed.</p>`}$('#compareA').onchange=compare;$('#compareB').onchange=compare;
 const dimensions=['Gunplay satisfaction','Ability satisfaction','Tactical freedom','Ease of use','Desire to play again'];$('#ratings').innerHTML=dimensions.map((n,i)=>`<div class="sliderrow"><label for="r${i}">${n} <output id="o${i}">5</output></label><input type="range" min="1" max="10" value="5" id="r${i}"></div>`).join('');dimensions.forEach((_,i)=>$('#r'+i).oninput=e=>$('#o'+i).textContent=e.target.value);const average=t=>t.ratings.reduce((a,b)=>a+b,0)/5;
-function history(){let rows=state.trials.slice().reverse();$('#history').innerHTML=rows.length?rows.map(t=>`<article class="panel"><div class="page-title"><div class="trial-heading">${heroArt(H.get(t.hero))}<div><h3>${esc(H.get(t.hero).name)} · ${average(t).toFixed(1)}/10</h3><p class="muted small">${esc(t.date)}</p></div></div><button data-delete-trial="${esc(t.id)}">Delete</button></div><p>${esc(t.notes)||'No notes.'}</p><div class="tags">${t.ratings.map((v,i)=>`<span class="pill">${dimensions[i]} ${v}/10</span>`).join('')}</div></article>`).join(''):'<div class="empty">No playtests recorded yet.</div>';if(!rows.length){$('#recommendations').innerHTML='';return}let groups=heroes.map(h=>{let r=rows.filter(t=>t.hero===h.id);return {h,n:r.length,mean:r.length?r.reduce((a,t)=>a+average(t),0)/r.length:0}}).filter(x=>x.n).sort((a,b)=>b.mean-a.mean);let top=groups[0],candidates=heroes.filter(h=>!groups.some(x=>x.h.id===h.id)).map(h=>({h,s:h.tags.filter(t=>top.h.tags.includes(t)).length+(h.weaponClass===top.h.weaponClass?3:0)})).sort((a,b)=>b.s-a.s).slice(0,3);$('#recommendations').innerHTML=`<div class="panel"><h3>Based on your playtests</h3><p>${esc(top.h.name)} leads your recorded enjoyment (${top.mean.toFixed(1)}/10 across ${top.n} match${top.n===1?'':'es'}). Small samples are exploratory.</p>${candidates.length?'<p>Try similar untested heroes:</p><div class="actions">'+candidates.map(x=>`<button class="visual-link" data-go="hero/${x.h.id}">${heroArt(x.h)}${esc(x.h.name)}</button>`).join('')+'</div>':''}</div>`}
-$('#saveTrial').onclick=()=>{state.trials.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2),hero:$('#trackHero').value,ratings:dimensions.map((_,i)=>Number($('#r'+i).value)),notes:$('#notes').value.slice(0,5000),date:new Date().toLocaleString()});$('#notes').value='';persist();history();$('#saveMessage').textContent=storage?'Playtest saved.':'Playtest recorded for this session; export to keep it.';window.CompanionFeedback?.trialSaved(state.trials.at(-1))};
+function trialHistory(){let rows=state.trials.slice().reverse();$('#history').innerHTML=rows.length?rows.map(t=>`<article class="panel"><div class="page-title"><div class="trial-heading">${heroArt(H.get(t.hero))}<div><h3>${esc(H.get(t.hero).name)} · ${average(t).toFixed(1)}/10</h3><p class="muted small">${esc(t.date)}</p></div></div><button data-delete-trial="${esc(t.id)}">Delete</button></div><p>${esc(t.notes)||'No notes.'}</p><div class="tags">${t.ratings.map((v,i)=>`<span class="pill">${dimensions[i]} ${v}/10</span>`).join('')}</div></article>`).join(''):'<div class="empty">No playtests recorded yet.</div>';if(!rows.length){$('#recommendations').innerHTML='';return}let groups=heroes.map(h=>{let r=rows.filter(t=>t.hero===h.id);return {h,n:r.length,mean:r.length?r.reduce((a,t)=>a+average(t),0)/r.length:0}}).filter(x=>x.n).sort((a,b)=>b.mean-a.mean);let top=groups[0],candidates=heroes.filter(h=>!groups.some(x=>x.h.id===h.id)).map(h=>({h,s:h.tags.filter(t=>top.h.tags.includes(t)).length+(h.weaponClass===top.h.weaponClass?3:0)})).sort((a,b)=>b.s-a.s).slice(0,3);$('#recommendations').innerHTML=`<div class="panel"><h3>Based on your playtests</h3><p>${esc(top.h.name)} leads your recorded enjoyment (${top.mean.toFixed(1)}/10 across ${top.n} match${top.n===1?'':'es'}). Small samples are exploratory.</p>${candidates.length?'<p>Try similar untested heroes:</p><div class="actions">'+candidates.map(x=>`<button class="visual-link" data-go="hero/${x.h.id}">${heroArt(x.h)}${esc(x.h.name)}</button>`).join('')+'</div>':''}</div>`}
+$('#saveTrial').onclick=()=>{state.trials.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2),hero:$('#trackHero').value,ratings:dimensions.map((_,i)=>Number($('#r'+i).value)),notes:$('#notes').value.slice(0,5000),date:new Date().toLocaleString()});$('#notes').value='';persist();trialHistory();$('#saveMessage').textContent=storage?'Playtest saved.':'Playtest recorded for this session; export to keep it.';window.CompanionFeedback?.trialSaved(state.trials.at(-1))};
 $('#exportData').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(window.CompanionUX?window.CompanionUX.exportData():state,null,2)],{type:'application/json'}));a.href=u;a.download='deadlock-companion-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);window.CompanionFeedback?.backupExported()};
-$('#importData').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{if(file.size>5000000)throw Error('Backup too large');let raw=JSON.parse(await file.text());let v=window.CompanionUX?window.CompanionUX.validateBackup(raw):validated(raw);if(!(window.dcConfirm?await window.dcConfirm({title:'Replace your data?',body:'This backup replaces the favorites, playtests and marks saved on this device.',ok:'Replace',danger:true}):confirm('Replace saved companion data with this backup?')))return;state=v;applyTheme();persist();window.CompanionUX?.restoreExtras(raw);history();home();$('#storageStatus').textContent=storage?'Backup imported.':'Backup imported for this session only.';window.CompanionFeedback?.backupImported()}catch(err){$('#storageStatus').textContent='Import failed: '+err.message;window.CompanionFeedback?.backupFailed(err.message)}finally{e.target.value=''}};
+$('#importData').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{if(file.size>5000000)throw Error('Backup too large');let raw=JSON.parse(await file.text());let v=window.CompanionUX?window.CompanionUX.validateBackup(raw):validated(raw);if(!(window.dcConfirm?await window.dcConfirm({title:'Replace your data?',body:'This backup replaces the favorites, playtests and marks saved on this device.',ok:'Replace',danger:true}):confirm('Replace saved companion data with this backup?')))return;state=v;applyTheme();persist();window.CompanionUX?.restoreExtras(raw);trialHistory();home();$('#storageStatus').textContent=storage?'Backup imported.':'Backup imported for this session only.';window.CompanionFeedback?.backupImported()}catch(err){$('#storageStatus').textContent='Import failed: '+err.message;window.CompanionFeedback?.backupFailed(err.message)}finally{e.target.value=''}};
 let chapters=$$('#chapters>.chapter');$('#learnSearch').oninput=()=>{let q=$('#learnSearch').value;chapters.forEach(c=>{c.hidden=!matches(q,c.textContent);if(q&&!c.hidden)c.open=true})};$('#openChapters').onclick=()=>chapters.filter(c=>!c.hidden).forEach(c=>c.open=true);$('#closeChapters').onclick=()=>chapters.forEach(c=>c.open=false);
 function globalSearch(){if(window.CompanionUX)return window.CompanionUX.search();let q=$('#globalSearch').value.trim();if(!q){$('#globalResults').innerHTML='<p class="muted">Search the full offline reference.</p>';return}let a=heroes.filter(h=>matches(q,heroText(h))).slice(0,12),b=items.filter(i=>matches(q,itemText(i))).slice(0,12),c=chapters.filter(x=>matches(q,x.textContent)).slice(0,6);$('#globalResults').innerHTML=[...a.map(h=>`<button class="visual-link" data-go="hero/${h.id}">${heroArt(h)}<strong>${esc(h.name)}</strong> · Hero</button>`),...b.map(i=>`<button class="visual-link" data-item="${esc(i.name)}">${itemArt(i)}<strong>${esc(i.name)}</strong> · Item</button>`),...c.map(x=>`<button class="visual-link" data-go="learn/${x.id}">${x.querySelector('.chapter-thumb')?.outerHTML||''}${esc(x.summary?.textContent||x.querySelector('summary').textContent)} · Guide</button>`)].join('')||'<p class="muted">No results.</p>'}
 $('#globalButton').onclick=()=>{$('#globalDialog').showModal();$('#globalSearch').focus();globalSearch()};$('#globalSearch').oninput=globalSearch;document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!$('#globalDialog').open)$('#globalButton').click()}});
 function applyTheme(){document.documentElement.classList.toggle('companion-reduce-motion',state.reduceMotion===true);document.body.classList.toggle('light',state.theme==='light');$('#theme').textContent=state.theme==='light'?'Dark':'Light';$('#theme').setAttribute('aria-label',state.theme==='light'?'Switch to dark mode':'Switch to light mode')};$('#theme').onclick=()=>{state.theme=state.theme==='light'?'dark':'light';applyTheme();persist()};
 function go(path){$$('dialog[open]').forEach(d=>d.close());if(location.hash==='#'+path)route();else location.hash=path}
-function route(){let [page,id,tab]=location.hash.slice(1).split('/');if(page==='builder'){const h=H.has(id)?id:(state.recent?.[0]&&H.has(state.recent[0])?state.recent[0]:'');location.replace(h?'#hero/'+h+'/planner'+(tab==='queue'?'/queue':''):'#heroes');return}if(page==='hero'&&H.has(id)&&(tab==='builds'||tab==='counters')){location.replace('#hero/'+id+'/planner');return}if(page==='hero'&&H.has(id)){currentHero=H.get(id);profileTab=['overview','abilities','play','planner'].includes(tab)?tab:'abilities';buildStyle='hybrid';state.recent=[id,...state.recent.filter(x=>x!==id)].slice(0,8);persist();page='profile'}else if(!nav.some(n=>n[0]===page))page='home';if(page==='weapons'&&window.CompanionUX){location.replace('#heroes');page='heroes';}$$('.page').forEach(x=>x.hidden=x.id!==page);$$('[data-nav]').forEach(a=>{if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(page==='home')home();if(page==='heroes'){renderHeroes();window.CompanionUX?.syncRosterMode();}if(page==='profile')renderProfile();if(page==='items')renderItems();if(page==='compare')compare();if(page==='weapons')renderWeapons();if(page==='tracker')history();if(page==='draft')renderOwned();refreshArtPreviews();artRefresh();window.scrollTo({top:0,left:0,behavior:'instant'});if(page==='learn'&&id){let ch=document.getElementById(id);if(ch){$('#learnSearch').value='';chapters.forEach(c=>c.hidden=false);ch.open=true;ch.scrollIntoView({block:'start'})}}}
+function route(){let [page,id,tab]=location.hash.slice(1).split('/');if(page==='builder'){const h=H.has(id)?id:(state.recent?.[0]&&H.has(state.recent[0])?state.recent[0]:'');location.replace(h?'#hero/'+h+'/planner'+(tab==='queue'?'/queue':''):'#heroes');return}if(page==='hero'&&H.has(id)&&(tab==='builds'||tab==='counters')){location.replace('#hero/'+id+'/planner');return}if(page==='hero'&&H.has(id)){currentHero=H.get(id);profileTab=['overview','abilities','play','planner'].includes(tab)?tab:'abilities';buildStyle='hybrid';state.recent=[id,...state.recent.filter(x=>x!==id)].slice(0,8);persist();page='profile'}else if(!nav.some(n=>n[0]===page))page='home';if(page==='weapons'&&window.CompanionUX){location.replace('#heroes');page='heroes';}$$('.page').forEach(x=>x.hidden=x.id!==page);$$('[data-nav]').forEach(a=>{if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(page==='home')home();if(page==='heroes'){renderHeroes();window.CompanionUX?.syncRosterMode();}if(page==='profile')renderProfile();if(page==='items')renderItems();if(page==='compare')compare();if(page==='weapons')renderWeapons();if(page==='tracker')trialHistory();if(page==='draft')renderOwned();refreshArtPreviews();artRefresh();window.scrollTo({top:0,left:0,behavior:'instant'});if(page==='learn'&&id){let ch=document.getElementById(id);if(ch){$('#learnSearch').value='';chapters.forEach(c=>c.hidden=false);ch.open=true;ch.scrollIntoView({block:'start'})}}}
 window.addEventListener('hashchange',route);
-document.addEventListener('click',e=>{let tg=e.target.closest('[data-tag],[data-gun],[data-clearfilters]');if(tg){if(tg.dataset.clearfilters)clearFilters();else if(tg.dataset.gun)setFilter('gun',tg.dataset.gun);else setFilter('tag',tg.dataset.tag);return}let b=e.target.closest('button');if(!b)return;let d=b.dataset;if(d.go){go(d.go);return}if(d.close){document.getElementById(d.close).close();return}if(d.item){if(window.CompanionItemTips){window.CompanionItemTips.activate(b);return}if($('#globalDialog').open)$('#globalDialog').close();openItem(d.item);return}if(d.star){let id=d.star;state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];persist();let pressed=state.favorites.includes(id);b.textContent=pressed?'★':'☆';b.setAttribute('aria-pressed',pressed);b.setAttribute('aria-label',(pressed?'Remove':'Save')+' '+H.get(id).name+' favorite');if($('#viewFilter').value==='favorites'&&!$('#heroes').hidden)renderHeroes();if(!$('#home').hidden&&!pressed)home();return}if(d.tab){profileTab=d.tab;renderProfile();let tab=$(`[data-tab="${profileTab}"]`);if(tab)tab.focus();return}if(d.draft){if($('#draftHero').value!==d.draft){$('#draftHero').value=d.draft;$('#draftHero').onchange()}go('draft');return}if(d.track){$('#trackHero').value=d.track;go('tracker');window.CompanionUX?.openPlaytest();return}if(d.compare){const changed=$('#compareA').value!==d.compare||location.hash!=='#compare';$('#compareA').value=d.compare;go('compare');if(changed)window.CompanionSounds?.compareVoice(d.compare,$('#compareB').value,d.compare);return}if(d.removeOwned){owned=owned.filter(n=>n!==d.removeOwned);renderOwned();if($('#draftResults').children.length)rankDraft();return}if(d.pick){if(!owned.includes(d.pick))owned.push(d.pick);renderOwned();rankDraft();return}if(d.deleteTrial){const i=state.trials.findIndex(t=>t.id===d.deleteTrial);if(i<0)return;const t=state.trials[i];if(window.CompanionFeedback?.canUndo()||confirm('Delete this playtest?')){state.trials=state.trials.filter(x=>x.id!==t.id);persist();history();window.CompanionFeedback?.trialDeleted(t,i)}return}});
+document.addEventListener('click',e=>{let tg=e.target.closest('[data-tag],[data-gun],[data-clearfilters]');if(tg){if(tg.dataset.clearfilters)clearFilters();else if(tg.dataset.gun)setFilter('gun',tg.dataset.gun);else setFilter('tag',tg.dataset.tag);return}let b=e.target.closest('button');if(!b)return;let d=b.dataset;if(d.go){go(d.go);return}if(d.close){document.getElementById(d.close).close();return}if(d.item){if(window.CompanionItemTips){window.CompanionItemTips.activate(b);return}if($('#globalDialog').open)$('#globalDialog').close();openItem(d.item);return}if(d.star){let id=d.star;state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];persist();let pressed=state.favorites.includes(id);b.textContent=pressed?'★':'☆';b.setAttribute('aria-pressed',pressed);b.setAttribute('aria-label',(pressed?'Remove':'Save')+' '+H.get(id).name+' favorite');if($('#viewFilter').value==='favorites'&&!$('#heroes').hidden)renderHeroes();if(!$('#home').hidden&&!pressed)home();return}if(d.tab){profileTab=d.tab;renderProfile();let tab=$(`[data-tab="${profileTab}"]`);if(tab)tab.focus();return}if(d.draft){if($('#draftHero').value!==d.draft){$('#draftHero').value=d.draft;$('#draftHero').onchange()}go('draft');return}if(d.track){$('#trackHero').value=d.track;go('tracker');window.CompanionUX?.openPlaytest();return}if(d.compare){const changed=$('#compareA').value!==d.compare||location.hash!=='#compare';$('#compareA').value=d.compare;go('compare');if(changed)window.CompanionSounds?.compareVoice(d.compare,$('#compareB').value,d.compare);return}if(d.removeOwned){owned=owned.filter(n=>n!==d.removeOwned);renderOwned();if($('#draftResults').children.length)rankDraft();return}if(d.pick){if(!owned.includes(d.pick))owned.push(d.pick);renderOwned();rankDraft();return}if(d.deleteTrial){const i=state.trials.findIndex(t=>t.id===d.deleteTrial);if(i<0)return;const t=state.trials[i];if(window.CompanionFeedback?.canUndo()||confirm('Delete this playtest?')){state.trials=state.trials.filter(x=>x.id!==t.id);persist();trialHistory();window.CompanionFeedback?.trialDeleted(t,i)}return}});
 
 /* Artwork layer: no external scripts, no player data sent. */
 const artBanner='https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1422450/e38dad54f59519e592896c889bbfa7c90fd52270/library_hero.jpg';
@@ -11891,6 +11942,23 @@ window.ShopFilters = {
   let shutOutside = null;
   document.addEventListener('pointerdown', e => shutOutside?.(e), true);
 
+  // The shop is a screen of its own over the Build tab, like in the game (James, 2026-12-31). Back closes it too.
+  let current = null;
+  addEventListener('popstate', () => current?.close());
+  addEventListener('hashchange', () => current?.close());
+  /** inside: what the screen shows. Returns {box, door, strip, open, close}; the door is the button on the Build tab. */
+  function screen({hero, inside, tools, onOpen, onClose}) {
+    const box = node('dialog', 'bs-screen'), top = node('header', 'bs-top'), strip = node('div', 'bs-have'), done = press('bs-done', 'Done', () => box.close());
+    box.setAttribute('aria-label', 'Item shop for ' + hero.name); done.title = 'Back to the build (Esc)'; strip.setAttribute('role', 'group'); strip.setAttribute('aria-label', 'Your build');
+    top.append(strip, tools, done); box.append(top, inside);
+    const door = press('bs-door', '', () => open()), pic = node('span', 'bs-door-tabs'); pic.setAttribute('aria-hidden', 'true');
+    for (const id of ['weapon', 'spirit', 'vitality']) { const t = node('span', 'bs-door-tab'); t.dataset.shop = id; t.style.backgroundImage = art('tab-' + id); pic.append(t); }
+    door.style.setProperty('--bs-paper', art('paper')); door.append(pic, node('span', 'bs-door-name', 'Open shop')); door.setAttribute('aria-haspopup', 'dialog');
+    function open() { if (box.open) return; box.showModal(); current = box; history.pushState({...history.state, buildShop: true}, ''); onOpen(); }
+    box.addEventListener('close', e => { if (e.target !== box) return; if (current === box) current = null; onClose(); if (history.state?.buildShop) history.back(); });
+    return {box, door, strip, open, close: () => box.close()};
+  }
+
   /** The shop around the cards. saved: {tab, ticked, counters, search}; draw() shows the cards again. */
   function create({hero, saved, builds, search, draw}) {
     const known = popular(builds), root = node('div', 'bs'), page = node('div', 'bs-page'), tabs = node('div', 'bs-tabs');
@@ -11924,7 +11992,7 @@ window.ShopFilters = {
       list.append(...menu.groups.flatMap(g => ticks(g, 0)));
       wrap.dataset.menu = id; wrap.append(button, list); row.append(wrap); menus.set(id, {button, list, ids: menu.groups.flatMap(leaves)});
     }
-    root.addEventListener('keydown', e => { if (e.key === 'Escape' && open) { e.stopPropagation(); shut(true); } });
+    root.addEventListener('keydown', e => { if (e.key === 'Escape' && open) { e.preventDefault(); e.stopPropagation(); shut(true); } });
     shutOutside = e => { if (open && !(e.target instanceof Element && e.target.closest('.bs-menu')?.dataset.menu === open)) shut(); };
     row.addEventListener('focusout', e => { if (open && e.relatedTarget instanceof Element && e.relatedTarget.closest('.bs-menu')?.dataset.menu !== open) shut(); });
 
@@ -12015,7 +12083,7 @@ window.ShopFilters = {
     const all = () => { saved.tab = 'all'; saved.ticked = []; };
     return {root, page, bar, active, sign, shows, sync, grid, dress, point, all, get narrowed() { return saved.tab !== 'all' || saved.ticked.length > 0; }};
   }
-  window.CompanionBuildShop = {create};
+  window.CompanionBuildShop = {create, screen};
 })();
 
 </script>
@@ -12378,7 +12446,9 @@ window.ShopFilters = {
     const status = node('p','bp-status');
     status.setAttribute('role','status');
     const hintId = 'bp-drag-hint-'+hero.id;
-    const announce = text => { status.textContent = text; };
+    const shopStatus = node('p','bp-status'); // the page behind the open shop is silent, so the shop has its own
+    shopStatus.setAttribute('role','status');
+    const announce = text => { status.textContent = shopStatus.textContent = text; };
 
     // Shop toolbar: builder switch and search. Pages and filters: build-shop.js.
     const builder = node('button','bp-builder');
@@ -12401,14 +12471,28 @@ window.ShopFilters = {
     const front = window.CompanionBuildShop.create({hero,saved,builds:metaBuilds(hero.id),search,draw:()=>drawShop()});
     front.page.append(front.bar,front.active,front.sign,modeRow,suggestions,shop);
     front.point(shop,name=>links?.relations(name));
-    browser.append(node('h3','qb-title','Item shop'),front.root);
+    const enemies = node('div','bs-enemies'); // Counters needs the enemy team, so the shop can ask for it
+    front.active.before(enemies);
+    browser.append(front.root,shopStatus);
+    const spent = node('strong','bs-spent');
+    const shopUndo = node('button','bs-undo','Undo');
+    shopUndo.type = 'button';
+    shopUndo.addEventListener('click',undoLast);
+    const shopTools = node('div','bs-top-tools');
+    shopTools.append(spent,shopUndo);
+    const shopScreen = window.CompanionBuildShop.screen({hero,inside:browser,tools:shopTools,
+      onOpen:()=>{ artRefresh(); },
+      onClose:()=>{ saved.selected=''; if (links?.host===shop) links.clear(); }});
+    shopScreen.box.addEventListener('cancel',e=>{ // Esc first puts a picked card back, then leaves the shop
+      if (e.target===shopScreen.box && links?.selected && links.host===shop) { e.preventDefault(); saved.selected=''; links.clear(); }
+    });
     aside.append(totals,library);
     layout.append(order,aside);
     const workbench=node('div','lab-planner-workbench');
-    workbench.append(layout,browser);
+    workbench.append(layout);
     const guide=node('p','lab-planner-guide','Save for match, and this build waits for you in the Match App.');
     // The page header already explains saving; no second "Your list" heading.
-    box.append(counter,workbench,status);
+    box.append(shopScreen.door,counter,workbench,status,shopScreen.box); // the door comes first: enemy advice can be long
 
     let answers = new Map();
     let book;
@@ -12449,6 +12533,7 @@ window.ShopFilters = {
     // Light up an item's connections in the shop, like the Items tab. The panel carries
     // the build actions for that item.
     function connect(name, {scroll = false, flip = !saved.building, animate = true} = {}) {
+      if (!shopScreen.box.open) return false;
       if (!links || !shopTile(name)) { // the open page doesn't have it: put its lights out too
         saved.selected = '';
         if (links?.host===shop) links.clear();
@@ -12486,6 +12571,42 @@ window.ShopFilters = {
         wrap.append(chain);
       }
       return wrap;
+    }
+    // Open the shop at one item.
+    function showInShop(name) {
+      shopScreen.open();
+      if (!shopTile(name)) { front.all(); saved.counters=false; saved.search=''; search.value=''; drawShop(); }
+      connect(name,{scroll:true,flip:false});
+    }
+    // The build along the top of the shop: click looks, right-click removes, like the cards below it.
+    function drawStrip() {
+      spent.textContent = souls(book.total);
+      shopUndo.disabled = !saved.history.length;
+      if (!saved.order.length) {
+        shopScreen.strip.replaceChildren(node('p','bs-empty',mouse ? 'Your build is empty. Right-click an item or press + to add it.' : 'Your build is empty. Press + on an item to add it.'));
+        return;
+      }
+      shopScreen.strip.replaceChildren(...book.rows.map((row,index)=>{
+        const b = node('button','bs-own');
+        b.type = 'button';
+        b.dataset.color = row.item.color;
+        b.title = row.name + (mouse ? '. Right-click removes it' : '');
+        b.setAttribute('aria-label',(index+1)+'. '+row.name+', show in shop');
+        if (row.into) b.classList.add('is-absorbed');
+        b.insertAdjacentHTML('beforeend',itemArt(row.item));
+        b.addEventListener('click',()=>showInShop(row.name));
+        b.addEventListener('contextmenu',e=>{ e.preventDefault(); changeOrder(saved.order.filter(n=>n!==row.name),row.name+' removed from the build.'); });
+        return b;
+      }));
+    }
+    function undoLast() {
+      const previous = saved.history.pop();
+      if (!previous) return false;
+      saved.order = previous;
+      persist(hero.id,{draft:toIds(saved.order)});
+      refresh();
+      announce('Last change undone.');
+      return true;
     }
     const lastToggle = {name:'',at:0};
     function decorate(item) {
@@ -12612,6 +12733,7 @@ window.ShopFilters = {
     }
     function drawShop() {
       front.sync();
+      enemies.replaceChildren(...(saved.counters ? [node('span','bs-enemies-name','Enemy team'),threats.enemyPicker(draw)] : []));
       builder.setAttribute('aria-pressed',String(saved.building));
       modeHelp.textContent = saved.building
         ? 'Tap items to add or remove them. Their upgrades and pairings light up.'
@@ -12663,8 +12785,7 @@ window.ShopFilters = {
           const it = typeof findItem === 'function' ? findItem(item) : null;
           if (it && typeof itemArt === 'function') { show.textContent = ''; show.insertAdjacentHTML('beforeend', itemArt(it)); show.append(node('span','',item)); }
           show.addEventListener('click',()=>{
-            if (!shopTile(item)) { front.all(); saved.search=''; search.value=''; drawShop(); }
-            connect(item,{scroll:true,flip:false});
+            showInShop(item);
           });
           options.append(show);
         }
@@ -12750,12 +12871,7 @@ window.ShopFilters = {
         apply(saved.order);
       });
       const undo = command('Undo',()=>{
-        const previous = saved.history.pop();
-        if (!previous) return;
-        saved.order = previous;
-        persist(hero.id,{draft:toIds(saved.order)});
-        refresh();
-        announce('Last change undone.');
+        if (!undoLast()) return;
         order.querySelector('[data-bp-undo]:not(:disabled)')?.focus();
       },'','Undo last build change');
       undo.dataset.bpUndo = '';
@@ -12768,7 +12884,7 @@ window.ShopFilters = {
       head.append(node('h3','qb-title','Your build'),actions);
       order.replaceChildren(link,head);
       if (!saved.order.length) {
-        order.append(node('p','qb-note','Turn on Build mode and tap items in the shop, or pick a starting build above.'));
+        order.append(node('p','qb-note','Open the shop to pick items, or choose a starting build above.'));
         drawSynergy();
         return;
       }
@@ -12793,9 +12909,9 @@ window.ShopFilters = {
         const tile = ux.shopTile(item);
         tile.removeAttribute('data-item-tip');
         tile.dataset.bpPlan = name;
-        tile.setAttribute('aria-label',(index+1)+'. '+tile.getAttribute('aria-label')+'. Show connections');
+        tile.setAttribute('aria-label',(index+1)+'. '+tile.getAttribute('aria-label')+'. Show details');
         tile.addEventListener('click',()=>{
-          if (!connect(name,{flip:false})) announce(name+' is hidden by the shop filters.');
+          if (typeof openItem==='function') openItem(name);
         });
         // Corner notches, like the favourite star on hero cards: grip at the top left,
         // remove at the top right.
@@ -12985,6 +13101,7 @@ window.ShopFilters = {
       book = ledger(saved.order,resolve);
       drawCounters(threats.analyseTeam());
       drawOrder();
+      drawStrip();
       markShop();
       drawSuggestions();
       drawLibrary();
@@ -12998,6 +13115,7 @@ window.ShopFilters = {
       book = ledger(saved.order,resolve);
       drawCounters(rows);
       drawOrder();
+      drawStrip();
       drawLibrary();
       totals.replaceChildren(bonus(saved.order));
       drawShop();
@@ -13464,7 +13582,7 @@ window.ShopFilters = {
       fresh = q[1];
       hash = 'hero/' + fresh + '/planner';
       mounted = null;
-      location.replace('#' + hash); // (window.history is shadowed by the app's history() view)
+      location.replace('#' + hash);
       return;
     }
     last = hash;
@@ -14655,7 +14773,7 @@ window.ShopFilters = {
     panel.append(body,note);
     const live=make('p','ux-rel-live',name+' selected: '+(all.get(name)?.effect||'')+' '+['from','into','similar','works'].filter(k=>rel[k].length).map(k=>LABEL[k]+': '+rel[k].join(', ')).join('. ')+'.');live.setAttribute('role','status');panel.append(live);
     const count_=make('span','ux-rel-count',count?count+' connected':'No connections');count_.setAttribute('aria-hidden','true');title.after(count_);
-    document.body.append(panel);document.body.classList.add('ux-rel-open');setCollapsed(collapsed);
+    (host?.closest('dialog')||document.body).append(panel);document.body.classList.add('ux-rel-open');setCollapsed(collapsed);
     requestAnimationFrame(()=>drawLines(rel));
     if(scroll){const t=tiles().find(x=>x.dataset.itemTip===name);t?.scrollIntoView({block:'center',behavior:reduce()?'auto':'smooth'});t?.focus({preventScroll:true})}
     opts.onSelect?.(name);
@@ -14678,7 +14796,8 @@ window.ShopFilters = {
   // Controls keep the selection so filters, the panel and the build list still work with it.
   document.addEventListener('click',e=>{
     if(!selected||e.button!==0||!(e.target instanceof Element))return;
-    if(e.target.closest('.ux-shop-tile,.ux-rel-panel,button,a,input,select,textarea,label,summary,[role="button"],[tabindex]:not([tabindex="-1"]),dialog,.fx-toasts,.bp-order-item'))return;
+    if(e.target.closest('.ux-shop-tile,.ux-rel-panel,button,a,input,select,textarea,label,summary,[role="button"],[tabindex]:not([tabindex="-1"]),.fx-toasts,.bp-order-item'))return;
+    const box=e.target.closest('dialog');if(box&&!(host&&box.contains(host)))return; // the Build shop is a dialog with cards in it
     clear();
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selected&&!document.querySelector('dialog[open]')){const t=tiles().find(x=>x.dataset.itemTip===selected);clear();t?.focus()}});
@@ -16597,7 +16716,7 @@ window.DeadlockHandbookSources={
         if(state!==owner){toast({key,kind:'warn',title:'Undo unavailable',sub:'A different backup is now loaded.'});return}
         if(deleted){if(!state.trials.some(x=>x.id===t.id))state.trials.splice(Math.min(index,state.trials.length),0,t)}
         else state.trials=state.trials.filter(x=>x.id!==t.id);
-        persist();history();toast({key,title:deleted?'Playtest restored':'Playtest removed',icon:'↶'});
+        persist();trialHistory();toast({key,title:deleted?'Playtest restored':'Playtest removed',icon:'↶'});
         if(!deleted&&!state.trials.length)closeMile?.();
       }}
     });

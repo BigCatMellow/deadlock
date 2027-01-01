@@ -50,6 +50,23 @@
   let shutOutside = null;
   document.addEventListener('pointerdown', e => shutOutside?.(e), true);
 
+  // The shop is a screen of its own over the Build tab, like in the game (James, 2026-12-31). Back closes it too.
+  let current = null;
+  addEventListener('popstate', () => current?.close());
+  addEventListener('hashchange', () => current?.close());
+  /** inside: what the screen shows. Returns {box, door, strip, open, close}; the door is the button on the Build tab. */
+  function screen({hero, inside, tools, onOpen, onClose}) {
+    const box = node('dialog', 'bs-screen'), top = node('header', 'bs-top'), strip = node('div', 'bs-have'), done = press('bs-done', 'Done', () => box.close());
+    box.setAttribute('aria-label', 'Item shop for ' + hero.name); done.title = 'Back to the build (Esc)'; strip.setAttribute('role', 'group'); strip.setAttribute('aria-label', 'Your build');
+    top.append(strip, tools, done); box.append(top, inside);
+    const door = press('bs-door', '', () => open()), pic = node('span', 'bs-door-tabs'); pic.setAttribute('aria-hidden', 'true');
+    for (const id of ['weapon', 'spirit', 'vitality']) { const t = node('span', 'bs-door-tab'); t.dataset.shop = id; t.style.backgroundImage = art('tab-' + id); pic.append(t); }
+    door.style.setProperty('--bs-paper', art('paper')); door.append(pic, node('span', 'bs-door-name', 'Open shop')); door.setAttribute('aria-haspopup', 'dialog');
+    function open() { if (box.open) return; box.showModal(); current = box; history.pushState({...history.state, buildShop: true}, ''); onOpen(); }
+    box.addEventListener('close', e => { if (e.target !== box) return; if (current === box) current = null; onClose(); if (history.state?.buildShop) history.back(); });
+    return {box, door, strip, open, close: () => box.close()};
+  }
+
   /** The shop around the cards. saved: {tab, ticked, counters, search}; draw() shows the cards again. */
   function create({hero, saved, builds, search, draw}) {
     const known = popular(builds), root = node('div', 'bs'), page = node('div', 'bs-page'), tabs = node('div', 'bs-tabs');
@@ -83,7 +100,7 @@
       list.append(...menu.groups.flatMap(g => ticks(g, 0)));
       wrap.dataset.menu = id; wrap.append(button, list); row.append(wrap); menus.set(id, {button, list, ids: menu.groups.flatMap(leaves)});
     }
-    root.addEventListener('keydown', e => { if (e.key === 'Escape' && open) { e.stopPropagation(); shut(true); } });
+    root.addEventListener('keydown', e => { if (e.key === 'Escape' && open) { e.preventDefault(); e.stopPropagation(); shut(true); } });
     shutOutside = e => { if (open && !(e.target instanceof Element && e.target.closest('.bs-menu')?.dataset.menu === open)) shut(); };
     row.addEventListener('focusout', e => { if (open && e.relatedTarget instanceof Element && e.relatedTarget.closest('.bs-menu')?.dataset.menu !== open) shut(); });
 
@@ -174,5 +191,5 @@
     const all = () => { saved.tab = 'all'; saved.ticked = []; };
     return {root, page, bar, active, sign, shows, sync, grid, dress, point, all, get narrowed() { return saved.tab !== 'all' || saved.ticked.length > 0; }};
   }
-  window.CompanionBuildShop = {create};
+  window.CompanionBuildShop = {create, screen};
 })();

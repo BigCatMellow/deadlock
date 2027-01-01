@@ -6,7 +6,7 @@ const state={trials:[a,b,c],favorites:[],readChapters:[]},messages=[],events=new
 const window={dcToast:o=>messages.push(o),addEventListener(){},removeEventListener(){}};
 const document={body:{append(){}},getElementById(){return null},querySelector(){return null},querySelectorAll(){return []},addEventListener(n,fn){events.set(n,fn)},removeEventListener(){},createElement(){return {dataset:{},setAttribute(){},append(){},remove(){}}}};
 let writes=0,redraws=0;
-const replaceState=new Function('window','document','MutationObserver','state','storage','H','heroes','average','persist','history',source+'\nreturn next=>{state=next};')(window,document,class{observe(){}},state,true,new Map([['wraith',{name:'Wraith'}]]),[],t=>t.ratings.reduce((x,y)=>x+y,0)/5,()=>writes++,()=>redraws++);
+const replaceState=new Function('window','document','MutationObserver','state','storage','H','heroes','average','persist','trialHistory',source+'\nreturn next=>{state=next};')(window,document,class{observe(){}},state,true,new Map([['wraith',{name:'Wraith'}]]),[],t=>t.ratings.reduce((x,y)=>x+y,0)/5,()=>writes++,()=>redraws++);
 const feedback=window.CompanionFeedback;
 assert(feedback.canUndo());
 state.trials=[a,c];feedback.trialDeleted(b,1);

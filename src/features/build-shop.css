@@ -189,7 +189,7 @@ html.art-disabled #builder .bs-face{left:0;top:0}
 #builder .bs:is([data-shop=all],[data-shop=popular]) .bs-page{background-color:#c9bca6;background-blend-mode:multiply}
 html.art-disabled #builder .bs:is([data-shop=all],[data-shop=popular]) .bs-page{background-color:#b7a98d}
 @media(min-width:761px){#builder .bs:is([data-shop=all],[data-shop=popular]) .bp-shop{background:linear-gradient(90deg,#0000 33.33%,#8b68b83d 33.33% 66.66%,#4d6b2e1f 66.66%)}}
-@media(min-width:1360px){
+@media(min-width:1180px){
   #builder .bs:is([data-shop=all],[data-shop=popular]) .ux-shop-row{gap:14px 22px}
   #builder .bs:is([data-shop=all],[data-shop=popular]) .ux-shop-items{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 7px}
 }
@@ -204,3 +204,54 @@ html.art-disabled #builder .bs:is([data-shop=all],[data-shop=popular]) .bs-page{
 @media(max-width:760px){html:not(.art-disabled) #builder .bs-sign[data-sign=popular]{aspect-ratio:auto;min-height:0;height:44px;margin-inline:-8px;background-size:150% auto;background-position:51% center}}
 /* Names follow the width of their card */
 #builder .bs .ux-shop-tile{container-type:inline-size}
+
+/* The shop is a screen of its own over the Build tab (James, 2026-12-31) */
+#builder .bs-door{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;min-height:76px;margin:4px 0 18px;padding:8px 18px;border:0;border-left:10px solid #e6b012;border-radius:3px;background:#c4b598 var(--bs-paper) center/cover;color:#1b160f;font:800 1.6rem/1 var(--game-head);letter-spacing:.03em;text-transform:uppercase;box-shadow:0 4px 14px #0007;cursor:pointer}
+#builder .bs-door:hover{filter:brightness(1.08)}
+#builder .bs-door:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+#builder .bs-door-tabs{display:flex;gap:5px}
+#builder .bs-door-tab{width:44px;height:44px;border-radius:5px;background:#e6b012 center/34px no-repeat}
+#builder .bs-door-tab[data-shop=spirit]{background-color:#b867de}#builder .bs-door-tab[data-shop=vitality]{background-color:#a3cf3b}
+html.art-disabled #builder .bs-door,html.art-disabled #builder .bs-door-tab{background-image:none!important}
+
+#builder dialog.bs-screen{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:#14120f;color:#efe6d2;overflow:hidden auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+#builder dialog.bs-screen::backdrop{background:#000}
+html:has(dialog.bs-screen[open]){overflow:hidden}
+html:not(.companion-reduce-motion) #builder dialog.bs-screen[open]{animation:bs-open .2s cubic-bezier(.2,.7,.3,1)}
+@keyframes bs-open{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){#builder dialog.bs-screen[open]{animation:none!important}}
+#builder .bs-screen>.bp-catalog{max-width:1500px;margin:0 auto;padding:0 16px 20px;border:0;background:none}
+#builder .bs-screen .bs{margin-top:12px}
+#builder .bs-screen .bs-page{min-height:calc(100dvh - 110px)}
+#builder .bs-screen .bs-tabs{position:sticky;top:84px}
+
+/* Your build along the top: it stays in view while you shop */
+#builder .bs-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;min-height:72px;padding:8px 16px;background:#14120f;border-bottom:2px solid #5b503c}
+#builder .bs-have{display:flex;flex:1 1 auto;flex-wrap:wrap;gap:6px;min-width:0}
+#builder .bs-own{position:relative;width:50px;height:50px;min-height:0;padding:0;border:0;border-bottom:4px solid #efa64a;border-radius:3px;background:#2a251d;overflow:hidden;cursor:pointer}
+#builder .bs-own[data-color=Purple]{border-color:#b867de}#builder .bs-own[data-color=Green]{border-color:#a3cf3b}
+#builder .bs-own .item-art{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;box-shadow:none}
+#builder .bs-own .item-art img{width:100%;height:100%;object-fit:cover}
+#builder .bs-own.is-absorbed{opacity:.5}
+#builder .bs-own:hover{filter:brightness(1.15)}
+#builder .bs-own:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#builder .bs-empty{margin:0;font-weight:600;color:#efe6d2}
+#builder .bs-top-tools{display:flex;flex:none;align-items:center;gap:12px}
+#builder .bs-spent{color:#8dfcd0;font:800 1.15rem/1 var(--game-head);white-space:nowrap}
+#builder :is(.bs-undo,.bs-done){min-height:48px;padding:0 18px;border:2px solid #8f846f;border-radius:3px;background:none;color:#efe6d2;font:800 1.05rem/1 var(--game-head);text-transform:uppercase;cursor:pointer}
+#builder .bs-undo:disabled{opacity:.4;cursor:default}
+#builder .bs-done{flex:none;border-color:#25d991;background:#25d991;color:#0f1a14}
+#builder :is(.bs-undo,.bs-done):focus-visible{outline:3px solid #fff;outline-offset:2px}
+#builder .bs-enemies:not(:empty){display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px}
+#builder .bs-enemies-name{font:800 1.05rem/1 var(--game-head);text-transform:uppercase}
+@media(max-width:1000px){#builder .bs-screen .bs-tabs{position:static}}
+@media(max-width:760px){
+  #builder .bs-screen>.bp-catalog{padding:0 0 12px}
+  #builder .bs-top{flex-wrap:wrap;gap:8px;min-height:0;padding:8px}
+  #builder .bs-have{order:3;flex-basis:100%;gap:4px}
+  #builder .bs-own{width:38px;height:38px}
+  #builder .bs-top-tools{flex:1}
+  #builder .bs-undo{margin-left:auto}
+  #builder :is(.bs-undo,.bs-done){min-height:44px;padding:0 14px}
+  #builder .bs-door{font-size:1.35rem}
+}
