@@ -6,6 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2027-01-01 | Practice app: hero at the top | The hero is as big as the space allows, with the name centred under them, in every window shape. Never a small figure in an empty corner | `trainer/app/app.css` |
 | 2027-01-01 | Window shapes | In tall and squarish windows (up to 4:3) the hero fills the space and the name is centred under them, never a small figure with empty space beside it. Nothing slides sideways or runs into the gun labels | `src/features/hero-poster.css`, `tests/window_shapes_check.py` |
 | 2027-01-01 | Build tab builds only what you see | The Build tab shows first. The shop's cards are made in the first quiet moment after it, or at once when you reach for Open shop | `src/features/build-planner.js` |
 | 2027-01-01 | Pictures stay between visits | The hosted site keeps the pictures you have seen on your device. Only files named after their contents are kept, never the page, so an update shows at once | `src/web-pictures-sw.js`, `tests/build.py`, `tests/keep_pictures_check.py` |

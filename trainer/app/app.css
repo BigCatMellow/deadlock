@@ -13,14 +13,15 @@ button:focus{outline:0}button:focus-visible{outline:2px solid var(--bright);outl
 #shade{background:linear-gradient(90deg,#0f1211f2 0,#0f1211cc 34%,#0f121140 74%,#0f121166),linear-gradient(#0f121100 24%,#0f1211d9 47%,#0f1211f5 72%)}
 
 /* the hero's entrance, after the companion site's hero intro (hero-intro.js there); app.js moves it */
-#stage{position:fixed;left:264px;right:0;top:0;height:calc(44px + var(--title) + 13vh);overflow:hidden;pointer-events:none}
+/* the hero is as big as the height allows, up to the title's words, and the name is centred under them (user, 2027-01-01) */
+#stage{--hero:min(56%,1.1*(var(--title) + 13vh + 10px));position:fixed;left:264px;right:0;top:0;height:calc(44px + var(--title) + 13vh);overflow:hidden;pointer-events:none}
 .act{position:absolute;inset:0}
 .act .ground{position:absolute;inset:0;mask:linear-gradient(90deg,transparent 4%,#000 46%) intersect,linear-gradient(#000 60%,transparent 96%)}
 .act .rings{position:absolute;inset:0;background:repeating-radial-gradient(circle at 80% 50%,transparent 0 78px,#ffffff0b 79px 80px),#121211e8}
 .act .back{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 30%}
-.act .who{position:absolute;right:1.5%;top:34px;bottom:0;width:38%;height:calc(100% - 34px);object-fit:contain;object-position:60% 100%;filter:drop-shadow(0 12px 24px #000a);mask-image:linear-gradient(#000 57%,transparent 95%)}
+.act .who{position:absolute;right:1.5%;top:34px;bottom:0;width:var(--hero);height:calc(100% - 34px);object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 12px 24px #000a);mask-image:linear-gradient(#000 57%,transparent 95%)}
 .act .who.boxed{right:0;object-position:100% 100%;mask-image:linear-gradient(transparent,#000 16%,#000 57%,transparent 95%)}
-.act .name{position:absolute;left:41%;width:45%;top:calc(44px + var(--title) + 12px - 15.5vh);height:15.5vh;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 4px 14px #000c)}
+.act .name{position:absolute;right:calc(1.5% + var(--hero)*.1);width:calc(var(--hero)*.8);top:calc(44px + var(--title) + 12px - 13vh);height:13vh;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 4px 14px #000c)}
 svg.name{overflow:visible;fill:#fff}svg.name path{transform-box:fill-box;transform-origin:center}
 #sound .off,#sound.mute .on{display:none}#sound.mute .off{display:inline}#music .off{display:none}#music.mute .off{display:inline}#music.mute{opacity:.55}#bar #sound{margin-right:8px}
 
@@ -136,7 +137,7 @@ body.working .wheel{animation:turn 5s linear infinite}
 .card .plain.main{background:#7e6b47;border-color:var(--bright);color:#fff6e2}
 @media(max-width:1250px){.title h1{font-size:36px}.pick{font-size:15px;gap:6px;padding:0 7px}.pick .glyph{width:24px}.pick.tall img{height:44px}.pick.tall{font-size:12px}.options{gap:10px 18px}}
 @media(max-height:760px){.pick{height:40px}}
-@media(max-height:760px){:root{--title:128px}.title{padding-top:0}.act .name{top:102px;height:80px}.title p{font-size:16px}.title hr{margin:7px 0}.item{height:26px;font-size:15px}.go{height:54px}#logo{padding-bottom:4px}}
+@media(max-height:760px){:root{--title:128px}.title{padding-top:0}.act .name{top:112px;height:70px}.title p{font-size:16px}.title hr{margin:7px 0}.item{height:26px;font-size:15px}.go{height:54px}#logo{padding-bottom:4px}}
 .still *,.still *:after{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
