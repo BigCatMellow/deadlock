@@ -163,7 +163,7 @@ window.E = (() => {
     if (cam.yaw > 35 && dx > 0) dx = -dx; if (cam.yaw < -35 && dx < 0) dx = -dx;
     return cam.yaw + dx;
   }
-  const gunShotDmg = () => { const g = S.gun; return g ? g.dmg * g.pellets : 20; };
+  const gunShotDmg = () => { const g = S.gun; return g ? g.dmg * (g.once ? 1 : g.pellets) : 20; };
   // tangent (perpendicular to view line) unit vector on the ground for an entity
   const tangent = p => { const l = Math.hypot(p[0], p[2]) || 1; return [p[2] / l, 0, -p[0] / l]; };
   function strafe(t, dt, o) {
@@ -201,7 +201,7 @@ window.E = (() => {
     init() { this.spawn(); }, kill() { this.spawn(); } });
 
   def('headline', { name: 'Head line', cat: 'Control', type: 'click', count: 20, icon: 'aim', desc: 'Heroes stand left and right at the same height. One headshot drops them; keep your crosshair at head level.',
-    spawn() { const d = rand(14, 22), g = S.gun, hs = g ? g.dmg * g.pellets * g.crit : 30; add(mkHero(relYaw(10, maxFlick()), d, { dist: d, hp: hs * 0.95, max: hs * 0.95, life: 3, bodyMul: 0.25 })); },
+    spawn() { const d = rand(14, 22), g = S.gun, hs = g ? gunShotDmg() * g.crit : 30; add(mkHero(relYaw(10, maxFlick()), d, { dist: d, hp: hs * 0.95, max: hs * 0.95, life: 3, bodyMul: 0.25 })); },
     init() { this.spawn(); }, kill() { this.spawn(); } });
 
   def('reaction', { name: 'Reaction cross', cat: 'Reactivity', type: 'click', count: 10, icon: 'trick', desc: 'Wait. An enemy sprints across the gap at a random moment. Tag them before they are gone.',
@@ -315,6 +315,7 @@ window.E = (() => {
     checkEnd();
   }
   function damage(t, part, b) {
+    if (R.g.once) { if (t.shot === b.id) return; t.shot = b.id; } // all pellets of a shot together do the damage once (Drifter)
     const g = R.g, dist = b.dist, fall = dist <= g.fs ? 1 : dist >= g.fe ? g.fscale : 1 - (1 - g.fscale) * (dist - g.fs) / Math.max(1, g.fe - g.fs);
     const crit = part === 'head' ? g.crit + (g.critEnd - g.crit) * clamp((dist - 12.7) / 25.4, 0, 1) : (t.bodyMul || 1);
     const dmg = g.dmg * fall * crit;
@@ -330,6 +331,13 @@ window.E = (() => {
   // Holding fire widens the spread, as in the game: each shot adds a share (pen), it fades (pdecay per second), and a full
   // share is the gun's own maximum in degrees (penMax; Wraith 0.2). abilities.vdata: m_AimingShootSpreadPenalty.
   const spreadGrowth = (g, share) => { const a = g.penMin || 0, b = g.penMax ?? 0.5; return a + (b - a) * clamp(share, 0, 1); };
+  // Where a pellet goes, in degrees right and up of the crosshair. A shotgun has a fixed place for each pellet (pat) and a
+  // little spread around it (patSpread: the share of the gun's spread); its first pellet goes dead centre. abilities.vdata:
+  // m_vecScatterOffsets x m_flPelletScatterFactor, m_flPelletScatterSpreadFactor. Other guns: anywhere within the spread.
+  function pelletAt(g, k, spread) {
+    const p = g.pat ? g.pat[k % g.pat.length] : [0, 0], most = !g.pat ? spread : k || g.patFirst ? spread * g.patSpread : 0;
+    const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * most; return [p[0] + Math.cos(a) * r, p[1] + Math.sin(a) * r];
+  }
   function fireShot() {
     const g = R.g, f = R.fire;
     basis();
@@ -337,10 +345,9 @@ window.E = (() => {
     let enter = null, inside = false;
     for (const t of R.targets) if (!t.noAcq && rayHit(t)) { inside = true; break; }
     if (inside && R.seg.inside) enter = R.seg.enter;
-    const spread = (g.spread + spreadGrowth(g, f.pen)) * D2R;
+    const spread = g.spread + spreadGrowth(g, f.pen);
     for (let k = 0; k < g.pellets; k++) {
-      const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * Math.tan(spread);
-      const dir = addv(addv(B.f, B.r, Math.cos(a) * r), B.u, Math.sin(a) * r), l = len(dir);
+      const [x, y] = pelletAt(g, k, spread), dir = addv(addv(B.f, B.r, Math.tan(x * D2R)), B.u, Math.tan(y * D2R)), l = len(dir);
       const v = dir.map(x => x / l * g.speed);
       R.bul.push({ id, p: [0, 0, 0], v, dist: 0, life: 2, fc: R.c, cy: cam.yaw, cp: cam.pitch, spd, enter, tp: null });
     }
