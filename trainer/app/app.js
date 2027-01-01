@@ -44,8 +44,20 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || document.
 const OUT = 'cubic-bezier(.16,.84,.3,1)', GROW = 'cubic-bezier(.45,.05,.35,1)', BACK = 'cubic-bezier(.5,0,.75,.2)', SPOT = 'at 80% 45%';
 const move = (e, frames, duration, delay = 0, easing = OUT) => { const a = e.animate(frames, { duration, delay, easing, fill: 'both' }); if (at) { a.pause(); a.currentTime = at; } return a; };
 const pictures = id => ['hero-scene/ID.webp', 'hero-art/ID.webp', 'hero-names/ID.svg'].map(f => art(f.replace('ID', id)));
-const ready = file => { const p = new Image(); p.src = file; return Promise.race([p.decode().then(() => p, () => null), new Promise(r => setTimeout(r, 1500, p))]); }; // never wait long for a picture
-let wanted = '', act = null;
+async function ready(file) {
+  const image = new Image();
+  image.src = file;
+  let timer;
+  try {
+    return await Promise.race([image.decode().then(() => image, () => null),
+      new Promise(resolve => { timer = setTimeout(resolve, 1500, image); })]);
+  } finally { clearTimeout(timer); }
+}
+let wanted = '', act = null, previewTimer, portraitRequest = 0;
+function preview(id) {
+  clearTimeout(previewTimer);
+  if (id && id !== wanted) previewTimer = setTimeout(() => pictures(id).forEach(ready), 90);
+}
 function leave() {
   const old = act; act = null; if (!old) return; if (calm) { old.remove(); return; }
   const [ground, who, name] = old.children;
@@ -53,8 +65,11 @@ function leave() {
   move(who, [{ transform: 'none', easing: 'ease-out' }, { transform: 'translateX(-4%)', offset: .3, easing: 'cubic-bezier(.42,0,.68,.32)' }, { transform: 'translateX(130%)' }], 420, 0, 'linear'); setTimeout(() => old.remove(), 450);
 }
 async function portrait(id) {
-  if (id === wanted) return; wanted = id; if (!id) { leave(); return; }
-  const own = !calm && view !== 'busy' && NAMES[id], [[back, who, name], letters] = await Promise.all([Promise.all(pictures(id).map(ready)), own && lettering(pictures(id)[2]).catch(() => null)]); if (wanted !== id) return;
+  preview(null);
+  if (id === wanted) return;
+  const request = ++portraitRequest;
+  wanted = id; if (!id) { leave(); return; }
+  const own = !calm && view !== 'busy' && NAMES[id], [[back, who, name], letters] = await Promise.all([Promise.all(pictures(id).map(ready)), own && lettering(pictures(id)[2]).catch(() => null)]); if (request !== portraitRequest) return;
   leave(); const part = (kind, pic) => { const e = pic || make('b'); e.className = kind; e.alt = ''; return e; };
   if (letters) { letters.setAttribute('class', 'name'); letters.setAttribute('preserveAspectRatio', document.body.classList.contains('upright') ? 'xMinYMax' : 'xMidYMax'); }
   const ground = make('div.ground', {}, make('div.rings'), part('back', back));
@@ -158,7 +173,7 @@ function pickPage() {
   portrait(own || shop ? '' : hero);
   if (!own && !shop) {
     main.push(make('div.head', {}, 'YOUR HERO'), make('div', { id: 'heroes' }, ...data.heroes.map(h => {
-      const b = make(`button.hero${h.id === hero ? '.on' : ''}`, { title: h.name, style: { 'background-image': `url(${art(`hero-plates/${h.id}.jpg`)})` }, onpointerenter: () => pictures(h.id).forEach(ready), onclick: e => { if (e.detail > 1) return; hero = h.id; $('heroes').querySelector('.on')?.classList.remove('on'); b.classList.add('on'); portrait(hero); speak(hero); label(); }, ondblclick: play });
+      const b = make(`button.hero${h.id === hero ? '.on' : ''}`, { title: h.name, style: { 'background-image': `url(${art(`hero-plates/${h.id}.jpg`)})` }, onpointerenter: () => preview(h.id), onpointerleave: () => preview(null), onclick: e => { if (e.detail > 1) return; hero = h.id; $('heroes').querySelector('.on')?.classList.remove('on'); b.classList.add('on'); portrait(hero); speak(hero); label(); }, ondblclick: play });
       const probe = new Image(); probe.onerror = () => b.append(make('span', {}, h.name)); probe.src = art(`hero-plates/${h.id}.jpg`); return b; })));
     if (mode !== 'pop' && harder.includes(mode) && rival === 'Off') rival = 'Easy';
     main.push(make('div.options', {}, ...options(mode)));
@@ -182,12 +197,32 @@ function startQuiz() { // a wrong answer is never one that helps too
   quiz = { at: 0, right: 0, picked: null, all: mix(data.shop.questions).slice(0, 10).map(q => ({ ...q, choices: mix([q.item, ...mix(data.shop.items.map(i => i.id).filter(i => i !== q.item && !(q.also || []).includes(i))).slice(0, 3)]) })) };
   page = 'shop'; draw();
 }
+async function saveQuiz(round) {
+  if (round.saving || (round.status && round.status !== 'failed')) return;
+  round.saving = true;
+  draw();
+  try { round.status = await app.shop(round.right, round.all.length); }
+  catch { round.status = 'uncertain'; }
+  round.saving = false;
+  if (quiz === round && page === 'shop') draw();
+  if (round.status === 'saved' || round.status === 'uncertain') await refresh();
+}
 function shopPage() {
   scene(art('ui/full-square.jpg')); portrait('');
   const n = quiz.all.length, q = quiz.all[quiz.at];
-  if (!q) return [title('SHOPPING', `${quiz.right} of ${n} right`, 'See what is killing you. Bullets, spirit damage, healing, stuns or flying: there is an item against each of them. Remember the idea, not the list.'), make('div', { style: { flex: '1' } }), make('button.go', { id: 'go', onclick: startQuiz }, 'AGAIN')];
+  if (!q) {
+    const message = quiz.saving ? 'Saving your score...'
+      : quiz.status === 'failed' ? 'Score not saved. Check that my-progress.csv is writable and try again.'
+      : quiz.status === 'uncertain' ? 'Save could not be confirmed. Check My Progress before playing again.'
+      : quiz.status === 'invalid' ? 'This score could not be saved.'
+      : 'See what is killing you. Bullets, spirit damage, healing, stuns or flying: there is an item against each of them. Remember the idea, not the list.';
+    const buttons = [title('SHOPPING', `${quiz.right} of ${n} right`, message), make('div', { style: { flex: '1' } })];
+    if (!quiz.saving && quiz.status === 'failed') buttons.push(make('button.plain.main', { onclick: () => saveQuiz(quiz) }, 'RETRY SAVE'));
+    buttons.push(make('button.go', { id: 'go', disabled: quiz.saving, onclick: startQuiz }, 'AGAIN'));
+    return buttons;
+  }
   const done = quiz.picked, ok = done === q.item, also = (q.also || []).filter(i => i !== q.item).slice(0, 3).map(i => thing(i)?.name).filter(Boolean);
-  const next = () => { quiz.at++; quiz.picked = null; if (quiz.at === n) app.shop(quiz.right, n).then(refresh); draw(); };
+  const next = () => { quiz.at++; quiz.picked = null; if (quiz.at === n) saveQuiz(quiz); else draw(); };
   return [make('div', { style: { height: '10px' } }), make('div.question', {}, make('img', { src: art(`heroes/${q.hero}.png`) }), make('div', {}, make('small', {}, `Question ${quiz.at + 1} of ${n}. ${quiz.right} right so far.`), make('h2', {}, q.problem), make('p', {}, 'Which item helps you most?'))),
     make('div.things', {}, ...q.choices.map(id => make(`button.thing${done && id === q.item ? '.right' : id === done ? '.wrong' : ''}`, { disabled: !!done, onclick: () => { quiz.picked = id; if (id === q.item) quiz.right++; draw(); } }, make('img', { src: art(`items/${id}.png`) }), thing(id).name))),
     make('div.answer', {}, ...(done ? [make(`b${ok ? '' : '.no'}`, {}, ok ? `Yes! ${thing(q.item).name}.` : `Not this time. ${thing(q.item).name} helps more.`), make('p', {}, (thing(q.item).why || '') + (also.length ? ` Also good against this hero: ${also.join(', ')}.` : ''))] : [])),
@@ -264,13 +299,28 @@ function closeLoad() {
 
 // ─── starting a practice ───
 let steps = [], ended = null, starts = '';
-function normal() { if (steps.length || !data) return; steps = [{ text: 'Getting ready...' }]; starts = 'Deadlock'; ended = null; busy(); app.play('normal|'); }
+async function launch(pick) {
+  try {
+    const result = await app.play(pick);
+    if (result === true) return;
+    if (result === 'busy') {
+      steps = [{ text: 'A practice is already running.', trouble: true }];
+      busy();
+      return;
+    }
+  } catch { }
+  ended = { trouble: true };
+  steps = [{ text: 'Could not start. Check for another practice and try again.', trouble: true }];
+  busy();
+  if (view === 'run') app.drawn();
+}
+function normal() { if (steps.length || !data) return; steps = [{ text: 'Getting ready...' }]; starts = 'Deadlock'; ended = null; busy(); launch('normal|'); }
 function play() {
   if (steps.length || !data) return;
   if (mode === 'shop') { startQuiz(); return; }
   const base = `${mode}|${practice(mode).own ? '' : `${hero},${lane}`}`;
   steps = [{ text: 'Getting ready...' }]; starts = practice(mode).title; ended = null; busy();
-  app.play(mode === 'pop' || harder.includes(mode) ? `${base}|${orbs},${rival},${doors}` : mode === 'parry' ? `${base}|${fakes}` : mode === 'dodge' ? `${base}|${enemy}` : base);
+  launch(mode === 'pop' || harder.includes(mode) ? `${base}|${orbs},${rival},${doors}` : mode === 'parry' ? `${base}|${fakes}` : mode === 'dodge' ? `${base}|${enemy}` : base);
 }
 function busy() {
   blend();
@@ -278,13 +328,13 @@ function busy() {
   const big = steps.length > 0 && !ended && starts !== 'Deadlock' && !practice(mode).own && !steps.some(s => s.trouble); // anything that needs reading gets the card
   $('busy').hidden = !steps.length || big; if (big) { if (load) sayStep(); else openLoad(hero); return; }
   closeLoad(); if (!steps.length) return;
-  const back = () => { steps = []; busy(); };
-  $('busy').replaceChildren(make('div.card', {}, make('img.wheel', { src: art('ui/emblem.png') }), make('h1', {}, ended ? 'That didn\'t work' : steps.at(-1).inGame ? 'Have fun!' : starts),
+  const back = () => { steps = []; ended = null; busy(); };
+  $('busy').replaceChildren(make('div.card', {}, make('img.wheel', { src: art('ui/emblem.png') }), make('h1', {}, ended ? (ended.stopped ? 'Practice stopped' : 'That didn\'t work') : steps.at(-1).inGame ? 'Have fun!' : starts),
     make('ul', {}, ...steps.slice(-4).map(s => make(`li${s.trouble ? '.trouble' : ''}`, {}, s.text))),
     make('div.two', {}, ended ? make('button.plain.main', { onclick: back }, 'BACK TO THE LIST') : make('button.plain', { onclick: () => app.stop() }, 'STOP'))));
 }
 app.on('step', s => { if (/^DEADLOCK PRACTICE$/.test(s.text)) return; if (/Leave this window open/.test(s.text)) if (!s.inGame) return; else s.text = 'This comes back when you close Deadlock.'; steps.push(s); busy(); });
-app.on('done', d => { if (d.error) steps.push({ text: d.error, trouble: true }); if (d.trouble) { ended = d; busy(); } else { steps = []; busy(); } if (view === 'run') app.drawn(); else refresh(); });
+app.on('done', d => { $('ask').hidden = true; if (d.error) steps.push({ text: d.error, trouble: true }); if (d.trouble) { ended = d; busy(); } else { steps = []; busy(); } if (view === 'run') app.drawn(); else refresh(); });
 app.on('leaving', () => {
   const away = () => $('ask').hidden = true;
   $('ask').hidden = false; $('ask').replaceChildren(make('div.card', {}, make('h1', {}, 'Stop practicing?'), make('ul', { style: { 'min-height': '0' } }, make('li', {}, 'If you close this, the practice in Deadlock stops too.')),
@@ -298,12 +348,21 @@ $('normal').onclick = normal;
 $('progress').onclick = () => { page = page === 'pick' ? 'progress' : 'pick'; if (data) draw(); };
 addEventListener('keydown', e => { if (e.key === 'Enter' && !(document.activeElement instanceof HTMLButtonElement) && $('busy').hidden) $('go')?.click(); });
 
-async function refresh() { const d = await app.data(); if (d.error) return; data = d; if (page === 'progress') draw(); }
-(async () => {
+async function readData() {
+  try { return await app.data(); }
+  catch { return { error: 'The practice list could not be read.' }; }
+}
+async function refresh() { const d = await readData(); if (d.error) return; data = d; if (page === 'progress') draw(); }
+async function start() {
   document.body.classList.add('working'); scene(art('ui/full-plaza.jpg'));
-  $('main').append(make('section.title', {}, make('h1', {}, 'Loading...')));
-  data = await app.data(); document.body.classList.remove('working');
-  if (data.error) { $('main').replaceChildren(title('SORRY', 'Something is missing', data.error)); data = null; await app.drawn(); return; }
+  $('main').replaceChildren(make('section.title', {}, make('h1', {}, 'Loading...')));
+  const result = await readData(); document.body.classList.remove('working');
+  if (result.error) {
+    $('main').replaceChildren(make('section.title', {}, make('h1', {}, 'Could not load practices'),
+      make('p', {}, result.error), make('button.plain.main', { onclick: start }, 'TRY AGAIN')));
+    await app.drawn(); return;
+  }
+  data = result;
   [hero, lane] = data.last.pick.split(','); [orbs, rival, doors] = data.last.orbs.split(','); if (doors !== 'Nonstop') doors = 'Doors'; fakes = data.last.fakes; enemy = data.last.enemy; mode = data.last.mode;
   if (!data.heroes.some(h => h.id === hero)) hero = 'Haze'; if (!['Left', 'Middle', 'Right'].includes(lane)) lane = 'Middle'; if (!practice(mode)) mode = 'lane';
   if (!['All', 'Green', 'Orange'].includes(orbs)) orbs = 'All'; if (!['Off', 'Easy', 'Medium', 'Hard'].includes(rival)) rival = 'Off';
@@ -311,4 +370,5 @@ async function refresh() { const d = await app.data(); if (d.error) return; data
   if (view === 'progress') page = view; else if (view === 'shop') { mode = 'shop'; startQuiz(); quiz.picked = quiz.all[0].item; } else if (view === 'run') { setTimeout(play, 300); } else if (view && practice(view)) mode = view;
   music(); draw(); if (view === 'busy') { starts = practice(mode).title; await new Promise(r => setTimeout(r, 900)); steps = [{ text: 'Opening Deadlock. It goes to the hideout first, then on by itself. No need to touch anything.' }]; busy(); }
   if (view !== 'run') await app.drawn();
-})();
+}
+start();

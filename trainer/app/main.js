@@ -60,18 +60,51 @@ app.whenReady().then(() => {
     try { return new Response(await fs.promises.readFile(file), { headers: { 'content-type': kind, 'access-control-allow-origin': '*' } }); } // the menu icons are masks, which need that permission
     catch { return new Response('', { status: 404 }); }
   });
+  // Start PowerShell while Chromium creates the window. Only the first request
+  // consumes this result. Later requests need fresh choices and progress.
+  initialData = readData();
   open();
 });
 
-ipcMain.handle('data', () => new Promise(done => {
-  const p = powershell(['-File', path.join(root, 'scripts', 'app-data.ps1')]); let out = '', err = '';
-  p.stdout.setEncoding('utf8').on('data', t => out += t); p.stderr.setEncoding('utf8').on('data', t => err += t);
-  p.on('error', e => done({ error: e.message }));
-  p.on('close', () => { try { const data = JSON.parse(out); data.shop = JSON.parse(fs.readFileSync(path.join(root, 'assets', 'shop.json'), 'utf8')); done(data); } catch { done({ error: err.trim() || 'The list of practices could not be read.' }); } });
-}));
+let initialData;
+function readData() {
+  return new Promise(done => {
+    const p = powershell(['-File', path.join(root, 'scripts', 'app-data.ps1')]);
+    let out = '', err = '';
+    p.stdout.setEncoding('utf8').on('data', t => out += t);
+    p.stderr.setEncoding('utf8').on('data', t => err += t);
+    p.on('error', e => done({ error: e.message }));
+    p.on('close', code => {
+      try {
+        if (code !== 0) throw new Error();
+        const data = JSON.parse(out);
+        data.shop = JSON.parse(fs.readFileSync(path.join(root, 'assets', 'shop.json'), 'utf8'));
+        done(data);
+      } catch { done({ error: err.trim() || 'The list of practices could not be read.' }); }
+    });
+  }).catch(error => ({ error: error.message }));
+}
+// A site title bar shares the preload, but never owns a practice session.
+function topFrame(event) {
+  return !event.sender.isDestroyed() && event.senderFrame != null && event.senderFrame === event.sender.mainFrame;
+}
+function launcherHandle(channel, handler) {
+  ipcMain.handle(channel, (event, ...args) => {
+    if (!topFrame(event) || !win || win.isDestroyed() || event.sender !== win.webContents) {
+      throw new Error('Only the Practice window can perform this action.');
+    }
+    return handler(event, ...args);
+  });
+}
+launcherHandle('data', () => {
+  const result = initialData || readData();
+  initialData = null;
+  return result;
+});
 
-ipcMain.handle('play', (_, pick) => {
-  if (job || typeof pick !== 'string' || !/^[\w-]+\|[\w, ]*(\|[\w,]*)?$/.test(pick)) return false;
+launcherHandle('play', (_, pick) => {
+  if (job) return 'busy';
+  if (typeof pick !== 'string' || !/^[\w-]+\|[\w, ]*(\|[\w,]*)?$/.test(pick)) return false;
   if (pick === 'normal|') sites.beside();
   const extra = test ? ['-NoGame', '-StopAfter', '4', '-Port', '27298'] : [];
   const p = job = powershell(['-File', path.join(root, 'scripts', 'start.ps1'), '-Pick', pick, ...extra]);
@@ -81,35 +114,51 @@ ipcMain.handle('play', (_, pick) => {
     for (const line of lines) {
       const cut = line.indexOf('|'); if (cut < 0 || !line.slice(cut + 1).trim()) continue;
       const colour = line.slice(0, cut), text = line.slice(cut + 1).trim();
-      if (colour === 'Yellow') trouble = true;
+      if (colour === 'Yellow') {
+        trouble = true;
+        if (inGame && !test && win.isMinimized()) win.restore();
+      }
       if (/^You are in/.test(text)) { inGame = true; trouble = false; if (!test) win.minimize(); }
       if (/^Deadlock is open/.test(text) && !test) win.minimize(); // the normal game: only the match app stays next to it
       if (shot) console.log(`step ${colour}|${text}`);
       send('step', { text, trouble: colour === 'Yellow', inGame });
     }
   });
-  p.stderr.setEncoding('utf8').on('data', t => err += t);
+  p.stderr.setEncoding('utf8').on('data', t => { err = (err + t).slice(0, 65536); });
   p.on('error', e => err += e.message);
-  p.on('close', () => {
+  p.on('close', code => {
     job = null;
+    if (code !== 0 && !p.killed && !trouble && !err.trim()) err = 'The practice launcher stopped unexpectedly. Try again.';
     if (err.trim()) { trouble = true; try { fs.writeFileSync(path.join(root, 'server', 'app-error.log'), err); } catch { } }
     if (leaving) { win.close(); return; }
     if (shot) console.log(`done trouble=${trouble} ${err.trim()}`);
-    send('done', { trouble, error: err.trim().split(/\r?\n/)[0] || '' });
+    if (p.killed && fs.existsSync(path.join(root, 'server', 'gameinfo.before'))) {
+      send('step', { text: 'Practice stopped. Close Deadlock to restore your normal settings.', trouble: true, inGame });
+      trouble = true;
+    }
+    send('done', { trouble, stopped: p.killed, error: err.trim().split(/\r?\n/)[0] || '' });
     if (inGame && win.isMinimized()) win.restore();
   });
   return true;
 });
-ipcMain.handle('link', (_, name) => { sites.open(name); }); ipcMain.handle('again', e => sites.again(e.sender));
-ipcMain.handle('stop', () => { if (job) job.kill(); });
-ipcMain.handle('leave', () => { leaving = true; if (job) job.kill(); else win.close(); });
-ipcMain.handle('window', (e, what) => { const win = sites.of(e.sender) || BrowserWindow.fromWebContents(e.sender); if (what === 'small') win.minimize(); else if (what === 'big') win.isMaximized() ? win.unmaximize() : win.maximize(); else if (what === 'close') win.close(); });
-ipcMain.handle('shop', (_, right, of) => {
-  if (test || !Number.isInteger(right) || !Number.isInteger(of) || of < 1) return;
-  const d = new Date(), two = n => String(n).padStart(2, '0');
-  fs.appendFileSync(path.join(root, 'my-progress.csv'), `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())},shop,${(100 * right / of).toFixed(2)},${right} of ${of} right\r\n`);
+launcherHandle('link', (_, name) => { sites.open(name); });
+ipcMain.handle('again', e => { if (topFrame(e)) sites.again(e.sender); });
+launcherHandle('stop', () => { if (job) job.kill(); });
+launcherHandle('leave', () => { leaving = true; if (job) job.kill(); else win.close(); });
+ipcMain.handle('window', (event, action) => {
+  if (!topFrame(event)) return;
+  const target = event.sender === win.webContents ? win : sites.of(event.sender);
+  if (!target || target.isDestroyed()) return;
+  if (action === 'small') target.minimize();
+  else if (action === 'big') target.isMaximized() ? target.unmaximize() : target.maximize();
+  else if (action === 'close') target.close();
 });
-ipcMain.handle('drawn', async () => { // for --shot
+launcherHandle('shop', async (_, right, of) => {
+  if (!Number.isInteger(right) || !Number.isInteger(of) || of < 1 || of > 10 || right < 0 || right > of) return 'invalid';
+  if (test) return 'skipped';
+  return require('./score.js').saveScore(path.join(root, 'my-progress.csv'), right, of);
+});
+launcherHandle('drawn', async () => { // for --shot
   if (!shot) return;
   await new Promise(r => setTimeout(r, 2500));
   await win.webContents.capturePage(); await new Promise(r => setTimeout(r, 250)); // a hidden window first hands out an old picture
