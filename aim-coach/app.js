@@ -827,7 +827,7 @@
     if (!h) { el.innerHTML = '<div class="copy"><p class="muted">Loading heroes…</p></div>'; return; }
     const g = h.gun, sps = g.burst > 1 ? g.burst / (g.cycle + (g.burst - 1) * g.ibt) : 1 / g.cycle;
     el.innerHTML = `<div class="rings"></div><img class="who" src="assets/art/${esc(h.id)}.webp" alt=""><div class="copy"><span class="tag">Your hero</span><img class="logo" src="assets/names/${esc(h.id)}.svg" alt="${esc(h.name)}"><span class="gun">${esc(g.name || 'Primary weapon')}</span>
-      <div class="gunStats"><span><b>${num(sps * 60)}</b> shots/min</span><span><b>${num(g.dmg, 1)}${g.pellets > 1 ? ' ×' + g.pellets : ''}</b> damage</span><span><b>${num(g.speed)}</b> m/s bullets</span><span><b>×${num(g.crit, 2)}</b> headshot</span></div>
+      <div class="gunStats"><span><b>${num(sps * 60)}</b> shots/min</span><span><b>${num(g.dmg, 1)}${g.pellets > 1 && !g.once ? ' ×' + g.pellets : ''}</b> damage</span><span><b>${num(g.speed)}</b> m/s bullets</span><span><b>×${num(g.crit, 2)}</b> headshot</span></div>
       <div class="row"><button class="ghost sm" id="heroPick">Change hero</button></div></div>`;
     $('heroPick').onclick = openHeroes;
   }
