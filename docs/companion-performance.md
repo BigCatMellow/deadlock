@@ -9,9 +9,9 @@ evidence and candidates. It adds no new project rules.
 
 | Priority | Area | Evidence and disposition | How to tell it worked |
 | --- | --- | --- | --- |
-| 1 | Protect saved builds | On e70235a both builds announced a successful save after a rejected write. Separate repair in 4e7c449. Check that commit is present before relying on it. | Reject a write in a disposable profile. Verify a warning, recoverable draft, intact prior save, retry and reload. |
+| 1 | Protect saved builds | Done in #200: the app no longer says "Saved" when the browser refused. | `tests/save_message_check.py` |
 | 2 | Shop search | This change observes the first card on Build's All page. It removes a layout read from each redraw and skips suggestion sizing on Items. | Compare the result sequence, search latency and suggestion widths below. |
-| 3 | Hidden content | On be9ee81, Learn and the closed shop account for 6,431 of 8,868 elements when opening Build. | The deferred shop is on a separate branch at 3d3ae1e. Recheck first open after integration. Measure Learn before changing it. Preserve glossary search, reading progress, backup and direct links. |
+| 3 | Hidden content | The closed shop's cards come after the Build tab since #202. Learn still has 4,321 of 9,077 elements. | Measure Learn before changing it. Preserve glossary search, reading progress, backup and direct links. |
 | 4 | Assets and startup | The portable file pays for all art and audio up front. Shop prefetch landed in d51e4cf. | Compare first paint, first useful action and bytes requested on a slow connection. Keep offline use working. |
 | 5 | Code structure | Four parses of the same catalog were observed on e70235a. Each took about 1 ms. | The [catalog change](../.maps/tasks/companion-catalog.md) shares the parse and indexes. Check the count with --stress. |
 
@@ -97,6 +97,18 @@ establish a real user's Interaction to Next Paint. No startup improvement
 was established. Median first paint went from 992 to 1,096 ms for the
 portable file and 324 to 332 ms for local web. Repeat on comparable machines
 with no other tests running before setting a timing threshold.
+
+### Independent review, January 1, 2027
+
+Reviewed by zulu (Claude) on top of main with #200 to #207.
+
+- Shop search handler: median 43.4 to 31.7 ms, 95th percentile 98.7 to 48.6 ms (72 inputs each, same results).
+- Startup did not change. In alternating runs the web page was ready after 227 ms before and 224 ms after
+  (49 starts each), the portable file after 594 and 593 ms (16 each).
+- Outside requests at startup with the network blocked: 6 before, 3 after.
+- Suggestions and shop cards had the same widths as before in every tab and at 390, 1000 and 1440 pixels.
+- Found and fixed: the Retry button for pictures stopped with an error, because it still used a variable that
+  this change removed. `tests/offline_art_check.py` now clicks it.
 
 ### Why this change
 
