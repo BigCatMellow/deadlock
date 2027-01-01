@@ -128,6 +128,13 @@ for name, body in scripts.items():
     (WEB / name).write_text(body, encoding="utf-8")
 sync(WEB / "art", art)
 sync(WEB / "audio", audio)
+# Keeps the pictures between visits: src/web-pictures-sw.js says how.
+KEEP = "<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));</script>\n"
+end = web.rindex("</body>")
+web = web[:end] + KEEP + web[end:]
+keeper = (ROOT / "src" / "web-pictures-sw.js").read_text(encoding="utf-8")
+assert keeper.count("/*FILES*/[]") == 1
+(WEB / "sw.js").write_text(keeper.replace("/*FILES*/[]", json.dumps(sorted(art), separators=(",", ":"))), encoding="utf-8")
 (WEB / "index.html").write_text(web, encoding="utf-8")
 for path, content in wiki_updates:
     path.write_text(content, encoding="utf-8")
