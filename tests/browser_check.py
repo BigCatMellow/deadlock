@@ -643,6 +643,8 @@ with sync_playwright() as p:
         bb, eb = back.bounding_box(), tile.locator(".ux-shop-effect").bounding_box()
         assert eb["y"] >= bb["y"] - 1 and eb["y"] + eb["height"] <= bb["y"] + bb["height"] + 1, (bb, eb)
         assert tile.get_attribute("aria-describedby") == back.get_attribute("id")
+        # The middle of the card is not the Details link, so a second tap in the same place turns the card back.
+        assert tile.evaluate("""t => { const r = t.getBoundingClientRect(); return !document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2).closest('.ux-tile-details') }"""), f"{width}px: the middle of a picked card is the Details link"
         # Tapping it again turns it back but keeps the connections lit; a third tap flips it again.
         tile.click()
         page.wait_for_timeout(450)

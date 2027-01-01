@@ -181,9 +181,11 @@ html.art-disabled :is(#builder,#items) .bs-face{left:0;top:0}
 :is(#builder,#items) .bs .bp-shop .ux-rel{inset:auto 0 0;max-width:none;padding:4px 2px 3px;border-radius:0;text-align:center;z-index:2}
 :is(#builder,#items) .bs .bp-shop .is-in-build .ux-rel{right:34px}
 :is(#builder,#items) .bs .bp-shop [data-rel] :is(.bp-suggest,.bs-imbue){display:none!important}
-:is(#builder,#items) .bs .ux-shop-back{gap:2px;padding:5px 5px 3px}
+:is(#builder,#items) .bs .ux-shop-back{gap:1px;padding:4px 4px 0;overflow:hidden}
 :is(#builder,#items) .bs .ux-shop-cost{padding-bottom:0}
-:is(#builder,#items) .bs .ux-tile-details{margin:0;padding:3px 4px}
+/* Details stays under the middle of the card: a second tap there turns the card back. Narrow cards leave the price to the row's heading. */
+:is(#builder,#items) .bs .ux-tile-details{flex:none;margin:0;padding:2px 4px;font-size:.66rem;line-height:1.1}
+@container (max-width:72px){:is(#builder,#items) .bs .ux-shop-cost{display:none}:is(#builder,#items) .bs .ux-tile-details{margin-top:auto;padding-block:1px 0}}
 
 /* As in the game's shop (James's screenshots, 2026-12-31): darker paper, a purple Spirit column, four cards in a row */
 :is(#builder,#items) .bs:is([data-shop=all],[data-shop=popular]) .bs-page{background-color:#c9bca6;background-blend-mode:multiply}
