@@ -741,7 +741,7 @@
   }
 
   /* =================== modals =================== */
-  function show(id) { for (const m of ['pause', 'result', 'settings', 'heroes']) $(m).hidden = m !== id; }
+  function show(id) { for (const m of ['pause', 'result', 'settings', 'heroes', 'ask']) $(m).hidden = m !== id; }
   function showMsg(t, p) { $('resCard').innerHTML = `<h2>${esc(t)}</h2><p class="muted">${esc(p)}</p><div class="row"><button id="rClose">OK</button></div>`; show('result'); $('rClose').onclick = () => show(null); }
   function pbOf(scn, excludeId) { const xs = Store.sessions.filter(s => s.scn === scn && formal(s) && s.id !== excludeId).map(s => Number(s.score) || 0); return xs.length ? Math.max(...xs) : null; }
   function statsHTML(s) {
@@ -1248,6 +1248,15 @@ You may recommend scenarios from this list by name:\n${SCN_LIST}\n\n${GLOSSARY}\
   });
   $('gear').onclick = () => { if (Q) return; fillSettings(); $('dataNote').textContent = ''; $('resetData').textContent = 'Reset all data'; show('settings'); };
   $('setDone').onclick = () => { show(null); render(); };
+  // Asked once, and only while both are still the starting guess: a web page can't read the mouse's DPI.
+  function askMouse() {
+    if (cfg.asked || cfg.dpi !== 800 || cfg.sens !== 0.8 || cfg.game !== 'dl' || Q || E.running) return;
+    if (['pause', 'result', 'settings', 'heroes'].some(m => !$(m).hidden)) return; // busy: next visit
+    show('ask'); $('askDpi').focus();
+  }
+  function asked() { cfg.asked = true; Store.saveCfg(); applyEngine(); show(null); render(); }
+  $('askForm').onsubmit = e => { e.preventDefault(); cfg.dpi = clamp(+$('askDpi').value, 100, 32000); cfg.sens = +$('askSens').value; asked(); };
+  $('askSkip').onclick = asked;
   $('copyData').onclick = async () => { try { await navigator.clipboard.writeText(JSON.stringify({ cfg, sessions: Store.sessions, sens: Store.sens, coach: Store.coach })); $('dataNote').textContent = 'Copied to clipboard.'; } catch (e) { $('dataNote').textContent = 'Copy was blocked by the browser.'; } };
   $('resetData').onclick = async () => {
     const b = $('resetData');
@@ -1265,7 +1274,7 @@ You may recommend scenarios from this list by name:\n${SCN_LIST}\n\n${GLOSSARY}\
     applyEngine();
     go(d && TABS.some(t => t[0] === d.view) ? d.view : 'home');
     fetch('heroes.json').then(r => r.json()).then(h => { if (Array.isArray(h)) { HEROES = h; if (!HEROES.some(x => x.id === cfg.hero)) cfg.hero = 'inferno'; applyEngine(); if (!Q) render(); } }).catch(() => {});
-    Store.initCloud();
+    Store.initCloud().then(askMouse, askMouse); // after the sync, or the answer would be newer than the synced settings and replace them
     if (window.claude && window.claude.use) window.claude.use('sample').then(s => { sample = s; if (cur === 'coach') renderCoachView(); });
   }
   if (/[?&]debug\b/.test(location.search)) window.__aim = { buildSession, commitPlan, progFinish, Store, prog, cfg: () => cfg, rawInsights, newTuner, flawOf, render, go };

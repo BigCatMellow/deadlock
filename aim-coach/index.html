@@ -325,6 +325,19 @@ body.playing #views,body.playing #nav,body.playing #shade,body.playing #scene{di
   <div class="modal" id="pause" hidden><div class="mcard"><h2>Paused</h2><p class="muted">The current drill picks up after a short countdown.</p><div class="row"><button id="resume">Resume</button><button class="ghost" id="quit">Quit</button></div></div></div>
   <div class="modal" id="heroes" hidden><div class="mcard wide"><h2>Pick your hero</h2><p class="muted">Their gun sets your fire rate, bullet speed, damage and sound.</p><style>#heroes .mcard{width:min(1240px,100%);padding-bottom:0}.plates{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.plate{all:unset;position:relative;aspect-ratio:480/162;background:#111010 center/cover;border-radius:3px;box-shadow:0 0 0 1px #5d5440;filter:brightness(.88);cursor:pointer;transition:filter .12s,transform .12s,box-shadow .12s}.plate:hover,.plate:focus-visible{filter:none;transform:scale(1.04);box-shadow:0 0 0 2px var(--gold),0 6px 16px #000a;z-index:2}.plate.on{filter:none;box-shadow:0 0 0 3px var(--bright),0 0 18px #f0dca859}.plate:after{display:none}#heroes .row{position:sticky;bottom:0;z-index:3;padding:12px 0 18px;background:#161918}@media(max-width:600px){#heroes .mcard{padding-inline:14px}.plates{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}@media(prefers-reduced-motion:reduce){.plate{transition:none}.plate:hover{transform:none}}</style><div class="plates" id="plates"></div><div class="row"><button class="ghost" id="heroX">Close</button></div></div></div>
   <div class="modal" id="result" hidden><div class="mcard wide" id="resCard"></div></div>
+  <div class="modal" id="ask" hidden>
+    <form class="mcard" id="askForm" role="dialog" aria-labelledby="askT">
+      <style>#ask label{font-size:18px}#ask input{font:700 40px/1 var(--head);min-height:76px;padding:0 16px}</style>
+      <h2 id="askT">Your mouse</h2>
+      <p class="muted">So your aim here feels the same as in the game.</p>
+      <div class="grid2">
+        <label>Mouse DPI<input id="askDpi" type="number" min="100" max="32000" step="any" required></label>
+        <label>Deadlock sens<input id="askSens" type="number" min="0.0001" max="100" step="any" required></label>
+      </div>
+      <p class="small">DPI is in your mouse's own app, or on its box. Your sens is in Deadlock's mouse settings. You can change both later with ⚙.</p>
+      <div class="row"><button id="askSave">Save</button><button type="button" class="ghost" id="askSkip">I don't know, skip</button></div>
+    </form>
+  </div>
   <div class="modal" id="settings" hidden>
     <div class="mcard">
       <h2>Settings</h2>
