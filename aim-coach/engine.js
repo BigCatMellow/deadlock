@@ -202,7 +202,7 @@ window.E = (() => {
 
   // Teaches when to shoot, not only where: one orb at a time with the game's own window. A ring closes on the first half of them
   // and is full when the orb lights up; the rest have none, as in the game. free: its numbers mean something else than a flick drill's.
-  def('orbtime', { name: 'Orb timing', cat: 'Timing', type: 'click', count: 20, icon: 'orbs', free: 1, fixed: 1, desc: 'The real orb window. Get on the orb while it is dim, and shoot the moment it lights up. You have 0.7 seconds. A ring shows the timing for the first half.',
+  def('orbtime', { name: 'Orb timing', cat: 'Timing', type: 'click', count: 20, icon: 'orbs', free: 1, fixed: 1, desc: 'Get on the orb while it is dim. Shoot when it lights up: you have 0.7 seconds, like in the game.',
     init(R) { R.next = 0.6; R.timing = { n: 0, hit: 0, clean: 0, early: 0, slow: 0, missed: 0, sum: 0 }; },
     tick(R, dt) {
       if (!R.targets.length && R.c >= R.next) { const t = add(mkOrb(relYaw(4, 26), rand(9, 18), Object.assign({ ring: R.timing.n < R.count / 2 }, ORB))); newSeg(); t.born = R.c; R.timing.n++; }

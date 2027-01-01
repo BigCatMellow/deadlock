@@ -206,7 +206,7 @@ body.playing #views,body.playing #nav,body.playing #shade,body.playing #scene{di
       .card{background:#2b2926e6;border:1px solid var(--line);border-radius:3px;padding:16px;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;height:232px;transition:border-color .12s,transform .12s,background .12s}
       .card:hover{background:#3f3c36;border-color:var(--gold);transform:translateY(-3px)}
       .card .ico{width:34px;height:28px;background:var(--gold);-webkit-mask:var(--pic) left center/contain no-repeat;mask:var(--pic) left center/contain no-repeat}
-      .card{grid-template-rows:auto auto auto 1fr auto!important;height:262px!important}
+      .card{grid-template-rows:auto auto auto 1fr auto!important;height:auto!important;min-height:262px}
       .card h3{font:700 23px var(--head);font-stretch:87%;text-transform:uppercase;letter-spacing:.02em;color:var(--cream)}
       .tag{font:600 12px var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);justify-self:start}
       .card p{margin:0;font-size:14px;color:var(--dim)}
