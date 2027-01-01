@@ -1,6 +1,6 @@
 /* The shop on the Build tab and the Items page, in the look of the game's own shop (owner requests 2026-12-31). Logic: build-shop.js.
    The page is paper in the dark and the light theme alike, so ink colours are fixed inside it. */
-:is(#builder,#items) .bs{--ink:#1b160f;--ink2:#43392a;--rule:#1b160f66;--paint:#c9c2b0;--edge:#c9c2b0;display:grid;grid-template-columns:78px minmax(0,1fr);align-items:start;margin-top:10px;color:var(--ink)}
+:is(#builder,#items) .bs{--ink:#1b160f;--ink2:#43392a;--rule:#1b160f66;--edge:#c9c2b0;display:grid;grid-template-columns:78px minmax(0,1fr);align-items:start;margin-top:10px;color:var(--ink)}
 :is(#builder,#items) .bs :is(.bs-page,.bs-list,.bp-mode-help,.notice,.qb-title){color:var(--ink)}
 :is(#builder,#items) .bs [hidden]{display:none!important}
 
@@ -58,7 +58,7 @@ html:not(.art-disabled) :is(#builder,#items) .bs-sign{color:transparent;backgrou
 html:not(.art-disabled) :is(#builder,#items) .bs-sign[data-sign=popular]{aspect-ratio:1200/88;min-height:46px;margin-inline:-12px;background-image:var(--bs-banner-popular);background-size:cover;background-position:left center}
 
 /* All and Popular: three columns, a line for every price */
-:is(#builder,#items) .bs .bp-shop{--gap:14px;margin-top:8px}
+:is(#builder,#items) .bs .bp-shop{margin-top:8px}
 :is(#builder,#items) .bs-heads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:4px -12px 0}
 :is(#builder,#items) .bs-head{aspect-ratio:640/153;background:center/100% 100% no-repeat}
 :is(#builder,#items) .bs-head[data-tree=weapon]{background-image:var(--bs-banner-weapon)}:is(#builder,#items) .bs-head[data-tree=spirit]{background-image:var(--bs-banner-spirit)}:is(#builder,#items) .bs-head[data-tree=vitality]{background-image:var(--bs-banner-vitality)}
@@ -68,7 +68,7 @@ html:not(.art-disabled) :is(#builder,#items) .bs-sign[data-sign=popular]{aspect-
 :is(#builder,#items) .bs:is([data-shop=all],[data-shop=popular]) .bs-price::after{content:"";flex:1;height:2px;background:var(--rule)}
 :is(#builder,#items) .bs .ux-shop-row{gap:14px 26px}
 :is(#builder,#items) .bs .item-art{border:0;box-shadow:none}
-:is(#builder,#items) .bs .ux-shop-col{--gap:12px;border:0;padding:0;background:none}
+:is(#builder,#items) .bs .ux-shop-col{border:0;padding:0;background:none}
 html:not(.art-disabled) :is(#builder,#items) .bs .ux-shop-col>h3{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html.art-disabled :is(#builder,#items) .bs-heads{display:none}
 html.art-disabled :is(#builder,#items) .bs .ux-shop-col>h3{color:var(--ink)}

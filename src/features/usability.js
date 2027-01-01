@@ -229,13 +229,6 @@
     b.uxSync=sync;
   }
   function syncPickers(){document.querySelectorAll('.ux-selection').forEach(b=>b.uxSync?.())}
-  function segments(select,labels){
-    if(!select||select.nextElementSibling?.classList.contains('ux-segments'))return;
-    const g=el('div','ux-segments');select.classList.add('ux-hidden');select.after(g);
-    const sync=()=>[...g.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===select.value)));
-    for(const o of select.options){const b=button(labels?.[o.value]||o.textContent,()=>{setSelect(select,o.value);sync();if(select.id==='profileStyle')queueMicrotask(()=>document.querySelector('#profileStyle + .ux-segments button[aria-pressed="true"]')?.focus({preventScroll:true}))});b.dataset.value=o.value;g.append(b)}
-    select.addEventListener('change',sync);sync();
-  }
   // Compact card with direct Profile and Builds; quick view is optional.
   // Neutral editorial framing; the actual hero artwork supplies character color.
   function cardInk(){return '#bca477'}

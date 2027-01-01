@@ -159,24 +159,7 @@
     b.addEventListener('focus',()=>showTip(b,key));b.addEventListener('blur',hideTip);
     b.addEventListener('click',()=>openHelp(key,b));return b;
   }
-  // The existing label is the help target. Never add a duplicate label or '?'.
-  // Preserve native filter actions; only enhance their hover descriptions.
-  function mark(el,key){
-    if(!terms[key])return;
-    if(!el.hasAttribute('data-learning-key')){
-      el.dataset.learningRole=el.getAttribute('role')||'';
-      el.dataset.learningTab=el.getAttribute('tabindex')||'';
-      el.dataset.learningAria=el.getAttribute('aria-label')||'';
-    }
-    el.dataset.learningKey=key;
-    el.setAttribute('role','button');el.tabIndex=0;
-    el.setAttribute('aria-label',(el.dataset.learningAria||el.textContent.trim())+'. '+terms[key][0]+' Open explanation.');
-  }
   function clearLabels(){
-    for(const el of document.querySelectorAll('[data-learning-key]')){
-      for(const [attr,value] of [['role',el.dataset.learningRole],['tabindex',el.dataset.learningTab],['aria-label',el.dataset.learningAria]]){if(value)el.setAttribute(attr,value);else el.removeAttribute(attr)}
-      for(const name of ['learningKey','learningRole','learningTab','learningAria'])delete el.dataset[name];
-    }
     for(const el of document.querySelectorAll('[data-learning-original-title]')){
       if(el.dataset.learningOriginalTitle)el.title=el.dataset.learningOriginalTitle;else el.removeAttribute('title');
       delete el.dataset.learningOriginalTitle;
@@ -186,13 +169,6 @@
     if(!el.hasAttribute('data-learning-original-title'))el.dataset.learningOriginalTitle=el.getAttribute('title')||'';
     el.title=description+(el.dataset.learningOriginalTitle?' · '+el.dataset.learningOriginalTitle:'');
   }
-  function helpTarget(e){return e.target.closest?.('[data-learning-key]')}
-  document.addEventListener('pointerover',e=>{const el=helpTarget(e);if(el&&!el.contains(e.relatedTarget))showTip(el,el.dataset.learningKey)});
-  document.addEventListener('pointerout',e=>{const el=helpTarget(e);if(el&&!el.contains(e.relatedTarget))hideTip()});
-  document.addEventListener('focusin',e=>{const el=helpTarget(e);if(el)showTip(el,el.dataset.learningKey)});
-  document.addEventListener('focusout',e=>{if(helpTarget(e))hideTip()});
-  document.addEventListener('click',e=>{const el=helpTarget(e);if(el){e.preventDefault();openHelp(el.dataset.learningKey,el)}});
-  document.addEventListener('keydown',e=>{const el=helpTarget(e);if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openHelp(el.dataset.learningKey,el)}});
   function note(el,text){
     if(el.querySelector(':scope > [data-learning-note]'))return;
     const p=make('p','dl-help-note',text);p.dataset.learningNote='';p.dataset.learningInline='';el.append(p);
@@ -221,7 +197,7 @@
       if(mode==='compact')continue;
       // One explicit help control per information block; native filter chips retain their actions.
       for(const row of scope.querySelectorAll('.bar-label')){
-        if(row.closest('[data-match-original],.tile')||row.querySelector('[data-learning-block]'))continue;
+        if(row.closest('.tile')||row.querySelector('[data-learning-block]'))continue;
         const help=btn('Build mix','Build mix ⓘ');help.dataset.learningBlock='';help.dataset.learningInline='';help.classList.add('dl-block-help');row.append(help);
       }
       for(const table of scope.querySelectorAll('.gun-mini,.gun-table')){

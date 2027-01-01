@@ -313,5 +313,5 @@
       row(label,control);
     }
   }
-  window.CompanionSounds = { available, enabled: () => on, set, play, settingsRow, heroLines, heroPick, compareVoice };
+  window.CompanionSounds = { available, enabled: () => on, set, play, settingsRow, heroPick, compareVoice };
 })();

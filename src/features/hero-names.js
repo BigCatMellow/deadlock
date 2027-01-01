@@ -587,5 +587,5 @@ function enter(id, letters, img) {
   } catch { for (const a of anims) a.cancel(); svg.remove(); return null; }
   return { svg, anims, land };
 }
-root.HeroNames = { NAMES, IDS, load, enter };
+root.HeroNames = { NAMES, load, enter };
 })(typeof window !== 'undefined' ? window : globalThis);

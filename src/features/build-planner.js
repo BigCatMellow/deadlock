@@ -369,7 +369,6 @@
     if (saved.building === undefined || mouse) saved.building = false;
     saved.selected = '';
     const box = node('section','bp-root');
-    const heading = node('h3','qb-title','Your list');
     const order = node('section','bp-order bp-shopview');
     const counter = node('section','bp-counters');
     const layout = node('div','bp-top');
@@ -426,7 +425,6 @@
     layout.append(order,aside);
     const workbench=node('div','lab-planner-workbench');
     workbench.append(layout);
-    const guide=node('p','lab-planner-guide','Save for match, and this build waits for you in the Match App.');
     // The page header already explains saving; no second "Your list" heading.
     for (const type of ['pointerenter','pointerdown','focus']) shopScreen.door.addEventListener(type,()=>{ if (shopStale) drawShop(true); });
     box.append(shopScreen.door,counter,workbench,status,shopScreen.box); // the door comes first: enemy advice can be long
