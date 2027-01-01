@@ -111,6 +111,7 @@
     const ttk = out.kills.filter(k => k.kind === 'hero').map(k => k.ttk); s.ttk = ttk.length ? avg(ttk) : null;
     s.dps = out.c > 0 ? out.dmg / out.c : 0; s.dpsEff = out.gunDps ? s.dps / out.gunDps : null;
     if (out.lane) { s.secured = out.lane.secured; s.lost = out.lane.lost; s.lastHits = out.lane.last; }
+    if (out.timing) { const T = out.timing; s.timing = { n: T.hit + T.slow + T.missed + Math.max(0, T.early - (T.hit - T.clean)), hit: T.hit, clean: T.clean, early: T.early, slow: T.slow, missed: T.missed, avg: T.hit ? +(T.sum / T.hit).toFixed(3) : null }; }
     if (ok.length) {
       const mts = ok.map(r => r.mt);
       s.mt = avg(mts); s.mtMed = med(mts);
@@ -147,6 +148,7 @@
   }
   function scoreOf(s, d) {
     const sz = Math.sqrt(1 / (s.size || 1)), sp = Math.sqrt(s.speed || 1);
+    if (d.id === 'orbtime') { const T = s.timing; return T && T.n ? Math.round(100 * (T.clean + (T.hit - T.clean) / 2) / T.n) : 0; } // out of 100; half for a hit that started too early
     if (d.id === 'lane') return Math.max(0, (s.secured || 0) * 20 + (s.lastHits || 0) * 10 - (s.lost || 0) * 5);
     if (d.id === 'reaction') return s.mt ? Math.max(0, Math.round(100000 / (s.mt * 1000) * (s.hits / Math.max(1, s.hits + s.to)) - s.fs * 10)) : 0;
     if (d.id === 'teamfight') return Math.round(s.hits / Math.max(1, s.dur) * 60 * 10 * sp);
@@ -176,7 +178,17 @@
 
   /* ---------- diagnosis (Rung error classes) ---------- */
   // Each insight: {k key, cls class, bad, mag severity, t text, rep repeated}
+  // The timing drill's one piece of advice: the most common thing that went wrong.
+  function timingTip(T) {
+    const most = Math.max(T.early, T.slow, T.missed);
+    if (T.clean >= T.n * 0.85) return { k: 'good-time', cls: 'Strength', mag: 0, bad: 0, t: `${T.clean} of ${T.n} orbs hit inside the window, ${num(T.avg, 2)} s after they lit up. Great timing.` };
+    const t = most === T.early ? `You shot too early at ${T.early} of ${T.n} orbs. Get on the orb while it is dim, hold your fire, and shoot when it lights up.`
+      : most === T.slow ? `${T.slow} of ${T.n} orbs were gone before you shot. Move to the orb while it is still dim, so you are already on it when it lights up.`
+        : `Your timing was fine, but ${T.missed} of ${T.n} orbs were missed. Follow the orb upward while it is dim, then shoot.`;
+    return { k: 'time', cls: 'Timing', mag: 3, bad: 1, t };
+  }
   function rawInsights(s) {
+    if (s.scn === 'orbtime') return s.timing && s.timing.n ? [timingTip(s.timing)] : [];
     const o = [], d = SC[s.scn], click = d.type === 'click', add = (k, cls, mag, t, bad = 1) => o.push({ k, cls, mag, t, bad });
     if (click && s.pass != null && s.pass > 0.35 && s.scn !== 'reaction') add('pass', 'Timing', s.pass * 3, `You slid through targets without clicking ${num(s.pass, 1)} times per target. Missing the click window is the most common miss type in aim research; let the crosshair stop on the target.`);
     if (click && s.dwell != null && s.dwell > 170) add('dwell', 'Timing', (s.dwell - 170) / 60, `You sat on targets ${num(s.dwell)} ms before clicking. Trust the shot sooner once you're on it.`);
@@ -379,7 +391,7 @@
     P.n = P.n || 0; P.hold = P.hold || {}; P.parked = P.parked || {}; P.queue = P.queue || []; P.log = P.log || [];
     return P;
   }
-  const formalPool = n => Store.sessions.filter(formal).slice(-(n || 12));
+  const formalPool = n => Store.sessions.filter(s => formal(s) && !(SC[s.scn] && SC[s.scn].free)).slice(-(n || 12));
   // Spot: the habit that repeats most, weighted by how big it is and by how much it matters.
   function rankFlaws() {
     const P = prog(), pool = formalPool(12), now = Date.now();
@@ -476,6 +488,9 @@
       blocks.push({ t: 'Mixed practice', why: `No habit has repeated enough to work on yet. Mixed, varied runs${weak.length ? ` on your weakest skills (${weak.map(d => d.n.toLowerCase()).join(', ')})` : ''} keep you sharp while I watch for one.` });
       [ids[0], ids[2] || ids[1], ids[1], ids[3] || ids[0]].forEach((id, i) => add(id, runP(id, 'mix', { vary: true }), 'Mixed practice', SC[id].desc, 'Mixed practice'));
     }
+    // Orb timing, every session: in the game an orb can only be hit for 0.7 s.
+    blocks.push({ t: 'Orb timing', why: 'In the game you can only hit an orb for 0.7 seconds after it lights up. A short round every session trains that moment.' });
+    add('orbtime', runP('orbtime', 'mix', { count: 12 }), 'Orb timing', 'Get on the orb while it is dim. Shoot the moment it lights up.\nThe ring shows you when, for the first half.', 'Orb timing', s => (s.timing && s.timing.n ? { note: `${s.timing.hit} of ${s.timing.n} orbs hit. ${timingTip(s.timing).t}`, good: !timingTip(s.timing).bad } : null));
     // 4. A game-like run for transfer, then a tired finish where old habits show up.
     if (F || sensDue) { const g = MIXES.filter(m => !F || !F.scn.includes(m))[(P.n + 3) % 4]; add(g, runP(g, 'mix', { vary: true }), 'Game-like run', SC[g].desc, F ? tag : 'Mixed'); }
     if (F && (st === 'auto' || st === 'assure')) add(F.scn[0], short(F.scn[0], runP(F.scn[0], 'late'), 10, 15), 'Tired finish', 'Last run. Tired hands are where old habits come back.', tag, null);
@@ -733,6 +748,10 @@
     const it = [], add = (v, l) => { if (v != null && !String(v).includes('–')) it.push(`<div><b>${v}</b><span>${l}</span></div>`); };
     const d = SC[s.scn];
     if (!d) return '';
+    if (s.timing) {
+      const T = s.timing; add(`${T.hit} / ${T.n}`, 'orbs hit'); add(T.clean, 'with clean timing'); if (T.avg != null) add(num(T.avg, 2) + 's', 'after it lit up');
+      add(T.early, 'too early'); add(T.slow, 'too slow'); add(T.missed, 'missed'); return `<div class="stat">${it.join('')}</div>`;
+    }
     add(num(s.acc * 100) + '%', 'shots that hit');
     if (s.hs != null) add(num(s.hs) + '%', 'headshots');
     if (s.ttk != null) add(num(s.ttk, 2) + 's', 'time to kill');
@@ -1086,7 +1105,7 @@
   function coachData() {
     const pr = profile(), D = deep();
     const r = v => (v == null || !isFinite(v) ? null : +(+v).toFixed(3));
-    const recent = Store.sessions.filter(s => s.mode !== 'sens').slice(-24).map(s => ({ scn: s.scn, mode: s.mode, date: day(s.ts), score: s.score, acc: r(s.acc), mt: r(s.mt), tp: r(s.tp), os: r(s.os), osSd: r(s.osSd), dirErr: r(s.dirErr), subs: r(s.subs), eff: r(s.eff), dwell: r(s.dwell), pass: r(s.pass), cspd: r(s.cspd), rt: r(s.rt), near: r(s.near), cv: r(s.cv), on: r(s.on), lag: r(s.lag), rev: r(s.rev), fs: s.fs, size: s.size, speed: s.speed, adaptive: s.adaptive, varied: s.vary }));
+    const recent = Store.sessions.filter(s => s.mode !== 'sens').slice(-24).map(s => ({ scn: s.scn, mode: s.mode, date: day(s.ts), score: s.score, acc: r(s.acc), mt: r(s.mt), tp: r(s.tp), os: r(s.os), osSd: r(s.osSd), dirErr: r(s.dirErr), subs: r(s.subs), eff: r(s.eff), dwell: r(s.dwell), pass: r(s.pass), cspd: r(s.cspd), rt: r(s.rt), orb_timing: s.timing || undefined, near: r(s.near), cv: r(s.cv), on: r(s.on), lag: r(s.lag), rev: r(s.rev), fs: s.fs, size: s.size, speed: s.speed, adaptive: s.adaptive, varied: s.vary }));
     const trend = Object.values(SC).map(d => { const xs = Store.sessions.filter(s => s.scn === d.id && s.mode !== 'sens').map(s => s.score); return xs.length >= 4 ? { scn: d.id, runs: xs.length, first3: Math.round(avg(xs.slice(0, 3))), last3: Math.round(avg(xs.slice(-3))), spread: Math.round(sd(xs.slice(-10)) || 0) } : null; }).filter(Boolean);
     const sens = Store.sens.slice(-3).map(x => ({ kind: x.kind || 'blind test', date: day(x.ts), game: x.game, dpi: x.dpi, tested_around: r(x.base), recommended: r(x.rec), cm360: r(x.cm), score_peak: r(x.peak), overshoot_neutral: r(x.neutral), at_edge: x.edge, blocks: x.blocks }));
     const P = prog(), fl = P.flaw, F = fl && flawOf(fl.k);

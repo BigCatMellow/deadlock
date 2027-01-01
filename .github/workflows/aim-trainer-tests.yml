@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        check: [aim_spread_check, aim_hit_area_check, aim_sound_check, save_message_check, two_tabs_check, damaged_backup_check, window_shapes_check, keep_pictures_check]
+        check: [aim_spread_check, aim_hit_area_check, aim_sound_check, aim_orb_timing_check, save_message_check, two_tabs_check, damaged_backup_check, window_shapes_check, keep_pictures_check]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
