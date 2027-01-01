@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {cleanExtras,backupEnvelope,backupCore,shopGroups,shopMatches,shopPurposeOptions,shopAvailable}=require('../src/features/usability.js');
+const {cleanExtras,backupEnvelope,backupCore,shopMatches,shopPurposeOptions}=require('../src/features/usability.js');
 const html=fs.readFileSync(path.join(__dirname,'../src/index.html'),'utf8'),data=JSON.parse(html.match(/<script[^>]*id="data"[^>]*>([\s\S]*?)<\/script>/)[1]);
 const heroes=new Set(data.heroes.map(h=>h.id)),items=new Set(data.items.map(i=>i.name)),hasHero=h=>heroes.has(h),hasItem=i=>items.has(i);
 const valid=v=>{assert.equal(v.version,2);return v},core={version:2,favorites:['wraith'],recent:[],trials:[],theme:'dark'};
@@ -19,15 +19,13 @@ assert.equal(cleanExtras(extra,hasHero,hasItem).buildPlanner,undefined);
 assert.throws(()=>cleanExtras({...extra,buildPlanner:[]},hasHero,hasItem));
 assert.throws(()=>cleanExtras({...extra,buildPlanner:{wraith:{draft:'bad'}}},hasHero,hasItem));
 assert.throws(()=>cleanExtras({...extra,buildPlanner:{wraith:{builds:[{items:[]}]}}},hasHero,hasItem));
-const grouped=shopGroups(data.items).flatMap(g=>g.columns.flatMap(c=>c.items));
-assert.equal(grouped.length,data.items.length);assert.equal(new Set(grouped.map(i=>i.name)).size,data.items.length);
 assert.match(html,/location\.replace\('#heroes'\);page='heroes';\}\$\$\('\.page'\)\.forEach/);
-console.log('Backup format, legacy compatibility, malformed input, route hook and all '+grouped.length+' shop items pass.');
+console.log('Backup format, legacy compatibility, malformed input and route hook pass.');
 
 const uxSource=fs.readFileSync(path.join(__dirname,'../src/features/usability.js'),'utf8');
 const standalone=fs.readFileSync(path.join(__dirname,'../dist/Deadlock_Companion.html'),'utf8');
 assert.ok(standalone.includes(uxSource.replace(/<\/script/g,'<\\/script')),'standalone has the current roster UI');
-const roster=uxSource.slice(uxSource.indexOf('  const FILTER_IDS='),uxSource.indexOf('  // Shop board'));
+const roster=uxSource.slice(uxSource.indexOf('  const FILTER_IDS='),uxSource.indexOf('  // Items: the shop of the Build tab'));
 assert.match(roster,/modal\('filters','Filter heroes'/);
 assert.match(roster,/filterGroups\(body,rosterFilterIds\(\),redraw\)/);
 assert.match(roster,/byId\('filterToggle'\)\.onclick=\(\)=>openFilters/);
@@ -45,13 +43,6 @@ for(const [purpose] of shopPurposeOptions){
   assert.ok(results.length,'purpose has real matches: '+purpose);
   assert.ok(purpose===''||results.length<data.items.length);
 }
-for(const color of ['','Orange','Green','Purple'])for(const tier of ['','1','2','3','4','5'])for(const [purpose] of shopPurposeOptions){
-  assert.equal(shopAvailable(data.items,{color,tier,purpose}),data.items.filter(i=>shopMatches(i,{color,tier,purpose})).length>0);
-}
-assert.equal(shopAvailable(data.items,{color:'Purple',purpose:'weapon'}),false);
-assert.equal(shopAvailable(data.items,{color:'Purple',purpose:'fire'}),false);
-assert.equal(shopAvailable(data.items,{color:'Purple',purpose:'ammo'}),true,'cross-category reload item stays available');
-assert.equal(shopAvailable(data.items,{color:'Purple',purpose:'spirit'}),true);
 const named=name=>data.items.find(i=>i.name===name);
 assert.ok(shopMatches(named('Rapid Rounds'),{purpose:'fire',color:'Orange',tier:'1'}));
 assert.ok(!shopMatches(named('Rapid Rounds'),{purpose:'fire',color:'Green'}));
@@ -61,7 +52,6 @@ assert.ok(shopMatches(named('Extra Health'),{purpose:'survival'}));
 assert.ok(!shopMatches({tags:'fire rate reduction'},{purpose:'fire'}));
 assert.ok(!shopMatches({tags:'spirit power reduction'},{purpose:'spirit'}));
 assert.ok(!shopMatches({tags:'health cost'},{purpose:'survival'}));
-assert.match(uxSource,/shopGroups\(visible\)/,'only matching item tiles are rendered');
 const {createHoverDelay,HOVER_DELAY}=require('../src/features/item-tooltips.js');
 const tipSource=fs.readFileSync(path.join(__dirname,'../src/features/item-tooltips.js'),'utf8');
 assert.ok(standalone.includes(tipSource.replace(/<\/script/g,'<\\/script')));

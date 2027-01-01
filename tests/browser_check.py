@@ -169,7 +169,7 @@ with sync_playwright() as p:
             page.wait_for_function("window.scrollY===0")
             start=bar.evaluate("e=>e.getBoundingClientRect().top")
             assert start>0
-            assert bar.evaluate("e=>getComputedStyle(e).position")=="sticky"
+            assert bar.evaluate("e=>getComputedStyle(e.closest('.stickyfilters')||e).position")=="sticky"
             early=max(1,min(5,int(start/2)))
             page.evaluate("(y)=>window.scrollTo({top:y,behavior:'instant'})",early)
             page.wait_for_function("(y)=>Math.abs(window.scrollY-y)<=2",arg=early)
@@ -188,11 +188,11 @@ with sync_playwright() as p:
             page.wait_for_function("window.scrollY===0")
             assert abs(bar.evaluate("e=>e.getBoundingClientRect().top")-start)<=2
         # Heroes has no filter bar: Filters is a title-row button (owner decision 2026-12-16).
-        for route,selector in [("items","#items .stickyfilters")]:
+        for route,selector in [("items","#items .bs-tools" if width<=760 else "#items .stickyfilters")]:
             check_sidebar(route,selector,width)
         if width==390:
             page.set_viewport_size({"width":730,"height":height})
-            for route,selector in [("items","#items .stickyfilters")]:
+            for route,selector in [("items","#items .bs-tools" if width<=760 else "#items .stickyfilters")]:
                 check_sidebar(route,selector,730)
             page.set_viewport_size({"width":width,"height":height})
         def open_utility(name,desktop_selector):
@@ -568,10 +568,6 @@ with sync_playwright() as p:
             return fits;
         })"""), f"{width}px: hero filter label wrapped or overflowed"
         assert page.locator('#ux-filters').evaluate('e => e.scrollWidth <= e.clientWidth')
-        hero_filter_format = hero_options.first.evaluate("""e => {
-            const s = getComputedStyle(e);
-            return [s.font, s.textTransform, s.letterSpacing, s.minHeight, s.padding, s.borderRadius];
-        }""")
         page.keyboard.press("Escape")
         assert not page.locator("#ux-filters").is_visible()
         assert page.locator("#filterToggle").evaluate("(e)=>document.activeElement===e")
@@ -591,65 +587,29 @@ with sync_playwright() as p:
         hero_filters.get_by_role("button", name="Reset", exact=True).click()
         hero_filters.get_by_role("button", name="Show "+str(page.evaluate("heroes.length"))+" heroes", exact=True).click()
         page.evaluate("go('items')")
-        assert page.locator(".ux-shop-filter").count() == 0
-        page.locator("#itemFilterToggle").click()
-        filters = page.locator("#ux-item-filters")
-        filters.wait_for(state="visible")
-        assert filters.locator('.ux-item-filter-options button').first.evaluate("""e => {
-            const s = getComputedStyle(e);
-            return [s.font, s.textTransform, s.letterSpacing, s.minHeight, s.padding, s.borderRadius];
-        }""") == hero_filter_format, "hero and item filter option formatting differs"
-        # Keep every option on one line, including the longest purpose labels.
-        assert filters.locator('.ux-item-filter-options button').evaluate_all("""buttons => buttons.every(b => {
-            const paper = b.querySelector('.paper-pick'); if (paper) paper.style.display = 'none'; // only the label counts, not the torn edge
-            const range = document.createRange(); range.selectNodeContents(b);
-            const fits = [...range.getClientRects()].filter(r => r.width).length === 1 && b.scrollWidth <= b.clientWidth;
-            if (paper) paper.style.display = '';
-            return fits;
-        })"""), f"{width}px: item filter label wrapped or overflowed"
-        assert filters.evaluate("e => e.scrollWidth <= e.clientWidth"), "item filters overflow horizontally"
-        filters.get_by_role("button", name="Weapon", exact=True).click()
-        filters.get_by_role("button", name="Tier 1", exact=True).click()
-        filters.get_by_role("button", name=re.compile(r"^Show \d+ items$")).click()
-        assert not filters.is_visible()
-        assert page.locator("#itemColor").input_value() == "Orange"
-        assert page.locator("#itemTier").input_value() == "1"
-        assert page.locator("#itemFilterToggle").inner_text() == "FILTERS (2)" or page.locator("#itemFilterToggle").text_content() == "Filters (2)"
-        assert page.locator("#itemGrid .ux-shop-tier:visible").count() == 1
-        assert page.locator("#itemGrid .ux-shop-col:visible").count() == 1
-        page.locator("#itemFilterToggle").click()
-        filters.get_by_role("button", name="Reset", exact=True).click()
-        filters.get_by_role("button", name=re.compile(r"^Show \d+ items$")).click()
-        assert page.locator("#itemColor").input_value() == ""
-        assert page.locator("#itemTier").input_value() == ""
-        page.locator("#itemFilterToggle").click()
-        filters.get_by_role("button", name="Weapon", exact=True).click()
-        filters.get_by_role("button", name="Fire rate", exact=True).click()
-        filters.get_by_role("button", name="Spirit", exact=True).click()
-        fire = filters.get_by_role("button", name="Fire rate", exact=True)
-        for name, key in [("Fire rate","fire"), ("Ammo / reload","ammo"), ("Stop healing","antiheal")]:
-            control = filters.get_by_role("button", name=name, exact=True)
-            assert control.locator(f'[data-native-glyph="{key}"][aria-hidden="true"]').count() == 1
-        assert filters.get_by_role("button", name="Resistances / defense", exact=True).locator('[data-native-glyph="learn-bullet-resist"]').count() == 1  # in-game icons everywhere (owner 2026-12-14)
-        assert fire.is_disabled()
-        assert fire.get_attribute("aria-pressed") == "false"
-        assert float(fire.evaluate("e => getComputedStyle(e).opacity")) <= 0.5
-        assert filters.get_by_role("button", name="Weapon damage", exact=True).is_disabled()
-        assert filters.get_by_role("button", name="Any purpose", exact=True).get_attribute("aria-pressed") == "true"
-        assert filters.get_by_role("button", name="Ammo / reload", exact=True).is_enabled()
-        assert filters.get_by_role("button", name="Spirit damage / power", exact=True).is_enabled()
-        filters.get_by_role("button", name="Tier 1", exact=True).click()
-        assert filters.get_by_role("button", name="Ammo / reload", exact=True).is_disabled()
-        filters.get_by_role("button", name="Reset", exact=True).click()
-        assert fire.is_enabled()
-        filters.get_by_role("button", name="Lifesteal", exact=True).click()
-        filters.get_by_role("button", name=re.compile(r"^Show \d+ items$")).click()
-        assert page.locator(".ux-shop-tile").count() == 6
-        assert page.locator(".ux-shop-tile").evaluate_all("tiles => tiles.every(t => I.get(t.dataset.itemTip).tags.includes('lifesteal'))")
-        page.locator("#itemFilterToggle").click()
-        filters.get_by_role("button", name="Reset", exact=True).click()
-        filters.get_by_role("button", name=re.compile(r"^Show \d+ items$")).click()
-        assert page.locator(".ux-shop-tile").count() == 173
+        # The shop of the Build tab, without a hero (owner request 2026-12-31): it replaces Filter by need and the Filters dialog.
+        assert page.locator("#items .bs-tab").all_text_contents() == ["All","Weapon","Spirit","Vitality"]
+        assert page.locator("#items .lab-need, #itemFilterToggle, #items .bs-counters, #itemGrid .bs-face").count() == 0
+        cards = page.locator("#itemGrid .ux-shop-tile")
+        assert cards.count() == 173
+        assert page.locator('#itemGrid .ux-shop-tier[data-tier="5"] .ux-shop-tile').count() == 17
+        defense = page.locator('#items .bs-menu[data-menu="defense"]')
+        defense.locator(".bs-filter").click()
+        defense.locator(".bs-tick", has_text="Lifesteal").click()  # on the words, not on the box
+        assert defense.locator(".bs-list").is_visible(), "a tick closed the list"
+        found = page.evaluate("items.filter(i=>(ShopFilters.items[i.id]||[]).includes('EShopFilterLifesteal')).length")
+        assert 0 < found < 173 and cards.count() == found
+        assert defense.locator(".bs-list").evaluate("e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth}"), "filter list leaves the screen"
+        page.keyboard.press("Escape")
+        assert not defense.locator(".bs-list").is_visible()
+        page.locator("#items .bs-chip", has_text="Lifesteal").click()
+        assert cards.count() == 173
+        page.locator('#items .bs-tab[data-shop="weapon"]').click()
+        assert page.locator("#itemGrid .ux-shop-tier").count() == 5
+        assert cards.evaluate_all("tiles => tiles.every(t => t.dataset.color === 'Orange')")
+        page.fill("#itemSearch", "no such item")
+        page.get_by_role("button", name="Clear search and filters", exact=True).click()
+        assert cards.count() == 173 and page.locator("#itemSearch").input_value() == ""
         tile = page.locator('.ux-shop-tile[data-item-tip="Extended Magazine"]:visible')
         tile.scroll_into_view_if_needed()
         page.mouse.move(1, 1)

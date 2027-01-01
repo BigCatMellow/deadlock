@@ -1,7 +1,8 @@
-/* The look and the filters of the game's own shop, for the Build tab (owner request 2026-12-31).
+/* The look and the filters of the game's own shop, for the Build tab and the Items page (owner requests 2026-12-31).
    Pages on the side (All, Weapon, Spirit, Vitality, Popular), a filter row with tick lists, and four
    price boxes on each category page. build-planner.js owns the draft, the cards and every click on a
-   card; this file only decides which cards show and where they stand.
+   card; this file only decides which cards show and where they stand. The Items page (usability.js) has
+   no hero, so no Popular and no Counters, and it also shows the Street Brawl legendaries.
    Which item has which filter: shop-filters-data.js. Pictures: docs/wiki/art/game/shop-catalog. */
 (() => {
   'use strict';
@@ -46,7 +47,7 @@
   }
   const PICTURES = ['paper', 'bar', 'tab-edge', 'banner-popular', ...TREES.flatMap(([, , tree]) => ['banner-' + tree, 'sign-' + tree, 'box2-' + tree, 'box3-' + tree, ...[1, 2, 3, 4].map(t => `card-${tree}-${t}`)])];
 
-  // Pressing anywhere else closes the open list. One listener for the page, for the shop that was made last.
+  // Pressing anywhere else closes the open list. One listener for the page, for the shop that opened a list last.
   let shutOutside = null;
   document.addEventListener('pointerdown', e => shutOutside?.(e), true);
 
@@ -67,18 +68,20 @@
     return {box, door, strip, open, close: () => box.close()};
   }
 
-  /** The shop around the cards. saved: {tab, ticked, counters, search}; draw() shows the cards again. */
-  function create({hero, saved, builds, search, draw}) {
+  /** The shop around the cards. saved: {tab, ticked, counters, search}; draw() shows the cards again. hero: none on the Items page. */
+  function create({hero = null, saved, builds = [], search, draw}) {
     const known = popular(builds), root = node('div', 'bs'), page = node('div', 'bs-page'), tabs = node('div', 'bs-tabs');
     for (const name of PICTURES) root.style.setProperty('--bs-' + name, art(name));
     tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'Shop pages');
     for (const [id, label] of TABS) {
+      if (id === 'popular' && !hero) continue;
       const b = press('bs-tab', '', () => { saved.tab = id; shut(); draw(); });
       const icon = node('span', 'bs-tab-icon'); icon.setAttribute('aria-hidden', 'true'); icon.style.backgroundImage = art('tab-' + id);
       b.dataset.shop = id; b.append(icon, node('span', 'bs-tab-name', label)); tabs.append(b);
     }
 
     // The filter row. One list is open at a time; it stays open while you tick.
+    const listId = hero ? 'bs-list-' : 'bs-items-list-';
     const bar = node('div', 'bs-bar'), row = node('div', 'bs-filters'), menus = new Map(); let open = '';
     row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Shop filters');
     function shut(back) { if (!open) return; const m = menus.get(open); open = ''; m.list.hidden = true; m.button.setAttribute('aria-expanded', 'false'); if (back) m.button.focus(); }
@@ -93,24 +96,24 @@
     }
     for (const menu of DATA().menus) {
       const id = menu.id.toLowerCase(), wrap = node('div', 'bs-menu'), list = node('div', 'bs-list'), sigil = node('span', 'bs-sigil');
-      const button = press('bs-filter', '', () => { const again = open === id; shut(); if (again) return; open = id; list.hidden = false; button.setAttribute('aria-expanded', 'true'); });
+      const button = press('bs-filter', '', () => { const again = open === id; shut(); if (again) return; open = id; shutOutside = outside; list.hidden = false; button.setAttribute('aria-expanded', 'true'); });
       sigil.setAttribute('aria-hidden', 'true'); sigil.style.backgroundImage = art('sigil-' + id);
-      button.append(sigil, node('span', 'bs-filter-name', menu.name)); button.setAttribute('aria-expanded', 'false'); button.setAttribute('aria-controls', 'bs-list-' + id);
-      list.id = 'bs-list-' + id; list.hidden = true; list.setAttribute('role', 'group'); list.setAttribute('aria-label', menu.name + ' filters');
+      button.append(sigil, node('span', 'bs-filter-name', menu.name)); button.setAttribute('aria-expanded', 'false'); button.setAttribute('aria-controls', listId + id);
+      list.id = listId + id; list.hidden = true; list.setAttribute('role', 'group'); list.setAttribute('aria-label', menu.name + ' filters');
       list.append(...menu.groups.flatMap(g => ticks(g, 0)));
       wrap.dataset.menu = id; wrap.append(button, list); row.append(wrap); menus.set(id, {button, list, ids: menu.groups.flatMap(leaves)});
     }
     root.addEventListener('keydown', e => { if (e.key === 'Escape' && open) { e.preventDefault(); e.stopPropagation(); shut(true); } });
-    shutOutside = e => { if (open && !(e.target instanceof Element && e.target.closest('.bs-menu')?.dataset.menu === open)) shut(); };
-    row.addEventListener('focusout', e => { if (open && e.relatedTarget instanceof Element && e.relatedTarget.closest('.bs-menu')?.dataset.menu !== open) shut(); });
+    const outside = e => { if (open && !(e.target instanceof Element && e.target.closest('.bs-menu')?.dataset.menu === open)) shut(); };
+    row.addEventListener('focusout', e => { if (open && e.relatedTarget instanceof Element && !e.relatedTarget.contains(row) && e.relatedTarget.closest('.bs-menu')?.dataset.menu !== open) shut(); });
 
     // Counters belongs to the enemy picker above, so it is a button of its own.
     const counters = press('bs-counters', '', () => { saved.counters = !saved.counters; if (saved.counters) saved.tab = 'all'; draw(); });
     const shield = window.CompanionNativeUI?.icon('shred', 'bs-tick-icon'); if (shield) counters.append(shield); counters.append(node('span', '', 'Counters'));
     counters.title = 'Only items that answer the enemy team';
-    const tools = node('div', 'bs-tools'); tools.append(counters, search); bar.append(row, tools);
+    const tools = node('div', 'bs-tools'); if (hero) tools.append(counters); tools.append(search); bar.append(row, tools);
     const active = node('div', 'bs-active'), sign = node('div', 'bs-sign'); active.setAttribute('role', 'group'); active.setAttribute('aria-label', 'Filters that are on');
-    sign.setAttribute('role', 'img'); sign.dataset.sign = 'popular'; sign.textContent = 'Popular items'; sign.setAttribute('aria-label', 'Popular items for ' + hero.name);
+    sign.setAttribute('role', 'img'); sign.dataset.sign = 'popular'; sign.textContent = 'Popular items'; if (hero) sign.setAttribute('aria-label', 'Popular items for ' + hero.name);
     root.append(tabs, page);
 
     // Physical and Spirit both have a "Range": on a chip such a name also says which menu it is from.
@@ -168,10 +171,17 @@
         const cols = node('div', 'ux-shop-row'); for (const t of mine ? [mine] : TREES) cols.append(column(t, list.filter(item => item.color === t[0]), card));
         section.append(head, cols); parts.push(section);
       });
+      const legends = hero ? [] : visible.filter(item => item.tier === 5).sort((a, b) => a.name.localeCompare(b.name));
+      const whole = Boolean(mine) && parts.length === 4;
+      if (legends.length) { // not sold in the normal shop, so they have no price
+        const section = node('section', 'ux-shop-tier'), head = node('div', 'bs-price'), cols = node('div', 'ux-shop-row'); section.dataset.tier = 5;
+        head.append(node('h2', '', 'Street Brawl')); for (const t of mine ? [mine] : TREES) cols.append(column(t, legends.filter(item => item.color === t[0]), card));
+        section.append(head, cols); parts.push(section);
+      }
       if (mine) { // the shop's sign stands above the 800 box; when a search leaves boxes out, the rest just follow each other
         const sign = node('div', 'bs-sign', mine[1]); sign.dataset.sign = mine[2]; sign.setAttribute('role', 'img'); sign.setAttribute('aria-label', mine[1] + ' items. ' + SIGNS[mine[2]]); parts.unshift(sign);
       }
-      shop.classList.toggle('is-whole', Boolean(mine) && parts.length === 5); shop.dataset.color = '';
+      shop.classList.toggle('is-whole', whole); shop.dataset.color = '';
       shop.replaceChildren(...parts); measure(shop);
     }
 

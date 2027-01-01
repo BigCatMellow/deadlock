@@ -181,21 +181,18 @@ html.ux-sidebar-layout{--top:0px;scroll-padding-top:64px}
 .top-controls #globalButton:has(.ux-tool-glyph)::after{content:none}
 html:not(.art-disabled) .top-controls .ux-tool-glyph+.ux-tool-fallback{display:none}
 @media(max-width:760px){.ux-sidebar-layout #nav{display:none!important}.ux-sidebar-layout .layout{display:block}.ux-sidebar-layout #heroes .roster,.ux-sidebar-layout #items .roster{scroll-margin-top:0}}
-#items #itemSearch{width:100%;min-width:0;grid-column:auto}
-#itemFilterToggle{min-height:44px;white-space:nowrap;font-family:var(--game-head);font-weight:750;text-transform:uppercase}
 /* Size each option to its full label; wrap whole buttons, never their text. */
-:is(#ux-item-filters,#ux-filters) :is(.ux-item-filter-options,.ux-chip-row){display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-bottom:20px}
-:is(#ux-item-filters,#ux-filters) :is(.ux-item-filter-options,.ux-chip-row) button{display:flex;align-items:center;justify-content:center;flex:1 0 auto;min-width:max-content;min-height:48px;margin:0;padding:10px 12px;font:600 .82rem/1.35 system-ui,sans-serif;font-stretch:normal;text-transform:none;letter-spacing:0;white-space:nowrap;overflow-wrap:normal;border-radius:3px!important}
-:is(#ux-item-filters,#ux-filters) .ux-dialog-body h3{margin:16px 0 10px;font:700 .95rem/1.35 system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--fg)}
-:is(#ux-item-filters,#ux-filters) .ux-dialog-body>h3:first-child,#ux-filters .ux-filter-block:first-child h3{margin-top:4px}
+#ux-filters :is(.ux-item-filter-options,.ux-chip-row){display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-bottom:20px}
+#ux-filters :is(.ux-item-filter-options,.ux-chip-row) button{display:flex;align-items:center;justify-content:center;flex:1 0 auto;min-width:max-content;min-height:48px;margin:0;padding:10px 12px;font:600 .82rem/1.35 system-ui,sans-serif;font-stretch:normal;text-transform:none;letter-spacing:0;white-space:nowrap;overflow-wrap:normal;border-radius:3px!important}
+#ux-filters .ux-dialog-body h3{margin:16px 0 10px;font:700 .95rem/1.35 system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--fg)}
+#ux-filters .ux-dialog-body>h3:first-child,#ux-filters .ux-filter-block:first-child h3{margin-top:4px}
 #ux-filters .ux-filter-block{margin:0}
-#ux-item-filters .ux-dialog-body>p{margin:0 0 20px;line-height:1.5;max-width:65ch}
 @media(max-width:520px){
-  :is(#ux-item-filters,#ux-filters) :is(.ux-item-filter-options,.ux-chip-row){gap:6px}
-  :is(#ux-item-filters,#ux-filters) :is(.ux-item-filter-options,.ux-chip-row) button{padding:9px 8px}
+  #ux-filters :is(.ux-item-filter-options,.ux-chip-row){gap:6px}
+  #ux-filters :is(.ux-item-filter-options,.ux-chip-row) button{padding:9px 8px}
 }
-:is(#ux-item-filters,#ux-filters) :is(.ux-item-filter-options,.ux-chip-row) button:disabled{opacity:.32;cursor:not-allowed;border-color:var(--line);box-shadow:none;transform:none}
-:is(#ux-item-filters,#ux-filters) .ux-dialog-footer{flex-wrap:wrap}
+#ux-filters :is(.ux-item-filter-options,.ux-chip-row) button:disabled{opacity:.32;cursor:not-allowed;border-color:var(--line);box-shadow:none;transform:none}
+#ux-filters .ux-dialog-footer{flex-wrap:wrap}
 .ux-compare-table{width:100%;table-layout:fixed;border-collapse:collapse}.ux-compare-table th,.ux-compare-table td{padding:10px 8px;overflow-wrap:anywhere;vertical-align:top}.ux-compare-table th{width:22%;text-align:center;color:var(--muted)}.ux-compare-table td{width:39%;background:var(--surface)}.ux-compare-table .hero-art{margin:0 auto 6px}.ux-compare-table td>h3{text-align:center;margin:0}.ux-compare-table .bar-label{font-size:.7rem}.ux-compare-table .itembtn{max-width:100%;overflow-wrap:anywhere}.ux-compare-table .tags{gap:3px}
 #home>.art-controls,#tracker .ux-backup-panel,#tracker .ux-playtest-original{display:none!important}
 .ux-log{margin:12px 0}.ux-rating-row{margin:13px 0}.ux-rating-row .ux-segments{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.ux-rating-row button{padding:0;min-width:0}.ux-dialog textarea{width:100%;min-height:90px}
@@ -1874,7 +1871,6 @@ html.art-disabled #profile :is(.qb-stat-icon,.qb-item-art){display:none}
   mask:var(--native-ui-image) center/contain no-repeat
 }
 html.art-disabled .native-ui-glyph{display:none}
-#ux-item-filters .ux-item-filter-options button:has(.native-filter-glyph){gap:.42em}
 #companion-item-tooltip .tip-stats dt:has(.native-stat-glyph){display:flex;align-items:center;gap:.42em}
 #learn .native-learn-glyph{width:1.42em;height:1.42em;vertical-align:middle;margin-inline-end:.4em}
 
@@ -2226,19 +2222,6 @@ html.art-disabled #learn .hb-case-item-art{display:none}
 
 
 
-#items .lab-item-context[hidden]{display:none}
-#items .lab-item-context{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:14px 0;border-bottom:1px solid var(--dispatch-rule);margin:0 0 18px}
-#items .lab-item-context strong{font:800 1.25rem/1.1 var(--game-head);color:var(--game-title)}
-#items .lab-item-context span{color:var(--muted);font-size:.8rem}
-#items #itemGrid.lab-problem-view .ux-shop-row{grid-template-columns:1fr;gap:12px}
-#items #itemGrid.lab-problem-view .ux-shop-col:not(:has(.ux-shop-tile)){display:none}
-#items #itemGrid.lab-problem-view .ux-shop-items{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px}
-#items #itemGrid.lab-problem-view .ux-shop-tile{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto 1fr;gap:4px 10px;min-height:96px;padding:10px;background:var(--surface);border:1px solid var(--line);border-inline-start:3px solid var(--ux-paint,var(--ux-color));text-align:left}
-#items #itemGrid.lab-problem-view .ux-shop-mat{grid-row:1/3;align-self:start;width:64px;aspect-ratio:1;border:0;padding:0;background:transparent}
-#items #itemGrid.lab-problem-view .ux-shop-mat .item-art{width:100%;height:100%;margin:0}
-#items #itemGrid.lab-problem-view .ux-shop-name{grid-column:2;min-height:0;padding:0;margin:0;justify-content:flex-start;text-align:left;background:none;color:var(--fg);box-shadow:none;font-size:.9rem;line-height:1.2}
-#items #itemGrid.lab-problem-view .lab-item-effect{grid-column:2;font-size:.79rem;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
-#items #itemGrid.lab-problem-view .ux-shop-tile:hover{border-color:var(--game-title)}
 #team.lab-team-compact .tb-row.lab-team-slots{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #team.lab-team-compact .tb-strip{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;min-height:64px;padding:6px!important;text-align:left}
 #team.lab-team-compact .tb-compact-face{grid-row:1/3;width:44px}
@@ -2328,9 +2311,6 @@ html.art-disabled #learn .hb-case-item-art{display:none}
 .lab-tier-cost{font-size:.77rem;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
 #items .lab-empty{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:22px 0;line-height:1.4}
 #items .lab-empty p{margin:0 0 4px}
-#items .lab-needs{gap:6px}
-#items .lab-need{border-radius:3px!important}
-#items .lab-item-context{border-bottom:1px solid var(--game-frame);padding-bottom:10px}
 #team .lab-team-brief{margin:0 0 16px;color:var(--muted);font-size:.88rem;line-height:1.4;max-width:75ch}
 #team .tb-board{border-radius:4px}
 #team .tb-card{border-top:2px solid var(--game-frame);padding-top:12px}
@@ -2380,19 +2360,12 @@ html.art-disabled #learn .hb-case-item-art{display:none}
 
 /* Playskool live tools: one obvious purchase, one conditional response. */
 :is(#profile,#builder) .mb-team .mb-slot{width:48px;height:48px}
-#items .lab-needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 0 12px}
-#items .lab-needs>.lab-kicker{grid-column:1/-1;margin:0 0 2px;font-size:.85rem}
-#items .lab-needs .lab-need{display:flex;align-items:center;justify-content:flex-start;gap:9px;min-height:56px;text-align:left;font-size:.94rem;line-height:1.15;white-space:normal;padding:8px 10px}
-#items .lab-need .native-filter-glyph{width:25px;height:25px;flex:none}
 .lab-picker-selection{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid var(--game-frame);font-size:.85rem}
 .lab-picker-chosen{border:1px solid var(--game-frame);padding:4px 8px;border-radius:3px}
 #ux-team .ux-team-grid.is-enemy .ux-team-pick{min-height:86px;font-size:.8rem}
 #ux-team .ux-team-grid.is-enemy .ux-team-pick[aria-pressed="true"]{border-color:#c77f71!important;box-shadow:inset 0 0 0 1px #c77f71}
 @media(max-width:760px){
- #items .lab-needs{grid-template-columns:repeat(2,minmax(0,1fr))}
- #items .lab-needs .lab-need{font-size:.9rem;padding:8px;min-height:54px}
  /* Typing a name means you know what you want: fold the need grid so results start on the first screen. */
- #items:has(#itemSearch:not(:placeholder-shown)):not(:has(.lab-need[aria-pressed="true"])) .lab-needs{display:none}
  
  
  
@@ -2516,8 +2489,6 @@ body.light :is(#profile,#builder) .qb-root{--im-amber:#9a6412;--im-amber-ink:#ff
 .lab-nav-qb .lab-nav-qb-art img{object-fit:contain!important;filter:drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000)}
 .lab-nav-qb .lab-nav-qb-art .hero-art:has(img.ready) .art-fallback{display:none}
 /* Items list view (need filter): the effect is already written beside the art, so the tile doesn't flip its tiny art box into text. */
-#items #itemGrid.lab-problem-view .ux-shop-tile .ux-shop-back{display:none!important}
-#items #itemGrid.lab-problem-view .ux-shop-tile.is-flipped :is(.item-art,.item-art img){opacity:1!important;visibility:visible!important;transform:none!important}
 /* Team counters: which one Quick Buy is showing now, and which are already handled. */
 #team .tb-now{margin-left:8px;padding:1px 6px;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);border-radius:3px;vertical-align:middle}
 #team .tb-done{margin-left:8px;font-size:.7rem;color:var(--green,#7fd49b);text-transform:uppercase;letter-spacing:.06em}
@@ -2561,21 +2532,6 @@ html.art-disabled .ux-mobile-nav .lab-mobile-search .lab-dock-glyph{display:none
 #builder .bp-link-item{display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 4px}
 #builder .bp-link-item .item-art{width:30px;height:30px;min-width:30px;margin:0}
 html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{display:none}
-/* Items "Filter by need" matches Quick Buy (owner request 2026-12-14); the Build planner's
-   "Shop for" row uses the same look but keeps its own categories (owner decision 2026-12-15): one even row of caps boxes, bigger icon above the label. */
-#items .lab-needs{display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));align-items:stretch;gap:8px}
-#items .lab-needs>.lab-kicker{grid-column:auto;align-self:center;margin:0 6px 0 0}
-#items .lab-needs .lab-need{width:100%;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:72px;padding:8px 6px;text-align:center;white-space:normal;
-  font:750 .78rem/1.1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase}
-#items .lab-needs .lab-need .native-filter-glyph{width:28px;height:28px;flex:none}
-@media(max-width:1050px){
-  #items .lab-needs{grid-template-columns:repeat(3,minmax(0,1fr))}
-  #items .lab-needs>.lab-kicker{grid-column:1/-1;margin:0}
-}
-@media(max-width:480px){
-  #items .lab-needs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #items .lab-needs .lab-need{min-height:76px;font-size:.8rem;padding:8px 6px}
-}
 /* Bigger chooser name plates (owner request 2026-12-14): desktop 3 per row at a taller plate;
    phone one plate per row, full width, so the logo and head both read at a glance. No search box. */
 :is(.ux-hero-picker,.ux-team-grid) .lab-plate{--ph:108px}
@@ -2669,9 +2625,9 @@ html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{displ
 :is(#profile,#builder) .bp-sug-item:has(>.ux-shop-tile.is-flipped) .bp-sug-add{display:none}
 /* Filter by need has 8 needs (owner request 2026-12-15: + More damage, Kill tanks). One even row on
    desktop, 4 per row on tablets, 2 per row on phones; the planner's 6 "Shop for" boxes keep 3 per row. */
-:is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs){grid-template-columns:auto repeat(8,minmax(0,1fr))}
-@media(max-width:1050px){:is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs){grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:480px){:is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs){grid-template-columns:repeat(2,minmax(0,1fr))}}
+:is(#profile,#builder) .qb-root .lab-im-needs{grid-template-columns:auto repeat(8,minmax(0,1fr))}
+@media(max-width:1050px){:is(#profile,#builder) .qb-root .lab-im-needs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){:is(#profile,#builder) .qb-root .lab-im-needs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Quick build sheet (owner request 2026-12-15): shared dialog, .ux-segments, Filter by need grid. */
 #ux-quickbuild .qb-quick-part{margin:0 0 16px}
 #ux-quickbuild .qb-quick-part>.lab-kicker{display:block;margin:0 0 8px}
@@ -2763,10 +2719,9 @@ html.art-disabled #compare .ux-compare-table th .ux-cmp-word{position:static!imp
 #heroes .lab-hero-title>#filterToggle+#heroCount{margin-inline-start:0}
 /* Filter by need on phones: one compact 4 x 2 block, everything visible, no sideways scroll. */
 @media(max-width:480px){
-  :is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs,#ux-quickbuild .qb-quick-needs){grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-  #items .lab-needs>.lab-kicker{display:none}
-  :is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs,#ux-quickbuild .qb-quick-needs) .lab-need{min-height:64px;padding:6px 2px;gap:4px;font-size:.6rem;line-height:1.1;letter-spacing:.02em}
-  :is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs,#ux-quickbuild .qb-quick-needs) .lab-need .native-filter-glyph{width:26px;height:26px}
+  :is(:is(#profile,#builder) .qb-root .lab-im-needs,#ux-quickbuild .qb-quick-needs){grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  :is(:is(#profile,#builder) .qb-root .lab-im-needs,#ux-quickbuild .qb-quick-needs) .lab-need{min-height:64px;padding:6px 2px;gap:4px;font-size:.6rem;line-height:1.1;letter-spacing:.02em}
+  :is(:is(#profile,#builder) .qb-root .lab-im-needs,#ux-quickbuild .qb-quick-needs) .lab-need .native-filter-glyph{width:26px;height:26px}
 }
 /* Learn contents: one page scroll, never a box that scrolls inside the page. Phone summary names the lesson. */
 #learn .zip-toc,#learn .hb-toc{max-height:none!important;overflow:visible!important}

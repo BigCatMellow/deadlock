@@ -1,4 +1,4 @@
-# Build tab shop filters
+# Shop filters (Build tab and Items page)
 
 Verified on 2026-12-31 against the installed Windows client, build 6965
 (`game/citadel/steam.inf`). Companion starting commit `15b1db4`.
