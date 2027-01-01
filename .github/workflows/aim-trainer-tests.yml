@@ -1,0 +1,24 @@
+# The aim trainer, the "Saved" message and the pictures kept between visits, in a real browser.
+name: Aim trainer and saving tests
+on:
+  pull_request:
+    branches: [main]
+    paths: ["aim-coach/**", "src/**", "dist/**", "tests/**", ".github/workflows/aim-trainer-tests.yml"]
+permissions:
+  contents: read
+jobs:
+  web-tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [aim_spread_check, aim_hit_area_check, aim_sound_check, save_message_check, keep_pictures_check]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/${{ matrix.check }}.py
