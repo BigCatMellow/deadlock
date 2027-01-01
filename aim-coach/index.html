@@ -43,6 +43,7 @@ input[type=color]{padding:4px}
 .chip.on{color:var(--green);border-color:#5d8a60}
 #gear{min-height:34px;width:38px;padding:0;font-size:18px}
 @media(max-width:700px){#sync{display:none}}
+@media(max-width:520px){#top{gap:8px;padding:0 10px}#top .brand{font-size:13px;letter-spacing:.06em}#top .chip{font-size:11px;letter-spacing:.04em;padding:3px 6px}}@media(max-width:380px){#top .brand{font-size:12px;letter-spacing:.02em}#top .chip{letter-spacing:0;padding:3px 4px}}
 </style>
 <header id="top">
   <img src="assets/ui/emblem.png" alt="" style="width:24px;height:24px"><span class="brand">AIM COACH · FOR DEADLOCK</span><span class="chip" title="Unofficial fan-made tool, not affiliated with Valve">FAN-MADE</span><span class="lines"></span>
@@ -184,7 +185,9 @@ body.playing #views,body.playing #nav,body.playing #shade,body.playing #scene{di
 
     <section class="view" id="v-habits" hidden>
       <style>
-      .method{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;font-size:14px;color:var(--dim)}
+      .method{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;font-size:14px;color:var(--dim)}
+      @media(max-width:1300px){.method{grid-template-columns:repeat(3,minmax(0,1fr))}}
+      @media(max-width:520px){.method{grid-template-columns:minmax(0,1fr)}}
       .method div{background:#2b2926e6;border:1px solid var(--line);border-radius:3px;padding:10px 12px}
       .method b{color:var(--cream);display:block;font:600 16px var(--head);text-transform:uppercase;margin-bottom:2px}
       </style>
