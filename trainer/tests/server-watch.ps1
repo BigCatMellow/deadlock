@@ -46,5 +46,5 @@ try {
 } finally {
   Remove-Item -LiteralPath "$state\gameinfo.gi"
   Remove-Item -LiteralPath "$state\practice_maps"
-  Remove-Item -LiteralPath $state
+  Remove-Item -LiteralPath $state -Recurse -Force
 }
