@@ -73,3 +73,7 @@ On the 17 Dec 2026 data, these commands reproduce every file here byte for byte.
 - Gun speed assumes no fire-rate cap and estimates how often each ability is cast in 18 s.
 - There are about 10^14 possible 9-item sets. The best sets here are strong, not proven best.
 - 806 effect lines rest on item text and are marked `test`.
+
+## Goals of the Buy together sets
+
+`goals.json` has one hand-written line per set (what the combo is for) and the items it was written for. If new data gives a set other items, `python tests/build_item_combos.py` stops and lists the lines to rewrite.

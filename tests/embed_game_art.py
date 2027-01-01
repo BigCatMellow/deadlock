@@ -69,7 +69,7 @@ def pack(root, html):
             assert traced["traced_from_sha256"] == asset["sha256"], traced["path"]
             vpath = (root / traced["path"]).resolve()
             assert vpath.is_relative_to(directory.resolve()) and vpath.suffix == ".svg"
-            raw = vpath.read_bytes()
+            raw = canonical_bytes(vpath, traced)
             assert len(raw) == traced["bytes"] and hashlib.sha256(raw).hexdigest() == traced["sha256"], traced["path"]
             assert not re.search(rb"<script|<foreignObject|\son\w+\s*=|javascript:|href\s*=|@import|url\(", raw, re.I), traced["path"]
             mime = "svg+xml"
@@ -181,6 +181,20 @@ def pack_home_banner(root):
         packed[asset["key"]] = "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
     return packed
 
+def pack_shop_catalog(root):
+    """The in-game shop's paper, signs, tabs and filter marks for the Build tab (tests/make_shop_art.py)."""
+    directory = root / "docs/wiki/art/game/shop-catalog"
+    packed = {}
+    for asset in json.loads((directory / "manifest.json").read_text(encoding="utf-8"))["assets"]:
+        path = (root / asset["path"]).resolve()
+        assert path.parent == directory.resolve() and path.suffix == ".webp", asset["path"]
+        raw = path.read_bytes()
+        assert len(raw) == asset["bytes"] and hashlib.sha256(raw).hexdigest() == asset["sha256"], asset["path"]
+        assert asset["key"].startswith("shop:") and asset["key"] not in packed, asset["key"]
+        packed[asset["key"]] = "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
+    return packed
+
+
 def pack_splash(root):
     """Startup splash layers (splash-bg:, splash-emblem, splash-wordmark) from their web manifest, hash-verified."""
     directory = root / "docs/wiki/art/startup-splash/web"
@@ -257,7 +271,7 @@ def embed(root, html):
     fullbody = pack_fullbody(root)
     assert not fullbody.keys() & packed.keys()
     packed.update(fullbody)
-    splash = {**pack_splash(root), **pack_patrons(root), **pack_home_banner(root)}
+    splash = {**pack_splash(root), **pack_patrons(root), **pack_home_banner(root), **pack_shop_catalog(root)}
     assert not splash.keys() & packed.keys()
     packed.update(splash)
     quick_buy = pack_quick_buy_icons(root)
@@ -270,5 +284,5 @@ def embed(root, html):
     result, n = re.subn(pattern, lambda m: m[1] + json.dumps(packed, sort_keys=True, separators=(",", ":")) + m[2], html, flags=re.S)
     assert n == 1
     print(f"Embedded {len(packed) - len(intro) - len(weapons) - len(fullbody) - len(splash) - len(quick_buy) - len(native_ui)} verified game images and {len(intro)} introduction layers.")
-    print(f"Embedded {len(weapons)} verified weapon illustrations, {len(fullbody)} full-body figures and {len(splash)} startup splash layers.")
+    print(f"Embedded {len(weapons)} verified weapon illustrations, {len(fullbody)} full-body figures and {len(splash)} splash, banner and shop pictures.")
     return result

@@ -53,7 +53,7 @@
       fresh = q[1];
       hash = 'hero/' + fresh + '/planner';
       mounted = null;
-      location.replace('#' + hash); // (window.history is shadowed by the app's history() view)
+      location.replace('#' + hash);
       return;
     }
     last = hash;

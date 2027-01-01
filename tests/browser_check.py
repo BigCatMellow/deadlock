@@ -936,7 +936,7 @@ with sync_playwright() as p:
         # Feedback regression: save/delete/undo and modal safety.
         page.evaluate("go('tracker')")
         page.wait_for_function("!document.getElementById('tracker').hidden")
-        page.evaluate("state.trials=[];persist();history()")
+        page.evaluate("state.trials=[];persist();trialHistory()")
         page.locator("#history .empty").wait_for(state="visible")
         assert page.locator("#history .pol-empty-act").count() == 0  # no second "+ Log playtest" (owner decision 2026-12-15)
         page.evaluate("document.getElementById('saveTrial').click()")
@@ -956,6 +956,8 @@ with sync_playwright() as p:
         page.evaluate("go('hero/wraith/planner')")
         planner = page.locator(".bp-root")
         shop = planner.locator(".bp-shop")
+        enter = lambda: planner.get_by_role("button", name="Open shop").click()
+        leave = lambda: planner.get_by_role("button", name="Done", exact=True).click()
         # The planner shop is the Items tab grid: tier sections with three category columns.
         expect(shop.locator(".ux-shop-tier").first.locator(".ux-shop-col")).to_have_count(3)
         planner.get_by_role("button", name="Pick the enemy team").click()
@@ -965,13 +967,15 @@ with sync_playwright() as p:
         healing = planner.locator(".bp-threat", has=page.get_by_role("heading", name="Healing", exact=True))
         assert healing.get_by_label("Kelvin", exact=True).first.is_visible()  # inline heroes are minimap heads (owner decision 2026-12-14)
         assert healing.get_by_role("button", name="Healbane").is_visible()
-        goal = planner.get_by_role("group", name="Build goal")
-        goal.get_by_role("button", name="Counters").click()
+        enter()
+        counters = planner.get_by_role("button", name="Counters", exact=True)
+        counters.click()
         suggestions = planner.locator(".bp-suggested")
         assert suggestions.get_by_role("heading", name="Suggested items").is_visible()
         assert suggestions.get_by_role("button", name=re.compile(r"^Add Healbane to build")).is_visible()
         assert shop.locator('[data-item-tip="Healbane"] .bp-suggest').is_visible()
         assert shop.locator('[data-item-tip="Healbane"]').count() == 1
+        leave()
         # Lab layout: enemy counters sit above the build list, and suggestions follow it.
         assert planner.evaluate("""el => el.querySelector('.bp-counters').getBoundingClientRect().bottom <=
             el.querySelector('.bp-top').getBoundingClientRect().top""")
@@ -993,7 +997,8 @@ with sync_playwright() as p:
                 getComputedStyle(e).color===sidebar.color;
             }""")
         clear.click()
-        goal.get_by_role("button", name="All items").click()
+        enter()
+        counters.click()
         # With a mouse a click only looks; right-click adds in order and lights connections.
         expect(planner.get_by_role("button", name="Build mode")).to_be_hidden()
         search = planner.get_by_role("searchbox", name="Search build items")
@@ -1008,6 +1013,7 @@ with sync_playwright() as p:
         expect(planner.locator(".bp-order-item")).to_have_count(2)
         assert planner.locator(".bp-totals dd", has_text="+9%").is_visible()
         expect(planner.locator(".bp-summary strong")).to_have_text("1,600 souls")
+        leave()
         # Reorder by mouse drag: grab Extra Charge and drop it after Rapid Rounds.
         # The drag must not also count as a tap that lights up Extra Charge.
         cards = planner.locator(".bp-order-item")
@@ -1022,7 +1028,7 @@ with sync_playwright() as p:
         page.mouse.up()
         expect(planner.locator(".bp-ghost")).to_have_count(0)
         expect(cards.first).to_have_attribute("data-bp-name", "Rapid Rounds")
-        expect(panel.locator("h3")).to_have_text("Rapid Rounds")
+        expect(panel).to_have_count(0)  # leaving the shop puts its lights out
         # Keyboard: pick up with Space, move with arrows; Escape restores the order.
         grip = planner.get_by_role("button", name="Reorder Rapid Rounds")
         grip.focus()
@@ -1041,11 +1047,13 @@ with sync_playwright() as p:
         page.keyboard.press("Enter")
         expect(cards.first).to_have_attribute("data-bp-name", "Rapid Rounds")
         # A plain click shows the item like the Items tab; the (screen-reader) panel can still add it.
+        enter()
         search.fill("Extra Spirit")
         shop.locator('[data-item-tip="Extra Spirit"]').click()
         expect(shop.locator('[data-item-tip="Extra Spirit"]')).to_have_class(re.compile(r"\bis-flipped\b"))
         expect(cards).to_have_count(2)
         panel.get_by_role("button", name="Add Extra Spirit to build").evaluate("e => e.click()")
+        leave()
         expect(planner.locator(".bp-summary strong")).to_have_text("2,400 souls")
         planner.get_by_role("button", name="Remove Extra Spirit from build").first.click()
         expect(cards).to_have_count(2)

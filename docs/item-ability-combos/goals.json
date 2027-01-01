@@ -1,0 +1,2114 @@
+{
+ "abrams": {
+  "kit": {
+   "goal": "Drain more people, for longer",
+   "items": [
+    "greater-expansion",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "siphon-life": {
+   "goal": "Drain a crowd, then shoot faster while it heals you",
+   "items": [
+    "ballistic-enchantment",
+    "greater-expansion",
+    "healing-tempo"
+   ]
+  },
+  "shoulder-charge": {
+   "goal": "Charge farther, then shoot whoever you hit",
+   "items": [
+    "ballistic-enchantment",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "seismic-impact": {
+   "goal": "Land on the whole team, then clean up with your gun",
+   "items": [
+    "ballistic-enchantment",
+    "diviner-s-kevlar",
+    "greater-expansion"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "burst-fire",
+    "frenzy",
+    "glass-cannon"
+   ]
+  }
+ },
+ "apollo": {
+  "kit": {
+   "goal": "Hit harder and heal more with every sword move",
+   "items": [
+    "boundless-spirit",
+    "diviner-s-kevlar",
+    "spiritual-overflow"
+   ]
+  },
+  "disengaging-sigil": {
+   "goal": "Back off with a big blast, then win the gunfight",
+   "items": [
+    "ballistic-enchantment",
+    "spiritual-overflow",
+    "surge-of-power"
+   ]
+  },
+  "riposte": {
+   "goal": "Easier parries, then hit back with sword and gun",
+   "items": [
+    "ballistic-enchantment",
+    "spirit-snatch",
+    "superior-duration"
+   ]
+  },
+  "flawless-advance": {
+   "goal": "Perfect lunges that hurt more and keep you alive",
+   "items": [
+    "ballistic-enchantment",
+    "boundless-spirit",
+    "spiritual-overflow"
+   ]
+  },
+  "itani-lo-sahn": {
+   "goal": "Land the big slash, then finish with a faster gun",
+   "items": [
+    "ballistic-enchantment",
+    "diviner-s-kevlar",
+    "healing-tempo"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "baba": {
+  "kit": {
+   "goal": "Cover more ground, and make the steal last",
+   "items": [
+    "greater-expansion",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "baba-s-brew": {
+   "goal": "Brew over a bigger area, then shoot who's in it",
+   "items": [
+    "ballistic-enchantment",
+    "greater-expansion",
+    "superior-duration"
+   ]
+  },
+  "feed-the-birds": {
+   "goal": "Keep the birds on them longer, then shoot",
+   "items": [
+    "ballistic-enchantment",
+    "diviner-s-kevlar",
+    "superior-duration"
+   ]
+  },
+  "threadsap": {
+   "goal": "Steal from groups, and do it twice as often",
+   "items": [
+    "ballistic-enchantment",
+    "greater-expansion",
+    "rapid-recharge"
+   ]
+  },
+  "granny-long-legs": {
+   "goal": "Kick more people, more often",
+   "items": [
+    "ballistic-enchantment",
+    "echo-shard",
+    "greater-expansion"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "bebop": {
+  "kit": {
+   "goal": "Hit groups with uppercut and beam, then shoot",
+   "items": [
+    "ballistic-enchantment",
+    "greater-expansion",
+    "superior-duration"
+   ]
+  },
+  "exploding-uppercut": {
+   "goal": "Launch a crowd, then shoot faster as you heal",
+   "items": [
+    "ballistic-enchantment",
+    "greater-expansion",
+    "healing-tempo"
+   ]
+  },
+  "grapple-arm": {
+   "goal": "Hook more often, and heal from the punch after",
+   "items": [
+    "echo-shard",
+    "melee-lifesteal",
+    "transcendent-cooldown"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "billy": {
+  "kit": {
+   "goal": "Slam hard, and stay tough in the brawl",
+   "items": [
+    "boundless-spirit",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "bashdown": {
+   "goal": "Twice the slams, twice the damage",
+   "items": [
+    "ballistic-enchantment",
+    "boundless-spirit",
+    "rapid-recharge"
+   ]
+  },
+  "rising-ram": {
+   "goal": "Ram someone away, then gun them down",
+   "items": [
+    "ballistic-enchantment",
+    "healing-tempo",
+    "superior-duration"
+   ]
+  },
+  "blasted": {
+   "goal": "Stay in your melee mode as much as you can",
+   "items": [
+    "echo-shard",
+    "healing-tempo",
+    "superior-duration"
+   ]
+  },
+  "chain-gang": {
+   "goal": "Chain the group and melt them while they're stuck",
+   "items": [
+    "boundless-spirit",
+    "diviner-s-kevlar",
+    "spiritual-overflow"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "calico": {
+  "kit": {
+   "goal": "Use everything more often, so your gun stays fast",
+   "items": [
+    "greater-expansion",
+    "spellslinger",
+    "transcendent-cooldown"
+   ]
+  },
+  "gloom-bombs": {
+   "goal": "Bomb a wider area, more often",
+   "items": [
+    "ballistic-enchantment",
+    "echo-shard",
+    "greater-expansion"
+   ]
+  },
+  "leaping-slash": {
+   "goal": "Slash to heal, then fight up close",
+   "items": [
+    "crushing-fists",
+    "greater-expansion",
+    "healing-tempo"
+   ]
+  },
+  "ava": {
+   "goal": "Be the cat more often, and come out healed",
+   "items": [
+    "echo-shard",
+    "healing-tempo",
+    "superior-duration"
+   ]
+  },
+  "return-to-shadows": {
+   "goal": "Vanish, hit everyone close, come out shooting",
+   "items": [
+    "ballistic-enchantment",
+    "healing-tempo",
+    "superior-duration"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "celeste": {
+  "kit": {
+   "goal": "Mark them for longer, so the damage adds up",
+   "items": [
+    "boundless-spirit",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "light-eater": {
+   "goal": "One mark that hurts much more and lasts longer",
+   "items": [
+    "boundless-spirit",
+    "spiritual-overflow",
+    "surge-of-power"
+   ]
+  },
+  "dazzling-trick": {
+   "goal": "Keep a barrier up, with a bigger blast when it breaks",
+   "items": [
+    "echo-shard",
+    "greater-expansion",
+    "superior-duration"
+   ]
+  },
+  "radiant-daggers": {
+   "goal": "Throw dagger after dagger to speed up your gun",
+   "items": [
+    "ballistic-enchantment",
+    "rapid-recharge",
+    "spellslinger"
+   ]
+  },
+  "shining-wonder": {
+   "goal": "Keep the orb bouncing, then shoot slowed enemies",
+   "items": [
+    "ballistic-enchantment",
+    "diviner-s-kevlar",
+    "superior-duration"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "deadman-danny": {
+  "kit": {
+   "goal": "Burn them up close with a huge fuel spray",
+   "items": [
+    "glass-cannon",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "strix-salvo": {
+   "goal": "Hit the whole group with every missile",
+   "items": [
+    "ballistic-enchantment",
+    "greater-expansion",
+    "spiritual-overflow"
+   ]
+  },
+  "chimera-mk1": {
+   "goal": "Dive from the sky for one massive blast",
+   "items": [
+    "ballistic-enchantment",
+    "glass-cannon",
+    "shadow-weave"
+   ]
+  },
+  "jettison-fuel": {
+   "goal": "Triple the burn, then shoot them as they run",
+   "items": [
+    "ballistic-enchantment",
+    "glass-cannon",
+    "superior-duration"
+   ]
+  },
+  "close-the-deal": {
+   "goal": "Grab one, crash down, finish with a faster gun",
+   "items": [
+    "ballistic-enchantment",
+    "diviner-s-kevlar",
+    "healing-tempo"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "drifter": {
+  "kit": {
+   "goal": "Hunt one person, and keep them bleeding",
+   "items": [
+    "magic-carpet",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "rend": {
+   "goal": "Make your claws the main weapon",
+   "items": [
+    "boundless-spirit",
+    "spirit-snatch",
+    "spiritual-overflow"
+   ]
+  },
+  "stalker-s-mark": {
+   "goal": "Jump behind people more often, and shoot faster",
+   "items": [
+    "echo-shard",
+    "healing-tempo",
+    "superior-duration"
+   ]
+  },
+  "bloodscent": {
+   "goal": "Track people longer, and arrive healthy",
+   "items": [
+    "diviner-s-kevlar",
+    "healing-tempo",
+    "superior-duration"
+   ]
+  },
+  "eternal-night": {
+   "goal": "Have your ultimate ready more, and keep it dark longer",
+   "items": [
+    "diviner-s-kevlar",
+    "superior-duration",
+    "transcendent-cooldown"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "dynamo": {
+  "kit": {
+   "goal": "Help the team more: more knockups, wider healing",
+   "items": [
+    "greater-expansion",
+    "rapid-recharge",
+    "superior-duration"
+   ]
+  },
+  "kinetic-pulse": {
+   "goal": "Knock people up over and over, with a faster gun",
+   "items": [
+    "cultist-sacrifice",
+    "rapid-recharge",
+    "spellslinger"
+   ]
+  },
+  "quantum-entanglement": {
+   "goal": "Always have your escape ready",
+   "items": [
+    "echo-shard",
+    "superior-duration",
+    "transcendent-cooldown"
+   ]
+  },
+  "rejuvenating-aurora": {
+   "goal": "Heal the whole team, and speed up their guns",
+   "items": [
+    "greater-expansion",
+    "healing-tempo",
+    "superior-duration"
+   ]
+  },
+  "singularity": {
+   "goal": "Catch the whole team, and hold them longer",
+   "items": [
+    "ballistic-enchantment",
+    "greater-expansion",
+    "superior-duration"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "graves": {
+  "kit": {
+   "goal": "Keep your ultimate out longer, over more ground",
+   "items": [
+    "greater-expansion",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "jar-of-dead": {
+   "goal": "More jars that hurt more and heal more",
+   "items": [
+    "boundless-spirit",
+    "greater-expansion",
+    "rapid-recharge"
+   ]
+  },
+  "grasping-hands": {
+   "goal": "Hold people still more often, then shoot them",
+   "items": [
+    "ballistic-enchantment",
+    "echo-shard",
+    "superior-duration"
+   ]
+  },
+  "essence-theft": {
+   "goal": "Steal more of their gun damage, for longer",
+   "items": [
+    "diviner-s-kevlar",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "borrowed-decree": {
+   "goal": "Get the most out of one long ultimate",
+   "items": [
+    "ballistic-enchantment",
+    "diviner-s-kevlar",
+    "superior-duration"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "burst-fire",
+    "frenzy",
+    "glass-cannon"
+   ]
+  }
+ },
+ "grey-talon": {
+  "kit": {
+   "goal": "Twice the charged shots, and each one hurts more",
+   "items": [
+    "rapid-recharge",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "charged-shot": {
+   "goal": "Fire charged shots back to back",
+   "items": [
+    "cultist-sacrifice",
+    "rapid-recharge",
+    "spellslinger"
+   ]
+  },
+  "rain-of-arrows": {
+   "goal": "Jump up and shoot as fast as you can",
+   "items": [
+    "ballistic-enchantment",
+    "burst-fire",
+    "spiritual-overflow"
+   ]
+  },
+  "spirit-snare": {
+   "goal": "Cover more paths with traps, and keep them up",
+   "items": [
+    "echo-shard",
+    "greater-expansion",
+    "superior-duration"
+   ]
+  },
+  "guided-owl": {
+   "goal": "Steer the owl farther, then follow up with your gun",
+   "items": [
+    "ballistic-enchantment",
+    "healing-tempo",
+    "superior-duration"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "haze": {
+  "kit": {
+   "goal": "Hide longer, then hit harder when you show up",
+   "items": [
+    "boundless-spirit",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "smoke-bomb": {
+   "goal": "Go invisible again and again, and come out shooting",
+   "items": [
+    "cultist-sacrifice",
+    "rapid-recharge",
+    "spellslinger"
+   ]
+  },
+  "fixation": {
+   "goal": "Build stacks fast on one person, and melt them",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spiritual-overflow"
+   ]
+  },
+  "bullet-dance": {
+   "goal": "Dance longer over a bigger area",
+   "items": [
+    "ballistic-enchantment",
+    "diviner-s-kevlar",
+    "spiritual-overflow"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "holliday": {
+  "kit": {
+   "goal": "Bounce all over the map, and keep them burning",
+   "items": [
+    "cultist-sacrifice",
+    "rapid-recharge",
+    "superior-duration"
+   ]
+  },
+  "powder-keg": {
+   "goal": "Drop barrel after barrel, and speed up your gun",
+   "items": [
+    "ballistic-enchantment",
+    "rapid-recharge",
+    "spellslinger"
+   ]
+  },
+  "bounce-pad": {
+   "goal": "Have a jump pad ready for every fight",
+   "items": [
+    "ballistic-enchantment",
+    "cultist-sacrifice",
+    "rapid-recharge"
+   ]
+  },
+  "crackshot": {
+   "goal": "Land the big headshot more often",
+   "items": [
+    "ballistic-enchantment",
+    "echo-shard",
+    "superior-duration"
+   ]
+  },
+  "spirit-lasso": {
+   "goal": "Lasso one person, stun them, then shoot",
+   "items": [
+    "ballistic-enchantment",
+    "diviner-s-kevlar",
+    "lightning-scroll"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "infernus": {
+  "kit": {
+   "goal": "Set more things on fire, for longer",
+   "items": [
+    "rapid-recharge",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "napalm": {
+   "goal": "Coat people again and again, with a faster gun",
+   "items": [
+    "cultist-sacrifice",
+    "rapid-recharge",
+    "spellslinger"
+   ]
+  },
+  "flame-dash": {
+   "goal": "Leave bigger fire trails, twice as often",
+   "items": [
+    "ballistic-enchantment",
+    "rapid-recharge",
+    "superior-duration"
+   ]
+  },
+  "afterburn": {
+   "goal": "Burn hard from your bullets, and stop their healing",
+   "items": [
+    "healbane",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "concussive-combustion": {
+   "goal": "Stun the whole group, then shoot them",
+   "items": [
+    "ballistic-enchantment",
+    "diviner-s-kevlar",
+    "greater-expansion"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "ivy": {
+  "kit": {
+   "goal": "Control more space, and survive in it",
+   "items": [
+    "greater-expansion",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "entangling-thorns": {
+   "goal": "Cover more ground with thorns, twice as often",
+   "items": [
+    "ballistic-enchantment",
+    "rapid-recharge",
+    "superior-duration"
+   ]
+  },
+  "kudzu-connection": {
+   "goal": "Make you and your linked teammate shoot much faster",
+   "items": [
+    "boundless-spirit",
+    "healing-tempo",
+    "spiritual-overflow"
+   ]
+  },
+  "stone-form": {
+   "goal": "Heal up as stone, then come out shooting",
+   "items": [
+    "ballistic-enchantment",
+    "healing-tempo",
+    "superior-duration"
+   ]
+  },
+  "air-drop": {
+   "goal": "Fly farther, and drop a bigger bomb",
+   "items": [
+    "ballistic-enchantment",
+    "diviner-s-kevlar",
+    "superior-duration"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "kelvin": {
+  "kit": {
+   "goal": "Heal and hurt much more with all your ice",
+   "items": [
+    "boundless-spirit",
+    "greater-expansion",
+    "spiritual-overflow"
+   ]
+  },
+  "frost-grenade": {
+   "goal": "Keep grenades coming to heal the team and speed their guns",
+   "items": [
+    "ballistic-enchantment",
+    "healing-tempo",
+    "rapid-recharge"
+   ]
+  },
+  "ice-path": {
+   "goal": "Turn your path into a real blast",
+   "items": [
+    "ballistic-enchantment",
+    "boundless-spirit",
+    "spiritual-overflow"
+   ]
+  },
+  "frozen-shelter": {
+   "goal": "Cover more teammates with the dome",
+   "items": [
+    "ballistic-enchantment",
+    "greater-expansion",
+    "healing-tempo"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "lady-geist": {
+  "kit": {
+   "goal": "Win the health trade, over a bigger area",
+   "items": [
+    "greater-expansion",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "essence-bomb": {
+   "goal": "Bomb a big area, and let the cost power your gun",
+   "items": [
+    "ballistic-enchantment",
+    "berserker",
+    "greater-expansion"
+   ]
+  },
+  "life-drain": {
+   "goal": "Drain again and again to stay alive and shoot fast",
+   "items": [
+    "healing-tempo",
+    "rapid-recharge",
+    "spellslinger"
+   ]
+  },
+  "malice": {
+   "goal": "Stack Malice on one person, then shoot them down",
+   "items": [
+    "healing-tempo",
+    "spellslinger",
+    "superior-duration"
+   ]
+  },
+  "soul-exchange": {
+   "goal": "Steal their health, then win the gunfight",
+   "items": [
+    "healing-tempo",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "lash": {
+  "kit": {
+   "goal": "Swing in more often, and slam more people",
+   "items": [
+    "greater-expansion",
+    "rapid-recharge",
+    "spiritual-overflow"
+   ]
+  },
+  "ground-strike": {
+   "goal": "Drop on a group for big damage",
+   "items": [
+    "ballistic-enchantment",
+    "boundless-spirit",
+    "greater-expansion"
+   ]
+  },
+  "grapple": {
+   "goal": "Stay in the air nearly all the time",
+   "items": [
+    "cultist-sacrifice",
+    "echo-shard",
+    "rapid-recharge"
+   ]
+  },
+  "flog": {
+   "goal": "Heal more often, and shoot faster after",
+   "items": [
+    "ballistic-enchantment",
+    "echo-shard",
+    "healing-tempo"
+   ]
+  },
+  "death-slam": {
+   "goal": "Throw them into a bigger slam, then shoot",
+   "items": [
+    "ballistic-enchantment",
+    "diviner-s-kevlar",
+    "greater-expansion"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "mcginnis": {
+  "kit": {
+   "goal": "Hold an area with better turrets, healing and rockets",
+   "items": [
+    "diviner-s-kevlar",
+    "greater-expansion",
+    "superior-duration"
+   ]
+  },
+  "mini-turret": {
+   "goal": "Have more turrets up, and a faster gun",
+   "items": [
+    "ballistic-enchantment",
+    "rapid-recharge",
+    "spellslinger"
+   ]
+  },
+  "medicinal-specter": {
+   "goal": "Nearly always have healing down for the team",
+   "items": [
+    "echo-shard",
+    "healing-tempo",
+    "superior-duration"
+   ]
+  },
+  "spectral-wall": {
+   "goal": "Split fights more often, and for longer",
+   "items": [
+    "echo-shard",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "heavy-barrage": {
+   "goal": "Bury a whole area in rockets",
+   "items": [
+    "ballistic-enchantment",
+    "greater-expansion",
+    "superior-duration"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "mina": {
+  "kit": {
+   "goal": "Stronger bites and healing, so you can keep diving",
+   "items": [
+    "boundless-spirit",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "rake": {
+   "goal": "Finish the weak ones, and heal back up",
+   "items": [
+    "boundless-spirit",
+    "healing-tempo",
+    "surge-of-power"
+   ]
+  },
+  "sanguine-retreat": {
+   "goal": "Slip away more often, and come back shooting",
+   "items": [
+    "echo-shard",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "love-bites": {
+   "goal": "Bigger bite bursts, and stop their healing",
+   "items": [
+    "boundless-spirit",
+    "healbane",
+    "spiritual-overflow"
+   ]
+  },
+  "nox-nostra": {
+   "goal": "Let the bats heal you while you shoot",
+   "items": [
+    "ballistic-enchantment",
+    "diviner-s-kevlar",
+    "healing-tempo"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "mirage": {
+  "kit": {
+   "goal": "Mark people more often, and stun them longer",
+   "items": [
+    "spiritual-overflow",
+    "superior-duration",
+    "transcendent-cooldown"
+   ]
+  },
+  "fire-scarabs": {
+   "goal": "Keep weakening people, with a faster gun",
+   "items": [
+    "echo-shard",
+    "rapid-recharge",
+    "spellslinger"
+   ]
+  },
+  "dust-devil": {
+   "goal": "Hit more people with the whirl, more often",
+   "items": [
+    "ballistic-enchantment",
+    "echo-shard",
+    "greater-expansion"
+   ]
+  },
+  "traveler": {
+   "goal": "Teleport in, and arrive shooting very fast",
+   "items": [
+    "burst-fire",
+    "frenzy",
+    "spiritual-overflow"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "mo-krill": {
+  "kit": {
+   "goal": "Be very hard to kill in the middle of a fight",
+   "items": [
+    "diviner-s-kevlar",
+    "healing-tempo",
+    "superior-duration"
+   ]
+  },
+  "scorn": {
+   "goal": "Heal off the crowd, and shoot faster for it",
+   "items": [
+    "ballistic-enchantment",
+    "healing-tempo",
+    "superior-duration"
+   ]
+  },
+  "burrow": {
+   "goal": "Pop up under the whole group",
+   "items": [
+    "ballistic-enchantment",
+    "greater-expansion",
+    "superior-duration"
+   ]
+  },
+  "sand-blast": {
+   "goal": "Keep their guns off as much as you can",
+   "items": [
+    "echo-shard",
+    "superior-duration",
+    "transcendent-cooldown"
+   ]
+  },
+  "combo": {
+   "goal": "Hold one person, and heal off them",
+   "items": [
+    "ballistic-enchantment",
+    "diviner-s-kevlar",
+    "healing-tempo"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "nurse-harrow": {
+  "kit": {
+   "goal": "Spread leeches farther, for longer",
+   "items": [
+    "greater-expansion",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "leech-therapy": {
+   "goal": "Leech more people, and speed up your team's guns",
+   "items": [
+    "ballistic-enchantment",
+    "greater-expansion",
+    "healing-tempo"
+   ]
+  },
+  "wretched-vapors": {
+   "goal": "Keep a teammate fast and alive through the fight",
+   "items": [
+    "echo-shard",
+    "healing-tempo",
+    "superior-duration"
+   ]
+  },
+  "healing-needles": {
+   "goal": "More needles, so your team never stops healing",
+   "items": [
+    "cultist-sacrifice",
+    "healing-tempo",
+    "rapid-recharge"
+   ]
+  },
+  "lurking-terrors": {
+   "goal": "Keep them scared longer, then shoot",
+   "items": [
+    "ballistic-enchantment",
+    "diviner-s-kevlar",
+    "superior-duration"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "burst-fire",
+    "frenzy",
+    "glass-cannon"
+   ]
+  }
+ },
+ "paige": {
+  "kit": {
+   "goal": "Longer dragon fire, and a stronger shield",
+   "items": [
+    "magic-carpet",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "bookwyrm": {
+   "goal": "Send twice the dragons, and burn longer",
+   "items": [
+    "ballistic-enchantment",
+    "rapid-recharge",
+    "superior-duration"
+   ]
+  },
+  "plot-armor": {
+   "goal": "Make one teammate's gun terrifying",
+   "items": [
+    "boundless-spirit",
+    "spiritual-overflow",
+    "surge-of-power"
+   ]
+  },
+  "captivating-read": {
+   "goal": "Hold people still more often, then shoot them",
+   "items": [
+    "ballistic-enchantment",
+    "echo-shard",
+    "superior-duration"
+   ]
+  },
+  "rallying-charge": {
+   "goal": "Heal the team, speed up their guns, and push",
+   "items": [
+    "ballistic-enchantment",
+    "healing-tempo",
+    "superior-duration"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "paradox": {
+  "kit": {
+   "goal": "Make one grenade cover the whole fight",
+   "items": [
+    "ballistic-enchantment",
+    "greater-expansion",
+    "superior-duration"
+   ]
+  },
+  "time-wall": {
+   "goal": "Nearly always have a wall up to block shots",
+   "items": [
+    "greater-expansion",
+    "rapid-recharge",
+    "superior-duration"
+   ]
+  },
+  "kinetic-carbine": {
+   "goal": "Freeze people more often, then shoot them",
+   "items": [
+    "ballistic-enchantment",
+    "echo-shard",
+    "superior-duration"
+   ]
+  },
+  "paradoxical-swap": {
+   "goal": "Pull someone out of place, and win the gunfight",
+   "items": [
+    "ballistic-enchantment",
+    "diviner-s-kevlar",
+    "healing-tempo"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "pocket": {
+  "kit": {
+   "goal": "Hit more people, and stay hidden longer",
+   "items": [
+    "greater-expansion",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "barrage": {
+   "goal": "Barrage more often to build up your damage",
+   "items": [
+    "ballistic-enchantment",
+    "echo-shard",
+    "superior-duration"
+   ]
+  },
+  "flying-cloak": {
+   "goal": "Hit more with the cloak, and have longer to follow it",
+   "items": [
+    "ballistic-enchantment",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "affliction": {
+   "goal": "Poison the group, then shoot faster as you heal",
+   "items": [
+    "ballistic-enchantment",
+    "diviner-s-kevlar",
+    "healing-tempo"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "rat-king": {
+  "kit": {
+   "goal": "Keep rats on everyone, and shoot them through it",
+   "items": [
+    "ballistic-enchantment",
+    "rapid-recharge",
+    "superior-duration"
+   ]
+  },
+  "scrap-grenade": {
+   "goal": "One grenade that wrecks a whole group",
+   "items": [
+    "ballistic-enchantment",
+    "glass-cannon",
+    "greater-expansion"
+   ]
+  },
+  "rat-swarm": {
+   "goal": "Keep rats on them so your bullets hurt more",
+   "items": [
+    "rapid-recharge",
+    "spellslinger",
+    "superior-duration"
+   ]
+  },
+  "royal-pestments": {
+   "goal": "Stay tough and healed for more of the fight",
+   "items": [
+    "echo-shard",
+    "healing-tempo",
+    "superior-duration"
+   ]
+  },
+  "rule-ratannia": {
+   "goal": "Plant the banner, stun them, then win the fight",
+   "items": [
+    "ballistic-enchantment",
+    "lightning-scroll",
+    "superior-duration"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "rem": {
+  "kit": {
+   "goal": "More pillows, and more time helping a teammate",
+   "items": [
+    "greater-expansion",
+    "rapid-recharge",
+    "superior-duration"
+   ]
+  },
+  "pillow-toss": {
+   "goal": "Throw pillow after pillow to speed up your gun",
+   "items": [
+    "ballistic-enchantment",
+    "rapid-recharge",
+    "spellslinger"
+   ]
+  },
+  "tag-along": {
+   "goal": "Ride with a teammate more, and keep them healed",
+   "items": [
+    "echo-shard",
+    "healing-tempo",
+    "superior-duration"
+   ]
+  },
+  "lil-helpers": {
+   "goal": "Get more work out of your helpers",
+   "items": [
+    "greater-expansion",
+    "healing-tempo",
+    "transcendent-cooldown"
+   ]
+  },
+  "naptime": {
+   "goal": "Hold the gaze until they fall asleep, then shoot",
+   "items": [
+    "ballistic-enchantment",
+    "healing-tempo",
+    "superior-duration"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "seven": {
+  "kit": {
+   "goal": "Cover the whole fight with your storm",
+   "items": [
+    "ballistic-enchantment",
+    "greater-expansion",
+    "superior-duration"
+   ]
+  },
+  "lightning-ball": {
+   "goal": "Send ball after ball down the lane",
+   "items": [
+    "ballistic-enchantment",
+    "cultist-sacrifice",
+    "rapid-recharge"
+   ]
+  },
+  "static-charge": {
+   "goal": "Stun more people, more often",
+   "items": [
+    "ballistic-enchantment",
+    "echo-shard",
+    "greater-expansion"
+   ]
+  },
+  "power-surge": {
+   "goal": "Zap groups with your gun for longer",
+   "items": [
+    "ballistic-enchantment",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "storm-cloud": {
+   "goal": "The biggest storm you can make",
+   "items": [
+    "arcane-surge",
+    "ballistic-enchantment",
+    "greater-expansion"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "shiv": {
+  "kit": {
+   "goal": "Never stop casting, so your gun never slows down",
+   "items": [
+    "spellslinger",
+    "superior-duration",
+    "transcendent-cooldown"
+   ]
+  },
+  "serrated-knives": {
+   "goal": "Throw knives nonstop to stack the bleed",
+   "items": [
+    "rapid-recharge",
+    "spellslinger",
+    "superior-duration"
+   ]
+  },
+  "slice-and-dice": {
+   "goal": "Dash through more often, then shoot them",
+   "items": [
+    "ballistic-enchantment",
+    "echo-shard",
+    "superior-duration"
+   ]
+  },
+  "bloodletting": {
+   "goal": "Shrug off damage as often as you can",
+   "items": [
+    "echo-shard",
+    "spellslinger",
+    "transcendent-cooldown"
+   ]
+  },
+  "killing-blow": {
+   "goal": "Keep your rage up, and chain the kills",
+   "items": [
+    "ballistic-enchantment",
+    "healing-tempo",
+    "superior-duration"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "silver": {
+  "kit": {
+   "goal": "Be a werewolf that hits faster and lasts longer",
+   "items": [
+    "diviner-s-kevlar",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "slam-fire": {
+   "goal": "Shoot nonstop, and heal while you do",
+   "items": [
+    "ballistic-enchantment",
+    "burst-fire",
+    "healing-tempo"
+   ]
+  },
+  "boot-kick": {
+   "goal": "Kick hard, then finish with your gun",
+   "items": [
+    "ballistic-enchantment",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "entangling-bola": {
+   "goal": "Catch people with a bola that really hurts",
+   "items": [
+    "ballistic-enchantment",
+    "boundless-spirit",
+    "spiritual-overflow"
+   ]
+  },
+  "lycan-curse": {
+   "goal": "Stay a werewolf longer, hitting and healing more",
+   "items": [
+    "diviner-s-kevlar",
+    "healing-tempo",
+    "spiritual-overflow"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "sinclair": {
+  "kit": {
+   "goal": "Send four times the bolts, and roam farther from your decoy",
+   "items": [
+    "cultist-sacrifice",
+    "greater-expansion",
+    "rapid-recharge"
+   ]
+  },
+  "vexing-bolt": {
+   "goal": "Keep bolts flying the whole fight",
+   "items": [
+    "ballistic-enchantment",
+    "cultist-sacrifice",
+    "rapid-recharge"
+   ]
+  },
+  "spectral-assistant": {
+   "goal": "Have your decoy out as much as you can",
+   "items": [
+    "ballistic-enchantment",
+    "echo-shard",
+    "spiritual-overflow"
+   ]
+  },
+  "rabbit-hex": {
+   "goal": "Turn more people into rabbits, more often",
+   "items": [
+    "ballistic-enchantment",
+    "echo-shard",
+    "greater-expansion"
+   ]
+  },
+  "audience-participation": {
+   "goal": "Steal their ultimates more often",
+   "items": [
+    "diviner-s-kevlar",
+    "refresher",
+    "transcendent-cooldown"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "solomon": {
+  "kit": {
+   "goal": "Stronger pieces that reach farther across the board",
+   "items": [
+    "boundless-spirit",
+    "greater-expansion",
+    "spiritual-overflow"
+   ]
+  },
+  "setup-bishop": {
+   "goal": "Make the bishop your main damage",
+   "items": [
+    "ballistic-enchantment",
+    "boundless-spirit",
+    "surge-of-power"
+   ]
+  },
+  "kingside-knight": {
+   "goal": "Save a teammate from farther away, more often",
+   "items": [
+    "ballistic-enchantment",
+    "echo-shard",
+    "greater-expansion"
+   ]
+  },
+  "develop-queen": {
+   "goal": "Bring the queen out more, and move her more",
+   "items": [
+    "ballistic-enchantment",
+    "diviner-s-kevlar",
+    "transcendent-cooldown"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "the-doorman": {
+  "kit": {
+   "goal": "Twice the bells, and a longer cart ride",
+   "items": [
+    "rapid-recharge",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "call-bell": {
+   "goal": "Ring bell after bell, over a bigger area",
+   "items": [
+    "ballistic-enchantment",
+    "cultist-sacrifice",
+    "rapid-recharge"
+   ]
+  },
+  "doorway": {
+   "goal": "Open doors more often, and farther apart",
+   "items": [
+    "echo-shard",
+    "greater-expansion",
+    "superior-duration"
+   ]
+  },
+  "luggage-cart": {
+   "goal": "Push people farther, then shoot them",
+   "items": [
+    "ballistic-enchantment",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "hotel-guest": {
+   "goal": "Keep one enemy out of the fight longer",
+   "items": [
+    "diviner-s-kevlar",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "venator": {
+  "kit": {
+   "goal": "Triple the grenades, and each one burns far more",
+   "items": [
+    "ballistic-enchantment",
+    "glass-cannon",
+    "rapid-recharge"
+   ]
+  },
+  "gutshot": {
+   "goal": "One shotgun blast that nearly finishes them",
+   "items": [
+    "ballistic-enchantment",
+    "glass-cannon",
+    "superior-duration"
+   ]
+  },
+  "hex-lined-snap-trap": {
+   "goal": "Put traps everywhere, and speed up your gun",
+   "items": [
+    "rapid-recharge",
+    "spellslinger",
+    "superior-duration"
+   ]
+  },
+  "ira-domini": {
+   "goal": "Sneak up, then end it with the stakes",
+   "items": [
+    "ballistic-enchantment",
+    "glass-cannon",
+    "shadow-weave"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "victor": {
+  "kit": {
+   "goal": "Keep healing and zapping so you don't go down",
+   "items": [
+    "rapid-recharge",
+    "spiritual-overflow",
+    "transcendent-cooldown"
+   ]
+  },
+  "pain-battery": {
+   "goal": "Hurt yourself to charge the bolts faster",
+   "items": [
+    "blood-tribute",
+    "healing-tempo",
+    "transcendent-cooldown"
+   ]
+  },
+  "jumpstart": {
+   "goal": "Heal and run fast again and again",
+   "items": [
+    "cultist-sacrifice",
+    "rapid-recharge",
+    "spellslinger"
+   ]
+  },
+  "aura-of-suffering": {
+   "goal": "Walk into the group and burn them all",
+   "items": [
+    "ballistic-enchantment",
+    "boundless-spirit",
+    "surge-of-power"
+   ]
+  },
+  "shocking-reanimation": {
+   "goal": "Get back up, stun more people, and fight on",
+   "items": [
+    "ballistic-enchantment",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "vindicta": {
+  "kit": {
+   "goal": "Twice the snipes, and each one hits harder",
+   "items": [
+    "diviner-s-kevlar",
+    "rapid-recharge",
+    "spiritual-overflow"
+   ]
+  },
+  "stake": {
+   "goal": "Pin more people down, more often",
+   "items": [
+    "ballistic-enchantment",
+    "echo-shard",
+    "greater-expansion"
+   ]
+  },
+  "flight": {
+   "goal": "Stay in the air longer, and go up more often",
+   "items": [
+    "echo-shard",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "crow-familiar": {
+   "goal": "Bleed them, then finish with a faster gun",
+   "items": [
+    "ballistic-enchantment",
+    "healing-tempo",
+    "superior-duration"
+   ]
+  },
+  "assassinate": {
+   "goal": "Snipe again and again without waiting",
+   "items": [
+    "cultist-sacrifice",
+    "rapid-recharge",
+    "spellslinger"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "violet": {
+  "kit": {
+   "goal": "More ink damage, and a zone that lasts",
+   "items": [
+    "boundless-spirit",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "living-ink": {
+   "goal": "Twice the ink, and it hurts more",
+   "items": [
+    "ballistic-enchantment",
+    "rapid-recharge",
+    "spiritual-overflow"
+   ]
+  },
+  "flow-state": {
+   "goal": "Make your trail hurt as much as it can",
+   "items": [
+    "ballistic-enchantment",
+    "boundless-spirit",
+    "spiritual-overflow"
+   ]
+  },
+  "abstract-landscape": {
+   "goal": "Trap them in the zone for longer",
+   "items": [
+    "ballistic-enchantment",
+    "diviner-s-kevlar",
+    "superior-duration"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "viscous": {
+  "kit": {
+   "goal": "More punches, a bigger ball, a longer cube",
+   "items": [
+    "greater-expansion",
+    "rapid-recharge",
+    "superior-duration"
+   ]
+  },
+  "splatter": {
+   "goal": "Cover more ground in goo, more often",
+   "items": [
+    "ballistic-enchantment",
+    "echo-shard",
+    "greater-expansion"
+   ]
+  },
+  "the-cube": {
+   "goal": "Save people more often, and keep them healing",
+   "items": [
+    "echo-shard",
+    "healing-tempo",
+    "superior-duration"
+   ]
+  },
+  "puddle-punch": {
+   "goal": "Punch over and over to speed up your gun",
+   "items": [
+    "ballistic-enchantment",
+    "rapid-recharge",
+    "spellslinger"
+   ]
+  },
+  "goo-ball": {
+   "goal": "Roll over the whole team, for longer",
+   "items": [
+    "ballistic-enchantment",
+    "greater-expansion",
+    "superior-duration"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "vyper": {
+  "kit": {
+   "goal": "Stronger venom, and harder to kill while sliding",
+   "items": [
+    "boundless-spirit",
+    "diviner-s-kevlar",
+    "spiritual-overflow"
+   ]
+  },
+  "screwjab-dagger": {
+   "goal": "Stack daggers fast, and make each one hurt",
+   "items": [
+    "boundless-spirit",
+    "rapid-recharge",
+    "spellslinger"
+   ]
+  },
+  "lethal-venom": {
+   "goal": "Shoot fast to build up one deadly poison",
+   "items": [
+    "boundless-spirit",
+    "spiritual-overflow",
+    "surge-of-power"
+   ]
+  },
+  "slither": {
+   "goal": "Keep sliding, and keep your gun fast",
+   "items": [
+    "spellslinger",
+    "superior-duration",
+    "transcendent-cooldown"
+   ]
+  },
+  "petrifying-bola": {
+   "goal": "Stone them with a throw that really hurts",
+   "items": [
+    "ballistic-enchantment",
+    "boundless-spirit",
+    "diviner-s-kevlar"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "warden": {
+  "kit": {
+   "goal": "Weaken more people, for longer",
+   "items": [
+    "greater-expansion",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "alchemical-flask": {
+   "goal": "Throw flasks nonstop, and speed up your gun",
+   "items": [
+    "ballistic-enchantment",
+    "spellslinger",
+    "transcendent-cooldown"
+   ]
+  },
+  "willpower": {
+   "goal": "Nearly always have a big barrier ready",
+   "items": [
+    "boundless-spirit",
+    "echo-shard",
+    "spiritual-overflow"
+   ]
+  },
+  "binding-word": {
+   "goal": "Trap people more often, and make it hurt",
+   "items": [
+    "ballistic-enchantment",
+    "boundless-spirit",
+    "echo-shard"
+   ]
+  },
+  "last-stand": {
+   "goal": "Stand in the middle, and heal off everyone",
+   "items": [
+    "ballistic-enchantment",
+    "greater-expansion",
+    "healing-tempo"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "wraith": {
+  "kit": {
+   "goal": "Hit more people with cards, and shoot fast for longer",
+   "items": [
+    "greater-expansion",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "card-trick": {
+   "goal": "Throw card after card to speed up your gun",
+   "items": [
+    "ballistic-enchantment",
+    "rapid-recharge",
+    "spellslinger"
+   ]
+  },
+  "project-mind": {
+   "goal": "Teleport in and out as often as you can",
+   "items": [
+    "echo-shard",
+    "superior-duration",
+    "transcendent-cooldown"
+   ]
+  },
+  "full-auto": {
+   "goal": "Shoot fast more often, and stop their healing",
+   "items": [
+    "echo-shard",
+    "healbane",
+    "spiritual-overflow"
+   ]
+  },
+  "telekinesis": {
+   "goal": "Hold someone up longer, then shoot them",
+   "items": [
+    "ballistic-enchantment",
+    "diviner-s-kevlar",
+    "superior-duration"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ },
+ "yamato": {
+  "kit": {
+   "goal": "Reach people more often, and stay strong longer",
+   "items": [
+    "rapid-recharge",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "power-slash": {
+   "goal": "Slash more often, then finish with your gun",
+   "items": [
+    "ballistic-enchantment",
+    "spellslinger",
+    "transcendent-cooldown"
+   ]
+  },
+  "flying-slash": {
+   "goal": "Fly at people over and over, with a faster gun",
+   "items": [
+    "cultist-sacrifice",
+    "rapid-recharge",
+    "spellslinger"
+   ]
+  },
+  "crimson-slash": {
+   "goal": "Heal off the group, then shoot faster",
+   "items": [
+    "ballistic-enchantment",
+    "healing-tempo",
+    "spiritual-overflow"
+   ]
+  },
+  "shadow-transformation": {
+   "goal": "Stay in the fight longest, and heal on every kill",
+   "items": [
+    "healing-tempo",
+    "spiritual-overflow",
+    "superior-duration"
+   ]
+  },
+  "gun": {
+   "goal": "More than double your fire rate, but you get fragile",
+   "items": [
+    "frenzy",
+    "glass-cannon",
+    "spellslinger"
+   ]
+  }
+ }
+}

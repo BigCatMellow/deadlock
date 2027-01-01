@@ -85,6 +85,15 @@ def run(width, height, browser):
     assert total["reason"] == "complete" and total["elapsed"] < cap, total
     assert unblocked(), "interface blocked after completion"
 
+    # 1b. The background is complete in the very first frame, so the hero page is never seen before it.
+    page.evaluate("go('heroes')")
+    page.locator(".page#heroes").wait_for(state="visible")
+    seen = page.evaluate("""() => new Promise(done => { document.querySelector('#heroes [data-go="hero/vindicta"]').click();
+        requestAnimationFrame(() => { const s = q => getComputedStyle(document.querySelector(q)), r = parseFloat(s('.dc-intro-bg').clipPath.slice(7));
+            done([r >= Math.hypot(innerWidth, innerHeight) / 2, +s('.dc-intro-scene').opacity, document.querySelector('.dc-intro-scene img').complete]); }); })""")
+    assert seen == [True, 1, True], f"splash background from the first frame {seen}"
+    wait_clear()
+
     # 2. Subpages and the current hero never replay it.
     n = starts()
     for tab in ("abilities", "planner", "overview"):

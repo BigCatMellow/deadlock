@@ -42,7 +42,23 @@
   "cmp-burst": "property-icons/bullet_velocity.svg",
   "cmp-rhythm": "property-icons/duration.svg",
   "cmp-spirit": "property-icons/spirit.svg",
-  "cmp-class": "property-icons/damage_weapon.svg"
+  "cmp-class": "property-icons/damage_weapon.svg",
+  "shop-damage-time": "property-icons/damage_over_time.svg",
+  "shop-regen": "property-icons/health_regen.svg",
+  "shop-barrier": "property-icons/armor_alt.svg",
+  "shop-melee-resist": "property-icons/armor_melee.svg",
+  "shop-anti-cc": "property-icons/debuff.svg",
+  "shop-shield": "property-icons/armor.svg",
+  "shop-sprint": "property-icons/move_sprint.svg",
+  "shop-slide": "property-icons/move_slide.svg",
+  "shop-stealth": "property-icons/visibility.svg",
+  "shop-spirit-shred": "property-icons/armor_debuff_spirit_reduction.svg",
+  "shop-less-gun": "property-icons/debuff_gun_damage.svg",
+  "shop-less-fire": "property-icons/debuff_fire_rate_reduction.svg",
+  "shop-less-spirit": "property-icons/debuff_spirit.svg",
+  "shop-less-move": "property-icons/debuff_move_speed.svg",
+  "shop-curse": "property-icons/condition_curse.svg",
+  "shop-immobilize": "property-icons/condition_immobilize.svg"
 };
 
   function asset(name) {

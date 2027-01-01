@@ -145,7 +145,7 @@
     panel.append(body,note);
     const live=make('p','ux-rel-live',name+' selected: '+(all.get(name)?.effect||'')+' '+['from','into','similar','works'].filter(k=>rel[k].length).map(k=>LABEL[k]+': '+rel[k].join(', ')).join('. ')+'.');live.setAttribute('role','status');panel.append(live);
     const count_=make('span','ux-rel-count',count?count+' connected':'No connections');count_.setAttribute('aria-hidden','true');title.after(count_);
-    document.body.append(panel);document.body.classList.add('ux-rel-open');setCollapsed(collapsed);
+    (host?.closest('dialog')||document.body).append(panel);document.body.classList.add('ux-rel-open');setCollapsed(collapsed);
     requestAnimationFrame(()=>drawLines(rel));
     if(scroll){const t=tiles().find(x=>x.dataset.itemTip===name);t?.scrollIntoView({block:'center',behavior:reduce()?'auto':'smooth'});t?.focus({preventScroll:true})}
     opts.onSelect?.(name);
@@ -168,7 +168,8 @@
   // Controls keep the selection so filters, the panel and the build list still work with it.
   document.addEventListener('click',e=>{
     if(!selected||e.button!==0||!(e.target instanceof Element))return;
-    if(e.target.closest('.ux-shop-tile,.ux-rel-panel,button,a,input,select,textarea,label,summary,[role="button"],[tabindex]:not([tabindex="-1"]),dialog,.fx-toasts,.bp-order-item'))return;
+    if(e.target.closest('.ux-shop-tile,.ux-rel-panel,button,a,input,select,textarea,label,summary,[role="button"],[tabindex]:not([tabindex="-1"]),.fx-toasts,.bp-order-item'))return;
+    const box=e.target.closest('dialog');if(box&&!(host&&box.contains(host)))return; // the Build shop is a dialog with cards in it
     clear();
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selected&&!document.querySelector('dialog[open]')){const t=tiles().find(x=>x.dataset.itemTip===selected);clear();t?.focus()}});

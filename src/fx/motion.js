@@ -94,11 +94,14 @@
   }
 
   // ---- route change: page fade, progress bar, re-stagger
-  let lastPage = null;
+  let lastPage = null, lastHero = '';
   function onRoute() {
     const page = visiblePage();
     if (!page) return;
-    if (page !== lastPage || page.id === 'profile') {
+    // Another tab of the same hero is not a new page: the banner stays, so no fade of the whole page.
+    const hero = page.id === 'profile' ? location.hash.split('/')[1] : '';
+    if (page !== lastPage || hero !== lastHero) {
+      lastHero = hero;
       lastPage = page;
       if (!still()) {
         page.classList.remove('fx-page-in'); void page.offsetWidth; page.classList.add('fx-page-in');

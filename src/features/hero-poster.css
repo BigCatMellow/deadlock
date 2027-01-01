@@ -17,16 +17,12 @@ html:not(.hero-poster-off):not(.art-disabled) #profile .profile-head{display:non
 #profile.has-poster>.ux-nav-return{position:absolute;z-index:5;top:14px;left:14px;width:42px;height:42px;min-height:0;padding:0;margin:0;justify-content:center;border-radius:50%;background:#0b0b0acc;color:#f2ede2;box-shadow:0 3px 0 #000}
 #profile.has-poster>.ux-nav-return span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .hp-poster{position:relative;overflow:hidden;margin:0 0 26px;border-radius:0;height:min(calc(100vh - 0px),860px);min-height:600px;background:#121211;isolation:isolate}
-.hp-poster .hp-scene{position:absolute;inset:0;z-index:0}
-.hp-poster .hp-scene img{width:100%;height:100%;object-fit:cover;object-position:100% 50%}
 /* Owner (2026-12-21): no frame and no dark side panel; the hero's background fills the poster.
    Only a soft shade on the left keeps the name readable. */
 .hp-poster{margin:-32px -40px 26px}
 .hp-poster .hp-left{position:absolute;inset:0 auto 0 0;width:60%;z-index:1;background:
   radial-gradient(ellipse 70% 60% at 30% 50%,rgba(12,12,11,.55),transparent 75%),
   linear-gradient(90deg,rgba(12,12,11,.45),transparent)}
-.hp-poster .hp-scene img{position:absolute;inset:0}
-.hp-poster .hp-scene img.hp-scene-mirror{transform:scaleX(-1);filter:brightness(.62) saturate(.9)}
 .hp-poster .hp-art{position:absolute;right:-2%;bottom:0;z-index:2;height:100%;width:58%}
 .hp-poster .hp-art img{width:100%;height:100%;object-fit:contain;object-position:var(--hp-focus,60% 100%);filter:drop-shadow(0 18px 40px #0008)}
 /* Full-body figure: whole hero standing in the right half, feet on the bottom edge. */
@@ -77,15 +73,13 @@ html:not(.hero-poster-off):not(.art-disabled) #profile .profile-head{display:non
   /* Art area: the screen height left after the copy, but never taller than the figure needs at full card
      width (--fig-ar from hero-poster.js), so wide poses don't leave an empty band above. */
   .hp-poster{--copy-h:228px;--chrome-h:84px;container-type:inline-size;margin:-16px -16px 20px;height:auto;min-height:0;max-height:none;display:grid;grid-template-rows:auto auto;grid-template-columns:100%;--scene-h:max(260px,min(calc(100svh - var(--chrome-h) - var(--copy-h)),calc(92cqw / var(--fig-ar,.62) + 24px)))}
-  .hp-poster .hp-scene,.hp-poster .hp-art,.hp-poster .hp-art.is-full{height:var(--scene-h)!important;min-height:0}
-  .hp-poster .hp-scene{position:relative;inset:auto;grid-row:1;grid-column:1;width:100%}
-  .hp-poster .hp-art,.hp-poster .hp-art.is-full{position:relative;inset:auto;grid-row:1;grid-column:1;width:100%;height:100%;min-height:0}
+  .hp-room{display:block;grid-row:1;grid-column:1;height:var(--scene-h)}
+  .hp-poster .hp-art,.hp-poster .hp-art.is-full{inset:0 auto auto 0;width:100%;height:var(--scene-h);min-height:0}
+  .hp-more{display:none}
   .hp-poster .hp-art.is-full{padding-top:10px;box-sizing:border-box}
-  .hp-poster .hp-left,.hp-poster .hp-scene-mirror,.hp-more{display:none}
   /* Title block over the figure's legs (place() in hero-poster.js): soft fade so it stays readable. */
   .hp-poster.hp-placed .hp-copy{z-index:4;padding-top:30px;background:linear-gradient(180deg,transparent,rgba(10,10,9,.7) 36px,rgba(10,10,9,.88) 70%)}
   .hp-poster .hp-copy{position:relative;grid-row:2;grid-column:1;left:auto;top:auto;transform:none;width:auto;padding:4px 14px 16px;gap:9px}
-  .hp-poster .hp-scene::after{content:"";position:absolute;inset:auto 0 0 0;height:70px;background:linear-gradient(180deg,transparent,#121211)}
   .hp-intro{font-size:.72rem;margin-bottom:-4px}
   .hp-name{margin:0;line-height:1}.hp-poster.has-mark .hp-name-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .hp-name-text{font-size:2.6rem}
@@ -119,3 +113,69 @@ html:not(.hero-poster-off):not(.art-disabled) #profile .profile-head{display:non
 #profile.hero-themed .ux-segments button[aria-pressed="true"]{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important}
 html.hero-themed .lab-hero-sticky .tabbar button[aria-pressed="true"]{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important}
 html.hero-themed .lab-hero-sticky{border-bottom:3px solid var(--hero-accent)}
+
+/* The scene stands still behind the whole hero page (James, 2026-12-31). It is the page's ground, so the splash has none of its own. */
+.hp-ground{position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;overflow:hidden;pointer-events:none;background:#121211}
+.hp-ground>*{position:absolute;inset:0}
+.hp-ground img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+.hp-ground .hp-scene-mirror{transform:scaleX(-1);filter:brightness(.62) saturate(.9)}
+.hp-ground-side{background:linear-gradient(90deg,#121211d9 0%,#121211a6 38%,#12121100 66%);opacity:calc(1 - var(--gone,0))}
+.hp-ground-dim{background:color-mix(in srgb,var(--hero-accent,#888) 9%,#101010);opacity:calc(var(--gone,0)*.74)}
+html.hero-ground body{isolation:isolate}
+html.hero-ground .hp-poster{background:none}
+html.hero-ground #profile.hero-themed::before{display:none}
+@media(max-width:900px),(orientation:portrait){.hp-ground .hp-scene-mirror,.hp-ground-side{display:none}}
+/* Stacked (phone, upright tablet): the shade behind the name fades out again, and the page below starts a little darker. */
+@media(max-width:900px),(orientation:portrait){
+  html.hero-ground .hp-poster.hp-placed .hp-copy{padding-bottom:44px;margin-bottom:-20px;background:linear-gradient(180deg,transparent,rgba(10,10,9,.68) 40px,rgba(10,10,9,.68) calc(100% - 90px),transparent)}
+  .hp-ground-dim{opacity:calc(.3 + var(--gone,0)*.46)}
+}
+/* The boxes on a hero page have a border all the way round in the hero's colour, so they read as cards on the scene (James, 2026-12-31). */
+#profile.hero-themed .panel{border:4px solid var(--hero-accent);box-shadow:0 6px 0 #000,0 14px 34px #000a}
+@media(max-width:700px){#profile.hero-themed .panel{border-width:3px}}
+/* Overview's sections have their own cream frames, so no second box around them. */
+#profile.hero-themed .panel.proto-overview{background:none;border:0;box-shadow:none}
+html body #profile.hero-themed #profileContent .play-guide li{border:2px solid color-mix(in srgb,var(--hero-accent) 60%,#161614)}
+
+/* Half banner (James, 2026-12-31): the splash folds as you scroll and then stays. Its bottom --half-h stays on screen; the figure
+   sits in a short sticky box, so it stops when its head reaches the top. place() in hero-poster.js measures the rest. */
+.hp-poster{--half-h:clamp(180px,30vh,330px);--gone:0;position:sticky;top:calc(var(--half-h) - var(--poster-h,100vh));z-index:40;overflow:visible}
+.hp-room{display:none}
+.hp-clip{position:absolute;inset:0;z-index:2;clip-path:inset(0);pointer-events:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 70px*var(--gone)),transparent);mask-image:linear-gradient(#000 calc(100% - 70px*var(--gone)),transparent)}
+.hp-stick{position:sticky;top:calc(-1*var(--fig-top,0px));height:calc(var(--half-h) + var(--fig-top,0px))}
+.hp-stick>.hp-art{height:calc(var(--poster-h,100vh)*.96)!important}
+.hp-poster .hp-copy{transform-origin:50% 100%;scale:calc(1 - (1 - var(--fit,1))*var(--gone));translate:0 calc(var(--drop,0px)*var(--gone))}
+.hp-intro{opacity:calc(1 - var(--gone))}
+.hp-more{opacity:calc(.8 - 2*var(--gone))}.hp-poster.is-half .hp-more{visibility:hidden}
+.hp-bar{position:absolute;inset:auto 0 0;height:var(--half-h);z-index:5;pointer-events:none}
+.hp-change{position:absolute;top:14px;right:18px;display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border:0;border-radius:0;background:#0b0b0acc;color:#f2ede2;font:800 .85rem/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 3px 0 #000;cursor:pointer;opacity:0;transition:opacity .15s}
+.hp-poster.is-half .hp-change{opacity:1;pointer-events:auto}
+.hp-change:focus-visible{outline:3px solid #f2ede2;outline-offset:3px}
+/* An exact copy of the still scene, only behind the folded banner and the tabs, so the page slides out of sight under them. */
+.hp-back{position:absolute;inset:auto 0 calc(-1*var(--tabs-h,0px));height:calc(var(--half-h) + var(--tabs-h,0px));z-index:0;overflow:hidden;visibility:hidden;pointer-events:none;background:#121211;-webkit-mask-image:linear-gradient(#000 calc(100% - 12px),transparent);mask-image:linear-gradient(#000 calc(100% - 12px),transparent)}
+.hp-poster.is-half .hp-back{visibility:visible}
+.hp-back-in{position:absolute;top:0;left:var(--back-x,0);width:var(--back-w,100vw);height:var(--back-h,100vh)}
+.hp-back-in>*{position:absolute;inset:0}
+.hp-back-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+.hp-back-in .hp-scene-mirror{transform:scaleX(-1);filter:brightness(.62) saturate(.9)}
+.hp-ground-dim{background:linear-gradient(color-mix(in srgb,var(--hero-accent,#888) 9%,#10101066),color-mix(in srgb,var(--hero-accent,#888) 9%,#101010) 42vh)}
+.hp-measure .hp-copy{scale:none!important;translate:none!important}.hp-measure .hp-stick{position:relative!important;top:0!important}
+#profile.has-poster #profileContent>.tabbar{position:sticky;z-index:41;margin-block:0 22px}
+#profile.has-poster>.ux-nav-return{z-index:42}
+.hp-poster{margin-bottom:8px!important}
+/* Tabs you are not on: a faded slab of plain stone, not the hero's colour or the cream of the one you are on (James, 2026-12-31). */
+#profile.hero-themed .tabbar>button:not([aria-pressed="true"]){background:#4b4842b3!important;color:#ded7c8!important;border:0!important}
+@media(hover:hover){#profile.hero-themed .tabbar>button:not([aria-pressed="true"]):hover{background:#625e56d9!important;color:#fff!important}}
+@media(max-width:700px),(orientation:portrait){
+  .hp-poster{--half-h:clamp(132px,19vh,230px)}
+  .hp-room{display:block}
+  .hp-stick>.hp-art{height:var(--scene-h)!important;translate:calc(17%*var(--gone)) 0}
+  .hp-back .hp-scene-mirror,.hp-back .hp-ground-side{display:none}
+  .hp-poster .hp-copy{transform-origin:0 100%}
+  html.hero-ground .hp-poster.hp-placed .hp-copy{--shade:rgba(10,10,9,calc(.68*(1 - var(--gone))));background:linear-gradient(180deg,transparent,var(--shade) 40px,var(--shade) calc(100% - 90px),transparent);padding-bottom:16px;margin-bottom:0}
+  .hp-change{top:auto;bottom:8px;right:10px;min-height:36px;padding:6px 10px}.hp-change-text{display:none}
+  #profile.has-poster #profileContent>.tabbar{margin-bottom:16px}
+}
+@media(max-height:520px) and (orientation:landscape){.hp-poster{--half-h:104px}}
+/* The torn paper of the picked tab is always the hero's colour (on a slow start it was cut before the colour was known, and came out cream). */
+#profile.hero-themed .tabbar .paper-pick{--paper:var(--hero-accent)!important}

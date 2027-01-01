@@ -105,24 +105,36 @@ async function outlined(p, sel, tag, what) {
         [...guide.querySelectorAll('li')].every(row => row.querySelector('img[data-art]') && row.querySelector('.play-move').textContent && row.scrollWidth <= row.clientWidth + 1) &&
         guide.scrollWidth <= guide.clientWidth + 1;
     }), `${tag} How to play shows Wraith's plan, combo and eight illustrated tips`);
-    // Approved 2026-12-16: sticky hero bar (name plate + the hero tabs) appears once the portrait card scrolls away, on every hero tab.
-    { const st = () => p.evaluate(() => { const b = document.querySelector('.lab-hero-sticky'), r = b?.getBoundingClientRect(), s = b && getComputedStyle(b);
-        return { on: !!b && s.visibility === 'visible' && +s.opacity > 0.9, top: Math.round(r?.top ?? -1), plate: !!b?.querySelector('.lab-plate .lab-plate-closeup'), tabs: [...(b?.querySelectorAll('[data-tab]') || [])].map(t => t.textContent.trim()) }; });
-      for (const t of ['abilities', 'overview', 'planner']) {
-        await open('hero/wraith/' + t); await p.evaluate(() => { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; }); await p.waitForTimeout(400);
-        const top = await st(); check(!top.on, `${tag} ${t}: no sticky bar while the portrait card shows`);
-        await p.evaluate(() => { document.scrollingElement.scrollTo(0, 1e6); document.body.scrollTo(0, 1e6); }); await p.waitForTimeout(600);
-                const canScroll = await p.evaluate(() => { const h = document.querySelector('#profileContent > .profile-head').getBoundingClientRect(); return h.top < -h.height * 0.06; });
-        if (!canScroll) continue; // page too short to scroll even a little of the card away
-        const r = await st(); check(r.on && r.top === 0 && r.plate && r.tabs.join() === 'Abilities,How to play,Build,Overview', `${tag} ${t}: sticky name plate + tabs after scrolling (${JSON.stringify(r)})`);
+    // Asked for 2026-12-31: every Buy together combo says what it is for, for every hero.
+    { const none = await p.evaluate(() => heroes.flatMap(h => CompanionSynergy.bundles(h).filter(b => !b.goal).map(b => h.id + '/' + b.target))); check(!none.length, `${tag} every combo has a goal (${none})`); }
+    // Asked for 2026-12-31: boxes on a hero page have a border on every side.
+    { const sides = await p.evaluate(() => { const e = document.createElement('div'); e.className = 'panel'; document.querySelector('#profileContent').append(e); const s = getComputedStyle(e), r = ['Top', 'Right', 'Bottom', 'Left'].map(k => parseFloat(s['border' + k + 'Width'])); e.remove(); return r; });
+      check(sides.every(w => w >= 2), `${tag} hero page boxes have a border all round (${sides})`); }
+    // Asked for 2026-12-31: the splash's scene stands still behind the whole hero page and darkens on the way down.
+    { const g = () => p.evaluate(() => { const e = document.querySelector('.hp-ground'), i = e?.querySelector('img:last-child'); return e ? { y: Math.round(e.getBoundingClientRect().top), full: e.getBoundingClientRect().height >= innerHeight && e.getBoundingClientRect().width >= innerWidth - 20, img: !!i?.naturalWidth, dim: +getComputedStyle(e.querySelector('.hp-ground-dim')).opacity } : null; });
+      await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(400); const a = await g(); await p.evaluate(() => scrollTo(0, 900)); await p.waitForTimeout(400); const b = await g(); await p.evaluate(() => scrollTo(0, 0));
+      check(a && b && a.y === 0 && b.y === 0 && a.full && a.img && b.dim > a.dim + .3, `${tag} hero scene is a still page background (${JSON.stringify([a, b])})`); }
+    // Asked for 2026-12-31: no solid box or heading strip on the patterned page; the cards themselves are solid.
+    { const g = await p.evaluate(() => { const bare = e => [getComputedStyle(e), getComputedStyle(e, '::before'), getComputedStyle(e, '::after')].every((s, i) => (i && s.content === 'none') || (s.backgroundColor === 'rgba(0, 0, 0, 0)' && s.backgroundImage === 'none' && s.boxShadow === 'none'));
+        return { box: bare(document.querySelector('.play-guide')), head: bare(document.querySelector('.play-plan')), cards: [...document.querySelectorAll('.play-guide li')].every(e => !/rgba\(|\/ 0?\./.test(getComputedStyle(e).backgroundColor)) }; });
+      check(g.box && g.head && g.cards, `${tag} How to play has no box behind it, and solid cards (${JSON.stringify(g)})`); }
+    // Asked for 2026-12-31 (replaces the slim bar of 2026-12-16 while the poster shows): scrolling folds the splash into a half
+    // banner that stays, with the tabs under it; changing tab does not move it, in any frame.
+    { const st = () => p.evaluate(() => { const r = s => { const b = document.querySelector(s)?.getBoundingClientRect(); return b && { top: Math.round(b.top), bottom: Math.round(b.bottom) }; };
+        return { half: document.querySelector('.hp-poster').classList.contains('is-half'), poster: r('.hp-poster').bottom, mark: r('.hp-poster .hp-mark'), tabs: r('#profileContent>.tabbar'), bar: !!document.querySelector('.lab-hero-sticky.is-on'), vh: innerHeight }; });
+      const end = () => p.evaluate(() => scrollTo(0, 1e6));
+      for (const t of ['abilities', 'play', 'overview', 'planner']) {
+        await open('hero/wraith/' + t); await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(400);
+        check(!(await st()).half, `${tag} ${t}: full splash at the top`);
+        await end(); await p.waitForTimeout(500); const r = await st();
+        check(r.half && !r.bar && r.mark.top >= 0 && r.mark.bottom < r.poster && r.tabs.top >= r.poster && r.tabs.top < r.poster + 30 && r.tabs.bottom < r.vh * .5, `${tag} ${t}: half banner and tabs stay (${JSON.stringify(r)})`);
       }
-      // 2026-12-17 regression: on a big monitor the card never scrolls fully away; the bar must still appear.
-      if (desk) { await p.setViewportSize({ width: 2560, height: 1440 }); await open('hero/wraith/overview'); await p.evaluate(() => { document.scrollingElement.scrollTo(0, 1e6); document.body.scrollTo(0, 1e6); }); await p.waitForTimeout(600);
-        const big = await st(), part = await p.evaluate(() => { const h = document.querySelector('#profileContent > .profile-head').getBoundingClientRect(); return h.top < -h.height * 0.06; });
-        check(!part || big.on, `${tag} 2560px Overview: sticky bar shows once the card is partly scrolled away (${JSON.stringify(big)})`);
-        await p.setViewportSize({ width: w, height: h }); await open('hero/wraith/planner'); await p.evaluate(() => { document.scrollingElement.scrollTo(0, 1e6); document.body.scrollTo(0, 1e6); }); await p.waitForTimeout(600); }
-      await p.locator('.lab-hero-sticky [data-tab="overview"]').click(); await p.waitForTimeout(800);
-      check(/#hero\/wraith\/overview$/.test(p.url()) && await p.locator('#profileContent .vs-panel').count() === 1, `${tag} sticky Overview tab switches to Overview`); }
+      const frames = await p.evaluate(async () => { const seen = new Set(); let go = true; const f = () => { const e = document.querySelector('.hp-poster'); seen.add(e ? Math.round(e.getBoundingClientRect().bottom) : 'gone'); if (go) requestAnimationFrame(f); };
+        document.querySelector('#profileContent>.tabbar [data-tab="overview"]').click(); requestAnimationFrame(() => requestAnimationFrame(f)); await new Promise(r => setTimeout(r, 900)); go = false; return [...seen]; });
+      const now = await st(); check(now.half && frames.length === 1 && frames[0] === now.poster, `${tag} changing tab leaves the banner still (${frames})`);
+      check(/#hero\/wraith\/overview$/.test(p.url()) && await p.locator('#profileContent .vs-panel').count() === 1, `${tag} Overview tab switches to Overview`);
+      const faded = await p.evaluate(() => [...document.querySelectorAll('#profileContent>.tabbar>button:not([aria-pressed="true"])')].every(e => !/, 0\)$|transparent/.test(getComputedStyle(e).backgroundColor)));
+      check(faded, `${tag} tabs you are not on have a faded background`); }
     await open('team'); await p.locator('#team .tb-strip').first().click(); await plates(p, tag, 'Team builder');
     // Approved 2026-12-14: hero choosers have no search box, and plates are big (desktop >=100px tall, phone one full-width plate per row).
     for (const [route, opener] of [['compare', '#compare .ux-cmp-name.is-left'], ['team', '#team .tb-strip']]) {
@@ -159,7 +171,7 @@ async function outlined(p, sel, tag, what) {
       return { bar: r ? r.width > 2 : false, details: !!t?.querySelector('.ux-tile-details'), x: !!t?.querySelector('.ux-tile-x') }; });
     check(!sel.bar && sel.details && sel.x, `${tag} Items selection: no floating bar, Details and ✕ on the card (${JSON.stringify(sel)})`);
     // Approved 2026-12-15: Build planner the same, no selection bar; the card's back has Details › only (no +), ✕ in the corner.
-    await open('hero/wraith/planner');
+    await open('hero/wraith/planner'); await p.locator('#builder .bs-door').click(); await p.waitForTimeout(400);
     { const t = p.locator('#builder .bp-shop .ux-shop-tile:not(.is-in-build)').first(); await t.scrollIntoViewIfNeeded(); await t.click(); await p.waitForTimeout(700);
       const ps = await p.evaluate(() => { const r = document.querySelector('.ux-rel-panel')?.getBoundingClientRect(); const t = document.querySelector('#builder .bp-shop .ux-shop-tile[aria-pressed=true]');
         return { bar: r ? r.width > 2 : false, details: !!t?.querySelector('.ux-tile-details'), x: !!t?.querySelector('.ux-tile-x'), plus: !!t?.querySelector('.ux-shop-back .ux-tile-act') }; });
@@ -197,7 +209,7 @@ async function outlined(p, sel, tag, what) {
       check(/^burst size$/i.test(t.trim()), `${tag} Compare icon tooltip just names the row (${JSON.stringify(t.slice(0, 60))})`); await p.keyboard.press('Escape'); }
     if (desk) {
       await p.evaluate(() => localStorage.removeItem('deadlock-build-planner-v1'));
-      await open('hero/wraith/planner');
+      await open('hero/wraith/planner'); await p.locator('#builder .bs-door').click(); await p.waitForTimeout(400);
       const before = await p.locator('#builder .bp-order-list > li').count();
       const t = p.locator('#builder .bp-shop .ux-shop-tile:not(.is-in-build)').first(); const nm = await t.getAttribute('data-item-tip');
       await t.click({ button: 'right' }); await p.waitForTimeout(600);
@@ -229,7 +241,8 @@ async function outlined(p, sel, tag, what) {
       check(await p.locator('#builder .ux-shop-tile.is-flipped, #builder .ux-focus').count() === 0, `${tag} clicking off a card unselects it (Build planner)`);
     }
     check(await p.locator('#nav a[data-nav="quickbuy"]:visible, .ux-mobile-nav a[data-nav="quickbuy"]').count() === 0, `${tag} no Quick Buy nav entry`);
-    await open('home'); check(await p.locator('.dc-home-music').count() === 0, `${tag} no Play music button`);
+    await open('home'); check(await p.locator('.hp-ground').count() === 0, `${tag} the hero scene stays on hero pages`);
+    check(await p.locator('.dc-home-music').count() === 0, `${tag} no Play music button`);
     // Approved 2026-12-28: the page you are on lies on a strip of worn paper, in the sidebar and in the phone bar.
     await open('items'); await p.waitForTimeout(500);
     const strip = await p.evaluate(sel => { const n = document.querySelector(sel), on = n.querySelector('a[aria-current=page]'), s = n.querySelector('.paper-slip:not([hidden])');
@@ -316,21 +329,68 @@ async function outlined(p, sel, tag, what) {
     }
 
     await open('hero/wraith/planner');
-    // Approved 2026-12-15: planner "Shop for" row has the Filter by need look but keeps its own categories.
-    await needGrid(p, '#builder .bp-goals', `${tag} Build planner Shop for`, desk);
-    const goals = await p.evaluate(() => [...document.querySelectorAll('#builder .bp-goals .lab-need')].map(b => b.textContent.trim()));
-    check(JSON.stringify(goals) === JSON.stringify(['All items', 'Damage', 'Abilities', 'Healing', 'Survival', 'Counters']), `${tag} planner keeps its own categories (${goals})`);
+    // Asked for 2026-12-31: the shop is a screen of its own, opened from the Build tab, with your build along the top.
+    { const box = p.locator('#builder dialog.bs-screen'), door = p.locator('#builder .bs-door');
+      check(!await box.isVisible() && await p.locator('#builder .bp-shop:visible').count() === 0, `${tag} the Build tab itself shows no shop`);
+      const top = await door.evaluate(e => e.getBoundingClientRect().top - document.querySelector('#builder .bp-root').getBoundingClientRect().top);
+      check(top < 40, `${tag} Open shop is the first thing on the Build tab (${Math.round(top)})`);
+      const url = p.url(); await door.click(); await p.waitForTimeout(400);
+      const full = await box.evaluate(e => { const r = e.getBoundingClientRect(); return r.left === 0 && r.top === 0 && r.width >= innerWidth - 1 && r.height >= innerHeight - 1 && e.scrollWidth <= e.clientWidth; });
+      const own = () => p.locator('#builder .bs-own').count(), list = () => p.locator('#builder .bp-order-list > li').count();
+      check(full && await own() === await list(), `${tag} the shop fills the window, with the build along the top (${await own()})`);
+      const n = await own(); await p.locator('#builder .bp-shop .bp-shop-cell:not(:has(.is-in-build)) .bp-shop-add').first().click(); await p.waitForTimeout(300);
+      check(await own() === n + 1 && await list() === n + 1, `${tag} an added item shows up along the top`);
+      await p.locator('#builder .bs-undo').click(); await p.waitForTimeout(300); check(await own() === n, `${tag} Undo works in the shop`);
+      await p.keyboard.press('Escape'); await p.waitForTimeout(200); if (await box.isVisible()) await p.keyboard.press('Escape'); await p.waitForTimeout(400);
+      check(!await box.isVisible() && p.url() === url, `${tag} Esc leaves the shop`);
+      await door.click(); await p.waitForTimeout(300); check(await p.evaluate(() => window.history.state?.buildShop === true), `${tag} the open shop has its own Back step`); await p.goBack(); await p.waitForTimeout(400);
+      check(!await box.isVisible() && p.url() === url, `${tag} Back leaves the shop, not the page`);
+      await door.click(); await p.waitForTimeout(300); await p.locator('#builder .bs-done').click(); await p.waitForTimeout(400);
+      check(!await box.isVisible() && await door.evaluate(e => e === document.activeElement), `${tag} Done leaves the shop and returns to the button`);
+      await door.click(); await p.waitForTimeout(400); }
+    // Asked for 2026-12-31: the game's own shop. Side pages, a filter row with tick lists, four price boxes per category. It replaces "Shop for".
+    { const shop = await p.evaluate(() => ({ tabs: [...document.querySelectorAll('#builder .bs-tab')].map(b => b.textContent.trim()).join(), menus: [...document.querySelectorAll('#builder .bs-filter')].map(b => b.textContent.trim()).join(),
+        cols: [...document.querySelectorAll('#builder .bp-shop .ux-shop-tier:first-of-type .ux-shop-col')].map(c => c.dataset.color).join(), lists: document.querySelectorAll('#builder .bs-list:not([hidden])').length }));
+      check(shop.tabs === 'Popular,All,Weapon,Spirit,Vitality' && shop.menus === 'Physical,Spirit,Defense,Mobility,Disruption,Misc' && shop.cols === 'Orange,Purple,Green' && !shop.lists, `${tag} Build shop has the game's pages and filters (${JSON.stringify(shop)})`);
+      const count = () => p.locator('#builder .bp-shop .ux-shop-tile').count(), menu = p.locator('#builder .bs-menu[data-menu=physical]');
+      await menu.locator('.bs-filter').click(); await menu.getByLabel('Melee', { exact: true }).check(); const melee = await count();
+      await menu.getByLabel('Ammo', { exact: true }).check(); const both = await count();
+      const inside = await p.evaluate(() => { const r = document.querySelector('#builder .bs-list:not([hidden])').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; });
+      check(melee === 7 && both > melee && inside, `${tag} filters narrow the shop, a second tick adds items, the list fits the window (${melee}, ${both})`);
+      await p.keyboard.press('Escape'); check(await p.locator('#builder .bs-list:visible').count() === 0, `${tag} Escape closes the filter list`);
+      await p.locator('#builder .bs-clear').click(); check(await count() === 156, `${tag} Clear filters shows every item again`);
+      for (const [page, want] of [['weapon', '7,16,19,11'], ['spirit', '8,12,13,16'], ['vitality', '8,15,14,17']]) { await p.locator(`#builder .bs-tab[data-shop=${page}]`).click();
+        const got = await p.evaluate(() => [...document.querySelectorAll('#builder .bp-shop .ux-shop-tier')].map(t => t.querySelectorAll('.ux-shop-tile').length).join());
+        check(got === want, `${tag} ${page} page: four price boxes with ${want} items (${got})`); }
+      await p.locator('#builder .bs-tab[data-shop=popular]').click(); const pop = await count(), faces = await p.locator('#builder .bp-shop .bs-face').count();
+      const wide = await p.evaluate(() => [...document.querySelectorAll('#builder .bs *')].filter(e => e.getClientRects().length && e.getBoundingClientRect().right > innerWidth + 1).length);
+      check(wide === 0, `${tag} nothing on the Popular page is wider than the window (${wide})`);
+      check(pop > 5 && pop === faces, `${tag} Popular page: every card has the hero's face (${pop}, ${faces})`);
+      await p.locator('#builder .bs-tab[data-shop=all]').click();
+      const cut = await p.evaluate(() => [...document.querySelectorAll('#builder .bp-shop .ux-shop-name')].filter(n => { const t = document.createTreeWalker(n, 4).nextNode(); if (!t) return false;
+        return [...t.data.matchAll(/[^\s-]+/g)].some(m => { const r = document.createRange(); r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length); return new Set([...r.getClientRects()].map(b => Math.round(b.top))).size > 1; }); }).map(n => n.textContent));
+      check(!cut.length, `${tag} no item name breaks inside a word (${cut.join()})`);
+      // Found in review 2026-12-31: a picked card must not leave the shop dimmed when its page is left.
+      await p.locator('#builder .bp-shop [data-item-tip="Extended Magazine"]').click(); await p.locator('#builder .bs-tab[data-shop=spirit]').click(); await p.locator('#builder .bs-tab[data-shop=all]').click();
+      check(await p.locator('#builder .bp-shop.ux-focus').count() === 0 && await p.locator('.ux-rel-panel').count() === 0, `${tag} leaving a page puts out the lights of the picked card`);
+      await menu.locator('.bs-filter').click(); await menu.getByLabel('Range', { exact: true }).check();
+      const magic = p.locator('#builder .bs-menu[data-menu=spirit]'); await magic.locator('.bs-filter').click(); await magic.getByLabel('Range', { exact: true }).check();
+      const chips = await p.evaluate(() => [...document.querySelectorAll('#builder .bs-active .bs-chip:not(.bs-clear)')].map(b => b.textContent).join());
+      check(chips === 'Range (Physical),Range (Spirit)', `${tag} two filters called Range can be told apart (${chips})`);
+      await magic.locator('input').last().focus(); await p.keyboard.press('Tab');
+      check(await p.locator('#builder .bs-list:visible').count() === 0, `${tag} tabbing out of a filter list closes it`);
+      await p.locator('#builder .bs-clear').click(); }
     // Approved 2026-12-15: suggested items are the same shop cards as the tiers, + in the corner, effect on the back, no extra text.
-    const sug = await p.evaluate(() => { const li = [...document.querySelectorAll('#builder .bp-sug-item')], shopT = document.querySelector('#builder .bp-shop .ux-shop-tile');
+    const sug = await p.evaluate(() => { const li = [...document.querySelectorAll('#builder .bs .bp-sug-item')], shopT = document.querySelector('#builder .bp-shop .ux-shop-tile');
       return { n: li.length, cards: li.every(l => l.querySelector('.ux-shop-tile .ux-shop-mat') && l.querySelector('.bp-sug-add')?.textContent === '+'),
         text: li.some(l => /Pairs with|Counters /.test(l.innerText)), w: li[0] ? Math.abs(li[0].querySelector('.ux-shop-tile').getBoundingClientRect().width - shopT.getBoundingClientRect().width) : 99,
-        bg: li[0] ? getComputedStyle(li[0].querySelector('.ux-shop-name')).backgroundColor : '' }; });
+        bg: li[0] ? getComputedStyle(li[0].querySelector('.ux-shop-tile')).backgroundColor : '' }; });
     check(sug.n > 0 && sug.cards && !sug.text && sug.w <= 3 && sug.bg !== 'rgba(0, 0, 0, 0)', `${tag} suggested items are tier-style cards with a + (${JSON.stringify(sug)})`);
-    if (sug.n) { await p.locator('#builder .bp-sug-item .ux-shop-tile').first().click(); await p.waitForTimeout(400);
-      check(await p.locator('#builder .bp-sug-item .ux-shop-tile.is-flipped .ux-shop-effect').count() === 1, `${tag} tapping a suggested card shows its effect on the back`);
-      check(await p.locator('#builder .bp-sug-item').first().locator('.bp-sug-add').isHidden(), `${tag} + only on the front of a suggested card`);
-      await p.locator('#builder .bp-sug-item .ux-shop-tile').first().click(); await p.waitForTimeout(300);
-      const before = await p.locator('#builder .bp-order-list > li').count(); await p.locator('#builder .bp-sug-add').first().click(); await p.waitForTimeout(500);
+    if (sug.n) { await p.locator('#builder .bs .bp-sug-item .ux-shop-tile').first().click(); await p.waitForTimeout(400);
+      check(await p.locator('#builder .bs .bp-sug-item .ux-shop-tile.is-flipped .ux-shop-effect').count() === 1, `${tag} tapping a suggested card shows its effect on the back`);
+      check(await p.locator('#builder .bs .bp-sug-item').first().locator('.bp-sug-add').isHidden(), `${tag} + only on the front of a suggested card`);
+      await p.locator('#builder .bs .bp-sug-item .ux-shop-tile').first().click(); await p.waitForTimeout(300);
+      const before = await p.locator('#builder .bp-order-list > li').count(); await p.locator('#builder .bs .bp-sug-add').first().click(); await p.waitForTimeout(500);
       check(await p.locator('#builder .bp-order-list > li').count() === before + 1, `${tag} suggested + adds the item to the build`); }
     // Approved 2026-12-17: every shop card in the Build tab has the + (front only, hidden once in the build).
     { const r = await p.evaluate(() => { const c = [...document.querySelectorAll('#builder .bp-shop .bp-shop-cell')], out = c.filter(x => !x.querySelector('.ux-shop-tile.is-in-build'));

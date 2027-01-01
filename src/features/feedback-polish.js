@@ -44,7 +44,7 @@
         if(state!==owner){toast({key,kind:'warn',title:'Undo unavailable',sub:'A different backup is now loaded.'});return}
         if(deleted){if(!state.trials.some(x=>x.id===t.id))state.trials.splice(Math.min(index,state.trials.length),0,t)}
         else state.trials=state.trials.filter(x=>x.id!==t.id);
-        persist();history();toast({key,title:deleted?'Playtest restored':'Playtest removed',icon:'↶'});
+        persist();trialHistory();toast({key,title:deleted?'Playtest restored':'Playtest removed',icon:'↶'});
         if(!deleted&&!state.trials.length)closeMile?.();
       }}
     });
