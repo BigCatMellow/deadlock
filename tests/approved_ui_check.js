@@ -116,24 +116,23 @@ async function outlined(p, sel, tag, what) {
     { const g = await p.evaluate(() => { const bare = e => [getComputedStyle(e), getComputedStyle(e, '::before'), getComputedStyle(e, '::after')].every((s, i) => (i && s.content === 'none') || (s.backgroundColor === 'rgba(0, 0, 0, 0)' && s.backgroundImage === 'none' && s.boxShadow === 'none'));
         return { box: bare(document.querySelector('.play-guide')), head: bare(document.querySelector('.play-plan')), cards: [...document.querySelectorAll('.play-guide li')].every(e => !/rgba\(|\/ 0?\./.test(getComputedStyle(e).backgroundColor)) }; });
       check(g.box && g.head && g.cards, `${tag} How to play has no box behind it, and solid cards (${JSON.stringify(g)})`); }
-    // Approved 2026-12-16: sticky hero bar (name plate + the hero tabs) appears once the portrait card scrolls away, on every hero tab.
-    { const st = () => p.evaluate(() => { const b = document.querySelector('.lab-hero-sticky'), r = b?.getBoundingClientRect(), s = b && getComputedStyle(b);
-        return { on: !!b && s.visibility === 'visible' && +s.opacity > 0.9, top: Math.round(r?.top ?? -1), plate: !!b?.querySelector('.lab-plate .lab-plate-closeup'), tabs: [...(b?.querySelectorAll('[data-tab]') || [])].map(t => t.textContent.trim()) }; });
-      for (const t of ['abilities', 'overview', 'planner']) {
-        await open('hero/wraith/' + t); await p.evaluate(() => { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; }); await p.waitForTimeout(400);
-        const top = await st(); check(!top.on, `${tag} ${t}: no sticky bar while the portrait card shows`);
-        await p.evaluate(() => { document.scrollingElement.scrollTo(0, 1e6); document.body.scrollTo(0, 1e6); }); await p.waitForTimeout(600);
-                const canScroll = await p.evaluate(() => { const h = document.querySelector('#profileContent > .profile-head').getBoundingClientRect(); return h.top < -h.height * 0.06; });
-        if (!canScroll) continue; // page too short to scroll even a little of the card away
-        const r = await st(); check(r.on && r.top === 0 && r.plate && r.tabs.join() === 'Abilities,How to play,Build,Overview', `${tag} ${t}: sticky name plate + tabs after scrolling (${JSON.stringify(r)})`);
+    // Asked for 2026-12-31 (replaces the slim bar of 2026-12-16 while the poster shows): scrolling folds the splash into a half
+    // banner that stays, with the tabs under it; changing tab does not move it, in any frame.
+    { const st = () => p.evaluate(() => { const r = s => { const b = document.querySelector(s)?.getBoundingClientRect(); return b && { top: Math.round(b.top), bottom: Math.round(b.bottom) }; };
+        return { half: document.querySelector('.hp-poster').classList.contains('is-half'), poster: r('.hp-poster').bottom, mark: r('.hp-poster .hp-mark'), tabs: r('#profileContent>.tabbar'), bar: !!document.querySelector('.lab-hero-sticky.is-on'), vh: innerHeight }; });
+      const end = () => p.evaluate(() => scrollTo(0, 1e6));
+      for (const t of ['abilities', 'play', 'overview', 'planner']) {
+        await open('hero/wraith/' + t); await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(400);
+        check(!(await st()).half, `${tag} ${t}: full splash at the top`);
+        await end(); await p.waitForTimeout(500); const r = await st();
+        check(r.half && !r.bar && r.mark.top >= 0 && r.mark.bottom < r.poster && r.tabs.top >= r.poster && r.tabs.top < r.poster + 30 && r.tabs.bottom < r.vh * .5, `${tag} ${t}: half banner and tabs stay (${JSON.stringify(r)})`);
       }
-      // 2026-12-17 regression: on a big monitor the card never scrolls fully away; the bar must still appear.
-      if (desk) { await p.setViewportSize({ width: 2560, height: 1440 }); await open('hero/wraith/overview'); await p.evaluate(() => { document.scrollingElement.scrollTo(0, 1e6); document.body.scrollTo(0, 1e6); }); await p.waitForTimeout(600);
-        const big = await st(), part = await p.evaluate(() => { const h = document.querySelector('#profileContent > .profile-head').getBoundingClientRect(); return h.top < -h.height * 0.06; });
-        check(!part || big.on, `${tag} 2560px Overview: sticky bar shows once the card is partly scrolled away (${JSON.stringify(big)})`);
-        await p.setViewportSize({ width: w, height: h }); await open('hero/wraith/planner'); await p.evaluate(() => { document.scrollingElement.scrollTo(0, 1e6); document.body.scrollTo(0, 1e6); }); await p.waitForTimeout(600); }
-      await p.locator('.lab-hero-sticky [data-tab="overview"]').click(); await p.waitForTimeout(800);
-      check(/#hero\/wraith\/overview$/.test(p.url()) && await p.locator('#profileContent .vs-panel').count() === 1, `${tag} sticky Overview tab switches to Overview`); }
+      const frames = await p.evaluate(async () => { const seen = new Set(); let go = true; const f = () => { const e = document.querySelector('.hp-poster'); seen.add(e ? Math.round(e.getBoundingClientRect().bottom) : 'gone'); if (go) requestAnimationFrame(f); };
+        document.querySelector('#profileContent>.tabbar [data-tab="overview"]').click(); requestAnimationFrame(() => requestAnimationFrame(f)); await new Promise(r => setTimeout(r, 900)); go = false; return [...seen]; });
+      const now = await st(); check(now.half && frames.length === 1 && frames[0] === now.poster, `${tag} changing tab leaves the banner still (${frames})`);
+      check(/#hero\/wraith\/overview$/.test(p.url()) && await p.locator('#profileContent .vs-panel').count() === 1, `${tag} Overview tab switches to Overview`);
+      const faded = await p.evaluate(() => [...document.querySelectorAll('#profileContent>.tabbar>button:not([aria-pressed="true"])')].every(e => !/, 0\)$|transparent/.test(getComputedStyle(e).backgroundColor)));
+      check(faded, `${tag} tabs you are not on have a faded background`); }
     await open('team'); await p.locator('#team .tb-strip').first().click(); await plates(p, tag, 'Team builder');
     // Approved 2026-12-14: hero choosers have no search box, and plates are big (desktop >=100px tall, phone one full-width plate per row).
     for (const [route, opener] of [['compare', '#compare .ux-cmp-name.is-left'], ['team', '#team .tb-strip']]) {

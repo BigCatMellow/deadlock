@@ -109,7 +109,7 @@ with sync_playwright() as p:
         check(page.evaluate("CompanionQuickBuy.plan(H.get('abrams'))") == start, f"{tag} planning a match leaves your saved build alone")
         check(not errors, f"{tag} no page errors {errors[:2]}")
         ctx.close()
-    # With motion on, the slim hero bar stays at the top of the screen (a leftover transform once trapped it in the page).
+    # With motion on, the half hero banner stays at the top of the screen (a leftover transform once trapped it in the page).
     ctx = browser.new_context(viewport={"width": 390, "height": 664}, reduced_motion="no-preference")
     ctx.add_init_script("window.CompanionSplash={settingsRow(){},stub:true}")
     ctx.route("http**://**/*", lambda r: r.abort())
@@ -120,10 +120,10 @@ with sync_playwright() as p:
     page.locator("#profile .hp-poster").wait_for()
     page.wait_for_timeout(1500)
     page.evaluate("scrollTo(0, 1100)")
-    page.locator(".lab-hero-sticky.is-on").wait_for(state="attached")
+    page.locator(".hp-poster.is-half").wait_for(state="attached")
     page.wait_for_timeout(500)
-    bar = page.evaluate("document.querySelector('.lab-hero-sticky').getBoundingClientRect().top")
-    check(abs(bar) < 2, f"[390] the hero bar stays on screen while scrolling ({bar})")
+    bar = page.evaluate("document.querySelector('.hp-poster').getBoundingClientRect().bottom - document.querySelector('.hp-bar').offsetHeight")
+    check(abs(bar) < 2, f"[390] the half banner stays on screen while scrolling ({bar})")
     ctx.close()
     browser.close()
 

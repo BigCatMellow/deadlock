@@ -653,7 +653,7 @@
   // Your hero, not an enemy you just looked up.
   // These buttons ask for the content, so land on it rather than on the hero's poster (playtest 2026-12-24).
   // The slim hero bar covers the page's own tabs once the poster is gone, so line the two up.
-  ux.goTo=path=>{go(path);setTimeout(()=>{const t=document.querySelector('#profile .tabbar');if(t&&t.getBoundingClientRect().top>innerHeight/2)window.scrollTo({top:scrollY+t.getBoundingClientRect().bottom-(ux.heroSticky?.measure?.()||0),behavior:'instant'})},350)};
+  ux.goTo=path=>{go(path);setTimeout(()=>{const t=document.querySelector('#profile .tabbar');if(t&&document.querySelector('#profile .hp-poster'))window.scrollTo({top:window.CompanionHeroPoster.foldY(),behavior:'instant'});else if(t&&t.getBoundingClientRect().top>innerHeight/2)window.scrollTo({top:scrollY+t.getBoundingClientRect().bottom-(ux.heroSticky?.measure?.()||0),behavior:'instant'})},350)};
   const resumeId=()=>window.CompanionVersus?.me()?.id;
   const resumeHome=button('',()=>ux.goTo('hero/'+resumeId()+'/planner'),'ux-continue lab-resume'),resumeHeroes=button('',()=>ux.goTo('hero/'+resumeId()+'/planner'),'ux-continue lab-resume');
   function syncResume(){
@@ -692,14 +692,14 @@
     const bar=el('div','lab-hero-sticky');bar.setAttribute('aria-label','Hero');bar.inert=true;
     const tabs=el('div','tabbar lab-hero-sticky-tabs');tabs.setAttribute('aria-label','Hero sections');
     let hero='',watched=null,shown=false;
+    // The hero poster folds into its own half banner with the page's own tabs (James, 2026-12-31), so this bar is for pages without it.
+    const poster=()=>pc.querySelector(':scope>.hp-poster');
     const place=()=>{const r=prof.getBoundingClientRect(),cs=getComputedStyle(prof);const l=r.left+parseFloat(cs.paddingLeft),w=r.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);bar.style.left=l+'px';bar.style.width=w+'px';
-      document.documentElement.style.setProperty('--hero-sticky-h',shown?bar.offsetHeight+'px':'0px')};
+      if(!poster())document.documentElement.style.setProperty('--hero-sticky-h',shown?bar.offsetHeight+'px':'0px')};
     const show=on=>{if(on===shown)return;shown=on;bar.classList.toggle('is-on',on);bar.inert=!on;place()};
     // Show as soon as the card starts scrolling off the top (5%), not only when it is fully gone:
     // on big monitors most tabs are too short to scroll the whole card away (owner report 2026-12-17).
-    // The hero poster is taller than the screen and already holds the same options, so with it the bar
-    // waits until the poster has almost left the screen (owner report 2026-12-21).
-    const io=new IntersectionObserver(es=>{for(const e of es)if(e.target===watched)show((e.target.classList.contains('hp-poster')?e.boundingClientRect.bottom<120:e.boundingClientRect.top<0&&e.intersectionRatio<0.95)&&!prof.hidden)},{threshold:[0,.02,.05,.1,.15,.2,.4,.6,.8,.9,.95,1]});
+    const io=new IntersectionObserver(es=>{for(const e of es)if(e.target===watched)show(!poster()&&e.boundingClientRect.top<0&&e.intersectionRatio<0.95&&!prof.hidden)},{threshold:[0,.02,.05,.1,.15,.2,.4,.6,.8,.9,.95,1]});
     function sync(){
       if(!bar.isConnected)prof.append(bar);
       const h=typeof currentHero!=='undefined'?currentHero:null;if(!h||prof.hidden){show(false);return}
@@ -709,8 +709,7 @@
       {const b=bar.firstElementChild;if(b&&!b.classList.contains('lab-plate'))ux.heroPlate(b,h.id)} // retried until the hero art layers have loaded
       const real=pc.querySelector(':scope>.tabbar');
       if(real)tabs.replaceChildren(...[...real.querySelectorAll('[data-tab]')].map(t=>{const c=el('button','',t.textContent);c.type='button';c.dataset.tab=t.dataset.tab;c.setAttribute('aria-pressed',t.getAttribute('aria-pressed'));return c}));
-      // The hero poster (hero-poster.js), when shown, stands in for the card.
-      const head=pc.querySelector(':scope>.hp-poster')||pc.querySelector(':scope>.profile-head');if(head!==watched){if(watched)io.unobserve(watched);watched=head;if(head)io.observe(head);else show(false)}
+      const head=poster()?null:pc.querySelector(':scope>.profile-head');if(head!==watched){if(watched)io.unobserve(watched);watched=head;if(head)io.observe(head);else show(false)}
     }
     // Switching from the bar: land at the top of the new tab, just under the bar.
     tabs.addEventListener('click',()=>setTimeout(()=>{const t=pc.querySelector(':scope>.tabbar');(t?.nextElementSibling||t)?.scrollIntoView({block:'start'})}));
@@ -723,9 +722,12 @@
   document.addEventListener('click',e=>{
     const t=e.target.closest?.('#profile [data-tab]');if(!t||!currentHero)return;
     const y=scrollY; // before the page is rebuilt: a shorter page would clamp it
-    setTimeout(()=>{const want='#hero/'+currentHero.id+'/'+profileTab;if(location.hash!==want){
+    // With the half banner up, the new tab starts right under it; the banner itself doesn't move.
+    const back=()=>scrollTo({top:window.CompanionHeroPoster?.land?.(y)??y,left:0,behavior:'instant'});
+    requestAnimationFrame(back); // before the new tab is first drawn
+    setTimeout(()=>{back();const want='#hero/'+currentHero.id+'/'+profileTab;if(location.hash!==want){
       // The page scrolls to the top when the address changes; put it back right after that, however late it comes.
-      window.addEventListener('hashchange',()=>scrollTo({top:y,left:0,behavior:'instant'}),{once:true});location.replace(want)}});
+      window.addEventListener('hashchange',back,{once:true});location.replace(want)}});
   },true);
   // A toast belongs to the page it came from.
   let toastPage=location.hash.split('/').slice(0,2).join('/');
