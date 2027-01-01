@@ -45,13 +45,24 @@ window.E = (() => {
     const c1 = addv(p1, d1, s), c2 = addv(p2, d2, t), d = sub(c1, c2);
     return [dot(d, d), s];
   }
-  // Hitboxes. Heroes/troopers: capsule body + head sphere. Orbs: sphere.
+  // Hit areas. Paper heroes: the head ring, and every part of the drawn figure. Troopers and heroes without a picture: capsule body + head
+  // sphere. Orbs: sphere.
+  // Where the line a to b goes through the sheet, which always faces you: [share of the way, metres right, metres up], or null.
+  function onSheet(t, a, go) {
+    const D = Math.hypot(t.p[0], t.p[2]), n = [t.p[0] / D, 0, t.p[2] / D], k = (D - dot(a, n)) / dot(go, n);
+    if (!(k >= 0)) return null;
+    const q = sub(addv(a, go, k), t.p); return [k, dot(q, tangent(t.p)), q[1]];
+  }
   const headC = t => [t.p[0], t.p[1] + t.hy, t.p[2]];
   const aimPt = t => (t.kind === 'orb' ? t.p : [t.p[0], t.p[1] + t.hy * 0.78, t.p[2]]);
   function hitSeg(t, a, b) {
     if (t.kind === 'orb') { const [d2, s] = segSeg(a, b, t.p, t.p); return d2 <= (t.r + 0.05) ** 2 ? ['body', s] : null; }
     const hc = headC(t), [dh, sh] = segSeg(a, b, hc, hc);
     if (dh <= (t.hr + 0.04) ** 2) return ['head', sh];
+    if (t.pic && window.Range) {
+      const s = onSheet(t, a, sub(b, a)), on = Range.body(t, s ? s[1] : 0, s ? s[2] : 0);
+      if (on !== null) return s && s[0] <= 1 && on ? ['body', s[0]] : null;
+    }
     const lo = [t.p[0], t.p[1] + t.r, t.p[2]], hi = [t.p[0], t.p[1] + t.bh - t.r, t.p[2]], [db, sb] = segSeg(a, b, lo, hi);
     return db <= (t.r + 0.04) ** 2 ? ['body', sb] : null;
   }
@@ -141,7 +152,7 @@ window.E = (() => {
   function at(yaw, dist, y) { const r = yaw * D2R; return [dist * Math.sin(r), y == null ? -EYE : y, dist * Math.cos(r)]; }
   function mkHero(yaw, dist, extra) {
     const e = pickEnemy();
-    return Object.assign({ kind: 'hero', pic: e.id, holes: [], p: at(yaw, dist), v: [0, 0, 0], r: 0.36 * R.p.size, bh: 1.55, hy: 1.72, hr: 0.16 * R.p.size, hp: 1, max: 1, born: R.c, id: ++R.tid, color: e.color, name: e.name, mv: e.move || 6.7, dashV: (e.dash || 10) / (e.dashT || 0.68) }, extra || {});
+    return Object.assign({ kind: 'hero', pic: e.id, holes: [], p: at(yaw, dist), v: [0, 0, 0], k: R.p.size, r: 0.36 * R.p.size, bh: 1.55 * Math.max(1, R.p.size), hy: 1.72 * Math.max(1, R.p.size), hr: 0.16 * R.p.size, /* smaller: the head stays at head height; larger: the feet stay on the ground */ hp: 1, max: 1, born: R.c, id: ++R.tid, color: e.color, name: e.name, mv: e.move || 6.7, dashV: (e.dash || 10) / (e.dashT || 0.68) }, extra || {});
   }
   function mkOrb(yaw, dist, extra) {
     return Object.assign({ kind: 'orb', p: at(yaw, dist, -EYE + 0.9), v: [0, rand(2.6, 3.4), 0], r: 0.26 * R.p.size * (R.p.vary ? rand(0.8, 1.25) : 1), hp: 1, max: 1, born: R.c, id: ++R.tid, life: 1.9, color: Math.random() < 0.5 ? '#8fd694' : '#f0a35c' }, extra || {});
@@ -342,13 +353,11 @@ window.E = (() => {
     if (g.burst > 1) { f.burst = f.burst > 0 ? f.burst - 1 : g.burst - 1; f.next = R.c + (f.burst > 0 ? Math.max(0.03, g.ibt) : g.cycle); }
     else f.next = R.c + g.cycle;
   }
-  // Leave a hole where a bullet goes through a paper target. Looks only: scoring uses the hit areas.
+  // Leave a hole where a bullet goes through a paper target. Looks only: hitSeg decides what counts.
   function punch(t, a, dir, reach) {
     if (!t.pic || !window.Range) return;
-    const D = Math.hypot(t.p[0], t.p[2]), n = [t.p[0] / D, 0, t.p[2] / D], da = dot(a, n), k = (D - da) / dot(dir, n);
-    if (!(k >= 0 && k <= reach)) return;
-    const q = sub(addv(a, dir, k), t.p), u = dot(q, tangent(t.p));
-    if (Range.onPaper(t.pic, u, q[1])) { t.holes.push([u, q[1], Math.random() * 6]); if (t.holes.length > 40) t.holes.shift(); }
+    const s = onSheet(t, a, dir); if (!s || s[0] > reach) return;
+    if (Range.onPaper(t, s[1], s[2])) { t.holes.push([s[1], s[2], Math.random() * 6]); if (t.holes.length > 40) t.holes.shift(); }
   }
   function stepBullets(dt) {
     const grav = G * (R.g.grav || 0);

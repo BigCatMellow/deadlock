@@ -1,5 +1,6 @@
 // Shooting-range look for Aim Coach: heroes as torn paper targets on a wooden stake, with bullet holes.
-// Only draws. Hit areas, movement and scoring stay in engine.js, so the paper prints the real hit areas.
+// The drawn figure is the hit area (James, 2027-01-01): body() tells engine.js whether a point is on it. The printed ring is the head.
+// Movement and scoring stay in engine.js.
 'use strict';
 window.Range = (() => {
   // Head centre in each picture (share of its width and height). The feet are at the bottom edge.
@@ -10,6 +11,7 @@ window.Range = (() => {
     synth: [0.61, 0.1], gigawatt: [0.53, 0.14], magician: [0.6, 0.135], chessmaster: [0.53, 0.135], priest: [0.54, 0.105], frank: [0.45, 0.07],
     viscous: [0.61, 0.11], warden: [0.51, 0.1], wraith: [0.52, 0.125], yamato: [0.47, 0.07]
   };
+  const MASK = 50, NEAR = 2; // the figure's shape: cells per metre, and cells of slack (0.04 m, the width of a bullet)
   const HY = 1.72, LIFT = 0.12, PX = 300; // head height (m), gap under the feet (m), sheet pixels per metre
   const sheets = {};
 
@@ -34,6 +36,27 @@ window.Range = (() => {
   }
   function trace(c, pts) { c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath(); }
 
+  // The figure as a grid of yes and no, a bullet's width larger all round. Null when the browser won't let us read the
+  // picture (page opened as a file): engine.js then uses its plain shape, and the paper prints that one.
+  function shapeOf(img, W, H, pad, figW, figH) {
+    try {
+      const w = Math.ceil(W / PX * MASK), h = Math.ceil(H / PX * MASK), iw = img.naturalWidth, ih = img.naturalHeight, cv = document.createElement('canvas'); cv.width = iw; cv.height = ih;
+      const c = cv.getContext('2d', { willReadFrequently: true }); c.drawImage(img, 0, 0);
+      const d = c.getImageData(0, 0, iw, ih).data, ink = new Uint8Array(w * h), on = new Uint8Array(w * h);
+      // Every pixel counts, so thin parts (a bow, a strap) are not lost.
+      for (let y = 0; y < ih; y++) for (let x = 0; x < iw; x++) if (d[(y * iw + x) * 4 + 3] > 127) ink[Math.floor((pad + (y + 0.5) / ih * figH) * MASK) * w + Math.floor((pad + (x + 0.5) / iw * figW) * MASK)] = 1;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (ink[y * w + x])
+        for (let b = -NEAR; b <= NEAR; b++) for (let a = -NEAR; a <= NEAR; a++) if (a * a + b * b <= NEAR * NEAR && x + a >= 0 && x + a < w && y + b >= 0 && y + b < h) on[(y + b) * w + x + a] = 1;
+      return { on, w, h };
+    } catch (e) { return null; }
+  }
+  // The figure's edge in red, like the zones on a range target.
+  function rimOf(img, W, H, pad, figW, figH) {
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+    for (let i = 0; i < 16; i++) c.drawImage(img, pad * PX + Math.cos(i * Math.PI / 8) * 5, pad * PX + Math.sin(i * Math.PI / 8) * 5, figW * PX, figH * PX);
+    c.globalCompositeOperation = 'source-in'; c.fillStyle = '#9e261a'; c.fillRect(0, 0, W, H); return cv;
+  }
+
   function make(id, img) {
     const [hx, hy] = HEADS[id], rnd = seeded(id);
     // Scale the figure so its head lands on the head hit area and its feet near the ground.
@@ -51,6 +74,8 @@ window.Range = (() => {
     }
     if (rnd() < 0.6) { const x = W * (0.2 + rnd() * 0.6), y = H * (0.6 + rnd() * 0.3), r = 26 + rnd() * 20; c.strokeStyle = 'rgba(110,78,40,.2)'; c.lineWidth = 5; c.beginPath(); c.arc(x, y, r, rnd() * 6, 5 + rnd() * 6); c.stroke(); }
     for (let i = 0; i < 420; i++) { c.fillStyle = rnd() < 0.6 ? 'rgba(74,58,38,.16)' : 'rgba(255,252,240,.32)'; c.fillRect(rnd() * W, rnd() * H, 1 + rnd() * 2.4, 1 + rnd() * 1.6); }
+    const shape = shapeOf(img, W, H, pad, figW, figH);
+    if (shape) { c.globalAlpha = 0.75; c.drawImage(rimOf(img, W, H, pad, figW, figH), 0, 0); c.globalAlpha = 1; }
     c.drawImage(img, pad * PX, pad * PX, figW * PX, figH * PX);
     c.globalCompositeOperation = 'multiply'; c.fillStyle = 'rgba(240,234,220,.6)'; c.fillRect(0, 0, W, H); // the figure is ink on that paper
     c.globalCompositeOperation = 'source-over';
@@ -61,7 +86,7 @@ window.Range = (() => {
     // Half-size copies: far targets stay clean instead of shimmering.
     const levels = [cv];
     while (levels[levels.length - 1].height > 60) { const p = levels[levels.length - 1], n = document.createElement('canvas'); n.width = Math.max(1, p.width >> 1); n.height = Math.max(1, p.height >> 1); const k = n.getContext('2d'); k.imageSmoothingQuality = 'high'; k.drawImage(p, 0, 0, n.width, n.height); levels.push(n); }
-    return { levels, left, right, top, bottom };
+    return { levels, left, right, top, bottom, shape };
   }
 
   function load(ids) {
@@ -75,17 +100,19 @@ window.Range = (() => {
   // s: pixels per metre at the target, x and y: where its feet are on screen.
   function draw(c, t, x, y, ground, s) {
     const p = sheet(t.pic); if (!p) return false;
-    const h = (p.top - p.bottom) * s, w = (p.left + p.right) * s, L = x - p.left * s, T = y - p.top * s, line = Math.max(1, 0.012 * s);
+    const k1 = t.k || 1, S = s * k1, h = (p.top - p.bottom) * S, w = (p.left + p.right) * S, L = x - p.left * S, T = y - t.hy * s - (p.top - HY) * S, line = Math.max(1, 0.012 * s);
     c.fillStyle = 'rgba(0,0,0,.42)'; c.beginPath(); c.ellipse(x, ground, w * 0.42, Math.max(1, 0.07 * s), 0, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#5d4326'; c.fillRect(x - 0.035 * s, T + h * 0.5, 0.07 * s, ground - T - h * 0.5); // stake
     c.fillStyle = 'rgba(255,226,170,.16)'; c.fillRect(x - 0.035 * s, T + h * 0.5, 0.02 * s, ground - T - h * 0.5);
     let k = 0; while (k < p.levels.length - 1 && p.levels[k + 1].height >= h) k++;
     c.drawImage(p.levels[k], L, T, w, h);
-    // The real hit areas, printed like the zones on a range target.
+    // The printed head ring. The red edge of the figure is part of the sheet; without a shape the plain zone is drawn.
     if (s > 26) {
       c.lineWidth = line; c.strokeStyle = 'rgba(158,38,26,.8)'; c.beginPath(); c.arc(x, y - t.hy * s, t.hr * s, 0, Math.PI * 2); c.stroke();
-      c.strokeStyle = 'rgba(158,38,26,.55)'; c.setLineDash([0.07 * s, 0.05 * s]);
-      c.beginPath(); if (c.roundRect) c.roundRect(x - t.r * s, y - t.bh * s, t.r * 2 * s, t.bh * s, t.r * s); else c.rect(x - t.r * s, y - t.bh * s, t.r * 2 * s, t.bh * s); c.stroke(); c.setLineDash([]);
+      if (!p.shape) {
+        c.strokeStyle = 'rgba(158,38,26,.55)'; c.setLineDash([0.07 * s, 0.05 * s]);
+        c.beginPath(); if (c.roundRect) c.roundRect(x - t.r * s, y - t.bh * s, t.r * 2 * s, t.bh * s, t.r * s); else c.rect(x - t.r * s, y - t.bh * s, t.r * 2 * s, t.bh * s); c.stroke(); c.setLineDash([]);
+      }
     }
     for (const o of t.holes || []) {
       const hx = x + o[0] * s, hy = y - o[1] * s, r = Math.max(1.1, 0.026 * s);
@@ -94,8 +121,16 @@ window.Range = (() => {
     }
     return true;
   }
-  // Is this point (metres right of the stake, metres up) on the paper?
-  function onPaper(id, u, v) { const p = sheet(id); return !!p && u > -p.left + 0.06 && u < p.right - 0.06 && v > p.bottom + 0.06 && v < p.top - 0.06; }
+  // u, v: metres right of the stake and up from the feet. t.k is how large the target is; its head stays at t.hy.
+  const own = (t, u, v) => [u / (t.k || 1), (v - t.hy) / (t.k || 1) + HY];
+  /** Is this point on the figure itself? Null: there is no shape to go by. */
+  function body(t, u, v) {
+    const p = sheet(t.pic); if (!p || !p.shape) return null;
+    const q = own(t, u, v), x = Math.floor((q[0] + p.left) * MASK), y = Math.floor((p.top - q[1]) * MASK), m = p.shape;
+    return x >= 0 && y >= 0 && x < m.w && y < m.h && m.on[y * m.w + x] === 1;
+  }
+  // Is it on the paper?
+  function onPaper(t, a, b) { const p = sheet(t.pic), [u, v] = own(t, a, b); return !!p && u > -p.left + 0.06 && u < p.right - 0.06 && v > p.bottom + 0.06 && v < p.top - 0.06; }
 
-  return { HEADS, load, sheet, draw, onPaper };
+  return { HEADS, load, sheet, draw, onPaper, body };
 })();

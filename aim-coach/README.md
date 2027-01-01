@@ -30,7 +30,7 @@ Habits measured: sliding through targets, too many corrections, overshooting, st
 Other parts:
 
 - **Heroes and guns** (`heroes.json`): every hero's gun from the community Deadlock API snapshot of 17 Dec 2026. Unlimited ammo, no reloading. Holding fire widens the spread up to the gun's own maximum (`penMin`, `penMax` in degrees, from `m_AimingShootSpreadPenalty` in the game's `abilities.vdata`). Shotgun pellets use a simple cone, not the game's pellet patterns. Check: `tests/aim_spread_check.py`.
-- **Paper targets** (`range.js`): enemies are torn paper sheets on a stake, and bullets leave holes. Looks only: the printed red ring and dashed outline are the real hit areas, unchanged. 26 upright heroes have a sheet. A plain figure shows until the pictures load.
+- **Paper targets** (`range.js`): enemies are torn paper sheets on a stake, and bullets leave holes. The drawn hero is the hit area: every part inside the red edge counts, coat and weapon too, and the red ring is the head. Empty paper does not count. Smaller and larger targets have smaller and larger pictures. Heroes without a sheet, and the page opened as a file, use a plain shape. Check: `tests/aim_hit_area_check.py`. 26 upright heroes have a sheet. A plain figure shows until the pictures load.
 - **Sounds**: each hero's own gun (three shots and an echo; Bebop and Graves hold a beam), and the game's hit, headshot, kill and orb sounds. Only the picked hero's files are loaded. Opened as a file, or before they are loaded, plain sounds play. Check: `tests/aim_sound_check.py`.
 - **Shooting range**: mixed paper heroes and floating orbs. It does not feed the sens tuner, the habits or the flick statistics.
 - **Free play**: any drill; still watched for habits and slips.
