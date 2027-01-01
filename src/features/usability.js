@@ -22,6 +22,8 @@
   const MODES=['beginner','standard','compact'];
   const cleanExtras=(raw,heroExists,itemExists)=>{
     if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Invalid backup extras');
+    const book=raw.handbook;
+    if(book!==undefined&&(!Array.isArray(book?.completed)||book.completed.some(id=>typeof id!=='string')||typeof book.last!=='string'))throw Error('Invalid handbook progress');
     const marks=raw.matchBuild;
     if(!marks||typeof marks!=='object'||Array.isArray(marks))throw Error('Invalid match ownership');
     if(typeof raw.artwork!=='boolean'||!MODES.includes(raw.learning))throw Error('Invalid artwork or explanation preference');
@@ -143,11 +145,15 @@
   const knownItem=ref=>Boolean(findItem(ref));
   ux.validateBackup=raw=>backupCore(raw,validated,h=>H.has(h),knownItem);
   ux.restoreExtras=raw=>{
-    if(raw.version===2)return;
+    if(raw.version===2)return true;
     const x=cleanExtras(raw.extras,h=>H.has(h),knownItem);
     // Restore planner data first so a mounted planner re-renders with it.
-    if(x.buildPlanner!==undefined)window.CompanionBuildPlanner?.restore?.(x.buildPlanner);
-    window.companionMatchData?.set(x.matchBuild,x.quickBuy);artSet(x.artwork);window.companionLearning?.set(x.learning);
+    // Attempt every section even if a previous write failed. Keep the full import in this tab.
+    const planner=x.buildPlanner===undefined||window.CompanionBuildPlanner?.restore?.(x.buildPlanner);
+    const match=window.companionMatchData?.set(x.matchBuild,x.quickBuy);
+    const art=artSet(x.artwork);
+    const learning=window.companionLearning?.set(x.learning);
+    return Boolean(planner&&match&&art&&learning);
   };
   function settings(opener){
     modal('settings','Settings',(body,footer,d)=>{

@@ -58,7 +58,7 @@
     trialSaved:t=>{if(!t)return;trialToast(t,state,false,0);if(state.trials.length===1)window.dcMilestone({count:'1',unit:'Playtest',deco:heroName(t.hero),title:'First playtest logged',body:'Log a few more to compare your top heroes.'})},
     trialDeleted:(t,i)=>trialToast(t,state,true,i),
     backupExported:()=>toast({key:'backup',variant:'telegram',head:'Telegram · Backup',title:backupLine()+' Download started. Stop.',action:{label:'OK'}}),
-    backupImported:()=>{closeMile?.();toast({key:'backup',variant:'telegram',head:'Telegram · Import',kind:storage?'ok':'warn',title:backupLine()+(storage?' Restored. Stop.':' Restored for this session only. Stop.'),action:{label:'OK'}})},
+    backupImported:(kept=storage)=>{closeMile?.();toast({key:'backup',variant:'telegram',head:'Telegram · Import',kind:kept?'ok':'warn',title:kept?backupLine()+' Restored. Stop.':'Loaded in this tab. Some data could not be saved. Keep your backup file.',action:{label:'OK'}})},
     backupFailed:message=>toast({key:'backup',kind:'err',title:'Import failed',sub:message,action:{label:'Try again',run:()=>byId('importData')?.click()}})
   };
   const emptyActions={

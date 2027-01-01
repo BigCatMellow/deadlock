@@ -41,7 +41,7 @@ with sync_playwright() as p:
     def names(page, hero): return [b["name"] for b in stored(page, "deadlock-build-planner-v1").get(hero, {}).get("builds", [])]
     def save(page, name):
         page.locator("#builder .bp-save-name").fill(name); page.locator("#builder .bp-save button[type=submit]").click()
-        if not page.evaluate("!!window.keep"): meet(page.context)
+        if not any(tab.evaluate("!!window.keep") for tab in page.context.pages): meet(page.context)
     shown = lambda page: page.locator("#builder .bp-build strong").all_text_contents()
     order = lambda page: page.evaluate("CompanionBuildPlanner.draft(currentHero.id)")
     V = "hero/vindicta/planner"

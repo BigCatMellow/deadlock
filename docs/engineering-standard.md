@@ -13,8 +13,8 @@ Started by dano (Codex), finished by zulu (Claude), January 1, 2027. Update the 
 | Practice app | The PC restarts or loses power during practice | Settings come back the next time the app opens | The next-start cleanup is in `client-tests.ps1`. A real power cut is not tested. | Partly |
 | Practice app | The disk is full | Nothing is damaged, the player is told | Nothing yet | To do |
 | Companion | The browser can't store anything | It never says "Saved" when it isn't | `tests/save_message_check.py` | Done, automatic |
-| Companion | Two tabs change the same builds | No build is lost without a word | Nothing yet | To do |
-| Companion | A damaged backup is loaded | It is checked before anything is replaced | The app checks it, and `browser_check.py` loads good backups. Loading damaged ones still needs its own test. | Partly |
+| Companion | Two tabs change the same builds | No build is lost without a word. Each save looks again at what is stored and adds only its own change. | `tests/two_tabs_check.py` | Done, automatic |
+| Companion | A damaged backup is loaded | It is checked before anything is replaced | `tests/damaged_backup_check.py`. `browser_check.py` loads good ones. | Done, automatic |
 | Match App | The connection drops, or an old build arrives late | The last good build stays. The newest edit wins. | Nothing yet | To do |
 
 Rules for code that writes files:
@@ -34,7 +34,7 @@ GitHub runs these on every pull request that touches the tool:
 | --- | --- |
 | Companion browser regression | The Companion: pages, hero introduction, sounds, builds, teams |
 | Standalone consistency | The built copies match the source |
-| Aim trainer and saving tests | Where shots go, hit areas, shotgun patterns, gun sounds, the "Saved" message, kept pictures |
+| Aim trainer and saving tests | Where shots go, hit areas, shotgun patterns, gun sounds, the "Saved" message, two open tabs, damaged backups, kept pictures |
 | Practice app tests | Settings, scores, server crash, and the window |
 
 GitHub has no Deadlock, so these stay on a PC. Run them before every release:
@@ -62,8 +62,7 @@ GitHub has no Deadlock, so these stay on a PC. Run them before every release:
 
 ## To do next, most important first
 
-1. Companion: two tabs, and a test with damaged backups.
-2. Match App: lost connection and late builds.
-3. Practice app: a full disk.
-4. Practice app: two hours of opening, picking and closing, to see if memory keeps growing.
-5. Practice app: sign the app, so Windows stops warning about it. This costs money, so the owner decides.
+1. Match App: lost connection and late builds.
+2. Practice app: a full disk.
+3. Practice app: two hours of opening, picking and closing, to see if memory keeps growing.
+4. Practice app: sign the app, so Windows stops warning about it. This costs money, so the owner decides.

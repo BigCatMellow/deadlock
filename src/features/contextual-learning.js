@@ -125,8 +125,8 @@
   }
   function setLearningMode(value){
     if(!['beginner','standard','compact'].includes(value))return;
-    mode=value;try{localStorage.setItem('deadlock-learning-mode',mode)}catch{}
-    document.querySelectorAll('[data-learning-inline]').forEach(x=>x.remove());clearLabels();scan();
+    mode=value;let kept=true;try{localStorage.setItem('deadlock-learning-mode',mode)}catch{kept=false}
+    document.querySelectorAll('[data-learning-inline]').forEach(x=>x.remove());clearLabels();scan();return kept;
   }
   window.companionLearning={addHandbookTerms:rows=>{for(const {name,definition} of rows){if(name&&definition&&!Object.keys(terms).some(k=>k.toLowerCase()===name.toLowerCase()))terms[name]=[definition,'See Learn → Reference for the complete context.']}},get:()=>mode,set:setLearningMode,open:trigger=>openHelp(null,trigger),openTerm:(key,trigger)=>openHelp(terms[key]?key:null,trigger),search:q=>Object.keys(terms).filter(k=>String(q).toLowerCase().split(/\s+/).filter(Boolean).every(w=>[k,...terms[k]].join(' ').toLowerCase().includes(w))).map(k=>({name:k,description:terms[k][0]}))};
   function openHelp(key, trigger){

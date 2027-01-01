@@ -267,9 +267,10 @@
   const clean=value=>({completed:Array.isArray(value?.completed)?[...new Set(value.completed.filter(x=>ids.has(x)))]:[],last:ids.has(value?.last)?value.last:''});
   let reading=clean(null);
   try{reading=clean(JSON.parse(localStorage.getItem(storageKey)||'null'))}catch{}
-  // Another tab may have marked lessons since: look again first, then change one thing.
-  const look=()=>{try{const text=localStorage.getItem(storageKey);if(text)reading=clean(JSON.parse(text))}catch{}};
-  const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(reading))}catch{}window.CompanionUX?.syncReading?.()};
+  // Another tab may have marked lessons since: look again first, then change one thing. Not when only this tab has the latest.
+  let kept=true;
+  const look=()=>{if(!kept)return;try{const text=localStorage.getItem(storageKey);if(text)reading=clean(JSON.parse(text))}catch{}};
+  const save=()=>{kept=true;try{localStorage.setItem(storageKey,JSON.stringify(reading))}catch{kept=false}window.CompanionUX?.syncReading?.();return kept};
   const legacy=['fundamentals-1','fundamentals-1','fundamentals-3','fundamentals-8','fundamentals-7','fundamentals-7','fundamentals-6','fundamentals-8','fundamentals-6','fundamentals-1','fundamentals-6','fundamentals-6','fundamentals-6','fundamentals-6','fundamentals-practice','reference-sources','fundamentals-1','reference-sources'];
   const canonical=id=>ids.has(id)?id:legacy[Number(/^section-(\d+)$/.exec(id||'')?.[1])-1]||'';
   const toc=make('nav','zip-toc hb-toc');toc.setAttribute('aria-label','Guide chapters');
@@ -342,7 +343,14 @@
   if(ux){
     const exportData=ux.exportData,restore=ux.restoreExtras;
     ux.exportData=()=>{look();const result=exportData();result.extras.handbook=clean(reading);return result};
-    ux.restoreExtras=raw=>{restore(raw);if(raw?.extras?.handbook){reading=clean(raw.extras.handbook);save();if(!learn.hidden)show(reading.last,true)}};
+    ux.restoreExtras=raw=>{
+      const rest=restore(raw);
+      if(raw.version===2||!raw.extras.handbook)return rest;
+      reading=clean(raw.extras.handbook);
+      const saved=save();
+      if(!learn.hidden)show(reading.last,true);
+      return rest&&saved;
+    };
   }
   // Existing glossary plus definitions from the source quick-reference tables.
   const glossary=[];

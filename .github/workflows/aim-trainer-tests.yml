@@ -1,4 +1,4 @@
-# The aim trainer, the "Saved" message and the pictures kept between visits, in a real browser.
+# The aim trainer, the "Saved" message, two open tabs, damaged backups and the pictures kept between visits, in a real browser.
 name: Aim trainer and saving tests
 on:
   pull_request:
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        check: [aim_spread_check, aim_hit_area_check, aim_sound_check, save_message_check, keep_pictures_check]
+        check: [aim_spread_check, aim_hit_area_check, aim_sound_check, save_message_check, two_tabs_check, damaged_backup_check, keep_pictures_check]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

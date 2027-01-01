@@ -7408,7 +7408,24 @@ const colors=['Orange','Green','Purple'],cats=['Weapon','Vitality','Spirit'];
 const defaultState=()=>({version:2,favorites:['wraith','seven','paradox'],recent:[],trials:[],theme:'dark'});let storage=true,state=defaultState();
 function validated(v){if(!v||v.version!==2||!Array.isArray(v.favorites)||!Array.isArray(v.recent)||!Array.isArray(v.trials))throw Error('Invalid companion backup');return {version:2,readChapters:Array.isArray(v.readChapters)?[...new Set(v.readChapters.filter(x=>typeof x==='string'&&/^section-(?:[1-9]|1[0-8])$/.test(x)))]:[],reduceMotion:v.reduceMotion===true,lastChapter:typeof v.lastChapter==='string'&&/^section-\d+$/.test(v.lastChapter)?v.lastChapter:'',recentSearches:Array.isArray(v.recentSearches)?[...new Set(v.recentSearches.filter(x=>typeof x==='string').map(x=>x.slice(0,120)))].slice(0,6):[],favorites:[...new Set(v.favorites.filter(x=>H.has(x)))],recent:[...new Set(v.recent.filter(x=>H.has(x)))].slice(0,8),theme:v.theme==='light'?'light':'dark',trials:v.trials.filter(t=>t&&H.has(t.hero)&&Array.isArray(t.ratings)&&t.ratings.length===5&&t.ratings.every(n=>Number.isInteger(n)&&n>=1&&n<=10)&&typeof t.notes==='string'&&typeof t.date==='string').slice(0,2000).map(t=>({hero:t.hero,ratings:t.ratings,notes:t.notes.slice(0,5000),date:t.date.slice(0,40),id:String(t.id??Math.random()).slice(0,80)}))}}
 try{let old=localStorage.getItem('deadlock-companion-v2');if(old)state=validated(JSON.parse(old));else {let f=JSON.parse(localStorage.getItem('deadlock-saved-v1')||'null');if(Array.isArray(f))state.favorites=[...new Set([...state.favorites,...f.filter(x=>H.has(x))])]}localStorage.setItem('deadlock-companion-v2',JSON.stringify(state))}catch(e){storage=false}
-function persist(){try{localStorage.setItem('deadlock-companion-v2',JSON.stringify(state));storage=true}catch(e){storage=false}$('#storageStatus').textContent=storage?'Saved locally in this browser.':'Storage unavailable. Changes are session-only; export to keep them.';}
+// Another tab may have saved since this one last looked. So before every save, look again and put only this tab's own changes on top.
+// A new state object (a loaded backup) is not mixed with anything: it replaces what is there.
+const readKey=key=>{try{return localStorage.getItem(key)}catch{return null}};
+let synced={owner:state,text:readKey('deadlock-companion-v2')};
+function takeOverState(){
+ const text=readKey('deadlock-companion-v2');if(state!==synced.owner||!text||text===synced.text)return false;
+ let was={},theirs;try{theirs=validated(JSON.parse(text))}catch{return false}try{was=JSON.parse(synced.text)||{}}catch{}
+ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),uniq=a=>[...new Set(a)],next={...theirs};
+ for(const k of ['theme','reduceMotion','lastChapter'])if(state[k]!==was[k])next[k]=state[k];
+ for(const k of ['favorites','readChapters','trials']){const id=x=>x.id??x,ids=a=>new Set((a||[]).map(id)),mine=ids(state[k]),old=ids(was[k]),there=ids(theirs[k]);
+  next[k]=[...theirs[k].filter(x=>mine.has(id(x))||!old.has(id(x))),...(state[k]||[]).filter(x=>!old.has(id(x))&&!there.has(id(x)))]}
+ for(const [k,max] of [['recent',8],['recentSearches',6]])if(state[k]?.length&&!same(state[k],was[k]))next[k]=uniq([state[k][0],...state[k].filter(x=>!was[k]?.includes(x)),...theirs[k]]).slice(0,max);
+ Object.assign(state,next);synced.text=text;return true}
+// The same for a table of builds: change() gets what is stored now. What the browser could not store is done again on top of it later.
+function sharedStore(key,read,pack=x=>x){let seen,data,waiting=[];
+ const get=()=>{const text=readKey(key);if(data===undefined||text!==seen){seen=text;data=waiting.reduce((d,change)=>change(d),read(text))}return data};
+ return {get,change(change){data=change(get());const text=JSON.stringify(pack(data));try{localStorage.setItem(key,text);seen=text;waiting=[];return true}catch{waiting.push(change);return false}}}}
+function persist(){takeOverState();try{const text=JSON.stringify(state);localStorage.setItem('deadlock-companion-v2',text);synced.text=text;storage=true}catch(e){storage=false}synced.owner=state;$('#storageStatus').textContent=storage?'Saved locally in this browser.':'Storage unavailable. Changes are session-only; export to keep them.';}
 const nav=[['home','Home','⌂'],['heroes','Heroes','◈'],['draft','Draft assistant','▤'],['compare','Compare','⇄'],['team','Team builder','⚔'],['weapons','Weapon feel','⌖'],['items','Items','▦'],['tracker','Playtests','✓'],['learn','Learn','≡']];
 $('#nav').innerHTML=nav.map(([id,n,icon])=>`<a href="#${id}" data-nav="${id}"><span aria-hidden="true">${icon}</span>${n}</a>`).join('');
 const options=(list,initial)=> (initial?`<option value="">${esc(initial)}</option>`:'')+list.map(x=>typeof x==='string'?`<option>${esc(x)}</option>`:`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
@@ -7491,8 +7508,30 @@ function compare(){if(window.CompanionUX)return window.CompanionUX.compare();let
 const dimensions=['Gunplay satisfaction','Ability satisfaction','Tactical freedom','Ease of use','Desire to play again'];$('#ratings').innerHTML=dimensions.map((n,i)=>`<div class="sliderrow"><label for="r${i}">${n} <output id="o${i}">5</output></label><input type="range" min="1" max="10" value="5" id="r${i}"></div>`).join('');dimensions.forEach((_,i)=>$('#r'+i).oninput=e=>$('#o'+i).textContent=e.target.value);const average=t=>t.ratings.reduce((a,b)=>a+b,0)/5;
 function trialHistory(){let rows=state.trials.slice().reverse();$('#history').innerHTML=rows.length?rows.map(t=>`<article class="panel"><div class="page-title"><div class="trial-heading">${heroArt(H.get(t.hero))}<div><h3>${esc(H.get(t.hero).name)} · ${average(t).toFixed(1)}/10</h3><p class="muted small">${esc(t.date)}</p></div></div><button data-delete-trial="${esc(t.id)}">Delete</button></div><p>${esc(t.notes)||'No notes.'}</p><div class="tags">${t.ratings.map((v,i)=>`<span class="pill">${dimensions[i]} ${v}/10</span>`).join('')}</div></article>`).join(''):'<div class="empty">No playtests recorded yet.</div>';if(!rows.length){$('#recommendations').innerHTML='';return}let groups=heroes.map(h=>{let r=rows.filter(t=>t.hero===h.id);return {h,n:r.length,mean:r.length?r.reduce((a,t)=>a+average(t),0)/r.length:0}}).filter(x=>x.n).sort((a,b)=>b.mean-a.mean);let top=groups[0],candidates=heroes.filter(h=>!groups.some(x=>x.h.id===h.id)).map(h=>({h,s:h.tags.filter(t=>top.h.tags.includes(t)).length+(h.weaponClass===top.h.weaponClass?3:0)})).sort((a,b)=>b.s-a.s).slice(0,3);$('#recommendations').innerHTML=`<div class="panel"><h3>Based on your playtests</h3><p>${esc(top.h.name)} leads your recorded enjoyment (${top.mean.toFixed(1)}/10 across ${top.n} match${top.n===1?'':'es'}). Small samples are exploratory.</p>${candidates.length?'<p>Try similar untested heroes:</p><div class="actions">'+candidates.map(x=>`<button class="visual-link" data-go="hero/${x.h.id}">${heroArt(x.h)}${esc(x.h.name)}</button>`).join('')+'</div>':''}</div>`}
 $('#saveTrial').onclick=()=>{state.trials.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2),hero:$('#trackHero').value,ratings:dimensions.map((_,i)=>Number($('#r'+i).value)),notes:$('#notes').value.slice(0,5000),date:new Date().toLocaleString()});$('#notes').value='';persist();trialHistory();$('#saveMessage').textContent=storage?'Playtest saved.':'Playtest recorded for this session; export to keep it.';window.CompanionFeedback?.trialSaved(state.trials.at(-1))};
-$('#exportData').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(window.CompanionUX?window.CompanionUX.exportData():state,null,2)],{type:'application/json'}));a.href=u;a.download='deadlock-companion-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);window.CompanionFeedback?.backupExported()};
-$('#importData').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{if(file.size>5000000)throw Error('Backup too large');let raw=JSON.parse(await file.text());let v=window.CompanionUX?window.CompanionUX.validateBackup(raw):validated(raw);if(!(window.dcConfirm?await window.dcConfirm({title:'Replace your data?',body:'This backup replaces the favorites, playtests and marks saved on this device.',ok:'Replace',danger:true}):confirm('Replace saved companion data with this backup?')))return;state=v;applyTheme();persist();window.CompanionUX?.restoreExtras(raw);trialHistory();home();$('#storageStatus').textContent=storage?'Backup imported.':'Backup imported for this session only.';window.CompanionFeedback?.backupImported()}catch(err){$('#storageStatus').textContent='Import failed: '+err.message;window.CompanionFeedback?.backupFailed(err.message)}finally{e.target.value=''}};
+$('#exportData').onclick=()=>{takeOverState();let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(window.CompanionUX?window.CompanionUX.exportData():state,null,2)],{type:'application/json'}));a.href=u;a.download='deadlock-companion-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);window.CompanionFeedback?.backupExported()};
+$('#importData').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    if(file.size>5000000)throw Error('Choose a backup no larger than 5 MB.');
+    const text=await file.text();
+    if(!text.trim())throw Error('This file is empty. Choose another backup.');
+    let raw;
+    try{raw=JSON.parse(text)}catch{throw Error('This file is damaged or incomplete. Choose another backup.')}
+    const v=window.CompanionUX?window.CompanionUX.validateBackup(raw):validated(raw);
+    if(!(window.dcConfirm?await window.dcConfirm({title:'Replace your data?',body:'This backup replaces saved data on this device, including favorites and playtests.',ok:'Replace',danger:true}):confirm('Replace saved companion data with this backup?')))return;
+    state=v;applyTheme();persist();
+    const extrasKept=window.CompanionUX?window.CompanionUX.restoreExtras(raw):true;
+    const kept=storage&&extrasKept;
+    trialHistory();home();
+    if(!$('#profile').hidden)renderProfile();
+    if(!$('#heroes').hidden)renderHeroes();
+    $('#storageStatus').textContent=kept?'Backup imported.':'Some data could not be saved. Keep your backup file.';
+    window.CompanionFeedback?.backupImported(kept);
+  }catch(err){
+    $('#storageStatus').textContent='Import failed: '+err.message;
+    window.CompanionFeedback?.backupFailed(err.message);
+  }finally{e.target.value=''}
+};
 let chapters=$$('#chapters>.chapter');$('#learnSearch').oninput=()=>{let q=$('#learnSearch').value;chapters.forEach(c=>{c.hidden=!matches(q,c.textContent);if(q&&!c.hidden)c.open=true})};$('#openChapters').onclick=()=>chapters.filter(c=>!c.hidden).forEach(c=>c.open=true);$('#closeChapters').onclick=()=>chapters.forEach(c=>c.open=false);
 function globalSearch(){if(window.CompanionUX)return window.CompanionUX.search();let q=$('#globalSearch').value.trim();if(!q){$('#globalResults').innerHTML='<p class="muted">Search the full offline reference.</p>';return}let a=heroes.filter(h=>matches(q,heroText(h))).slice(0,12),b=items.filter(i=>matches(q,itemText(i))).slice(0,12),c=chapters.filter(x=>matches(q,x.textContent)).slice(0,6);$('#globalResults').innerHTML=[...a.map(h=>`<button class="visual-link" data-go="hero/${h.id}">${heroArt(h)}<strong>${esc(h.name)}</strong> · Hero</button>`),...b.map(i=>`<button class="visual-link" data-item="${esc(i.name)}">${itemArt(i)}<strong>${esc(i.name)}</strong> · Item</button>`),...c.map(x=>`<button class="visual-link" data-go="learn/${x.id}">${x.querySelector('.chapter-thumb')?.outerHTML||''}${esc(x.summary?.textContent||x.querySelector('summary').textContent)} · Guide</button>`)].join('')||'<p class="muted">No results.</p>'}
 $('#globalButton').onclick=()=>{$('#globalDialog').showModal();$('#globalSearch').focus();globalSearch()};$('#globalSearch').oninput=globalSearch;document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!$('#globalDialog').open)$('#globalButton').click()}});
@@ -7599,7 +7638,7 @@ async function loadArt(){
   if(!artOn)return;
   let ac=heroes.flatMap(h=>h.abilities.map(a=>abilityKey(h,a))).filter(k=>artCandidates(k).length).length;let hc=heroes.filter(h=>artCandidates(artKey('hero',h.name)).length).length,ic=items.filter(i=>artCandidates(artKey('item',i.id)).length).length;artUpdateStatus(`Artwork links found: ${hc}/${heroes.length} heroes and ${ic}/${items.length} items and ${ac} ability icons. Images are loaded as needed; unverified or unavailable artwork may show a fallback.`)
 }
-function artSet(on){artOn=on;document.documentElement.classList.toggle('art-disabled',!on);document.getElementById('artToggle').textContent=on?'Hide artwork':'Show artwork';document.getElementById('artToggle').setAttribute('aria-pressed',String(on));try{localStorage.setItem('deadlock-art-enabled',String(on))}catch{}if(on){artRefresh();loadArt()}else{artRefresh();artUpdateStatus('Artwork hidden. Gameplay tools remain available offline.')}}
+function artSet(on){artOn=on;document.documentElement.classList.toggle('art-disabled',!on);document.getElementById('artToggle').textContent=on?'Hide artwork':'Show artwork';document.getElementById('artToggle').setAttribute('aria-pressed',String(on));let kept=true;try{localStorage.setItem('deadlock-art-enabled',String(on))}catch{kept=false}if(on){artRefresh();loadArt()}else{artRefresh();artUpdateStatus('Artwork hidden. Gameplay tools remain available offline.')}return kept}
 function blobData(blob){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob)})}
 async function packOne(k){if(safeData(artEmbedded[k]))return artEmbedded[k];for(let url of [...(embeddedArt(artEmbedded[k])?[artEmbedded[k]]:[]),...(artMap.get(k)||[])]){try{let res=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});if(!res.ok)continue;let b=await res.blob();if(!/^image\/(png|jpeg|webp|gif)$/.test(b.type)||b.size>10*1024*1024)continue;let d=await blobData(b);if(safeData(d))return d}catch{}}return null}
 async function saveArtPack(){const offline=document.querySelector('meta[name="companion-offline-file"]')?.content;if(offline&&/^[\w./-]+\.html(?:\?offline)?$/.test(offline)&&!offline.includes('//')){let a=document.createElement('a');a.href=offline;a.download='Deadlock_Companion_Illustrated_Offline.html';document.body.append(a);a.click();a.remove();artUpdateStatus('Downloading the complete offline copy (every image and sound included, about 40 MB).');return}let btn=document.getElementById('artPack'),progress=document.getElementById('artProgress');btn.disabled=true;progress.hidden=false;try{if(!artOn){artSet(true)}await loadArt();let keys=allArtKeys(),available=keys.filter(k=>safeData(artEmbedded[k])||artMap.has(k));let packed={},done=0;progress.max=Math.max(available.length,1);progress.value=0;let index=0;async function worker(){while(index<available.length){let k=available[index++],d=await packOne(k);if(d)packed[k]=d;progress.value=++done;artUpdateStatus(`Saving artwork: ${done}/${available.length} processed; ${Object.keys(packed).length} embedded.`)}}await Promise.all(Array.from({length:4},worker));let n=Object.keys(packed).length;if(!n){artUpdateStatus('No image binaries could be downloaded. Browser or CDN restrictions may block offline packing.');return}let clone=document.documentElement.cloneNode(true);clone.querySelector('#art-embedded').textContent=JSON.stringify(packed);clone.querySelectorAll('img[data-art]').forEach(el=>{el.removeAttribute('src');el.removeAttribute('data-art-signature');el.classList.remove('ready')});clone.querySelector('#artPack').removeAttribute('disabled');clone.querySelector('#artProgress').setAttribute('hidden','');clone.querySelector('#artStatus').textContent=`${n} embedded images in this copy.`;clone.classList.remove('art-disabled');const learnShell=clone.querySelector('.zip-learn-shell');const originalChapters=learnShell?.querySelector('#chapters');if(originalChapters){learnShell.before(originalChapters);originalChapters.querySelectorAll('.chapter').forEach(c=>{c.hidden=false;c.open=false})}clone.querySelectorAll('[data-fx]').forEach(el=>el.remove());clone.querySelectorAll('[data-fx-seen],[data-fx-count]').forEach(el=>{el.removeAttribute('data-fx-seen');el.removeAttribute('data-fx-count')});let blob=new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Deadlock_Companion_Illustrated_Offline.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);artUpdateStatus(`Offline copy requested: ${n}/${keys.length} images embedded. Remaining images use fallbacks or load when online.`)}finally{btn.disabled=false;progress.hidden=true}}
@@ -7613,6 +7652,11 @@ for(const id of ['draftHero','trackHero','offer1','offer2','offer3','resetOffers
 
 for(const [id,url] of Object.entries(profileReleaseArt))artAdd('profile:'+id,url);
 applyTheme();persist();route();refreshArtPreviews();
+// Saved in another tab: show it here too, without moving the page.
+function showOtherTab(){const still=state.reduceMotion===true;if(!takeOverState())return;applyTheme();if(still!==(state.reduceMotion===true))window.dispatchEvent(new Event('companion-motion-change'));
+ for(const b of $$('[data-star]')){const on=state.favorites.includes(b.dataset.star);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Remove':'Save')+' '+H.get(b.dataset.star)?.name+' favorite')}
+ if(!$('#home').hidden)home();if(!$('#tracker').hidden)trialHistory();if(!$('#heroes').hidden&&$('#viewFilter').value==='favorites')renderHeroes()}
+window.addEventListener('storage',showOtherTab);document.addEventListener('visibilitychange',()=>{if(!document.hidden)showOtherTab()});
 // Watch only newly inserted artwork nodes; never rerender the app or reset its state.
 document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new MutationObserver(records=>{if(records.some(r=>r.addedNodes.length))artRefresh()});artObserver.observe(document.body,{childList:true,subtree:true});document.getElementById('artToggle').onclick=()=>artSet(!artOn);document.getElementById('artRetry').onclick=()=>{artFailures.clear();document.querySelectorAll('img[data-art]').forEach(el=>delete el.dataset.artSignature);if(!artOn)artSet(true);else{artRefresh();loadArt()}};document.getElementById('artPack').onclick=saveArtPack;artSet(artOn);
 </script>
@@ -8435,8 +8479,8 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
   }
   function setLearningMode(value){
     if(!['beginner','standard','compact'].includes(value))return;
-    mode=value;try{localStorage.setItem('deadlock-learning-mode',mode)}catch{}
-    document.querySelectorAll('[data-learning-inline]').forEach(x=>x.remove());clearLabels();scan();
+    mode=value;let kept=true;try{localStorage.setItem('deadlock-learning-mode',mode)}catch{kept=false}
+    document.querySelectorAll('[data-learning-inline]').forEach(x=>x.remove());clearLabels();scan();return kept;
   }
   window.companionLearning={addHandbookTerms:rows=>{for(const {name,definition} of rows){if(name&&definition&&!Object.keys(terms).some(k=>k.toLowerCase()===name.toLowerCase()))terms[name]=[definition,'See Learn → Reference for the complete context.']}},get:()=>mode,set:setLearningMode,open:trigger=>openHelp(null,trigger),openTerm:(key,trigger)=>openHelp(terms[key]?key:null,trigger),search:q=>Object.keys(terms).filter(k=>String(q).toLowerCase().split(/\s+/).filter(Boolean).every(w=>[k,...terms[k]].join(' ').toLowerCase().includes(w))).map(k=>({name:k,description:terms[k][0]}))};
   function openHelp(key, trigger){
@@ -12456,30 +12500,52 @@ window.ShopFilters = {
   const resolve = ref => (typeof findItem === 'function' ? findItem(ref) : undefined) || I.get(ref);
   const souls = n => n.toLocaleString() + ' souls';
 
-  function readStore() {
+  // Two tabs can be open: sharedStore (index.html) looks at what is stored again before every change.
+  const store = sharedStore(STORE, text => {
     try {
-      const raw = JSON.parse(localStorage.getItem(STORE) || '{}');
+      const raw = JSON.parse(text || '{}');
       return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
     } catch { return {}; }
-  }
-  let store = readStore(), unkept = false; // unkept: the browser could not store the latest, so only this copy has it
+  });
   const toIds = names => unique(names).map(name => resolve(name)?.id).filter(Boolean);
   const toNames = ids => Array.isArray(ids) ? unique(ids.map(id => resolve(id)?.name).filter(Boolean)) : null;
   function entry(heroId) {
-    const value = store[heroId];
+    const value = store.get()[heroId];
     return value && typeof value === 'object' ? value : {};
   }
-  /** True when the browser kept it. If not (storage full or blocked), it only lasts until the page closes. */
-  function persist(heroId, patch) {
-    const next = {...entry(heroId), ...patch};
-    for (const key of Object.keys(next)) if (next[key] === undefined) delete next[key];
-    if (Object.keys(next).length) store[heroId] = next; else delete store[heroId];
-    let kept = true;
-    try { localStorage.setItem(STORE, JSON.stringify(store)); } catch { kept = false; }
-    if ('builds' in patch) window.CompanionQuickBuy?.tellMatchApp();
-    unkept = !kept;
+  /** True when the browser kept it. If not (storage full or blocked), it only lasts until the page closes.
+      `builds` is a function: it gets the hero's variants as they are stored now, maybe changed in another tab. */
+  function persist(heroId, {builds, ...patch}) {
+    const kept = store.change(all => {
+      const was = all[heroId] && typeof all[heroId] === 'object' ? all[heroId] : {}, next = {...was, ...patch};
+      if (builds) next.builds = builds((Array.isArray(was.builds) ? was.builds : []).filter(build => typeof build?.name === 'string'));
+      for (const key of Object.keys(next)) if (next[key] === undefined) delete next[key];
+      const {[heroId]: _, ...out} = all;
+      if (Object.keys(next).length) out[heroId] = next;
+      return out;
+    });
+    if (builds) window.CompanionQuickBuy?.tellMatchApp();
+    const open = drafts.get(heroId);
+    if (open) open.seen = listKey(heroId);
     return kept;
   }
+  // The list a hero's Build tab starts from: the unsaved one, else the saved one. Changed in another tab: take it over,
+  // and keep this tab's list for Undo.
+  const startList = heroId => toNames(entry(heroId).draft) ?? window.CompanionQuickBuy?.plan(H.get(heroId)) ?? [];
+  const listKey = heroId => startList(heroId).join('\n');
+  let live = null; // the Build tab on screen: {heroId, box, update}
+  function showOtherTab() {
+    for (const [heroId, open] of drafts) {
+      const key = listKey(heroId), changed = key !== open.seen && key !== open.order.join('\n');
+      open.seen = key;
+      if (changed) { open.history.push(open.order); open.order = startList(heroId); }
+      if (live?.heroId === heroId && live.box.isConnected) live.update(changed);
+    }
+  }
+  window.addEventListener('storage',event=>{ if (!event.key || event.key===STORE || event.key==='deadlock-quick-buy-v1') showOtherTab(); });
+  document.addEventListener('visibilitychange',()=>{ if (!document.hidden) showOtherTab(); });
+  // Add one named variant in front; the same name is replaced.
+  const withBuild = (name, names) => list => [{name, items: toIds(names)}, ...list.filter(build => build.name !== name)].slice(0, 12);
   // Popular in-game published builds (snapshot from tests/fetch_meta_builds.py, read offline).
   const META = companionCatalog.metaBuilds || null;
   const metaBuilds = heroId => (META?.builds || []).filter(build => build.hero === heroId);
@@ -12700,11 +12766,11 @@ window.ShopFilters = {
     const links = window.CompanionItemConnections;
     links?.clear();
     if (!drafts.has(hero.id)) {
-      if (!unkept) store = readStore();
       drafts.set(hero.id, {
         order: (fresh ? null : toNames(entry(hero.id).draft)) ?? [...plan], history: [],
         tab:'all', ticked:[], counters:false, search:'', selected:''
       });
+      drafts.get(hero.id).seen = listKey(hero.id);
     }
     const saved = drafts.get(hero.id);
     // A click looks at an item; it never adds by itself (owner request). With a mouse,
@@ -13334,9 +13400,8 @@ window.ShopFilters = {
       form.addEventListener('submit',event=>{
         event.preventDefault();
         if (!saved.order.length) return;
-        const label = name.value.trim() || hero.name+' build '+(builds.length+1);
-        const next = [{name:label,items:saved.order},...builds.filter(build=>build.name!==label)];
-        const kept = persist(hero.id,{builds:next.slice(0,12).map(build=>({name:build.name,items:toIds(build.items)}))});
+        const label = name.value.trim() || hero.name+' build '+(savedBuilds(hero.id).length+1);
+        const kept = persist(hero.id,{builds:withBuild(label,saved.order)});
         drawLibrary();
         drawOrder();
         announce(kept ? 'Saved "'+label+'".' : '"'+label+'" is here for this session only. Your browser could not save it.');
@@ -13344,16 +13409,19 @@ window.ShopFilters = {
       });
       library.append(form);
       const list = node('ul','bp-build-list');
-      builds.forEach((build,index)=>{
+      builds.forEach(build=>{
         const li = node('li','bp-build');
         const text = node('span','bp-build-name');
         text.append(node('strong','',build.name),node('small','',build.items.length+' items · '+souls(ledger(build.items,resolve).total)));
         const load = command('Load',()=>changeOrder(build.items,'Loaded "'+build.name+'". Undo is available.'),'','Load '+build.name);
         const remove = command('Delete',()=>{
-          const kept = persist(hero.id,{builds:builds.filter((_,i)=>i!==index).map(b=>({name:b.name,items:toIds(b.items)}))});
+          // Only the variant on this button, not one with the same name that another tab saved since.
+          const isIt = b => b.name===build.name && (toNames(b.items) || []).join()===build.items.join();
+          const now = savedBuilds(hero.id), changed = !now.some(isIt) && now.some(b=>b.name===build.name);
+          const kept = persist(hero.id,{builds:list=>{ const at = list.findIndex(isIt); return list.filter((_,i)=>i!==at); }});
           drawLibrary();
           drawOrder();
-          announce(kept ? 'Deleted "'+build.name+'".' : '"'+build.name+'" is gone for this session only. Your browser could not save the change.');
+          announce(changed ? '"'+build.name+'" was changed in another tab, so it is still here.' : kept ? 'Deleted "'+build.name+'".' : '"'+build.name+'" is gone for this session only. Your browser could not save the change.');
           library.querySelector('.bp-save-name')?.focus();
         },'','Delete '+build.name);
         li.append(text,load,remove);
@@ -13424,13 +13492,19 @@ window.ShopFilters = {
     });
     search.addEventListener('input',()=>{saved.search=search.value;drawShop()});
     draw();
+    live = {heroId:hero.id, box, update(changed) {
+      const typed = ['.bp-save-name','.bp-paste'].map(field=>library.querySelector(field)?.value || '');
+      plan = window.CompanionQuickBuy?.plan(hero) ?? plan;
+      if (changed) refresh(); else { drawOrder(); drawLibrary(); }
+      ['.bp-save-name','.bp-paste'].forEach((field,i)=>{ const input = library.querySelector(field); if (input) input.value = typed[i]; });
+      if (changed) announce('This build was changed in another tab. Undo brings yours back.');
+    }};
     return box;
   }
   // Backup: item IDs per hero. Restore replaces all planner data; open drafts reload from it.
   function backup() {
-    if (!unkept) store = readStore();
     const out = {};
-    for (const [heroId, value] of Object.entries(store)) {
+    for (const [heroId, value] of Object.entries(store.get())) {
       if (!H.has(heroId) || !value || typeof value !== 'object') continue;
       const clean = {};
       if (Array.isArray(value.draft)) clean.draft = toIds(toNames(value.draft));
@@ -13439,17 +13513,19 @@ window.ShopFilters = {
     }
     return out;
   }
+  /** True when the browser kept it. */
   function restore(table) {
-    store = {};
+    const all = {};
     for (const [heroId, value] of Object.entries(table || {})) {
       const clean = {};
       if (Array.isArray(value?.draft)) clean.draft = toIds(value.draft);
       if (Array.isArray(value?.builds)) clean.builds = value.builds.map(build=>({name:build.name,items:toIds(build.items)}));
-      if (Object.keys(clean).length) store[heroId] = clean;
+      if (Object.keys(clean).length) all[heroId] = clean;
     }
-    try { localStorage.setItem(STORE, JSON.stringify(store)); unkept = false; } catch { unkept = true; }
+    const kept = store.change(() => all);
     window.CompanionQuickBuy?.tellMatchApp();
     drafts.clear();
+    return kept;
   }
   // ---- Quick build (owner request 2026-12-15): the one-sheet build maker, opened from the Build tab.
   // Starts from the hero's guide build, leans it toward the chosen style, slots in items for the
@@ -13494,9 +13570,7 @@ window.ShopFilters = {
     return name.length > 40 ? name.slice(0, 39) + '…' : name;
   }
   function saveBuild(heroId, label, list) {
-    const builds = savedBuilds(heroId);
-    const next = [{name: label, items: list}, ...builds.filter(build => build.name !== label)];
-    return persist(heroId, {builds: next.slice(0, 12).map(build => ({name: build.name, items: toIds(build.items)}))});
+    return persist(heroId, {builds: withBuild(label, list)});
   }
   // What you are changing on the Build tab and have not saved yet (null when there is nothing).
   const draft = heroId => { const names = toNames(entry(heroId).draft); return names && [...names]; };
@@ -13560,16 +13634,10 @@ window.ShopFilters = {
     return;
   }
 
-  function read(key, fallback = '{}') {
-    try { return convertMarks(JSON.parse(localStorage.getItem(key) ?? fallback), heroes, findItem, 'name'); }
-    catch { return {}; }
-  }
-  function write(key, table) {
-    let kept = true;
-    try { localStorage.setItem(key, JSON.stringify(convertMarks(table, heroes, findItem, 'id'))); }
-    catch { kept = false; }
-    return (key !== QUEUE || tellMatchApp()) && kept;
-  }
+  // Two tabs can be open: sharedStore (index.html) looks at what is stored again before every change.
+  const table = (key, fallback = '{}') => sharedStore(key, text => {
+    try { return convertMarks(JSON.parse(text ?? fallback), heroes, findItem, 'name'); } catch { return {}; }
+  }, data => convertMarks(data, heroes, findItem, 'id'));
   // The Match App is on the same web address, so it can read this: every list you made here waits for you there
   // (owner, 2026-12-29: build in the Companion, play with the Match App). The format is in docs/match-app-link.md.
   const READY = 'deadlock-match-ready-v1', MATCH_APP = 'https://bigcatmellow.github.io/deadlock_app/';
@@ -13578,7 +13646,7 @@ window.ShopFilters = {
     return {v:1, hero:'', builds:{}};
   }
   function tellMatchApp(at = Date.now()) {
-    const was = readyLists(), now = {v:1, hero:was.hero, builds:{}}, lists = convertMarks(plans, heroes, findItem, 'id');
+    const was = readyLists(), now = {v:1, hero:was.hero, builds:{}}, lists = convertMarks(plans.get(), heroes, findItem, 'id');
     for (const [id, items] of Object.entries(lists)) {
       if (!items.length) continue;
       const same = was.builds[id]?.items?.join() === items.join();
@@ -13596,12 +13664,11 @@ window.ShopFilters = {
     try { if (JSON.stringify(was) !== JSON.stringify(now)) localStorage.setItem(READY, JSON.stringify(now)); return true; } catch { return false; }
   }
   const legacy = (() => { try { return localStorage.getItem(LEGACY) || '{}'; } catch { return '{}'; } })();
-  let bought = read(OWNED, legacy);
-  let plans = read(QUEUE);
+  const bought = table(OWNED, legacy), plans = table(QUEUE);
   tellMatchApp(1); // lists from before there was a link
   addEventListener('load', () => tellMatchApp(1)); // and named builds, once the planner is there
   const snapshot = window.CompanionQuickBuyData;
-  const getPlan = (hero, stages) => plans[hero.id] ?? unique(stages.flatMap(stage => stage.items)).filter(name => I.has(name));
+  const getPlan = (hero, stages) => plans.get()[hero.id] ?? unique(stages.flatMap(stage => stage.items)).filter(name => I.has(name));
 
   function planBonus(order) {
     const active = new Set();
@@ -13620,8 +13687,8 @@ window.ShopFilters = {
     plan: hero => getPlan(hero, hero.stages),
     /** True when the browser kept it and the Match App can read it. */
     save(hero, order) {
-      plans[hero.id] = order.filter(name => I.has(name));
-      return write(QUEUE, plans);
+      const names = order.filter(name => I.has(name)), kept = plans.change(all => ({...all, [hero.id]:names}));
+      return tellMatchApp() && kept;
     },
     // The build as the Build tab shows it: what you are still changing there, else the saved one.
     current(hero) { return window.CompanionBuildPlanner?.draft(hero.id) ?? this.plan(hero); },
@@ -13655,14 +13722,14 @@ window.ShopFilters = {
     return bar;
   }
   window.companionMatchData = {
-    get: () => JSON.parse(JSON.stringify(bought)),
-    backup: () => convertMarks(bought, heroes, findItem, 'id'),
-    backupQueue: () => convertMarks(plans, heroes, findItem, 'id'),
+    get: () => JSON.parse(JSON.stringify(bought.get())),
+    backup: () => convertMarks(bought.get(), heroes, findItem, 'id'),
+    backupQueue: () => convertMarks(plans.get(), heroes, findItem, 'id'),
+    /** True when the browser kept all of it. */
     set: (old, queue) => {
-      bought = convertMarks(old, heroes, findItem, 'name');
-      if (queue !== undefined) { plans = convertMarks(queue, heroes, findItem, 'name'); }
-      write(OWNED, bought);
-      write(QUEUE, plans);
+      const marks = convertMarks(old, heroes, findItem, 'name'), lists = queue && convertMarks(queue, heroes, findItem, 'name');
+      const kept = [bought.change(() => marks), !lists || plans.change(() => lists), tellMatchApp()];
+      return kept.every(Boolean);
     }
   };
 
@@ -14054,6 +14121,8 @@ window.ShopFilters = {
   const MODES=['beginner','standard','compact'];
   const cleanExtras=(raw,heroExists,itemExists)=>{
     if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Invalid backup extras');
+    const book=raw.handbook;
+    if(book!==undefined&&(!Array.isArray(book?.completed)||book.completed.some(id=>typeof id!=='string')||typeof book.last!=='string'))throw Error('Invalid handbook progress');
     const marks=raw.matchBuild;
     if(!marks||typeof marks!=='object'||Array.isArray(marks))throw Error('Invalid match ownership');
     if(typeof raw.artwork!=='boolean'||!MODES.includes(raw.learning))throw Error('Invalid artwork or explanation preference');
@@ -14175,11 +14244,15 @@ window.ShopFilters = {
   const knownItem=ref=>Boolean(findItem(ref));
   ux.validateBackup=raw=>backupCore(raw,validated,h=>H.has(h),knownItem);
   ux.restoreExtras=raw=>{
-    if(raw.version===2)return;
+    if(raw.version===2)return true;
     const x=cleanExtras(raw.extras,h=>H.has(h),knownItem);
     // Restore planner data first so a mounted planner re-renders with it.
-    if(x.buildPlanner!==undefined)window.CompanionBuildPlanner?.restore?.(x.buildPlanner);
-    window.companionMatchData?.set(x.matchBuild,x.quickBuy);artSet(x.artwork);window.companionLearning?.set(x.learning);
+    // Attempt every section even if a previous write failed. Keep the full import in this tab.
+    const planner=x.buildPlanner===undefined||window.CompanionBuildPlanner?.restore?.(x.buildPlanner);
+    const match=window.companionMatchData?.set(x.matchBuild,x.quickBuy);
+    const art=artSet(x.artwork);
+    const learning=window.companionLearning?.set(x.learning);
+    return Boolean(planner&&match&&art&&learning);
   };
   function settings(opener){
     modal('settings','Settings',(body,footer,d)=>{
@@ -19110,7 +19183,10 @@ window.DeadlockHandbookSources={
   const clean=value=>({completed:Array.isArray(value?.completed)?[...new Set(value.completed.filter(x=>ids.has(x)))]:[],last:ids.has(value?.last)?value.last:''});
   let reading=clean(null);
   try{reading=clean(JSON.parse(localStorage.getItem(storageKey)||'null'))}catch{}
-  const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(reading))}catch{}window.CompanionUX?.syncReading?.()};
+  // Another tab may have marked lessons since: look again first, then change one thing. Not when only this tab has the latest.
+  let kept=true;
+  const look=()=>{if(!kept)return;try{const text=localStorage.getItem(storageKey);if(text)reading=clean(JSON.parse(text))}catch{}};
+  const save=()=>{kept=true;try{localStorage.setItem(storageKey,JSON.stringify(reading))}catch{kept=false}window.CompanionUX?.syncReading?.();return kept};
   const legacy=['fundamentals-1','fundamentals-1','fundamentals-3','fundamentals-8','fundamentals-7','fundamentals-7','fundamentals-6','fundamentals-8','fundamentals-6','fundamentals-1','fundamentals-6','fundamentals-6','fundamentals-6','fundamentals-6','fundamentals-practice','reference-sources','fundamentals-1','reference-sources'];
   const canonical=id=>ids.has(id)?id:legacy[Number(/^section-(\d+)$/.exec(id||'')?.[1])-1]||'';
   const toc=make('nav','zip-toc hb-toc');toc.setAttribute('aria-label','Guide chapters');
@@ -19145,7 +19221,7 @@ window.DeadlockHandbookSources={
     shown=lesson?.id||'';
     if(lesson)contentsCurrent.textContent=String(lessons.filter(x=>x.group===lesson.group).indexOf(lesson)+1).padStart(2,'0')+' · '+lesson.title;
     if(q)contents.open=true;
-    if(lesson&&remember&&!learn.hidden){reading.last=lesson.id;save()}
+    if(lesson&&remember&&!learn.hidden){look();reading.last=lesson.id;save()}
     chapters.forEach(c=>{c.hidden=c.id!==shown;c.open=c.id===shown});
     groupButtons.forEach(b=>b.setAttribute('aria-pressed',String(!q&&b.dataset.group===activeGroup)));
     chapterButtons.forEach(b=>{b.hidden=!visible.some(l=>l.id===b.dataset.chapter);b.setAttribute('aria-current',b.dataset.chapter===shown?'page':'false');b.querySelector('.zip-read-check').textContent=reading.completed.includes(b.dataset.chapter)?'✓':''});
@@ -19157,7 +19233,7 @@ window.DeadlockHandbookSources={
       let label=summary.querySelector('.hb-kicker');if(!label){label=make('span','hb-kicker',lesson.group+' / '+String(visible.findIndex(l=>l.id===lesson.id)+1).padStart(2,'0'));summary.prepend(label)}
       const controls=make('div','hb-complete');
       const done=reading.completed.includes(lesson.id);
-      const mark=btn(done?'Completed · undo':'Mark complete',()=>{reading.completed=done?reading.completed.filter(x=>x!==lesson.id):[...reading.completed,lesson.id];reading.last=lesson.id;save();show(lesson.id,false);pager.querySelector('.hb-complete button')?.focus({preventScroll:true})},done?'':'primary');
+      const mark=btn(done?'Completed · undo':'Mark complete',()=>{look();reading.completed=done?reading.completed.filter(x=>x!==lesson.id):[...new Set([...reading.completed,lesson.id])];reading.last=lesson.id;save();show(lesson.id,false);pager.querySelector('.hb-complete button')?.focus({preventScroll:true})},done?'':'primary');
       mark.setAttribute('aria-pressed',String(done));controls.append(mark);
 
       if(lesson.group==='Fundamentals'&&lesson.id!=='fundamentals-practice'){
@@ -19182,8 +19258,15 @@ window.DeadlockHandbookSources={
   const ux=window.CompanionUX;
   if(ux){
     const exportData=ux.exportData,restore=ux.restoreExtras;
-    ux.exportData=()=>{const result=exportData();result.extras.handbook=clean(reading);return result};
-    ux.restoreExtras=raw=>{restore(raw);if(raw?.extras?.handbook){reading=clean(raw.extras.handbook);save();if(!learn.hidden)show(reading.last,true)}};
+    ux.exportData=()=>{look();const result=exportData();result.extras.handbook=clean(reading);return result};
+    ux.restoreExtras=raw=>{
+      const rest=restore(raw);
+      if(raw.version===2||!raw.extras.handbook)return rest;
+      reading=clean(raw.extras.handbook);
+      const saved=save();
+      if(!learn.hidden)show(reading.last,true);
+      return rest&&saved;
+    };
   }
   // Existing glossary plus definitions from the source quick-reference tables.
   const glossary=[];
@@ -19651,7 +19734,7 @@ window.DeadlockHandbookSources={
     trialSaved:t=>{if(!t)return;trialToast(t,state,false,0);if(state.trials.length===1)window.dcMilestone({count:'1',unit:'Playtest',deco:heroName(t.hero),title:'First playtest logged',body:'Log a few more to compare your top heroes.'})},
     trialDeleted:(t,i)=>trialToast(t,state,true,i),
     backupExported:()=>toast({key:'backup',variant:'telegram',head:'Telegram · Backup',title:backupLine()+' Download started. Stop.',action:{label:'OK'}}),
-    backupImported:()=>{closeMile?.();toast({key:'backup',variant:'telegram',head:'Telegram · Import',kind:storage?'ok':'warn',title:backupLine()+(storage?' Restored. Stop.':' Restored for this session only. Stop.'),action:{label:'OK'}})},
+    backupImported:(kept=storage)=>{closeMile?.();toast({key:'backup',variant:'telegram',head:'Telegram · Import',kind:kept?'ok':'warn',title:kept?backupLine()+' Restored. Stop.':'Loaded in this tab. Some data could not be saved. Keep your backup file.',action:{label:'OK'}})},
     backupFailed:message=>toast({key:'backup',kind:'err',title:'Import failed',sub:message,action:{label:'Try again',run:()=>byId('importData')?.click()}})
   };
   const emptyActions={
