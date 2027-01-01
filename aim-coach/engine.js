@@ -15,7 +15,7 @@ window.E = (() => {
 
   const cam = { yaw: 0, pitch: 0 };
   const B = { f: [0, 0, 1], r: [1, 0, 0], u: [0, 1, 0] };
-  const S = { fov: 106, dpc: 0.022, xhair: 'cross', xc: '#8fd694', tc: '#f0a35c', snd: true, gun: null, roster: [], backdrop: null };
+  const S = { fov: 106, dpc: 0.022, xhair: 'cross', xc: '#8fd694', tc: '#f0a35c', snd: true, hero: '', gun: null, roster: [], backdrop: null };
   let cv, ctx, W2 = 0, H2 = 0, F = 1, dpr = 1;
   let R = null, hooks = {}, raw = null, skip = 0, ax = 0, ay = 0, spd = 0, vyaw = 0, lastYaw = 0, last = now();
   let fx = [], wait = null, ac = null, lockWaiters = [], down = false;
@@ -68,14 +68,61 @@ window.E = (() => {
     if (!S.snd || !ac) return;
     try { const o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(v, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + d); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + d); } catch (e) {}
   }
-  function shotSound() {
-    if (!S.snd || !ac) return;
+  function plainShot() {
     try {
       if (!noise) { noise = ac.createBuffer(1, ac.sampleRate * 0.08, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3); }
       const s = ac.createBufferSource(), g = ac.createGain(), fl = ac.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = 1800;
       s.buffer = noise; g.gain.value = 0.05; s.connect(fl).connect(g).connect(ac.destination); s.start();
     } catch (e) {}
   }
+
+  // The game's own sounds (assets/sound, made by tests/aim_sounds): the picked hero's gun, and hit, headshot, kill and orb.
+  // Until they are loaded, or when they can't be (page opened as a file), the plain sounds above play.
+  const game = { list: null, buf: new Map(), last: {}, live: [], beam: null, hitShot: -1 };
+  async function loadSounds() {
+    if (!ac || !S.snd) return;
+    try {
+      if (!game.list) game.list = fetch('assets/sound/sounds.json').then(r => r.json()).catch(() => null);
+      const list = await game.list; if (!list) { game.list = null; return; }
+      game.ready = list; const g = list.guns[S.hero] || {};
+      for (const f of [list.hit, list.crit, list.kill, list.orb, Object.values(g)].flat(3)) if (!game.buf.has(f)) {
+        game.buf.set(f, null);
+        fetch('assets/sound/' + f).then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(b => game.buf.set(f, { b, v: level(b) })).catch(() => game.buf.delete(f));
+      }
+    } catch (e) {}
+  }
+  // The files are not equally loud: the loudest 50 ms of each is brought to the same level.
+  function level(b) {
+    const d = b.getChannelData(0), n = Math.floor(b.sampleRate * 0.05); let top = 1e-4;
+    for (let i = 0; i < d.length; i += n) { let q = 0; const e = Math.min(d.length, i + n); for (let k = i; k < e; k++) q += d[k] * d[k]; top = Math.max(top, Math.sqrt(q / n)); }
+    return Math.min(4, 0.2 / top);
+  }
+  function play(files, vol, loop) {
+    const all = [files || []].flat().filter(f => game.buf.get(f)); if (!all.length) return null;
+    const fresh = all.filter(f => f !== game.last[all[0]]), f = (fresh.length ? fresh : all)[Math.floor(Math.random() * (fresh.length || all.length))]; game.last[all[0]] = f;
+    const { b, v } = game.buf.get(f), s = ac.createBufferSource(), g = ac.createGain();
+    s.buffer = b; s.loop = !!loop; g.gain.value = v * vol; s.connect(g).connect(ac.destination); s.start();
+    return { stop(t) { try { g.gain.setTargetAtTime(0, ac.currentTime, t / 3); s.stop(ac.currentTime + t); } catch (e) {} } };
+  }
+  function endBeam() { const b = game.beam; if (!b) return; game.beam = null; clearTimeout(b.timer); b.voice.stop(0.08); play(b.gun.end, 0.4); }
+  function shotSound() {
+    if (!S.snd || !ac) return;
+    const gun = game.ready && game.ready.guns[S.hero];
+    if (gun && gun.loop) { // a beam: it sounds for as long as the shots keep coming
+      if (!game.beam) { const voice = play(gun.loop, 0.4, true); if (!voice) return plainShot(); play(gun.start, 0.4); game.beam = { gun, voice }; }
+      clearTimeout(game.beam.timer); game.beam.timer = setTimeout(endBeam, (R ? R.g.cycle : 0.1) * 1000 + 90); return;
+    }
+    const shot = gun && play(gun.fire, 0.5); if (!shot) return plainShot();
+    game.live.push(shot); const echo = play(gun.tail, 0.22); if (echo) game.live.push(echo);
+    while (game.live.length > 8) game.live.shift().stop(0.1); // fast guns: old echoes make room
+  }
+  // One sound per shot, not one per pellet; a headshot in the same shot still gets through.
+  function hitSound(head, shot) {
+    if (!S.snd || !ac) return;
+    const key = shot * 2 + (head ? 1 : 0); if (key <= game.hitShot && shot === game.hitShot >> 1) return; game.hitShot = key;
+    if (!play(game.ready && game.ready[head ? 'crit' : 'hit'], head ? 0.6 : 0.45)) tone(head ? 1320 : 880, 0.05, head ? 0.07 : 0.04);
+  }
+  function killSound(orb) { if (S.snd && ac && !play(game.ready && game.ready[orb ? 'orb' : 'kill'], 0.5)) tone(orb ? 1046 : 660, 0.12, 0.08, 'triangle'); }
 
   /* ---------- world: Deadlock backdrop strip + floor ---------- */
   const RINGS = [];
@@ -249,7 +296,7 @@ window.E = (() => {
     if (!t.noAcq) { R.kills.push({ ttk: R.c - t.born, kind: t.kind }); }
     fx.push({ k: 'pop', d: aimPt(t), c: now(), r: t.kind === 'orb' ? t.r : 0.5, col: t.kind === 'orb' ? t.color : '#f0dca8' });
     if (t.pic) fx.push({ k: 'fall', t, c: now() });
-    tone(t.kind === 'orb' ? 1046 : 660, 0.12, 0.08, 'triangle');
+    killSound(t.kind === 'orb');
     if (t.lane) R.lane.secured++;
     if (R.p.adaptive && R.d.type === 'click' && !t.noAcq) R.p.size = R.seg.miss === 0 ? Math.max(0.5, R.p.size * 0.97) : Math.min(1.8, R.p.size * 1.05);
     if (R.d.killed) R.d.killed(R, t);
@@ -265,7 +312,7 @@ window.E = (() => {
     if (!t.acq && !t.noAcq) acquire(t, b);
     t.hp -= dmg;
     fx.push({ k: part === 'head' ? 'hs' : 'hit', c: now(), n: Math.round(dmg), d: b.p.slice() });
-    tone(part === 'head' ? 1320 : 880, 0.05, part === 'head' ? 0.07 : 0.04);
+    hitSound(part === 'head', b.id);
     if (t.hp <= 0 && R.targets.includes(t)) killT(t);
   }
 
@@ -544,6 +591,7 @@ window.E = (() => {
   const locked = () => !!cv && document.pointerLockElement === cv;
   async function lock() {
     if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    loadSounds();
     if (locked()) return true;
     const p = new Promise(res => { lockWaiters.push(res); setTimeout(() => res(locked()), 3000); });
     try { const q = cv.requestPointerLock({ unadjustedMovement: true }); if (q && q.then) await q; raw = true; }

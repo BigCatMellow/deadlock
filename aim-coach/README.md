@@ -31,6 +31,7 @@ Other parts:
 
 - **Heroes and guns** (`heroes.json`): every hero's gun from the community Deadlock API snapshot of 17 Dec 2026. Unlimited ammo, no reloading.
 - **Paper targets** (`range.js`): enemies are torn paper sheets on a stake, and bullets leave holes. Looks only: the printed red ring and dashed outline are the real hit areas, unchanged. 26 upright heroes have a sheet. A plain figure shows until the pictures load.
+- **Sounds**: each hero's own gun (three shots and an echo; Bebop and Graves hold a beam), and the game's hit, headshot, kill and orb sounds. Only the picked hero's files are loaded. Opened as a file, or before they are loaded, plain sounds play. Check: `tests/aim_sound_check.py`.
 - **Shooting range**: mixed paper heroes and floating orbs. It does not feed the sens tuner, the habits or the flick statistics.
 - **Free play**: any drill; still watched for habits and slips.
 - **Sens tools**: live tune and blind test by hand; using a result locks it.
@@ -54,6 +55,7 @@ All game art is Valve's, used under the project's artwork policy (see `/AGENTS.m
 | `assets/range/` | `docs/wiki/art/hero-fullbody/`, made smaller by `tests/make_range_art.py`. AI-assisted full-body reconstructions; credits in that folder's `manifest.json` |
 | `assets/names/` | `trainer/assets/hero-names/` (renamed, fill set to white) |
 | `assets/ui/` | `trainer/assets/ui/` |
+| `assets/sound/` | the installed game, by `tests/aim_sounds/generate.py`; `sounds.json` lists the game path of every file |
 | `assets/nav/` | trainer mode glyphs |
 
 Hero colours come from the API's `colors.style_hex`.

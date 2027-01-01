@@ -12208,6 +12208,27 @@ window.ShopFilters = {
     return {root, page, bar, active, sign, bonus, invest, shows, sync, grid, dress, point, all, get narrowed() { return saved.tab !== 'all' || saved.ticked.length > 0; }};
   }
   window.CompanionBuildShop = {create, screen};
+
+  // The shop's pictures come in early, on any page of a hero, so the shop opens with them in place (James, 2027-01-01).
+  // Only the hosted site needs it: the single file has them inside. Four at a time, after the page's own pictures, and
+  // not with the artwork off, with data saver on or on a very slow line.
+  let coming = false; const fetched = new Set();
+  const wanted = () => {
+    const net = navigator.connection;
+    return /^#hero\//.test(location.hash) && !document.documentElement.classList.contains('art-disabled') && !net?.saveData && !/2g/.test(net?.effectiveType || '');
+  };
+  const bring = url => new Promise(done => { const img = new Image(); img.fetchPriority = 'low'; img.onload = img.onerror = done; img.src = url; });
+  async function early() {
+    if (coming || !wanted() || typeof artEmbedded !== 'object') return;
+    coming = true;
+    await new Promise(r => setTimeout(r, 1200));
+    const list = Object.entries(artEmbedded).filter(([key, url]) => /^(item|shop):/.test(key) && /^art\//.test(url) && !fetched.has(url)).map(([, url]) => url);
+    const line = async () => { while (list.length && wanted()) { const url = list.shift(); if (fetched.has(url)) continue; fetched.add(url); await bring(url); } };
+    await Promise.all([line(), line(), line(), line()]);
+    coming = false;
+  }
+  addEventListener('hashchange', early);
+  if (document.readyState === 'complete') early(); else addEventListener('load', early, {once: true});
 })();
 
 </script>

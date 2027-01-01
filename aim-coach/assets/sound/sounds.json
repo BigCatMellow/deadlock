@@ -1,0 +1,616 @@
+{
+ "guns": {
+  "atlas": {
+   "fire": [
+    "atlas-1.mp3",
+    "atlas-2.mp3",
+    "atlas-3.mp3"
+   ],
+   "tail": [
+    "atlas-tail.mp3"
+   ]
+  },
+  "fencer": {
+   "fire": [
+    "fencer-1.mp3",
+    "fencer-2.mp3",
+    "fencer-3.mp3"
+   ],
+   "tail": [
+    "fencer-tail.mp3"
+   ]
+  },
+  "bebop": {
+   "start": "bebop-start.mp3",
+   "loop": "bebop-loop.mp3",
+   "end": "bebop-end.mp3"
+  },
+  "punkgoat": {
+   "fire": [
+    "punkgoat-1.mp3",
+    "punkgoat-2.mp3",
+    "punkgoat-3.mp3"
+   ],
+   "tail": [
+    "punkgoat-tail.mp3"
+   ]
+  },
+  "nano": {
+   "fire": [
+    "nano-1.mp3",
+    "nano-2.mp3",
+    "nano-3.mp3"
+   ],
+   "tail": [
+    "nano-tail.mp3"
+   ]
+  },
+  "unicorn": {
+   "fire": [
+    "unicorn-1.mp3",
+    "unicorn-2.mp3",
+    "unicorn-3.mp3"
+   ],
+   "tail": [
+    "unicorn-tail.mp3"
+   ]
+  },
+  "deadpack": {
+   "fire": [
+    "deadpack-1.mp3",
+    "deadpack-2.mp3",
+    "deadpack-3.mp3"
+   ],
+   "tail": [
+    "deadpack-tail.mp3"
+   ]
+  },
+  "drifter": {
+   "fire": [
+    "drifter-1.mp3",
+    "drifter-2.mp3",
+    "drifter-3.mp3"
+   ],
+   "tail": [
+    "drifter-tail.mp3"
+   ]
+  },
+  "dynamo": {
+   "fire": [
+    "dynamo-1.mp3",
+    "dynamo-2.mp3",
+    "dynamo-3.mp3"
+   ],
+   "tail": [
+    "dynamo-tail.mp3"
+   ]
+  },
+  "necro": {
+   "start": "necro-start.mp3",
+   "loop": "necro-loop.mp3",
+   "end": "necro-end.mp3"
+  },
+  "orion": {
+   "fire": [
+    "orion-1.mp3",
+    "orion-2.mp3",
+    "orion-3.mp3"
+   ],
+   "tail": [
+    "orion-tail.mp3"
+   ]
+  },
+  "haze": {
+   "fire": [
+    "haze-1.mp3",
+    "haze-2.mp3",
+    "haze-3.mp3"
+   ],
+   "tail": [
+    "haze-tail.mp3"
+   ]
+  },
+  "astro": {
+   "fire": [
+    "astro-1.mp3",
+    "astro-2.mp3",
+    "astro-3.mp3"
+   ],
+   "tail": [
+    "astro-tail.mp3"
+   ]
+  },
+  "inferno": {
+   "fire": [
+    "inferno-1.mp3",
+    "inferno-2.mp3",
+    "inferno-3.mp3"
+   ],
+   "tail": []
+  },
+  "tengu": {
+   "fire": [
+    "tengu-1.mp3",
+    "tengu-2.mp3",
+    "tengu-3.mp3"
+   ],
+   "tail": [
+    "tengu-tail.mp3"
+   ]
+  },
+  "kelvin": {
+   "fire": [
+    "kelvin-1.mp3",
+    "kelvin-2.mp3",
+    "kelvin-3.mp3"
+   ],
+   "tail": [
+    "kelvin-tail.mp3"
+   ]
+  },
+  "ghost": {
+   "fire": [
+    "ghost-1.mp3",
+    "ghost-2.mp3",
+    "ghost-3.mp3"
+   ],
+   "tail": [
+    "ghost-tail.mp3"
+   ]
+  },
+  "lash": {
+   "fire": [
+    "lash-1.mp3",
+    "lash-2.mp3",
+    "lash-3.mp3"
+   ],
+   "tail": [
+    "lash-tail.mp3"
+   ]
+  },
+  "forge": {
+   "fire": [
+    "forge-1.mp3",
+    "forge-2.mp3",
+    "forge-3.mp3"
+   ],
+   "tail": [
+    "forge-tail.mp3"
+   ]
+  },
+  "vampirebat": {
+   "fire": [
+    "vampirebat-1.mp3",
+    "vampirebat-2.mp3",
+    "vampirebat-3.mp3"
+   ],
+   "tail": [
+    "vampirebat-tail.mp3"
+   ]
+  },
+  "mirage": {
+   "fire": [
+    "mirage-1.mp3",
+    "mirage-2.mp3",
+    "mirage-3.mp3"
+   ],
+   "tail": [
+    "mirage-tail.mp3"
+   ]
+  },
+  "krill": {
+   "fire": [
+    "krill-1.mp3",
+    "krill-2.mp3",
+    "krill-3.mp3"
+   ],
+   "tail": [
+    "krill-tail.mp3"
+   ]
+  },
+  "nurse": {
+   "fire": [
+    "nurse-1.mp3",
+    "nurse-2.mp3",
+    "nurse-3.mp3"
+   ],
+   "tail": [
+    "nurse-tail.mp3"
+   ]
+  },
+  "bookworm": {
+   "fire": [
+    "bookworm-1.mp3",
+    "bookworm-2.mp3",
+    "bookworm-3.mp3"
+   ],
+   "tail": [
+    "bookworm-tail.mp3"
+   ]
+  },
+  "chrono": {
+   "fire": [
+    "chrono-1.mp3",
+    "chrono-2.mp3",
+    "chrono-3.mp3"
+   ],
+   "tail": [
+    "chrono-tail.mp3"
+   ]
+  },
+  "synth": {
+   "fire": [
+    "synth-1.mp3",
+    "synth-2.mp3",
+    "synth-3.mp3"
+   ],
+   "tail": [
+    "synth-tail.mp3"
+   ]
+  },
+  "ratking": {
+   "fire": [
+    "ratking-1.mp3",
+    "ratking-2.mp3",
+    "ratking-3.mp3"
+   ],
+   "tail": [
+    "ratking-tail.mp3"
+   ]
+  },
+  "familiar": {
+   "fire": [
+    "familiar-1.mp3",
+    "familiar-2.mp3",
+    "familiar-3.mp3"
+   ],
+   "tail": [
+    "familiar-tail.mp3"
+   ]
+  },
+  "gigawatt": {
+   "fire": [
+    "gigawatt-1.mp3",
+    "gigawatt-2.mp3",
+    "gigawatt-3.mp3"
+   ],
+   "tail": [
+    "gigawatt-tail.mp3"
+   ]
+  },
+  "shiv": {
+   "fire": [
+    "shiv-1.mp3",
+    "shiv-2.mp3",
+    "shiv-3.mp3"
+   ],
+   "tail": [
+    "shiv-tail.mp3"
+   ]
+  },
+  "werewolf": {
+   "fire": [
+    "werewolf-1.mp3",
+    "werewolf-2.mp3",
+    "werewolf-3.mp3"
+   ],
+   "tail": [
+    "werewolf-tail.mp3"
+   ]
+  },
+  "magician": {
+   "fire": [
+    "magician-1.mp3",
+    "magician-2.mp3",
+    "magician-3.mp3"
+   ],
+   "tail": [
+    "magician-tail.mp3"
+   ]
+  },
+  "chessmaster": {
+   "fire": [
+    "chessmaster-1.mp3",
+    "chessmaster-2.mp3",
+    "chessmaster-3.mp3"
+   ],
+   "tail": [
+    "chessmaster-tail.mp3"
+   ]
+  },
+  "doorman": {
+   "fire": [
+    "doorman-1.mp3",
+    "doorman-2.mp3",
+    "doorman-3.mp3"
+   ],
+   "tail": [
+    "doorman-tail.mp3"
+   ]
+  },
+  "priest": {
+   "fire": [
+    "priest-1.mp3",
+    "priest-2.mp3",
+    "priest-3.mp3"
+   ],
+   "tail": [
+    "priest-tail.mp3"
+   ]
+  },
+  "frank": {
+   "fire": [
+    "frank-1.mp3",
+    "frank-2.mp3",
+    "frank-3.mp3"
+   ],
+   "tail": [
+    "frank-tail.mp3"
+   ]
+  },
+  "hornet": {
+   "fire": [
+    "hornet-1.mp3",
+    "hornet-2.mp3",
+    "hornet-3.mp3"
+   ],
+   "tail": [
+    "hornet-tail.mp3"
+   ]
+  },
+  "viscous": {
+   "fire": [
+    "viscous-1.mp3",
+    "viscous-2.mp3",
+    "viscous-3.mp3"
+   ],
+   "tail": [
+    "viscous-tail.mp3"
+   ]
+  },
+  "viper": {
+   "fire": [
+    "viper-1.mp3",
+    "viper-2.mp3",
+    "viper-3.mp3"
+   ],
+   "tail": [
+    "viper-tail.mp3"
+   ]
+  },
+  "warden": {
+   "fire": [
+    "warden-1.mp3",
+    "warden-2.mp3",
+    "warden-3.mp3"
+   ],
+   "tail": [
+    "warden-tail.mp3"
+   ]
+  },
+  "wraith": {
+   "fire": [
+    "wraith-1.mp3",
+    "wraith-2.mp3",
+    "wraith-3.mp3"
+   ],
+   "tail": [
+    "wraith-tail.mp3"
+   ]
+  },
+  "yamato": {
+   "fire": [
+    "yamato-1.mp3",
+    "yamato-2.mp3",
+    "yamato-3.mp3"
+   ],
+   "tail": []
+  }
+ },
+ "hit": [
+  "hit-1.mp3",
+  "hit-2.mp3",
+  "hit-3.mp3",
+  "hit-4.mp3"
+ ],
+ "crit": [
+  "crit-1.mp3",
+  "crit-2.mp3",
+  "crit-3.mp3",
+  "crit-4.mp3"
+ ],
+ "kill": [
+  "kill-1.mp3",
+  "kill-2.mp3",
+  "kill-3.mp3",
+  "kill-4.mp3"
+ ],
+ "orb": [
+  "orb-1.mp3",
+  "orb-2.mp3",
+  "orb-3.mp3",
+  "orb-4.mp3"
+ ],
+ "source": {
+  "hit-1.mp3": "sounds/hit_indicators/damage_send_default_01.vsnd",
+  "hit-2.mp3": "sounds/hit_indicators/damage_send_default_02.vsnd",
+  "hit-3.mp3": "sounds/hit_indicators/damage_send_default_03.vsnd",
+  "hit-4.mp3": "sounds/hit_indicators/damage_send_default_04.vsnd",
+  "crit-1.mp3": "sounds/hit_indicators/damage_send_crit_01.vsnd",
+  "crit-2.mp3": "sounds/hit_indicators/damage_send_crit_02.vsnd",
+  "crit-3.mp3": "sounds/hit_indicators/damage_send_crit_03.vsnd",
+  "crit-4.mp3": "sounds/hit_indicators/damage_send_crit_04.vsnd",
+  "kill-1.mp3": "sounds/hit_indicators/damage_send_lethal_01.vsnd",
+  "kill-2.mp3": "sounds/hit_indicators/damage_send_lethal_02.vsnd",
+  "kill-3.mp3": "sounds/hit_indicators/damage_send_lethal_03.vsnd",
+  "kill-4.mp3": "sounds/hit_indicators/damage_send_lethal_04.vsnd",
+  "orb-1.mp3": "sounds/gameplay/orbs/xp_orbs_acquire_01.vsnd",
+  "orb-2.mp3": "sounds/gameplay/orbs/xp_orbs_acquire_02.vsnd",
+  "orb-3.mp3": "sounds/gameplay/orbs/xp_orbs_acquire_03.vsnd",
+  "orb-4.mp3": "sounds/gameplay/orbs/xp_orbs_acquire_04.vsnd",
+  "atlas-1.mp3": "sounds/weapons/abrams/abrams_weapon_fire_mid_01.vsnd",
+  "atlas-2.mp3": "sounds/weapons/abrams/abrams_weapon_fire_mid_02.vsnd",
+  "atlas-3.mp3": "sounds/weapons/abrams/abrams_weapon_fire_mid_03.vsnd",
+  "atlas-tail.mp3": "sounds/weapons/abrams/abrams_weapon_fire_tail_01.vsnd",
+  "fencer-1.mp3": "sounds/weapons/fencer/fencer_wpn_fire_01.vsnd",
+  "fencer-2.mp3": "sounds/weapons/fencer/fencer_wpn_fire_02.vsnd",
+  "fencer-3.mp3": "sounds/weapons/fencer/fencer_wpn_fire_03.vsnd",
+  "fencer-tail.mp3": "sounds/weapons/fencer/fencer_weapon_tail_01.vsnd",
+  "bebop-start.mp3": "sounds/weapons/bebop/bebop_primaryweapon_start.vsnd",
+  "bebop-loop.mp3": "sounds/weapons/bebop/bebop_primaryweapon_loop.vsnd",
+  "bebop-end.mp3": "sounds/weapons/bebop/bebop_primaryweapon_end.vsnd",
+  "punkgoat-1.mp3": "sounds/weapons/punkgoat/punkgoat_weapon_fire_main_01.vsnd",
+  "punkgoat-2.mp3": "sounds/weapons/punkgoat/punkgoat_weapon_fire_main_02.vsnd",
+  "punkgoat-3.mp3": "sounds/weapons/punkgoat/punkgoat_weapon_fire_main_03.vsnd",
+  "punkgoat-tail.mp3": "sounds/weapons/punkgoat/punkgoat_weapon_fire_tail_01.vsnd",
+  "nano-1.mp3": "sounds/weapons/nano/calico_weapon_fire_main_01.vsnd",
+  "nano-2.mp3": "sounds/weapons/nano/calico_weapon_fire_main_02.vsnd",
+  "nano-3.mp3": "sounds/weapons/nano/calico_weapon_fire_main_03.vsnd",
+  "nano-tail.mp3": "sounds/weapons/shared/tails/gun_tail_ext_mg_01.vsnd",
+  "unicorn-1.mp3": "sounds/weapons/unicorn/unicorn_weapon_fire_main_01.vsnd",
+  "unicorn-2.mp3": "sounds/weapons/unicorn/unicorn_weapon_fire_main_02.vsnd",
+  "unicorn-3.mp3": "sounds/weapons/unicorn/unicorn_weapon_fire_main_03.vsnd",
+  "unicorn-tail.mp3": "sounds/weapons/unicorn/unicorn_weapon_fire_tail_01.vsnd",
+  "deadpack-1.mp3": "sounds/weapons/deadpack/deadpack_wpn_fire_01.vsnd",
+  "deadpack-2.mp3": "sounds/weapons/deadpack/deadpack_wpn_fire_02.vsnd",
+  "deadpack-3.mp3": "sounds/weapons/deadpack/deadpack_wpn_fire_03.vsnd",
+  "deadpack-tail.mp3": "sounds/weapons/deadpack/deadpack_wpn_tail_01.vsnd",
+  "drifter-1.mp3": "sounds/weapons/drifter/drifter_wpn_fire_01.vsnd",
+  "drifter-2.mp3": "sounds/weapons/drifter/drifter_wpn_fire_02.vsnd",
+  "drifter-3.mp3": "sounds/weapons/drifter/drifter_wpn_fire_03.vsnd",
+  "drifter-tail.mp3": "sounds/weapons/drifter/drifter_wpn_fire_tail_01.vsnd",
+  "dynamo-1.mp3": "sounds/weapons/dynamo/dynamo_weapon_fire_main_01.vsnd",
+  "dynamo-2.mp3": "sounds/weapons/dynamo/dynamo_weapon_fire_main_02.vsnd",
+  "dynamo-3.mp3": "sounds/weapons/dynamo/dynamo_weapon_fire_main_03.vsnd",
+  "dynamo-tail.mp3": "sounds/weapons/dynamo/dynamo_weapon_fire_tail_01.vsnd",
+  "necro-start.mp3": "sounds/weapons/necro/necro_wpn_search_start_01.vsnd",
+  "necro-loop.mp3": "sounds/weapons/necro/necro_wpn_searching_lp_01.vsnd",
+  "necro-end.mp3": "sounds/weapons/necro/necro_wpn_search_expire_01.vsnd",
+  "orion-1.mp3": "sounds/weapons/orion/archer_weapon_fire_01.vsnd",
+  "orion-2.mp3": "sounds/weapons/orion/archer_weapon_fire_02.vsnd",
+  "orion-3.mp3": "sounds/weapons/orion/archer_weapon_fire_03.vsnd",
+  "orion-tail.mp3": "sounds/weapons/shared/tails/gun_tail_ext_pistol_01.vsnd",
+  "haze-1.mp3": "sounds/weapons/haze/haze_weapon_fire_01.vsnd",
+  "haze-2.mp3": "sounds/weapons/haze/haze_weapon_fire_02.vsnd",
+  "haze-3.mp3": "sounds/weapons/haze/haze_weapon_fire_03.vsnd",
+  "haze-tail.mp3": "sounds/weapons/haze/haze_weapon_fire_tail_01.vsnd",
+  "astro-1.mp3": "sounds/weapons/astro/astro_wpn_fire_main_01.vsnd",
+  "astro-2.mp3": "sounds/weapons/astro/astro_wpn_fire_main_02.vsnd",
+  "astro-3.mp3": "sounds/weapons/astro/astro_wpn_fire_main_03.vsnd",
+  "astro-tail.mp3": "sounds/weapons/astro/astro_wpn_fire_tail_ext_01.vsnd",
+  "inferno-1.mp3": "sounds/weapons/inferno/fire/inferno_weapon_fire_01.vsnd",
+  "inferno-2.mp3": "sounds/weapons/inferno/fire/inferno_weapon_fire_02.vsnd",
+  "inferno-3.mp3": "sounds/weapons/inferno/fire/inferno_weapon_fire_03.vsnd",
+  "tengu-1.mp3": "sounds/weapons/tengu/ivy_weapon_fire_mid_01.vsnd",
+  "tengu-2.mp3": "sounds/weapons/tengu/ivy_weapon_fire_mid_02.vsnd",
+  "tengu-3.mp3": "sounds/weapons/tengu/ivy_weapon_fire_mid_03.vsnd",
+  "tengu-tail.mp3": "sounds/weapons/tengu/ivy_weapon_fire_tail_01.vsnd",
+  "kelvin-1.mp3": "sounds/weapons/kelvin/kelvin_weapon_fire_01.vsnd",
+  "kelvin-2.mp3": "sounds/weapons/kelvin/kelvin_weapon_fire_02.vsnd",
+  "kelvin-3.mp3": "sounds/weapons/kelvin/kelvin_weapon_fire_03.vsnd",
+  "kelvin-tail.mp3": "sounds/weapons/shared/tails/gun_tail_ext_pistol_01.vsnd",
+  "ghost-1.mp3": "sounds/weapons/geist/geist_wpn_fire_main_01.vsnd",
+  "ghost-2.mp3": "sounds/weapons/geist/geist_wpn_fire_main_02.vsnd",
+  "ghost-3.mp3": "sounds/weapons/geist/geist_wpn_fire_main_03.vsnd",
+  "ghost-tail.mp3": "sounds/weapons/geist/geist_wpn_tail_ext_01.vsnd",
+  "lash-1.mp3": "sounds/weapons/lash/lash_weapon_fire_01.vsnd",
+  "lash-2.mp3": "sounds/weapons/lash/lash_weapon_fire_02.vsnd",
+  "lash-3.mp3": "sounds/weapons/lash/lash_weapon_fire_03.vsnd",
+  "lash-tail.mp3": "sounds/weapons/shared/tails/gun_tail_ext_pistol_01.vsnd",
+  "forge-1.mp3": "sounds/weapons/forge/forge_weapon_fire_mid_01.vsnd",
+  "forge-2.mp3": "sounds/weapons/forge/forge_weapon_fire_mid_02.vsnd",
+  "forge-3.mp3": "sounds/weapons/forge/forge_weapon_fire_mid_03.vsnd",
+  "forge-tail.mp3": "sounds/weapons/forge/forge_weapon_fire_tail_01.vsnd",
+  "vampirebat-1.mp3": "sounds/weapons/vampirebat/vampirebat_weapon_fire_main_01.vsnd",
+  "vampirebat-2.mp3": "sounds/weapons/vampirebat/vampirebat_weapon_fire_main_02.vsnd",
+  "vampirebat-3.mp3": "sounds/weapons/vampirebat/vampirebat_weapon_fire_main_03.vsnd",
+  "vampirebat-tail.mp3": "sounds/weapons/vampirebat/vampirebat_weapon_fire_tail_01.vsnd",
+  "mirage-1.mp3": "sounds/weapons/mirage/mirage_weapon_fire_01.vsnd",
+  "mirage-2.mp3": "sounds/weapons/mirage/mirage_weapon_fire_02.vsnd",
+  "mirage-3.mp3": "sounds/weapons/mirage/mirage_weapon_fire_03.vsnd",
+  "mirage-tail.mp3": "sounds/weapons/shared/tails/gun_tail_ext_rifle_01.vsnd",
+  "krill-1.mp3": "sounds/weapons/krill/fire/digger_weapon_fire_01.vsnd",
+  "krill-2.mp3": "sounds/weapons/krill/fire/digger_weapon_fire_02.vsnd",
+  "krill-3.mp3": "sounds/weapons/krill/fire/digger_weapon_fire_03.vsnd",
+  "krill-tail.mp3": "sounds/weapons/shared/tails/gun_tail_ext_mg_01.vsnd",
+  "nurse-1.mp3": "sounds/weapons/nurse/nurse_weapon_fire_main_01.vsnd",
+  "nurse-2.mp3": "sounds/weapons/nurse/nurse_weapon_fire_main_02.vsnd",
+  "nurse-3.mp3": "sounds/weapons/nurse/nurse_weapon_fire_main_03.vsnd",
+  "nurse-tail.mp3": "sounds/weapons/nurse/nurse_weapon_fire_tail_01.vsnd",
+  "bookworm-1.mp3": "sounds/weapons/bookworm/bookworm_wpn_fire_01.vsnd",
+  "bookworm-2.mp3": "sounds/weapons/bookworm/bookworm_wpn_fire_02.vsnd",
+  "bookworm-3.mp3": "sounds/weapons/bookworm/bookworm_wpn_fire_03.vsnd",
+  "bookworm-tail.mp3": "sounds/weapons/shared/tails/gun_tail_ext_pistol_01.vsnd",
+  "chrono-1.mp3": "sounds/weapons/chrono/chrono_weapon_fire_01.vsnd",
+  "chrono-2.mp3": "sounds/weapons/chrono/chrono_weapon_fire_02.vsnd",
+  "chrono-3.mp3": "sounds/weapons/chrono/chrono_weapon_fire_03.vsnd",
+  "chrono-tail.mp3": "sounds/weapons/shared/tails/gun_tail_ext_mg_01.vsnd",
+  "synth-1.mp3": "sounds/weapons/pocket/pocket_weapon_fire_01.vsnd",
+  "synth-2.mp3": "sounds/weapons/pocket/pocket_weapon_fire_02.vsnd",
+  "synth-3.mp3": "sounds/weapons/pocket/pocket_weapon_fire_03.vsnd",
+  "synth-tail.mp3": "sounds/weapons/shared/tails/gun_tail_ext_shotgun_01.vsnd",
+  "ratking-1.mp3": "sounds/weapons/ratking/ratking_wpn_fire_main_01.vsnd",
+  "ratking-2.mp3": "sounds/weapons/ratking/ratking_wpn_fire_main_02.vsnd",
+  "ratking-3.mp3": "sounds/weapons/ratking/ratking_wpn_fire_main_03.vsnd",
+  "ratking-tail.mp3": "sounds/weapons/ratking/ratking_wpn_fire_tail_01.vsnd",
+  "familiar-1.mp3": "sounds/weapons/familiar/familiar_wpn_fire_01.vsnd",
+  "familiar-2.mp3": "sounds/weapons/familiar/familiar_wpn_fire_02.vsnd",
+  "familiar-3.mp3": "sounds/weapons/familiar/familiar_wpn_fire_03.vsnd",
+  "familiar-tail.mp3": "sounds/weapons/shared/tails/gun_tail_ext_pistol_01.vsnd",
+  "gigawatt-1.mp3": "sounds/weapons/gigawatt/gigawatt_weapon_fire_01.vsnd",
+  "gigawatt-2.mp3": "sounds/weapons/gigawatt/gigawatt_weapon_fire_02.vsnd",
+  "gigawatt-3.mp3": "sounds/weapons/gigawatt/gigawatt_weapon_fire_03.vsnd",
+  "gigawatt-tail.mp3": "sounds/weapons/shared/tails/gun_tail_ext_pistol_01.vsnd",
+  "shiv-1.mp3": "sounds/weapons/shiv/shiv_weapon_fire_01.vsnd",
+  "shiv-2.mp3": "sounds/weapons/shiv/shiv_weapon_fire_02.vsnd",
+  "shiv-3.mp3": "sounds/weapons/shiv/shiv_weapon_fire_03.vsnd",
+  "shiv-tail.mp3": "sounds/weapons/shared/tails/gun_tail_ext_shotgun_01.vsnd",
+  "werewolf-1.mp3": "sounds/weapons/werewolf/werewolf_wpn_rifle_fire_01.vsnd",
+  "werewolf-2.mp3": "sounds/weapons/werewolf/werewolf_wpn_rifle_fire_02.vsnd",
+  "werewolf-3.mp3": "sounds/weapons/werewolf/werewolf_wpn_rifle_fire_03.vsnd",
+  "werewolf-tail.mp3": "sounds/weapons/werewolf/werewolf_wpn_rifle_fire_tail_01.vsnd",
+  "magician-1.mp3": "sounds/weapons/sinclair/magician_wpn_shoot_01.vsnd",
+  "magician-2.mp3": "sounds/weapons/sinclair/magician_wpn_shoot_02.vsnd",
+  "magician-3.mp3": "sounds/weapons/sinclair/magician_wpn_shoot_03.vsnd",
+  "magician-tail.mp3": "sounds/weapons/shared/tails/gun_tail_ext_pistol_01.vsnd",
+  "chessmaster-1.mp3": "sounds/weapons/chessmaster/chessmaster_wpn_fire_01.vsnd",
+  "chessmaster-2.mp3": "sounds/weapons/chessmaster/chessmaster_wpn_fire_02.vsnd",
+  "chessmaster-3.mp3": "sounds/weapons/chessmaster/chessmaster_wpn_fire_03.vsnd",
+  "chessmaster-tail.mp3": "sounds/weapons/chessmaster/chessmaster_wpn_tail_01.vsnd",
+  "doorman-1.mp3": "sounds/weapons/doorman/doorman_wpn_fire_01.vsnd",
+  "doorman-2.mp3": "sounds/weapons/doorman/doorman_wpn_fire_02.vsnd",
+  "doorman-3.mp3": "sounds/weapons/doorman/doorman_wpn_fire_03.vsnd",
+  "doorman-tail.mp3": "sounds/weapons/doorman/doorman_wpn_fire_tail_01.vsnd",
+  "priest-1.mp3": "sounds/weapons/priest/priest_wpn_fire_main_01.vsnd",
+  "priest-2.mp3": "sounds/weapons/priest/priest_wpn_fire_main_02.vsnd",
+  "priest-3.mp3": "sounds/weapons/priest/priest_wpn_fire_main_03.vsnd",
+  "priest-tail.mp3": "sounds/weapons/priest/priest_wpn_fire_tail_01.vsnd",
+  "frank-1.mp3": "sounds/weapons/frank/frank_weapon_fire_main_01.vsnd",
+  "frank-2.mp3": "sounds/weapons/frank/frank_weapon_fire_main_02.vsnd",
+  "frank-3.mp3": "sounds/weapons/frank/frank_weapon_fire_main_03.vsnd",
+  "frank-tail.mp3": "sounds/weapons/frank/frank_weapon_fire_tail_01.vsnd",
+  "hornet-1.mp3": "sounds/weapons/hornet/vindicta_wpn_fire_main_01.vsnd",
+  "hornet-2.mp3": "sounds/weapons/hornet/vindicta_wpn_fire_main_02.vsnd",
+  "hornet-3.mp3": "sounds/weapons/hornet/vindicta_wpn_fire_main_03.vsnd",
+  "hornet-tail.mp3": "sounds/weapons/hornet/vindicta_wpn_fire_tail_ext_01.vsnd",
+  "viscous-1.mp3": "sounds/weapons/viscous/viscous_wpn_fire_main_01.vsnd",
+  "viscous-2.mp3": "sounds/weapons/viscous/viscous_wpn_fire_main_02.vsnd",
+  "viscous-3.mp3": "sounds/weapons/viscous/viscous_wpn_fire_main_03.vsnd",
+  "viscous-tail.mp3": "sounds/weapons/shared/tails/gun_tail_ext_mg_01.vsnd",
+  "viper-1.mp3": "sounds/weapons/viper/viper_weapon_shot_mid_01.vsnd",
+  "viper-2.mp3": "sounds/weapons/viper/viper_weapon_shot_mid_02.vsnd",
+  "viper-3.mp3": "sounds/weapons/viper/viper_weapon_shot_mid_03.vsnd",
+  "viper-tail.mp3": "sounds/weapons/viper/viper_weapon_tail_01.vsnd",
+  "warden-1.mp3": "sounds/weapons/warden/warden_weapon_fire_01.vsnd",
+  "warden-2.mp3": "sounds/weapons/warden/warden_weapon_fire_02.vsnd",
+  "warden-3.mp3": "sounds/weapons/warden/warden_weapon_fire_03.vsnd",
+  "warden-tail.mp3": "sounds/weapons/shared/tails/gun_tail_ext_rifle_01.vsnd",
+  "wraith-1.mp3": "sounds/weapons/wraith/wraith_weapon_fire_main_01.vsnd",
+  "wraith-2.mp3": "sounds/weapons/wraith/wraith_weapon_fire_main_02.vsnd",
+  "wraith-3.mp3": "sounds/weapons/wraith/wraith_weapon_fire_main_03.vsnd",
+  "wraith-tail.mp3": "sounds/weapons/shared/tails/gun_tail_ext_mg_01.vsnd",
+  "yamato-1.mp3": "sounds/weapons/yamato/fire/01.vsnd",
+  "yamato-2.mp3": "sounds/weapons/yamato/fire/02.vsnd",
+  "yamato-3.mp3": "sounds/weapons/yamato/fire/03.vsnd"
+ }
+}

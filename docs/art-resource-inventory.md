@@ -202,7 +202,7 @@ The 176 in-game ability icons (`docs/wiki/art/game/abilities/`, 137 × 137 PNG f
 
 ## Aim Coach (2026-12-29)
 
-Copies of repository art used by `aim-coach/`. Manifest: [aim-coach/README.md](../aim-coach/README.md#assets).
+Copies of repository art used by `aim-coach/`. Manifest: [aim-coach/README.md](../aim-coach/README.md#assets). The gun, hit, kill and orb sounds in `aim-coach/assets/sound/` are Valve's, read from the installed game on 2026-12-31; `sounds.json` there gives the game path of each.
 
 ## Home banner pieces
 
