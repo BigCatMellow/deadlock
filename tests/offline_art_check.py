@@ -95,6 +95,11 @@ with sync_playwright() as p:
             brand=page.locator("#nav .ux-sidebar-brand")
             assert brand.is_visible() and "DEADLOCK" in brand.inner_text()
             assert brand.evaluate("e=>parseFloat(getComputedStyle(e).fontSize)>0")
+        # The Retry button switches the pictures on again, and must not fail halfway.
+        page.locator("#artRetry").evaluate("button=>button.click()")
+        assert page.evaluate("artOn && !document.documentElement.classList.contains('art-disabled')")
+        page.wait_for_function("document.querySelectorAll('img[data-art].ready').length>0")
+        page.locator("#artRetry").evaluate("button=>button.click()") # and once more with the pictures already on
         assert not errors, errors
         print(f"PASS {width}px: offline banner, hero, profile fallback, ability, item, city art and toggle")
         ctx.close()
