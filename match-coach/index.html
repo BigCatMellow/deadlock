@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadlock Match Coach</title>
+<style>
+/* Theme from the Deadlock companion / practice app: dark ground, cream text, brass double lines, condensed caps heads, worn-paper picks, green go button. */
+:root{color-scheme:dark;--bg:#111413;--field:#141817;--line:#49463e;--ink:#e9dfcb;--cream:#f1e4c8;--dim:#b8b2a5;--gold:#bca477;--gold2:#7e6b47;--bright:#f0dca8;--green:#8fd694;--orange:#f0a35c;--paper:#e5dbc4;--paper-ink:#24231f;
+--head:Bahnschrift,"Bahnschrift SemiCondensed","Avenir Next Condensed","DIN Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;--body:"Segoe UI",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);}
+h1,h2,h3{margin:0;line-height:1.1}
+button{min-height:44px;padding:0 18px;border-radius:3px;font:600 16px var(--head);font-stretch:87%;letter-spacing:.03em;cursor:pointer;color:#1b2418;border:1px solid #d9f3d4;background:linear-gradient(#a4e3a6,#7cc582);box-shadow:inset 0 0 0 2px #7cc582,inset 0 0 0 3px #1b241855,0 4px 14px #0007;position:relative;overflow:hidden;transition:filter .12s,transform .08s}
+button:hover{filter:brightness(1.1)}button:active{transform:scale(.99)}
+button:after{content:"";position:absolute;top:0;bottom:0;width:70px;left:-120px;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:skewX(-20deg);pointer-events:none}
+button:hover:after{left:110%;transition:left .7s}
+button.ghost{color:var(--ink);background:#1a1c1ad0;border:1px solid var(--gold2);box-shadow:none}
+button.ghost:hover{filter:none;border-color:var(--bright);background:#35342f}
+button.ghost:after{display:none}
+button.sm{min-height:36px;padding:0 12px;font-size:14px}
+button:disabled{opacity:.45;cursor:default;filter:none}
+input,select,textarea{font:16px var(--body);min-height:44px;padding:0 10px;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:3px;width:100%}
+input[type=color]{padding:4px}
+:focus-visible{outline:2px solid var(--bright);outline-offset:2px}
+::-webkit-scrollbar{width:14px}::-webkit-scrollbar-corner{background:none}
+::-webkit-scrollbar-track{margin:4px 0;background:linear-gradient(90deg,transparent 5px,#7e6b4790 5px 6px,transparent 6px 8px,#7e6b4790 8px 9px,transparent 9px)}
+::-webkit-scrollbar-thumb{border:solid transparent;border-width:0 3px;background:#8d7a50 padding-box;border-radius:5px;min-height:44px}
+::-webkit-scrollbar-thumb:hover{background-color:#d0b581}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{display:flex;align-items:center;gap:12px;padding:0 18px;height:48px;border-bottom:1px solid var(--gold2)}
+header b{color:#d0b581;font:700 15px var(--head);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+header i{flex:1;height:4px;border:solid var(--gold2);border-width:1px 0}
+header a{color:var(--dim);font:600 15px var(--head)}
+main{width:min(980px,100%);margin:0 auto;padding:34px 18px 60px;display:grid;gap:22px}
+h1{font:700 clamp(34px,6vw,56px)/1 var(--head);font-stretch:87%;text-transform:uppercase;color:var(--cream)}
+p{margin:0}.small{font-size:14px;color:var(--dim)}
+#find{display:flex;gap:10px}#find input{font-size:22px;min-height:60px;flex:1}#find button{min-height:60px;font-size:20px;padding:0 28px}
+#people{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+#people button{display:flex;align-items:center;gap:12px;text-align:left;min-height:68px;padding:8px 12px}
+#people img{width:48px;height:48px;border-radius:3px;background:#222}
+#people b{display:block;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#msg{font-size:18px;border-left:4px solid var(--gold);padding:10px 16px;background:#1a1c1a}
+.who{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.who h2{font:700 30px var(--head);color:var(--cream);overflow-wrap:anywhere}.who img{width:150px;aspect-ratio:480/162;object-fit:cover;border:1px solid var(--gold2)}.who button{margin-left:auto}
+.card{border:1px solid var(--line);border-left:6px solid var(--c);background:#171a18;padding:24px 26px;display:grid;gap:12px;justify-items:start}
+.card .tag{color:var(--c);font:700 16px var(--head);letter-spacing:.1em;text-transform:uppercase}
+.card h3{font:700 clamp(28px,4.5vw,42px)/1.1 var(--head);font-stretch:87%;color:var(--cream)}
+.card p{font-size:18px}
+.nums{display:flex;gap:34px;flex-wrap:wrap}.nums b{display:block;font:700 46px/1 var(--head);color:var(--c)}.nums div+div b{color:var(--dim)}
+a.go{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;border-radius:3px;font:700 20px var(--head);color:#1b2418;background:linear-gradient(#a4e3a6,#7cc582);border:1px solid #d9f3d4;text-decoration:none}
+a.go:hover{filter:brightness(1.1)}
+table{width:100%;border-collapse:collapse;font-size:17px}td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}th{font:600 14px var(--head);color:var(--gold);text-transform:uppercase}
+summary{cursor:pointer;font:600 18px var(--head);color:var(--gold);min-height:44px;padding:10px 0}
+@media(max-width:520px){#find{flex-direction:column}header a{display:none}}
+</style>
+</head>
+<body>
+<header><b>Match Coach</b><i></i><a href="../aim-coach/">Aim trainer</a></header>
+<main>
+  <h1>What should you practice?</h1>
+  <p>Find yourself. Your last matches are compared with everyone else on the same heroes.</p>
+  <form id="find"><input id="q" aria-label="Your Steam name or player number" placeholder="Your Steam name" autocomplete="off" maxlength="120" required><button>Find me</button></form>
+  <p id="msg" role="status" hidden></p>
+  <div id="people"></div>
+  <section id="out" hidden style="display:grid;gap:18px"></section>
+  <p class="small">Your name goes to <a href="https://deadlock-api.com" rel="noopener" style="color:inherit">deadlock-api.com</a>, a fan-made match database, only when you press Find me or Refresh. Profile pictures come from Steam. This page remembers who you picked in this browser and nothing else. Fan-made, not by Valve.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
